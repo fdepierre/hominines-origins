@@ -83,7 +83,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Pigmentation ⚠️ Evolutionary inference:** Transitional period: partial body pelage → emerging dark skin. Loss of pelage exposes skin to African UV, driving strong selection toward melanisation.[^2][^3]
 
 ***
-## 3. *Homo erectus* — 1.8 million to 250,000 years
+## 3. *Homo erectus* — 1.8 million to ~184,000 years
 <!-- catalogue-id: erectus -->
 **Phylogeny:** First hominin with body proportions genuinely comparable to modern humans. Present in Africa, Europe and Asia. The "Turkana Boy" specimen (KNM-WT 15000) is one of the most complete skeletons in the entire human evolutionary record.[^5]
 
@@ -95,7 +95,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Debate:** *H. erectus sensu lato* is probably a polyphyletic grouping (Rogers et al. 2020); substantial regional variation.
 
-**2026 update — late *H. erectus* in southern China:** nine teeth from the Naxian and Baxian caves (Chongzuo, Guangxi), dated to ~324–184 ka, are attributed to *H. erectus* from morphology and, for four teeth, dental proteins; one tooth (PA1796) differs and may represent Denisovans.[^E1] A companion study of the same sites reports closed rainforest environments.[^E2] The two papers are not independent samples. The catalogue period (1.8 Ma–250 ka) has not been changed and remains to be reviewed.
+**2026 update — late *H. erectus* in southern China:** nine teeth from the Naxian and Baxian caves (Chongzuo, Guangxi), dated to ~324–184 ka, are attributed to *H. erectus* from morphology and, for four teeth, dental proteins; one tooth (PA1796) differs and may represent Denisovans.[^E1] A companion study of the same sites reports closed rainforest environments.[^E2] The two papers are not independent samples. The catalogue end date was revised from 250 ka to 184 ka, the younger limit of this range (25 December 2026). It is not the youngest age reported for the species: the companion study cites persistence elsewhere to 108 ka, which has not been reviewed here.
 
 ***
 ## 3b. *Homo erectus georgicus* (Dmanisi) — ~1.77 million years
@@ -183,6 +183,8 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 
 **2026 update — Xujiayao proteome:** Xing et al. identify two Xujiayao specimens as Denisovan and argue from morphology that Harbin, Jinniushan, Dali and Hualongdong also belong to the Denisovan lineage.[^DV1] This bears directly on the *H. juluensis* proposal (Xujiayao is its holotype) but does not by itself settle species naming; the wider attribution rests on morphology, not on nuclear DNA.
 
+**2026 update — Yunxian chronology and attribution:** isochron ²⁶Al/¹⁰Be burial dating places the cranium-bearing layer at 1.77 ± 0.08 Ma (total uncertainty ±0.11 Ma), much older than the ~1 Ma used by Feng et al. to anchor their phylogeny.[^TU1] The authors of the dating study call the crania *H. erectus* and note that the older age may change the phylogenetic position of Yunxian 2. Neither the age (earlier ESR/U-series: 1.10 ± 0.16 Ma) nor the attribution is settled here, and the catalogue start of *H. longi* (~1 Ma) has not been moved.
+
 ***
 ## 7. *Homo sapiens* — Early Africa — 315,000 to 100,000 years
 <!-- catalogue-id: sapiens-africa -->
@@ -200,7 +202,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 | stw573 | *Australopithecus* sp., StW 573 ("Little Foot") | 3.83–3.51 Ma | Not documented | Not documented | ≥ 408 (minimum; endocast crushed) | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxonomy and chronology both disputed |
 | australopithecus-ledi-geraru | *Australopithecus* sp., Ledi-Geraru (unnamed) | 2.8–2.6 Ma | Not documented (13 teeth only) | Not documented | Not documented — no associated cranium | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxon not formally named |
 | habilis | *H. habilis* | 2.4–1.4 Ma | 130–135 / 100–120 | 37 / 32 | 500–900 | Pelage → dark transition | Brown | Transitional | ⚠️ |
-| erectus | *H. erectus* | 1.8 Ma–250 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Black/very dark** since ~1.2 Ma | Brown | Black, curly | 🔬 MC1R |
+| erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Black/very dark** since ~1.2 Ma | Brown | Black, curly | 🔬 MC1R |
 | georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | 145–166 / n/a | 40–50 / n/a | 546–775 | Dark | Brown | Dark, curly | ⚠️ |
 | antecessor | *H. antecessor* | 1.2 Ma–770 ka | 165–175 / n/a | n/a | ~1,000 | Dark | Brown | Dark | ⚠️ |
 | heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / 51 | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
@@ -237,7 +239,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | heidelbergensis | T6, 6 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | neanderthal | 7, 8, 9, 10, NE1, NE2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
-| longi | HJ1, HJ2, HJ3, DV1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
+| longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
@@ -321,3 +323,4 @@ that verification over the whole repository.
 [^DV2]: Rao H. et al., "Ancient proteins identify various Denisovan remains from Southwest China", *Nature* (2026). DOI [10.1038/s41586-026-10976-9](https://doi.org/10.1038/s41586-026-10976-9)
 [^DV3]: Ruan Q.-J. et al., "Denisovans from southwestern China and their subsistence strategies", *Nature* (2026). DOI [10.1038/s41586-026-10997-4](https://doi.org/10.1038/s41586-026-10997-4)
 [^DV4]: Xing S. et al., "Middle–Late Pleistocene Denisovans and unresolved *Homo* in southern China", *Nature* (2026). DOI [10.1038/s41586-026-11341-6](https://doi.org/10.1038/s41586-026-11341-6)
+[^TU1]: Tu H. et al., "The oldest in situ *Homo erectus* crania in eastern Asia: The Yunxian site dates to ~1.77 Ma", *Science Advances* 12(8) (2026). DOI [10.1126/sciadv.ady2270](https://doi.org/10.1126/sciadv.ady2270)
