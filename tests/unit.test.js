@@ -841,11 +841,13 @@ async function runUnitTests() {
   await test('Hot-case provenance fields survive adaptSpecies / adaptEvent and show in the UI', async () => {
     const issues = await page.evaluate(() => {
       const bad = [];
+      // Review dates change with each data update: check presence and format, not a given day.
+      const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && !isNaN(Date.parse(d));
       const speciesIds = ['stw573', 'longi', 'naledi', 'antecessor'];
       speciesIds.forEach((id) => {
         const sp = SPECIES_DATA.find((s) => s.id === id);
         if (!sp) { bad.push(id + ' missing'); return; }
-        if (sp['hominin:lastReviewed'] !== '2026-08-30') {
+        if (!isDate(sp['hominin:lastReviewed'])) {
           bad.push(id + ' lastReviewed=' + sp['hominin:lastReviewed']);
         }
       });
@@ -863,7 +865,7 @@ async function runUnitTests() {
         const notes = document.querySelector('.uncertainty-notes');
         const text = notes ? notes.textContent : '';
         if (!text) bad.push('stw573 panel missing uncertainty-notes');
-        if (!/Last reviewed 2026-08-30/.test(text)) bad.push('stw573 panel missing lastReviewed');
+        if (!text.includes('Last reviewed ' + stw['hominin:lastReviewed'])) bad.push('stw573 panel missing lastReviewed');
         if (stw.debate && text === stw.debate) bad.push('uncertainty notes replaced debate');
       }
 
@@ -871,7 +873,7 @@ async function runUnitTests() {
       eventIds.forEach((id) => {
         const ev = EVENTS_DATA.find((e) => e.id === id);
         if (!ev) { bad.push(id + ' event missing'); return; }
-        if (ev['hominin:lastReviewed'] !== '2026-08-30') {
+        if (!isDate(ev['hominin:lastReviewed'])) {
           bad.push(id + ' event lastReviewed=' + ev['hominin:lastReviewed']);
         }
         if (!ev['hominin:uncertaintyNote']) bad.push(id + ' missing uncertaintyNote');
