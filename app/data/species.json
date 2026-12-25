@@ -3005,8 +3005,8 @@
       "hominin:pigmentationEvidenceType": "DIRECT_DATA",
       "hominin:references": [
         {
-          "name": "Perretti et al. (2025) 10.1101/2025.01.29.635495",
-          "identifier": "10.1101/2025.01.29.635495",
+          "name": "Perretti et al. (2025) 10.1073/pnas.2502158122",
+          "identifier": "10.1073/pnas.2502158122",
           "hominin:supports": "pigmentation"
         }
       ]
