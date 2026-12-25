@@ -79,8 +79,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Statut d'hominine et bipédie contestés (Wolpoff 2002 ; Macchiarelli 2020). Position phylogénétique non tranchée : pré-hominine ou simple grand singe miocène ?",
-        "en": "Hominin status and bipedalism contested (Wolpoff 2002; Macchiarelli 2020). Phylogenetic position unresolved: pre-hominin or Miocene great ape?"
+        "fr": "Statut d'hominine et bipédie contestés (Wolpoff 2002 ; Macchiarelli 2020). Position phylogénétique non tranchée : pré-hominine ou simple grand singe miocène ? Cazenave et al. (2025) contestent la bipédie habituelle ; Williams et al. (2026) défendent une bipédie non obligatoire.",
+        "en": "Hominin status and bipedalism contested (Wolpoff 2002; Macchiarelli 2020). Phylogenetic position unresolved: pre-hominin or Miocene great ape? Cazenave et al. (2025) dispute habitual bipedalism; Williams et al. (2026) argue for non-obligate bipedalism."
       },
       "hominin:regions": [
         {
@@ -127,6 +127,11 @@
         {
           "name": "Macchiarelli et al. (2020) 10.1016/j.jhevol.2020.102898",
           "identifier": "10.1016/j.jhevol.2020.102898",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Cazenave et al. (2025) 10.1016/j.jhevol.2024.103557",
+          "identifier": "10.1016/j.jhevol.2024.103557",
           "hominin:supports": "debate"
         }
       ]
@@ -1020,8 +1025,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "H. erectus sensu lato est probablement un groupement polyphylétique (Rogers et al. 2020) ; variations régionales importantes.",
-        "en": "H. erectus sensu lato is probably a polyphyletic grouping (Rogers et al. 2020); marked regional variation."
+        "fr": "H. erectus sensu lato est probablement un groupement polyphylétique (Rogers et al. 2020) ; variations régionales importantes. 2026 : des dents de Chine du Sud attribuées à H. erectus sont datées d'environ 324–184 ka ; la période affichée au catalogue reste à réexaminer.",
+        "en": "H. erectus sensu lato is probably a polyphyletic grouping (Rogers et al. 2020); marked regional variation. 2026: teeth from southern China attributed to H. erectus are dated to about 324–184 ka; the period shown in the catalogue remains to be reviewed."
       },
       "hominin:regions": [
         {
@@ -1186,6 +1191,16 @@
           "name": "Rogers et al. (2004) 10.1086/381006",
           "identifier": "10.1086/381006",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Liao et al. (2026) 10.1038/s41586-026-11271-3",
+          "identifier": "10.1038/s41586-026-11271-3",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Westaway et al. (2026) 10.1038/s41586-026-11155-6",
+          "identifier": "10.1038/s41586-026-11155-6",
+          "hominin:supports": "behavior"
         }
       ]
     },
@@ -1390,8 +1405,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Trois positions concurrentes, aucune consensuelle. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) proposent une espèce distincte, Homo juluensis, regroupant Xujiayao (holotype), Xuchang (paratype), Penghu 1 et possiblement les Dénisoviens. Chris Stringer préfère regrouper la plupart de ces fossiles sous Homo longi, nom qui a la priorité de nomenclature (2021). Ni Xijun — auteur de la description initiale d'H. longi — juge les données insuffisantes pour valider un taxon supplémentaire. La reconstruction numérique du crâne de Yunxian 2 par Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signée par Stringer et Ni, place ce fossile de ~1 Ma comme membre précoce du clade asiatique H. longi incluant les Dénisoviens, sans clore le débat. Le point de blocage est commun aux trois positions : aucun ADN nucléaire hors Harbin. À corriger dans la vulgarisation : H. juluensis n'est pas une découverte de terrain mais une proposition de reclassement (Xujiayao est fouillé depuis les années 1970), et le clivage n'oppose pas la Chine à l'Occident — Ni et Wu appartiennent à la même académie et défendent des positions opposées.",
-        "en": "Three competing positions, none consensual. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) propose a distinct species, Homo juluensis, grouping Xujiayao (holotype), Xuchang (paratype), Penghu 1 and possibly the Denisovans. Chris Stringer prefers to group most of these fossils under Homo longi, which has nomenclatural priority (2021). Ni Xijun — who authored the original H. longi description — considers the data insufficient to validate an additional taxon. The digital reconstruction of the Yunxian 2 cranium by Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signed by Stringer and Ni, places this ~1 Ma fossil as an early member of the Asian H. longi clade including the Denisovans, without settling the debate. All three positions face the same limit: no nuclear DNA outside Harbin. To correct in popular accounts: H. juluensis is not a field discovery but a reclassification proposal (Xujiayao has been excavated since the 1970s), and the split is not China versus the West — Ni and Wu belong to the same academy and hold opposing views."
+        "fr": "Trois positions concurrentes, aucune consensuelle. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) proposent une espèce distincte, Homo juluensis, regroupant Xujiayao (holotype), Xuchang (paratype), Penghu 1 et possiblement les Dénisoviens. Chris Stringer préfère regrouper la plupart de ces fossiles sous Homo longi, nom qui a la priorité de nomenclature (2021). Ni Xijun — auteur de la description initiale d'H. longi — juge les données insuffisantes pour valider un taxon supplémentaire. La reconstruction numérique du crâne de Yunxian 2 par Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signée par Stringer et Ni, place ce fossile de ~1 Ma comme membre précoce du clade asiatique H. longi incluant les Dénisoviens, sans clore le débat. Le point de blocage est commun aux trois positions : aucun ADN nucléaire hors Harbin. À corriger dans la vulgarisation : H. juluensis n'est pas une découverte de terrain mais une proposition de reclassement (Xujiayao est fouillé depuis les années 1970), et le clivage n'oppose pas la Chine à l'Occident — Ni et Wu appartiennent à la même académie et défendent des positions opposées. 2026 : les protéines de Xujiayao, holotype d'H. juluensis, le rattachent à la lignée dénisovienne (Xing et al.), sans trancher la question des noms d'espèce.",
+        "en": "Three competing positions, none consensual. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) propose a distinct species, Homo juluensis, grouping Xujiayao (holotype), Xuchang (paratype), Penghu 1 and possibly the Denisovans. Chris Stringer prefers to group most of these fossils under Homo longi, which has nomenclatural priority (2021). Ni Xijun — who authored the original H. longi description — considers the data insufficient to validate an additional taxon. The digital reconstruction of the Yunxian 2 cranium by Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signed by Stringer and Ni, places this ~1 Ma fossil as an early member of the Asian H. longi clade including the Denisovans, without settling the debate. All three positions face the same limit: no nuclear DNA outside Harbin. To correct in popular accounts: H. juluensis is not a field discovery but a reclassification proposal (Xujiayao has been excavated since the 1970s), and the split is not China versus the West — Ni and Wu belong to the same academy and hold opposing views. 2026: proteins from Xujiayao, the H. juluensis holotype, place it in the Denisovan lineage (Xing et al.), without settling species naming."
       },
       "hominin:regions": [
         {
@@ -1496,6 +1511,11 @@
         {
           "name": "Bae & Wu (2024) 10.1038/s41467-024-55313-8",
           "identifier": "10.1038/s41467-024-55313-8",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Xing et al. (2026) 10.1038/s41586-026-11132-z",
+          "identifier": "10.1038/s41586-026-11132-z",
           "hominin:supports": "debate"
         }
       ]
@@ -1951,6 +1971,16 @@
           "name": "Iasi et al. (2024) 10.1126/science.adq3010",
           "identifier": "10.1126/science.adq3010",
           "hominin:supports": "debate"
+        },
+        {
+          "name": "Robitaille et al. (2026) 10.1126/sciadv.aej0132",
+          "identifier": "10.1126/sciadv.aej0132",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Pomeroy et al. (2026) 10.1038/s41598-026-69193-z",
+          "identifier": "10.1038/s41598-026-69193-z",
+          "hominin:supports": "behavior"
         }
       ]
     },
@@ -2022,8 +2052,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Identification Dragon Man = Dénisovien confirmée par protéomique + ADNmt (Fu Qiaomei et al., 2025). ADN nucléaire pas encore disponible — certains paléoanthropologues attendent confirmation définitive. Second front ouvert depuis 2024 : le rattachement des autres fossiles chinois du Pléistocène moyen est contesté entre Homo longi (Stringer), Homo juluensis (Bae & Wu) et une position de prudence (Ni Xijun) — voir l'entrée « longi » du catalogue.",
-        "en": "Dragon Man = Denisovan identification confirmed by proteomics + mtDNA (Fu Qiaomei et al., 2025). Nuclear DNA not yet available — some palaeoanthropologists await definitive confirmation. A second front has opened since 2024: the placement of the other Middle Pleistocene Chinese fossils is contested between Homo longi (Stringer), Homo juluensis (Bae & Wu) and a cautious position (Ni Xijun) — see the “longi” catalogue entry."
+        "fr": "Identification Dragon Man = Dénisovien confirmée par protéomique + ADNmt (Fu Qiaomei et al., 2025). ADN nucléaire pas encore disponible — certains paléoanthropologues attendent confirmation définitive. Second front ouvert depuis 2024 : le rattachement des autres fossiles chinois du Pléistocène moyen est contesté entre Homo longi (Stringer), Homo juluensis (Bae & Wu) et une position de prudence (Ni Xijun) — voir l'entrée « longi » du catalogue. 2026 : en Chine du Sud, des dents évoquent les Dénisoviens, d'autres un Homo archaïque non identifié.",
+        "en": "Dragon Man = Denisovan identification confirmed by proteomics + mtDNA (Fu Qiaomei et al., 2025). Nuclear DNA not yet available — some palaeoanthropologists await definitive confirmation. A second front has opened since 2024: the placement of the other Middle Pleistocene Chinese fossils is contested between Homo longi (Stringer), Homo juluensis (Bae & Wu) and a cautious position (Ni Xijun) — see the “longi” catalogue entry. 2026: in southern China, some teeth point to Denisovans, others to an unresolved archaic Homo."
       },
       "hominin:regions": [
         {
@@ -2159,6 +2189,26 @@
           "name": "Fu et al. (2025) 10.1016/j.cell.2025.05.040",
           "identifier": "10.1016/j.cell.2025.05.040",
           "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Xing et al. (2026) 10.1038/s41586-026-11132-z",
+          "identifier": "10.1038/s41586-026-11132-z",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Rao et al. (2026) 10.1038/s41586-026-10976-9",
+          "identifier": "10.1038/s41586-026-10976-9",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Ruan et al. (2026) 10.1038/s41586-026-10997-4",
+          "identifier": "10.1038/s41586-026-10997-4",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Xing et al. (2026) 10.1038/s41586-026-11341-6",
+          "identifier": "10.1038/s41586-026-11341-6",
+          "hominin:supports": "debate"
         }
       ]
     },

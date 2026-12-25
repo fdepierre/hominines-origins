@@ -8,7 +8,12 @@
 > *H. naledi* burial claims is by Bedetti & Meneganzin, not Currie & Sterelny
 > (checked against Crossref and the publisher page) — 25 December 2026.
 >
-> **Last reviewed:** 30 August 2026 — catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
+> **Citation correction:** the *Journal of Human Evolution* reply on the
+> *S. tchadensis* femur previously listed as "Macchiarelli et al., 2026, DOI
+> pending" is Cazenave et al. (2025), a reply to Daver et al. (2022), not to
+> Williams et al. (2026) — 25 December 2026.
+>
+> **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
 > DOI 10.1073/pnas.2502158122) — 23 September 2026.
@@ -32,13 +37,13 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm; estimated weight ~35 kg (inferred from femur TM 266-01-063).
 
-**Morphology:** short, flat face (rare for this antiquity), very pronounced brow ridges, canines reduced compared to contemporary great apes. The centred foramen magnum suggests habitual bipedalism, but the position of the later-discovered femur remains contested and is the subject of two competing peer-reviewed analyses published in 2026.[^T1][^T2][^T2b]
+**Morphology:** short, flat face (rare for this antiquity), very pronounced brow ridges, canines reduced compared to contemporary great apes. The centred foramen magnum suggests habitual bipedalism, but the position of the later-discovered femur remains contested and is the subject of competing peer-reviewed analyses (2025–2026).[^T1][^T2][^T2b][^T2c]
 
 **Pigmentation ⚠️ Evolutionary inference:** No retrievable DNA at this depth. Population probably fully fur-covered, with lightly pigmented underlying skin, as in living chimpanzees.
 
 **Debate:** Truly bipedal hominin status contested (Wolpoff et al. 2002; Macchiarelli et al. 2020). Exact phylogenetic position undecided — pre-hominin or simple Miocene great ape?
 
-**2026 update — two competing analyses of the same femur (TM 266-01-063):** Williams et al. (*Science Advances*, 2026)[^T2b] applied morphometric analysis to the femur and identified three features — a femoral tubercle at the iliofemoral ligament attachment, strong femoral antetorsion, and a derived gluteal complex morphology — which the authors argue are found exclusively in bipedal hominins. They interpret TM 266-01-063 as consistent with non-obligatory terrestrial bipedalism. A near-simultaneous peer-reviewed response by Macchiarelli and co-workers (*Journal of Human Evolution*, 2026)[^T2c] disputes this reading, concluding that no feature of the femur provides compelling evidence of habitual bipedalism. The two studies examine the same specimen and reach opposing conclusions; no consensus has emerged. Status: ACTIVE_DEBATE / INDIRECT_DATA (tokens unchanged).
+**2026 update — two competing analyses of the same femur (TM 266-01-063):** Williams et al. (*Science Advances*, 2026)[^T2b] applied morphometric analysis to the femur and identified three features — a femoral tubercle at the iliofemoral ligament attachment, strong femoral antetorsion, and a derived gluteal complex morphology — which the authors argue are found exclusively in bipedal hominins. They interpret TM 266-01-063 as consistent with non-obligatory terrestrial bipedalism. An earlier peer-reviewed analysis by Cazenave and co-workers, including Macchiarelli and Wood (*Journal of Human Evolution*, 2025),[^T2c] replying to Daver et al. (2022), concluded that the postcranial evidence does not support habitual bipedalism. It predates Williams et al. and therefore does not answer that study. The two studies examine the same specimen and reach opposing conclusions; no consensus has emerged. Status: ACTIVE_DEBATE / INDIRECT_DATA (tokens unchanged).
 
 ***
 ## 0b. *Ardipithecus ramidus* — ~4.4 million years
@@ -90,6 +95,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Debate:** *H. erectus sensu lato* is probably a polyphyletic grouping (Rogers et al. 2020); substantial regional variation.
 
+**2026 update — late *H. erectus* in southern China:** nine teeth from the Naxian and Baxian caves (Chongzuo, Guangxi), dated to ~324–184 ka, are attributed to *H. erectus* from morphology and, for four teeth, dental proteins; one tooth (PA1796) differs and may represent Denisovans.[^E1] A companion study of the same sites reports closed rainforest environments.[^E2] The two papers are not independent samples. The catalogue period (1.8 Ma–250 ka) has not been changed and remains to be reviewed.
+
 ***
 ## 3b. *Homo erectus georgicus* (Dmanisi) — ~1.77 million years
 <!-- catalogue-id: georgicus -->
@@ -129,6 +136,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Debate:** Hawks (2023) highlights the methodological limits of phenotypic inference from Neanderthal genomes. Neanderthal → *H. sapiens* pigmentation introgression remains debated (Iasi et al., *Science*, 2024).
 
+**2026 behaviour updates:** iron-oxide residues on three bone smoothers from Salzgitter-Lebenstedt (Germany, >51 ka) are interpreted as ochre-assisted hide processing.[^NE1] A new individual from Shanidar Cave (~75 ka) is interpreted as supporting complex mortuary behaviour; the wooden-spear origin of its scapula injury is indirect evidence only.[^NE2]
+
 ***
 ## 5b. *Homo antecessor* — ~1.2 million to 770,000 years
 <!-- catalogue-id: antecessor -->
@@ -148,6 +157,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Pigmentation ✅ Direct DNA:** dark skin, dark eyes, dark hair — all directly supported by ancient DNA.[^12]
 
 **Debate:** Dragon Man = Denisovan identification confirmed by proteomics + mtDNA (2025); nuclear DNA is not yet available — several palaeoanthropologists await this confirmation before concluding definitively.
+
+**2026 updates:** proteins from two Xujiayao specimens (~199–138 ka) support Denisovan affiliation.[^DV1] Bianfu Cave (Yunnan, ~167–134 ka) yielded Denisovan remains, including a partial radius,[^DV2] and an associated archaeological record attributed to Denisovans by parsimony (abstract only, paywalled).[^DV3] In Guangxi, teeth from one cave show Denisovan affinity while another lineage remains an unresolved archaic *Homo*.[^DV4]
 
 ***
 ## 6b. *Homo longi* / *Homo juluensis* — Chinese Middle Pleistocene — ~1 million to ~50,000 years
@@ -169,6 +180,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 Several popularisation sources present *Homo juluensis* as a "newly discovered human species," or even as a newly unearthed fossil. This is inaccurate on two counts: the fossils concerned have been known for decades (Xujiayao was excavated in the 1970s), and this is a taxonomic reclassification proposal, not a field discovery. Likewise, the equivalence "*H. juluensis* = the Denisovans" is a hypothesis by Bae & Wu, not an established result.
 
 **Debate:** active and unresolved. The bottleneck is identical across all three positions: absence of nuclear DNA for the Chinese fossils other than Harbin.
+
+**2026 update — Xujiayao proteome:** Xing et al. identify two Xujiayao specimens as Denisovan and argue from morphology that Harbin, Jinniushan, Dali and Hualongdong also belong to the Denisovan lineage.[^DV1] This bears directly on the *H. juluensis* proposal (Xujiayao is its holotype) but does not by itself settle species naming; the wider attribution rests on morphology, not on nuclear DNA.
 
 ***
 ## 7. *Homo sapiens* — Early Africa — 315,000 to 100,000 years
@@ -218,13 +231,13 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | stw573 | LF1, LF2 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | habilis | 4, 2, 3 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| erectus | 5, 3 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
+| erectus | 5, 3, E1, E2 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | georgicus | T4 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| neanderthal | 7, 8, 9, 10 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| denisovan | 11, 12, 13, 14 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
-| longi | HJ1, HJ2, HJ3 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
+| neanderthal | 7, 8, 9, 10, NE1, NE2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| longi | HJ1, HJ2, HJ3, DV1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
@@ -245,7 +258,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 
 **4. Timing of skin lightening in Europe.** Ghirotto et al. (*PNAS*, 2025) and Ju & Kelleher (*PNAS*, 2021) agree the process is recent (~3,000 years) but disagree on the precise tempo of positive selection vs. drift vs. migration.
 
-**5. Is *Homo juluensis* a valid species or an over-split grouping?** Bae & Wu (*Nature Communications*, 2024) defend a new taxon on morphological grounds. Stringer prefers to lump most of these fossils under the earlier name *H. longi*. Ni Xijun — himself the author of the original *H. longi* description — considers the data insufficient to validate an additional taxon. The Yunxian 2 reconstruction (Feng et al., *Science*, 2025, co-signed by Stringer and Ni) strengthens the case for a single, deep *H. longi* clade without closing the debate. See section 6b.
+**5. Is *Homo juluensis* a valid species or an over-split grouping?** Bae & Wu (*Nature Communications*, 2024) defend a new taxon on morphological grounds. Stringer prefers to lump most of these fossils under the earlier name *H. longi*. Ni Xijun — himself the author of the original *H. longi* description — considers the data insufficient to validate an additional taxon. The Yunxian 2 reconstruction (Feng et al., *Science*, 2025, co-signed by Stringer and Ni) strengthens the case for a single, deep *H. longi* clade without closing the debate. A 2026 proteomic study places Xujiayao, the *H. juluensis* holotype, in the Denisovan lineage;[^DV1] species naming remains unsettled. See section 6b.
 
 **6. Thomas Quarry I: basal population or diverging *H. erectus*?** Hublin et al. (*Nature*, 2026) describe the ~773,000-year-old Moroccan hominins as basal to the *H. sapiens* lineage. The Brunhes/Matuyama dating is solid. The phylogenetic interpretation, however, allows an alternative: this could be an *Homo erectus* population undergoing isolation and divergence rather than a strictly basal population for the three lineages. This nuance is rarely reflected in press summaries, which often present the result as definitive. Status to retain: moderate consensus on interpretation, strong consensus on dating.
 
@@ -283,7 +296,7 @@ that verification over the whole repository.
 [^T1]: Brunet M., Guy F., Pilbeam D. et al., "A new hominid from the Upper Miocene of Chad, Central Africa", *Nature* 418:145–151 (2002). DOI [10.1038/nature00879](https://doi.org/10.1038/nature00879)
 [^T2]: Macchiarelli R., Bergeret-Medina A., Marchi D., Wood B., "Nature and relationships of *Sahelanthropus tchadensis*", *Journal of Human Evolution* 149:102898 (2020). DOI [10.1016/j.jhevol.2020.102898](https://doi.org/10.1016/j.jhevol.2020.102898)
 [^T2b]: Williams S.A. et al., "Earliest evidence of hominin bipedalism in *Sahelanthropus tchadensis*", *Science Advances* 12 (2026). DOI [10.1126/sciadv.adv0130](https://doi.org/10.1126/sciadv.adv0130)
-[^T2c]: Macchiarelli R. et al., "Postcranial evidence does not support habitual bipedalism in *Sahelanthropus tchadensis*", *Journal of Human Evolution* (2026). **DOI to be confirmed** — do not link until resolved via Crossref or publisher page.
+[^T2c]: Cazenave M., Pina M., Hammond A.S. et al., "Postcranial evidence does not support habitual bipedalism in *Sahelanthropus tchadensis*: A reply to Daver et al. (2022)", *Journal of Human Evolution* 198:103557 (2025). DOI [10.1016/j.jhevol.2024.103557](https://doi.org/10.1016/j.jhevol.2024.103557)
 [^T3]: White T.D., Asfaw B., Beyene Y. et al., "*Ardipithecus ramidus* and the Paleobiology of Early Hominids", *Science* 326:64–86 (2009). DOI [10.1126/science.1175802](https://doi.org/10.1126/science.1175802)
 [^T4]: Lordkipanidze D. et al., "A Complete Skull from Dmanisi, Georgia, and the Evolutionary Biology of Early *Homo*", *Science* 342:326–331 (2013). DOI [10.1126/science.1238484](https://doi.org/10.1126/science.1238484)
 [^T5]: Carbonell E., Bermúdez de Castro J.M. et al., "The first hominin of Europe", *Nature* 452:465–469 (2008). DOI [10.1038/nature06815](https://doi.org/10.1038/nature06815)
@@ -300,3 +313,11 @@ that verification over the whole repository.
 [^FL1]: Gordon et al., *PNAS* 105, 1342–1347 (2008). DOI [10.1073/pnas.0710041105](https://doi.org/10.1073/pnas.0710041105)
 [^FL2]: van den Bergh G.D. et al., "*Homo floresiensis*-like fossils from the early Middle Pleistocene of Flores", *Nature* 534:245–248 (2016). DOI [10.1038/nature17999](https://doi.org/10.1038/nature17999)
 [^17]: Perretti S. et al., "Inference of human pigmentation from ancient DNA by genotype likelihoods", *Proceedings of the National Academy of Sciences* 122(29): e2502158122 (2025). DOI [10.1073/pnas.2502158122](https://doi.org/10.1073/pnas.2502158122). [PubMed](https://pubmed.ncbi.nlm.nih.gov/40663601/)
+[^E1]: Liao W. et al., "Evidence for late Middle Pleistocene *Homo erectus* in mainland East Asia", *Nature* (2026). DOI [10.1038/s41586-026-11271-3](https://doi.org/10.1038/s41586-026-11271-3)
+[^E2]: Westaway K.E. et al., "Rainforest adaptation in late *Homo erectus* from southern China", *Nature* (2026). DOI [10.1038/s41586-026-11155-6](https://doi.org/10.1038/s41586-026-11155-6)
+[^NE1]: Robitaille J. et al., "Direct evidence for ochre-assisted hide processing by northern Neanderthals", *Science Advances* (2026). DOI [10.1126/sciadv.aej0132](https://doi.org/10.1126/sciadv.aej0132)
+[^NE2]: Pomeroy E. et al., "Evidence for funerary behaviour and lethal trauma in a new Neanderthal individual from Shanidar Cave", *Scientific Reports* (2026). DOI [10.1038/s41598-026-69193-z](https://doi.org/10.1038/s41598-026-69193-z)
+[^DV1]: Xing S. et al., "The proteome of Middle Pleistocene Xujiayao and common Denisovan morphology", *Nature* (2026). DOI [10.1038/s41586-026-11132-z](https://doi.org/10.1038/s41586-026-11132-z)
+[^DV2]: Rao H. et al., "Ancient proteins identify various Denisovan remains from Southwest China", *Nature* (2026). DOI [10.1038/s41586-026-10976-9](https://doi.org/10.1038/s41586-026-10976-9)
+[^DV3]: Ruan Q.-J. et al., "Denisovans from southwestern China and their subsistence strategies", *Nature* (2026). DOI [10.1038/s41586-026-10997-4](https://doi.org/10.1038/s41586-026-10997-4)
+[^DV4]: Xing S. et al., "Middle–Late Pleistocene Denisovans and unresolved *Homo* in southern China", *Nature* (2026). DOI [10.1038/s41586-026-11341-6](https://doi.org/10.1038/s41586-026-11341-6)

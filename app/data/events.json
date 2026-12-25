@@ -140,7 +140,7 @@
       "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Braun et al., Nature Communications 16 (2025) 10.1038/s41467-025-64244-x",
+      "hominin:dateReference": "Braun et al., Nature Communications 16 (2025) 10.1038/s41467-025-64244-x; Braun et al., Nature (2026) 10.1038/s41586-026-11386-7",
       "description": {
         "fr": "Séquence Oldowayen continue sur ~300 000 ans — Namorotukunan, Koobi Fora, Kenya.",
         "en": "Continuous Oldowan sequence over ~300,000 years — Namorotukunan, Koobi Fora, Kenya."
@@ -153,7 +153,12 @@
           "latitude": 3.94,
           "longitude": 36.17
         }
-      }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Autre site : Ali Toyta 2 (Ledi-Geraru, 2,6 Ma) montre le dépeçage d'un éléphant ; le résumé ne désigne pas de taxon fabricant.",
+        "en": "Separate site: Ali Toyta 2 (Ledi-Geraru, 2.6 Ma) records elephant butchery; the abstract names no toolmaking taxon."
+      },
+      "hominin:lastReviewed": "2026-12-25"
     },
     {
       "@type": "Event",
@@ -715,7 +720,7 @@
       "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y",
+      "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y; Gelabert et al., Science Advances (2026) 10.1126/sciadv.aeh6128",
       "description": {
         "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Deux vagues de dispersion confirmées par génomique (2024).",
         "en": "First major H. sapiens material culture in Europe (43–28 ka). Two dispersal waves confirmed by genomics (2024)."
@@ -728,7 +733,12 @@
           "latitude": 44.93,
           "longitude": 1.27
         }
-      }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Des génomes gravettiens (2026) remettent en question une continuité génétique régionale de l'Aurignacien au Solutréen.",
+        "en": "Gravettian genomes (2026) challenge regional genetic continuity from the Aurignacian to the Solutrean."
+      },
+      "hominin:lastReviewed": "2026-12-25"
     },
     {
       "@type": "Event",
@@ -827,7 +837,7 @@
       "hominin:category": "migration",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217",
+      "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217; Springer et al., Science Advances (2026) 10.1126/sciadv.aeh0707",
       "description": {
         "fr": "Monte Verde II reclassé Holocène moyen par Surovell et al. (Science 2026). Débat pré-Clovis non résolu — l'un des débats les plus actifs en 2026.",
         "en": "Monte Verde II reclassified mid-Holocene by Surovell et al. (Science 2026). Pre-Clovis debate unresolved — one of the most active debates in 2026."
@@ -840,7 +850,12 @@
           "latitude": -41.5,
           "longitude": -73.0
         }
-      }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "À White Sands, les empreintes sont datées de 23,5 à 21,7 ka ; ce site ne tranche pas à lui seul le débat.",
+        "en": "At White Sands, footprints are dated to 23.5–21.7 ka; this one site does not settle the debate."
+      },
+      "hominin:lastReviewed": "2026-12-25"
     },
     {
       "@type": "Event",
