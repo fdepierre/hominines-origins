@@ -220,6 +220,6 @@ Source code: `https://github.com/fdepierre/hominines-origins`
 - Catalogue loaded from JSON-LD on disk, with embedded mirrors for fetch failure.
 - Cool, high-contrast interface palette (dark and light); warm tones are reserved for the data (skin, species, fire, bone).
 - Fonts: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for the JSON view (Google Fonts CDN).
-- Atlas look: square corners, no shadows or glow, sentence-case labels, drawn pictograms (`EVENT_PICTOGRAMS`) instead of emoji, current date set large on the map.
+- Atlas look: square corners, no shadows or glow, sentence-case labels, one drawn pictogram per milestone (`EVENT_PICTOGRAMS`, by event id; `GLYPH_PICTOGRAMS` is the fallback for new events) instead of emoji.
 - Map: MapLibre GL JS with neutral vector styling and app-managed labels.
 - No frontend build tool and no SPA framework; optional **`npm`** only for the test runner.
