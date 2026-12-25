@@ -733,6 +733,7 @@ html[data-map-ready="1"] #map {
 }
 
 .species-name {
+  color: var(--species-color, var(--color-text));
   font-size: 1.25rem;
   font-family: inherit;
   font-weight: 700;
@@ -742,6 +743,13 @@ html[data-map-ready="1"] #map {
   max-width: 100%;
   word-break: normal;
   overflow-wrap: break-word;
+}
+/* Dark theme: raise the lightness of dark species colours to reach 4.5:1 on the
+   panel. Hue is kept, and colours that are already light enough do not change. */
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"] .species-name {
+    color: oklch(from var(--species-color, var(--color-text)) max(l, 0.64) c h);
+  }
 }
 .species-name-common {
   font-size: inherit;
@@ -1661,6 +1669,12 @@ html[data-map-ready="1"] #map {
   font-family: inherit;
   line-height: inherit;
   padding: 6px var(--space-3);
+}
+.burger-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
 }
 .burger-btn-row {
   display: flex; gap: var(--space-2);
@@ -5322,7 +5336,7 @@ function renderPanel(species) {
       <div class="side-panel-header${hasTri ? ' side-panel-header--certainty' : ''}">
         <div class="side-panel-header-text">
           <div class="period-label">${formatTime(species.start)} ${T('periodTo','to')} ${formatTime(species.end)}</div>
-          <div class="species-name" translate="no" style="color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
+          <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
         ${renderCertaintyTriIcon(species, T)}
@@ -14580,12 +14594,18 @@ bootWelcome();
       <!-- Language (JSON + chrome en/fr) + browser translate hint -->
       <div>
         <div class="burger-section-title" id="catalogue-lang-title">Language</div>
-        <div class="burger-lang-wrap" translate="no">
-          <span>🌐</span>
-          <select id="catalogue-lang-select" data-testid="catalogue-lang-select" aria-label="Language" translate="no">
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-          </select>
+        <div class="burger-lang-row">
+          <div class="burger-lang-wrap" translate="no">
+            <span>🌐</span>
+            <select id="catalogue-lang-select" data-testid="catalogue-lang-select" aria-label="Language" translate="no">
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <button type="button" class="layer-btn" data-testid="theme-toggle" data-theme-toggle data-i18n-title="ui.toggleTheme">
+            <span data-theme-icon aria-hidden="true"></span>
+            <span data-i18n="ui.themeLabel">Theme</span>
+          </button>
         </div>
         <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
         <div class="burger-btn-row" style="margin-top:var(--space-3)">
@@ -14604,10 +14624,6 @@ bootWelcome();
         <p class="burger-about-p" data-i18n-text="aboutAppShows">The map and timeline show where each group lived, when, how they moved, and what material traces say about appearance and technology. The app runs in the browser: no server, no login.</p>
         <p class="burger-about-p" data-i18n-text="aboutAppData">Under the display, the catalogue is JSON-LD: that is what the app loads. You can read it here.</p>
         <div class="burger-btn-row">
-          <button type="button" class="layer-btn" data-testid="theme-toggle" data-theme-toggle data-i18n-title="ui.toggleTheme" style="flex:1; justify-content:center;">
-            <span data-theme-icon aria-hidden="true"></span>
-            <span data-i18n="ui.themeLabel">Theme</span>
-          </button>
           <button id="btn-data-viewer" class="layer-btn" data-i18n-title="ui.dataViewerTitle" style="flex:1; justify-content:center;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
             <span data-i18n="ui.dataViewerTitle">JSON data</span>
