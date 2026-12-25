@@ -222,5 +222,6 @@ Source code: `https://github.com/fdepierre/hominines-origins`
 - Fonts: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for the JSON view (Google Fonts CDN).
 - Atlas look: square corners, no shadows or glow, sentence-case labels, one drawn pictogram per milestone (`EVENT_PICTOGRAMS`, by event id; `GLYPH_PICTOGRAMS` is the fallback for new events) instead of emoji.
 - Mobile, unfolded timeline: the needle is fixed in the centre and a wider timeline slides under it (`panMobileTimeline`); only rows crossing the window are listed.
+- Mobile timeline is a bottom sheet with three heights (`setMobileSheet`: folded, medium, large). Play, date, marker and handle keep the same look and place at every height; the large one lists the milestones of the visible window (`renderMobileMilestones`).
 - Map: MapLibre GL JS with neutral vector styling and app-managed labels.
 - No frontend build tool and no SPA framework; optional **`npm`** only for the test runner.

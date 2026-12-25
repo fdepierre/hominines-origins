@@ -2223,6 +2223,7 @@ html[data-map-ready="1"] #map {
   0%, 100% { background-color: var(--color-surface); }
   50% { background-color: var(--color-primary-highlight); }
 }
+@keyframes playPulseIcon { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 #play-btn.pulse {
   animation: playPulse 1.8s ease-in-out infinite;
 }
@@ -3107,72 +3108,95 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     max-height: min(44vh, 300px) !important;
   }
 
-  /* Compact player (default): map-first. Expand via #mobile-timeline-expand-btn. */
+  /* Bottom sheet over the map with three heights (folded, medium, large; see setMobileSheet).
+     Handle, Play, date and marker keep the same look and place at every height. */
+  #timeline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--mobile-tab-bar-h) + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    height: var(--sheet-h, 88px);
+    max-height: none;
+    overflow: hidden;
+    padding: 0 var(--space-3);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    transition: height 0.26s ease-out;
+  }
+  #timeline.is-dragging { transition: none; }
+  #needle-wrapper {
+    flex: none;
+    margin-top: 0;
+    padding-top: 62px;
+    overflow-x: clip;
+  }
+  /* Sheet handle: drag it, or tap it to go to the next height */
   #mobile-timeline-expand-btn {
     display: flex !important;
     position: absolute;
-    right: 8px;
-    top: 4px;
-    z-index: 55;
-    width: 40px;
-    height: 34px;
+    top: 0;
+    left: 50%;
+    width: 160px;
+    height: 24px;
+    margin-left: -80px;
+    padding: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    color: var(--color-text);
-    cursor: pointer;
-    padding: 0;
+    z-index: 55;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
     -webkit-tap-highlight-color: transparent;
   }
-  #mobile-timeline-expand-btn svg { display: block; transition: transform 0.2s ease; }
-  html[data-mobile-timeline="expanded"] #mobile-timeline-expand-btn svg {
-    transform: rotate(180deg);
+  #mobile-timeline-expand-btn span { width: 40px; height: 4px; background: var(--color-border); }
+  #play-btn {
+    left: 0 !important;
+    top: 24px !important;
+    height: 32px;
+    min-width: 0;
+    padding: 0 8px 0 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 700;
+    animation: none !important;
   }
+  #play-btn:hover { background: none; color: var(--color-primary); }
+  #play-btn.pulse svg { animation: playPulseIcon 1.8s ease-in-out infinite; }
+  .timeline-current-label {
+    left: 78px !important;
+    right: auto !important;
+    top: 24px !important;
+    height: 32px;
+    line-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+    transition: none;
+  }
+  .timeline-needle-handle {
+    top: 58px !important;
+    width: 14px !important;
+    height: 12px !important;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  #needle-control-rail { display: none !important; }
 
+  /* Folded: overview of the whole period */
   html:not([data-mobile-timeline="expanded"]) #tl-title-strip,
   html:not([data-mobile-timeline="expanded"]) #timeline-lanes,
   html:not([data-mobile-timeline="expanded"]) #timeline-ticks-row,
   html:not([data-mobile-timeline="expanded"]) #skin-band,
-  html:not([data-mobile-timeline="expanded"]) #events-band { display: none !important; }
-  html:not([data-mobile-timeline="expanded"]) #timeline {
-    max-height: none;
-    overflow: visible;
-    padding: 0 var(--space-3) var(--space-2);
-  }
-  html:not([data-mobile-timeline="expanded"]) #needle-wrapper {
-    margin-top: 0;
-    padding: 40px 14px 0;
-  }
-  /* Fixed controls on the left; the round rides on the rail itself. */
-  html:not([data-mobile-timeline="expanded"]) #timeline-full-needle,
-  html:not([data-mobile-timeline="expanded"]) #needle-control-rail { display: none !important; }
-  html:not([data-mobile-timeline="expanded"]) .timeline-needle-handle {
-    top: 37px !important;
-    width: 28px !important;
-    height: 28px !important;
-  }
-  html:not([data-mobile-timeline="expanded"]) #play-btn {
-    left: 14px !important;
-    top: 2px !important;
-    width: 96px;
-    height: 34px;
-    justify-content: center;
-    font-size: 12px;
-  }
-  html:not([data-mobile-timeline="expanded"]) .timeline-current-label {
-    left: 120px !important;
-    top: 6px !important;
-    right: auto !important;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 2px 8px;
-    color: var(--color-text);
-    transition: none;
-  }
+  html:not([data-mobile-timeline="expanded"]) #events-band,
+  html:not([data-mobile-timeline="expanded"]) #timeline-full-needle { display: none !important; }
   html:not([data-mobile-timeline="expanded"]) .timeline-species-track {
-    height: 22px !important;
+    height: 20px !important;
     overflow: visible;
     cursor: pointer;
   }
@@ -3194,38 +3218,25 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   }
   html:not([data-mobile-timeline="expanded"]) #timeline-appear-marks { display: block; }
 
-  /* Expanded: restore full timeline so jalons / lanes are tappable again. */
-  html[data-mobile-timeline="expanded"] #timeline {
-    max-height: min(48dvh, 420px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: var(--space-1) var(--space-2) var(--space-1);
-  }
-  html[data-mobile-timeline="expanded"] #tl-title-strip {
-    display: flex !important;
-  }
-  html[data-mobile-timeline="expanded"] #tl-app-desc { display: none; }
-  html[data-mobile-timeline="expanded"] #timeline-lanes,
-  html[data-mobile-timeline="expanded"] #timeline-ticks-row {
-    display: block !important;
-  }
-  html[data-mobile-timeline="expanded"] #skin-band,
-  html[data-mobile-timeline="expanded"] #events-band {
-    display: flex !important;
-  }
-  html[data-mobile-timeline="expanded"] #timeline-appear-marks { display: none !important; }
-  html[data-mobile-timeline="expanded"] #needle-wrapper {
-    margin-top: 10px;
-    padding-top: 36px;
-  }
   /* Unfolded: the needle stays in the middle and a wider timeline slides under it
      (see panMobileTimeline). Rows, ticks and bands share one width and one offset. */
+  html[data-mobile-timeline="expanded"] #timeline-appear-marks,
+  html[data-mobile-timeline="expanded"] .tl-title-brand { display: none !important; }
+  html[data-mobile-timeline="expanded"] #tl-title-strip.timeline-header {
+    position: absolute;
+    top: 28px;
+    right: var(--space-3);
+    padding: 0;
+    border: 0;
+    z-index: 56;
+  }
   html[data-mobile-timeline="expanded"] #needle-wrapper {
-    overflow-x: clip;
+    padding-top: 74px;
     touch-action: pan-y;
     cursor: grab;
   }
+  html[data-mobile-timeline="expanded"] #timeline-full-needle { top: 58px; }
+  html[data-mobile-timeline="expanded"] .timeline-needle-handle { pointer-events: none; }
   html[data-mobile-timeline="expanded"] #timeline-species-track,
   html[data-mobile-timeline="expanded"] #timeline-ticks-row,
   html[data-mobile-timeline="expanded"] #skin-band,
@@ -3234,8 +3245,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     transform: translateX(var(--tl-pan, 0px));
   }
   html[data-mobile-timeline="expanded"] #timeline-species-track {
-    min-height: min(24dvh, 196px); /* constant, so the map does not resize while sliding */
-    max-height: min(24dvh, 196px);
+    height: min(24dvh, 196px) !important;
     overflow-y: auto;
     scrollbar-width: none;
     overscroll-behavior: contain;
@@ -3243,34 +3253,47 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   html[data-mobile-timeline="expanded"] .species-lane { touch-action: pan-y; }
   html[data-mobile-timeline="expanded"] .species-lane-label { font-size: 13px; }
   html[data-mobile-timeline="expanded"] .tl-tick-text { font-size: 11px !important; max-width: none; }
-  html[data-mobile-timeline="expanded"] .timeline-ticks-row .is-minor { display: block; }
-  html[data-mobile-timeline="expanded"] #events-band { height: 34px !important; }
   html[data-mobile-timeline="expanded"] #skin-band .timeline-band-label { display: none; }
+  html[data-mobile-timeline="expanded"] #events-band { height: 34px !important; }
   html[data-mobile-timeline="expanded"] .event-marker { font-size: 24px; }
   html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
-  html[data-mobile-timeline="expanded"] #needle-control-rail { display: none; }
-  /* The whole surface is draggable: the marker only has to point */
-  html[data-mobile-timeline="expanded"] .timeline-needle-handle {
-    width: 14px !important;
-    height: 12px !important;
-    top: 6px !important;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    pointer-events: none;
-  }
-  html[data-mobile-timeline="expanded"] #play-btn { min-width: 0; border-color: transparent; }
-  html[data-mobile-timeline="expanded"] .timeline-current-label { font-size: 14px; border-color: transparent; }
-  /* Fold button sits in the title row, clear of the needle at recent dates */
-  html[data-mobile-timeline="expanded"] #mobile-timeline-expand-btn {
-    top: -46px;
-    right: 0;
-  }
-  html[data-mobile-timeline="expanded"] #tl-title-strip { padding-right: 48px; }
-  /* Narrow axis: smaller drawings, and only the labels that fit */
-  .event-marker { font-size: 16px; }
-  .event-marker svg:not(.event-picto) { width: 12px; height: 17px; }
   #events-band .timeline-band-label { display: none; }
-  .timeline-ticks-row .is-minor { display: none; }
+
+  /* Large: the milestones of the visible window, by name */
+  #mobile-milestones {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: var(--space-2);
+    padding-bottom: var(--space-3);
+    border-top: 1px solid var(--color-divider);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  html:not([data-mobile-sheet="large"]) #mobile-milestones { display: none; }
 }
+/* Desktop has no sheet */
+@media (min-width: 769px) { #mobile-milestones { display: none; } }
+.mobile-milestones-title { margin: var(--space-3) 0 var(--space-1); font-size: 14px; font-weight: 700; }
+.mobile-milestone {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-milestone .tip-picto { float: none; margin: 0; font-size: 28px; justify-self: center; }
+.mobile-milestone-date { color: var(--color-text-muted); font-size: 13px; white-space: nowrap; }
+.mobile-milestone.is-near { font-weight: 700; }
 
 @media (min-width: 769px) {
   #mobile-timeline-expand-btn { display: none !important; }
@@ -3401,14 +3424,9 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       </button>
       <!-- Time label floats next to play btn -->
       <span class="timeline-current-label" id="timeline-current-label">— 4.1 Ma</span>
-      <!-- Mobile only: expand compact player → full timeline (lanes + jalons) -->
+      <!-- Mobile only: handle of the bottom sheet (folded, medium, large) -->
       <button type="button" id="mobile-timeline-expand-btn" data-testid="mobile-timeline-expand"
-              aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 14 12 8 18 14"></polyline>
-        </svg>
-      </button>
+              aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline"><span aria-hidden="true"></span></button>
 
       <!-- Vertical needle shaft UNDER species lanes so lane labels aren't covered; handle is sibling below -->
       <div class="timeline-full-needle" id="timeline-full-needle" aria-hidden="true"></div>
@@ -3439,6 +3457,8 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <div class="timeline-needle-handle" id="timeline-scrubber" data-i18n-title="ui.scrubberTitle"></div>
 
     </div><!-- /needle-wrapper -->
+    <!-- Mobile only, large sheet: milestones of the visible window (renderMobileMilestones) -->
+    <div id="mobile-milestones"></div>
 
   </footer>
 
@@ -5676,9 +5696,8 @@ function updateMobileTimelineReserve() {
     }
     var tl = document.getElementById('timeline');
     if (!tl) return;
-    var h = Math.ceil(tl.getBoundingClientRect().height);
-    /* Match measured footer height (+ small gap); the compact player is short, so keep the floor low */
-    var reserve = Math.max(h + 4, 64);
+    /* Target height, not the animated one; the large sheet covers the map instead of shrinking it */
+    var reserve = mobileSheetHeight(isMobileTimelineExpanded() ? 'medium' : 'folded');
     document.documentElement.style.setProperty('--mobile-timeline-reserve', reserve + 'px');
   } catch (e) { /* ignore */ }
   if (typeof scheduleTimelineBandSync === 'function') scheduleTimelineBandSync();
@@ -5916,44 +5935,142 @@ function isMobileTimelineExpanded() {
   return document.documentElement.getAttribute('data-mobile-timeline') === 'expanded';
 }
 
+/** Current height of the mobile sheet: 'folded', 'medium' or 'large'. */
+function mobileSheetDetent() {
+  if (!isMobileTimelineExpanded()) return 'folded';
+  return document.documentElement.getAttribute('data-mobile-sheet') === 'large' ? 'large' : 'medium';
+}
+
+/** Sheet height in px for one detent (medium = controls, rows, ticks and both bands). */
+function mobileSheetHeight(detent) {
+  const vh = window.innerHeight;
+  if (detent === 'folded') return 88;
+  const medium = 162 + Math.min(0.24 * vh, 196);
+  return Math.round(detent === 'medium' ? medium : Math.max(medium, (vh - 44) * 0.86));
+}
+
 function syncMobileTimelineExpandBtn() {
   var btn = document.getElementById('mobile-timeline-expand-btn');
   if (!btn) return;
-  var open = isMobileTimelineExpanded();
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  var key = open ? 'ui.mobileTimelineCollapse' : 'ui.mobileTimelineExpand';
-  var fallback = open ? 'Hide full timeline' : 'Show full timeline';
-  var title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t(key) : fallback;
+  var detent = mobileSheetDetent();
+  btn.setAttribute('aria-expanded', detent === 'folded' ? 'false' : 'true');
+  var next = {
+    folded: ['ui.mobileTimelineExpand', 'Show full timeline'],
+    medium: ['ui.mobileTimelineEnlarge', 'Show the list of milestones'],
+    large: ['ui.mobileTimelineCollapse', 'Hide full timeline'],
+  }[detent];
+  var title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t(next[0]) : next[1];
   btn.setAttribute('title', title);
   btn.setAttribute('aria-label', title);
 }
 
-/**
- * Expand or collapse the mobile timeline footer.
- * Opening always restores the simple lane view (fewer rows, clearer jalons).
- */
-function setMobileTimelineExpanded(open) {
-  if (!isMobileViewport()) {
-    document.documentElement.removeAttribute('data-mobile-timeline');
-    syncMobileTimelineExpandBtn();
-    return;
-  }
-  if (open) {
-    document.documentElement.setAttribute('data-mobile-timeline', 'expanded');
-    if (typeof setTimelineViewMode === 'function') setTimelineViewMode('simple');
-  } else {
-    document.documentElement.removeAttribute('data-mobile-timeline');
-  }
+/** Switch the sheet content to one detent, without touching its height. */
+function setMobileSheetContent(detent) {
+  if (detent === mobileSheetDetent()) return;
+  const root = document.documentElement;
+  const wasFolded = !isMobileTimelineExpanded();
+  if (detent === 'folded') root.removeAttribute('data-mobile-timeline');
+  else root.setAttribute('data-mobile-timeline', 'expanded');
+  if (detent === 'large') root.setAttribute('data-mobile-sheet', 'large');
+  else root.removeAttribute('data-mobile-sheet');
+  /* Opening always restores the simple lane view (fewer rows, clearer jalons) */
+  if (wasFolded && typeof setTimelineViewMode === 'function') setTimelineViewMode('simple');
   syncMobileTimelineExpandBtn();
   _lastLaneLayoutKey = '';
-  if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
-  if (typeof updateNeedlePosition === 'function') updateNeedlePosition();
+  layoutSpeciesLanesForCurrentTime();
+  updateNeedlePosition();
+}
+
+/** Rest the mobile sheet at one detent. The map keeps the medium size behind the large one. */
+function setMobileSheet(detent) {
+  if (!isMobileViewport()) {
+    setMobileSheetContent('folded');
+    document.documentElement.style.removeProperty('--sheet-h');
+    return;
+  }
+  setMobileSheetContent(detent);
+  document.documentElement.style.setProperty('--sheet-h', mobileSheetHeight(detent) + 'px');
   requestAnimationFrame(function () {
     updateMobileTimelineReserve();
     if (typeof scheduleTimelineBandSync === 'function') scheduleTimelineBandSync();
-    if (mapLibreMap) {
-      try { mapLibreMap.resize(); } catch (e) { /* ignore */ }
-    }
+  });
+}
+
+/** Large sheet: name every milestone of the window shown above; a tap opens it on the map. */
+function renderMobileMilestones() {
+  const box = document.getElementById('mobile-milestones');
+  if (!box || mobileSheetDetent() !== 'large') return;
+  const now = timeToLinear(currentTime);
+  const dist = function (ev) { return Math.abs(timeToLinear(ev.time) - now); };
+  const list = EVENTS_DATA.filter(function (ev) { return dist(ev) <= 0.5 / MOBILE_TIMELINE_ZOOM; })
+    .sort(function (a, b) { return a.time - b.time; });
+  const key = currentDataLang() + list.map(function (ev) { return ev.id; }).join();
+  if (box._key !== key) {
+    box._key = key;
+    const title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t('ui.mobileMilestonesTitle') : 'Milestones around this date';
+    box.innerHTML = '<div class="mobile-milestones-title">' + bandTipEscapeHtml(title) + '</div>' + list.map(function (ev) {
+      return '<button type="button" class="mobile-milestone" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
+        '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color) + '">' + eventMapMarkerInnerContent(ev) + '</span>' +
+        '<span>' + bandTipEscapeHtml(ev.label) + '</span>' +
+        '<span class="mobile-milestone-date">' + formatTime(ev.time) + '</span></button>';
+    }).join('');
+  }
+  const near = list.reduce(function (best, ev) { return !best || dist(ev) < dist(best) ? ev : best; }, null);
+  box.querySelectorAll('.mobile-milestone').forEach(function (el) {
+    el.classList.toggle('is-near', !!near && el.dataset.eventId === near.id);
+  });
+}
+
+/** Handle of the sheet: drag to any height, release on the closest detent, or tap for the next one. */
+function initMobileSheetHandle(btn) {
+  const sheet = document.getElementById('timeline');
+  let drag = null;
+  let swallowClick = false;
+  btn.addEventListener('pointerdown', function (e) {
+    drag = { y: e.clientY, h: mobileSheetHeight(mobileSheetDetent()), lastY: e.clientY, at: e.timeStamp, v: 0, moved: false };
+    swallowClick = false;
+    btn.setPointerCapture(e.pointerId);
+  });
+  btn.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (!drag.moved && Math.abs(e.clientY - drag.y) < 6) return;
+    drag.moved = true;
+    sheet.classList.add('is-dragging');
+    const h = Math.max(mobileSheetHeight('folded'), Math.min(mobileSheetHeight('large'), drag.h + drag.y - e.clientY));
+    drag.v = (drag.lastY - e.clientY) / Math.max(8, e.timeStamp - drag.at);
+    drag.lastY = e.clientY;
+    drag.at = e.timeStamp;
+    drag.now = h;
+    setMobileSheetContent(h > mobileSheetHeight('medium') + 24 ? 'large' : h > mobileSheetHeight('folded') + 24 ? 'medium' : 'folded');
+    document.documentElement.style.setProperty('--sheet-h', h + 'px');
+  });
+  function release(e) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.moved) return;
+    swallowClick = true;
+    sheet.classList.remove('is-dragging');
+    /* Aim where a quick flick would land, then take the closest detent */
+    const aim = d.now + (e.timeStamp - d.at < 100 ? d.v * 160 : 0);
+    setMobileSheet(['folded', 'medium', 'large'].reduce(function (a, b) {
+      return Math.abs(mobileSheetHeight(b) - aim) < Math.abs(mobileSheetHeight(a) - aim) ? b : a;
+    }));
+  }
+  btn.addEventListener('pointerup', release);
+  btn.addEventListener('pointercancel', release);
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (swallowClick) { swallowClick = false; return; }
+    setMobileSheet({ folded: 'medium', medium: 'large', large: 'folded' }[mobileSheetDetent()]);
+  });
+  document.getElementById('mobile-milestones').addEventListener('click', function (e) {
+    const row = e.target.closest('.mobile-milestone');
+    const ev = row && EVENTS_DATA.find(function (x) { return x.id === row.dataset.eventId; });
+    if (!ev) return;
+    setMobileSheet('medium');
+    activateEventFromBand(ev, document.querySelector('#events-band-track .event-marker[data-event-id="' + CSS.escape(ev.id) + '"]'));
   });
 }
 
@@ -5961,19 +6078,13 @@ function initMobileTimelineExpand() {
   var btn = document.getElementById('mobile-timeline-expand-btn');
   if (!btn || btn._hoExpandWired) return;
   btn._hoExpandWired = true;
-  btn.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    setMobileTimelineExpanded(!isMobileTimelineExpanded());
+  initMobileSheetHandle(btn);
+  /* The large sheet would hide the view the person just asked for */
+  document.getElementById('mobile-tab-bar').addEventListener('click', function (e) {
+    if (e.target.closest('.mobile-tab') && mobileSheetDetent() === 'large') setMobileSheet('folded');
   });
   syncMobileTimelineExpandBtn();
-  window.addEventListener('resize', function () {
-    if (!isMobileViewport() && isMobileTimelineExpanded()) {
-      setMobileTimelineExpanded(false);
-    } else {
-      syncMobileTimelineExpandBtn();
-    }
-  });
+  window.addEventListener('resize', function () { setMobileSheet(mobileSheetDetent()); });
 }
 
 // =====================================================================
@@ -7215,7 +7326,7 @@ function panMobileTimeline() {
   });
   const track = document.getElementById('timeline-species-track');
   if (!track) return;
-  track.style.height = lm.gap + rows.length * rowH + 'px';
+  renderMobileMilestones();
   if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
 }
 
@@ -14012,6 +14123,8 @@ const TRANSLATIONS = {
         timelineViewSimple: 'Simple view',
         timelineViewDetailed: 'Detailed view',
         mobileTimelineExpand: 'Show full timeline',
+        mobileTimelineEnlarge: 'Show the list of milestones',
+        mobileMilestonesTitle: 'Milestones around this date',
         mobileTimelineCollapse: 'Hide full timeline',
         catalogueLangSection: 'Language',
         welcomeTagline: 'From African origins to the peopling of the world',
@@ -14165,6 +14278,8 @@ const TRANSLATIONS = {
         timelineViewSimple: 'Vue simple',
         timelineViewDetailed: 'Vue détaillée',
         mobileTimelineExpand: 'Afficher la frise complète',
+        mobileTimelineEnlarge: 'Afficher la liste des jalons',
+        mobileMilestonesTitle: 'Jalons autour de cette date',
         mobileTimelineCollapse: 'Masquer la frise complète',
         catalogueLangSection: 'Langue',
         welcomeTagline: 'Des origines africaines au peuplement de la Terre',
