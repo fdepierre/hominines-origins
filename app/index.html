@@ -1210,7 +1210,8 @@ html[data-map-ready="1"] #map {
   color: var(--color-primary);
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s;
+  /* Not "all": the date label is placed from the button's position, so that must not animate */
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
   white-space: nowrap;
   flex-shrink: 0;
 }
