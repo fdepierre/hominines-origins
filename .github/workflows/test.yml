@@ -4,7 +4,9 @@ on:
   push:
     branches: [ main, develop ]
   pull_request:
-    branches: [ main ]
+    branches: [ main, stable ]
+  # Called by the deployment workflow
+  workflow_call:
 
 jobs:
   test:

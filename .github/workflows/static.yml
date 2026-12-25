@@ -2,9 +2,9 @@
 name: Deploy static content to Pages
 
 on:
-  # Runs on pushes targeting the default branch
+  # Production: only the stable branch is published
   push:
-    branches: ["main"]
+    branches: ["stable"]
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -22,8 +22,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Single deploy job since we're just deploying
+  # The full non-regression suite gates the deployment
+  test:
+    uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+
   deploy:
+    needs: test
+    # Also covers manual runs started from another branch
+    if: github.ref == 'refs/heads/stable'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
