@@ -3965,6 +3965,9 @@ let mapMarkers = {};
 let mapPolygons = {};
 let mapArrows = {};
 let mapLibreMap = null;
+/** True once the style is in place. Not isStyleLoaded(): that is false whenever a tile or a
+    source is still loading, so the map skipped updates while the date was moving. */
+let mapLibreReady = false;
 let mapLibreSitePopup = null;
 let mapLibreEventPopup = null;
 let mapLibreSiteHandlersReady = false;
@@ -4245,6 +4248,7 @@ function initMapLibre() {
   mapLibreMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   mapLibreMap.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
   mapLibreMap.on('load', function () {
+    mapLibreReady = true;
     applyMapLibreNeutralBasemap(mapLibreMap, document.documentElement.getAttribute('data-theme') === 'dark');
     updateMapLibre();
     updateMapLibreLabels();
@@ -4332,9 +4336,18 @@ function updateMapLegend(visible) {
     `).join('');
 }
 
+/** Send features to a map source, only when they differ from what it already shows. */
+function setMapSourceFeatures(id, features) {
+  const source = mapLibreMap.getSource(id);
+  const key = JSON.stringify(features);
+  if (source._hoFeatures === key) return;
+  source._hoFeatures = key;
+  source.setData({ type: 'FeatureCollection', features: features });
+}
+
 /** Create GeoJSON sources/layers for ranges, migrations and sites if missing. */
 function ensureMapLibreSitesLayer() {
-  if (!mapLibreMap || !mapLibreMap.isStyleLoaded()) return false;
+  if (!mapLibreMap || !mapLibreReady) return false;
   if (!mapLibreMap.getSource('hominine-ranges')) {
     mapLibreMap.addSource('hominine-ranges', {
       type: 'geojson',
@@ -4679,7 +4692,7 @@ function updateMapLibreEvents() {
           color: ev.color,
         },
       }));
-  mapLibreMap.getSource('hominine-events').setData({ type: 'FeatureCollection', features });
+  setMapSourceFeatures('hominine-events', features);
   syncMapLibreEventMarkers(visibleEvents);
 }
 
@@ -4819,12 +4832,12 @@ function syncMapLibreMigrationCues(visible) {
     if (existing) {
       existing.setLngLat(item.lngLat);
       const el = existing.getElement && existing.getElement();
-      if (el) el.innerHTML = html;
+      if (el && el._hoHtml !== html) el.innerHTML = el._hoHtml = html;
       return;
     }
     const el = document.createElement('div');
     el.className = 'maplibre-migration-cue';
-    el.innerHTML = html;
+    el.innerHTML = el._hoHtml = html;
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(item.lngLat)
       .addTo(mapLibreMap);
@@ -4832,24 +4845,10 @@ function syncMapLibreMigrationCues(visible) {
   });
 }
 
-// Retries while the style is still loading, but bounded: a style that never
-// finishes should not leave a timer respawning itself for the whole session.
-const MAPLIBRE_STYLE_MAX_RETRIES = 50; // 50 × 100ms = 5s
-let _mapLibreStyleRetries = 0;
-
 /** Rebuild range / migration / site GeoJSON for species alive at currentTime. */
 function updateMapLibre() {
   const visible = getVisibleSpecies();
   updateMapLegend(visible);
-  if (!mapLibreMap) return;
-  if (!mapLibreMap.isStyleLoaded()) {
-    if (_mapLibreStyleRetries < MAPLIBRE_STYLE_MAX_RETRIES) {
-      _mapLibreStyleRetries++;
-      setTimeout(updateMapLibre, 100);
-    }
-    return;
-  }
-  _mapLibreStyleRetries = 0;
   if (!ensureMapLibreSitesLayer()) return;
   const rangeFeatures = layerStates.range ? visible.flatMap(species =>
     species.regions.map((region, idx) => ({
@@ -4893,9 +4892,9 @@ function updateMapLibre() {
       },
     }))
   ) : [];
-  mapLibreMap.getSource('hominine-ranges').setData({ type: 'FeatureCollection', features: rangeFeatures });
-  mapLibreMap.getSource('hominine-migrations').setData({ type: 'FeatureCollection', features: migrationFeatures });
-  mapLibreMap.getSource('hominine-sites').setData({ type: 'FeatureCollection', features: siteFeatures });
+  setMapSourceFeatures('hominine-ranges', rangeFeatures);
+  setMapSourceFeatures('hominine-migrations', migrationFeatures);
+  setMapSourceFeatures('hominine-sites', siteFeatures);
   try {
     mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 1 : 0.8);
     mapLibreMap.setPaintProperty('hominine-migrations', 'line-width', isPlaying ? 4 : 2);
@@ -7431,7 +7430,7 @@ function scheduleFitMapToVisibleNarrative() {
       resetMapToWorldView();
       return;
     }
-    fitMapToVisibleNarrative({ animate: false });
+    fitMapToVisibleNarrative({ animate: true });
   }, 160);
 }
 
