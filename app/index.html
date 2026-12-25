@@ -1201,13 +1201,13 @@ html[data-map-ready="1"] #map {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  background: var(--color-primary);
+  background: var(--color-surface);
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-full);
   padding: 5px 14px;
   font-size: var(--text-xs);
   font-family: var(--font-body);
-  color: var(--color-text-inverse);
+  color: var(--color-primary);
   font-weight: 700;
   cursor: pointer;
   transition: all 0.18s;
@@ -1215,13 +1215,8 @@ html[data-map-ready="1"] #map {
   flex-shrink: 0;
 }
 #play-btn:hover {
-  background: var(--color-primary-hover);
-  color: var(--color-text-inverse);
-}
-#play-btn.playing {
   background: var(--color-primary);
   color: var(--color-text-inverse);
-  border-color: var(--color-primary-active);
 }
 #play-btn svg {
   flex-shrink: 0;
@@ -2225,11 +2220,11 @@ html[data-map-ready="1"] #map {
 }
 /* Pulse highlight when waiting for first interaction */
 @keyframes playPulse {
-  0%, 100% { outline: 2px solid transparent; outline-offset: 2px; }
-  50% { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  0%, 100% { background-color: var(--color-surface); }
+  50% { background-color: var(--color-primary-highlight); }
 }
 #play-btn.pulse {
-  animation: playPulse 1.2s ease-out infinite;
+  animation: playPulse 1.8s ease-in-out infinite;
 }
 
 /* Walking figure — no map click zones */
@@ -2956,7 +2951,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 }
 .mobile-tab-bar-play svg { flex-shrink: 0; display: block; }
 .mobile-tab-bar-play.pulse {
-  animation: playPulse 1.2s ease-out infinite;
+  animation: playPulse 1.8s ease-in-out infinite;
 }
 .mobile-tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -3224,6 +3219,46 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     margin-top: 10px;
     padding-top: 36px;
   }
+  /* Unfolded: the needle stays in the middle and a wider timeline slides under it
+     (see panMobileTimeline). Rows, ticks and bands share one width and one offset. */
+  html[data-mobile-timeline="expanded"] #needle-wrapper {
+    overflow-x: clip;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  html[data-mobile-timeline="expanded"] #timeline-species-track,
+  html[data-mobile-timeline="expanded"] #timeline-ticks-row,
+  html[data-mobile-timeline="expanded"] #skin-band,
+  html[data-mobile-timeline="expanded"] #events-band {
+    width: calc(100% * var(--tl-zoom, 1));
+    transform: translateX(var(--tl-pan, 0px));
+  }
+  html[data-mobile-timeline="expanded"] #timeline-species-track {
+    min-height: min(24dvh, 196px); /* constant, so the map does not resize while sliding */
+    max-height: min(24dvh, 196px);
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  html[data-mobile-timeline="expanded"] .species-lane { touch-action: pan-y; }
+  html[data-mobile-timeline="expanded"] .species-lane-label { font-size: 13px; }
+  html[data-mobile-timeline="expanded"] .tl-tick-text { font-size: 11px !important; max-width: none; }
+  html[data-mobile-timeline="expanded"] .timeline-ticks-row .is-minor { display: block; }
+  html[data-mobile-timeline="expanded"] #events-band { height: 34px !important; }
+  html[data-mobile-timeline="expanded"] #skin-band .timeline-band-label { display: none; }
+  html[data-mobile-timeline="expanded"] .event-marker { font-size: 24px; }
+  html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
+  html[data-mobile-timeline="expanded"] #needle-control-rail { display: none; }
+  /* The whole surface is draggable: the marker only has to point */
+  html[data-mobile-timeline="expanded"] .timeline-needle-handle {
+    width: 14px !important;
+    height: 12px !important;
+    top: 6px !important;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    pointer-events: none;
+  }
+  html[data-mobile-timeline="expanded"] #play-btn { min-width: 0; border-color: transparent; }
+  html[data-mobile-timeline="expanded"] .timeline-current-label { font-size: 14px; border-color: transparent; }
   /* Fold button sits in the title row, clear of the needle at recent dates */
   html[data-mobile-timeline="expanded"] #mobile-timeline-expand-btn {
     top: -46px;
@@ -5535,7 +5570,7 @@ function isMobileViewport() {
 /** Tighter species rows on small viewports — shorter track, more room for the map. */
 function getLaneMetrics() {
   return isMobileViewport()
-    ? { h: 8, gap: 1 }
+    ? (isMobileTimelineExpanded() ? { h: 13, gap: 3 } : { h: 8, gap: 1 })
     : { h: 10, gap: 1 };
 }
 
@@ -5566,6 +5601,7 @@ function getTimelineSpeciesTrackEl() {
 /** While dragging the needle, map pointer X → setTime on the log scale. */
 function onTimelineScrubPointerMove(e) {
   if (!_timelineScrubDragging) return;
+  if (isMobileViewport() && isMobileTimelineExpanded()) return; // the timeline slides instead
   var clientX = e.touches ? e.touches[0].clientX : e.clientX;
   var tr = getTimelineSpeciesTrackEl();
   if (!tr) return;
@@ -5625,6 +5661,7 @@ function layoutSpeciesLanesForCurrentTime() {
     const topPx = gap + getLaneTop(laneIdx, n, compactLm) - (isActive ? 1 : 0);
     lane.style.height = h + 'px';
     lane.style.top = topPx + 'px';
+    lane.dataset.row = n - 1 - laneIdx;
   });
   if (typeof scheduleMobileTimelineReserve === 'function') scheduleMobileTimelineReserve();
   if (typeof scheduleTimelineBandSync === 'function') scheduleTimelineBandSync();
@@ -7003,7 +7040,8 @@ function updatePlayButtonPosition() {
   const trackLeftRel = tr && tr.width > 0 ? (tr.left - wRect.left) : 0;
   const trackW = tr && tr.width > 0 ? tr.width : wRect.width;
   const trackMidX = trackLeftRel + trackW * 0.5;
-  const inLeftHalf = handleCx < trackMidX;
+  /* Centred needle (unfolded mobile timeline): Play stays on the left */
+  const inLeftHalf = handleCx < trackMidX && !(isMobileViewport() && isMobileTimelineExpanded());
   let leftPx;
   if (inLeftHalf) {
     leftPx = handleLeft + hRect.width + gap;
@@ -7126,8 +7164,64 @@ function updateTimelineValueLabelPosition() {
   }
 }
 
+/** Width of the unfolded mobile timeline, in screen widths. */
+const MOBILE_TIMELINE_ZOOM = 3.4;
+
+/**
+ * Unfolded mobile timeline: slide the rows so currentTime sits under the fixed,
+ * centred needle, keep the names of long bars on screen, and list only the rows
+ * that cross the visible window. Does nothing in the other layouts.
+ */
+function panMobileTimeline() {
+  const wrapper = document.getElementById('needle-wrapper');
+  if (!wrapper) return;
+  const lanes = document.querySelectorAll('#timeline-lanes .species-lane');
+  if (!isMobileViewport() || !isMobileTimelineExpanded()) {
+    if (!wrapper.style.getPropertyValue('--tl-pan')) return;
+    wrapper.style.removeProperty('--tl-pan');
+    wrapper.style.removeProperty('--tl-zoom');
+    lanes.forEach(function (lane) {
+      lane.style.visibility = '';
+      lane.querySelector('.species-lane-label').style.left = '';
+    });
+    return;
+  }
+  const viewW = wrapper.clientWidth;
+  const fullW = viewW * MOBILE_TIMELINE_ZOOM;
+  const pan = viewW / 2 - timeToLinear(currentTime) * fullW;
+  wrapper.style.setProperty('--tl-zoom', MOBILE_TIMELINE_ZOOM);
+  wrapper.style.setProperty('--tl-pan', pan.toFixed(1) + 'px');
+
+  const lm = getLaneMetrics();
+  const rowH = lm.h + lm.gap;
+  const rows = [];
+  lanes.forEach(function (lane) {
+    const x = parseFloat(lane.style.left) / 100 * fullW + pan;
+    const w = parseFloat(lane.style.width) / 100 * fullW;
+    const label = lane.querySelector('.species-lane-label');
+    const labelW = label.offsetWidth;
+    label.style.left = Math.min(Math.max(4, w - labelW - 4), Math.max(4, 6 - x)) + 'px';
+    const shown = x < viewW && x + Math.max(w, labelW + 4) > 0;
+    lane.style.visibility = shown ? '' : 'hidden';
+    if (shown) rows.push(lane);
+  });
+  /* Oldest on top, as in the folded order; hidden rows leave no gap */
+  rows.sort(function (a, b) { return parseFloat(a.dataset.row) - parseFloat(b.dataset.row); });
+  let first = -1, last = -1;
+  rows.forEach(function (lane, k) {
+    const active = lane.classList.contains('active');
+    lane.style.top = lm.gap + k * rowH - (active ? 1 : 0) + 'px';
+    if (active) { if (first < 0) first = k; last = k; }
+  });
+  const track = document.getElementById('timeline-species-track');
+  if (!track) return;
+  track.style.height = lm.gap + rows.length * rowH + 'px';
+  if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
+}
+
 /** Move the vertical needle, play button and time label to currentTime. */
 function updateNeedlePosition() {
+  panMobileTimeline();
   const fullNeedle = document.getElementById('timeline-full-needle');
   if (!fullNeedle) return;
   const xpct = timeToLinear(currentTime) * 100;
@@ -14607,13 +14701,61 @@ window.addEventListener('load', initDataViewer);
     setTime(linearToTime(x));
   }
 
+  // Unfolded mobile timeline: the finger drags the timeline, with a short glide on release.
+  var pan = null, glide = 0, pendingDx = 0;
+  function slides() { return isMobileViewport() && isMobileTimelineExpanded(); }
+  function panBy(dx) {
+    var w = document.getElementById('timeline-species-track').offsetWidth;
+    if (w > 8) setTime(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) - dx / w))));
+  }
+  /* Several touch moves can arrive in one frame: redraw the map once for all of them */
+  function queuePan(dx) {
+    if (!pendingDx) requestAnimationFrame(function() { var d = pendingDx; pendingDx = 0; panBy(d); });
+    pendingDx += dx;
+  }
+  function startGlide(v) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var last = performance.now();
+    (function step(now) {
+      var dt = Math.min(40, now - last);
+      last = now;
+      if (dt > 0) { panBy(v * dt); v *= Math.pow(0.995, dt); }
+      glide = Math.abs(v) > 0.03 ? requestAnimationFrame(step) : 0;
+    })(last);
+  }
+
   wrapper.addEventListener('touchstart', function(e) {
+    cancelAnimationFrame(glide);
     if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
+    if (slides()) {
+      pan = { x: fromEvent(e), v: 0, at: e.timeStamp, moved: false };
+      return;
+    }
     dragging = true;
     applyX(fromEvent(e));
   }, { passive: true });
-  wrapper.addEventListener('touchmove',  function(e) { if (!dragging) return; e.preventDefault(); applyX(fromEvent(e)); }, { passive: false });
-  wrapper.addEventListener('touchend',   function()  { dragging = false; }, { passive: true });
+  wrapper.addEventListener('touchmove', function(e) {
+    if (pan) {
+      var x = fromEvent(e), now = e.timeStamp;
+      if (!pan.moved && Math.abs(x - pan.x) < 6) return;
+      if (!pan.moved) { pan.moved = true; stopPlay(); }
+      if (e.cancelable) e.preventDefault();
+      pan.v = (x - pan.x) / Math.max(8, now - pan.at);
+      queuePan(x - pan.x);
+      pan.x = x;
+      pan.at = now;
+      return;
+    }
+    if (!dragging) return;
+    e.preventDefault();
+    applyX(fromEvent(e));
+  }, { passive: false });
+  wrapper.addEventListener('touchend', function(e) {
+    if (pan && pan.moved && e.timeStamp - pan.at < 100) startGlide(pan.v);
+    pan = null;
+    dragging = false;
+  }, { passive: true });
+  wrapper.addEventListener('touchcancel', function() { pan = null; dragging = false; }, { passive: true });
 
   // Click on bands (not on the handle) jumps to that time — ignore Play (inside this wrapper)
   wrapper.addEventListener('click', function(e) {

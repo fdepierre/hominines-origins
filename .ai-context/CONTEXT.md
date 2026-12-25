@@ -221,5 +221,6 @@ Source code: `https://github.com/fdepierre/hominines-origins`
 - Cool, high-contrast interface palette (dark and light); warm tones are reserved for the data (skin, species, fire, bone).
 - Fonts: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for the JSON view (Google Fonts CDN).
 - Atlas look: square corners, no shadows or glow, sentence-case labels, one drawn pictogram per milestone (`EVENT_PICTOGRAMS`, by event id; `GLYPH_PICTOGRAMS` is the fallback for new events) instead of emoji.
+- Mobile, unfolded timeline: the needle is fixed in the centre and a wider timeline slides under it (`panMobileTimeline`); only rows crossing the window are listed.
 - Map: MapLibre GL JS with neutral vector styling and app-managed labels.
 - No frontend build tool and no SPA framework; optional **`npm`** only for the test runner.
