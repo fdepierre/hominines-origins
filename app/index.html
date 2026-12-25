@@ -89,8 +89,8 @@
 <!-- Google Fonts: non-blocking so shell + timeline can render with fallbacks first -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400..700&family=Atkinson+Hyperlegible+Mono:wght@400;700&display=swap" rel="stylesheet"></noscript>
 
 <style>
 /*
@@ -121,15 +121,15 @@
   --space-8:  2rem;
   --space-10: 2.5rem;
 
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-full: 9999px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-full: 0;
   --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  --font-body: 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono', monospace; /* JSON source view only */
 
   /* Largeur colonne « Peau » / « Jalons » (piste = flex 1) */
   --timeline-band-label-w: 76px;
@@ -137,28 +137,28 @@
 
 /* Palette inspirée de l'archéologie : terre, os, obsidienne */
 :root, [data-theme="dark"] {
-  --color-bg:             #141210;
-  --color-surface:        #1e1b16;
-  --color-surface-2:      #26221c;
-  --color-surface-offset: #2e2920;
-  --color-divider:        #3a3228;
-  --color-border:         #4a4038;
-  --color-text:           #ede5d4;
-  --color-text-muted:     #a89880;
-  --color-text-faint:     #8a7a68;
-  --color-text-inverse:   #141210;
+  --color-bg:             #0b151c;
+  --color-surface:        #12212b;
+  --color-surface-2:      #1b2e3a;
+  --color-surface-offset: #223946;
+  --color-divider:        #33505f;
+  --color-border:         #6d8c9d;
+  --color-text:           #f5fafc;
+  --color-text-muted:     #c8d7df;
+  --color-text-faint:     #adc1cc;
+  --color-text-inverse:   #0b151c;
 
-  /* Amber / ocre = accent principal */
-  --color-primary:        #d4820a;
-  --color-primary-hover:  #f09a1a;
-  --color-primary-active: #ffb030;
-  --color-primary-highlight: #3a2a0a;
+  /* Interface = cool tones. Warm tones are kept for the data itself (skin,
+     species, fire, bone), so brown figures never sit on a brown ground. */
+  --color-primary:        #74d6f5;
+  --color-primary-hover:  #a0e5fb;
+  --color-primary-active: #c8f1ff;
+  --color-primary-highlight: #16404f;
 
-  /* Vert ancien */
-  --color-success:        #5e8c4a;
-  --color-blue:           #4a7a9b;
-  --color-purple:         #7a5e9b;
-  --color-error:          #a84040;
+  --color-success:        #6fcf8a;
+  --color-blue:           #7ab8f5;
+  --color-purple:         #c3a5f2;
+  --color-error:          #ff8a80;
 
   /* Certainty tri-icon: four hues far apart (not orange+red).
      Light and dark share the same hue family so the key stays stable. */
@@ -168,33 +168,42 @@
   --certainty-speculative:        #E056FD;
   --certainty-unknown:          #78716a;
 
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.5);
-  --shadow-lg: 0 12px 40px rgba(0,0,0,0.6);
+  --map-water:     #0b1a26;
+  --figure-bg:     #3a5362;
+  --figure-edge:   rgba(255, 255, 255, 0.9);
+  --tooltip-bg:    #2b4555;
+  --tooltip-border:#a9c3d0;
+  --tip-title-min: 0.82;  /* oklch lightness floor / ceiling of coloured titles */
+  --tip-title-max: 1;
+  --lane-ink:      #ffffff;
+  --lane-halo:     #04090d;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 }
 
 [data-theme="light"] {
-  --color-bg:             #f0ebe0;
-  --color-surface:        #faf6ee;
-  --color-surface-2:      #fff;
-  --color-surface-offset: #e6dfd0;
-  --color-divider:        #c8bfa8;
-  --color-border:         #b0a488;
-  --color-text:           #1a1208;
-  --color-text-muted:     #3e3020;
-  --color-text-faint:     #5e5040;
-  --color-text-inverse:   #f0ebe0;
+  --color-bg:             #dfe8ed;
+  --color-surface:        #ffffff;
+  --color-surface-2:      #f3f7f9;
+  --color-surface-offset: #e6eef2;
+  --color-divider:        #c3d0d8;
+  --color-border:         #71879a;
+  --color-text:           #0a1720;
+  --color-text-muted:     #2f4350;
+  --color-text-faint:     #465b68;
+  --color-text-inverse:   #ffffff;
 
-  /* Primary darker for WCAG AA on light bg */
-  --color-primary:        #8a4f00;
-  --color-primary-hover:  #6a3800;
-  --color-primary-active: #4e2a00;
-  --color-primary-highlight: #eed8a0;
+  --color-primary:        #005f7d;
+  --color-primary-hover:  #00485f;
+  --color-primary-active: #003344;
+  --color-primary-highlight: #cdeaf4;
 
-  --color-success:        #3a6020;
-  --color-blue:           #1a4e7a;
-  --color-purple:         #4a2e7a;
-  --color-error:          #7a1a1a;
+  --color-success:        #1d6b3a;
+  --color-blue:           #175a96;
+  --color-purple:         #5b3a9a;
+  --color-error:          #a81d1d;
 
   --certainty-strong-consensus:   #0B7A45;
   --certainty-moderate-consensus: #185ABC;
@@ -202,9 +211,19 @@
   --certainty-speculative:        #9D00C8;
   --certainty-unknown:          #78716a;
 
-  --shadow-sm: 0 1px 4px rgba(0,0,0,0.18);
-  --shadow-md: 0 4px 16px rgba(0,0,0,0.2);
-  --shadow-lg: 0 12px 40px rgba(0,0,0,0.24);
+  --map-water:     #bcd7e4;
+  --figure-bg:     #dbe6ec;
+  --figure-edge:   transparent;
+  --tooltip-bg:    #ffffff;
+  --tooltip-border:#2f4350;
+  --tip-title-min: 0;
+  --tip-title-max: 0.46;
+  --lane-ink:      #0a1720;
+  --lane-halo:     #ffffff;
+
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 }
 
 /* ===== BASE ===== */
@@ -260,11 +279,10 @@ a { color: var(--color-primary); }
   letter-spacing: -0.02em;
   line-height: 1;
 }
-.logo-text span { color: var(--color-primary); }
 .logo-sub {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
 .logo-warning {
   display: inline-flex;
@@ -272,7 +290,7 @@ a { color: var(--color-primary); }
   gap: 5px;
   margin-top: 3px;
   font-size: 9px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--color-primary);
   opacity: 0.75;
   letter-spacing: 0.03em;
@@ -457,7 +475,7 @@ a { color: var(--color-primary); }
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
-  border-radius: 2px;
+  border-radius: 0;
   flex-shrink: 0;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.28);
 }
@@ -556,8 +574,6 @@ a { color: var(--color-primary); }
 .certainty-tri-row-level {
   margin: 0 0 0.35em;
   font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-text-faint);
 }
 .certainty-tri-row-gloss {
@@ -593,7 +609,7 @@ a { color: var(--color-primary); }
   width: 100%;
   height: 100%;
   z-index: 1;
-  background: #0e1220;
+  background: var(--map-water);
   opacity: 0;
   filter: blur(24px) saturate(0.35) brightness(0.25);
   transform: scale(1.05);
@@ -605,24 +621,22 @@ html[data-map-ready="1"] #map {
   transform: none;
 }
 
-.maplibregl-map { font-family: var(--font-body); background: #0e1220; }
+.maplibregl-map { font-family: var(--font-body); background: var(--map-water); }
 
 /* ===== SHARED TOOLTIP TOKEN =====
    Tous les tooltips (CSS ::after, .map-tooltip, #band-tooltip) utilisent les
    mêmes variables pour garantir un rendu homogène dans les deux thèmes. */
 :root {
-  --tooltip-bg:     var(--color-surface);
-  --tooltip-border: var(--color-border);
   --tooltip-color:  var(--color-text);
   --tooltip-radius: var(--radius-md);
-  --tooltip-shadow: var(--shadow-md);
+  --tooltip-shadow: var(--shadow-lg);
   --tooltip-font:   var(--font-body);
-  --tooltip-size:   13px;
-  --tooltip-pad:    8px 13px;
-  --tooltip-lh:     1.55;
+  --tooltip-size:   14px;
+  --tooltip-pad:    12px 14px;
+  --tooltip-lh:     1.45;
 }
 .country-label-marker {
-  color: rgba(237, 229, 212, 0.72);
+  color: #dfe9ee;
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
@@ -634,12 +648,12 @@ html[data-map-ready="1"] #map {
   pointer-events: none;
 }
 [data-theme="light"] .country-label-marker {
-  color: rgba(26, 18, 8, 0.68);
+  color: #2f4350;
   text-shadow: 0 1px 2px rgba(255,255,255,0.85);
 }
 .continent-label-marker {
-  color: rgba(237, 229, 212, 0.78);
-  font-family: var(--font-display);
+  color: #ffffff;
+  font-family: var(--font-body);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -651,9 +665,60 @@ html[data-map-ready="1"] #map {
   pointer-events: none;
 }
 [data-theme="light"] .continent-label-marker {
-  color: rgba(26, 18, 8, 0.54);
+  color: #2f4350;
   text-shadow: 0 1px 3px rgba(255,255,255,0.9);
 }
+
+.maplibregl-map .maplibregl-ctrl-group { border-radius: 0; box-shadow: none; border: 1px solid var(--color-border); }
+.maplibregl-map .maplibregl-ctrl-group button { border-radius: 0; }
+/* Dark theme: zoom buttons follow the panel colours instead of MapLibre white */
+[data-theme="dark"] .maplibregl-ctrl-group {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+[data-theme="dark"] .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-border);
+}
+[data-theme="dark"] .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+/* Dark theme: thin light outline so dark figures stand out from the card and the map */
+[data-theme="dark"] .human-figure-container .human-figure-svg,
+[data-theme="dark"] .welcome-landmark-icon--figure .human-figure-svg,
+[data-theme="dark"] .maplibre-walking-figure-body svg,
+[data-theme="dark"] .event-marker svg:not(.event-picto),
+[data-theme="dark"] .events-peek-item svg:not(.event-picto),
+[data-theme="dark"] .maplibre-event-marker svg:not(.event-picto) {
+  filter: drop-shadow(0 0 0.6px var(--figure-edge)) drop-shadow(0 0 0.6px var(--figure-edge)) !important;
+}
+
+/* Single-colour glyphs and arrows (tools, map, routes): lifted for the dark ground */
+.event-marker,
+.event-glyph,
+.maplibre-event-marker,
+.tip-picto { color: var(--glyph-color, var(--color-text)); }
+@supports (color: oklch(from red l c h)) {
+  .event-marker,
+  .event-glyph,
+  .maplibre-event-marker,
+  .tip-picto { color: oklch(from var(--glyph-color, var(--color-text)) clamp(var(--tip-title-min), l, 0.52) c h); }
+  [data-theme="dark"] .event-marker,
+  [data-theme="dark"] .event-glyph,
+  [data-theme="dark"] .maplibre-event-marker,
+  [data-theme="dark"] .tip-picto { color: oklch(from var(--glyph-color, var(--color-text)) max(l, 0.8) c h); }
+}
+[data-theme="dark"] .maplibre-migration-cue-arrow path { stroke: #ffffff; stroke-width: 0.9; }
+
+/* Drawn pictograms for milestones (see EVENT_PICTOGRAMS) */
+.event-picto { display: block; width: 1.15em; height: 1.15em; }
+.tip-picto { float: right; margin: 0 0 var(--space-2) var(--space-3); font-size: 60px; line-height: 1; }
+.map-event-popup .tip-picto { font-size: 42px; }
+/* A thin edge in the background colour keeps neighbouring drawings apart */
+.event-marker .event-picto,
+.maplibre-event-marker .event-picto {
+  filter: drop-shadow(1px 0 0 var(--color-surface)) drop-shadow(-1px 0 0 var(--color-surface)) drop-shadow(0 1px 0 var(--color-surface)) drop-shadow(0 -1px 0 var(--color-surface));
+}
+.certainty-badge .event-picto { display: inline-block; vertical-align: -0.2em; }
 
 /* Custom markers */
 .hominine-marker {
@@ -719,17 +784,17 @@ html[data-map-ready="1"] #map {
 .pigmentation-title,
 .section-title {
   font-size: inherit;
-  font-family: var(--font-mono);
-  /* Space Mono ships 400/700 only — 600 was synthesizing Bold and filling counters. */
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--color-text);
 }
 
 .period-label {
   color: var(--color-primary);
   margin-bottom: var(--space-1);
+  font-size: 14px;
 }
 
 .species-name {
@@ -748,7 +813,7 @@ html[data-map-ready="1"] #map {
    panel. Hue is kept, and colours that are already light enough do not change. */
 @supports (color: oklch(from red l c h)) {
   [data-theme="dark"] .species-name {
-    color: oklch(from var(--species-color, var(--color-text)) max(l, 0.64) c h);
+    color: oklch(from var(--species-color, var(--color-text)) max(l, 0.74) c h);
   }
 }
 .species-name-common {
@@ -764,38 +829,38 @@ html[data-map-ready="1"] #map {
 /* Pigmentation showcase */
 .pigmentation-section {
   padding: var(--space-3) var(--space-6);
-  border-bottom: 1px solid var(--color-divider);
   scroll-margin-bottom: var(--space-6);
 }
 .pigmentation-title {
-  color: var(--color-text-muted);
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
 }
 
 .pigmentation-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: var(--space-2);
+  row-gap: var(--space-3);
   margin-bottom: var(--space-4);
 }
-
+/* One trait per row: swatch, then its name above its description */
 .pig-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
   align-items: center;
-  gap: 4px;
 }
+.pig-card > :first-child { grid-row: 1 / span 2; }
+.pig-card--spectrum { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+.pig-card--spectrum > :first-child { grid-row: 2; }
 .pig-label {
-  font-size: inherit;
-  font-weight: 500;
+  align-self: end;
+  font-weight: 700;
   color: var(--color-text);
-  text-align: center;
   line-height: 1.3;
 }
+/* Eye and hair/skin samples stay round: the eye swatch draws an iris */
 .pig-swatch {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
   border: 2px solid var(--color-border);
   position: relative;
   flex-shrink: 0;
@@ -829,11 +894,9 @@ html[data-map-ready="1"] #map {
   opacity: 0.65;
 }
 .pig-desc {
-  font-size: inherit;
+  align-self: start;
   color: var(--color-text-muted);
-  text-align: center;
-  font-weight: 400;
-  line-height: inherit;
+  line-height: 1.35;
 }
 
 /* Certainty badge */
@@ -841,17 +904,17 @@ html[data-map-ready="1"] #map {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.35;
-  font-weight: 400;
+  font-weight: 500;
   padding: 2px var(--space-2);
   border-radius: var(--radius-full);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
 }
-.certainty-badge.dna-direct { background: rgba(94,140,74,0.18); color: #72c050; border: 1px solid rgba(94,140,74,0.5); }
-.certainty-badge.genetic { background: rgba(74,122,155,0.18); color: #5aaada; border: 1px solid rgba(74,122,155,0.5); }
-.certainty-badge.inference { background: rgba(212,130,10,0.18); color: var(--color-primary); border: 1px solid rgba(212,130,10,0.5); }
-.certainty-badge.debate { background: rgba(168,64,64,0.18); color: #d06060; border: 1px solid rgba(168,64,64,0.5); }
+.certainty-badge.dna-direct { background: rgba(94,140,74,0.18); color: #9be07c; border: 1px solid rgba(94,140,74,0.5); }
+.certainty-badge.genetic { background: rgba(74,122,155,0.18); color: #9ad4f7; border: 1px solid rgba(74,122,155,0.5); }
+.certainty-badge.inference { background: rgba(212,130,10,0.18); color: #ffc46b; border: 1px solid rgba(212,130,10,0.5); }
+.certainty-badge.debate { background: rgba(168,64,64,0.18); color: #ffaaa3; border: 1px solid rgba(168,64,64,0.5); }
 /* Light mode overrides for better contrast */
 [data-theme="light"] .certainty-badge.dna-direct { color: #2a6018; background: rgba(94,140,74,0.2); }
 [data-theme="light"] .certainty-badge.genetic { color: #0e3e6a; background: rgba(74,122,155,0.2); }
@@ -888,41 +951,25 @@ html[data-map-ready="1"] #map {
 /* Tools & technology */
 .tools-section {
   padding: var(--space-5) var(--space-6);
-  border-bottom: 1px solid var(--color-divider);
 }
 .tools-section .section-title,
 .debate-section .section-title {
-  font-size: 10px;
-  letter-spacing: 0.06em;
   margin-bottom: var(--space-2);
 }
 .tool-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  background: var(--color-surface-offset);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  padding: 2px var(--space-2);
-  font-size: 11px;
-  line-height: 1.35;
-  margin: var(--space-1);
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
 }
 
 /* Debate section */
 .debate-section {
   padding: var(--space-4) var(--space-6);
-  border-bottom: 1px solid var(--color-divider);
 }
 .debate-item {
-  background: rgba(168,64,64,0.08);
-  border-left: 3px solid #a84040;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  padding: var(--space-2) var(--space-3);
-  margin-top: var(--space-2);
-  font-size: 11px;
-  color: var(--color-text-muted);
-  line-height: 1.4;
+  font-size: 14px;
+  color: var(--color-text);
+  line-height: 1.45;
 }
 
 /* Empty state */
@@ -950,7 +997,7 @@ html[data-map-ready="1"] #map {
 }
 
 .timeline-current-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-size: 12px;
   color: var(--color-primary);
   font-weight: 600;
@@ -1006,9 +1053,8 @@ html[data-map-ready="1"] #map {
 .species-lane {
   position: absolute;
   height: 10px;
-  border-radius: 4px;
+  border-radius: 0;
   cursor: pointer;
-  opacity: 0.85;
   transition: height 0.1s ease-out, top 0.1s ease-out, opacity 0.15s, filter 0.15s, box-shadow 0.1s ease-out;
   touch-action: manipulation;
   overflow: hidden;
@@ -1016,10 +1062,10 @@ html[data-map-ready="1"] #map {
 .species-lane:hover, .species-lane.active {
   opacity: 1;
   filter: brightness(1.3);
-  z-index: 5;
+  z-index: 1; /* below the names (z 2) of the neighbouring rows */
 }
 .species-lane.active {
-  z-index: 6;
+  z-index: 1;
   box-shadow: 0 1px 4px rgba(0,0,0,0.35);
 }
 /* Fur hatching across the full species bar (light skin under body hair) */
@@ -1049,10 +1095,10 @@ html[data-map-ready="1"] #map {
   position: absolute;
   z-index: 2;
   white-space: nowrap;
-  font-size: 10px;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: #faf6ee;
+  font-size: 12px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--lane-ink);
   text-shadow:
     0 0 2px rgba(0,0,0,0.9),
     0 1px 2px rgba(0,0,0,0.95),
@@ -1068,7 +1114,8 @@ html[data-map-ready="1"] #map {
   transition: font-size 0.1s ease-out;
 }
 .species-lane.active .species-lane-label {
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 700;
   max-width: calc(100% - 6px);
   letter-spacing: 0.02em;
   color: #fff;
@@ -1076,6 +1123,33 @@ html[data-map-ready="1"] #map {
     0 0 2px #000,
     0 1px 3px rgba(0,0,0,0.95),
     0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Veil the bar of species absent at the current date, not its name.
+   Names may run past a short bar instead of being cut (one row per species). */
+.species-lane {
+  overflow: visible;
+}
+.species-lane:not(.active)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--color-surface);
+  opacity: 0.45;
+}
+.species-lane-label,
+.species-lane.active .species-lane-label {
+  color: var(--lane-ink);
+  max-width: none;
+  overflow: visible;
+  text-shadow:
+    0 0 2px var(--lane-halo),
+    0 0 2px var(--lane-halo),
+    0 0 3px var(--lane-halo),
+    0 0 4px var(--lane-halo);
 }
 
 /* === NEEDLE wrapper — spans ALL rows of the footer === */
@@ -1101,34 +1175,18 @@ html[data-map-ready="1"] #map {
   transform: translateX(-50%);
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
   background: var(--color-primary);
-  border: 3px solid var(--color-bg);
-  box-shadow: 0 0 0 2px var(--color-primary), 0 2px 8px rgba(0,0,0,0.5);
+  border: 0;
   cursor: grab;
   pointer-events: all;
   z-index: 40;
   touch-action: none;
-  transition: box-shadow 0.15s;
 }
 .timeline-needle-handle:active { cursor: grabbing; }
 .timeline-needle-handle:hover {
-  box-shadow: 0 0 0 4px var(--color-primary), 0 0 16px rgba(212,130,10,0.5);
+  background: var(--color-primary-hover);
 }
-/* Glow line effect */
-.timeline-full-needle::after {
-  content: '';
-  position: absolute;
-  top: 0; left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 100%;
-  background: var(--color-primary);
-  filter: blur(4px);
-  opacity: 0.3;
-  pointer-events: none;
-}
-
 /* Old needle (keep for compat) */
 .timeline-needle {
   display: none;
@@ -1143,26 +1201,23 @@ html[data-map-ready="1"] #map {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  background: var(--color-primary-highlight);
+  background: var(--color-surface);
   border: 1.5px solid var(--color-primary);
   border-radius: var(--radius-full);
   padding: 5px 14px;
   font-size: var(--text-xs);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--color-primary);
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s;
+  /* Not "all": the date label is placed from the button's position, so that must not animate */
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
   white-space: nowrap;
   flex-shrink: 0;
 }
 #play-btn:hover {
   background: var(--color-primary);
   color: var(--color-text-inverse);
-}
-#play-btn.playing {
-  background: var(--color-primary);
-  color: var(--color-text-inverse);
-  border-color: var(--color-primary-active);
 }
 #play-btn svg {
   flex-shrink: 0;
@@ -1176,7 +1231,7 @@ html[data-map-ready="1"] #map {
   border-radius: var(--radius-sm);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   padding: 3px 6px;
   cursor: pointer;
 }
@@ -1211,12 +1266,14 @@ html[data-map-ready="1"] #map {
   width: 2px;
   height: 10px;
   background: var(--color-border);
-  border-radius: 1px;
+  border-radius: 0;
 }
 .tl-tick-text {
+  position: relative;
+  left: var(--tick-dx, 0); /* keeps close neighbours and the last label readable */
   font-size: 12px;
-  font-family: var(--font-mono);
-  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  color: var(--color-text);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1231,11 +1288,9 @@ html[data-map-ready="1"] #map {
   align-items: center;
 }
 .timeline-band-label {
-  font-size: 10px;
-  font-family: var(--font-mono);
+  font-size: 12px;
+  font-family: var(--font-body);
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   width: var(--timeline-band-label-w);
   flex-shrink: 0;
   padding-right: 6px;
@@ -1253,7 +1308,8 @@ html[data-map-ready="1"] #map {
   top: 50%;
   transform: translateY(-50%);
   height: 11px;
-  border-radius: 2px;
+  border-radius: 0;
+  box-shadow: 0 0 0 1px var(--color-border);
   cursor: pointer;
 }
 
@@ -1274,12 +1330,11 @@ html[data-map-ready="1"] #map {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 19px;
+  font-size: 23px;
   line-height: 1;
   cursor: pointer;
   z-index: 5;
   transition: filter 0.15s;
-  filter: drop-shadow(0 1px 3px rgba(0,0,0,0.65));
 }
 
 /* Desktop local peek — unpacks nearby jalons without a per-icon zoom */
@@ -1299,7 +1354,7 @@ html[data-map-ready="1"] #map {
   width: 100%;
   height: 100%;
   background: var(--tooltip-bg);
-  border: 1px solid var(--tooltip-border);
+  border: 2px solid var(--tooltip-border);
   border-radius: var(--tooltip-radius);
   box-shadow: var(--tooltip-shadow);
   overflow: visible;
@@ -1320,8 +1375,8 @@ html[data-map-ready="1"] #map {
   bottom: 6px;
   width: 40px;
   transform: translateX(-50%);
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
   pointer-events: none;
   transition: left 0.12s ease;
 }
@@ -1330,12 +1385,9 @@ html[data-map-ready="1"] #map {
   position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
-  font-size: 24px;
-  line-height: 1;
   cursor: pointer;
   pointer-events: auto;
   z-index: 1;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
   background: none;
   border: 0;
   padding: 0;
@@ -1344,15 +1396,17 @@ html[data-map-ready="1"] #map {
   appearance: none;
   -webkit-appearance: none;
   font: inherit;
+  font-size: 30px;
+  line-height: 1;
 }
-.events-peek-item svg { width: 22px; height: 31px; display: block; }
+.events-peek-item svg:not(.event-picto) { width: 22px; height: 31px; display: block; }
 .events-peek-item.is-pinned { z-index: 2; }
 .events-peek-pin {
   position: absolute;
   inset: -8px;
-  border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--color-primary) 42%, transparent);
-  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  border-radius: 0;
+  border: 2px solid var(--color-primary);
+  background: none;
   pointer-events: none;
 }
 .events-peek-caret {
@@ -1394,14 +1448,23 @@ html[data-map-ready="1"] #map {
 }
 .event-map-marker-inner.event-map-marker-pulse {
   animation: eventMapMarkerPulse 1.1s ease-in-out 2;
-  filter: drop-shadow(0 0 10px rgba(212, 130, 10, 0.95)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)) !important;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-primary) 95%, transparent)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)) !important;
 }
 .maplibre-event-marker.event-map-marker-pulse {
-  filter: drop-shadow(0 0 10px rgba(212, 130, 10, 0.95)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)) !important;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-primary) 95%, transparent)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.85)) !important;
 }
 .maplibre-event-marker.event-map-marker-pulse .maplibre-event-marker-inner {
   animation: eventMapMarkerPulse 0.8s ease-in-out 3;
 }
+
+/* Shared content of hover cards (timeline and map) */
+.tip-title { display: block; font-size: 1.1em; line-height: 1.25; color: var(--tip-color, var(--tooltip-color)); }
+@supports (color: oklch(from red l c h)) {
+  .tip-title { color: oklch(from var(--tip-color, var(--tooltip-color)) clamp(var(--tip-title-min), l, var(--tip-title-max)) c h); }
+}
+.tip-sub { display: block; margin-bottom: 6px; color: var(--color-text-muted); font-size: 0.93em; }
+.tip-meta { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 0.93em; }
+.tip-meta + .tip-meta { margin-top: 4px; padding-top: 0; border-top: 0; }
 
 /* Shared JS-driven tooltip for events band */
 #band-tooltip {
@@ -1409,7 +1472,7 @@ html[data-map-ready="1"] #map {
   position: fixed;
   z-index: 9999;
   background: var(--tooltip-bg);
-  border: 1px solid var(--tooltip-border);
+  border: 2px solid var(--tooltip-border);
   border-radius: var(--tooltip-radius);
   padding: var(--tooltip-pad);
   font-size: var(--tooltip-size);
@@ -1418,7 +1481,7 @@ html[data-map-ready="1"] #map {
   color: var(--tooltip-color);
   box-shadow: var(--tooltip-shadow);
   pointer-events: none;
-  max-width: 260px;
+  max-width: 360px;
   min-width: 140px;
   white-space: normal;
   word-wrap: break-word;
@@ -1457,12 +1520,12 @@ html[data-map-ready="1"] #map {
 #band-tooltip.band-tooltip--skin,
 #band-tooltip.band-tooltip--species {
   min-width: 0;
-  max-width: min(240px, 90vw);
+  max-width: min(300px, 90vw);
   max-height: min(48vh, 380px);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   pointer-events: auto;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
   text-align: left;
 }
@@ -1480,10 +1543,8 @@ html[data-map-ready="1"] #map {
 }
 .map-legend-title {
   font-size: var(--text-xs);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   margin-bottom: var(--space-2);
 }
 .map-legend-item {
@@ -1504,7 +1565,7 @@ html[data-map-ready="1"] #map {
 .map-tooltip {
   position: absolute;
   background: var(--tooltip-bg);
-  border: 1px solid var(--tooltip-border);
+  border: 2px solid var(--tooltip-border);
   border-radius: var(--tooltip-radius);
   padding: var(--tooltip-pad);
   z-index: 1000;
@@ -1616,7 +1677,6 @@ html[data-map-ready="1"] #map {
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
-#burger-app-title span { color: var(--color-primary); }
 #burger-close {
   width: 32px; height: 32px;
   border-radius: var(--radius-sm);
@@ -1638,11 +1698,9 @@ html[data-map-ready="1"] #map {
 
 .burger-section-title {
   font-size: inherit;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: 600;
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   line-height: 1.4;
   margin: 0 0 var(--space-2);
 }
@@ -1689,10 +1747,8 @@ html[data-map-ready="1"] #map {
 .burger-critics {
   margin: 0 0 var(--space-2);
   font-size: 11px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-primary);
   line-height: 1.4;
 }
@@ -1727,7 +1783,7 @@ html[data-map-ready="1"] #map {
 .burger-footer a,
 .burger-footer-note {
   font-size: inherit;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--color-text-muted);
   line-height: inherit;
 }
@@ -1856,15 +1912,15 @@ html[data-map-ready="1"] #map {
   flex-shrink: 0;
 }
 #tl-app-name em {
-  color: var(--color-primary);
   font-style: normal;
+  color: inherit;
 }
 #tl-app-desc {
   flex: 1;
   min-width: 0;
   font-size: 11px;
   color: var(--color-text-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1872,9 +1928,6 @@ html[data-map-ready="1"] #map {
 }
 .species-lane--group:not(.active) {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
-}
-.species-lane--group-subtle:not(.active) {
-  opacity: 0.5 !important;
 }
 
 /* #needle-wrapper: margin-top pushes *all* layers (needle/Play abs. included); padding-top only affects in-flow rows */
@@ -1889,7 +1942,7 @@ html[data-map-ready="1"] #map {
   #tl-title-strip.timeline-header {
     padding: 6px 0;
   }
-  #needle-wrapper { margin-top: 8px; padding-top: 6px; }
+  #needle-wrapper { margin-top: 8px; padding-top: 24px; }
   .timeline-needle-handle { top: -6px; }
 }
 
@@ -1914,7 +1967,7 @@ html[data-map-ready="1"] #map {
   transition: left 0.08s linear, top 0.08s linear;
   background: var(--color-surface);
   padding: 2px 6px;
-  border-radius: 2px;
+  border-radius: 0;
   border: 1px solid var(--color-border);
   z-index: 24;
   line-height: 1.2;
@@ -1926,7 +1979,7 @@ html[data-map-ready="1"] #map {
   width: 0;
   right: auto;
   height: 2px;
-  border-radius: 99px;
+  border-radius: 0;
   pointer-events: none;
   z-index: 1;
   opacity: 0.5;
@@ -1991,7 +2044,7 @@ html[data-map-ready="1"] #map {
 
 .human-figure-one-species-label {
   font-size: inherit;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   color: var(--color-text);
   opacity: 0.55;
   text-align: center;
@@ -2019,10 +2072,8 @@ html[data-map-ready="1"] #map {
 .figure-bio-table th {
   width: 42%;
   padding-right: 0.7em;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   color: var(--color-text-muted);
   text-align: start;
 }
@@ -2050,14 +2101,13 @@ html[data-map-ready="1"] #map {
   white-space: nowrap;
   border: 0;
 }
-[data-theme="light"] .human-figure-container { background: #c8bfb0; }
 
 /* RTL: no bundled Arabic/Hebrew UI yet — enabling [dir="rtl"] would require a dedicated pass on map controls, timeline flex, and panel layout. */
 
 /* Scrollbar */
 #side-panel::-webkit-scrollbar { width: 4px; }
 #side-panel::-webkit-scrollbar-track { background: transparent; }
-#side-panel::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+#side-panel::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 0; }
 
 /* Layer toggles */
 .layer-toggle-group {
@@ -2075,7 +2125,7 @@ html[data-map-ready="1"] #map {
   border-radius: var(--radius-md);
   padding: var(--space-2) var(--space-3);
   font-size: var(--text-xs);
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -2116,7 +2166,6 @@ html[data-map-ready="1"] #map {
 
 /* Section title shared */
 .section-title {
-  color: var(--color-text-muted);
   margin-bottom: var(--space-3);
 }
 .panel-note,
@@ -2156,7 +2205,7 @@ html[data-map-ready="1"] #map {
   min-width: 58px;
   padding: 0 7px;
   border-radius: var(--radius-full);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
   display: flex;
@@ -2172,12 +2221,13 @@ html[data-map-ready="1"] #map {
 }
 /* Pulse highlight when waiting for first interaction */
 @keyframes playPulse {
-  0%   { box-shadow: 0 0 0 0 rgba(212,130,10,0.7); }
-  60%  { box-shadow: 0 0 0 10px rgba(212,130,10,0); }
-  100% { box-shadow: 0 0 0 0 rgba(212,130,10,0); }
+  0%, 100% { background-color: var(--color-surface); }
+  50% { background-color: var(--color-primary-highlight); }
 }
+@keyframes sheetHint { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-5px); } 90% { transform: translateY(1px); } }
+@keyframes playPulseIcon { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 #play-btn.pulse {
-  animation: playPulse 1.2s ease-out infinite;
+  animation: playPulse 1.8s ease-in-out infinite;
 }
 
 /* Walking figure — no map click zones */
@@ -2206,22 +2256,21 @@ html[data-map-ready="1"] #map {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(20,18,16,0.90);
+  background: rgba(11,21,28,0.92);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: var(--space-3) var(--space-5);
   font-size: var(--text-sm);
-  color: #ede5d4;
+  color: #ffffff;
   pointer-events: none;
   z-index: 600;
   white-space: nowrap;
-  backdrop-filter: blur(6px);
   transition: opacity 0.6s;
 }
 #welcome-hint.hidden { opacity: 0; }
 [data-theme="light"] #welcome-hint {
-  background: rgba(26,18,8,0.82);
-  color: #f0ebe0;
+  background: rgba(10,23,32,0.88);
+  color: #ffffff;
   border-color: rgba(0,0,0,0.3);
 }
 
@@ -2232,7 +2281,6 @@ html[data-map-ready="1"] #map {
   display: flex; align-items: flex-start; justify-content: center;
   padding: var(--space-4);
   overflow-y: auto;
-  backdrop-filter: blur(4px);
   transition: opacity 0.4s ease;
 }
 /* Center vertically when there's room */
@@ -2259,17 +2307,14 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   font-size: clamp(1.4rem, 6vw, 2.5rem); font-weight: 800;
   letter-spacing: -0.03em; color: var(--color-text);
 }
-.welcome-logo span { color: var(--color-primary); }
 .welcome-tagline {
   font-size: var(--text-sm); color: var(--color-text-muted);
-  font-style: italic; margin-top: -8px;
+  font-style: italic; margin-top: 0;
 }
 .welcome-critics {
   font-size: 11px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-primary);
   margin-top: var(--space-2);
   line-height: 1.4;
@@ -2288,22 +2333,20 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
 .welcome-landmark {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   gap: var(--space-2);
 }
 .welcome-landmark-icon {
   width: 100%;
   min-height: 88px;
   border-radius: var(--radius-lg);
-  background: var(--color-surface-offset);
-  border: 1px solid var(--color-divider);
-  color: var(--color-primary);
+  color: var(--color-text);
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 6px;
-  padding: 10px 6px;
+  padding: 0;
   box-sizing: border-box;
 }
 .welcome-landmark-icon svg { display: block; }
@@ -2311,15 +2354,13 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   width: 52px;
   height: auto;
   aspect-ratio: 120 / 172;
-  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.55));
 }
 .welcome-landmark-icon--cluster {
   flex-wrap: wrap;
 }
 .welcome-glyph {
-  font-size: 20px;
+  font-size: 28px;
   line-height: 1;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.45));
 }
 .welcome-landmark-label {
   font-size: var(--text-xs);
@@ -2338,7 +2379,7 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   font-size: var(--text-sm);
   color: var(--color-text-muted);
   line-height: 1.55;
-  text-align: center;
+  text-align: left;
   margin: 0;
 }
 .welcome-tips {
@@ -2391,8 +2432,8 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   #burger-btn.burger-pulse-once { animation: none; }
 }
 #welcome-start-btn {
-  align-self: stretch;
-  padding: var(--space-3) var(--space-4);
+  align-self: flex-start;
+  padding: var(--space-3) var(--space-6);
   background: var(--color-primary);
   color: var(--color-text-inverse);
   border: none; border-radius: var(--radius-md);
@@ -2525,7 +2566,7 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   z-index: 3;
   max-width: min(360px, calc(100vw - 24px));
   background: var(--tooltip-bg);
-  border: 1px solid var(--tooltip-border);
+  border: 2px solid var(--tooltip-border);
   border-radius: var(--tooltip-radius);
   padding: var(--tooltip-pad);
   font-size: var(--tooltip-size);
@@ -2589,7 +2630,7 @@ html.demo-active .species-lane.demo-lane-spotlight {
 html.demo-active .event-marker.demo-artifact-spotlight,
 html.demo-active .maplibre-event-marker.demo-artifact-spotlight,
 html.demo-active .maplibre-walking-figure.demo-figure-spotlight {
-  filter: drop-shadow(0 0 10px rgba(212, 130, 10, 0.95));
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-primary) 95%, transparent));
   z-index: 8;
 }
 html.demo-active #side-panel.demo-panel-spotlight {
@@ -2623,7 +2664,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 .btn-copy{display:inline-flex;align-items:center;gap:5px;padding:4px var(--space-3);font-size:var(--text-xs);border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-surface-offset);color:var(--color-text-muted);cursor:pointer;transition:all var(--transition-interactive);}
 .btn-copy:hover{border-color:var(--color-primary);color:var(--color-primary);}
 .data-viewer-tabs{display:flex;gap:var(--space-1);padding:var(--space-2) var(--space-5);border-bottom:1px solid var(--color-divider);flex-shrink:0;background:var(--color-surface);}
-.dv-tab{padding:var(--space-1) var(--space-4);border-radius:var(--radius-sm);font-size:var(--text-xs);font-family:var(--font-mono);color:var(--color-text-muted);cursor:pointer;border:none;background:none;transition:all var(--transition-interactive);}
+.dv-tab{padding:var(--space-1) var(--space-4);border-radius:var(--radius-sm);font-size:var(--text-xs);font-family:var(--font-body);color:var(--color-text-muted);cursor:pointer;border:none;background:none;transition:all var(--transition-interactive);}
 .dv-tab:hover{color:var(--color-text);background:var(--color-surface-offset);}
 .dv-tab-active{background:var(--color-primary-highlight);color:var(--color-primary);}
 .data-viewer-body{flex:1;overflow-y:auto;padding:var(--space-4) var(--space-5);background:#1a1a2e;}
@@ -2688,9 +2729,9 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   line-height: 1.2;
   letter-spacing: 0;
   color: #1a1208;
-  background: rgba(255, 250, 242, 0.96);
+  background: #ffffff;
   border: 1.5px solid transparent;
-  border-radius: 4px;
+  border-radius: 0;
   padding: 1px 6px 2px;
   box-shadow: 0 1px 2px rgba(26, 18, 8, 0.22);
 }
@@ -2738,23 +2779,37 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   pointer-events: none !important;
 }
 .maplibregl-map .maplibregl-popup-content {
-  padding: 7px 10px;
-  max-width: 200px;
+  padding: 8px 12px;
+  max-width: 320px;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-color);
+  border: 2px solid var(--tooltip-border);
+  border-radius: var(--tooltip-radius);
+  box-shadow: var(--tooltip-shadow);
+  font-family: var(--tooltip-font);
 }
+.maplibregl-map .maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.maplibregl-map .maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.maplibregl-map .maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--tooltip-border); }
+.maplibregl-map .maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.maplibregl-map .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.maplibregl-map .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--tooltip-border); }
+.maplibregl-map .maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--tooltip-border); }
+.maplibregl-map .maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--tooltip-border); }
 .maplibregl-map .maplibregl-marker {
   z-index: 1 !important;
 }
 .map-event-popup {
-  font-size: 12px;
-  line-height: 1.35;
-  max-width: 200px;
+  font-size: 13px;
+  line-height: 1.3;
+  max-width: 296px;
 }
 .map-event-popup strong { display: block; }
 .map-event-popup em {
   display: block;
   margin-top: 1px;
-  color: #9a8f7a;
-  font-size: 11px;
+  color: var(--color-text-muted);
+  font-size: 12px;
 }
 .map-event-popup-desc,
 .map-event-popup-meta {
@@ -2815,18 +2870,18 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 #play-overlay-inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
 #play-overlay-btn {
   width: 72px; height: 72px; border-radius: 50%;
-  background: var(--color-primary); border: none; color: #fff;
+  background: var(--color-primary); border: none; color: var(--color-text-inverse);
   display: flex; align-items: center; justify-content: center;
   cursor: pointer; transition: transform 0.15s ease;
   animation: overlayPulse 2s ease-in-out infinite;
 }
 #play-overlay-btn:hover { transform: scale(1.08); }
 @keyframes overlayPulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(212,130,10,0.45); }
-  50%      { box-shadow: 0 0 0 20px rgba(212,130,10,0); }
+  0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-primary) 45%, transparent); }
+  50%      { box-shadow: 0 0 0 20px color-mix(in srgb, var(--color-primary) 0%, transparent); }
 }
 #play-overlay-label {
-  font-size: var(--text-sm); font-family: var(--font-mono); color: #fff;
+  font-size: var(--text-sm); font-family: var(--font-body); color: #fff;
   text-shadow: 0 1px 4px rgba(0,0,0,0.6);
 }
 
@@ -2834,12 +2889,24 @@ html.demo-active .event-marker.demo-artifact-spotlight {
    HUMAN FIGURE CONTRAST
    ============================================================== */
 .human-figure-container {
-  background: #1e1810 !important;
-  border-radius: var(--radius-lg);
-  margin: 0 var(--space-4) var(--space-2);
-  border: 1px solid var(--color-divider);
+  background: var(--figure-bg);
+  margin: 0;
+  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-6);
+  border: 0;
+  grid-template-columns: minmax(0, 1fr) 92px;
+  align-items: center;
 }
-[data-theme="light"] .human-figure-container { background: #c0b8aa !important; }
+.human-figure-container .figure-bio-table { grid-column: 1; grid-row: 1; align-self: center; }
+.human-figure-container .human-figure-col {
+  grid-column: 2;
+  grid-row: 1;
+}
+.human-figure-container .human-figure-col > .human-figure-svg { width: 84px; }
+/* Living H. sapiens: three figures in a row under the table */
+.human-figure-container:has(.human-figure-spectrum-wrap--stacked) { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+.human-figure-container .human-figure-col:has(.human-figure-spectrum-wrap--stacked) { grid-column: 1; grid-row: 2; justify-self: start; }
+.human-figure-container .human-figure-spectrum-wrap--stacked { flex-flow: row wrap; justify-content: flex-start; gap: var(--space-2) var(--space-4); max-width: none; }
+.human-figure-container .human-figure-one-species-label { flex-basis: 100%; max-width: none; margin-top: 0; text-align: left; opacity: 1; color: var(--color-text); }
 
 /* .timeline-species-track height is set dynamically by JS */
 
@@ -2876,7 +2943,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   color: var(--color-primary);
   cursor: pointer;
   font-size: 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   box-shadow: inset 0 0 0 1px var(--color-border);
   transition: color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   align-self: center;
@@ -2887,12 +2954,12 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 }
 .mobile-tab-bar-play svg { flex-shrink: 0; display: block; }
 .mobile-tab-bar-play.pulse {
-  animation: playPulse 1.2s ease-out infinite;
+  animation: playPulse 1.8s ease-in-out infinite;
 }
 .mobile-tab {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2px; border: none; background: none; color: var(--color-text-muted);
-  font-size: 9px; font-family: var(--font-mono); cursor: pointer;
+  font-size: 9px; font-family: var(--font-body); cursor: pointer;
   transition: color var(--transition-interactive);
 }
 .mobile-tab svg { width: 18px; height: 18px; flex-shrink: 0; }
@@ -3008,6 +3075,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   .tl-tick-line { height: 5px; }
   .tl-tick-text {
     display: block !important;
+    left: 0;
     font-size: 8px !important;
     font-weight: 600;
     line-height: 1.1;
@@ -3042,72 +3110,110 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     max-height: min(44vh, 300px) !important;
   }
 
-  /* Compact player (default): map-first. Expand via #mobile-timeline-expand-btn. */
+  /* Bottom sheet over the map with three heights (folded, medium, large; see setMobileSheet).
+     Handle, Play, date and marker keep the same look and place at every height. */
+  #timeline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--mobile-tab-bar-h) + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    height: var(--sheet-h, 88px);
+    max-height: none;
+    overflow: hidden;
+    padding: 0 var(--space-3);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    transition: height 0.26s ease-out;
+  }
+  #timeline.is-dragging { transition: none; }
+  #needle-wrapper {
+    flex: none;
+    margin-top: 0;
+    padding-top: 62px;
+    overflow-x: clip;
+  }
+  /* Sheet handle: drag it, or tap it to go to the next height */
   #mobile-timeline-expand-btn {
     display: flex !important;
     position: absolute;
-    right: 8px;
-    top: 4px;
-    z-index: 55;
-    width: 40px;
-    height: 34px;
+    top: 0;
+    left: 50%;
+    width: 160px;
+    height: 24px;
+    margin-left: -80px;
+    padding: 0;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    color: var(--color-text);
-    cursor: pointer;
-    padding: 0;
+    z-index: 55;
+    border: 0;
+    background: none;
+    cursor: grab;
+    touch-action: none;
     -webkit-tap-highlight-color: transparent;
   }
-  #mobile-timeline-expand-btn svg { display: block; transition: transform 0.2s ease; }
-  html[data-mobile-timeline="expanded"] #mobile-timeline-expand-btn svg {
-    transform: rotate(180deg);
+  /* The bar is bent into an arrow that points where a tap will take the sheet */
+  #mobile-timeline-expand-btn svg {
+    width: 44px;
+    height: 14px;
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 3.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
   }
+  html[data-mobile-sheet="large"] #mobile-timeline-expand-btn svg { transform: scaleY(-1); }
+  /* Until the sheet is first moved, the arrow hops now and then */
+  #mobile-timeline-expand-btn.is-hinting svg { animation: sheetHint 3s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-timeline-expand-btn.is-hinting svg { animation: none; }
+  }
+  #play-btn {
+    left: 0 !important;
+    top: 24px !important;
+    height: 32px;
+    min-width: 0;
+    padding: 0 8px 0 0;
+    border: 0;
+    background: none;
+    font-size: 13px;
+    font-weight: 700;
+    animation: none !important;
+  }
+  #play-btn:hover { background: none; color: var(--color-primary); }
+  #play-btn.pulse svg { animation: playPulseIcon 1.8s ease-in-out infinite; }
+  .timeline-current-label {
+    left: 78px !important;
+    right: auto !important;
+    top: 24px !important;
+    height: 32px;
+    line-height: 32px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-text);
+    transition: none;
+  }
+  .timeline-needle-handle {
+    top: 58px !important;
+    width: 14px !important;
+    height: 12px !important;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  #needle-control-rail { display: none !important; }
 
+  /* Folded: overview of the whole period */
   html:not([data-mobile-timeline="expanded"]) #tl-title-strip,
   html:not([data-mobile-timeline="expanded"]) #timeline-lanes,
   html:not([data-mobile-timeline="expanded"]) #timeline-ticks-row,
   html:not([data-mobile-timeline="expanded"]) #skin-band,
-  html:not([data-mobile-timeline="expanded"]) #events-band { display: none !important; }
-  html:not([data-mobile-timeline="expanded"]) #timeline {
-    max-height: none;
-    overflow: visible;
-    padding: 0 var(--space-3) var(--space-2);
-  }
-  html:not([data-mobile-timeline="expanded"]) #needle-wrapper {
-    margin-top: 0;
-    padding: 40px 14px 0;
-  }
-  /* Fixed controls on the left; the round rides on the rail itself. */
-  html:not([data-mobile-timeline="expanded"]) #timeline-full-needle,
-  html:not([data-mobile-timeline="expanded"]) #needle-control-rail { display: none !important; }
-  html:not([data-mobile-timeline="expanded"]) .timeline-needle-handle {
-    top: 37px !important;
-    width: 28px !important;
-    height: 28px !important;
-  }
-  html:not([data-mobile-timeline="expanded"]) #play-btn {
-    left: 14px !important;
-    top: 2px !important;
-    width: 96px;
-    height: 34px;
-    justify-content: center;
-    font-size: 12px;
-  }
-  html:not([data-mobile-timeline="expanded"]) .timeline-current-label {
-    left: 120px !important;
-    top: 6px !important;
-    right: auto !important;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 2px 8px;
-    color: var(--color-text);
-    transition: none;
-  }
+  html:not([data-mobile-timeline="expanded"]) #events-band,
+  html:not([data-mobile-timeline="expanded"]) #timeline-full-needle { display: none !important; }
   html:not([data-mobile-timeline="expanded"]) .timeline-species-track {
-    height: 22px !important;
+    height: 20px !important;
     overflow: visible;
     cursor: pointer;
   }
@@ -3119,7 +3225,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     top: 50%;
     height: 4px;
     margin-top: -2px;
-    border-radius: 99px;
+    border-radius: 0;
     pointer-events: none;
   }
   html:not([data-mobile-timeline="expanded"]) .timeline-species-track::before { right: 0; background: var(--color-border); }
@@ -3129,35 +3235,82 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   }
   html:not([data-mobile-timeline="expanded"]) #timeline-appear-marks { display: block; }
 
-  /* Expanded: restore full timeline so jalons / lanes are tappable again. */
-  html[data-mobile-timeline="expanded"] #timeline {
-    max-height: min(48dvh, 420px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: var(--space-1) var(--space-2) var(--space-1);
+  /* Unfolded: the needle stays in the middle and a wider timeline slides under it
+     (see panMobileTimeline). Rows, ticks and bands share one width and one offset. */
+  html[data-mobile-timeline="expanded"] #timeline-appear-marks,
+  html[data-mobile-timeline="expanded"] .tl-title-brand { display: none !important; }
+  html[data-mobile-timeline="expanded"] #tl-title-strip.timeline-header {
+    position: absolute;
+    top: 28px;
+    right: var(--space-3);
+    padding: 0;
+    border: 0;
+    z-index: 56;
   }
-  html[data-mobile-timeline="expanded"] #tl-title-strip {
-    display: flex !important;
+  html[data-mobile-timeline="expanded"] #needle-wrapper {
+    padding-top: 74px;
+    touch-action: pan-y;
+    cursor: grab;
   }
-  html[data-mobile-timeline="expanded"] #tl-app-desc { display: none; }
-  html[data-mobile-timeline="expanded"] #timeline-lanes,
-  html[data-mobile-timeline="expanded"] #timeline-ticks-row {
-    display: block !important;
-  }
+  html[data-mobile-timeline="expanded"] #timeline-full-needle { top: 58px; }
+  html[data-mobile-timeline="expanded"] .timeline-needle-handle { pointer-events: none; }
+  html[data-mobile-timeline="expanded"] #timeline-species-track,
+  html[data-mobile-timeline="expanded"] #timeline-ticks-row,
   html[data-mobile-timeline="expanded"] #skin-band,
   html[data-mobile-timeline="expanded"] #events-band {
-    display: flex !important;
+    width: calc(100% * var(--tl-zoom, 1));
+    transform: translateX(var(--tl-pan, 0px));
   }
-  html[data-mobile-timeline="expanded"] #timeline-appear-marks { display: none !important; }
-  html[data-mobile-timeline="expanded"] #needle-wrapper {
-    margin-top: 10px;
-    padding-top: 36px;
+  html[data-mobile-timeline="expanded"] #timeline-species-track {
+    height: min(24dvh, 196px) !important;
+    overflow-y: auto;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
   }
-  html[data-mobile-timeline="expanded"] #mobile-timeline-expand-btn {
-    top: 2px;
+  html[data-mobile-timeline="expanded"] .species-lane { touch-action: pan-y; }
+  html[data-mobile-timeline="expanded"] .species-lane-label { font-size: 13px; }
+  html[data-mobile-timeline="expanded"] .tl-tick-text { font-size: 11px !important; max-width: none; }
+  html[data-mobile-timeline="expanded"] #skin-band .timeline-band-label { display: none; }
+  html[data-mobile-timeline="expanded"] #events-band { height: 34px !important; }
+  html[data-mobile-timeline="expanded"] .event-marker { font-size: 24px; }
+  html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
+  #events-band .timeline-band-label { display: none; }
+
+  /* Large: the milestones of the visible window, by name */
+  #mobile-milestones {
+    flex: 1 1 0;
+    min-height: 0;
+    margin-top: var(--space-2);
+    padding-bottom: var(--space-3);
+    border-top: 1px solid var(--color-divider);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
+  html:not([data-mobile-sheet="large"]) #mobile-milestones { display: none; }
 }
+/* Desktop has no sheet */
+@media (min-width: 769px) { #mobile-milestones { display: none; } }
+.mobile-milestones-title { margin: var(--space-3) 0 var(--space-1); font-size: 14px; font-weight: 700; }
+.mobile-milestone {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+.mobile-milestone .tip-picto { float: none; margin: 0; font-size: 28px; justify-self: center; }
+.mobile-milestone-date { color: var(--color-text-muted); font-size: 13px; white-space: nowrap; }
+.mobile-milestone.is-near { font-weight: 700; }
 
 @media (min-width: 769px) {
   #mobile-timeline-expand-btn { display: none !important; }
@@ -3242,7 +3395,6 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     <aside id="side-panel" data-testid="side-panel" translate="yes">
       <div id="panel-content" translate="yes" dir="auto">
         <div class="empty-state">
-          <div class="empty-state-icon">🦴</div>
           <div class="empty-state-title">Select a species</div>
           <div class="empty-state-desc">Click a marker on the map or drag the timeline to explore</div>
         </div>
@@ -3289,14 +3441,9 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       </button>
       <!-- Time label floats next to play btn -->
       <span class="timeline-current-label" id="timeline-current-label">— 4.1 Ma</span>
-      <!-- Mobile only: expand compact player → full timeline (lanes + jalons) -->
+      <!-- Mobile only: handle of the bottom sheet (folded, medium, large) -->
       <button type="button" id="mobile-timeline-expand-btn" data-testid="mobile-timeline-expand"
-              aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 14 12 8 18 14"></polyline>
-        </svg>
-      </button>
+              aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M4 11 22 4 40 11"/></svg></button>
 
       <!-- Vertical needle shaft UNDER species lanes so lane labels aren't covered; handle is sibling below -->
       <div class="timeline-full-needle" id="timeline-full-needle" aria-hidden="true"></div>
@@ -3327,6 +3474,8 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <div class="timeline-needle-handle" id="timeline-scrubber" data-i18n-title="ui.scrubberTitle"></div>
 
     </div><!-- /needle-wrapper -->
+    <!-- Mobile only, large sheet: milestones of the visible window (renderMobileMilestones) -->
+    <div id="mobile-milestones"></div>
 
   </footer>
 
@@ -3738,13 +3887,13 @@ function groupLaneTooltipHtml(model) {
   var extra = pickLang(model.tooltipExtra, '');
   var membersLines = model.members.map(function (sp) {
     return '&nbsp;&nbsp;' + scientificNameHtml(sp.name) +
-      '<span style="color:var(--color-text-muted);font-size:10px;margin-left:4px;font-family:var(--font-mono)">' +
+      '<span style="color:var(--color-text-muted);font-size:10px;margin-left:4px;font-family:var(--font-body)">' +
       bandTipEscapeHtml(formatTime(sp.start)) + ' → ' + bandTipEscapeHtml(formatTime(sp.end)) + '</span>';
   }).join('<br>');
   return (
     '<strong style="color:var(--color-text)">' + bandTipEscapeHtml(groupLaneTimelineLabel(model)) + '</strong>' +
     (extra ? '<br><span style="color:var(--color-text-muted);font-size:11px">' + bandTipEscapeHtml(extra) + '</span>' : '') +
-    '<br><span style="color:var(--color-text-muted);font-size:10px;font-family:var(--font-mono)">' +
+    '<br><span style="color:var(--color-text-muted);font-size:10px;font-family:var(--font-body)">' +
     bandTipEscapeHtml(formatTime(model.start)) + ' → ' + bandTipEscapeHtml(formatTime(model.end)) + '</span>' +
     '<br><span style="color:var(--color-text);font-size:11px">' +
     '<span translate="yes">Includes:</span><br>' + membersLines + '</span>'
@@ -3817,6 +3966,9 @@ let mapMarkers = {};
 let mapPolygons = {};
 let mapArrows = {};
 let mapLibreMap = null;
+/** True once the style is in place. Not isStyleLoaded(): that is false whenever a tile or a
+    source is still loading, so the map skipped updates while the date was moving. */
+let mapLibreReady = false;
 let mapLibreSitePopup = null;
 let mapLibreEventPopup = null;
 let mapLibreSiteHandlersReady = false;
@@ -4013,27 +4165,30 @@ function applyMapLibreNeutralBasemap(map, isDark) {
     } catch (e) { /* style may not expose this property */ }
   }
   const palette = isDark ? {
-    water: '#101722',
-    land: '#24211b',
-    border: '#5a5043',
-    coast: '#526b75',
-    geo: '#526b75',
-    geoLabel: '#87949a',
-    countryLabel: '#b9ac97',
-    halo: '#24211b',
+    water: '#0b1a26',
+    land: '#3b4f5d',
+    border: '#8199a6',
+    coast: '#a9c3d0',
+    geo: '#a9c3d0',
+    geoLabel: '#a9c3d0',
+    countryLabel: '#dfe9ee',
+    halo: '#3b4f5d',
   } : {
-    water: '#d8e5e8',
-    land: '#f1eadc',
-    border: '#b8aa96',
-    coast: '#8fb0b8',
-    geo: '#81a9b3',
-    geoLabel: '#607985',
-    countryLabel: '#6d6254',
-    halo: '#f1eadc',
+    water: '#bcd7e4',
+    land: '#fbfcfc',
+    border: '#93a6b1',
+    coast: '#4f7a8f',
+    geo: '#4f7a8f',
+    geoLabel: '#465b68',
+    countryLabel: '#2f4350',
+    halo: '#fbfcfc',
   };
   paint('background', 'background-color', palette.water);
   paint('countries-fill', 'fill-color', palette.land);
   paint('countries-fill', 'fill-opacity', 0.96);
+  // The demo style draws Crimea in a layer of its own, with its own colour.
+  paint('crimea-fill', 'fill-color', palette.land);
+  paint('crimea-fill', 'fill-opacity', 0.96);
   paint('countries-boundary', 'line-color', palette.border);
   paint('countries-boundary', 'line-opacity', 0.62);
   paint('countries-boundary', 'line-width', 0.6);
@@ -4048,6 +4203,20 @@ function applyMapLibreNeutralBasemap(map, isDark) {
   paint('countries-label', 'text-halo-color', palette.halo);
   paint('countries-label', 'text-halo-width', 1.1);
   paint('countries-label', 'text-opacity', 0);
+}
+
+/** Dark theme: mix the data colours with white so lines and rings stand out on the land. */
+function applyMapDataContrast() {
+  if (!mapLibreMap) return;
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const color = dark
+    ? ['interpolate', ['linear'], 0.35, 0, ['to-color', ['get', 'color']], 1, '#ffffff']
+    : ['get', 'color'];
+  [['hominine-migrations', 'line-color'],
+    ['hominine-sites', 'circle-stroke-color'],
+    ['hominine-events-halo', 'circle-stroke-color']].forEach(function (pair) {
+    if (mapLibreMap.getLayer(pair[0])) mapLibreMap.setPaintProperty(pair[0], pair[1], color);
+  });
 }
 
 /** Mark the map as styled (data-map-ready) so CSS can un-blur it and tests can wait. */
@@ -4080,6 +4249,7 @@ function initMapLibre() {
   mapLibreMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   mapLibreMap.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
   mapLibreMap.on('load', function () {
+    mapLibreReady = true;
     applyMapLibreNeutralBasemap(mapLibreMap, document.documentElement.getAttribute('data-theme') === 'dark');
     updateMapLibre();
     updateMapLibreLabels();
@@ -4167,9 +4337,18 @@ function updateMapLegend(visible) {
     `).join('');
 }
 
+/** Send features to a map source, only when they differ from what it already shows. */
+function setMapSourceFeatures(id, features) {
+  const source = mapLibreMap.getSource(id);
+  const key = JSON.stringify(features);
+  if (source._hoFeatures === key) return;
+  source._hoFeatures = key;
+  source.setData({ type: 'FeatureCollection', features: features });
+}
+
 /** Create GeoJSON sources/layers for ranges, migrations and sites if missing. */
 function ensureMapLibreSitesLayer() {
-  if (!mapLibreMap || !mapLibreMap.isStyleLoaded()) return false;
+  if (!mapLibreMap || !mapLibreReady) return false;
   if (!mapLibreMap.getSource('hominine-ranges')) {
     mapLibreMap.addSource('hominine-ranges', {
       type: 'geojson',
@@ -4215,7 +4394,7 @@ function ensureMapLibreSitesLayer() {
       },
       paint: {
         'line-color': ['get', 'color'],
-        'line-opacity': 0.55,
+        'line-opacity': 0.8,
         'line-width': 2,
         'line-dasharray': [3, 2],
       },
@@ -4263,19 +4442,22 @@ function ensureMapLibreSitesLayer() {
       },
     });
   }
+  applyMapDataContrast();
   if (!mapLibreSiteHandlersReady) {
     mapLibreSitePopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
     mapLibreMap.on('mouseenter', 'hominine-sites', function (e) {
       mapLibreMap.getCanvas().style.cursor = 'pointer';
       const f = e.features && e.features[0];
       if (!f) return;
+      // A milestone marker often sits on a site: show one card, not two stacked.
+      if (mapLibreEventPopup && mapLibreEventPopup.isOpen()) return;
       const p = f.properties || {};
       mapLibreSitePopup
         .setLngLat(e.lngLat)
         .setHTML(
           '<div style="font-size:13px;line-height:1.5">' +
-          '<strong style="color:' + bandTipEscapeHtml(p.color || '#d2a45f') + '">' + bandTipEscapeHtml(p.siteName || '') + '</strong><br>' +
-          '<em style="color:#9a8f7a">' + scientificNameHtml(p.speciesName || '') + '</em><br>' +
+          '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(p.color || '#d2a45f') + '">' + bandTipEscapeHtml(p.siteName || '') + '</strong>' +
+          '<em class="tip-sub">' + scientificNameHtml(p.speciesName || '') + '</em>' +
           bandTipEscapeHtml(p.siteNote || '') +
           '</div>'
         )
@@ -4314,7 +4496,7 @@ function mapLibreHoverPopupOptions(offsetPx) {
     closeOnClick: false,
     focusAfterOpen: false,
     offset: offsetPx,
-    maxWidth: '200px'
+    maxWidth: '320px'
   };
 }
 
@@ -4366,16 +4548,16 @@ function eventCertaintyHtml(ev) {
   const parts = [debate, evid].filter(Boolean);
   let html = '';
   if (parts.length) {
-    html += '<br><span style="color:var(--color-text-faint)">' +
+    html += '<span class="tip-meta">' +
       parts.map(function (p) { return bandTipEscapeHtml(p); }).join(' · ') +
       '</span>';
   }
   if (note) {
-    html += '<br><span style="color:var(--color-text-faint)">' +
+    html += '<span class="tip-meta">' +
       bandTipEscapeHtml(note) + '</span>';
   }
   if (reviewed) {
-    html += '<br><span style="color:var(--color-text-faint)">Last reviewed ' +
+    html += '<span class="tip-meta">Last reviewed ' +
       bandTipEscapeHtml(reviewed) + '</span>';
   }
   return html;
@@ -4391,7 +4573,8 @@ function mapLibreEventPopupHtml(ev) {
   var desc = mapPopupShortText(ev && ev.desc, 90);
   return (
     '<div class="map-event-popup">' +
-    '<strong style="color:' + bandTipEscapeHtml((ev && ev.color) || '#d2a45f') + '">' +
+    eventCardPictogramHtml(ev) +
+    '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml((ev && ev.color) || '#d2a45f') + '">' +
       bandTipEscapeHtml((ev && ev.label) || '') + '</strong>' +
     '<em>' + bandTipEscapeHtml(getCategoryLabel((ev && ev.category) || '')) + '</em>' +
     (desc ? '<span class="map-event-popup-desc">' + bandTipEscapeHtml(desc) + '</span>' : '') +
@@ -4439,9 +4622,11 @@ function ensureMapLibreEventMarker(ev) {
   const el = document.createElement('div');
   el.className = 'maplibre-event-marker';
   el.dataset.eventId = ev.id;
-  el.style.cssText = 'display:flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;font-size:18px;line-height:1;cursor:pointer;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.72));will-change:transform;';
+  el.style.cssText = 'display:flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;font-size:23px;line-height:1;cursor:pointer;will-change:transform;';
+  el.style.setProperty('--glyph-color', ev.color || 'currentColor');
   el.innerHTML = '<span class="maplibre-event-marker-inner" style="display:flex;align-items:center;justify-content:center;will-change:transform;">' + eventMapMarkerInnerContent(ev) + '</span>';
   el.addEventListener('mouseenter', function () {
+    if (mapLibreSitePopup) mapLibreSitePopup.remove();
     mapLibreEventPopup = mapLibreEventPopup || new maplibregl.Popup(mapLibreHoverPopupOptions(14));
     mapLibreEventPopup
       .setLngLat([ev.lng, ev.lat])
@@ -4508,7 +4693,7 @@ function updateMapLibreEvents() {
           color: ev.color,
         },
       }));
-  mapLibreMap.getSource('hominine-events').setData({ type: 'FeatureCollection', features });
+  setMapSourceFeatures('hominine-events', features);
   syncMapLibreEventMarkers(visibleEvents);
 }
 
@@ -4648,12 +4833,12 @@ function syncMapLibreMigrationCues(visible) {
     if (existing) {
       existing.setLngLat(item.lngLat);
       const el = existing.getElement && existing.getElement();
-      if (el) el.innerHTML = html;
+      if (el && el._hoHtml !== html) el.innerHTML = el._hoHtml = html;
       return;
     }
     const el = document.createElement('div');
     el.className = 'maplibre-migration-cue';
-    el.innerHTML = html;
+    el.innerHTML = el._hoHtml = html;
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(item.lngLat)
       .addTo(mapLibreMap);
@@ -4661,24 +4846,10 @@ function syncMapLibreMigrationCues(visible) {
   });
 }
 
-// Retries while the style is still loading, but bounded: a style that never
-// finishes should not leave a timer respawning itself for the whole session.
-const MAPLIBRE_STYLE_MAX_RETRIES = 50; // 50 × 100ms = 5s
-let _mapLibreStyleRetries = 0;
-
 /** Rebuild range / migration / site GeoJSON for species alive at currentTime. */
 function updateMapLibre() {
   const visible = getVisibleSpecies();
   updateMapLegend(visible);
-  if (!mapLibreMap) return;
-  if (!mapLibreMap.isStyleLoaded()) {
-    if (_mapLibreStyleRetries < MAPLIBRE_STYLE_MAX_RETRIES) {
-      _mapLibreStyleRetries++;
-      setTimeout(updateMapLibre, 100);
-    }
-    return;
-  }
-  _mapLibreStyleRetries = 0;
   if (!ensureMapLibreSitesLayer()) return;
   const rangeFeatures = layerStates.range ? visible.flatMap(species =>
     species.regions.map((region, idx) => ({
@@ -4722,11 +4893,11 @@ function updateMapLibre() {
       },
     }))
   ) : [];
-  mapLibreMap.getSource('hominine-ranges').setData({ type: 'FeatureCollection', features: rangeFeatures });
-  mapLibreMap.getSource('hominine-migrations').setData({ type: 'FeatureCollection', features: migrationFeatures });
-  mapLibreMap.getSource('hominine-sites').setData({ type: 'FeatureCollection', features: siteFeatures });
+  setMapSourceFeatures('hominine-ranges', rangeFeatures);
+  setMapSourceFeatures('hominine-migrations', migrationFeatures);
+  setMapSourceFeatures('hominine-sites', siteFeatures);
   try {
-    mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 0.85 : 0.55);
+    mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 1 : 0.8);
     mapLibreMap.setPaintProperty('hominine-migrations', 'line-width', isPlaying ? 4 : 2);
     mapLibreMap.setPaintProperty('hominine-migrations', 'line-dasharray', isPlaying ? [1, 0] : [3, 2]);
   } catch (e) { /* ignore */ }
@@ -4836,7 +5007,7 @@ function getSkinSwatch(pig, T) {
       background: linear-gradient(to right, ${stops});
       border-radius: var(--radius-full);
       border: 2px solid var(--color-border);
-      width: 160px; height: 22px;
+      width: 100%; height: 22px;
       flex-shrink: 0;
     "></div>`;
   }
@@ -4883,6 +5054,13 @@ function getHairSwatch(pig) {
     "></div>`;
   }
   return `<div class="pig-swatch" style="background:${pig.color}"></div>`;
+}
+
+/** Certainty label with its leading emoji drawn as a pictogram; the wording is untouched. */
+function certLabelHtml(label) {
+  const m = /^(\p{Extended_Pictographic}\uFE0F?)\s*(.*)$/u.exec(label || '');
+  if (!m) return bandTipEscapeHtml(label || '');
+  return glyphPictogramHtml(m[1]) + ' ' + bandTipEscapeHtml(m[2]);
 }
 
 /** CSS class for a pigmentation-certainty badge (dna-direct, genetic, …). */
@@ -5355,43 +5533,21 @@ function renderPanel(species) {
       <div class="pigmentation-section">
         <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}</div>
         <div class="pigmentation-grid">
-          ${pig.skin.variant === 'spectrum' ? `
-          <!-- Spectrum skin: full-width row above eyes/hair -->
-          <div class="pig-card" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:var(--space-3)">
-            <div style="flex-shrink:0">
-              <div class="pig-label" style="text-align:left;margin-bottom:4px">${T('skinLabel','Skin')}</div>
-              ${getSkinSwatch(pig.skin, T)}
-            </div>
-            <div class="pig-desc" style="text-align:left;flex:1;margin-top:20px">${bandTipEscapeHtml(pig.skin.desc)}</div>
-          </div>
-          <div class="pig-card">
-            <div class="pig-label">${T('eyesLabel','Eyes')}</div>
-            ${getEyeSwatch(pig.eyes)}
-            <div class="pig-desc">${bandTipEscapeHtml(pig.eyes.desc)}</div>
-          </div>
-          <div class="pig-card">
-            <div class="pig-label">${T('hairLabel','Hair / pelage')}</div>
-            ${getHairSwatch(pig.hair)}
-            <div class="pig-desc">${bandTipEscapeHtml(pig.hair.desc)}</div>
-          </div>
-          <div class="pig-card" style="grid-column:3"></div>
-          ` : `
-          <div class="pig-card">
-            <div class="pig-label">${T('skinLabel','Skin')}</div>
+          <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
+            <div class="pig-label">${T('skinLabel','Skin')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.skin.desc)}</div>
           </div>
           <div class="pig-card">
-            <div class="pig-label">${T('eyesLabel','Eyes')}</div>
             ${getEyeSwatch(pig.eyes)}
+            <div class="pig-label">${T('eyesLabel','Eyes')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.eyes.desc)}</div>
           </div>
           <div class="pig-card">
-            <div class="pig-label">${T('hairLabel','Hair / pelage')}</div>
             ${getHairSwatch(pig.hair)}
+            <div class="pig-label">${T('hairLabel','Hair / pelage')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.hair.desc)}</div>
           </div>
-          `}
         </div>
         <p class="panel-note">
           ${hasSplitPigmentation(pig) ? T('splitVariant', 'Shared swatches (☯) mark variability within the species.') : ''}
@@ -5402,8 +5558,8 @@ function renderPanel(species) {
       <!-- Tools -->
       <div class="tools-section">
         <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
-        <div style="flex-wrap:wrap;display:flex;gap:var(--space-1)">
-          ${species.tools.map(t => `<span class="tool-tag">⛒ ${bandTipEscapeHtml(t)}</span>`).join('')}
+        <div>
+          ${species.tools.map(t => `<span class="tool-tag">${bandTipEscapeHtml(t)}</span>`).join('')}
         </div>
       </div>
 
@@ -5411,12 +5567,12 @@ function renderPanel(species) {
       ${species.debate ? `
       <div class="debate-section">
         <div class="section-title">${T('debateSection','Active scientific debates')}</div>
-        <div class="debate-item">❓ ${bandTipEscapeHtml(species.debate)}</div>
+        <div class="debate-item">${bandTipEscapeHtml(species.debate)}</div>
       </div>` : ''}
 
       <!-- Certainty badge -->
       <div style="padding:var(--space-3) var(--space-6) 0">
-        <span class="certainty-badge ${getCertaintyClass(pig.certainty)}">${bandTipEscapeHtml(pig.certLabel)}</span>
+        <span class="certainty-badge ${getCertaintyClass(pig.certainty)}">${certLabelHtml(pig.certLabel)}</span>
       </div>
 
       <!-- Footer attribution -->
@@ -5450,8 +5606,8 @@ function isMobileViewport() {
 /** Tighter species rows on small viewports — shorter track, more room for the map. */
 function getLaneMetrics() {
   return isMobileViewport()
-    ? { h: 8, gap: 1 }
-    : { h: 7, gap: 1 };
+    ? (isMobileTimelineExpanded() ? { h: 13, gap: 3 } : { h: 8, gap: 1 })
+    : { h: 10, gap: 1 };
 }
 
 /** Sort species oldest-first so row 0 is the bottom lane. */
@@ -5481,6 +5637,7 @@ function getTimelineSpeciesTrackEl() {
 /** While dragging the needle, map pointer X → setTime on the log scale. */
 function onTimelineScrubPointerMove(e) {
   if (!_timelineScrubDragging) return;
+  if (isMobileViewport() && isMobileTimelineExpanded()) return; // the timeline slides instead
   var clientX = e.touches ? e.touches[0].clientX : e.clientX;
   var tr = getTimelineSpeciesTrackEl();
   if (!tr) return;
@@ -5500,7 +5657,7 @@ function layoutSpeciesLanesForCurrentTime() {
   const base = getLaneMetrics();
   const h0 = base.h;
   const gap = base.gap;
-  const h1 = Math.max(h0 + 4, Math.round(h0 * 1.5));
+  const h1 = h0 + 2;
   const laneModels = buildTimelineLaneModels();
   const n = laneModels.length;
   const ct = currentTime;
@@ -5535,14 +5692,12 @@ function layoutSpeciesLanesForCurrentTime() {
     lane.classList.toggle('active', isActive);
     lane.classList.toggle('species-lane--group', isGroup);
     lane.classList.toggle('species-lane--group-subtle', isGroup && !isActive && !!selInside);
-    lane.style.opacity = isActive ? '1' : '0.35';
     var baseRowH = isGroup ? h0 + 1 : h0;
     const h = isActive ? h1 : baseRowH;
-    const topPx = gap + getLaneTop(laneIdx, n, compactLm);
+    const topPx = gap + getLaneTop(laneIdx, n, compactLm) - (isActive ? 1 : 0);
     lane.style.height = h + 'px';
     lane.style.top = topPx + 'px';
-    const br = Math.max(3, Math.round(h / 2)) + 'px';
-    lane.style.borderRadius = br;
+    lane.dataset.row = n - 1 - laneIdx;
   });
   if (typeof scheduleMobileTimelineReserve === 'function') scheduleMobileTimelineReserve();
   if (typeof scheduleTimelineBandSync === 'function') scheduleTimelineBandSync();
@@ -5557,9 +5712,8 @@ function updateMobileTimelineReserve() {
     }
     var tl = document.getElementById('timeline');
     if (!tl) return;
-    var h = Math.ceil(tl.getBoundingClientRect().height);
-    /* Match measured footer height (+ small gap); the compact player is short, so keep the floor low */
-    var reserve = Math.max(h + 4, 64);
+    /* Target height, not the animated one; the large sheet covers the map instead of shrinking it */
+    var reserve = mobileSheetHeight(isMobileTimelineExpanded() ? 'medium' : 'folded');
     document.documentElement.style.setProperty('--mobile-timeline-reserve', reserve + 'px');
   } catch (e) { /* ignore */ }
   if (typeof scheduleTimelineBandSync === 'function') scheduleTimelineBandSync();
@@ -5629,7 +5783,6 @@ function initTimeline() {
     lane.style.width = widthPct + '%';
     lane.style.top = '0px';
     lane.style.height = lm.h + (model.kind === 'group' ? 1 : 0) + 'px';
-    lane.style.borderRadius = Math.max(3, Math.round(lm.h / 2)) + 'px';
     lane.style.background = laneBg;
     lane.setAttribute('data-id', dataId);
     if (model.kind === 'group') {
@@ -5692,25 +5845,27 @@ function initTimeline() {
   // --- Date ticks ---
   const keyTimes = [
     { t: -7000000, label: '7 Ma' },
-    { t: -5000000, label: '5 Ma' },
-    { t: -4100000, label: '4,1 Ma' },
-    { t: -2400000, label: '2,4 Ma' },
+    { t: -5000000, label: '5 Ma', dx: -4, minor: true },
+    { t: -4100000, label: '4,1 Ma', dx: 4 },
+    { t: -2400000, label: '2,4 Ma', minor: true },
     { t: -1800000, label: '1,8 Ma' },
     { t: -700000,  label: '700 ka' },
-    { t: -400000,  label: '400 ka' },
-    { t: -315000,  label: '315 ka' },
+    { t: -400000,  label: '400 ka', dx: -4, minor: true },
+    { t: -315000,  label: '315 ka', dx: 4 },
     { t: -100000,  label: '100 ka' },
     { t: -45000,   label: '45 ka' },
     { t: -14000,   label: '14 ka' },
-    { t: -10000,   label: '10 ka' },
+    { t: -10000,   label: '10 ka', minor: true },
     { t: -5000,    label: '5 ka' },
-    { t: -2000,    label: '2 ka' },
+    { t: -2000,    label: '2 ka', dx: -14 },
   ];
   keyTimes.forEach(kt => {
     const xpct = timeToLinear(kt.t) * 100;
     const tick = document.createElement('div');
     tick.className = 'tl-tick';
     tick.style.left = xpct + '%';
+    if (kt.dx) tick.style.setProperty('--tick-dx', kt.dx + 'px');
+    if (kt.minor) tick.classList.add('is-minor');
     tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text">' + kt.label + '</span>';
     tick.style.cursor = 'pointer';
     tick.addEventListener('click', () => setTime(kt.t));
@@ -5796,44 +5951,143 @@ function isMobileTimelineExpanded() {
   return document.documentElement.getAttribute('data-mobile-timeline') === 'expanded';
 }
 
+/** Current height of the mobile sheet: 'folded', 'medium' or 'large'. */
+function mobileSheetDetent() {
+  if (!isMobileTimelineExpanded()) return 'folded';
+  return document.documentElement.getAttribute('data-mobile-sheet') === 'large' ? 'large' : 'medium';
+}
+
+/** Sheet height in px for one detent (medium = controls, rows, ticks and both bands). */
+function mobileSheetHeight(detent) {
+  const vh = window.innerHeight;
+  if (detent === 'folded') return 88;
+  const medium = 162 + Math.min(0.24 * vh, 196);
+  return Math.round(detent === 'medium' ? medium : Math.max(medium, (vh - 44) * 0.86));
+}
+
 function syncMobileTimelineExpandBtn() {
   var btn = document.getElementById('mobile-timeline-expand-btn');
   if (!btn) return;
-  var open = isMobileTimelineExpanded();
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  var key = open ? 'ui.mobileTimelineCollapse' : 'ui.mobileTimelineExpand';
-  var fallback = open ? 'Hide full timeline' : 'Show full timeline';
-  var title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t(key) : fallback;
+  var detent = mobileSheetDetent();
+  btn.setAttribute('aria-expanded', detent === 'folded' ? 'false' : 'true');
+  var next = {
+    folded: ['ui.mobileTimelineExpand', 'Show full timeline'],
+    medium: ['ui.mobileTimelineEnlarge', 'Show the list of milestones'],
+    large: ['ui.mobileTimelineCollapse', 'Hide full timeline'],
+  }[detent];
+  var title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t(next[0]) : next[1];
   btn.setAttribute('title', title);
   btn.setAttribute('aria-label', title);
 }
 
-/**
- * Expand or collapse the mobile timeline footer.
- * Opening always restores the simple lane view (fewer rows, clearer jalons).
- */
-function setMobileTimelineExpanded(open) {
-  if (!isMobileViewport()) {
-    document.documentElement.removeAttribute('data-mobile-timeline');
-    syncMobileTimelineExpandBtn();
-    return;
-  }
-  if (open) {
-    document.documentElement.setAttribute('data-mobile-timeline', 'expanded');
-    if (typeof setTimelineViewMode === 'function') setTimelineViewMode('simple');
-  } else {
-    document.documentElement.removeAttribute('data-mobile-timeline');
-  }
+/** Switch the sheet content to one detent, without touching its height. */
+function setMobileSheetContent(detent) {
+  if (detent === mobileSheetDetent()) return;
+  document.getElementById('mobile-timeline-expand-btn').classList.remove('is-hinting');
+  const root = document.documentElement;
+  const wasFolded = !isMobileTimelineExpanded();
+  if (detent === 'folded') root.removeAttribute('data-mobile-timeline');
+  else root.setAttribute('data-mobile-timeline', 'expanded');
+  if (detent === 'large') root.setAttribute('data-mobile-sheet', 'large');
+  else root.removeAttribute('data-mobile-sheet');
+  /* Opening always restores the simple lane view (fewer rows, clearer jalons) */
+  if (wasFolded && typeof setTimelineViewMode === 'function') setTimelineViewMode('simple');
   syncMobileTimelineExpandBtn();
   _lastLaneLayoutKey = '';
-  if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
-  if (typeof updateNeedlePosition === 'function') updateNeedlePosition();
+  layoutSpeciesLanesForCurrentTime();
+  updateNeedlePosition();
+}
+
+/** Rest the mobile sheet at one detent. The map keeps the medium size behind the large one. */
+function setMobileSheet(detent) {
+  if (!isMobileViewport()) {
+    setMobileSheetContent('folded');
+    document.documentElement.style.removeProperty('--sheet-h');
+    return;
+  }
+  setMobileSheetContent(detent);
+  document.documentElement.style.setProperty('--sheet-h', mobileSheetHeight(detent) + 'px');
   requestAnimationFrame(function () {
     updateMobileTimelineReserve();
     if (typeof scheduleTimelineBandSync === 'function') scheduleTimelineBandSync();
-    if (mapLibreMap) {
-      try { mapLibreMap.resize(); } catch (e) { /* ignore */ }
-    }
+  });
+}
+
+/** Large sheet: name every milestone of the window shown above; a tap opens it on the map. */
+function renderMobileMilestones() {
+  const box = document.getElementById('mobile-milestones');
+  if (!box || mobileSheetDetent() !== 'large') return;
+  const now = timeToLinear(currentTime);
+  const dist = function (ev) { return Math.abs(timeToLinear(ev.time) - now); };
+  const list = EVENTS_DATA.filter(function (ev) { return dist(ev) <= 0.5 / MOBILE_TIMELINE_ZOOM; })
+    .sort(function (a, b) { return a.time - b.time; });
+  const key = currentDataLang() + list.map(function (ev) { return ev.id; }).join();
+  if (box._key !== key) {
+    box._key = key;
+    const title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t('ui.mobileMilestonesTitle') : 'Milestones around this date';
+    box.innerHTML = '<div class="mobile-milestones-title">' + bandTipEscapeHtml(title) + '</div>' + list.map(function (ev) {
+      return '<button type="button" class="mobile-milestone" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
+        '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color) + '">' + eventMapMarkerInnerContent(ev) + '</span>' +
+        '<span>' + bandTipEscapeHtml(ev.label) + '</span>' +
+        '<span class="mobile-milestone-date">' + formatTime(ev.time) + '</span></button>';
+    }).join('');
+  }
+  const near = list.reduce(function (best, ev) { return !best || dist(ev) < dist(best) ? ev : best; }, null);
+  box.querySelectorAll('.mobile-milestone').forEach(function (el) {
+    el.classList.toggle('is-near', !!near && el.dataset.eventId === near.id);
+  });
+}
+
+/** Handle of the sheet: drag to any height, release on the closest detent, or tap for the next one. */
+function initMobileSheetHandle(btn) {
+  const sheet = document.getElementById('timeline');
+  let drag = null;
+  let swallowClick = false;
+  btn.addEventListener('pointerdown', function (e) {
+    drag = { y: e.clientY, h: mobileSheetHeight(mobileSheetDetent()), lastY: e.clientY, at: e.timeStamp, v: 0, moved: false };
+    swallowClick = false;
+    btn.setPointerCapture(e.pointerId);
+  });
+  btn.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (!drag.moved && Math.abs(e.clientY - drag.y) < 6) return;
+    drag.moved = true;
+    sheet.classList.add('is-dragging');
+    const h = Math.max(mobileSheetHeight('folded'), Math.min(mobileSheetHeight('large'), drag.h + drag.y - e.clientY));
+    drag.v = (drag.lastY - e.clientY) / Math.max(8, e.timeStamp - drag.at);
+    drag.lastY = e.clientY;
+    drag.at = e.timeStamp;
+    drag.now = h;
+    setMobileSheetContent(h > mobileSheetHeight('medium') + 24 ? 'large' : h > mobileSheetHeight('folded') + 24 ? 'medium' : 'folded');
+    document.documentElement.style.setProperty('--sheet-h', h + 'px');
+  });
+  function release(e) {
+    if (!drag) return;
+    const d = drag;
+    drag = null;
+    if (!d.moved) return;
+    swallowClick = true;
+    sheet.classList.remove('is-dragging');
+    /* Aim where a quick flick would land, then take the closest detent */
+    const aim = d.now + (e.timeStamp - d.at < 100 ? d.v * 160 : 0);
+    setMobileSheet(['folded', 'medium', 'large'].reduce(function (a, b) {
+      return Math.abs(mobileSheetHeight(b) - aim) < Math.abs(mobileSheetHeight(a) - aim) ? b : a;
+    }));
+  }
+  btn.addEventListener('pointerup', release);
+  btn.addEventListener('pointercancel', release);
+  btn.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    if (swallowClick) { swallowClick = false; return; }
+    setMobileSheet({ folded: 'medium', medium: 'large', large: 'folded' }[mobileSheetDetent()]);
+  });
+  document.getElementById('mobile-milestones').addEventListener('click', function (e) {
+    const row = e.target.closest('.mobile-milestone');
+    const ev = row && EVENTS_DATA.find(function (x) { return x.id === row.dataset.eventId; });
+    if (!ev) return;
+    setMobileSheet('medium');
+    activateEventFromBand(ev, document.querySelector('#events-band-track .event-marker[data-event-id="' + CSS.escape(ev.id) + '"]'));
   });
 }
 
@@ -5841,19 +6095,14 @@ function initMobileTimelineExpand() {
   var btn = document.getElementById('mobile-timeline-expand-btn');
   if (!btn || btn._hoExpandWired) return;
   btn._hoExpandWired = true;
-  btn.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    setMobileTimelineExpanded(!isMobileTimelineExpanded());
+  initMobileSheetHandle(btn);
+  btn.classList.add('is-hinting');
+  /* The large sheet would hide the view the person just asked for */
+  document.getElementById('mobile-tab-bar').addEventListener('click', function (e) {
+    if (e.target.closest('.mobile-tab') && mobileSheetDetent() === 'large') setMobileSheet('folded');
   });
   syncMobileTimelineExpandBtn();
-  window.addEventListener('resize', function () {
-    if (!isMobileViewport() && isMobileTimelineExpanded()) {
-      setMobileTimelineExpanded(false);
-    } else {
-      syncMobileTimelineExpandBtn();
-    }
-  });
+  window.addEventListener('resize', function () { setMobileSheet(mobileSheetDetent()); });
 }
 
 // =====================================================================
@@ -5971,7 +6220,7 @@ function skinBandTooltipHtml(seg) {
   const tip = pickLang(seg.tip);
   return (
     '<strong style="color:var(--color-primary)">' + bandTipEscapeHtml(label) + '</strong><br>' +
-    '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-mono)">' +
+    '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
     bandTipEscapeHtml(formatTime(seg.start)) + ' → ' + bandTipEscapeHtml(formatTime(seg.end)) + '</span><br>' +
     '<span style="color:var(--color-text)">' + bandTipEscapeHtml(tip) + '</span>'
   );
@@ -5980,8 +6229,8 @@ function skinBandTooltipHtml(seg) {
 /** Tooltip HTML for a single-species timeline lane. */
 function speciesLaneTooltipHtml(species) {
   return (
-    '<strong style="color:' + bandTipEscapeHtml(species.color) + '">' + scientificNameHtml(species.name) + '</strong><br>' +
-    '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-mono)">' +
+    '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(species.color) + '">' + scientificNameHtml(species.name) + '</strong>' +
+    '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
     bandTipEscapeHtml(formatTime(species.start)) + ' → ' + bandTipEscapeHtml(formatTime(species.end)) + '</span>'
   );
 }
@@ -6017,9 +6266,9 @@ function buildSkinBand() {
     }
     el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
     if (seg.cssClass === 'fur') {
-      el.innerHTML = '<span style="font-size:9px;position:absolute;left:3px;top:50%;transform:translateY(-50%);opacity:0.7;pointer-events:none">🐒</span>';
+      el.innerHTML = '';
     } else if (seg.cssClass === 'partial-fur') {
-      el.innerHTML = '<span style="font-size:9px;position:absolute;left:3px;top:50%;transform:translateY(-50%);opacity:0.7;pointer-events:none">~🐒</span>';
+      el.innerHTML = '';
     }
 
     el.addEventListener('mouseenter', function () {
@@ -6128,9 +6377,111 @@ function eventFigurePigmentation(ev) {
   };
 }
 
+/**
+ * Drawn pictograms, one per milestone (keyed by event id, 48 x 48 grid): each shows
+ * what was found there. events.json is untouched and keeps its icon field.
+ */
+const EVENT_PICTOGRAMS = {
+  // bones of the left foot
+  'little-foot': '<ellipse cx="25" cy="40" rx="6.5" ry="6"/><ellipse cx="19.5" cy="30" rx="5" ry="4"/><ellipse cx="29.5" cy="30.5" rx="4.5" ry="3.8"/><path d="M15.5 24 12 15.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M20.5 23.5 19 13M25 23.5V12M29.5 24.5 31 13.5M33 26.5 36.5 17.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><circle cx="9.8" cy="8.8" r="3"/><circle cx="18" cy="6.5" r="2.2"/><circle cx="25" cy="5.5" r="2.2"/><circle cx="32" cy="7.3" r="2.1"/><circle cx="38.8" cy="11.8" r="2"/>',
+  // large stone core struck by a hammerstone
+  'lomekwi': '<path d="M5 43 9 28 22 23 39 28 44 43Z" opacity=".55"/><path d="M9 28 22 23 26 33 15 38ZM30 25.5 39 28 41 36 33 36Z"/><ellipse cx="33" cy="11.5" rx="9.5" ry="6.5" transform="rotate(-28 33 11.5)"/><path d="M19 17.5 15 12M14 21 7.5 18.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>',
+  // partial upright skeleton; the faint bones are the missing ones
+  'lucy': '<path d="M19 6.5a5 5 0 0 1 10 0c0 2-.8 3-1.5 3.8L27 13h-6l-.5-2.7C19.8 9.5 19 8.5 19 6.5Z" opacity=".45"/><path d="M24 14V27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M17.5 17.5C20 15.5 28 15.5 30.5 17.5M18 21C20.5 19.2 27.5 19.2 30 21M19 24.5C21 23 27 23 29 24.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><path d="M16.5 26.5 24 29 31.5 26.5 30 32.5 24 34 18 32.5Z"/><path d="M20 33.5 18 45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><path d="M28 33.5 30 45M31.5 18 35 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity=".5"/><path d="M16.5 18 13 29" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/>',
+  // hominin molar
+  'ledi-geraru': '<path d="M9 18C7 9 12 4 18 7.5c3 1.8 9 1.8 12 0C36 4 41 9 39 18c-.8 4-2 5-14.5 5S9.8 22 9 18Z"/><path d="M10.5 25c8 2 19 2 27 0C35.5 30 35 33 34 38c-.8 4-2 7-4.2 7-3 0-2.6-8-5.8-11.5C20.8 37 21.2 45 18.2 45 16 45 14.8 42 14 38c-1-5-1.5-8-3.5-13Z" opacity=".6"/>',
+  // chopper: cobble with one flaked edge
+  'oldowayen': '<path d="M5 29c0-3 1-5 3-7l12 7 10-5 12-3c5 13-5 22-18 22C12 43 5 37 5 29Z" opacity=".55"/><path d="M8 21 13 13l6 3 4-9 7 6 6-4 2 8 4.5 3L30 23l-10 5Z"/>',
+  // stone flake lying in loess layers
+  'shangchen': '<path d="M24 3 35 21 29 31H18L12 20Z" opacity=".55"/><path d="M24 3 26 18 29 31H18L21 18Z"/><path d="M4 36c7-2 13 2 20 0s13-2 20 0M4 43.5c7-2 13 2 20 0s13-2 20 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>',
+  // handaxe
+  'acheulean': '<path d="M24 2C32 11 39 22 39 31c0 9-6.5 15-15 15S9 40 9 31C9 22 16 11 24 2Z" opacity=".5"/><path d="M24 2 25.5 17 16 24 13 17C16 11 20 6 24 2ZM11.5 21 16 26.5 13 35 9.5 32C9 28 10 24 11.5 21ZM27 18l6-3.5c2 3.5 3.5 6.5 4.5 9.5L30 28ZM17.5 28 26 22l3 8-6 7-8-1ZM31.5 30l7-3.5c1 6-1 11-5 15L25.5 38Z"/>',
+  // natural flame on embers
+  'fire-use': '<path fill-rule="evenodd" d="M27 2c1 8-10 13-13.5 21C10 32 15 40 24 40s15-6 15-14c0-6-3-10-5-14-1 3-2 5-4 6 1-6 0-12-3-16Zm-2 21c4 4 6 6 6 9.5a6.5 6.5 0 0 1-13 0c0-3.5 5-5 7-9.5Z"/><path d="M8 44.5h32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" opacity=".5"/>',
+  // flint struck on pyrite, with sparks
+  'fire-make': '<path d="M3 32 9 24l9-1 6 8-4 11-12 2Z" opacity=".55"/><path d="M9 24l9-1-3 8-9 3ZM25 25 40 14l5 9-6 13-10 1Z"/><path d="M22 19V11M16.5 18 12.5 11.5M27.5 17.5 32 10.5M22 6V3.5M8.5 17 5.5 14.5M35 6.5 37 3.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>',
+  // long low cranium in profile, heavy brow
+  'yunxian-longi': '<path fill-rule="evenodd" d="M3 24C3 14 13 9 25 9.5c7 .3 11 3 13.5 7L43.5 18l-1 4.5C43 27 45 30 45 33l-4 1.5-.5 4.5c-4 1.5-8.5.5-10.5-3l-6 1c-3-3-6-3-9-3C8 34 3 31 3 24Zm32-2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/>',
+  // lower jaw seen from above
+  'thomas-quarry': '<path d="M9 9C9 29 14 40 24 40S39 29 39 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="9" opacity=".5"/><ellipse cx="9" cy="9" rx="3.4" ry="3.6"/><ellipse cx="39" cy="9" rx="3.4" ry="3.6"/><ellipse cx="9.7" cy="17.3" rx="3.3" ry="3.5"/><ellipse cx="38.3" cy="17.3" rx="3.3" ry="3.5"/><ellipse cx="11.3" cy="25" rx="2.9" ry="3"/><ellipse cx="36.7" cy="25" rx="2.9" ry="3"/><ellipse cx="14" cy="31.5" rx="2.5" ry="2.6"/><ellipse cx="34" cy="31.5" rx="2.5" ry="2.6"/><ellipse cx="17.7" cy="36.7" rx="2.2" ry="2.2"/><ellipse cx="30.3" cy="36.7" rx="2.2" ry="2.2"/><ellipse cx="22.3" cy="39.3" rx="1.9" ry="2"/><ellipse cx="26.2" cy="39.3" rx="1.9" ry="2"/>',
+  // human skull, front view
+  'jebel-irhoud': '<path fill-rule="evenodd" d="M24 3C13 3 7 10 7 19c0 5 2 8 4.5 10.5L13 35l5 2v7.5h12V37l5-2 1.5-5.5C39 27 41 24 41 19 41 10 35 3 24 3Zm-12 17.5 9-1.5 1 6-3.5 4-5.5-1.5Zm24 0-9-1.5-1 6 3.5 4 5.5-1.5ZM24 28l3 6h-6Z"/>',
+  // contested claim: body in a chamber, question mark
+  'naledi-burial': '<path d="M4 20C5 37 13 44 24 44S43 37 44 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" stroke-dasharray="4 4.5"/><circle cx="14.5" cy="32" r="3.6" opacity=".55"/><path d="M20 33c5-3 10-1 12 2M32 35l-8 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8" opacity=".5"/><path d="M18 10.5C18 5.5 21 3 24.5 3S31 5.5 31 9.5c0 5-6.5 5-6.5 10.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.4"/><circle cx="24.5" cy="26" r="2.7"/>',
+  // high rounded sapiens cranium in profile, with chin
+  'omo-kibish': '<path fill-rule="evenodd" d="M5 21C5 10 14 3 25 3c10 0 16 6 16.5 14l2 8.5-3 1 .5 5.5-4 1.5-9 1-5-4c-3 1.5-6 1.5-9 0C8 29 5 26 5 21Zm30-1.5a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="M20 34l7 4 13.5-1 .5 7.5-6 1C28 45 22 41 20 34Z" opacity=".6"/>',
+  // ring of broken stalagmites
+  'bruniquel': '<path d="M4.7 22.6 6.4 13.1H8.1L9.7 22.6ZM11.7 17.1 13.2 8.7H14.9L16.3 17.1ZM21.8 15.0 23.2 7.0H24.9L26.2 15.0ZM31.7 17.1 33.2 8.7H34.9L36.3 17.1ZM38.3 22.6 40.0 13.1H41.7L43.3 22.6Z" opacity=".5"/><path d="M39.5 29.9 41.5 19.0H43.2L45.1 29.9ZM35.0 36.5 37.2 24.4H38.9L41.0 36.5ZM26.0 40.5 28.4 27.6H30.1L32.4 40.5ZM15.6 40.5 18.0 27.6H19.7L22.0 40.5ZM7.0 36.5 9.2 24.4H10.9L13.0 36.5ZM2.9 29.9 4.9 19.0H6.6L8.5 29.9Z"/>',
+  // pierced Nassarius shell
+  'beads-nassarius': '<path d="M24 2c2 4 3.5 6 5 9-3 2.5-7 3.5-11 3 2.5-4 4.5-7 6-12Z"/><path d="M16.5 16.5c5 1 10-.5 14-3.5 1.5 2 3 4 4.5 5.5-6 4-13.5 5.5-21.5 4 .8-2.2 1.8-4.2 3-6Z" opacity=".6"/><path fill-rule="evenodd" d="M12.5 25C21 26.5 29.5 25 36.5 20.5 41 28 40 37 33 43c-3 2.5-8 3.5-12 2-7-2.5-11-11-8.5-20ZM28 28a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>',
+  // small island hominin beside a taller one
+  'floresiensis-endemic': '<g opacity=".4"><circle cx="32" cy="8.9" r="5.1"/><path d="M32 18.2V27.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8.7"/><path d="M25.2 29.6V18.1H38.8V29.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><path d="M29.5 28.7V41M34.5 28.7V41" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/></g><circle cx="14" cy="21.1" r="3.2"/><path d="M14 27V33" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"/><path d="M9.7 34.2V26.9H18.3V34.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M12.4 33.6V41M15.6 33.6V41" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><path d="M4 45.5h40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>',
+  // body laid on its side, knees drawn up, in a grave
+  'burial-tinshemet': '<path d="M2.5 12H7.5V42.5H40.5V12H45.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/><circle cx="15.500" cy="24" r="4.400"/><path d="M19.5 31C24 27.5 30 28 33.5 32.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.2"/><path d="M34 33.5 28.5 22.5 35.5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M18.5 36.5H36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" opacity=".5" stroke-dasharray=".1 4"/>',
+  // string of shell beads
+  'blombos-beads': '<path d="M3 6C6 28 14 38 24 38S42 28 45 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" opacity=".5"/><ellipse cx="5.5" cy="16" rx="3.7" ry="5" transform="rotate(-18 5.5 16)"/><ellipse cx="10.5" cy="26.5" rx="3.7" ry="5" transform="rotate(-32 10.5 26.5)"/><ellipse cx="17.5" cy="35" rx="3.7" ry="5" transform="rotate(-50 17.5 35)"/><ellipse cx="26.5" cy="38.5" rx="3.7" ry="5" transform="rotate(85 26.5 38.5)"/><ellipse cx="35" cy="31.5" rx="3.7" ry="5" transform="rotate(40 35 31.5)"/><ellipse cx="40.5" cy="21.5" rx="3.7" ry="5" transform="rotate(24 40.5 21.5)"/><ellipse cx="43.5" cy="11" rx="3.7" ry="5" transform="rotate(12 43.5 11)"/>',
+  // hand stencil: the hand is left bare in blown pigment
+  'art-sulawesi-old': '<path fill-rule="evenodd" d="M22 1.5C31 .5 40 4 44 13c3.5 8 3 18-2 25-5 7-14 9-23 7.5C10 44 3 37 2 27 1 14 9 3 22 1.5ZM17.5 41 16.5 32 9 25c-2.5-2.5.5-5.5 3-3.5l4.5 3.3L15 12.5c-.4-3.5 4-4 4.6-.7L21 20l.8-11c.2-3.4 4.4-3.4 4.6 0l.4 11L29.5 11c.9-3 5-2 4.4 1.2L32 22l3.5-5c1.8-2.6 5-.6 3.6 2.2L34 30l-1 11Z"/>',
+  // warty pig faced by a small human figure
+  'art-sulawesi-fig': '<path d="M2.5 31C3 24 9 21 17 21c6-.5 10 1 13 3.5l2-4 2.5 5C38 27 41 30 42 33l-4 2.5c-3 .8-6 1.2-8.5 1.2L30 45h-3.5l-1.5-7.5H15L13.5 45H10l-.5-8C5 36 2.3 34.5 2.5 31Z"/><circle cx="39" cy="5.5" r="2.8"/><path d="M39 9.5V16l-3 6M39 16l3.5 6M39 11.5 27 14.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
+  // bone flute
+  'aurignacian': '<g transform="rotate(-42 24 24)"><path fill-rule="evenodd" d="M1 19.5 5 18.5h39l2.5 2v7l-2.5 2H5l-4-1L3.5 24ZM13 21.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm9 0a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm9 0a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm8.5 0a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></g>',
+  // woolly rhinoceros
+  'art-chauvet': '<path d="M1.5 9C3 17 6 21 9.5 22.5L11 16c1.2 2.5 2.5 4 4.5 5l2-3 2.5 2.5C27 13 38 13.5 43 20c3.5 5 3.5 9 2.5 14L45 43h-5l-1.5-8c-5 1.5-10 1.5-14 .5L24 43h-5l-1-9c-4 1-8 1-11-.5C3.5 31.5 3.5 28 5 25.5 2 21 .5 15 1.5 9Z"/>',
+  // bison
+  'art-altamira': '<path d="M7 24c0-3.5 2-6 4.5-7.5C13 8 21 4 28 8c5 3 11 5 14.5 10 2.5 4.5 2 10 .5 14l-1 12h-4l-1.5-10.5c-4-1-7.5 0-10.5 1.5L25 44h-4l-1.5-8c-2 1-4 .5-5.5-1L12 40l-2-6.5C6 32 5 28.5 7 24Z"/><path d="M10.5 17.5C6 17 4.5 13.5 6.5 10M43.5 19c2.5 3 2.5 7 1.5 10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>',
+  // aurochs bull
+  'art-lascaux': '<path d="M3 24c3-5 10-6 18-5.5 4-3.5 9-4 12.5-1.5l6 2C43 22 45.5 25.5 45 28.5l-4.5 1.2C37.5 29 35.5 29.5 34 32c-.8 2-1.8 3-3 4l1 9h-4l-2-8.5c-5 1-9 .5-12.5-1L12 45H8L7 35C3.5 32 2 28 3 24Z"/><path d="M35 17C32 11 35 6.5 41 3.5M39 18.5C38.5 13 42 11 46 8.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M3.5 23C1.5 27 2 32 1.8 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>',
+  // goat
+  'domestication': '<path d="M5 25c4-3.5 14-3 21-3l5.5-10 7 1.5 5 5-1 2.5-6 .3C36 26 34 31 31 33l.5 12H28l-2-11.5H14L12.5 45H9L8.5 33C5.5 31 4 28 5 25Z"/><path d="M33.5 12C31 3.5 22.5 2.5 19.5 9.5M36.5 12.5C36 6 30 1.5 25 2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M38.5 21.5 37.5 27M5.5 25 2.5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
+};
+
+/** Drawing used when a milestone has none of its own (e.g. one added to the catalogue later). */
+const GLYPH_PICTOGRAMS = {
+  '🦴': 'jebel-irhoud', '🪨': 'lomekwi', '⚒': 'oldowayen', '🗿': 'acheulean', '🔥': 'fire-use',
+  '🗺': 'bruniquel', '📿': 'blombos-beads', '🏝️': 'floresiensis-endemic', '⚰': 'burial-tinshemet',
+  '🎨': 'art-sulawesi-old', '🐑': 'domestication',
+};
+
+/** Signs for warnings and certainty labels (24 x 24 grid). */
+const SIGN_PICTOGRAMS = {
+  '⚠️': '<path fill-rule="evenodd" d="M12 2 23 21.5H1Zm-1.3 6.5.4 7h1.8l.4-7Zm.1 8.5v2.3h2.4V17Z"/>',
+  '✅': '<path d="m3 12.5 6 6L21 5.5" fill="none" stroke="currentColor" stroke-width="3.6"/>',
+  '🔬': '<path d="M9 2.5h5v10H9Z"/><path d="M15 6.5a7 7 0 0 1 1 13M6 15.5h11M3 21.5h18" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+};
+
+/** SVG markup for a catalogue glyph, or the escaped glyph when none is drawn. */
+function glyphPictogramHtml(icon) {
+  const want = normalizeGlyphKey(icon || '');
+  const find = function (table) {
+    return table[Object.keys(table).find(function (k) { return normalizeGlyphKey(k) === want; })];
+  };
+  const sign = find(SIGN_PICTOGRAMS);
+  if (sign) return pictogramSvg(sign, 24);
+  const drawing = EVENT_PICTOGRAMS[find(GLYPH_PICTOGRAMS)];
+  return drawing ? pictogramSvg(drawing, 48) : bandTipEscapeHtml(icon || '•');
+}
+
+/** SVG markup for one milestone: its own drawing first, then the one of its glyph. */
+function eventPictogramHtml(ev) {
+  const drawing = EVENT_PICTOGRAMS[ev.id];
+  return drawing ? pictogramSvg(drawing, 48) : glyphPictogramHtml(ev.icon);
+}
+
+/** Wrap pictogram paths in an svg that follows the text size and colour. */
+function pictogramSvg(paths, grid) {
+  return '<svg class="event-picto" viewBox="0 0 ' + grid + ' ' + grid + '" fill="currentColor" aria-hidden="true">' + paths + '</svg>';
+}
+
+/** Large drawing for a milestone card; empty for migrations, which use a pigmented figure. */
+function eventCardPictogramHtml(ev) {
+  if (!ev || eventUsesPigmentedHumanSvg(ev)) return '';
+  return '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color || 'currentColor') + '">' + eventPictogramHtml(ev) + '</span>';
+}
+
 /** Marqueurs carte : même logique que la bande jalons (SVG + espèce à la date du jalon). */
 function eventMapMarkerInnerContent(ev) {
-  if (!eventUsesPigmentedHumanSvg(ev)) return bandTipEscapeHtml(ev.icon || '•');
+  if (!eventUsesPigmentedHumanSvg(ev)) return eventPictogramHtml(ev);
   const c = eventFigurePigmentation(ev);
   return (
     '<svg width="17" height="24" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg"' +
@@ -6300,11 +6651,12 @@ function installBandTooltipGlobalCloserIfNeeded() {
 function eventTooltipHtml(ev) {
   const catLabel = getCategoryLabel(ev.category);
   const srcHtml  = ev.source
-    ? '<br><span style="color:var(--color-text-faint);font-style:italic">' + bandTipEscapeHtml(ev.source) + '</span>'
+    ? '<span class="tip-meta">' + bandTipEscapeHtml(ev.source) + '</span>'
     : '';
   return (
-    '<strong style="color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(ev.label) + '</strong><br>' +
-    '<em style="color:var(--color-text-muted)">' + bandTipEscapeHtml(catLabel) + '</em><br>' +
+    eventCardPictogramHtml(ev) +
+    '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(ev.label) + '</strong>' +
+    '<span class="tip-sub">' + bandTipEscapeHtml(catLabel) + '</span>' +
     bandTipEscapeHtml(ev.desc) + eventCertaintyHtml(ev) + srcHtml
   );
 }
@@ -6399,8 +6751,8 @@ function buildEventsBand() {
     if (eventUsesPigmentedHumanSvg(ev)) {
       el.innerHTML = eventMapMarkerInnerContent(ev);
     } else {
-      el.textContent = ev.icon;
-      el.style.color = ev.color;
+      el.innerHTML = eventPictogramHtml(ev);
+      el.style.setProperty('--glyph-color', ev.color);
     }
 
     el.addEventListener('click', function (e) {
@@ -6420,7 +6772,7 @@ const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
 const EVENTS_PEEK_WINDOW = 120;
-const EVENTS_PEEK_GAP = 28;
+const EVENTS_PEEK_GAP = 35;
 const EVENTS_PEEK_CAP = 8;
 const EVENTS_PEEK_PAD = 22;
 
@@ -6600,8 +6952,9 @@ function renderEventsPeekItems(cluster, xs, pinnedId) {
       } else {
         node.innerHTML = '<span class="events-peek-pin" hidden></span>';
         const glyph = document.createElement('span');
-        glyph.textContent = item.ev.icon || '•';
-        glyph.style.color = item.ev.color || '';
+        glyph.innerHTML = eventPictogramHtml(item.ev);
+        glyph.style.setProperty('--glyph-color', item.ev.color || 'currentColor');
+        glyph.classList.add('event-glyph');
         node.appendChild(glyph);
       }
       bindEventsPeekItem(node);
@@ -6816,7 +7169,8 @@ function updatePlayButtonPosition() {
   const trackLeftRel = tr && tr.width > 0 ? (tr.left - wRect.left) : 0;
   const trackW = tr && tr.width > 0 ? tr.width : wRect.width;
   const trackMidX = trackLeftRel + trackW * 0.5;
-  const inLeftHalf = handleCx < trackMidX;
+  /* Centred needle (unfolded mobile timeline): Play stays on the left */
+  const inLeftHalf = handleCx < trackMidX && !(isMobileViewport() && isMobileTimelineExpanded());
   let leftPx;
   if (inLeftHalf) {
     leftPx = handleLeft + hRect.width + gap;
@@ -6939,8 +7293,64 @@ function updateTimelineValueLabelPosition() {
   }
 }
 
+/** Width of the unfolded mobile timeline, in screen widths. */
+const MOBILE_TIMELINE_ZOOM = 3.4;
+
+/**
+ * Unfolded mobile timeline: slide the rows so currentTime sits under the fixed,
+ * centred needle, keep the names of long bars on screen, and list only the rows
+ * that cross the visible window. Does nothing in the other layouts.
+ */
+function panMobileTimeline() {
+  const wrapper = document.getElementById('needle-wrapper');
+  if (!wrapper) return;
+  const lanes = document.querySelectorAll('#timeline-lanes .species-lane');
+  if (!isMobileViewport() || !isMobileTimelineExpanded()) {
+    if (!wrapper.style.getPropertyValue('--tl-pan')) return;
+    wrapper.style.removeProperty('--tl-pan');
+    wrapper.style.removeProperty('--tl-zoom');
+    lanes.forEach(function (lane) {
+      lane.style.visibility = '';
+      lane.querySelector('.species-lane-label').style.left = '';
+    });
+    return;
+  }
+  const viewW = wrapper.clientWidth;
+  const fullW = viewW * MOBILE_TIMELINE_ZOOM;
+  const pan = viewW / 2 - timeToLinear(currentTime) * fullW;
+  wrapper.style.setProperty('--tl-zoom', MOBILE_TIMELINE_ZOOM);
+  wrapper.style.setProperty('--tl-pan', pan.toFixed(1) + 'px');
+
+  const lm = getLaneMetrics();
+  const rowH = lm.h + lm.gap;
+  const rows = [];
+  lanes.forEach(function (lane) {
+    const x = parseFloat(lane.style.left) / 100 * fullW + pan;
+    const w = parseFloat(lane.style.width) / 100 * fullW;
+    const label = lane.querySelector('.species-lane-label');
+    const labelW = label.offsetWidth;
+    label.style.left = Math.min(Math.max(4, w - labelW - 4), Math.max(4, 6 - x)) + 'px';
+    const shown = x < viewW && x + Math.max(w, labelW + 4) > 0;
+    lane.style.visibility = shown ? '' : 'hidden';
+    if (shown) rows.push(lane);
+  });
+  /* Oldest on top, as in the folded order; hidden rows leave no gap */
+  rows.sort(function (a, b) { return parseFloat(a.dataset.row) - parseFloat(b.dataset.row); });
+  let first = -1, last = -1;
+  rows.forEach(function (lane, k) {
+    const active = lane.classList.contains('active');
+    lane.style.top = lm.gap + k * rowH - (active ? 1 : 0) + 'px';
+    if (active) { if (first < 0) first = k; last = k; }
+  });
+  const track = document.getElementById('timeline-species-track');
+  if (!track) return;
+  renderMobileMilestones();
+  if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
+}
+
 /** Move the vertical needle, play button and time label to currentTime. */
 function updateNeedlePosition() {
+  panMobileTimeline();
   const fullNeedle = document.getElementById('timeline-full-needle');
   if (!fullNeedle) return;
   const xpct = timeToLinear(currentTime) * 100;
@@ -7021,7 +7431,7 @@ function scheduleFitMapToVisibleNarrative() {
       resetMapToWorldView();
       return;
     }
-    fitMapToVisibleNarrative({ animate: false });
+    fitMapToVisibleNarrative({ animate: true });
   }, 160);
 }
 
@@ -7162,16 +7572,23 @@ function setTheme(theme) {
   });
   if (mapLibreMap) {
     applyMapLibreNeutralBasemap(mapLibreMap, theme === 'dark');
+    applyMapDataContrast();
     updateMapLibreLabels();
-    document.getElementById('map').style.background = theme === 'dark' ? '#101722' : '#d8e5e8';
+    document.getElementById('map').style.background = 'var(--map-water)';
   }
   requestAnimationFrame(function () {
     syncTimelineBandsToSpeciesTrack();
   });
 }
 
+/** Fill [data-picto] placeholders of the welcome panel with drawn pictograms. */
+function drawStaticPictograms() {
+  document.querySelectorAll('[data-picto]').forEach(function (el) { el.innerHTML = glyphPictogramHtml(el.dataset.picto); });
+}
+
 /** Bind the sun/moon button; setTheme persists the choice. */
 function initThemeToggle() {
+  drawStaticPictograms();
   const root = document.documentElement;
   function readTheme() {
     return root.getAttribute('data-theme') || 'light';
@@ -7470,7 +7887,7 @@ function updateAnimatedMigrations() {
   try {
     const visible = getVisibleSpecies();
     if (mapLibreMap.getLayer('hominine-migrations')) {
-      mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 0.85 : 0.55);
+      mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 1 : 0.8);
       mapLibreMap.setPaintProperty('hominine-migrations', 'line-width', isPlaying ? 4 : 2);
       mapLibreMap.setPaintProperty('hominine-migrations', 'line-dasharray', isPlaying ? [1, 0] : [3, 2]);
     }
@@ -13724,6 +14141,8 @@ const TRANSLATIONS = {
         timelineViewSimple: 'Simple view',
         timelineViewDetailed: 'Detailed view',
         mobileTimelineExpand: 'Show full timeline',
+        mobileTimelineEnlarge: 'Show the list of milestones',
+        mobileMilestonesTitle: 'Milestones around this date',
         mobileTimelineCollapse: 'Hide full timeline',
         catalogueLangSection: 'Language',
         welcomeTagline: 'From African origins to the peopling of the world',
@@ -13877,6 +14296,8 @@ const TRANSLATIONS = {
         timelineViewSimple: 'Vue simple',
         timelineViewDetailed: 'Vue détaillée',
         mobileTimelineExpand: 'Afficher la frise complète',
+        mobileTimelineEnlarge: 'Afficher la liste des jalons',
+        mobileMilestonesTitle: 'Jalons autour de cette date',
         mobileTimelineCollapse: 'Masquer la frise complète',
         catalogueLangSection: 'Langue',
         welcomeTagline: 'Des origines africaines au peuplement de la Terre',
@@ -14413,18 +14834,66 @@ window.addEventListener('load', initDataViewer);
     setTime(linearToTime(x));
   }
 
+  // Unfolded mobile timeline: the finger drags the timeline, with a short glide on release.
+  var pan = null, glide = 0, pendingDx = 0;
+  function slides() { return isMobileViewport() && isMobileTimelineExpanded(); }
+  function panBy(dx) {
+    var w = document.getElementById('timeline-species-track').offsetWidth;
+    if (w > 8) setTime(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) - dx / w))));
+  }
+  /* Several touch moves can arrive in one frame: redraw the map once for all of them */
+  function queuePan(dx) {
+    if (!pendingDx) requestAnimationFrame(function() { var d = pendingDx; pendingDx = 0; panBy(d); });
+    pendingDx += dx;
+  }
+  function startGlide(v) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var last = performance.now();
+    (function step(now) {
+      var dt = Math.min(40, now - last);
+      last = now;
+      if (dt > 0) { panBy(v * dt); v *= Math.pow(0.995, dt); }
+      glide = Math.abs(v) > 0.03 ? requestAnimationFrame(step) : 0;
+    })(last);
+  }
+
   wrapper.addEventListener('touchstart', function(e) {
-    if (e.target && e.target.closest && e.target.closest('#play-btn')) return;
+    cancelAnimationFrame(glide);
+    if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
+    if (slides()) {
+      pan = { x: fromEvent(e), v: 0, at: e.timeStamp, moved: false };
+      return;
+    }
     dragging = true;
     applyX(fromEvent(e));
   }, { passive: true });
-  wrapper.addEventListener('touchmove',  function(e) { if (!dragging) return; e.preventDefault(); applyX(fromEvent(e)); }, { passive: false });
-  wrapper.addEventListener('touchend',   function()  { dragging = false; }, { passive: true });
+  wrapper.addEventListener('touchmove', function(e) {
+    if (pan) {
+      var x = fromEvent(e), now = e.timeStamp;
+      if (!pan.moved && Math.abs(x - pan.x) < 6) return;
+      if (!pan.moved) { pan.moved = true; stopPlay(); }
+      if (e.cancelable) e.preventDefault();
+      pan.v = (x - pan.x) / Math.max(8, now - pan.at);
+      queuePan(x - pan.x);
+      pan.x = x;
+      pan.at = now;
+      return;
+    }
+    if (!dragging) return;
+    e.preventDefault();
+    applyX(fromEvent(e));
+  }, { passive: false });
+  wrapper.addEventListener('touchend', function(e) {
+    if (pan && pan.moved && e.timeStamp - pan.at < 100) startGlide(pan.v);
+    pan = null;
+    dragging = false;
+  }, { passive: true });
+  wrapper.addEventListener('touchcancel', function() { pan = null; dragging = false; }, { passive: true });
 
   // Click on bands (not on the handle) jumps to that time — ignore Play (inside this wrapper)
   wrapper.addEventListener('click', function(e) {
     if (e.target === document.getElementById('timeline-scrubber')) return;
-    if (e.target.closest && e.target.closest('#play-btn')) return;
+    if (e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
     applyX(e.clientX);
   });
 })();
@@ -14596,7 +15065,6 @@ bootWelcome();
         <div class="burger-section-title" id="catalogue-lang-title">Language</div>
         <div class="burger-lang-row">
           <div class="burger-lang-wrap" translate="no">
-            <span>🌐</span>
             <select id="catalogue-lang-select" data-testid="catalogue-lang-select" aria-label="Language" translate="no">
               <option value="en">English</option>
               <option value="fr">Français</option>
@@ -14676,17 +15144,17 @@ bootWelcome();
         </div>
         <div class="welcome-landmark">
           <span class="welcome-landmark-icon welcome-landmark-icon--cluster" aria-hidden="true">
-            <span class="welcome-glyph" id="welcome-glyph-art" title="Cave art">🎨</span>
-            <span class="welcome-glyph" id="welcome-glyph-beads" title="Symbolic behaviour">📿</span>
-            <span class="welcome-glyph" id="welcome-glyph-burial" title="Symbolic behaviour">⚰</span>
+            <span class="welcome-glyph" id="welcome-glyph-art" title="Cave art" data-picto="🎨"></span>
+            <span class="welcome-glyph" id="welcome-glyph-beads" title="Symbolic behaviour" data-picto="📿"></span>
+            <span class="welcome-glyph" id="welcome-glyph-burial" title="Symbolic behaviour" data-picto="⚰"></span>
           </span>
           <div class="welcome-landmark-label" id="welcome-icon-art">Works and traces</div>
         </div>
         <div class="welcome-landmark">
           <span class="welcome-landmark-icon welcome-landmark-icon--cluster" aria-hidden="true">
-            <span class="welcome-glyph" id="welcome-glyph-tools" title="Lithic technology">⚒</span>
-            <span class="welcome-glyph" id="welcome-glyph-stone" title="Lithic technology">🪨</span>
-            <span class="welcome-glyph" id="welcome-glyph-fire" title="Fire mastery">🔥</span>
+            <span class="welcome-glyph" id="welcome-glyph-tools" title="Lithic technology" data-picto="⚒"></span>
+            <span class="welcome-glyph" id="welcome-glyph-stone" title="Lithic technology" data-picto="🪨"></span>
+            <span class="welcome-glyph" id="welcome-glyph-fire" title="Fire mastery" data-picto="🔥"></span>
           </span>
           <div class="welcome-landmark-label" id="welcome-icon-tools">Tools and objects</div>
         </div>
@@ -14726,7 +15194,7 @@ bootWelcome();
     <svg class="demo-svg-arrows" id="demo-svg-arrows" aria-hidden="true">
       <defs>
         <marker id="demo-arrow-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-          <path d="M0,0 L8,4 L0,8 z" fill="#d4820a"></path>
+          <path d="M0,0 L8,4 L0,8 z" fill="var(--color-primary)"></path>
         </marker>
       </defs>
     </svg>
