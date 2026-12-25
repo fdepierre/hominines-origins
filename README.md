@@ -155,7 +155,7 @@ A single HTML file: [`app/index.html`](app/index.html).
 |------------|------|
 | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 5.9.0 | Interactive vector world map (lazy-loaded from CDN with SRI; map is blank offline) |
 | [Prism](https://prismjs.com/) 1.30.0 | JSON syntax highlighting in the data viewer only (deferred CDN, guarded — unhighlighted JSON if it fails) |
-| Space Grotesk + Space Mono | Typography (Google Fonts CDN; system fonts if it fails) |
+| Atkinson Hyperlegible Next + Mono | Typography (Google Fonts CDN; system fonts if it fails) |
 
 The menu chrome is **English**. Use the browser’s **Translate this page** for any other UI language. Scientific catalogue strings still ship as `{en,fr}` in JSON; the burger **Catalogue language** control switches them (`localStorage` key `ho_catalogue_lang`, or `?lang=fr` / `?lang=en`). A French browser selects Français automatically. Editorial Markdown is English and is also readable inside the app (Sources drawer), so a page translator can localise it.
 

@@ -218,7 +218,7 @@ Source code: `https://github.com/fdepierre/hominines-origins`
 - Single HTML file architecture (intentional).
 - Logarithmic timeline (intentional, not a bug).
 - Catalogue loaded from JSON-LD on disk, with embedded mirrors for fetch failure.
-- Earthy colour palette: amber `#d4820a` on obsidian `#0e0d0b`.
-- Fonts: Space Grotesk + Space Mono (Google Fonts CDN).
+- Cool, high-contrast interface palette (dark and light); warm tones are reserved for the data (skin, species, fire, bone).
+- Fonts: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for the JSON view (Google Fonts CDN).
 - Map: MapLibre GL JS with neutral vector styling and app-managed labels.
 - No frontend build tool and no SPA framework; optional **`npm`** only for the test runner.
