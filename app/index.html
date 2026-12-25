@@ -848,6 +848,8 @@ html[data-map-ready="1"] #map {
   align-items: center;
 }
 .pig-card > :first-child { grid-row: 1 / span 2; }
+.pig-card--spectrum { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+.pig-card--spectrum > :first-child { grid-row: 2; }
 .pig-label {
   align-self: end;
   font-weight: 700;
@@ -2309,7 +2311,7 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
 }
 .welcome-tagline {
   font-size: var(--text-sm); color: var(--color-text-muted);
-  font-style: italic; margin-top: -8px;
+  font-style: italic; margin-top: 0;
 }
 .welcome-critics {
   font-size: 11px;
@@ -2902,6 +2904,11 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   grid-row: 1;
 }
 .human-figure-container .human-figure-col > .human-figure-svg { width: 84px; }
+/* Living H. sapiens: three figures in a row under the table */
+.human-figure-container:has(.human-figure-spectrum-wrap--stacked) { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+.human-figure-container .human-figure-col:has(.human-figure-spectrum-wrap--stacked) { grid-column: 1; grid-row: 2; justify-self: start; }
+.human-figure-container .human-figure-spectrum-wrap--stacked { flex-flow: row wrap; justify-content: flex-start; gap: var(--space-2) var(--space-4); max-width: none; }
+.human-figure-container .human-figure-one-species-label { flex-basis: 100%; max-width: none; margin-top: 0; text-align: left; opacity: 1; color: var(--color-text); }
 
 /* .timeline-species-track height is set dynamically by JS */
 
@@ -3217,9 +3224,17 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     margin-top: 10px;
     padding-top: 36px;
   }
+  /* Fold button sits in the title row, clear of the needle at recent dates */
   html[data-mobile-timeline="expanded"] #mobile-timeline-expand-btn {
-    top: 2px;
+    top: -46px;
+    right: 0;
   }
+  html[data-mobile-timeline="expanded"] #tl-title-strip { padding-right: 48px; }
+  /* Narrow axis: smaller drawings, and only the labels that fit */
+  .event-marker { font-size: 16px; }
+  .event-marker svg:not(.event-picto) { width: 12px; height: 17px; }
+  #events-band .timeline-band-label { display: none; }
+  .timeline-ticks-row .is-minor { display: none; }
 }
 
 @media (min-width: 769px) {
@@ -4921,7 +4936,7 @@ function getSkinSwatch(pig, T) {
       background: linear-gradient(to right, ${stops});
       border-radius: var(--radius-full);
       border: 2px solid var(--color-border);
-      width: 160px; height: 22px;
+      width: 100%; height: 22px;
       flex-shrink: 0;
     "></div>`;
   }
@@ -5447,7 +5462,7 @@ function renderPanel(species) {
       <div class="pigmentation-section">
         <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}</div>
         <div class="pigmentation-grid">
-          <div class="pig-card">
+          <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
             <div class="pig-label">${T('skinLabel','Skin')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.skin.desc)}</div>
@@ -5758,17 +5773,17 @@ function initTimeline() {
   // --- Date ticks ---
   const keyTimes = [
     { t: -7000000, label: '7 Ma' },
-    { t: -5000000, label: '5 Ma', dx: -4 },
+    { t: -5000000, label: '5 Ma', dx: -4, minor: true },
     { t: -4100000, label: '4,1 Ma', dx: 4 },
-    { t: -2400000, label: '2,4 Ma' },
+    { t: -2400000, label: '2,4 Ma', minor: true },
     { t: -1800000, label: '1,8 Ma' },
     { t: -700000,  label: '700 ka' },
-    { t: -400000,  label: '400 ka', dx: -4 },
+    { t: -400000,  label: '400 ka', dx: -4, minor: true },
     { t: -315000,  label: '315 ka', dx: 4 },
     { t: -100000,  label: '100 ka' },
     { t: -45000,   label: '45 ka' },
     { t: -14000,   label: '14 ka' },
-    { t: -10000,   label: '10 ka' },
+    { t: -10000,   label: '10 ka', minor: true },
     { t: -5000,    label: '5 ka' },
     { t: -2000,    label: '2 ka', dx: -14 },
   ];
@@ -5778,6 +5793,7 @@ function initTimeline() {
     tick.className = 'tl-tick';
     tick.style.left = xpct + '%';
     if (kt.dx) tick.style.setProperty('--tick-dx', kt.dx + 'px');
+    if (kt.minor) tick.classList.add('is-minor');
     tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text">' + kt.label + '</span>';
     tick.style.cursor = 'pointer';
     tick.addEventListener('click', () => setTime(kt.t));
@@ -14592,7 +14608,7 @@ window.addEventListener('load', initDataViewer);
   }
 
   wrapper.addEventListener('touchstart', function(e) {
-    if (e.target && e.target.closest && e.target.closest('#play-btn')) return;
+    if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
     dragging = true;
     applyX(fromEvent(e));
   }, { passive: true });
@@ -14602,7 +14618,7 @@ window.addEventListener('load', initDataViewer);
   // Click on bands (not on the handle) jumps to that time — ignore Play (inside this wrapper)
   wrapper.addEventListener('click', function(e) {
     if (e.target === document.getElementById('timeline-scrubber')) return;
-    if (e.target.closest && e.target.closest('#play-btn')) return;
+    if (e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
     applyX(e.clientX);
   });
 })();
