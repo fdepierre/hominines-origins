@@ -68,6 +68,21 @@
     }
   } catch (e) { /* ignore */ }
 })();
+
+// Theme: a stored choice wins, otherwise follow the OS. Runs before first paint
+// so a dark-mode visitor never sees a flash of the light palette.
+(function() {
+  var stored = null;
+  try { stored = localStorage.getItem('ho_theme'); } catch (e) { /* ignore */ }
+  if (stored !== 'light' && stored !== 'dark') {
+    var dark = false;
+    try {
+      dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    } catch (e) { /* ignore */ }
+    stored = dark ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', stored);
+})();
 </script>
 
 <!-- MapLibre: loaded on demand in JS (avoids blocking first paint on slow links). -->
@@ -718,6 +733,7 @@ html[data-map-ready="1"] #map {
 }
 
 .species-name {
+  color: var(--species-color, var(--color-text));
   font-size: 1.25rem;
   font-family: inherit;
   font-weight: 700;
@@ -727,6 +743,13 @@ html[data-map-ready="1"] #map {
   max-width: 100%;
   word-break: normal;
   overflow-wrap: break-word;
+}
+/* Dark theme: raise the lightness of dark species colours to reach 4.5:1 on the
+   panel. Hue is kept, and colours that are already light enough do not change. */
+@supports (color: oklch(from red l c h)) {
+  [data-theme="dark"] .species-name {
+    color: oklch(from var(--species-color, var(--color-text)) max(l, 0.64) c h);
+  }
 }
 .species-name-common {
   font-size: inherit;
@@ -1647,6 +1670,12 @@ html[data-map-ready="1"] #map {
   line-height: inherit;
   padding: 6px var(--space-3);
 }
+.burger-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
 .burger-btn-row {
   display: flex; gap: var(--space-2);
   min-width: 0;
@@ -2060,6 +2089,11 @@ html[data-map-ready="1"] #map {
   background: var(--color-primary-highlight); 
   border-color: var(--color-primary);
   color: var(--color-primary);
+}
+[data-theme-toggle] [data-theme-icon] {
+  display: flex;
+  line-height: 0;
+  flex-shrink: 0;
 }
 .layer-btn-dot {
   width: 8px;
@@ -5302,7 +5336,7 @@ function renderPanel(species) {
       <div class="side-panel-header${hasTri ? ' side-panel-header--certainty' : ''}">
         <div class="side-panel-header-text">
           <div class="period-label">${formatTime(species.start)} ${T('periodTo','to')} ${formatTime(species.end)}</div>
-          <div class="species-name" translate="no" style="color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
+          <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
         ${renderCertaintyTriIcon(species, T)}
@@ -7112,16 +7146,19 @@ function initLayerToggles() {
 // THEME TOGGLE
 // =====================================================================
 // Persists on <html data-theme="light|dark"> and localStorage ho_theme.
+// First visit has no stored value and follows prefers-color-scheme; the boot
+// script in <head> applies that before first paint.
 // CSS variables flip; MapLibre palette is reapplied in applyMapLibreNeutralBasemap.
-const SVG_SUN  = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
-const SVG_MOON = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+const SVG_SUN  = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
+const SVG_MOON = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
 /** Apply light or dark theme to <html> and restyle the map palette. */
 function setTheme(theme) {
   const root = document.documentElement;
   root.setAttribute('data-theme', theme);
-  document.querySelectorAll('[data-theme-toggle]').forEach(b => {
-    b.innerHTML = theme === 'light' ? SVG_MOON : SVG_SUN;
+  try { localStorage.setItem('ho_theme', theme); } catch (e) { /* ignore */ }
+  document.querySelectorAll('[data-theme-toggle] [data-theme-icon]').forEach(i => {
+    i.innerHTML = theme === 'light' ? SVG_MOON : SVG_SUN;
   });
   if (mapLibreMap) {
     applyMapLibreNeutralBasemap(mapLibreMap, theme === 'dark');
@@ -7133,7 +7170,7 @@ function setTheme(theme) {
   });
 }
 
-/** Bind the sun/moon button; persist theme in localStorage. */
+/** Bind the sun/moon button; setTheme persists the choice. */
 function initThemeToggle() {
   const root = document.documentElement;
   function readTheme() {
@@ -7142,7 +7179,9 @@ function initThemeToggle() {
   // Always derive next theme from the DOM so external setAttribute / setTheme stay in sync with clicks
   document.querySelectorAll('[data-theme-toggle]').forEach(btn => {
     const t = readTheme();
-    btn.innerHTML = t === 'light' ? SVG_MOON : SVG_SUN;
+    btn.querySelectorAll('[data-theme-icon]').forEach(i => {
+      i.innerHTML = t === 'light' ? SVG_MOON : SVG_SUN;
+    });
     btn.addEventListener('click', () => {
       const cur = readTheme();
       const next = cur === 'dark' ? 'light' : 'dark';
@@ -7528,8 +7567,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Statut d'hominine et bipédie contestés (Wolpoff 2002 ; Macchiarelli 2020). Position phylogénétique non tranchée : pré-hominine ou simple grand singe miocène ?",
-        "en": "Hominin status and bipedalism contested (Wolpoff 2002; Macchiarelli 2020). Phylogenetic position unresolved: pre-hominin or Miocene great ape?"
+        "fr": "Statut d'hominine et bipédie contestés (Wolpoff 2002 ; Macchiarelli 2020). Position phylogénétique non tranchée : pré-hominine ou simple grand singe miocène ? Cazenave et al. (2025) contestent la bipédie habituelle ; Williams et al. (2026) défendent une bipédie non obligatoire.",
+        "en": "Hominin status and bipedalism contested (Wolpoff 2002; Macchiarelli 2020). Phylogenetic position unresolved: pre-hominin or Miocene great ape? Cazenave et al. (2025) dispute habitual bipedalism; Williams et al. (2026) argue for non-obligate bipedalism."
       },
       "hominin:regions": [
         {
@@ -7576,6 +7615,11 @@ const _EMBEDDED_SPECIES = {
         {
           "name": "Macchiarelli et al. (2020) 10.1016/j.jhevol.2020.102898",
           "identifier": "10.1016/j.jhevol.2020.102898",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Cazenave et al. (2025) 10.1016/j.jhevol.2024.103557",
+          "identifier": "10.1016/j.jhevol.2024.103557",
           "hominin:supports": "debate"
         }
       ]
@@ -8406,7 +8450,7 @@ const _EMBEDDED_SPECIES = {
         "en": "\"Upright Man\" — first great traveller"
       },
       "hominin:periodStart": -1800000,
-      "hominin:periodEnd": -250000,
+      "hominin:periodEnd": -184000,
       "hominin:color": "#C04010",
       "hominin:lane": 2,
       "hominin:heightM": {
@@ -8469,8 +8513,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "H. erectus sensu lato est probablement un groupement polyphylétique (Rogers et al. 2020) ; variations régionales importantes.",
-        "en": "H. erectus sensu lato is probably a polyphyletic grouping (Rogers et al. 2020); marked regional variation."
+        "fr": "H. erectus sensu lato est probablement un groupement polyphylétique (Rogers et al. 2020) ; variations régionales importantes. 2026 : des dents de Chine du Sud attribuées à H. erectus sont datées d'environ 324–184 ka ; la fin de période du catalogue passe à 184 ka ; des âges plus récents rapportés ailleurs (108 ka) n'ont pas été réexaminés ici.",
+        "en": "H. erectus sensu lato is probably a polyphyletic grouping (Rogers et al. 2020); marked regional variation. 2026: teeth from southern China attributed to H. erectus are dated to about 324–184 ka; the catalogue end date is now 184 ka; younger ages reported elsewhere (108 ka) have not been reviewed here."
       },
       "hominin:regions": [
         {
@@ -8635,6 +8679,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Rogers et al. (2004) 10.1086/381006",
           "identifier": "10.1086/381006",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Liao et al. (2026) 10.1038/s41586-026-11271-3",
+          "identifier": "10.1038/s41586-026-11271-3",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Westaway et al. (2026) 10.1038/s41586-026-11155-6",
+          "identifier": "10.1038/s41586-026-11155-6",
+          "hominin:supports": "behavior"
         }
       ]
     },
@@ -8839,8 +8893,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Trois positions concurrentes, aucune consensuelle. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) proposent une espèce distincte, Homo juluensis, regroupant Xujiayao (holotype), Xuchang (paratype), Penghu 1 et possiblement les Dénisoviens. Chris Stringer préfère regrouper la plupart de ces fossiles sous Homo longi, nom qui a la priorité de nomenclature (2021). Ni Xijun — auteur de la description initiale d'H. longi — juge les données insuffisantes pour valider un taxon supplémentaire. La reconstruction numérique du crâne de Yunxian 2 par Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signée par Stringer et Ni, place ce fossile de ~1 Ma comme membre précoce du clade asiatique H. longi incluant les Dénisoviens, sans clore le débat. Le point de blocage est commun aux trois positions : aucun ADN nucléaire hors Harbin. À corriger dans la vulgarisation : H. juluensis n'est pas une découverte de terrain mais une proposition de reclassement (Xujiayao est fouillé depuis les années 1970), et le clivage n'oppose pas la Chine à l'Occident — Ni et Wu appartiennent à la même académie et défendent des positions opposées.",
-        "en": "Three competing positions, none consensual. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) propose a distinct species, Homo juluensis, grouping Xujiayao (holotype), Xuchang (paratype), Penghu 1 and possibly the Denisovans. Chris Stringer prefers to group most of these fossils under Homo longi, which has nomenclatural priority (2021). Ni Xijun — who authored the original H. longi description — considers the data insufficient to validate an additional taxon. The digital reconstruction of the Yunxian 2 cranium by Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signed by Stringer and Ni, places this ~1 Ma fossil as an early member of the Asian H. longi clade including the Denisovans, without settling the debate. All three positions face the same limit: no nuclear DNA outside Harbin. To correct in popular accounts: H. juluensis is not a field discovery but a reclassification proposal (Xujiayao has been excavated since the 1970s), and the split is not China versus the West — Ni and Wu belong to the same academy and hold opposing views."
+        "fr": "Trois positions concurrentes, aucune consensuelle. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) proposent une espèce distincte, Homo juluensis, regroupant Xujiayao (holotype), Xuchang (paratype), Penghu 1 et possiblement les Dénisoviens. Chris Stringer préfère regrouper la plupart de ces fossiles sous Homo longi, nom qui a la priorité de nomenclature (2021). Ni Xijun — auteur de la description initiale d'H. longi — juge les données insuffisantes pour valider un taxon supplémentaire. La reconstruction numérique du crâne de Yunxian 2 par Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signée par Stringer et Ni, place ce fossile de ~1 Ma comme membre précoce du clade asiatique H. longi incluant les Dénisoviens, sans clore le débat. Le point de blocage est commun aux trois positions : aucun ADN nucléaire hors Harbin. À corriger dans la vulgarisation : H. juluensis n'est pas une découverte de terrain mais une proposition de reclassement (Xujiayao est fouillé depuis les années 1970), et le clivage n'oppose pas la Chine à l'Occident — Ni et Wu appartiennent à la même académie et défendent des positions opposées. 2026 : les protéines de Xujiayao, holotype d'H. juluensis, le rattachent à la lignée dénisovienne (Xing et al.), sans trancher la question des noms d'espèce. 2026 : une datation par enfouissement place les crânes de Yunxian à 1,77 ± 0,11 Ma et ses auteurs les nomment H. erectus (Tu et al.) ; l'âge comme l'attribution restent débattus.",
+        "en": "Three competing positions, none consensual. Bae C.J. & Wu X. (Nature Communications 15:9479, 2024, DOI 10.1038/s41467-024-53918-7) propose a distinct species, Homo juluensis, grouping Xujiayao (holotype), Xuchang (paratype), Penghu 1 and possibly the Denisovans. Chris Stringer prefers to group most of these fossils under Homo longi, which has nomenclatural priority (2021). Ni Xijun — who authored the original H. longi description — considers the data insufficient to validate an additional taxon. The digital reconstruction of the Yunxian 2 cranium by Feng et al. (Science 389:1320-1324, 2025, DOI 10.1126/science.ado9202), co-signed by Stringer and Ni, places this ~1 Ma fossil as an early member of the Asian H. longi clade including the Denisovans, without settling the debate. All three positions face the same limit: no nuclear DNA outside Harbin. To correct in popular accounts: H. juluensis is not a field discovery but a reclassification proposal (Xujiayao has been excavated since the 1970s), and the split is not China versus the West — Ni and Wu belong to the same academy and hold opposing views. 2026: proteins from Xujiayao, the H. juluensis holotype, place it in the Denisovan lineage (Xing et al.), without settling species naming. 2026: burial dating places the Yunxian crania at 1.77 ± 0.11 Ma and its authors call them H. erectus (Tu et al.); both age and attribution remain debated."
       },
       "hominin:regions": [
         {
@@ -8866,8 +8920,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 32.834,
           "lng": 110.585,
           "note": {
-            "fr": "Yunxian 2, ~1 Ma — membre précoce du clade H. longi (Science 2025)",
-            "en": "Yunxian 2, ~1 Ma — early member of the H. longi clade (Science 2025)"
+            "fr": "Yunxian 2, ~1 ou ~1,77 Ma (débattu) — membre précoce du clade H. longi (Science 2025) ou H. erectus",
+            "en": "Yunxian 2, ~1 or ~1.77 Ma (debated) — early member of the H. longi clade (Science 2025) or H. erectus"
           }
         },
         {
@@ -8945,6 +8999,16 @@ const _EMBEDDED_SPECIES = {
         {
           "name": "Bae & Wu (2024) 10.1038/s41467-024-55313-8",
           "identifier": "10.1038/s41467-024-55313-8",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Xing et al. (2026) 10.1038/s41586-026-11132-z",
+          "identifier": "10.1038/s41586-026-11132-z",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Tu et al. (2026) 10.1126/sciadv.ady2270",
+          "identifier": "10.1126/sciadv.ady2270",
           "hominin:supports": "debate"
         }
       ]
@@ -9400,6 +9464,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Iasi et al. (2024) 10.1126/science.adq3010",
           "identifier": "10.1126/science.adq3010",
           "hominin:supports": "debate"
+        },
+        {
+          "name": "Robitaille et al. (2026) 10.1126/sciadv.aej0132",
+          "identifier": "10.1126/sciadv.aej0132",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Pomeroy et al. (2026) 10.1038/s41598-026-69193-z",
+          "identifier": "10.1038/s41598-026-69193-z",
+          "hominin:supports": "behavior"
         }
       ]
     },
@@ -9471,8 +9545,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Identification Dragon Man = Dénisovien confirmée par protéomique + ADNmt (Fu Qiaomei et al., 2025). ADN nucléaire pas encore disponible — certains paléoanthropologues attendent confirmation définitive. Second front ouvert depuis 2024 : le rattachement des autres fossiles chinois du Pléistocène moyen est contesté entre Homo longi (Stringer), Homo juluensis (Bae & Wu) et une position de prudence (Ni Xijun) — voir l'entrée « longi » du catalogue.",
-        "en": "Dragon Man = Denisovan identification confirmed by proteomics + mtDNA (Fu Qiaomei et al., 2025). Nuclear DNA not yet available — some palaeoanthropologists await definitive confirmation. A second front has opened since 2024: the placement of the other Middle Pleistocene Chinese fossils is contested between Homo longi (Stringer), Homo juluensis (Bae & Wu) and a cautious position (Ni Xijun) — see the “longi” catalogue entry."
+        "fr": "Identification Dragon Man = Dénisovien confirmée par protéomique + ADNmt (Fu Qiaomei et al., 2025). ADN nucléaire pas encore disponible — certains paléoanthropologues attendent confirmation définitive. Second front ouvert depuis 2024 : le rattachement des autres fossiles chinois du Pléistocène moyen est contesté entre Homo longi (Stringer), Homo juluensis (Bae & Wu) et une position de prudence (Ni Xijun) — voir l'entrée « longi » du catalogue. 2026 : en Chine du Sud, des dents évoquent les Dénisoviens, d'autres un Homo archaïque non identifié.",
+        "en": "Dragon Man = Denisovan identification confirmed by proteomics + mtDNA (Fu Qiaomei et al., 2025). Nuclear DNA not yet available — some palaeoanthropologists await definitive confirmation. A second front has opened since 2024: the placement of the other Middle Pleistocene Chinese fossils is contested between Homo longi (Stringer), Homo juluensis (Bae & Wu) and a cautious position (Ni Xijun) — see the “longi” catalogue entry. 2026: in southern China, some teeth point to Denisovans, others to an unresolved archaic Homo."
       },
       "hominin:regions": [
         {
@@ -9608,6 +9682,26 @@ const _EMBEDDED_SPECIES = {
           "name": "Fu et al. (2025) 10.1016/j.cell.2025.05.040",
           "identifier": "10.1016/j.cell.2025.05.040",
           "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Xing et al. (2026) 10.1038/s41586-026-11132-z",
+          "identifier": "10.1038/s41586-026-11132-z",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Rao et al. (2026) 10.1038/s41586-026-10976-9",
+          "identifier": "10.1038/s41586-026-10976-9",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Ruan et al. (2026) 10.1038/s41586-026-10997-4",
+          "identifier": "10.1038/s41586-026-10997-4",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Xing et al. (2026) 10.1038/s41586-026-11341-6",
+          "identifier": "10.1038/s41586-026-11341-6",
+          "hominin:supports": "debate"
         }
       ]
     },
@@ -11140,7 +11234,7 @@ const _EMBEDDED_EVENTS = {
       "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Braun et al., Nature Communications 16 (2025) 10.1038/s41467-025-64244-x",
+      "hominin:dateReference": "Braun et al., Nature Communications 16 (2025) 10.1038/s41467-025-64244-x; Braun et al., Nature (2026) 10.1038/s41586-026-11386-7",
       "description": {
         "fr": "Séquence Oldowayen continue sur ~300 000 ans — Namorotukunan, Koobi Fora, Kenya.",
         "en": "Continuous Oldowan sequence over ~300,000 years — Namorotukunan, Koobi Fora, Kenya."
@@ -11153,7 +11247,12 @@ const _EMBEDDED_EVENTS = {
           "latitude": 3.94,
           "longitude": 36.17
         }
-      }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Autre site : Ali Toyta 2 (Ledi-Geraru, 2,6 Ma) montre le dépeçage d'un éléphant ; le résumé ne désigne pas de taxon fabricant.",
+        "en": "Separate site: Ali Toyta 2 (Ledi-Geraru, 2.6 Ma) records elephant butchery; the abstract names no toolmaking taxon."
+      },
+      "hominin:lastReviewed": "2026-12-25"
     },
     {
       "@type": "Event",
@@ -11271,24 +11370,24 @@ const _EMBEDDED_EVENTS = {
       "@type": "Event",
       "@id": "yunxian-longi",
       "name": {
-        "fr": "Racine profonde du clade Homo longi / Dénisoviens",
-        "en": "Deep root of the Homo longi / Denisovan clade"
+        "fr": "Crânes de Yunxian : âge et attribution débattus",
+        "en": "Yunxian crania: age and attribution debated"
       },
       "hominin:icon": "🦴",
       "hominin:color": "#805090",
-      "hominin:dateYearsBP": -1000000,
+      "hominin:dateYearsBP": -1770000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:lastReviewed": "2026-08-30",
+      "hominin:lastReviewed": "2026-12-25",
       "hominin:uncertaintyNote": {
-        "fr": "Trois positions concurrentes (H. longi, H. juluensis, données insuffisantes) ; pas d'ADN nucléaire hors Harbin. H. juluensis est un reclassement de fossiles connus, pas une découverte de terrain.",
-        "en": "Three competing positions (H. longi, H. juluensis, insufficient data); no nuclear DNA outside Harbin. H. juluensis is a reclassification of known fossils, not a field discovery."
+        "fr": "Trois positions concurrentes (H. longi, H. juluensis, données insuffisantes) ; pas d'ADN nucléaire hors Harbin. H. juluensis est un reclassement de fossiles connus, pas une découverte de terrain. La date de 1,77 Ma (incertitude totale ±0,11) diverge d'estimations antérieures (ESR/U-séries : 1,10 ± 0,16 Ma).",
+        "en": "Three competing positions (H. longi, H. juluensis, insufficient data); no nuclear DNA outside Harbin. H. juluensis is a reclassification of known fossils, not a field discovery. The 1.77 Ma date (total uncertainty ±0.11) differs from earlier estimates (ESR/U-series: 1.10 ± 0.16 Ma)."
       },
-      "hominin:dateReference": "Feng et al., Science 389:1320 (2025) 10.1126/science.ado9202",
+      "hominin:dateReference": "Tu et al., Science Advances (2026) 10.1126/sciadv.ady2270; Feng et al., Science 389:1320 (2025) 10.1126/science.ado9202",
       "description": {
-        "fr": "Reconstruction numérique de Yunxian 2 (Hubei) : membre précoce du clade asiatique H. longi (incl. Dénisoviens), groupe frère de H. sapiens. Débat concurrent H. juluensis (Bae & Wu 2024) ; pas d'ADN nucléaire.",
-        "en": "Digital reconstruction of Yunxian 2 (Hubei): early member of the Asian H. longi clade (incl. Denisovans), sister to H. sapiens. Competing H. juluensis proposal (Bae & Wu 2024); no nuclear DNA."
+        "fr": "Crânes de Yunxian (Hubei), datés à ~1,77 Ma par enfouissement (2026), contre ~1 Ma auparavant. H. erectus pour les auteurs de la datation ; membre précoce du clade H. longi (incl. Dénisoviens), groupe frère de H. sapiens, selon la reconstruction de Yunxian 2 (2025, calée sur ~1 Ma). Pas d'ADN nucléaire.",
+        "en": "Yunxian crania (Hubei), burial-dated to ~1.77 Ma (2026), versus ~1 Ma previously. H. erectus for the dating authors; early member of the H. longi clade (incl. Denisovans), sister to H. sapiens, in the 2025 Yunxian 2 reconstruction (anchored at ~1 Ma). No nuclear DNA."
       },
       "location": {
         "@type": "Place",
@@ -11715,7 +11814,7 @@ const _EMBEDDED_EVENTS = {
       "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y",
+      "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y; Gelabert et al., Science Advances (2026) 10.1126/sciadv.aeh6128",
       "description": {
         "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Deux vagues de dispersion confirmées par génomique (2024).",
         "en": "First major H. sapiens material culture in Europe (43–28 ka). Two dispersal waves confirmed by genomics (2024)."
@@ -11728,7 +11827,12 @@ const _EMBEDDED_EVENTS = {
           "latitude": 44.93,
           "longitude": 1.27
         }
-      }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Des génomes gravettiens (2026) remettent en question une continuité génétique régionale de l'Aurignacien au Solutréen.",
+        "en": "Gravettian genomes (2026) challenge regional genetic continuity from the Aurignacian to the Solutrean."
+      },
+      "hominin:lastReviewed": "2026-12-25"
     },
     {
       "@type": "Event",
@@ -11827,7 +11931,7 @@ const _EMBEDDED_EVENTS = {
       "hominin:category": "migration",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217",
+      "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217; Springer et al., Science Advances (2026) 10.1126/sciadv.aeh0707",
       "description": {
         "fr": "Monte Verde II reclassé Holocène moyen par Surovell et al. (Science 2026). Débat pré-Clovis non résolu — l'un des débats les plus actifs en 2026.",
         "en": "Monte Verde II reclassified mid-Holocene by Surovell et al. (Science 2026). Pre-Clovis debate unresolved — one of the most active debates in 2026."
@@ -11840,7 +11944,12 @@ const _EMBEDDED_EVENTS = {
           "latitude": -41.5,
           "longitude": -73.0
         }
-      }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "À White Sands, les empreintes sont datées de 23,5 à 21,7 ka ; ce site ne tranche pas à lui seul le débat.",
+        "en": "At White Sands, footprints are dated to 23.5–21.7 ka; this one site does not settle the debate."
+      },
+      "hominin:lastReviewed": "2026-12-25"
     },
     {
       "@type": "Event",
@@ -13495,6 +13604,7 @@ const TRANSLATIONS = {
     translation: {
       ui: {
         toggleTheme: 'Toggle light/dark mode',
+        themeLabel: 'Theme',
         play: 'Play', pause: 'Pause',
         pageTitle: 'Hominines — Evolution & Migrations on Earth',
         appSubtitle: 'Explore nearly seven and a half million years of human migrations',
@@ -13650,6 +13760,7 @@ const TRANSLATIONS = {
     translation: {
       ui: {
         toggleTheme: 'Thème clair / sombre',
+        themeLabel: 'Thème',
         play: 'Lecture', pause: 'Pause',
         pageTitle: 'Hominines — Évolution et migrations sur Terre',
         appSubtitle: 'Explorer près de sept millions et demi d’années de migrations humaines',
@@ -14483,12 +14594,18 @@ bootWelcome();
       <!-- Language (JSON + chrome en/fr) + browser translate hint -->
       <div>
         <div class="burger-section-title" id="catalogue-lang-title">Language</div>
-        <div class="burger-lang-wrap" translate="no">
-          <span>🌐</span>
-          <select id="catalogue-lang-select" data-testid="catalogue-lang-select" aria-label="Language" translate="no">
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-          </select>
+        <div class="burger-lang-row">
+          <div class="burger-lang-wrap" translate="no">
+            <span>🌐</span>
+            <select id="catalogue-lang-select" data-testid="catalogue-lang-select" aria-label="Language" translate="no">
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+            </select>
+          </div>
+          <button type="button" class="layer-btn" data-testid="theme-toggle" data-theme-toggle data-i18n-title="ui.toggleTheme">
+            <span data-theme-icon aria-hidden="true"></span>
+            <span data-i18n="ui.themeLabel">Theme</span>
+          </button>
         </div>
         <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
         <div class="burger-btn-row" style="margin-top:var(--space-3)">
