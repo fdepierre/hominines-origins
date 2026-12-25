@@ -23,7 +23,7 @@ reference documents in [`data/`](../data/README.md).
 | Lalueza-Fox et al. (2007) — A melanocortin 1 receptor allele suggests varying pigmentation among Neanderthals | 10.1126/science.1147417 | Neanderthal MC1R R307G variant |
 | Wilde et al. (2014) — Direct evidence for positive selection of skin, hair and eye pigmentation in Europeans | 10.1073/pnas.1316513111 | European pigmentation selection |
 | Günther & Jakobsson (2016) — Genes mirror migrations and cultures in prehistoric Europe | 10.1016/j.gde.2016.09.004 | Ancient genomics review |
-| Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1101/2025.01.29.635495 | Method behind the Upper Palaeolithic pigmentation counts (preprint) |
+| Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
 
 ## Ancient genomics & population movements
 

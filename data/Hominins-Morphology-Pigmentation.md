@@ -4,6 +4,10 @@
 >
 > **Maintenance:** keep this filename stable (no year stamp). When new papers appear, update this document in place and record the review date below — then check whether `app/data/` needs a corresponding change. New to this folder? Start at [`README.md`](README.md).
 >
+> **Citation correction:** the 2026 *Biology & Philosophy* article on the
+> *H. naledi* burial claims is by Bedetti & Meneganzin, not Currie & Sterelny
+> (checked against Crossref and the publisher page) — 25 December 2026.
+>
 > **Last reviewed:** 30 August 2026 — catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -286,7 +290,7 @@ that verification over the whole repository.
 [^T6]: Hublin J.-J. et al., work on the phylogenetic reassessment of *H. antecessor* in light of Thomas Quarry I, *Nature* (2026). DOI [10.1038/s41586-025-09914-y](https://doi.org/10.1038/s41586-025-09914-y)
 [^T8]: Martinón-Torres M. et al., "No scientific evidence that *Homo naledi* buried their dead and produced rock art", *Journal of Human Evolution* 195:103464 (2024). DOI [10.1016/j.jhevol.2023.103464](https://doi.org/10.1016/j.jhevol.2023.103464)
 [^T8b]: Berger L.R. et al., "Evidence for deliberate burial of the dead by *Homo naledi*", *eLife* 12: RP89106 (1 September 2025). PMC12401548. DOI [10.7554/eLife.89106](https://doi.org/10.7554/eLife.89106). Note: the *eLife* reviewed-preprint process produced diverging assessments — at least one reviewer updated to a supportive position in March 2025; a second reviewer retained substantial reservations. The methodological critique by Martinón-Torres et al. 2024[^T8] stands in the literature unrebutted. Claim status: ACTIVE_DEBATE / INDIRECT_DATA (tokens unchanged).
-[^T8c]: Currie A. & Sterelny K., "Buried, or maybe not: adherence to evidential standards in palaeontology", *Biology & Philosophy* (published online 22 July 2026). DOI [10.1007/s10539-026-10026-8](https://doi.org/10.1007/s10539-026-10026-8). A philosophy-of-science analysis of whether the burial evidence meets field standards. Does not resolve the empirical debate.
+[^T8c]: Bedetti M. & Meneganzin A., "Buried, or maybe not: adherence to evidential standards in paleoanthropology", *Biology & Philosophy* 41: 24 (published online 23 July 2026). DOI [10.1007/s10539-026-10026-8](https://doi.org/10.1007/s10539-026-10026-8). A philosophy-of-science analysis of whether the burial evidence meets field standards. Does not resolve the empirical debate.
 [^HJ1]: Bae C.J. & Wu X., "Making sense of eastern Asian Late Quaternary hominin variability", *Nature Communications* 15:9479 (2 November 2024). DOI [10.1038/s41467-024-53918-7](https://doi.org/10.1038/s41467-024-53918-7)
 [^HJ2]: Feng X., Yin Q., Gao F., Lu D. et al., with Stringer C. & Ni X., "The phylogenetic position of the Yunxian cranium elucidates the origin of *Homo longi* and the Denisovans", *Science* 389(6767):1320–1324 (25 September 2025). DOI [10.1126/science.ado9202](https://doi.org/10.1126/science.ado9202)
 [^HJ3]: Author correction to Bae & Wu 2024, *Nature Communications* 15:10697 (19 December 2024). DOI [10.1038/s41467-024-55313-8](https://doi.org/10.1038/s41467-024-55313-8)
