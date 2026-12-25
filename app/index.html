@@ -142,10 +142,10 @@
   --color-surface-2:      #26221c;
   --color-surface-offset: #2e2920;
   --color-divider:        #3a3228;
-  --color-border:         #4a4038;
+  --color-border:         #5e5245;
   --color-text:           #ede5d4;
-  --color-text-muted:     #a89880;
-  --color-text-faint:     #8a7a68;
+  --color-text-muted:     #c9bba3;
+  --color-text-faint:     #ab9c86;
   --color-text-inverse:   #141210;
 
   /* Amber / ocre = accent principal */
@@ -638,7 +638,7 @@ html[data-map-ready="1"] #map {
   text-shadow: 0 1px 2px rgba(255,255,255,0.85);
 }
 .continent-label-marker {
-  color: rgba(237, 229, 212, 0.78);
+  color: rgba(237, 229, 212, 0.94);
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
@@ -653,6 +653,23 @@ html[data-map-ready="1"] #map {
 [data-theme="light"] .continent-label-marker {
   color: rgba(26, 18, 8, 0.54);
   text-shadow: 0 1px 3px rgba(255,255,255,0.9);
+}
+
+/* Dark theme: zoom buttons follow the panel colours instead of MapLibre white */
+[data-theme="dark"] .maplibregl-ctrl-group {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+[data-theme="dark"] .maplibregl-ctrl-group button + button {
+  border-top-color: var(--color-border);
+}
+[data-theme="dark"] .maplibregl-ctrl-group .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+/* Dark theme: thin light outline so dark figures stand out from the card and the map */
+[data-theme="dark"] .human-figure-container .human-figure-svg,
+[data-theme="dark"] .maplibre-walking-figure-body svg {
+  filter: drop-shadow(0 0 1px rgba(237, 229, 212, 0.75));
 }
 
 /* Custom markers */
@@ -1008,7 +1025,7 @@ html[data-map-ready="1"] #map {
   height: 10px;
   border-radius: 4px;
   cursor: pointer;
-  opacity: 0.85;
+  opacity: 0.35;
   transition: height 0.1s ease-out, top 0.1s ease-out, opacity 0.15s, filter 0.15s, box-shadow 0.1s ease-out;
   touch-action: manipulation;
   overflow: hidden;
@@ -1076,6 +1093,32 @@ html[data-map-ready="1"] #map {
     0 0 2px #000,
     0 1px 3px rgba(0,0,0,0.95),
     0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Dark theme: veil the bar of species absent at the current date, not its name.
+   Names may run past a short bar instead of being cut (one row per species). */
+[data-theme="dark"] .species-lane,
+[data-theme="dark"] .species-lane--group-subtle:not(.active) {
+  opacity: 1;
+  overflow: visible;
+}
+[data-theme="dark"] .species-lane:not(.active)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  background: var(--color-surface);
+  opacity: 0.5;
+}
+[data-theme="dark"] .species-lane-label {
+  max-width: none;
+  overflow: visible;
+  text-shadow:
+    0 0 2px #000,
+    0 0 3px #000,
+    0 1px 3px #000;
 }
 
 /* === NEEDLE wrapper — spans ALL rows of the footer === */
@@ -1874,7 +1917,7 @@ html[data-map-ready="1"] #map {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
 }
 .species-lane--group-subtle:not(.active) {
-  opacity: 0.5 !important;
+  opacity: 0.5;
 }
 
 /* #needle-wrapper: margin-top pushes *all* layers (needle/Play abs. included); padding-top only affects in-flow rows */
@@ -1889,7 +1932,7 @@ html[data-map-ready="1"] #map {
   #tl-title-strip.timeline-header {
     padding: 6px 0;
   }
-  #needle-wrapper { margin-top: 8px; padding-top: 6px; }
+  #needle-wrapper { margin-top: 8px; padding-top: 18px; }
   .timeline-needle-handle { top: -6px; }
 }
 
@@ -4013,14 +4056,14 @@ function applyMapLibreNeutralBasemap(map, isDark) {
     } catch (e) { /* style may not expose this property */ }
   }
   const palette = isDark ? {
-    water: '#101722',
-    land: '#24211b',
-    border: '#5a5043',
-    coast: '#526b75',
+    water: '#0d1523',
+    land: '#3e382d',
+    border: '#877a68',
+    coast: '#7f9ca8',
     geo: '#526b75',
     geoLabel: '#87949a',
     countryLabel: '#b9ac97',
-    halo: '#24211b',
+    halo: '#3e382d',
   } : {
     water: '#d8e5e8',
     land: '#f1eadc',
@@ -4034,6 +4077,9 @@ function applyMapLibreNeutralBasemap(map, isDark) {
   paint('background', 'background-color', palette.water);
   paint('countries-fill', 'fill-color', palette.land);
   paint('countries-fill', 'fill-opacity', 0.96);
+  // The demo style draws Crimea in a layer of its own, with its own colour.
+  paint('crimea-fill', 'fill-color', palette.land);
+  paint('crimea-fill', 'fill-opacity', 0.96);
   paint('countries-boundary', 'line-color', palette.border);
   paint('countries-boundary', 'line-opacity', 0.62);
   paint('countries-boundary', 'line-width', 0.6);
@@ -5451,7 +5497,7 @@ function isMobileViewport() {
 function getLaneMetrics() {
   return isMobileViewport()
     ? { h: 8, gap: 1 }
-    : { h: 7, gap: 1 };
+    : { h: 9, gap: 1 };
 }
 
 /** Sort species oldest-first so row 0 is the bottom lane. */
@@ -5500,7 +5546,7 @@ function layoutSpeciesLanesForCurrentTime() {
   const base = getLaneMetrics();
   const h0 = base.h;
   const gap = base.gap;
-  const h1 = Math.max(h0 + 4, Math.round(h0 * 1.5));
+  const h1 = h0 + 3;
   const laneModels = buildTimelineLaneModels();
   const n = laneModels.length;
   const ct = currentTime;
@@ -5535,7 +5581,6 @@ function layoutSpeciesLanesForCurrentTime() {
     lane.classList.toggle('active', isActive);
     lane.classList.toggle('species-lane--group', isGroup);
     lane.classList.toggle('species-lane--group-subtle', isGroup && !isActive && !!selInside);
-    lane.style.opacity = isActive ? '1' : '0.35';
     var baseRowH = isGroup ? h0 + 1 : h0;
     const h = isActive ? h1 : baseRowH;
     const topPx = gap + getLaneTop(laneIdx, n, compactLm);
@@ -7163,7 +7208,7 @@ function setTheme(theme) {
   if (mapLibreMap) {
     applyMapLibreNeutralBasemap(mapLibreMap, theme === 'dark');
     updateMapLibreLabels();
-    document.getElementById('map').style.background = theme === 'dark' ? '#101722' : '#d8e5e8';
+    document.getElementById('map').style.background = theme === 'dark' ? '#0d1523' : '#d8e5e8';
   }
   requestAnimationFrame(function () {
     syncTimelineBandsToSpeciesTrack();
