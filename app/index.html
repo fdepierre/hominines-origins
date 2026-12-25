@@ -2223,6 +2223,7 @@ html[data-map-ready="1"] #map {
   0%, 100% { background-color: var(--color-surface); }
   50% { background-color: var(--color-primary-highlight); }
 }
+@keyframes sheetHint { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-5px); } 90% { transform: translateY(1px); } }
 @keyframes playPulseIcon { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 #play-btn.pulse {
   animation: playPulse 1.8s ease-in-out infinite;
@@ -3151,7 +3152,22 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     touch-action: none;
     -webkit-tap-highlight-color: transparent;
   }
-  #mobile-timeline-expand-btn span { width: 40px; height: 4px; background: var(--color-border); }
+  /* The bar is bent into an arrow that points where a tap will take the sheet */
+  #mobile-timeline-expand-btn svg {
+    width: 44px;
+    height: 14px;
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 3.5;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+  html[data-mobile-sheet="large"] #mobile-timeline-expand-btn svg { transform: scaleY(-1); }
+  /* Until the sheet is first moved, the arrow hops now and then */
+  #mobile-timeline-expand-btn.is-hinting svg { animation: sheetHint 3s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-timeline-expand-btn.is-hinting svg { animation: none; }
+  }
   #play-btn {
     left: 0 !important;
     top: 24px !important;
@@ -3426,7 +3442,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <span class="timeline-current-label" id="timeline-current-label">— 4.1 Ma</span>
       <!-- Mobile only: handle of the bottom sheet (folded, medium, large) -->
       <button type="button" id="mobile-timeline-expand-btn" data-testid="mobile-timeline-expand"
-              aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline"><span aria-hidden="true"></span></button>
+              aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M4 11 22 4 40 11"/></svg></button>
 
       <!-- Vertical needle shaft UNDER species lanes so lane labels aren't covered; handle is sibling below -->
       <div class="timeline-full-needle" id="timeline-full-needle" aria-hidden="true"></div>
@@ -5967,6 +5983,7 @@ function syncMobileTimelineExpandBtn() {
 /** Switch the sheet content to one detent, without touching its height. */
 function setMobileSheetContent(detent) {
   if (detent === mobileSheetDetent()) return;
+  document.getElementById('mobile-timeline-expand-btn').classList.remove('is-hinting');
   const root = document.documentElement;
   const wasFolded = !isMobileTimelineExpanded();
   if (detent === 'folded') root.removeAttribute('data-mobile-timeline');
@@ -6079,6 +6096,7 @@ function initMobileTimelineExpand() {
   if (!btn || btn._hoExpandWired) return;
   btn._hoExpandWired = true;
   initMobileSheetHandle(btn);
+  btn.classList.add('is-hinting');
   /* The large sheet would hide the view the person just asked for */
   document.getElementById('mobile-tab-bar').addEventListener('click', function (e) {
     if (e.target.closest('.mobile-tab') && mobileSheetDetent() === 'large') setMobileSheet('folded');
