@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Resync embedded JSON constants in app/index.html from app/data/*.json.
 
+Also writes DATA_VERSION, a hash of both files that keeps browsers from
+loading an outdated copy after a deploy.
+
 Usage:
   python scripts/sync_embedded.py          # write mirrors into app/index.html
   python scripts/sync_embedded.py --check  # exit 0 if in sync, non-zero if not
@@ -9,7 +12,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -27,6 +32,8 @@ BEGIN_EVENTS = "// === BEGIN_EMBEDDED_EVENTS ==="
 END_EVENTS = "// === END_EMBEDDED_EVENTS ==="
 
 MARKERS = (BEGIN_SPECIES, END_SPECIES, BEGIN_EVENTS, END_EVENTS)
+
+DATA_VERSION_RE = re.compile(r"^const DATA_VERSION = '([^']*)';$", re.MULTILINE)
 
 
 def _require_unique_markers(html: str) -> None:
@@ -84,6 +91,22 @@ def _replace_block(html: str, begin: str, end: str, body: str) -> str:
     return html[:i] + "\n" + body + "\n" + html[j:]
 
 
+def data_version(species: dict, events: dict) -> str:
+    """Short hash of the content of both files, whatever their line endings."""
+    content = json.dumps([species, events], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+
+
+def _embedded_version(html: str) -> str:
+    found = DATA_VERSION_RE.findall(html)
+    if len(found) != 1:
+        raise SystemExit(
+            "ERROR: `const DATA_VERSION = '…';` missing or not unique in "
+            f"{INDEX_HTML.relative_to(ROOT)}"
+        )
+    return found[0]
+
+
 def load_sources() -> tuple[dict, dict]:
     species = json.loads(SPECIES_JSON.read_text(encoding="utf-8"))
     events = json.loads(EVENTS_JSON.read_text(encoding="utf-8"))
@@ -96,6 +119,7 @@ def check() -> int:
     html = INDEX_HTML.read_text(encoding="utf-8")
     try:
         emb_species, emb_events = _extract_embedded(html)
+        emb_version = _embedded_version(html)
     except SystemExit as exc:
         print(exc, file=sys.stderr)
         return 1
@@ -118,6 +142,10 @@ def check() -> int:
         )
         ok = False
 
+    if emb_version != data_version(species, events):
+        print("DIVERGE: DATA_VERSION does not match app/data/.", file=sys.stderr)
+        ok = False
+
     if ok:
         print(
             "OK — embedded JSON matches app/data/ "
@@ -138,6 +166,7 @@ def sync() -> int:
     species, events = load_sources()
     html = INDEX_HTML.read_text(encoding="utf-8")
     _require_unique_markers(html)
+    _embedded_version(html)
 
     new_html = _replace_block(
         html, BEGIN_SPECIES, END_SPECIES, _format_const("_EMBEDDED_SPECIES", species)
@@ -145,6 +174,9 @@ def sync() -> int:
     new_html = _replace_block(
         new_html, BEGIN_EVENTS, END_EVENTS, _format_const("_EMBEDDED_EVENTS", events)
     )
+
+    version = data_version(species, events)
+    new_html = DATA_VERSION_RE.sub(f"const DATA_VERSION = '{version}';", new_html)
 
     if new_html == html:
         print("No change needed.")
