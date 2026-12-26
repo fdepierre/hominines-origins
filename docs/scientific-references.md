@@ -157,7 +157,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Freidline et al. (2023) — Early presence of Homo sapiens in Southeast Asia by 86–68 kyr at Tam Pà Ling, Northern Laos | 10.1038/s41467-023-38715-y | Early dispersal to Laos |
 | Westaway et al. (2017) — An early modern human presence in Sumatra 73,000–63,000 years ago | 10.1038/nature23452 | Lida Ajer |
 | Hershkovitz et al. (2015) — Levantine cranium from Manot Cave (Israel) foreshadows the first European modern humans | 10.1038/nature14134 | Manot 1, ~55 ka |
-| O'Connell et al. (2018) — When did Homo sapiens first reach Southeast Asia and Sahul? | 10.1073/pnas.1808385115 | Critique of dates older than 50 ka |
+| O’Connell et al. (2018) — When did Homo sapiens first reach Southeast Asia and Sahul? | 10.1073/pnas.1808385115 | Critique of dates older than 50 ka |
 | Sümer et al. (2025) — Earliest modern human genomes constrain timing of Neanderthal admixture | 10.1038/s41586-024-08420-x | Admixture at 45–49 ka, pigmentation variants |
 | Villa et al. (2012) — Border Cave and the beginning of the Later Stone Age in South Africa | 10.1073/pnas.1202629109 | Later Stone Age at ~44 ka |
 | Scerri et al. (2021) — Continuity of the Middle Stone Age into the Holocene | 10.1038/s41598-020-79418-4 | Middle Stone Age until ~11 ka in Senegal |
