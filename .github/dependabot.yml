@@ -7,10 +7,6 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    ignore:
-      # MapLibre 6 ships ES modules only: the app has to be adapted first
-      - dependency-name: maplibre-gl
-        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /

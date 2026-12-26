@@ -4181,44 +4181,62 @@ function mapWorldCenter() {
 }
 
 // MapLibre (~large) loads after the document and i18n; timeline + shell paint first on slow links.
-// Pinned with SRI hashes: recompute both when bumping the version, otherwise the
+// Pinned with SRI hashes: recompute all three when bumping the version, otherwise the
 // browser refuses the files and the map silently fails to load.
 //   curl -sfL <url> | openssl dgst -sha384 -binary | openssl base64 -A
 const MAPLIBRE_CDN = {
-  css: 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css',
-  js:  'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js',
-  cssIntegrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK',
-  jsIntegrity:  'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF',
+  css:    'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css',
+  js:     'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs',
+  worker: 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl-worker.mjs',
+  cssIntegrity:    'sha384-0VSxjfmKF/t6E4OLAwRKd90fl8AF2H9tSH2JdL/wZEGOZ02aH7SJvhJj29HLYGS8',
+  jsIntegrity:     'sha384-5JKYOf952FMbke/L/yT2gDmThpALZY9TcxlRgcdksJ1g0GtVdCIq46Jn7EqDZqmY',
+  workerIntegrity: 'sha384-MJFPzhRoR8RQY3I/RZGnXEirJ79TFbwW2imAqN2rAevm/S8dHKh4Qn8kVMsSpFIE',
 };
 
-/** Inject MapLibre CSS+JS from the CDN (once) and resolve when the script loads. */
-function loadMapLibre() {
-  if (typeof maplibregl !== 'undefined' && maplibregl) {
-    return Promise.resolve();
-  }
-  if (window.__maplibreLoadPromise) {
-    return window.__maplibreLoadPromise;
-  }
-  window.__maplibreLoadPromise = new Promise(function (resolve, reject) {
-    var head = document.head;
-    if (!document.querySelector('link[href="' + MAPLIBRE_CDN.css + '"]')) {
-      var link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = MAPLIBRE_CDN.css;
-      link.integrity = MAPLIBRE_CDN.cssIntegrity;
-      link.crossOrigin = 'anonymous';
-      head.appendChild(link);
-    }
+/** Load the library, an ES module, and resolve with its exports. import() cannot carry an
+    SRI hash, so a <script> tag fetches and checks the file; import() then reuses that copy. */
+function importMapLibre() {
+  return new Promise(function (resolve, reject) {
     var s = document.createElement('script');
+    s.type = 'module';
     s.src = MAPLIBRE_CDN.js;
     s.integrity = MAPLIBRE_CDN.jsIntegrity;
     s.crossOrigin = 'anonymous';
-    s.async = true;
     s.setAttribute('data-ho-maplibre', '1');
-    s.onload = function () { resolve(); };
+    s.onload = resolve;
     s.onerror = function () { reject(new Error('MapLibre failed to load')); };
-    head.appendChild(s);
-  });
+    document.head.appendChild(s);
+  }).then(function () { return import(MAPLIBRE_CDN.js); });
+}
+
+/** The worker is a second file. Left alone, MapLibre would load it without an SRI check. */
+function fetchMapLibreWorker() {
+  return fetch(MAPLIBRE_CDN.worker, { integrity: MAPLIBRE_CDN.workerIntegrity })
+    .then(function (r) {
+      if (!r.ok) throw new Error('MapLibre worker failed to load (' + r.status + ')');
+      return r.text();
+    })
+    .then(function (code) {
+      return URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    });
+}
+
+/** Load MapLibre from the CDN (once) and resolve when window.maplibregl is usable. */
+function loadMapLibre() {
+  if (window.__maplibreLoadPromise) {
+    return window.__maplibreLoadPromise;
+  }
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = MAPLIBRE_CDN.css;
+  link.integrity = MAPLIBRE_CDN.cssIntegrity;
+  link.crossOrigin = 'anonymous';
+  document.head.appendChild(link);
+  window.__maplibreLoadPromise = Promise.all([importMapLibre(), fetchMapLibreWorker()])
+    .then(function (loaded) {
+      loaded[0].setWorkerUrl(loaded[1]);
+      window.maplibregl = loaded[0];
+    });
   return window.__maplibreLoadPromise;
 }
 
