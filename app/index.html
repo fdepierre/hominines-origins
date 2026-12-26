@@ -1585,19 +1585,21 @@ html[data-map-ready="1"] #map {
 #band-tooltip.is-pinned .tip-scroll { margin-right: -14px; padding-right: 14px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
 .plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
 .plain-text { display: block; }
-.plain-agree { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--color-border); }
+.plain-agree { display: block; margin: 0; padding: 8px 0 4px; border-top: 1px solid var(--color-border); font-size: 15px; }
+.evidence-body .plain-agree { margin: 0; }
+/* A chevron alone says "there is more"; the whole strip is clickable, its name is spoken and shown on hover */
 .evidence-toggle {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; padding: 4px 0;
-  border: 0; background: none; color: var(--color-primary);
-  font: inherit; font-weight: 600; text-align: start; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; clear: both;
+  width: 100%; height: 28px; margin-top: 4px; padding: 0;
+  border: 0; background: none; color: var(--color-primary); cursor: pointer;
 }
 .evidence-toggle::after {
-  content: ''; width: 7px; height: 7px; margin-top: -4px;
+  content: ''; width: 10px; height: 10px; margin-top: -6px;
   border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
-.evidence-toggle[aria-expanded="true"]::after { margin-top: 4px; transform: rotate(-135deg); }
-.evidence-toggle:hover { text-decoration: underline; text-underline-offset: 3px; }
-@media (pointer: coarse) { .evidence-toggle { min-height: 44px; } }
+.evidence-toggle[aria-expanded="true"]::after { margin-top: 6px; transform: rotate(-135deg); }
+.evidence-toggle:hover { color: var(--color-text); }
+@media (pointer: coarse) { .evidence-toggle { height: 44px; } }
 .evidence-toggle:focus-visible, .tip-close:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 .evidence-body { padding-top: 4px; font-size: 14px; line-height: 1.45; }
 .evidence-body .event-picto { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
@@ -1614,7 +1616,7 @@ html[data-map-ready="1"] #map {
 }
 .is-reachable .tip-close { visibility: hidden; }
 .map-event-popup--plain { pointer-events: auto; }
-.plain-section { padding: var(--space-4) var(--space-6) 0; font-size: 16px; line-height: 1.5; }
+.plain-section { padding: var(--space-4) var(--space-6) var(--space-2); font-size: 16px; line-height: 1.5; }
 .plain-status { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
 .plain-status th, .plain-status td { padding: 6px 0; border-top: 1px solid var(--color-border); text-align: start; vertical-align: top; }
 .plain-status th { font-weight: 400; padding-inline-end: 12px; }
@@ -1623,8 +1625,6 @@ html[data-map-ready="1"] #map {
 .side-panel-header--plain .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 .side-panel-header--plain .species-name { font-size: 1rem; margin: 4px 0; }
 .side-panel-header--plain .period-label { order: 2; margin: 0; }
-.evidence-section { margin-top: var(--space-4); padding: var(--space-3) var(--space-6); border-top: 1px solid var(--color-border); font-size: 14px; line-height: 1.45; }
-.evidence-section h3 { margin: 0; font-size: 16px; font-weight: 700; }
 /* Species card: figure and colours first, kept short so that the text starts on the first screen */
 .side-panel-header--plain ~ .pigmentation-section { padding-bottom: 0; }
 .side-panel-header--plain ~ .pigmentation-section .pigmentation-grid { row-gap: var(--space-2); margin-bottom: 0; }
@@ -4559,6 +4559,9 @@ function initMapLibre() {
     revealMapLibreWhenStyled();
   });
   mapLibreMap.on('zoomend', updateMapLibreLabels);
+  mapLibreMap.on('move', function () {
+    if (mapLibreEventPopup && mapLibreEventPopup.isOpen()) pinMapLibrePopupInMap(mapLibreEventPopup);
+  });
 }
 
 /** Entry point used by bootApp — currently just initMapLibre(). */
@@ -4802,25 +4805,34 @@ function mapLibreHoverPopupOptions(offsetPx) {
   };
 }
 
-/** Flip anchor if needed; never slide the box across the map (that hid other icons). */
+/** Keep the whole hover card in the visible map: take the first side of the marker where it fits,
+    and slide it only when no side is large enough. */
 function pinMapLibrePopupInMap(popup) {
-  if (!popup || !mapLibreMap) return;
-  requestAnimationFrame(function () {
-    var el = popup.getElement && popup.getElement();
-    var mapEl = mapLibreMap.getContainer();
-    if (!el || !mapEl) return;
-    var mapRect = mapEl.getBoundingClientRect();
-    var tipRect = el.getBoundingClientRect();
-    var next = popup.options.anchor;
-    if (tipRect.bottom > mapRect.bottom - 2) next = 'bottom';
-    else if (tipRect.top < mapRect.top + 2) next = 'top';
-    else if (tipRect.left < mapRect.left + 2) next = 'left';
-    else if (tipRect.right > mapRect.right - 2) next = 'right';
-    if (next && next !== popup.options.anchor) {
-      popup.options.anchor = next;
-      popup.setOffset(10);
-    }
+  const el = popup && popup.getElement && popup.getElement();
+  const box = el && el.querySelector('.maplibregl-popup-content');
+  if (!box || !mapLibreMap) return;
+  const map = mapLibreMap.getContainer().getBoundingClientRect();
+  const m = 6, gap = 14, reach = gap + 10; // reach: marker offset + arrow
+  const area = { l: m, t: m, r: map.width - m, b: Math.min(map.bottom, document.getElementById('timeline').getBoundingClientRect().top) - map.top - m };
+  const at = mapLibreMap.project(popup.getLngLat());
+  const w = box.offsetWidth, h = box.offsetHeight;
+  const sides = [
+    ['bottom', at.x - w / 2, at.y - reach - h, 0, -gap],
+    ['top', at.x - w / 2, at.y + reach, 0, gap],
+    ['left', at.x + reach, at.y - h / 2, gap, 0],
+    ['right', at.x - reach - w, at.y - h / 2, -gap, 0],
+    ['bottom-left', at.x, at.y - reach - h, 0, -gap],
+    ['bottom-right', at.x - w, at.y - reach - h, 0, -gap],
+    ['top-left', at.x, at.y + reach, 0, gap],
+    ['top-right', at.x - w, at.y + reach, 0, gap]
+  ].map(function (s) {
+    const dx = Math.max(area.l - s[1], Math.min(0, area.r - w - s[1]));
+    const dy = Math.max(area.t - s[2], Math.min(0, area.b - h - s[2]));
+    return { anchor: s[0], offset: [s[3] + dx, s[4] + dy], slide: Math.abs(dx) + Math.abs(dy) };
   });
+  const best = sides.reduce(function (a, b) { return b.slide < a.slide ? b : a; });
+  popup.options.anchor = best.anchor;
+  popup.setOffset(best.offset);
 }
 
 function mapPopupShortText(text, maxLen) {
@@ -5956,7 +5968,7 @@ function renderPanel(species) {
 
       <!-- Pigmentation -->
       <div class="pigmentation-section">
-        <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}</div>
+        <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}${plain && species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed', '(assumed)') : ''}</div>
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
@@ -5978,9 +5990,7 @@ function renderPanel(species) {
       </div>
 
 
-      ${plain ? speciesPlainHtml(species, T) + renderPanelGroupMembers(species) +
-        '<section class="evidence-section" aria-labelledby="species-evidence-title"><h3 id="species-evidence-title">' + bandTipEscapeHtml(T('evidenceTitle', 'The scientific evidence')) + '</h3>' +
-        '<div class="evidence-body">' + speciesEvidenceHtml(species, T) + '</div></section>' : `
+      ${plain ? speciesPlainHtml(species, T) + renderPanelGroupMembers(species) : `
       <!-- Tools -->
       <div class="tools-section">
         <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
@@ -7080,8 +7090,8 @@ function installBandTooltipGlobalCloserIfNeeded() {
 
 /* ---- Plain text first, evidence on request -------------------------------
    Level 1 (plain) is for any reader; level 2 (evidence) keeps the full scientific note.
-   The choice is remembered while the page is open, for milestones and species alike. */
-let _evidenceOpen = false;
+   Every card starts on level 1; what the reader unfolds stays open while that card is shown. */
+const _evidenceFor = { event: null, species: null };
 
 /** Date in full words: "315,000 years ago", never "315 ka". */
 function plainYears(t) {
@@ -7106,17 +7116,22 @@ function sourceLinksHtml(list) {
 
 function capitalise(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 
-/** Button + folded block shared by the milestone card and the species panel. */
-function evidenceBlockHtml(id, inner) {
-  return '<button type="button" class="evidence-toggle" aria-expanded="' + _evidenceOpen + '" aria-controls="' + id + '">' +
-    bandTipEscapeHtml(uiT('evidenceTitle', 'The scientific evidence')) + '</button>' +
-    '<div class="evidence-body" id="' + id + '"' + (_evidenceOpen ? '' : ' hidden') + '>' + inner + '</div>';
+/** Chevron-only button: its name is for screen readers and the mouse tooltip. */
+function evidenceButtonHtml(attrs) {
+  const name = bandTipEscapeHtml(uiT('evidenceMore', 'More: what specialists think, and the scientific evidence'));
+  return '<button type="button" class="evidence-toggle" aria-label="' + name + '" title="' + name + '" ' + attrs + '></button>';
 }
 
-/** Same link on a card that is only hovered: it pins the card where it stands and unfolds the evidence. */
+/** Button + folded block shared by the milestone card and the species panel (kind: event or species). */
+function evidenceBlockHtml(kind, id, inner) {
+  const open = _evidenceFor[kind] === id;
+  return evidenceButtonHtml('data-evidence-kind="' + kind + '" data-evidence-for="' + bandTipEscapeHtml(id) + '" aria-expanded="' + open + '" aria-controls="' + kind + '-evidence"') +
+    '<div class="evidence-body" id="' + kind + '-evidence"' + (open ? '' : ' hidden') + '>' + inner + '</div>';
+}
+
+/** Same button on a card that is only hovered: it pins the card where it stands and unfolds the rest. */
 function evidenceOpenerHtml(ev) {
-  return '<button type="button" class="evidence-toggle" data-open-event="' + bandTipEscapeHtml(ev.id) + '" aria-expanded="false">' +
-    bandTipEscapeHtml(uiT('evidenceTitle', 'The scientific evidence')) + '</button>';
+  return evidenceButtonHtml('data-open-event="' + bandTipEscapeHtml(ev.id) + '" aria-expanded="false"');
 }
 
 function openEvidenceFromHover(btn) {
@@ -7125,7 +7140,7 @@ function openEvidenceFromHover(btn) {
   const rect = (popup || document.getElementById('band-tooltip')).getBoundingClientRect();
   if (!ev) return;
   stopPlay();
-  _evidenceOpen = true;
+  _evidenceFor.event = ev.id;
   _eventsPeek.ownsTip = true;
   _eventsPeek.pinnedTipId = ev.id;
   if (isMobileViewport()) _bandTipPinKey = 'event:' + ev.id;
@@ -7137,9 +7152,10 @@ document.addEventListener('click', function (e) {
   const btn = e.target.closest && e.target.closest('.evidence-toggle');
   if (btn && btn.dataset.openEvent) { openEvidenceFromHover(btn); return; }
   if (btn) {
-    _evidenceOpen = btn.getAttribute('aria-expanded') !== 'true';
-    btn.setAttribute('aria-expanded', String(_evidenceOpen));
-    document.getElementById(btn.getAttribute('aria-controls')).hidden = !_evidenceOpen;
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    _evidenceFor[btn.dataset.evidenceKind] = open ? btn.dataset.evidenceFor : null;
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
     if (btn.closest('#band-tooltip')) fitPinnedTip();
     return;
   }
@@ -7164,6 +7180,7 @@ function plainPigment(desc) {
 function closePinnedTip() {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !tip.classList.contains('is-pinned')) return;
+  _evidenceFor.event = null;
   _eventsPeek.pinnedTipId = null;
   _eventsPeek.ownsTip = false;
   _eventsPeek.tipEvId = null;
@@ -7182,36 +7199,39 @@ function fitPinnedTip() {
   tip.style.top = Math.max(8, bottom - tip.offsetHeight) + 'px';
 }
 
-/** Level 1 of a milestone: what was found, why it matters, do specialists agree. */
+/** Level 1 of a milestone: what was found and why it matters. */
 function eventPlainHtml(ev) {
-  const dl = ev['hominin:debateLevel'];
   return '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(ev.plainTitle) + '</strong>' +
     '<span class="plain-date">' + bandTipEscapeHtml(plainDate(ev.time)) + '</span>' +
-    '<span class="plain-text">' + bandTipEscapeHtml(ev.plainText) + '</span>' +
-    '<span class="plain-agree"><strong>' + bandTipEscapeHtml(uiT('plainAgree_' + dl, '')) + '</strong> ' +
-    bandTipEscapeHtml(ev.plainOpen) + '</span>';
+    '<span class="plain-text">' + bandTipEscapeHtml(ev.plainText) + '</span>';
 }
 
-/** Level 2 of a milestone: the current scientific note, unchanged, with clickable sources. */
+/** Level 2 of a milestone: do specialists agree, then the scientific note, unchanged, with clickable sources. */
 function eventEvidenceHtml(ev) {
   const h = function (k, fb) { return '<h4>' + bandTipEscapeHtml(uiT(k, fb)) + '</h4>'; };
   const dl = ev['hominin:debateLevel'], et = ev['hominin:evidenceType'];
-  return '<p>' + bandTipEscapeHtml(ev.label + '. ' + ev.desc) + '</p>' +
+  return '<p class="plain-agree"><strong>' + bandTipEscapeHtml(uiT('plainAgree_' + dl, '')) + '</strong> ' + bandTipEscapeHtml(ev.plainOpen) + '</p>' +
+    h('evidenceTitle', 'The scientific evidence') + '<p>' + bandTipEscapeHtml(ev.label + '. ' + ev.desc) + '</p>' +
     h('evidenceDebate', 'Level of debate') + '<p>' + bandTipEscapeHtml(capitalise(certaintyDebateLevelLabel(dl, uiT))) + '</p>' +
     h('evidenceType', 'Type of evidence') + '<p>' + bandTipEscapeHtml(capitalise(certaintyEvidShortLabel(et, uiT))) + '</p>' +
     (ev.source ? h('evidenceSources', 'Published articles') + sourceLinksHtml(ev.source.split(/;\s*/)) : '');
 }
 
-/** Level 1 of a species: plain summary, then one status line per topic. */
+/** Level 1 of a species: plain summary. The rest unfolds below it. */
 function speciesPlainHtml(species, T) {
-  const rows = [['taxonomy', 'plainTopicTaxonomy', 'Its place in our family'], ['behavior', 'plainTopicBehavior', 'How it lived'], ['pigmentation', 'plainTopicPigmentation', 'Skin, eyes and hair']];
   return '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p>' +
-    '<p class="plain-agree"><strong>' + bandTipEscapeHtml(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + bandTipEscapeHtml(species.plainOpen) + '</p>' +
+    evidenceBlockHtml('species', species.id, speciesAgreementHtml(species, T) + speciesEvidenceHtml(species, T)) + '</div>';
+}
+
+/** What is still unsettled, then one status line per topic. */
+function speciesAgreementHtml(species, T) {
+  const rows = [['taxonomy', 'plainTopicTaxonomy', 'Its place in our family'], ['behavior', 'plainTopicBehavior', 'How it lived'], ['pigmentation', 'plainTopicPigmentation', 'Skin, eyes and hair']];
+  return '<p class="plain-agree"><strong>' + bandTipEscapeHtml(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + bandTipEscapeHtml(species.plainOpen) + '</p>' +
     '<table class="plain-status"><tbody>' + rows.map(function (r) {
       const dl = species['hominin:' + r[0] + 'DebateLevel'];
       return '<tr><th scope="row">' + bandTipEscapeHtml(T(r[1], r[2])) + '</th><td><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' +
         bandTipEscapeHtml(T('plainStatus_' + dl, '')) + '</td></tr>';
-    }).join('') + '</tbody></table></div>';
+    }).join('') + '</tbody></table>';
 }
 
 /** Level 2 of a species: certainty by topic, technologies, debate, every reference. */
@@ -7221,7 +7241,7 @@ function speciesEvidenceHtml(species, T) {
     const status = [certaintyDebateLevelLabel(species['hominin:' + k + 'DebateLevel'], T), certaintyEvidShortLabel(species['hominin:' + k + 'EvidenceType'], T)].filter(Boolean).join(' · ');
     return h(label) + '<p>' + bandTipEscapeHtml(capitalise(status)) + '</p>';
   };
-  return '<div class="evidence-triangle">' + renderCertaintyTriIcon(species, T) + '</div>' +
+  return h(T('evidenceTitle', 'The scientific evidence')) + '<div class="evidence-triangle">' + renderCertaintyTriIcon(species, T) + '</div>' +
     topic('taxonomy', T('certaintyDomainTax', 'Taxonomy')) +
     topic('behavior', T('certaintyDomainBehavior', 'Behaviour')) +
     topic('pigmentation', T('certaintyDomainPig', 'Pigmentation')) + '<p>' + certLabelHtml(species.pigmentation.certLabel) + '</p><p>' + bandTipEscapeHtml([species.pigmentation.skin.desc, species.pigmentation.eyes.desc, species.pigmentation.hair.desc].join(' · ')) + '</p>' +
@@ -7237,7 +7257,7 @@ function eventTooltipHtml(ev, pinned) {
     if (!pinned) return '<span class="tip-close" aria-hidden="true"></span>' + eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
       evidenceOpenerHtml(ev);
     return '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' + eventCardPictogramHtml(ev) +
-      eventPlainHtml(ev) + evidenceBlockHtml('event-evidence', eventEvidenceHtml(ev)) + '</div>';
+      eventPlainHtml(ev) + evidenceBlockHtml('event', ev.id, eventEvidenceHtml(ev)) + '</div>';
   }
   const catLabel = getCategoryLabel(ev.category);
   const srcHtml  = ev.source
@@ -15910,6 +15930,8 @@ const TRANSLATIONS = {
         plainOpenTitle: 'What is still unsettled.',
         plainClose: 'Close',
         evidenceTitle: 'The scientific evidence',
+        plainAssumed: '(assumed)',
+        evidenceMore: 'More: what specialists think, and the scientific evidence',
         evidenceDebate: 'Level of debate',
         evidenceType: 'Type of evidence',
         evidenceSources: 'Published articles',
@@ -16093,6 +16115,8 @@ const TRANSLATIONS = {
         plainOpenTitle: 'Ce qu’on ne sait pas encore.',
         plainClose: 'Fermer',
         evidenceTitle: 'Les preuves scientifiques',
+        plainAssumed: '(supposée)',
+        evidenceMore: 'En savoir plus : l’avis des spécialistes et les preuves scientifiques',
         evidenceDebate: 'Niveau de débat',
         evidenceType: 'Type de preuve',
         evidenceSources: 'Articles publiés',
