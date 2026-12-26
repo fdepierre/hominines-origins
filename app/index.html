@@ -623,6 +623,23 @@ html[data-map-ready="1"] #map {
 
 .maplibregl-map { font-family: var(--font-body); background: var(--map-water); }
 
+/* Shown instead of the map when its library or style cannot load (reportMapUnavailable). */
+#map-unavailable {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-6);
+  text-align: center;
+  background: var(--map-water);
+  color: var(--color-text);
+  font: var(--text-sm) var(--font-body);
+}
+#map-unavailable[hidden] { display: none; }
+
 /* ===== SHARED TOOLTIP TOKEN =====
    Tous les tooltips (CSS ::after, .map-tooltip, #band-tooltip) utilisent les
    mêmes variables pour garantir un rendu homogène dans les deux thèmes. */
@@ -3354,6 +3371,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
     <!-- MAP -->
     <div class="map-container">
       <div id="map" data-testid="map"></div>
+      <p id="map-unavailable" data-testid="map-unavailable" role="alert" hidden></p>
 
       <!-- Burger menu button — top-left of map -->
       <button id="burger-btn" type="button" data-testid="burger-menu-button">
@@ -4008,10 +4026,10 @@ function mapWorldCenter() {
 // browser refuses the files and the map silently fails to load.
 //   curl -sfL <url> | openssl dgst -sha384 -binary | openssl base64 -A
 const MAPLIBRE_CDN = {
-  css: 'https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.css',
-  js:  'https://unpkg.com/maplibre-gl@5.9.0/dist/maplibre-gl.js',
-  cssIntegrity: 'sha384-gNYNsUmuZqDYiT3gbirWTV5K7rt71RoveS/yXAaU09d4ZUmeDVTD3XoqB6uJAIFR',
-  jsIntegrity:  'sha384-81ppUWZZO+pveTPk4qU9cZuScEFULHfuOMHVJHFZ7xVBlWQTG1zsPrVIMGAl1WMb',
+  css: 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css',
+  js:  'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js',
+  cssIntegrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK',
+  jsIntegrity:  'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF',
 };
 
 /** Inject MapLibre CSS+JS from the CDN (once) and resolve when the script loads. */
@@ -4227,6 +4245,43 @@ function revealMapLibreWhenStyled() {
   });
 }
 
+// The map depends on two outside hosts (library and style). If either fails or
+// hangs, the rest of the app must stay usable: data-map-failed + ho:map-failed
+// release the welcome panel. A map that arrives late clears the failure.
+const MAP_LOAD_TIMEOUT_MS = 10000;
+
+function mapIsReady() {
+  return document.documentElement.getAttribute('data-map-ready') === '1';
+}
+
+function mapHasFailed() {
+  return document.documentElement.getAttribute('data-map-failed') === '1';
+}
+
+function fillMapUnavailableText() {
+  const el = document.getElementById('map-unavailable');
+  if (el && !el.hidden) {
+    el.textContent = uiT('mapUnavailable', 'The map could not load. Check your connection and reload.');
+  }
+}
+
+function reportMapUnavailable(err) {
+  if (mapIsReady() || mapHasFailed()) return;
+  console.error('[Hominines]', err);
+  document.documentElement.setAttribute('data-map-failed', '1');
+  const el = document.getElementById('map-unavailable');
+  if (el) el.hidden = false;
+  fillMapUnavailableText();
+  setTime(currentTime); // label, lanes and panel, normally drawn once the map is created
+  document.dispatchEvent(new CustomEvent('ho:map-failed'));
+}
+
+function clearMapUnavailable() {
+  document.documentElement.removeAttribute('data-map-failed');
+  const el = document.getElementById('map-unavailable');
+  if (el) el.hidden = true;
+}
+
 /** Create the MapLibre map, apply the neutral style, then draw app layers. */
 function initMapLibre() {
   if (typeof maplibregl === 'undefined') return;
@@ -4248,8 +4303,15 @@ function initMapLibre() {
   mapLibreMap.touchZoomRotate.disableRotation();
   mapLibreMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   mapLibreMap.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+  // An error before any style has loaded means the style itself is unreachable.
+  let styleLoaded = false;
+  mapLibreMap.once('style.load', function () { styleLoaded = true; });
+  mapLibreMap.on('error', function (e) {
+    if (!styleLoaded) reportMapUnavailable((e && e.error) || new Error('Map style failed to load'));
+  });
   mapLibreMap.on('load', function () {
     mapLibreReady = true;
+    clearMapUnavailable();
     applyMapLibreNeutralBasemap(mapLibreMap, document.documentElement.getAttribute('data-theme') === 'dark');
     updateMapLibre();
     updateMapLibreLabels();
@@ -12441,7 +12503,8 @@ async function ej_json(r) { return r.json(); }
 // Chrome UI and catalogue share one language (en | fr).
 // Default: navigator.language starts with "fr" → French; otherwise English
 // (so non-FR browsers can use Translate this page).
-// ?lang= wins. The burger select sets `_userLangOverride` for this view only.
+// ?lang= sets the starting language. The burger select sets `_userLangOverride`,
+// which wins over it for this view only.
 let _userLangOverride = null;
 
 function browserPrefersFrenchCatalogue() {
@@ -12449,11 +12512,11 @@ function browserPrefersFrenchCatalogue() {
 }
 
 function currentDataLang() {
+  if (_userLangOverride === 'fr' || _userLangOverride === 'en') return _userLangOverride;
   try {
     const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
     if (q === 'fr' || q === 'en') return q;
   } catch (e) { /* ignore */ }
-  if (_userLangOverride === 'fr' || _userLangOverride === 'en') return _userLangOverride;
   return browserPrefersFrenchCatalogue() ? 'fr' : 'en';
 }
 
@@ -13785,6 +13848,8 @@ var demoController = (function () {
 
   function start() {
     function go() { prepareStart(); }
+    // The introduction points at the map: without one there is nothing to show.
+    if (mapHasFailed()) return;
     if (document.documentElement.getAttribute('data-map-ready') === '1' && SPECIES_DATA && SPECIES_DATA.length) {
       go();
       return;
@@ -13865,7 +13930,8 @@ function bootApp() {
   function afterMapInited() {
     if (window.demoController && window.demoController.isActive()) return;
     if (typeof isPlaying !== 'undefined' && isPlaying) return;
-    setTime(TIMELINE_MIN);
+    // Map created after the timeout: keep the date the visitor has reached.
+    if (!mapHasFailed()) setTime(TIMELINE_MIN);
     updateMap();
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
@@ -13875,14 +13941,20 @@ function bootApp() {
     });
   }
 
+  setTimeout(function () {
+    reportMapUnavailable(new Error('Map not ready after ' + MAP_LOAD_TIMEOUT_MS + ' ms'));
+  }, MAP_LOAD_TIMEOUT_MS);
+
   loadMapLibre()
     .then(function () {
+      const cameLate = mapHasFailed();
       initMap();
       afterMapInited();
       // Default species selection: brief delay so map + markers can attach
       setTimeout(function () {
         if (window.demoController && window.demoController.isActive()) return;
         if (typeof isPlaying !== 'undefined' && isPlaying) return;
+        if (cameLate || mapHasFailed()) return; // keep the visitor's selection
         if (SPECIES_DATA.length) {
           window._suppressMobileSwitch = true;
           selectSpecies(SPECIES_DATA[0]);
@@ -13890,14 +13962,7 @@ function bootApp() {
         }
       }, 400);
     })
-    .catch(function (err) {
-      console.error('[Hominines]', err);
-      var el = document.getElementById('map');
-      if (el) {
-        el.setAttribute('role', 'alert');
-        el.innerHTML = '<p style="padding:var(--space-4);color:var(--color-text-muted);font:var(--text-sm) var(--font-body)">Map could not load (network). Check your connection and reload.</p>';
-      }
-    });
+    .catch(reportMapUnavailable);
 
   // Play button
   const playBtn = document.getElementById('play-btn');
@@ -14048,6 +14113,7 @@ const TRANSLATIONS = {
         debateTitle: 'Scientific debate',
         logoSub: 'Evolution · Migrations · Pigmentation',
         noSpecies: 'No species at this period',
+        mapUnavailable: 'The map could not load. The timeline and the species details still work. Check your connection and reload to see the map.',
         // Panel details
         period: 'Period', pigmentationTitle: 'Pigmentation',
         skinLabel: 'Skin', eyesLabel: 'Eyes', hairLabel: 'Hair / Coat',
@@ -14206,6 +14272,7 @@ const TRANSLATIONS = {
         debateTitle: 'Débat scientifique',
         logoSub: 'Évolution · Migrations · Pigmentation',
         noSpecies: 'Aucune espèce à cette période',
+        mapUnavailable: 'La carte n’a pas pu se charger. La frise et les fiches des espèces restent utilisables. Vérifiez votre connexion et rechargez la page pour voir la carte.',
         period: 'Période', pigmentationTitle: 'Pigmentation',
         skinLabel: 'Peau', eyesLabel: 'Yeux', hairLabel: 'Cheveux / pelage',
         splitVariant: 'Les pastilles partagées (☯) signalent une variabilité au sein de l’espèce.',
@@ -14562,6 +14629,8 @@ function applyTranslations() {
     wh.innerHTML = t('ui.welcomeHint');
   }
 
+  if (typeof fillMapUnavailableText === 'function') fillMapUnavailableText();
+
   // Empty state
   const esTitle = document.querySelector('.empty-state-title');
   if (esTitle) esTitle.textContent = t('ui.selectSpecies');
@@ -14904,7 +14973,8 @@ window.addEventListener('load', initDataViewer);
 // localStorage ho_welcomed_v3 skips this panel. Returning visitors open
 // straight onto the map and the timeline starts from the beginning.
 // Unsupported browser locales get a "Translate this page" hint on the
-// first visit. The map itself stays blurred until data-map-ready.
+// first visit. The map itself stays blurred until data-map-ready. If the map
+// cannot load (data-map-failed), the panel closes and the timeline stays usable.
 var welcomeBooted = false;
 function initWelcome() {
   if (welcomeBooted) return;
@@ -14916,31 +14986,20 @@ function initWelcome() {
   function storedGet() { try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; } }
   function storedSet() { try { localStorage.setItem(STORAGE_KEY, '1'); } catch (e) {} }
 
-  function isMapReady() {
-    return document.documentElement.getAttribute('data-map-ready') === '1';
-  }
-
-  function afterMapReady(fn) {
-    var ran = false;
-    function run() {
-      if (ran) return;
-      ran = true;
-      fn();
+  /** Run onReady once the map is drawn, or onFailed if it cannot load; never both. */
+  function afterMapSettled(onReady, onFailed) {
+    if (mapIsReady()) { onReady(); return; }
+    if (mapHasFailed()) { onFailed(); return; }
+    function ready() {
+      document.removeEventListener('ho:map-failed', failed);
+      onReady();
     }
-    if (isMapReady()) {
-      run();
-      return;
+    function failed() {
+      document.removeEventListener('ho:map-ready', ready);
+      onFailed();
     }
-    document.addEventListener('ho:map-ready', run, { once: true });
-    var n = 0;
-    var poll = setInterval(function () {
-      if (isMapReady()) {
-        clearInterval(poll);
-        run();
-      } else if (++n > 200) {
-        clearInterval(poll);
-      }
-    }, 50);
+    document.addEventListener('ho:map-ready', ready, { once: true });
+    document.addEventListener('ho:map-failed', failed, { once: true });
   }
 
   function hideOverlay() {
@@ -14961,24 +15020,24 @@ function initWelcome() {
   }
 
   function launchDemo() {
-    storedSet();
-    afterMapReady(function () {
+    afterMapSettled(function () {
+      storedSet();
       if (window.demoController && typeof window.demoController.start === 'function') {
         window.demoController.start();
       } else {
         hideOverlay();
       }
-    });
+    }, hideOverlay);
   }
 
   var alreadyWelcomed = !!storedGet();
 
   if (alreadyWelcomed) {
     hideOverlay();
-    afterMapReady(function () {
+    afterMapSettled(function () {
       if (window.demoController && window.demoController.isActive()) return;
       if (typeof startTimelineFromOrigin === 'function') startTimelineFromOrigin();
-    });
+    }, function () { /* leave the timeline paused for the visitor */ });
     return;
   }
 
