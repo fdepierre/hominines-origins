@@ -45,7 +45,7 @@ count, this document does not. Shape:
 {
   id:       String,   // from @id, e.g. "erectus", "sapiens-africa"
   name:     String,   // taxon:scientificName, e.g. "Homo erectus"
-  common:   String,   // name.en (English-first UI; fr is a bundled translation)
+  common:   String,   // name, en or fr per the selected language
   start:    Number,   // hominin:periodStart (years BP, negative)
   end:      Number,   // hominin:periodEnd (must be > start)
   color:    String,   // Hex for timeline bar
@@ -136,10 +136,10 @@ One object per milestone in `app/data/events.json`. Shape:
 {
   id:       String,   // @id slug
   time:     Number,   // hominin:dateYearsBP (negative)
-  label:    String,   // name.en
-  icon:     String,   // emoji
+  label:    String,   // name, en or fr per the selected language
+  icon:     String,   // emoji; fallback when no pictogram is drawn for the event
   color:    String,   // hex; aligns with CATEGORY_COLORS
-  desc:     String,   // description.en
+  desc:     String,   // description, en or fr per the selected language
   category: String,   // tools | fire | phylo | symbolic | art | migration | neolithic
   lat:      Number,
   lng:      Number,
@@ -175,8 +175,8 @@ Skin tone band segments for the timeline strip (not loaded from JSON):
   end:      Number,   // must be > start
   color:    String,   // CSS hex or rgb
   cssClass: String,   // "" | "fur" | "partial-fur"
-  label:    String,
-  tip:      String,   // tooltip + source
+  label:    { fr, en },
+  tip:      { fr, en },   // tooltip + source
 }
 ```
 

@@ -18,7 +18,7 @@ const { launch, loadApp, setTime, screenshot, pixelDiff,
 const SNAPSHOT_DIR  = path.resolve(__dirname, 'snapshots');
 const UPDATE_MODE   = process.env.UPDATE_SNAPSHOTS === '1';
 
-// The app chrome is English. Pin snapshots to en-US so a French desktop and an
+// The interface follows the browser language (EN/FR). Pin snapshots to en-US so a French desktop and an
 // English CI runner agree. Catalogue FR/EN is covered by unit and a11y tests.
 const SNAPSHOT_LOCALE = 'en-US';
 

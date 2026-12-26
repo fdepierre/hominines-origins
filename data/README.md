@@ -122,11 +122,9 @@ Full contribution guidance: [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
 ## A note on language
 
 These documents are **English**. The JSON catalogue carries parallel `en` and
-`fr` strings. The running application chrome is **English**; use **Translate
-this page** for other UI languages. French scientific narrative is a bundled
-JSON translation, switched with **Catalogue language** in the app. Editorial
-Markdown is also opened from the app Sources drawer so a page translator can
-localise it. Do not maintain a second French Markdown source of truth.
+`fr` strings. The application interface is bundled in both languages too, and
+the **Language** control in the app switches interface and catalogue together;
+use **Translate this page** for any other language. Do not maintain a second French Markdown source of truth.
 
 ---
 
