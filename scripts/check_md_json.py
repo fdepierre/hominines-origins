@@ -8,6 +8,17 @@ Compares:
 * event ``hominin:debateLevel`` / ``hominin:evidenceType`` to Markdown tokens
 * species taxonomy / behavior / pigmentation DebateLevel and EvidenceType tokens
   to the catalogue identifier map
+* event ``hominin:dateYearsBP`` to the Markdown Date cell (it must fall inside
+  one of the dates or ranges printed there)
+* species ``hominin:periodStart`` / ``periodEnd`` to the Period column of the
+  consolidated summary table
+* species heights, weight and brain volume to that same table, in English and in
+  French
+
+Measurements are compared on their main figures. Text in parentheses (spread,
+method, specimen) is not compared and stays a matter for review. The
+catalogue has one weight field: it must match the male value, or the other value
+when the male one is not documented.
 
 Editorial-only rows (id ``—`` or empty) are ignored. ``UNASSESSED`` is allowed
 on events only when the Markdown row says so.
@@ -108,6 +119,7 @@ def chronology_index(text: str) -> dict[str, dict]:
             "debate": row.get("DebateLevel", "").strip().strip("`"),
             "evidence": row.get("EvidenceType", "").strip().strip("`"),
             "dois": dois_in(blob),
+            "date": row.get("Date", ""),
         }
     return found
 
@@ -120,6 +132,132 @@ def footnote_dois(text: str) -> dict[str, set[str]]:
             continue
         found[match.group(1)] = dois_in(match.group(2))
     return found
+
+
+UNIT_YEARS = {"ma": 1_000_000, "ka": 1_000}
+NUMBER = r"\d+(?:\.\d+)?"
+DATE_RE = re.compile(
+    rf"(?P<a>{NUMBER})\s*(?P<ua>Ma|ka)?"
+    rf"(?:\s*(?:–|to)\s*~?(?P<b>{NUMBER}))?"
+    rf"(?:\s*±\s*(?P<pm>{NUMBER}))?"
+    r"\s*(?P<u>Ma|ka)\b"
+)
+CAL_BP_RE = re.compile(r"(\d{1,3}(?:,\d{3})+)–(\d{1,3}(?:,\d{3})+)\s*cal BP")
+MISSING_RE = re.compile(r"not documented|n/a", re.IGNORECASE)
+MEASURE_COLS = ("Height M/F (cm)", "Weight M/F (kg)", "Brain (cm³)")
+JSON_MISSING = {"en": "not documented", "fr": "non documenté"}
+
+
+def without_parentheses(text: str) -> str:
+    return re.sub(r"\([^)]*\)", "", text)
+
+
+def half_step(number: str) -> float:
+    """Half of the last printed digit: 1.77 stands for 1.765 to 1.775."""
+    decimals = len(number.partition(".")[2])
+    return 0.5 * 10**-decimals if decimals else 0.0
+
+
+def date_ranges(text: str) -> list[tuple[float, float]]:
+    """Every date or range of a cell, as (older, younger) years before present."""
+    found: list[tuple[float, float]] = []
+    for match in DATE_RE.finditer(text):
+        last = UNIT_YEARS[match["u"].lower()]
+        first = UNIT_YEARS[match["ua"].lower()] if match["ua"] else last
+        old = float(match["a"]) * first
+        young = float(match["b"]) * last if match["b"] else old
+        if match["pm"]:
+            margin_old = margin_young = float(match["pm"]) * last
+        elif match["b"]:
+            margin_old = margin_young = 0.0
+        else:
+            margin_old = margin_young = half_step(match["a"]) * first
+        found.append((old + margin_old, young - margin_young))
+    for old, young in CAL_BP_RE.findall(text):
+        found.append((float(old.replace(",", "")), float(young.replace(",", ""))))
+    return found
+
+
+def figures(text: str) -> list[float]:
+    """Main figures of a measurement, whatever the thousands separator."""
+    text = without_parentheses(text)
+    text = re.sub(r"(?<=\d)[,\s\u00a0\u202f](?=\d{3}(?!\d))", "", text)
+    return [float(n) for n in re.findall(NUMBER, text.replace("cm³", ""))]
+
+
+def qualifier(text: str) -> str:
+    match = re.search(r"[>≥<≤]", without_parentheses(text))
+    return match.group(0) if match else ""
+
+
+def measure(text: str) -> tuple[str, list[float]] | None:
+    """None when the value is not documented."""
+    main = without_parentheses(text)
+    if MISSING_RE.search(main) and not figures(main):
+        return None
+    return qualifier(text), figures(text)
+
+
+def summary_index(text: str) -> dict[str, dict[str, str]]:
+    found: dict[str, dict[str, str]] = {}
+    for row in parse_tables(text):
+        if "Period" in row and MEASURE_COLS[0] in row and is_catalogue(row):
+            found[catalogue_id(row)] = row
+    return found
+
+
+def check_event_date(item: dict, cell: str) -> list[str]:
+    eid = item["@id"]
+    ranges = date_ranges(cell)
+    if not ranges:
+        return [f"event {eid}: no readable date in Markdown {cell!r}"]
+    years = -item["hominin:dateYearsBP"]
+    if any(young <= years <= old for old, young in ranges):
+        return []
+    return [f"event {eid}: dateYearsBP {years} is outside Markdown {cell!r}"]
+
+
+def check_period(item: dict, cell: str) -> list[str]:
+    sid = item["@id"]
+    start, end = -item["hominin:periodStart"], -item["hominin:periodEnd"]
+    ranges = date_ranges(without_parentheses(cell))
+    if len(ranges) != 1:
+        return [f"species {sid}: no single readable period in Markdown {cell!r}"]
+    if "–" in without_parentheses(cell):
+        same = tuple(round(years) for years in ranges[0]) == (start, end)
+    else:  # a single date must fall inside the catalogue period
+        same = end <= sum(ranges[0]) / 2 <= start
+    if same:
+        return []
+    return [f"species {sid}: period {start}–{end} years BP != Markdown {cell!r}"]
+
+
+def check_measurements(item: dict, row: dict[str, str]) -> list[str]:
+    sid = item["@id"]
+    problems: list[str] = []
+    male_h, _, female_h = without_parentheses(row[MEASURE_COLS[0]]).partition(" / ")
+    male_w, _, female_w = without_parentheses(row[MEASURE_COLS[1]]).partition(" / ")
+    if measure(male_w) is None and female_w:
+        male_w = female_w
+    expected = {
+        "hominin:heightM": male_h,
+        # one value without a slash means that the sexes are not separated
+        "hominin:heightF": female_h or "Not documented",
+        "hominin:weightM": male_w,
+        "hominin:brain": row[MEASURE_COLS[2]],
+    }
+    for key, cell in expected.items():
+        want = measure("n/a" if cell.strip() in EDITORIAL_IDS else cell)
+        for lang, missing in JSON_MISSING.items():
+            shown = (item.get(key) or {}).get(lang, "")
+            got = None if shown.lower().startswith(missing) else measure(shown)
+            if got is not None and not got[1] and want is not None and not want[1]:
+                continue  # wording such as "≥ H. sapiens", without a figure
+            if got != want:
+                problems.append(
+                    f"species {sid}: {key} ({lang}) {shown!r} != Markdown {cell.strip()!r}"
+                )
+    return problems
 
 
 SPECIES_TOKEN_COLS = (
@@ -180,7 +318,9 @@ def main() -> int:
     species = json.loads(SPECIES_JSON.read_text(encoding="utf-8"))["itemListElement"]
     events = json.loads(EVENTS_JSON.read_text(encoding="utf-8"))["itemListElement"]
     chrono = chronology_index(CHRONOLOGY_MD.read_text(encoding="utf-8"))
-    morpho = morphology_index(MORPHOLOGY_MD.read_text(encoding="utf-8"))
+    morphology_text = MORPHOLOGY_MD.read_text(encoding="utf-8")
+    morpho = morphology_index(morphology_text)
+    summary = summary_index(morphology_text)
 
     problems: list[str] = []
 
@@ -220,6 +360,7 @@ def main() -> int:
             problems.append(
                 f"event {eid}: evidenceType JSON {et!r} != Markdown {row['evidence']!r}"
             )
+        problems.extend(check_event_date(item, row["date"]))
         extra = json_event_dois(item) - row["dois"]
         if extra:
             problems.append(f"event {eid}: JSON DOI not in Markdown row: {sorted(extra)}")
@@ -230,6 +371,11 @@ def main() -> int:
 
     for item in species:
         sid = item["@id"]
+        if sid in summary:
+            problems.extend(check_period(item, summary[sid]["Period"]))
+            problems.extend(check_measurements(item, summary[sid]))
+        else:
+            problems.append(f"species {sid}: no row in the consolidated summary table")
         row = morpho.get(sid)
         if row is None:
             continue
@@ -279,7 +425,7 @@ def main() -> int:
         print(f"\n{len(problems)} correspondence problem(s).")
         return 1
     if not args.quiet:
-        print("OK  Markdown and JSON catalogue identifiers, DOIs, and tokens agree.")
+        print("OK  Markdown and JSON catalogue identifiers, DOIs, tokens, dates and measurements agree.")
     return 0
 
 

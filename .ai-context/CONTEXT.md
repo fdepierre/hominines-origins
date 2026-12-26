@@ -40,7 +40,7 @@ hominines-origins/
 │   ├── sync_embedded.py        ← JSON → embedded mirrors in app/index.html (one-way); --check for CI
 │   ├── sync_docs.py            ← editorial Markdown → app/docs/ (published copies); --check for CI
 │   ├── check_dois.py           ← Resolves every cited DOI against Crossref; --quiet for CI
-│   └── check_md_json.py        ← Catalogue ids, DOI sets, debate/evidence tokens Markdown↔JSON
+│   └── check_md_json.py        ← Catalogue ids, DOI sets, tokens, dates, measurements Markdown↔JSON
 ├── tests/
 │   ├── run-all.js              ← Run all tests: node tests/run-all.js
 │   ├── unit.test.js            ← Data integrity, maths, arrow bearings, embedded-fallback parity
@@ -164,7 +164,7 @@ Always run before committing:
 ```bash
 python scripts/sync_embedded.py --check   # JSON ↔ embedded mirrors agree
 python scripts/sync_docs.py --check       # editorial Markdown copies in app/docs/
-python scripts/check_md_json.py           # Markdown ids, DOIs, debate/evidence tokens
+python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements
 python scripts/check_dois.py              # every cited DOI resolves and matches
 node tests/run-all.js                     # four browser suites
 ```

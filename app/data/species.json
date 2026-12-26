@@ -24,12 +24,12 @@
       "hominin:color": "#704020",
       "hominin:lane": 0,
       "hominin:heightM": {
-        "fr": "~110–120 cm (estimé)",
-        "en": "~110–120 cm (estimated)"
+        "fr": "~110–120 cm (estimé), sexes non séparés",
+        "en": "~110–120 cm (estimated), sexes not separated"
       },
       "hominin:heightF": {
-        "fr": "~110–120 cm (estimé)",
-        "en": "~110–120 cm (estimated)"
+        "fr": "Non documenté séparément",
+        "en": "Not documented separately"
       },
       "hominin:weightM": {
         "fr": "~35 kg (estimé)",
