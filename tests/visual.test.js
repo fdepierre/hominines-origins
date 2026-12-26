@@ -25,8 +25,10 @@ const SNAPSHOT_LOCALE = 'en-US';
 // Text rasterisation (hinting, antialiasing, font fallback) differs per OS, so a
 // single set of reference PNGs cannot be shared across platforms. Keep one
 // baseline per platform, as Playwright's own toHaveScreenshot() does. A platform
-// with no baseline yet generates one on first run.
+// with no baseline yet generates one on first run, except in CI, where a missing
+// baseline fails: a comparison that never ran must not look like a success.
 const PLATFORM = process.platform;
+const IS_CI = Boolean(process.env.CI) || process.argv.includes('--ci');
 
 // ─── reference snapshots ──────────────────────────────────────────────────────
 // Keyed by name → { time, theme, viewportW, viewportH }
@@ -39,6 +41,8 @@ const SNAPSHOT_SCENARIOS = [
   { name: 'homo-erectus-light',   time: -438000,  theme: 'light', w: 1440, h: 900 },
   { name: 'tablet-dark',          time: -438000,  theme: 'dark',  w: 768,  h: 1024 },
   { name: 'tablet-light',         time: -438000,  theme: 'light', w: 768,  h: 1024 },
+  { name: 'phone-dark',           time: -438000,  theme: 'dark',  w: 390,  h: 844 },
+  { name: 'phone-light',          time: -438000,  theme: 'light', w: 390,  h: 844 },
 ];
 
 // Max pixel diff ratio before visual test fails (1% = 0.01)
@@ -173,7 +177,7 @@ async function runVisualTests(options = {}) {
       return { contrast: Math.round(contrast * 10) / 10, bgRGB, textRGB };
     });
     assert(result !== null, 'Could parse body background and text colours');
-    assertSoft(result.contrast >= 4.5,
+    assert(result.contrast >= 4.5,
       `WCAG AA contrast body text ≥ 4.5:1 (got ${result.contrast}:1)`);
   });
 
@@ -206,7 +210,7 @@ async function runVisualTests(options = {}) {
         return { contrast: Math.round(contrast * 10) / 10 };
       });
       assert(result !== null, 'Could parse body colours in light mode');
-      assertSoft(result.contrast >= 4.5, `WCAG AA contrast light mode ≥ 4.5:1 (got ${result.contrast}:1)`);
+      assert(result.contrast >= 4.5, `WCAG AA contrast light mode ≥ 4.5:1 (got ${result.contrast}:1)`);
     });
   } else {
     console.log(`\n${BOLD}◆ COLOUR CONTRAST (light mode)${RESET}`);
@@ -239,7 +243,7 @@ async function runVisualTests(options = {}) {
     });
     await loadApp(p2, { theme: scenario.theme });
     await setTime(p2, scenario.time);
-    // Tablet (≤768px) shows a taller map with more markers; wait until MapLibre
+    // Tablet and phone (≤768px) show a taller map with more markers; wait until MapLibre
     // is idle so migration cues do not flicker between snapshot runs.
     if (scenario.w <= 768) {
       await p2.waitForFunction(() => {
@@ -257,7 +261,11 @@ async function runVisualTests(options = {}) {
     await p2.screenshot({ path: currentPath, fullPage: false });
     await b2.close();
 
-    if (UPDATE_MODE || !fs.existsSync(referencePath)) {
+    if (!UPDATE_MODE && IS_CI && !fs.existsSync(referencePath)) {
+      const error = `no reference image for ${PLATFORM}: run npm run test:update-snapshots and commit it`;
+      console.log(`  ${RED}✗${RESET} ${RED}Snapshot ${snapshotName}: ${error}${RESET}`);
+      errors.push({ name: `snapshot:${snapshotName}`, error });
+    } else if (UPDATE_MODE || !fs.existsSync(referencePath)) {
       fs.copyFileSync(currentPath, referencePath);
       console.log(`  ${GREEN}✓${RESET} Reference snapshot saved: ${snapshotName} (${PLATFORM})`);
     } else {

@@ -186,7 +186,7 @@ library and work on any Python ≥ 3.9.
 | Suite | What it catches |
 |-------|-----------------|
 | Unit | Broken species/events data, exact catalogue counts, embedded-fallback parity, wrong arrow direction, timeline math, skin periods |
-| Visual | Missing UI elements, WCAG contrast, layout; PNG diff against 8 reference tiles (per-OS baselines, `npm run test:update-snapshots` to refresh) |
+| Visual | Missing UI elements, WCAG contrast, layout; PNG diff against 10 reference tiles (per-OS baselines, `npm run test:update-snapshots` to refresh) |
 | A11y | Play/pause, FR/EN i18n, welcome hints (`locale` es/fr/en), touch targets, tablet layout |
 | MapLibre | Map sources and layers, neutral basemap, app-managed labels, walking figures, event markers |
 

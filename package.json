@@ -28,9 +28,11 @@
   "author": "Franck Depierre <franck.depierre@gmail.com>",
   "license": "MIT",
   "devDependencies": {
-    "playwright": "^1.59.1"
+    "maplibre-gl": "5.24.2",
+    "playwright": "^1.66.1",
+    "prismjs": "1.30.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }

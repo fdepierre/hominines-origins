@@ -192,16 +192,20 @@ async function runA11yTests(options = {}) {
   });
 
   if (!smoke) {
-    await test('Play auto-stops at timeline end', async () => {
-      await setTime(page, -3000); // near the end
-      await page.evaluate(() => { if (typeof startPlay === 'function') startPlay(); });
-      await page.waitForTimeout(3000);
-      const isPlaying = await page.evaluate(() => isPlaying);
-      assertSoft(isPlaying === false, 'Playback auto-stops at timeline end');
-      await page.evaluate(() => { if (typeof stopPlay === 'function') stopPlay(); });
+    await test('Play loops back to the start at timeline end', async () => {
+      // A few ticks before the end: a full sweep takes minutes
+      await page.evaluate(() => setTime(linearToTime(0.9995)));
+      await page.evaluate(() => startPlay());
+      const looped = await page
+        .waitForFunction(() => currentTime < TIMELINE_MIN / 2, null, { timeout: 15000 })
+        .then(() => true, () => false);
+      const stillPlaying = await page.evaluate(() => isPlaying);
+      await page.evaluate(() => stopPlay());
+      assert(looped, 'Playback returns to the start after the timeline end');
+      assert(stillPlaying, 'Playback keeps running after the loop');
     });
   } else {
-    console.log(`\n  ${YELLOW}Play auto-stop at end: skipped in smoke mode (timing-sensitive)${RESET}`);
+    console.log(`\n  ${YELLOW}Play loop at end: skipped in smoke mode (timing-sensitive)${RESET}`);
   }
 
   // ═══════════════════════════════════════════════════════════════════════════
