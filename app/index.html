@@ -61,6 +61,7 @@
   } catch (e) { /* ignore */ }
   var lng = bootLang();
   document.documentElement.lang = lng;
+  document.documentElement.setAttribute('data-source-lang', lng);
   document.documentElement.setAttribute('translate', lng === 'en' ? 'yes' : 'no');
   try {
     if (localStorage.getItem('ho_welcomed_v3') === '1') {
@@ -3215,7 +3216,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   #play-btn:hover { background: none; color: var(--color-primary); }
   #play-btn.pulse svg { animation: playPulseIcon 1.8s ease-in-out infinite; }
   .timeline-current-label {
-    left: 78px !important;
+    left: max(78px, calc(var(--play-btn-width, 0px) + 12px)) !important;
     right: auto !important;
     top: 24px !important;
     height: 32px;
@@ -3630,6 +3631,46 @@ function spokenTime(t) {
   return uiT('timeAgo', '{time} ago').replace('{time}', formatTime(t).replace('— ', ''));
 }
 
+/** formatTime() as HTML; “Ma” is kept as is (page translators read it as the month of May). */
+function formatTimeHtml(t) {
+  return bandTipEscapeHtml(formatTime(t)).replace(/ Ma$/, ' <span translate="no">Ma</span>');
+}
+
+/** True once the browser has translated the page: Google adds a class, Firefox only changes lang. */
+function pageIsTranslated() {
+  const root = document.documentElement;
+  return /\btranslated-(ltr|rtl)\b/.test(root.className) || root.lang !== root.getAttribute('data-source-lang');
+}
+
+/**
+ * Date next to the needle. Number and unit are separate nodes: only the number
+ * changes during playback, so a translated unit stays translated.
+ */
+function updateTimeLabel() {
+  const el = document.getElementById('timeline-current-label');
+  if (!el) return;
+  const parts = /^(.*\d) (\D+)$/.exec(formatTime(currentTime));
+  let number = parts[1];
+  const unit = parts[2];
+  if (pageIsTranslated()) {
+    const abs = Math.abs(currentTime);
+    const digits = unit === 'Ma' ? 1 : 0;
+    const value = unit === 'Ma' ? abs / 1000000 : (abs >= 1000 ? Math.round(abs / 1000) * 1000 : Math.round(abs));
+    try {
+      number = '— ' + value.toLocaleString(document.documentElement.lang,
+        { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    } catch (e) { /* unknown language tag: keep the source format */ }
+  }
+  let numberEl = el.querySelector('.time-number');
+  if (!numberEl || el.dataset.unit !== unit) {
+    el.innerHTML = '<span class="time-number" translate="no"></span> <span' +
+      (unit === 'Ma' ? ' translate="no"' : '') + '>' + bandTipEscapeHtml(unit) + '</span>';
+    el.dataset.unit = unit;
+    numberEl = el.querySelector('.time-number');
+  }
+  numberEl.textContent = number;
+}
+
 /** Word between two dates in a period (“à” / “to”). */
 function formatPeriodSeparator() {
   return currentDataLang() === 'en' ? 'to' : 'à';
@@ -3674,6 +3715,7 @@ const SIMPLE_TIMELINE_GROUPS = [
     id: 'grp-asian-clade',
     memberIds: ['longi', 'denisovan'],
     laneLabel: { fr: 'Clade asiatique', en: 'Asian clade' },
+    translateLabel: true,
     tooltipExtra: {
       fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue détaillée pour les distinguer.',
       en: 'Simplified: H. longi / H. juluensis (morphometry, active debate) and Denisovans (DNA / proteomics). Two readings of the same Asian material — detailed view to separate them.'
@@ -3786,6 +3828,7 @@ function buildTimelineLaneModels() {
       kind: 'group',
       id: g.id,
       laneLabel: g.laneLabel,
+      translateLabel: g.translateLabel,
       tooltipExtra: g.tooltipExtra,
       members: members,
       start: Math.min.apply(null, members.map(function (m) { return m.start; })),
@@ -3937,13 +3980,13 @@ function groupLaneTooltipHtml(model) {
   var membersLines = model.members.map(function (sp) {
     return '&nbsp;&nbsp;' + scientificNameHtml(sp.name) +
       '<span style="color:var(--color-text-muted);font-size:10px;margin-left:4px;font-family:var(--font-body)">' +
-      bandTipEscapeHtml(formatTime(sp.start)) + ' → ' + bandTipEscapeHtml(formatTime(sp.end)) + '</span>';
+      formatTimeHtml(sp.start) + ' → ' + formatTimeHtml(sp.end) + '</span>';
   }).join('<br>');
   return (
     '<strong style="color:var(--color-text)">' + bandTipEscapeHtml(groupLaneTimelineLabel(model)) + '</strong>' +
     (extra ? '<br><span style="color:var(--color-text-muted);font-size:11px">' + bandTipEscapeHtml(extra) + '</span>' : '') +
     '<br><span style="color:var(--color-text-muted);font-size:10px;font-family:var(--font-body)">' +
-    bandTipEscapeHtml(formatTime(model.start)) + ' → ' + bandTipEscapeHtml(formatTime(model.end)) + '</span>' +
+    formatTimeHtml(model.start) + ' → ' + formatTimeHtml(model.end) + '</span>' +
     '<br><span style="color:var(--color-text);font-size:11px">' +
     '<span translate="yes">Includes:</span><br>' + membersLines + '</span>'
   );
@@ -4437,7 +4480,7 @@ function updateMapLegend(visible) {
   const legendContent = document.getElementById('legend-content');
   if (!legendContent) return;
   legendContent.innerHTML = visible.length === 0
-    ? '<div style="font-size:var(--text-xs);color:var(--color-text-faint)">Aucune espèce à cette période</div>'
+    ? '<div style="font-size:var(--text-xs);color:var(--color-text-faint)">' + uiT('noSpecies', 'No species at this period') + '</div>'
     : visible.map(s => `
       <div class="map-legend-item">
         <div class="legend-dot" style="background:${s.color}"></div>
@@ -4666,7 +4709,7 @@ function eventCertaintyHtml(ev) {
       bandTipEscapeHtml(note) + '</span>';
   }
   if (reviewed) {
-    html += '<span class="tip-meta">Last reviewed ' +
+    html += '<span class="tip-meta">' + uiT('lastReviewed', 'Last reviewed') + ' ' +
       bandTipEscapeHtml(reviewed) + '</span>';
   }
   return html;
@@ -5259,7 +5302,7 @@ function drawHumanFigure(pigmentation) {
       : 'Homo sapiens — une seule espèce';
     return (
       '<div class="human-figure-spectrum-wrap human-figure-spectrum-wrap--stacked" role="group" ' +
-      'aria-label="Diversité de l\'espèce Homo sapiens">' +
+      'aria-label="' + escapeHtmlAttr(uiT('figureSpectrumAria', 'Diversity of the species Homo sapiens')) + '">' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(dark, '#2a1400', '#080400', 60) +
@@ -5280,7 +5323,7 @@ function drawHumanFigure(pigmentation) {
   // Same skin.color + fur variant as timeline lane / pig swatch (speciesSkinVisual)
   return `
     <svg class="human-figure-svg" viewBox="0 0 120 172" fill="none"
-         xmlns="http://www.w3.org/2000/svg" aria-label="Silhouette morphologique">
+         xmlns="http://www.w3.org/2000/svg" aria-label="${escapeHtmlAttr(uiT('figureAria', 'Body silhouette'))}">
       ${humanFigureSVG(skin.color, eyeColor, hairColor, 60, furVariant)}
     </svg>
   `;
@@ -5509,7 +5552,7 @@ function renderSpeciesUncertaintyNotes(species, T) {
       '.</strong> ' + bandTipEscapeHtml(beh) + '</p>');
   }
   if (reviewed) {
-    chunks.push('<p class="uncertainty-note uncertainty-note--reviewed">Last reviewed ' +
+    chunks.push('<p class="uncertainty-note uncertainty-note--reviewed">' + T('lastReviewed', 'Last reviewed') + ' ' +
       bandTipEscapeHtml(reviewed) + '</p>');
   }
   if (!chunks.length) return '';
@@ -5634,7 +5677,7 @@ function renderPanel(species) {
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
       <div class="side-panel-header${hasTri ? ' side-panel-header--certainty' : ''}">
         <div class="side-panel-header-text">
-          <div class="period-label">${formatTime(species.start)} ${T('periodTo','to')} ${formatTime(species.end)}</div>
+          <div class="period-label">${formatTimeHtml(species.start)} ${T('periodTo','to')} ${formatTimeHtml(species.end)}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
@@ -5656,7 +5699,7 @@ function renderPanel(species) {
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
-            <div class="pig-label">${T('skinLabel','Skin')}</div>
+            <div class="pig-label">${T('skinLabel','Skin colour')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.skin.desc)}</div>
           </div>
           <div class="pig-card">
@@ -5666,7 +5709,7 @@ function renderPanel(species) {
           </div>
           <div class="pig-card">
             ${getHairSwatch(pig.hair)}
-            <div class="pig-label">${T('hairLabel','Hair / pelage')}</div>
+            <div class="pig-label">${T('hairLabel','Hair / fur')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.hair.desc)}</div>
           </div>
         </div>
@@ -5914,7 +5957,8 @@ function initTimeline() {
 
     const lbl = document.createElement('span');
     lbl.className = 'species-lane-label';
-    lbl.setAttribute('translate', 'no');
+    // Taxon names stay as they are; a descriptive group name can be translated.
+    lbl.setAttribute('translate', model.translateLabel && currentDataLang() === 'en' ? 'yes' : 'no');
     lbl.textContent = labelTxt;
     lane.appendChild(lbl);
 
@@ -5974,9 +6018,9 @@ function initTimeline() {
   const keyTimes = [
     { t: -7000000, label: '7 Ma' },
     { t: -5000000, label: '5 Ma', dx: -4, minor: true },
-    { t: -4100000, label: '4,1 Ma', dx: 4 },
-    { t: -2400000, label: '2,4 Ma', minor: true },
-    { t: -1800000, label: '1,8 Ma' },
+    { t: -4100000, label: '4.1 Ma', dx: 4 },
+    { t: -2400000, label: '2.4 Ma', minor: true },
+    { t: -1800000, label: '1.8 Ma' },
     { t: -700000,  label: '700 ka' },
     { t: -400000,  label: '400 ka', dx: -4, minor: true },
     { t: -315000,  label: '315 ka', dx: 4 },
@@ -5994,7 +6038,7 @@ function initTimeline() {
     tick.style.left = xpct + '%';
     if (kt.dx) tick.style.setProperty('--tick-dx', kt.dx + 'px');
     if (kt.minor) tick.classList.add('is-minor');
-    tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text">' + kt.label + '</span>';
+    tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text" translate="no">' + (currentDataLang() === 'fr' ? kt.label.replace('.', ',') : kt.label) + '</span>';
     tick.style.cursor = 'pointer';
     tick.addEventListener('click', () => setTime(kt.t));
     ticksRow.appendChild(tick);
@@ -6159,7 +6203,7 @@ function renderMobileMilestones() {
       return '<button type="button" class="mobile-milestone" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
         '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color) + '">' + eventMapMarkerInnerContent(ev) + '</span>' +
         '<span>' + bandTipEscapeHtml(ev.label) + '</span>' +
-        '<span class="mobile-milestone-date">' + formatTime(ev.time) + '</span></button>';
+        '<span class="mobile-milestone-date">' + formatTimeHtml(ev.time) + '</span></button>';
     }).join('');
   }
   const near = list.reduce(function (best, ev) { return !best || dist(ev) < dist(best) ? ev : best; }, null);
@@ -6351,7 +6395,7 @@ function skinBandTooltipHtml(seg) {
   return (
     '<strong style="color:var(--color-primary)">' + bandTipEscapeHtml(label) + '</strong><br>' +
     '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
-    bandTipEscapeHtml(formatTime(seg.start)) + ' → ' + bandTipEscapeHtml(formatTime(seg.end)) + '</span><br>' +
+    formatTimeHtml(seg.start) + ' → ' + formatTimeHtml(seg.end) + '</span><br>' +
     '<span style="color:var(--color-text)">' + bandTipEscapeHtml(tip) + '</span>'
   );
 }
@@ -6361,7 +6405,7 @@ function speciesLaneTooltipHtml(species) {
   return (
     '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(species.color) + '">' + scientificNameHtml(species.name) + '</strong>' +
     '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
-    bandTipEscapeHtml(formatTime(species.start)) + ' → ' + bandTipEscapeHtml(formatTime(species.end)) + '</span>'
+    formatTimeHtml(species.start) + ' → ' + formatTimeHtml(species.end) + '</span>'
   );
 }
 
@@ -7321,7 +7365,15 @@ function updatePlayButtonPosition() {
   leftPx = Math.max(pad, Math.min(leftPx, wRect.width - btnW - pad));
   const topPx = hRect.top - wRect.top + hRect.height / 2 - btnH / 2;
   btn.style.left = leftPx + 'px';
+  wrapper.style.setProperty('--play-btn-width', btnW + 'px');
   btn.style.top = Math.round(topPx) + 'px';
+}
+// A translated or switched label changes the width of Play: move the date with it.
+if (typeof ResizeObserver !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('play-btn');
+    if (btn) new ResizeObserver(function () { updateNeedlePosition(); }).observe(btn);
+  });
 }
 /** Ligne d’unité : segment du centre (axe X) du contrôle le plus à gauche au centre du plus à droite. */
 function updateNeedleControlRailPosition() {
@@ -7495,7 +7547,10 @@ function updateTimelineSliderValue() {
   scrub.setAttribute('aria-valuemin', TIMELINE_MIN);
   scrub.setAttribute('aria-valuemax', TIMELINE_MAX);
   scrub.setAttribute('aria-valuenow', Math.round(currentTime));
-  const text = spokenTime(currentTime);
+  // Page translators skip aria-valuetext: read the visible label, which they do translate.
+  const text = pageIsTranslated()
+    ? document.getElementById('timeline-current-label').textContent.replace('— ', '')
+    : spokenTime(currentTime);
   if (scrub.getAttribute('aria-valuetext') !== text) scrub.setAttribute('aria-valuetext', text);
 }
 
@@ -7694,7 +7749,7 @@ function setTime(time) {
   if (playbackArrivalCues && Math.abs(timeToLinear(currentTime) - timeToLinear(prevTime)) > 0.008) {
     _introHoldUntil = 0;
   }
-  document.getElementById('timeline-current-label').textContent = formatTime(currentTime);
+  updateTimeLabel();
   if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
   updateNeedlePosition();
   updateTimelineSliderValue();
@@ -13430,8 +13485,6 @@ var demoController = (function () {
   function setChromeCopy() {
     var title = document.getElementById('demo-title');
     if (title) title.textContent = demoT('demoTitle', 'Discovering the application');
-    var ov = overlay();
-    if (ov) ov.setAttribute('aria-label', demoT('demoTitle', 'Discovering the application'));
   }
 
   function setFinaleCopy() {
@@ -14290,8 +14343,8 @@ const TRANSLATIONS = {
         pageTitle: 'Hominines — Evolution & Migrations on Earth',
         appSubtitle: 'Explore nearly seven and a half million years of human migrations',
         language: 'Language',
-        pageTranslateDesigned: 'This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
-        browserTranslateHint: 'This page can be translated from its core languages (EN, FR) into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
+        pageTranslateDesigned: 'This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
+        browserTranslateHint: 'This page can be translated from English into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
         mapLayers: 'Map layers',
         displayBurgerSection: 'Display',
         aboutAppTitle: 'The project',
@@ -14312,10 +14365,12 @@ const TRANSLATIONS = {
         debateTitle: 'Scientific debate',
         logoSub: 'Evolution · Migrations · Pigmentation',
         noSpecies: 'No species at this period',
+        lastReviewed: 'Last reviewed',
+        figureAria: 'Body silhouette', figureSpectrumAria: 'Diversity of the species Homo sapiens',
         mapUnavailable: 'The map could not load. The timeline and the species details still work. Check your connection and reload to see the map.',
         // Panel details
         period: 'Period', pigmentationTitle: 'Pigmentation',
-        skinLabel: 'Skin', eyesLabel: 'Eyes', hairLabel: 'Hair / Coat',
+        skinLabel: 'Skin colour', eyesLabel: 'Eyes', hairLabel: 'Hair / fur',
         splitVariant: 'Split swatches (☯) indicate variability within the species.',
         biometricsTitle: 'Biometrics',
         heightM: 'Height (♂)', heightF: 'Height (♀)',
@@ -14421,7 +14476,7 @@ const TRANSLATIONS = {
         welcomeStart: 'Discover',
         welcomeIconHominin: 'Hominins',
         welcomeIconHomininSub: '(The different human species)',
-        welcomeIconArt: 'Works and traces',
+        welcomeIconArt: 'Artworks and traces',
         welcomeIconTools: 'Tools and objects',
         welcomeBlurb: 'Discover the application in 30 seconds through the story of Homo sapiens.',
         demoTitle: 'Discovering the application',
@@ -14451,8 +14506,8 @@ const TRANSLATIONS = {
         pageTitle: 'Hominines — Évolution et migrations sur Terre',
         appSubtitle: 'Explorer près de sept millions et demi d’années de migrations humaines',
         language: 'Langue',
-        pageTranslateDesigned: 'Cette page peut être traduite depuis ses langues d’origine (EN, FR) vers n’importe quelle autre langue. Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
-        browserTranslateHint: 'Cette page peut être traduite depuis ses langues d’origine (EN, FR) vers n’importe quelle autre langue, y compris le <strong>{lang}</strong> (<code>{code}</code>). Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
+        pageTranslateDesigned: 'Cette page peut être traduite de l’anglais vers n’importe quelle autre langue. Choisissez d’abord <strong>English</strong> ci-dessus. Utilisez ensuite un navigateur comme Chrome ou Edge et cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
+        browserTranslateHint: 'Cette page peut être traduite de l’anglais vers n’importe quelle autre langue, y compris le <strong>{lang}</strong> (<code>{code}</code>). Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
         mapLayers: 'Couches de la carte',
         displayBurgerSection: 'Affichage',
         aboutAppTitle: 'Le projet',
@@ -14473,6 +14528,8 @@ const TRANSLATIONS = {
         debateTitle: 'Débat scientifique',
         logoSub: 'Évolution · Migrations · Pigmentation',
         noSpecies: 'Aucune espèce à cette période',
+        lastReviewed: 'Dernière révision :',
+        figureAria: 'Silhouette morphologique', figureSpectrumAria: 'Diversité de l’espèce Homo sapiens',
         mapUnavailable: 'La carte n’a pas pu se charger. La frise et les fiches des espèces restent utilisables. Vérifiez votre connexion et rechargez la page pour voir la carte.',
         period: 'Période', pigmentationTitle: 'Pigmentation',
         skinLabel: 'Peau', eyesLabel: 'Yeux', hairLabel: 'Cheveux / pelage',
@@ -14664,8 +14721,15 @@ window.i18next = (function () {
 // APPLY TRANSLATIONS TO DOM
 // =====================================================================
 function pageTranslateActive() {
-  return /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className || '');
+  return pageIsTranslated();
 }
+
+// The browser translated the page: drop the invitation and format the date for the new language.
+new MutationObserver(function () {
+  if (!pageTranslateActive()) return;
+  syncBrowserTranslateHint();
+  updateTimeLabel();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang'] });
 
 function browserPrimaryLang() {
   try {
@@ -14702,7 +14766,7 @@ function i18nHtmlOrFallback(key, fallback) {
 function pageTranslateDesignedHtml() {
   return i18nHtmlOrFallback(
     'ui.pageTranslateDesigned',
-    'This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).'
+    'This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).'
   );
 }
 
@@ -14710,7 +14774,7 @@ function browserTranslateHintHtml() {
   if (!browserWantsPageTranslate()) return '';
   const code = browserPrimaryLang();
   const name = humanBrowserLangName(code);
-  const fallback = 'This page can be translated from its core languages (EN, FR) into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).';
+  const fallback = 'This page can be translated from English into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).';
   const tpl = i18nHtmlOrFallback('ui.browserTranslateHint', fallback);
   return String(tpl).split('{lang}').join(name).split('{code}').join(code);
 }
@@ -14724,7 +14788,7 @@ function syncBrowserTranslateHint() {
   const bannerText = document.getElementById('page-translate-banner-text');
   if (welcomeHint && welcomePanel) {
     welcomeHint.innerHTML = html;
-    welcomePanel.hidden = !html;
+    welcomePanel.hidden = !html || pageTranslateActive();
   }
   if (burgerHint) {
     burgerHint.innerHTML = pageTranslateDesignedHtml();
@@ -14746,6 +14810,7 @@ function applyDocumentSourceLang() {
   if (pageTranslateActive()) return;
   const lng = (typeof currentDataLang === 'function') ? currentDataLang() : 'en';
   document.documentElement.setAttribute('lang', lng);
+  document.documentElement.setAttribute('data-source-lang', lng);
   document.documentElement.setAttribute('translate', lng === 'en' ? 'yes' : 'no');
 }
 
@@ -14783,7 +14848,7 @@ function setWelcomeCopy() {
   setHtml('welcome-tagline', t('welcomeTagline', 'From African origins to the peopling of the world'));
   setHtml('welcome-critics-note', t('welcomeCriticsNote', 'Experimental - Draft for comments'));
   setHtml('welcome-icon-hominin', t('welcomeIconHominin', 'Hominins') + '<span class="welcome-landmark-sub" id="welcome-icon-hominin-sub">' + t('welcomeIconHomininSub', '(The different human species)') + '</span>');
-  setHtml('welcome-icon-art', t('welcomeIconArt', 'Works and traces'));
+  setHtml('welcome-icon-art', t('welcomeIconArt', 'Artworks and traces'));
   setHtml('welcome-icon-tools', t('welcomeIconTools', 'Tools and objects'));
   setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in 30 seconds through the story of Homo sapiens.'));
   setHtml('welcome-start-label', t('welcomeStart', 'Discover'));
@@ -15267,11 +15332,6 @@ function initWelcome() {
       if (banner) banner.hidden = true;
     });
   }
-  try {
-    new MutationObserver(function () {
-      if (pageTranslateActive()) syncBrowserTranslateHint();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  } catch (e) { /* ignore */ }
 
   var btn = document.getElementById('welcome-start-btn');
   if (btn) {
@@ -15344,7 +15404,7 @@ bootWelcome();
             <span data-i18n="ui.themeLabel">Theme</span>
           </button>
         </div>
-        <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
+        <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
         <div class="burger-btn-row" style="margin-top:var(--space-3)">
           <button id="burger-replay-demo" type="button" class="layer-btn" data-testid="burger-replay-demo">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -15417,7 +15477,7 @@ bootWelcome();
             <span class="welcome-glyph" id="welcome-glyph-beads" title="Symbolic behaviour" data-picto="📿"></span>
             <span class="welcome-glyph" id="welcome-glyph-burial" title="Symbolic behaviour" data-picto="⚰"></span>
           </span>
-          <div class="welcome-landmark-label" id="welcome-icon-art">Works and traces</div>
+          <div class="welcome-landmark-label" id="welcome-icon-art">Artworks and traces</div>
         </div>
         <div class="welcome-landmark">
           <span class="welcome-landmark-icon welcome-landmark-icon--cluster" aria-hidden="true">
@@ -15453,7 +15513,7 @@ bootWelcome();
   <!-- Shared tooltip for events band (JS-driven, matches app tooltip style) -->
   <div id="band-tooltip"></div>
 
-  <div id="demo-overlay" hidden data-testid="demo-overlay" role="region" aria-label="Introduction">
+  <div id="demo-overlay" hidden data-testid="demo-overlay" role="region" aria-labelledby="demo-title">
     <div class="demo-chrome">
       <div class="demo-title" id="demo-title">Discovering the application</div>
       <div class="demo-chrome-actions">
