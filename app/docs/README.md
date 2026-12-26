@@ -153,7 +153,7 @@ A single HTML file: [`app/index.html`](app/index.html).
 
 | Dependency | Role |
 |------------|------|
-| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 5.9.0 | Interactive vector world map (lazy-loaded from CDN with SRI; map is blank offline) |
+| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 5.24.2 | Interactive vector world map (lazy-loaded from CDN with SRI; map is blank offline) |
 | [Prism](https://prismjs.com/) 1.30.0 | JSON syntax highlighting in the data viewer only (deferred CDN, guarded — unhighlighted JSON if it fails) |
 | Atkinson Hyperlegible Next + Mono | Typography (Google Fonts CDN; system fonts if it fails) |
 
@@ -175,8 +175,8 @@ node tests/run-all.js             # run all four suites
 The suites drive a real browser against the app served over HTTP. The **UI
 shell** (timeline, panel, FR/EN strings) is self-contained and works with no
 network; **MapLibre, fonts and Prism** still load from CDNs, so a dropped
-connection shows a blank map and fallback typography, not a blank page. The
-a11y suite includes a CDN-outage case that asserts the shell still renders.
+connection shows a message in place of the map and fallback typography, and the
+timeline still plays. The a11y suite includes outage cases that assert it.
 
 On Linux (including WSL) Chromium needs a few system libraries. If it fails to
 start, install them once with `npx playwright install --with-deps chromium`

@@ -18,3 +18,6 @@ Thumbs.db
 # Build artifacts (none expected — this is a no-build project)
 dist/
 build/
+
+# Crossref records verified by scripts/check_dois.py
+.cache/
