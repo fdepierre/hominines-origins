@@ -1204,6 +1204,20 @@ html[data-map-ready="1"] #map {
 .timeline-needle-handle:hover {
   background: var(--color-primary-hover);
 }
+/* The arrow shape would clip the focus ring */
+.timeline-needle-handle:focus-visible {
+  clip-path: none;
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+.species-lane:focus-visible,
+.event-marker:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 1px;
+  z-index: 6;
+}
+.species-lane:focus-visible { outline-offset: 0; opacity: 1; }
+#welcome-modal:focus { outline: none; }
 /* Old needle (keep for compat) */
 .timeline-needle {
   display: none;
@@ -3368,13 +3382,15 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 
   <!-- MAIN -->
   <main id="main">
+    <h1 class="sr-only" translate="no">Hominines Origins</h1>
     <!-- MAP -->
     <div class="map-container">
       <div id="map" data-testid="map"></div>
       <p id="map-unavailable" data-testid="map-unavailable" role="alert" hidden></p>
 
       <!-- Burger menu button — top-left of map -->
-      <button id="burger-btn" type="button" data-testid="burger-menu-button">
+      <button id="burger-btn" type="button" data-testid="burger-menu-button"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="burger-panel">
         <span class="sr-only" data-i18n="ui.menu">Menu</span>
         <span aria-hidden="true">☰</span>
       </button>
@@ -3469,7 +3485,10 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <!-- Row 2: species lanes track -->
       <div class="timeline-species-track" id="timeline-species-track">
         <div class="timeline-rail"></div>
-        <div id="timeline-lanes"></div>
+        <!-- Named by an element, not aria-label: with aria-label on the container, Google
+             Translate skips the rows added later (e.g. when switching to the detailed view) -->
+        <span class="sr-only" id="timeline-lanes-name" aria-hidden="true" data-i18n="ui.tabSpecies">Species</span>
+        <div id="timeline-lanes" role="toolbar" aria-orientation="vertical" aria-labelledby="timeline-lanes-name"></div>
         <div id="timeline-appear-marks" aria-hidden="true"></div>
       </div>
 
@@ -3484,12 +3503,13 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 
       <!-- Row 5: technology / events band -->
       <div class="events-band" id="events-band">
-        <div class="timeline-band-label">Milestones</div>
-        <div class="events-band-track" id="events-band-track"></div>
+        <div class="timeline-band-label" id="events-band-name">Milestones</div>
+        <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
       </div>
 
       <!-- Draggable scrubber knob — sibling after bands, paints above lanes + shaft -->
-      <div class="timeline-needle-handle" id="timeline-scrubber" data-i18n-title="ui.scrubberTitle"></div>
+      <div class="timeline-needle-handle" id="timeline-scrubber" data-i18n-title="ui.scrubberTitle"
+           role="slider" tabindex="0" aria-label="Date on the timeline" data-i18n-aria="ui.timelineSlider"></div>
 
     </div><!-- /needle-wrapper -->
     <!-- Mobile only, large sheet: milestones of the visible window (renderMobileMilestones) -->
@@ -3598,6 +3618,16 @@ function formatTime(t) {
   if (abs >= 1000000) return `— ${(abs/1000000).toFixed(1).replace('.', ',')} Ma`;
   if (abs >= 1000) return `— ${Math.round(abs/1000)} 000 ans`;
   return `— ${Math.round(abs)} ans`;
+}
+
+/** “300,000 years to 2,000 years”, without the dashes that stand for “before present”. */
+function spokenPeriod(start, end) {
+  return [formatTime(start), formatPeriodSeparator(), formatTime(end)].join(' ').replace(/— /g, '');
+}
+
+/** Date in words for screen readers: “438,000 years ago” rather than “— 438,000 years”. */
+function spokenTime(t) {
+  return uiT('timeAgo', '{time} ago').replace('{time}', formatTime(t).replace('— ', ''));
 }
 
 /** Word between two dates in a period (“à” / “to”). */
@@ -3822,6 +3852,7 @@ function applyFigureMapCaption(root, species) {
   if (!labelEl) return;
   var cap = figureMapCaption(species);
   labelEl.textContent = cap.label;
+  root.setAttribute('aria-label', cap.label);
   labelEl.style.color = '#1a1208';
   labelEl.style.borderColor = cap.color;
 }
@@ -4282,6 +4313,21 @@ function clearMapUnavailable() {
   if (el) el.hidden = true;
 }
 
+/** Names of the map region and zoom buttons, in the interface language. */
+function localiseMapControls() {
+  const map = document.getElementById('map');
+  [
+    ['.maplibregl-canvas', uiT('tabMap', 'Map')],
+    ['.maplibregl-ctrl-zoom-in', uiT('zoomIn', 'Zoom in')],
+    ['.maplibregl-ctrl-zoom-out', uiT('zoomOut', 'Zoom out')],
+  ].forEach(function (c) {
+    const el = map && map.querySelector(c[0]);
+    if (!el) return;
+    el.setAttribute('aria-label', c[1]);
+    if (el.title) el.title = c[1];
+  });
+}
+
 /** Create the MapLibre map, apply the neutral style, then draw app layers. */
 function initMapLibre() {
   if (typeof maplibregl === 'undefined') return;
@@ -4303,6 +4349,7 @@ function initMapLibre() {
   mapLibreMap.touchZoomRotate.disableRotation();
   mapLibreMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   mapLibreMap.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+  localiseMapControls();
   // An error before any style has loaded means the style itself is unreachable.
   let styleLoaded = false;
   mapLibreMap.once('style.load', function () { styleLoaded = true; });
@@ -4659,6 +4706,7 @@ function syncMapLibreEventMarkers(visibleEvents) {
     const existing = mapLibreEventMarkers.get(ev.id);
     if (existing) {
       existing.setLngLat([ev.lng, ev.lat]);
+      existing.getElement().setAttribute('aria-label', eventSpokenLabel(ev));
       return;
     }
     ensureMapLibreEventMarker(ev);
@@ -4684,6 +4732,10 @@ function ensureMapLibreEventMarker(ev) {
   const el = document.createElement('div');
   el.className = 'maplibre-event-marker';
   el.dataset.eventId = ev.id;
+  /* Not a Tab stop: the milestones band offers the same buttons to the keyboard */
+  el.setAttribute('role', 'button');
+  el.tabIndex = -1;
+  el.setAttribute('aria-label', eventSpokenLabel(ev));
   el.style.cssText = 'display:flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;font-size:23px;line-height:1;cursor:pointer;will-change:transform;';
   el.style.setProperty('--glyph-color', ev.color || 'currentColor');
   el.innerHTML = '<span class="maplibre-event-marker-inner" style="display:flex;align-items:center;justify-content:center;will-change:transform;">' + eventMapMarkerInnerContent(ev) + '</span>';
@@ -4824,6 +4876,9 @@ function updateMapLibreLabels() {
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(p.lngLat)
       .addTo(mapLibreMap);
+    /* Plain text: drop the “Map marker” button role that MapLibre adds */
+    el.removeAttribute('role');
+    el.removeAttribute('aria-label');
     mapLibreLabelMarkers.set(p.id, marker);
   });
 }
@@ -4900,10 +4955,14 @@ function syncMapLibreMigrationCues(visible) {
     }
     const el = document.createElement('div');
     el.className = 'maplibre-migration-cue';
+    el.setAttribute('aria-hidden', 'true');
     el.innerHTML = el._hoHtml = html;
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(item.lngLat)
       .addTo(mapLibreMap);
+    /* Decorative: drop the “Map marker” button role that MapLibre adds */
+    el.removeAttribute('role');
+    el.removeAttribute('aria-label');
     mapLibreMigrationMarkers.set(item.id, marker);
   });
 }
@@ -5818,7 +5877,7 @@ function initTimeline() {
       laneDomId = species.id;
       laneBg = speciesSkinVisual(species).laneFill;
       dataId = species.id;
-      ariaT = species.name + ' (' + formatTime(species.start) + ' ' + formatPeriodSeparator() + ' ' + formatTime(species.end) + ')';
+      ariaT = species.name + ' (' + spokenPeriod(species.start, species.end) + ')';
       labelTxt = species.name.replace('Homo sapiens — ', 'H.s. ');
       tipHtml = speciesLaneTooltipHtml(species);
       onClickSpecies = species;
@@ -5829,7 +5888,7 @@ function initTimeline() {
       laneDomId = model.id;
       laneBg = buildGroupedSpeciesLaneBackground(model.start, model.end, model.members);
       dataId = model.id;
-      ariaT = groupLaneTimelineLabel(model) + ' (' + formatTime(model.start) + ' ' + formatPeriodSeparator() + ' ' + formatTime(model.end) + ')';
+      ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
       labelTxt = groupLaneTimelineLabel(model);
       tipHtml = groupLaneTooltipHtml(model);
       onClickSpecies = speciesForGroupedLaneClick(model, currentTime);
@@ -5850,6 +5909,7 @@ function initTimeline() {
     if (model.kind === 'group') {
       lane.setAttribute('data-group-ids', model.members.map(function (m) { return m.id; }).join(','));
     }
+    lane.setAttribute('role', 'button');
     lane.setAttribute('aria-label', ariaT);
 
     const lbl = document.createElement('span');
@@ -5858,7 +5918,7 @@ function initTimeline() {
     lbl.textContent = labelTxt;
     lane.appendChild(lbl);
 
-    lane.addEventListener('mouseenter', function () {
+    function showLaneTip() {
       if (isMobileViewport()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (!tipEl) return;
@@ -5867,12 +5927,16 @@ function initTimeline() {
       tipEl.innerHTML = tipHtml;
       tipEl.style.display = 'block';
       requestAnimationFrame(function () { positionBandTipNearIcon(lane); });
-    });
-    lane.addEventListener('mouseleave', function () {
+    }
+    function hideLaneTip() {
       if (isMobileViewport()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (tipEl) tipEl.style.display = 'none';
-    });
+    }
+    lane.addEventListener('mouseenter', showLaneTip);
+    lane.addEventListener('mouseleave', hideLaneTip);
+    lane.addEventListener('focus', function () { if (lane.matches(':focus-visible')) showLaneTip(); });
+    lane.addEventListener('blur', hideLaneTip);
 
     lane.addEventListener('click', function () {
       const sp = model.kind === 'group' ? speciesForGroupedLaneClick(model, currentTime) : onClickSpecies;
@@ -5901,6 +5965,8 @@ function initTimeline() {
     });
     lanesEl.appendChild(lane);
   });
+  wireRovingFocus(lanesEl, '.species-lane');
+  syncRovingFocus(lanesEl);
 
   layoutSpeciesLanesForCurrentTime();
 
@@ -5969,7 +6035,9 @@ function initTimeline() {
     document.addEventListener('mouseup', () => { _timelineScrubDragging = false; });
     document.addEventListener('touchend', () => { _timelineScrubDragging = false; });
 
+    scrubber.addEventListener('keydown', onTimelineSliderKeydown);
     track.addEventListener('click', (e) => {
+      if (!e.detail) return; // keyboard or screen reader: no pointer position to read
       if (e.target.closest('#timeline-scrubber')) return;
       var trEl = getTimelineSpeciesTrackEl();
       if (!trEl) return;
@@ -6326,6 +6394,7 @@ function buildSkinBand() {
     } else {
       el.style.background = seg.color;
     }
+    el.setAttribute('role', 'img');
     el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
     if (seg.cssClass === 'fur') {
       el.innerHTML = '';
@@ -6793,6 +6862,11 @@ function activateEventFromBand(ev, markerEl) {
   }
 }
 
+/** Name of a milestone and its date, for screen readers. */
+function eventSpokenLabel(ev) {
+  return ev.label + ', ' + spokenTime(ev.time);
+}
+
 /** Place event-marker icons on #events-band from EVENTS_DATA. */
 function buildEventsBand() {
   const band = document.getElementById('events-band');
@@ -6807,6 +6881,8 @@ function buildEventsBand() {
     el.className = 'event-marker';
     el.setAttribute('data-t-linear', String(tLin));
     el.setAttribute('data-event-id', ev.id);
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', eventSpokenLabel(ev));
     el.style.left = '0px';
 
     // Human/migration markers use data-driven SVG; other milestones keep their compact pictogram.
@@ -6823,6 +6899,8 @@ function buildEventsBand() {
     });
     track.appendChild(el);
   });
+  wireRovingFocus(track, '.event-marker');
+  syncRovingFocus(track);
   installBandTooltipGlobalCloserIfNeeded();
   installEventsPeekLayer();
   syncTimelineBandsToSpeciesTrack();
@@ -7410,6 +7488,76 @@ function panMobileTimeline() {
   if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
 }
 
+/** Date read by screen readers on the timeline slider. */
+function updateTimelineSliderValue() {
+  const scrub = document.getElementById('timeline-scrubber');
+  if (!scrub) return;
+  scrub.setAttribute('aria-valuemin', TIMELINE_MIN);
+  scrub.setAttribute('aria-valuemax', TIMELINE_MAX);
+  scrub.setAttribute('aria-valuenow', Math.round(currentTime));
+  const text = spokenTime(currentTime);
+  if (scrub.getAttribute('aria-valuetext') !== text) scrub.setAttribute('aria-valuetext', text);
+}
+
+/** Arrows move the date by 0.5 % of the timeline, Page Up / Down by 5 %, Home / End to its ends. */
+function onTimelineSliderKeydown(e) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const step = {
+    ArrowRight: 0.005, ArrowUp: 0.005, ArrowLeft: -0.005, ArrowDown: -0.005,
+    PageUp: 0.05, PageDown: -0.05, Home: -1, End: 1,
+  }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  setTime(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) + step))));
+}
+
+/**
+ * One Tab stop for a row of items: arrows, Home and End move inside it,
+ * Enter or Space clicks. Items can be rebuilt; call syncRovingFocus() after.
+ */
+function wireRovingFocus(box, selector) {
+  if (box._rovingSelector) return;
+  box._rovingSelector = selector;
+  box.addEventListener('focusin', function (e) {
+    const item = e.target.closest(selector);
+    if (item) syncRovingFocus(box, item);
+  });
+  box.addEventListener('keydown', function (e) {
+    const item = e.target.closest(selector);
+    if (!item || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      item.click();
+      return;
+    }
+    const items = rovingItems(box);
+    const at = items.indexOf(item);
+    const to = {
+      ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1,
+      Home: 0, End: items.length - 1,
+    }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    if (items[to]) items[to].focus();
+  });
+}
+
+/** Items in visual order: top to bottom, or left to right on the milestones band. */
+function rovingItems(box) {
+  const vertical = box.getAttribute('aria-orientation') === 'vertical';
+  return Array.from(box.querySelectorAll(box._rovingSelector)).map(function (el) {
+    const r = el.getBoundingClientRect();
+    return { el: el, at: vertical ? r.top + r.height / 2 : r.left + r.width / 2 };
+  }).sort(function (a, b) { return a.at - b.at; }).map(function (x) { return x.el; });
+}
+
+/** Give the Tab stop to `current`, or to the first item. */
+function syncRovingFocus(box, current) {
+  const items = box.querySelectorAll(box._rovingSelector);
+  const stop = current || items[0];
+  items.forEach(function (el) { el.tabIndex = el === stop ? 0 : -1; });
+}
+
 /** Move the vertical needle, play button and time label to currentTime. */
 function updateNeedlePosition() {
   panMobileTimeline();
@@ -7549,6 +7697,7 @@ function setTime(time) {
   document.getElementById('timeline-current-label').textContent = formatTime(currentTime);
   if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
   updateNeedlePosition();
+  updateTimelineSliderValue();
   if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
 
   // During play: only rebuild the full map when the visible species set changes.
@@ -12734,6 +12883,7 @@ function makeMapLibreFigureElement(species) {
   const el = document.createElement('div');
   el.className = 'maplibre-walking-figure';
   el.setAttribute('data-species-id', species.id || '');
+  el.setAttribute('role', 'img');
   el.style.cssText = 'width:' + w + 'px;height:' + h + 'px;';
   const label = document.createElement('div');
   label.className = 'maplibre-walking-figure-label';
@@ -14012,6 +14162,50 @@ function bootApp() {
 document.addEventListener('DOMContentLoaded', loadData);
 
 // =====================================================================
+// DIALOG FOCUS — menu, JSON drawer, welcome panel
+// =====================================================================
+// Only the top open dialog can take the focus; the page behind is inert.
+// The state is read from the DOM, so every way of closing a dialog counts.
+document.addEventListener('DOMContentLoaded', function initDialogFocus() {
+  var app = document.getElementById('app');
+  var burgerBtn = document.getElementById('burger-btn');
+  function hasClass(name) { return function (el) { return el.classList.contains(name); }; }
+  // Topmost first
+  var dialogs = [
+    { id: 'data-viewer-drawer', focus: 'btn-close-data-viewer', isOpen: hasClass('open') },
+    { id: 'burger-panel', focus: 'burger-close', isOpen: hasClass('open') },
+    { id: 'welcome-modal-overlay', focus: 'welcome-modal', isOpen: function (el) { return getComputedStyle(el).display !== 'none'; } },
+  ].map(function (d) { d.el = document.getElementById(d.id); return d; })
+    .filter(function (d) { return d.el; });
+
+  function sync() {
+    var active = document.activeElement;
+    var openNow = dialogs.filter(function (d) { return d.el.isConnected && d.isOpen(d.el); });
+    var top = openNow[0];
+    var opened = null;
+    var closed = null;
+    dialogs.forEach(function (d) {
+      var open = openNow.indexOf(d) >= 0;
+      if (open && !d.open) { d.opener = active; opened = opened || d; }
+      if (!open && d.open) closed = d;
+      d.open = open;
+      d.el.inert = d !== top;
+    });
+    app.inert = !!top;
+    if (burgerBtn) burgerBtn.setAttribute('aria-expanded', String(document.getElementById('burger-panel').classList.contains('open')));
+    if (opened) document.getElementById(opened.focus).focus({ preventScroll: true });
+    else if (closed && closed.opener && closed.opener !== document.body) closed.opener.focus({ preventScroll: true });
+  }
+
+  var observer = new MutationObserver(sync);
+  dialogs.forEach(function (d) {
+    observer.observe(d.el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+  });
+  observer.observe(document.body, { childList: true });
+  sync();
+});
+
+// =====================================================================
 // BURGER MENU — init on DOMContentLoaded so panel HTML is available
 // =====================================================================
 // Language, JSON data-viewer, uncertainty explainer, and GitHub link
@@ -14038,7 +14232,12 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   btn.addEventListener('click', openBurger);
   if (closeBtn) closeBtn.addEventListener('click', closeBurger);
   overlay.addEventListener('click', closeBurger);
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeBurger(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Escape') return;
+    // The JSON drawer opens above the menu and closes first
+    if (document.getElementById('data-viewer-drawer').classList.contains('open')) return;
+    closeBurger();
+  });
   var replayBtn = document.getElementById('burger-replay-demo');
   if (replayBtn) {
     replayBtn.addEventListener('click', function () {
@@ -14132,6 +14331,8 @@ const TRANSLATIONS = {
         // Tooltips UI
         playTitle: 'Auto-play — watch migrations in real time',
         scrubberTitle: 'Drag to navigate through time',
+        timelineSlider: 'Date on the timeline', timeAgo: '{time} ago',
+        zoomIn: 'Zoom in', zoomOut: 'Zoom out',
         layerSitesTitle: 'Show / hide fossil sites',
         layerMigrationsTitle: 'Show / hide migration routes',
         layerRangeTitle: 'Show / hide geographic ranges',
@@ -14289,6 +14490,8 @@ const TRANSLATIONS = {
         experimentalWarning: 'Expérimental · Généré avec l’IA · Vérifier les sources',
         playTitle: 'Lecture automatique — voir les migrations en temps réel',
         scrubberTitle: 'Glisser pour parcourir le temps',
+        timelineSlider: 'Date sur la frise', timeAgo: 'il y a {time}',
+        zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière',
         layerSitesTitle: 'Afficher / masquer les sites fossiles',
         layerMigrationsTitle: 'Afficher / masquer les routes de migration',
         layerRangeTitle: 'Afficher / masquer les aires géographiques',
@@ -14684,6 +14887,12 @@ function applyTranslations() {
     el.title = t(fullKey);
   });
 
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  updateTimelineSliderValue();
+  localiseMapControls();
+
   // Rebuild skin band and events band so data-tip tooltips are translated
   if (typeof buildSkinBand === 'function') {
     const skinBand = document.getElementById('skin-band');
@@ -14961,6 +15170,7 @@ window.addEventListener('load', initDataViewer);
 
   // Click on bands (not on the handle) jumps to that time — ignore Play (inside this wrapper)
   wrapper.addEventListener('click', function(e) {
+    if (!e.detail) return; // keyboard or screen reader: no pointer position to read
     if (e.target === document.getElementById('timeline-scrubber')) return;
     if (e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
     applyX(e.clientX);
@@ -15091,7 +15301,7 @@ bootWelcome();
 
 </script>
 <div id="data-viewer-overlay" class="data-viewer-overlay" hidden aria-hidden="true"></div>
-<aside id="data-viewer-drawer" class="data-viewer-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dvh">
+<div id="data-viewer-drawer" class="data-viewer-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dvh">
   <div class="data-viewer-header">
     <h2 id="dvh" class="data-viewer-title">Raw data (JSON-LD)</h2>
     <button id="btn-copy-json" class="btn-copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span id="copy-label">Copy</span></button>
@@ -15105,11 +15315,11 @@ bootWelcome();
     <button role="tab" aria-selected="false" data-tab="events"  class="dv-tab">Milestones</button>
   </div>
   <div class="data-viewer-body"><pre class="data-viewer-pre"><code class="language-json" id="json-code" translate="no"></code></pre></div>
-</aside>
+</div>
 
   <!-- ===== BURGER PANEL ===== -->
   <div id="burger-overlay"></div>
-  <div id="burger-panel" role="dialog" aria-label="Menu">
+  <div id="burger-panel" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div id="burger-panel-header">
       <div id="burger-app-title">Hominin<span>es</span></div>
       <button id="burger-close" type="button" data-testid="burger-close">
@@ -15171,7 +15381,7 @@ bootWelcome();
 
   <!-- ===== WELCOME MODAL ===== -->
   <div id="welcome-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <div id="welcome-modal">
+    <div id="welcome-modal" tabindex="-1">
       <div>
         <div class="welcome-logo" id="welcome-title">Hominin<span>es</span> Origins</div>
         <div class="welcome-tagline" id="welcome-tagline">From African origins to the peopling of the world</div>

@@ -20,6 +20,7 @@ This is a living document. Priorities may shift based on community contributions
 ## v0.4 — Accessibility
 
 - [ ] Full screen reader support (ARIA live regions for timeline changes)
+- [x] Keyboard navigation for the timeline, species rows and milestones
 - [ ] Keyboard navigation for the map
 - [ ] High-contrast mode
 - [ ] Reduced motion mode (partly done: several interface animations already respect `prefers-reduced-motion`)
