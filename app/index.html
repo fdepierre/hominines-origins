@@ -1580,7 +1580,9 @@ html[data-map-ready="1"] #map {
 #band-tooltip.is-pinned, #band-tooltip.is-reachable { pointer-events: auto; max-width: 400px; font-size: 15px; }
 /* Invisible margin: the pointer can cross the gap between the loupe and the card */
 #band-tooltip.is-reachable::before { content: ''; position: absolute; inset: -12px; z-index: -1; }
-#band-tooltip.is-pinned .tip-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.evidence-triangle { float: right; margin-left: 8px; }
+/* Reaches the card edge, so that the close button never causes a horizontal scrollbar */
+#band-tooltip.is-pinned .tip-scroll { margin-right: -14px; padding-right: 14px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
 .plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
 .plain-text { display: block; }
 .plain-agree { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--color-border); }
@@ -7081,7 +7083,7 @@ function plainYears(t) {
   const lang = currentDataLang() === 'fr' ? 'fr-FR' : 'en-GB';
   const y = Math.abs(t);
   return y >= 1e6
-    ? uiT('plainMillionYears', '{n} million years').replace('{n}', (Math.round(y / 1e5) / 10).toLocaleString(lang))
+    ? uiT(y < 1.95e6 ? 'plainMillionYearsOne' : 'plainMillionYears', '{n} million years').replace('{n}', (Math.round(y / 1e5) / 10).toLocaleString(lang))
     : uiT('plainYears', '{n} years').replace('{n}', y.toLocaleString(lang));
 }
 function plainDate(t) {
@@ -7209,16 +7211,17 @@ function speciesPlainHtml(species, T) {
 
 /** Level 2 of a species: certainty by topic, technologies, debate, every reference. */
 function speciesEvidenceHtml(species, T) {
-  const h = function (t) { return '<h4>' + bandTipEscapeHtml(t) + '</h4>'; };
+  const h = function (t, cls) { return '<h4' + (cls ? ' class="' + cls + '"' : '') + '>' + bandTipEscapeHtml(t) + '</h4>'; };
   const topic = function (k, label) {
     const status = [certaintyDebateLevelLabel(species['hominin:' + k + 'DebateLevel'], T), certaintyEvidShortLabel(species['hominin:' + k + 'EvidenceType'], T)].filter(Boolean).join(' · ');
     return h(label) + '<p>' + bandTipEscapeHtml(capitalise(status)) + '</p>';
   };
-  return topic('taxonomy', T('certaintyDomainTax', 'Taxonomy')) +
+  return '<div class="evidence-triangle">' + renderCertaintyTriIcon(species, T) + '</div>' +
+    topic('taxonomy', T('certaintyDomainTax', 'Taxonomy')) +
     topic('behavior', T('certaintyDomainBehavior', 'Behaviour')) +
     topic('pigmentation', T('certaintyDomainPig', 'Pigmentation')) + '<p>' + certLabelHtml(species.pigmentation.certLabel) + '</p><p>' + bandTipEscapeHtml([species.pigmentation.skin.desc, species.pigmentation.eyes.desc, species.pigmentation.hair.desc].join(' · ')) + '</p>' +
     renderSpeciesUncertaintyNotes(species, T) +
-    h(T('toolsTitle', 'Technologies & behaviours')) + '<ul>' + species.tools.map(function (t) { return '<li>' + bandTipEscapeHtml(t) + '</li>'; }).join('') + '</ul>' +
+    h(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + '<ul>' + species.tools.map(function (t) { return '<li>' + bandTipEscapeHtml(t) + '</li>'; }).join('') + '</ul>' +
     (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + bandTipEscapeHtml(species.debate) + '</div></div>' : '') +
     h(T('evidenceSources', 'Published articles')) + sourceLinksHtml((species['hominin:references'] || []).map(function (r) { return r.name; }));
 }
@@ -8999,7 +9002,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1098/rstb.2015.0247",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ardi est connue par un squelette trouvé en Éthiopie. Elle vivait en forêt et mesurait environ 1,20 m. Elle marchait sans doute debout au sol, mais son gros orteil écarté lui servait encore à grimper aux arbres.",
+        "en": "Ardi is known from a skeleton found in Ethiopia. She lived in woodland and stood about 1.2 m tall. She probably walked upright on the ground, but her splayed big toe still helped her climb trees."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-elle vraiment souvent debout ? Appartenait-elle à notre lignée ? Tous les chercheurs ne sont pas d’accord. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did she really walk upright often? Did she belong to our lineage? Not all researchers agree. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9174,7 +9185,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1086/381006",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "C’est l’espèce de la célèbre Lucy, qui a vécu en Afrique de l’Est. Elle marchait debout, mais savait encore bien grimper. Son cerveau était environ trois fois plus petit que le nôtre. C’est peut-être l’un de nos ancêtres.",
+        "en": "This is the species of the famous Lucy, who lived in East Africa. It walked upright but could still climb well. Its brain was about three times smaller than ours. It may be one of our ancestors."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9291,7 +9310,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/nature14268",
           "hominin:supports": "taxonomy"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "« Little Foot » est un squelette complet à plus de 90 %, trouvé dans une grotte d’Afrique du Sud. Ses bras étaient plus courts que ses jambes, et son cerveau était petit. C’est un australopithèque, un groupe de lointains parents qui a vécu en Afrique.",
+        "en": "“Little Foot” is a skeleton more than 90% complete, found in a cave in South Africa. Its arms were shorter than its legs, and its brain was small. It is an australopith, a group of distant relatives that lived in Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "Son espèce et son âge sont tous deux discutés. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Its species and its age are both disputed. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9398,7 +9425,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41586-025-09390-4",
           "hominin:supports": "taxonomy"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "De cette espèce, on ne connaît que des dents, trouvées en Éthiopie. Elles ne ressemblent à celles d’aucune espèce déjà nommée. On ne peut donc pas dire quelle taille elle avait, ni à quoi elle ressemblait.",
+        "en": "All we know of this species is teeth, found in Ethiopia. They do not match those of any named species. So we cannot say how tall it was, or what it looked like."
+      },
+      "hominin:plainOpen": {
+        "fr": "Elle attend encore un nom et une place dans notre famille. L’image montrée ici est donc supposée.",
+        "en": "It still awaits a name and a place in our family. The picture shown here is therefore assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9564,7 +9599,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/nature14224",
           "hominin:supports": "chronology"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo habilis, « l’homme habile », est l’un des premiers membres du genre Homo, le nôtre. Il a vécu en Afrique. Il avait un cerveau un peu plus gros que celui des australopithèques et de longs bras. On l’associe à des outils de pierre simples.",
+        "en": "Homo habilis, the “handy man”, is one of the first members of the genus Homo, our own. It lived in Africa. It had a slightly larger brain than the australopiths, and long arms. It is associated with simple stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Some think that this name actually covers several species. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9699,7 +9742,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2015.02.009",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains vivaient dans l’actuelle Géorgie il y a environ 1,8 million d’années. Ils comptent parmi les plus anciens connus hors d’Afrique. Ils mesuraient environ 1,50 m, avaient un petit cerveau et des outils de pierre simples.",
+        "en": "These humans lived in what is now Georgia about 1.8 million years ago. They are among the oldest known outside Africa. They stood about 1.5 m tall, had a small brain and used simple stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? On en discute. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Are they a separate species or a group of Homo erectus? This is debated. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -9950,7 +10001,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41586-026-11155-6",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo erectus avait un corps proche du nôtre, fait pour marcher longtemps, mais un cerveau plus petit et un front fuyant. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années, bien plus longtemps que notre espèce jusqu’ici.",
+        "en": "Homo erectus had a body close to ours, built for walking long distances, but a smaller brain and a sloping forehead. It lived in Africa and Asia for more than one and a half million years, far longer than our species so far."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ce nom regroupe peut-être plusieurs espèces. Sa peau est devenue foncée, sans doute il y a environ 1,2 million d’années : c’est une estimation tirée des gènes d’humains actuels.",
+        "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
+      }
     },
     {
       "@type": "Species",
@@ -10092,7 +10151,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2012.06.008",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains ont vécu en Espagne, dans la région d’Atapuerca, il y a environ un million d’années. Leur visage ressemblait au nôtre par certains traits. Des marques sur leurs os montrent que certains ont été mangés par d’autres humains.",
+        "en": "These humans lived in Spain, in the Atapuerca area, about one million years ago. Some features of their face looked like ours. Marks on their bones show that some were eaten by other humans."
+      },
+      "hominin:plainOpen": {
+        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -10276,7 +10343,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1126/sciadv.ady2270",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "En Chine, plusieurs crânes anciens ne ressemblent ni à Homo erectus, ni à nous. Certains chercheurs les réunissent sous le nom d’Homo longi, d’autres proposent Homo juluensis. Certains de ces fossiles semblent être des Dénisoviens, de proches cousins de Néandertal.",
+        "en": "In China, several ancient skulls look neither like Homo erectus nor like us. Some researchers group them under the name Homo longi, others propose Homo juluensis. Some of these fossils seem to be Denisovans, close cousins of the Neanderthals."
+      },
+      "hominin:plainOpen": {
+        "fr": "Combien d’espèces, et sous quel nom ? Rien n’est tranché, faute d’ADN suffisant. Leur couleur de peau est supposée.",
+        "en": "How many species, and under what name? Nothing is settled, for lack of enough DNA. Their skin colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -10476,7 +10551,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "On donne ce nom à des humains grands et robustes, qui ont vécu en Afrique et en Europe. Leur cerveau approchait la taille du nôtre et ils taillaient de beaux bifaces, des outils de pierre à deux faces. Ils sont peut-être les ancêtres des Néandertaliens, voire les nôtres.",
+        "en": "This name is given to tall, sturdy humans who lived in Africa and Europe. Their brain was close to ours in size, and they made fine handaxes, stone tools shaped on both sides. They may be the ancestors of the Neanderthals, and possibly ours."
+      },
+      "hominin:plainOpen": {
+        "fr": "Beaucoup de chercheurs se demandent si c’est vraiment une seule espèce. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Many researchers wonder whether this is really a single species. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -10976,7 +11059,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41586-026-11341-6",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Dénisoviens sont de proches cousins des Néandertaliens. On les a découverts grâce à l’ADN d’un os de doigt trouvé en Sibérie. En 2025, un crâne chinois surnommé « Dragon Man » leur a été rattaché. Des habitants d’Asie et d’Océanie portent encore une part de leur ADN.",
+        "en": "The Denisovans are close cousins of the Neanderthals. They were discovered through the DNA of a finger bone found in Siberia. In 2025, a Chinese skull nicknamed “Dragon Man” was linked to them. Some people in Asia and Oceania still carry a share of their DNA."
+      },
+      "hominin:plainOpen": {
+        "fr": "On connaît mal leur mode de vie, et l’on ignore si d’autres crânes chinois leur appartiennent. Leur peau foncée est déduite de l’ADN de très peu d’individus.",
+        "en": "Little is known about how they lived, and whether other Chinese skulls belong to them. Their dark skin is deduced from the DNA of very few individuals."
+      }
     },
     {
       "@type": "Species",
@@ -11123,7 +11214,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.cell.2026.05.044",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo naledi a été découvert au fond d’une grotte d’Afrique du Sud. Il mesurait environ 1,45 m et son cerveau était petit, mais ses mains étaient habiles. Il vivait il y a environ 300 000 ans, alors que notre espèce existait déjà ailleurs en Afrique.",
+        "en": "Homo naledi was discovered deep inside a cave in South Africa. It stood about 1.45 m tall and had a small brain, but skilful hands. It lived about 300,000 years ago, when our species already existed elsewhere in Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "Enterrait-il ses morts ? Se servait-il du feu ? Une équipe l’affirme, d’autres jugent les preuves insuffisantes. Sa couleur de peau est supposée : on n’a pas son ADN.",
+        "en": "Did it bury its dead? Did it use fire? One team says so, others find the evidence insufficient. Its skin colour is assumed: we do not have its DNA."
+      }
     },
     {
       "@type": "Species",
@@ -11468,7 +11567,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1126/sciadv.aao5961",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, dans l’actuel Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in what is now Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They do not seem to be the ancestors of people today: other departures from Africa followed. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -11701,7 +11808,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.3389/fevo.2023.1191274",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Notre espèce vivait dans toute l’Afrique, puis s’est répandue sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
+        "en": "Our species lived across Africa, then spread to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
+        "en": "Older remains and tools in Asia and Australia suggest earlier departures. Their age is disputed. Skin colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -11858,7 +11973,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2013.08.006",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains de l’île de Flores, en Indonésie, mesuraient environ un mètre. On les surnomme les « Hobbits ». Leur cerveau était à peu près trois fois plus petit que le nôtre. On leur attribue pourtant des outils de pierre.",
+        "en": "These humans from the island of Flores, in Indonesia, stood about one metre tall. They are nicknamed the “Hobbits”. Their brain was roughly three times smaller than ours. Yet stone tools are attributed to them."
+      },
+      "hominin:plainOpen": {
+        "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -12121,7 +12244,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.3389/fevo.2023.1191274",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces femmes et ces hommes de notre espèce vivaient de chasse et de cueillette en Europe et en Asie, pendant une période glaciaire. Ils ont peint des grottes, sculpté des statuettes et porté des parures. D’après l’ADN étudié, presque tous avaient la peau foncée.",
+        "en": "These women and men of our species lived by hunting and gathering in Europe and Asia, during an ice age. They painted caves, carved figurines and wore ornaments. According to the DNA studied, almost all of them had dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés.",
+        "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied."
+      }
     },
     {
       "@type": "Species",
@@ -12298,7 +12429,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Après la dernière période glaciaire, les Européens vivaient encore de chasse, de pêche et de cueillette. Leur aspect variait. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs ; en Scandinavie, d’autres avaient la peau claire.",
+        "en": "After the last ice age, Europeans still lived by hunting, fishing and gathering. Their looks varied. A man found in Spain probably had dark skin and light eyes; in Scandinavia, others had light skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi les yeux clairs se sont répandus avant la peau claire dans l’ouest de l’Europe.",
+        "en": "Why light eyes spread before light skin in western Europe is not known."
+      }
     },
     {
       "@type": "Species",
@@ -12492,7 +12631,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Des humains commencent à cultiver des plantes et à élever des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. L’homme des glaces, Ötzi, en est proche. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "People begin to grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey. The Iceman, Ötzi, is close to them. His skin was probably darker than that of Europeans today."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
+        "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+      }
     },
     {
       "@type": "Species",
@@ -12690,7 +12837,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
+        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
+      },
+      "hominin:plainOpen": {
+        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
+        "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
+      }
     }
   ]
 };
@@ -12739,6 +12894,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -26.02,
           "longitude": 27.73
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Un squelette presque complet",
+        "en": "An almost complete skeleton"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, des chercheurs ont dégagé de la roche d’une grotte le squelette presque complet d’un très lointain parent, surnommé « Little Foot » (petit pied). Une mesure lui donne environ 3,7 millions d’années. Il est très rare de retrouver un squelette aussi complet pour une époque aussi ancienne.",
+        "en": "In South Africa, researchers freed from the rock of a cave the almost complete skeleton of a very distant relative, nicknamed “Little Foot”. One measurement gives it an age of about 3.7 million years. Finding such a complete skeleton from so long ago is very rare."
+      },
+      "hominin:plainOpen": {
+        "fr": "Deux questions restent ouvertes : son âge exact, et l’espèce à laquelle il appartient.",
+        "en": "Two questions are still open: its exact age, and which species it belongs to."
       }
     },
     {
@@ -12807,6 +12974,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 11.1,
           "longitude": 40.6
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Lucy, une lointaine parente qui marchait debout",
+        "en": "Lucy, a distant relative who walked upright"
+      },
+      "hominin:plainText": {
+        "fr": "En Éthiopie, on a retrouvé environ 40 % du squelette d’un même individu, surnommé Lucy. Elle vivait il y a environ 3,2 millions d’années et mesurait à peine plus d’un mètre. En Tanzanie, des empreintes de pas encore plus anciennes confirment que l’on marchait déjà debout à cette époque lointaine.",
+        "en": "In Ethiopia, researchers found about 40% of the skeleton of a single individual, nicknamed Lucy. She lived about 3.2 million years ago and stood only a little over one metre tall. In Tanzania, even older footprints confirm that walking upright already existed in those distant times."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore du temps que son espèce passait dans les arbres.",
+        "en": "How much time her species spent in the trees is still discussed."
       }
     },
     {
@@ -12835,6 +13014,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 11.3,
           "longitude": 40.65
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Plusieurs espèces à la même époque",
+        "en": "Several species at the same time"
+      },
+      "hominin:plainText": {
+        "fr": "En Éthiopie, treize dents fossiles ont été attribuées à deux espèces différentes. Les unes appartiennent au genre Homo, le nôtre. Les autres viennent d’un australopithèque qui n’a pas encore de nom. Pour les chercheurs, au moins trois lignées ont vécu dans cette région entre 3 et 2,5 millions d’années : notre histoire n’est pas une ligne droite.",
+        "en": "In Ethiopia, thirteen fossil teeth were attributed to two different species. Some belong to the genus Homo, our own. The others come from an australopith that has no name yet. For the researchers, at least three lineages lived in this region between 3 and 2.5 million years ago: our story is not a straight line."
+      },
+      "hominin:plainOpen": {
+        "fr": "La place de l’espèce sans nom dans notre famille reste à établir.",
+        "en": "Where the unnamed species fits in our family remains to be established."
       }
     },
     {
@@ -12868,7 +13059,19 @@ const _EMBEDDED_EVENTS = {
         "fr": "Autre site : Ali Toyta 2 (Ledi-Geraru, 2,6 Ma) montre le dépeçage d'un éléphant ; le résumé ne désigne pas de taxon fabricant.",
         "en": "Separate site: Ali Toyta 2 (Ledi-Geraru, 2.6 Ma) records elephant butchery; the abstract names no toolmaking taxon."
       },
-      "hominin:lastReviewed": "2026-12-25"
+      "hominin:lastReviewed": "2026-12-25",
+      "hominin:plainTitle": {
+        "fr": "Une même façon de tailler la pierre, très longtemps",
+        "en": "One way of making stone tools, for a very long time"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, un même site a livré des outils de pierre simples, faits de façon semblable pendant environ 300 000 ans. En frappant une pierre contre une autre, on détachait des éclats coupants. Cette habitude a duré alors que le climat changeait beaucoup.",
+        "en": "In Kenya, a single site yielded simple stone tools made in a similar way for about 300,000 years. Striking one stone against another broke off sharp flakes. The habit lasted while the climate was changing a great deal."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a fabriqué ces outils.",
+        "en": "We do not know which species made these tools."
+      }
     },
     {
       "@type": "Event",
@@ -12896,6 +13099,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 34.0,
           "longitude": 109.5
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des outils très anciens en Chine",
+        "en": "Very old tools in China"
+      },
+      "hominin:plainText": {
+        "fr": "En Chine, on a trouvé des pierres taillées vieilles d’environ 2,1 millions d’années. Si cet âge est juste, des humains très anciens ont quitté l’Afrique plus tôt qu’on ne le pensait. Aucun os n’a été trouvé avec ces outils : on ne sait donc pas qui les a faits.",
+        "en": "In China, researchers found worked stones about 2.1 million years old. If this age is right, very early humans left Africa earlier than was thought. No human bones were found with these tools, so we do not know who made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge de ces outils et leurs auteurs restent discutés.",
+        "en": "The age of these tools, and who made them, are still discussed."
       }
     },
     {
@@ -12924,6 +13139,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 41.33,
           "longitude": 44.35
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Parmi les premiers humains hors d’Afrique",
+        "en": "Among the first humans outside Africa"
+      },
+      "hominin:plainText": {
+        "fr": "À Dmanissi, en Géorgie, on a trouvé cinq crânes vieux d’environ 1,8 million d’années. Ils comptent parmi les plus anciens restes humains connus hors d’Afrique. Ces cinq individus, qui vivaient au même endroit, étaient très différents les uns des autres.",
+        "en": "At Dmanisi, in Georgia, researchers found five skulls about 1.8 million years old. They are among the oldest human remains known outside Africa. These five individuals, who lived in the same place, looked very different from one another."
+      },
+      "hominin:plainOpen": {
+        "fr": "Certains en concluent que plusieurs espèces anciennes n’en formaient qu’une. Cette idée n’est pas acceptée par tous.",
+        "en": "Some conclude that several early species were in fact only one. Not everyone accepts this idea."
       }
     },
     {
@@ -12952,6 +13179,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 3.5,
           "longitude": 35.7
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Le biface, un outil taillé des deux côtés",
+        "en": "The handaxe, a tool shaped on both sides"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, on a trouvé de grands outils de pierre taillés sur leurs deux faces, vieux d’environ 1,76 million d’années. On les appelle des bifaces. Ils demandaient plus d’étapes que les simples éclats coupants utilisés jusque-là.",
+        "en": "In Kenya, researchers found large stone tools shaped on both faces, about 1.76 million years old. They are called handaxes. They took more steps to make than the simple sharp flakes used until then."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas avec certitude quelle espèce les a fabriqués à cet endroit.",
+        "en": "Which species made them at this site is not known for certain."
       }
     },
     {
@@ -12980,6 +13219,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -27.85,
           "longitude": 23.55
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des traces de feu dans une grotte",
+        "en": "Traces of fire in a cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, à une trentaine de mètres de l’entrée d’une grotte, on a trouvé des cendres de plantes et des os brûlés vieux d’environ un million d’années. À cette distance de l’entrée, les chercheurs pensent que des humains se servaient du feu sur place.",
+        "en": "In South Africa, about thirty metres from the entrance of a cave, researchers found plant ash and burned bones about one million years old. So far from the entrance, they think that humans were using fire there."
+      },
+      "hominin:plainOpen": {
+        "fr": "Se servir d’un feu ne veut pas dire savoir l’allumer. Et rien ne dit que tous les groupes de l’époque l’utilisaient.",
+        "en": "Using a fire does not mean knowing how to light one. And nothing says that every group at the time used it."
       }
     },
     {
@@ -13013,6 +13264,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 32.83,
           "longitude": 110.58
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des crânes chinois difficiles à classer",
+        "en": "Chinese skulls that are hard to classify"
+      },
+      "hominin:plainText": {
+        "fr": "En Chine, à Yunxian, on a trouvé des crânes humains très anciens. On leur donnait environ un million d’années ; une mesure publiée en 2026 leur en donne près de 1,8 million. Selon les équipes, il s’agit d’Homo erectus ou d’ancêtres d’un groupe asiatique proche de nous.",
+        "en": "At Yunxian, in China, researchers found very old human skulls. They were thought to be about one million years old; a measurement published in 2026 puts them at nearly 1.8 million. Depending on the team, they are Homo erectus or early members of an Asian group related to us."
+      },
+      "hominin:plainOpen": {
+        "fr": "Leur âge et leur espèce sont tous deux discutés. L’ADN qui aiderait à trancher n’a pas été retrouvé.",
+        "en": "Both their age and their species are disputed. The DNA that would help settle it has not been recovered."
       }
     },
     {
@@ -13046,6 +13309,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 33.59,
           "longitude": -7.62
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des humains proches de la racine de notre famille ?",
+        "en": "Humans close to the root of our family?"
+      },
+      "hominin:plainText": {
+        "fr": "Au Maroc, près de Casablanca, on a trouvé des restes humains vieux d’environ 773 000 ans. Cet âge est solide. Pour les chercheurs, ces humains pourraient être proches de l’ancêtre commun à notre espèce, aux Néandertaliens et aux Dénisoviens.",
+        "en": "In Morocco, near Casablanca, researchers found human remains about 773,000 years old. This age is solid. For the researchers, these humans could be close to the common ancestor of our species, the Neanderthals and the Denisovans."
+      },
+      "hominin:plainOpen": {
+        "fr": "Rien ne prouve qu’ils soient eux-mêmes cet ancêtre. Il pourrait aussi s’agir d’un groupe d’Homo erectus en train d’évoluer à part.",
+        "en": "Nothing proves that they are that ancestor themselves. They could also be a group of Homo erectus evolving on its own."
       }
     },
     {
@@ -13199,6 +13474,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 5.4,
           "longitude": 35.9
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Un Homo sapiens plus ancien que prévu",
+        "en": "A Homo sapiens older than expected"
+      },
+      "hominin:plainText": {
+        "fr": "En Éthiopie, on connaissait déjà les restes d’un Homo sapiens, que l’on croyait vieux d’environ 195 000 ans. En étudiant des cendres volcaniques déposées au-dessus, des chercheurs ont montré qu’il a sans doute plus de 230 000 ans.",
+        "en": "In Ethiopia, the remains of a Homo sapiens were already known and thought to be about 195,000 years old. By studying volcanic ash that settled above them, researchers showed that they are probably more than 230,000 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "C’est un âge minimum, avec une marge d’erreur d’environ 22 000 ans.",
+        "en": "This is a minimum age, with a margin of error of about 22,000 years."
       }
     },
     {
@@ -13267,6 +13554,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 32.67,
           "longitude": 35.07
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des coquillages portés en parure ?",
+        "en": "Shells worn as ornaments?"
+      },
+      "hominin:plainText": {
+        "fr": "En Israël et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
+        "en": "In Israel and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
+      },
+      "hominin:plainOpen": {
+        "fr": "Un coquillage peut aussi se percer naturellement : il faut examiner chaque trou et ses traces d’usure.",
+        "en": "A shell can also be pierced naturally: each hole and its traces of wear must be examined."
       }
     },
     {
@@ -13295,6 +13594,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -8.53,
           "longitude": 120.44
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "De très petits humains sur une île",
+        "en": "Very small humans on an island"
+      },
+      "hominin:plainText": {
+        "fr": "Sur l’île de Flores, en Indonésie, vivaient des humains hauts d’environ un mètre, avec un cerveau à peu près trois fois plus petit que le nôtre. Sur une île, certaines espèces deviennent plus petites au fil des générations. C’est l’explication la plus souvent donnée.",
+        "en": "On the island of Flores, in Indonesia, lived humans about one metre tall, with a brain roughly three times smaller than ours. On an island, some species become smaller over the generations. This is the explanation most often given."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore de quelle espèce plus ancienne ils descendaient, ni quand ils ont disparu.",
+        "en": "We do not yet know which older species they descended from, or when they disappeared."
       }
     },
     {
@@ -13323,6 +13634,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 32.6,
           "longitude": 34.97
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des morts enterrés avec soin",
+        "en": "The dead, carefully buried"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte d’Israël, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
+        "en": "In a cave in Israel, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas avec certitude à quel groupe humain appartenaient ces morts. Plusieurs groupes de la région semblent avoir partagé les mêmes gestes.",
+        "en": "Which human group these dead belonged to is not known for certain. Several groups in the region seem to have shared the same practices."
       }
     },
     {
@@ -13351,6 +13674,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -34.42,
           "longitude": 21.22
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des perles en coquillage",
+        "en": "Beads made of shell"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte d’Afrique du Sud, on a trouvé 41 petits coquillages percés, vieux d’environ 75 000 ans. Des traces d’usure montrent, selon les chercheurs, qu’ils ont été percés et portés, comme des perles.",
+        "en": "In a cave in South Africa, researchers found 41 small pierced shells about 75,000 years old. For the researchers, traces of wear show that they were pierced and worn, like beads."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas ce qu’ils signifiaient. Leur âge est celui de la terre où ils se trouvaient, pas des coquillages eux-mêmes.",
+        "en": "We do not know what they meant. Their age is that of the soil in which they lay, not of the shells themselves."
       }
     },
     {
@@ -13379,6 +13714,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -4.9,
           "longitude": 122.5
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Une main dessinée il y a très longtemps",
+        "en": "A hand painted a very long time ago"
+      },
+      "hominin:plainText": {
+        "fr": "Sur une petite île d’Indonésie, quelqu’un a laissé la silhouette de sa main sur la paroi d’une grotte. Une fine couche minérale s’est formée par-dessus. Elle montre que le dessin a au moins 67 800 ans : c’est l’art de grotte le plus ancien signalé à ce jour.",
+        "en": "On a small island in Indonesia, someone left the outline of their hand on a cave wall. A thin mineral layer formed on top of it. It shows that the image is at least 67,800 years old: the oldest cave art reported so far."
+      },
+      "hominin:plainOpen": {
+        "fr": "C’est un âge minimum : la main peut être plus ancienne, mais on ne sait pas de combien.",
+        "en": "This is a minimum age: the hand may be older, but we do not know by how much."
       }
     },
     {
@@ -13407,6 +13754,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -12.55,
           "longitude": 132.97
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les premiers habitants de l’Australie",
+        "en": "The first people of Australia"
+      },
+      "hominin:plainText": {
+        "fr": "Au nord de l’Australie, un site occupé par des humains a été daté d’environ 65 000 ans. Pour y arriver, il fallait traverser la mer. L’étude des gènes donne plutôt une arrivée il y a environ 60 000 ans, voire plus tard.",
+        "en": "In northern Australia, a site occupied by humans was dated to about 65,000 years ago. Getting there meant crossing the sea. The study of genes points instead to an arrival about 60,000 years ago, or even later."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les deux méthodes ne donnent pas la même date, et on ne sait pas encore pourquoi.",
+        "en": "The two methods do not give the same date, and we do not yet know why."
       }
     },
     {
@@ -13435,6 +13794,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -4.55,
           "longitude": 119.55
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Une histoire racontée en peinture ?",
+        "en": "A story told in paint?"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte d’Indonésie, une peinture montre des silhouettes à l’allure humaine autour d’un cochon sauvage. Elle a au moins 51 200 ans. Pour les chercheurs, c’est la plus ancienne image connue qui semble raconter une histoire.",
+        "en": "In a cave in Indonesia, a painting shows human-like figures around a wild pig. It is at least 51,200 years old. For the researchers, it is the oldest known image that seems to tell a story."
+      },
+      "hominin:plainOpen": {
+        "fr": "Y voir une histoire est une interprétation, et une découverte plus ancienne reste possible.",
+        "en": "Seeing a story in it is an interpretation, and an older discovery remains possible."
       }
     },
     {
@@ -13463,6 +13834,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 50.67,
           "longitude": 11.57
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Notre espèce s’installe en Europe",
+        "en": "Our species settles in Europe"
+      },
+      "hominin:plainText": {
+        "fr": "En Allemagne, dans la grotte de Ranis, des fragments d’os ont été identifiés grâce à leur ADN : ce sont des Homo sapiens. Ils ont entre 42 000 et 47 000 ans environ. Notre espèce vivait donc déjà au nord des Alpes, alors que les Néandertaliens n’avaient pas encore disparu.",
+        "en": "In Germany, in the cave of Ranis, bone fragments were identified through their DNA: they are Homo sapiens. They are about 42,000 to 47,000 years old. Our species was therefore already living north of the Alps before the Neanderthals had disappeared."
+      },
+      "hominin:plainOpen": {
+        "fr": "Une arrivée plus ancienne en France, il y a environ 54 000 ans, est proposée à partir d’une dent, mais elle est moins bien établie.",
+        "en": "An earlier arrival in France, about 54,000 years ago, is proposed from a tooth, but it is less well established."
       }
     },
     {
@@ -13496,7 +13879,19 @@ const _EMBEDDED_EVENTS = {
         "fr": "Des génomes gravettiens (2026) remettent en question une continuité génétique régionale de l'Aurignacien au Solutréen.",
         "en": "Gravettian genomes (2026) challenge regional genetic continuity from the Aurignacian to the Solutrean."
       },
-      "hominin:lastReviewed": "2026-12-25"
+      "hominin:lastReviewed": "2026-12-25",
+      "hominin:plainTitle": {
+        "fr": "Une nouvelle culture à travers l’Europe",
+        "en": "A new culture across Europe"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a environ 43 000 ans, des objets fabriqués d’une même façon apparaissent dans une grande partie de l’Europe. Les chercheurs appellent cette culture l’Aurignacien, du nom d’un village français. Elle est liée à l’installation de notre espèce sur ce continent.",
+        "en": "About 43,000 years ago, objects made in a shared way appear across much of Europe. Researchers call this culture the Aurignacian, after a village in France. It is linked to the settling of our species on the continent."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des objets semblables ne veulent pas dire un seul peuple : plusieurs populations ont pu partager cette culture.",
+        "en": "Similar objects do not mean a single people: several populations may have shared this culture."
+      }
     },
     {
       "@type": "Event",
@@ -13524,6 +13919,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 44.38,
           "longitude": 4.42
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les animaux de la grotte Chauvet",
+        "en": "The animals of Chauvet Cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Ardèche, les parois d’une grotte portent de grands dessins d’animaux, comme des lions et des rhinocéros. Plus de 250 mesures montrent que des humains y sont venus à deux époques : d’abord il y a environ 37 000 à 33 500 ans, puis il y a 31 000 à 28 000 ans.",
+        "en": "In the Ardèche, France, the walls of a cave bear large drawings of animals such as lions and rhinoceroses. More than 250 measurements show that people came there in two periods: first about 37,000 to 33,500 years ago, then 31,000 to 28,000 years ago."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de la culture à laquelle appartenaient ces artistes : certains la jugent plus récente.",
+        "en": "Which culture these artists belonged to is still disputed: some consider it more recent."
       }
     },
     {
@@ -13552,6 +13959,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 43.38,
           "longitude": -4.1
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Une grotte peinte pendant des milliers d’années",
+        "en": "A cave painted over thousands of years"
+      },
+      "hominin:plainText": {
+        "fr": "En Espagne, le plafond de la grotte d’Altamira a été peint à plusieurs reprises, sur au moins 20 000 ans. Un signe peint y a au moins 35 600 ans. Les célèbres bisons, eux, sont bien plus récents : ils ont environ 18 000 à 16 500 ans.",
+        "en": "In Spain, the ceiling of Altamira cave was painted again and again over at least 20,000 years. One painted sign is at least 35,600 years old. The famous bison are much more recent: they are about 18,000 to 16,500 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge du signe est un minimum, et quelques mesures sur les bisons ne concordent pas tout à fait.",
+        "en": "The age of the sign is a minimum, and a few measurements on the bison do not quite agree."
       }
     },
     {
@@ -13625,7 +14044,19 @@ const _EMBEDDED_EVENTS = {
         "fr": "À White Sands, les empreintes sont datées de 23,5 à 21,7 ka ; ce site ne tranche pas à lui seul le débat.",
         "en": "At White Sands, footprints are dated to 23.5–21.7 ka; this one site does not settle the debate."
       },
-      "hominin:lastReviewed": "2026-12-25"
+      "hominin:lastReviewed": "2026-12-25",
+      "hominin:plainTitle": {
+        "fr": "Quand les humains sont-ils arrivés en Amérique ?",
+        "en": "When did humans reach the Americas?"
+      },
+      "hominin:plainText": {
+        "fr": "Des humains vivaient en Amérique il y a environ 13 000 ans. Étaient-ils là bien avant ? Aux États-Unis, des empreintes de pas sont datées de plus de 21 000 ans. Au Chili, au contraire, une étude de 2026 juge beaucoup plus récent un site longtemps considéré comme très ancien.",
+        "en": "Humans were living in the Americas about 13,000 years ago. Were they there long before? In the United States, footprints are dated to more than 21,000 years ago. In Chile, on the other hand, a 2026 study finds that a site long thought to be very old is much younger."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge de plusieurs sites est contesté, et aucun ne suffit à lui seul pour donner la date d’arrivée.",
+        "en": "The age of several sites is contested, and no single one is enough to give the date of arrival."
+      }
     },
     {
       "@type": "Event",
@@ -13653,6 +14084,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 38.35,
           "longitude": 34.17
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des chèvres et des moutons élevés par les humains",
+        "en": "Goats and sheep raised by humans"
+      },
+      "hominin:plainText": {
+        "fr": "En Turquie, dans un très ancien village, des humains ont commencé il y a environ 10 400 ans par capturer de jeunes chèvres et moutons sauvages. Peu à peu, en un millier d’années, ils les ont fait naître sur place, puis ont gardé de grands troupeaux.",
+        "en": "In a very old village in Turkey, people began about 10,400 years ago by capturing young wild goats and sheep. Little by little, over about a thousand years, they bred them on site, then kept large herds."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres régions ont pu apprivoiser ces animaux de leur côté. On discute encore du rôle de chacune.",
+        "en": "Other regions may have domesticated these animals on their own. The role of each is still discussed."
       }
     }
   ]
@@ -13668,7 +14111,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '7f988f593a3a';
+const DATA_VERSION = 'c7374d622cc9';
 async function loadData() {
   let sj, ej;
   try {
@@ -15443,6 +15886,7 @@ const TRANSLATIONS = {
         certaintyHair: 'Hair / coat',
         certaintySites: 'Sites',
         plainMillionYears: '{n} million years',
+        plainMillionYearsOne: '{n} million years',
         plainYears: '{n} years',
         plainAbout: 'About {t} ago',
         plainFromTo: 'From {a} to {b} ago',
@@ -15625,6 +16069,7 @@ const TRANSLATIONS = {
         certaintyHair: 'Cheveux / pelage',
         certaintySites: 'Sites',
         plainMillionYears: '{n} millions d’années',
+        plainMillionYearsOne: '{n} million d’années',
         plainYears: '{n} ans',
         plainAbout: 'Il y a environ {t}',
         plainFromTo: 'Il y a {a} à {b}',
