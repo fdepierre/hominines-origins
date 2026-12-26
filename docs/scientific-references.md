@@ -90,6 +90,20 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Garvin et al. (2017) — Body size, brain size, and sexual dimorphism in Homo naledi from the Dinaledi Chamber | 10.1016/j.jhevol.2017.06.010 | H. naledi height and weight |
 | Madupe et al. (2026) — Proteomic analysis of dental enamel from 20 Homo naledi individuals shows no male markers | 10.1016/j.cell.2026.05.044 | H. naledi sex determination |
 | DeSilva et al. (2023) — Human brains have shrunk: the questions are when and why | 10.3389/fevo.2023.1191274 | Pleistocene H. sapiens brain volume |
+| Beaudet et al. (2019) — The endocast of StW 573 ('Little Foot') and hominin brain evolution | 10.1016/j.jhevol.2018.11.009 | Little Foot brain volume |
+| Heaton et al. (2019) — The long limb bones of the StW 573 Australopithecus skeleton from Sterkfontein Member 2: Descriptions and proportions | 10.1016/j.jhevol.2019.05.015 | Little Foot limb proportions |
+| Berger et al. (2015) — Homo naledi, a new species of the genus Homo from the Dinaledi Chamber, South Africa | 10.7554/eLife.09560 | H. naledi description |
+| Hawks et al. (2017) — New fossil remains of Homo naledi from the Lesedi Chamber, South Africa | 10.7554/eLife.24232 | H. naledi, Lesedi Chamber |
+| Dirks et al. (2017) — The age of Homo naledi and associated sediments in the Rising Star Cave, South Africa | 10.7554/eLife.24231 | H. naledi first dating |
+| Grün et al. (2005) — U-series and ESR analyses of bones and teeth relating to the human burials from Skhul | 10.1016/j.jhevol.2005.04.006 | Skhul dating |
+| Carretero et al. (2012) — Stature estimation from complete long bones in the Middle Pleistocene humans from the Sima de los Huesos, Sierra de Atapuerca (Spain) | 10.1016/j.jhevol.2011.11.004 | Skhul and Qafzeh height |
+| Neubauer, Hublin & Gunz (2018) — The evolution of modern human brain shape | 10.1126/sciadv.aao5961 | Brain volume and shape |
+| Fu et al. (2014) — Genome sequence of a 45,000-year-old modern human from western Siberia | 10.1038/nature13810 | Ust'-Ishim genome |
+| Cox et al. (2019) — Genetic contributions to variation in human stature in prehistoric Europe | 10.1073/pnas.1910606116 | Height in prehistoric Europe |
+| Olalde et al. (2014) — Derived immune and ancestral pigmentation alleles in a 7,000-year-old Mesolithic European | 10.1038/nature12960 | La Braña 1 pigmentation |
+| Wang et al. (2023) — High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry | 10.1016/j.xgen.2023.100377 | Ötzi genome and pigmentation |
+| Marciniak et al. (2022) — An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers | 10.1073/pnas.2106743119 | Height of early farmers |
+| Allentoft et al. (2015) — Population genomics of Bronze Age Eurasia | 10.1038/nature14507 | Bronze Age genomes and pigmentation |
 
 ## Key cultural milestones
 

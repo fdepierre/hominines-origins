@@ -19,6 +19,10 @@
 > *Ardipithecus* and Upper Palaeolithic *H. sapiens*. Some sources were read as
 > abstracts only — 26 December 2026.
 >
+> **Sections added:** the nine catalogue taxa without a narrative section now
+> have one (1b, 1c, 5c, 5d, 7b–7f). Debate levels are unchanged. Some sources
+> were read as abstracts only — 26 December 2026.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -76,6 +80,32 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Pigmentation ⚠️ Evolutionary inference:** No retrievable DNA at this depth. Early hominins were probably fur-covered with lightly pigmented underlying skin, as in living chimpanzees whose unexposed skin is light. Selection toward dark skin begins after loss of body hair, estimated between 1.2 and 2 million years ago.[^2][^3]
 
 **Debate:** Bipedalism vs. arboreality (Lovejoy vs. Stern & Susman); timing and mechanism of pelage loss debated.
+
+***
+## 1b. *Australopithecus* sp., StW 573 ("Little Foot") — 3.83 to 3.51 million years
+<!-- catalogue-id: stw573 -->
+**Phylogeny:** Skeleton more than 90% complete from Sterkfontein Member 2 (Silberberg Grotto, South Africa). An assignment to *A. prometheus* has been proposed; Martin et al. (2025) reject it without naming another species.[^LF1]
+
+**Biometrics:** brain volume at least 408 cm³, an uncorrected minimum because the endocast is crushed.[^LF3] Height and weight are not documented here.
+
+**Morphology:** the arms are shorter than the legs: humerus ~290 mm and femur ~335 mm, a humerofemoral index of about 87.[^LF4] The endocast volume falls at the low end of *Australopithecus* variation.[^LF3]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Pelage over lightly pigmented skin is inferred from phylogenetic position only.
+
+**Debate:** two separate questions, both open. The taxon is disputed, as above. The age is disputed too: 3.67 ± 0.16 Ma from cosmogenic nuclides,[^LF2] against younger readings of Member 2.
+
+***
+## 1c. *Australopithecus* sp., Ledi-Geraru (unnamed) — 2.8 to 2.6 million years
+<!-- catalogue-id: australopithecus-ledi-geraru -->
+**Phylogeny:** Teeth from Ledi-Geraru (Afar, Ethiopia) attributed to an *Australopithecus* species that has not been formally named. They belong to a set of 13 teeth, some of which are attributed to *Homo*.[^LG1]
+
+**Biometrics:** not documented. No cranium or limb bone is associated with these teeth, so height, weight and brain volume cannot be estimated.
+
+**Morphology:** known from teeth only.
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Pelage over lightly pigmented skin is inferred from phylogenetic position only.
+
+**Debate:** the authors conclude that at least three lineages lived in the Afar Region between 3.0 and 2.5 Ma.[^LG1] The placement of this taxon is not settled.
 
 ***
 ## 2. *Homo habilis* — 2.4 to 1.4 million years
@@ -156,6 +186,36 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Debate:** phylogenetic status entirely rethought in 2026: a sister population (not an ancestor) to the clade leading to the Thomas Quarry I hominins and beyond. The modern-looking facial traits would represent morphological convergence.
 
 ***
+## 5c. *Homo naledi* — 335,000 to 241,000 years
+<!-- catalogue-id: naledi -->
+**Phylogeny:** Described in 2015 from the Dinaledi Chamber of the Rising Star cave system (South Africa).[^T8g] Further remains come from the Lesedi Chamber, with at least three individuals.[^T8h] Its position within *Homo* remains contested.
+
+**Chronology:** first dated to 335–236 ka;[^T8i] the minimum age was later refined to ~241 ka.[^T8d]
+
+**Biometrics:** height ~144 cm (139–156) and weight ~37 kg (34–44), sexes not separated.[^T8e] The 2015 description gave 40–56 kg.[^T8g] Brain volume 465–610 cm³; the upper value is the LES1 cranium.[^T8h]
+
+**Morphology:** a mosaic of a small brain with hands suited to fine manipulation and a body able to walk and climb.[^T8g] No male marker was found in the enamel of at least 20 individuals; the authors do not rule out males that had lost the tested gene.[^T8f]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Dark skin and brown eyes are inferred from African evolutionary continuity.
+
+**Debate:** deliberate burial, fire use and engravings are claimed,[^T8b] not established. Critics judge the evidence insufficient.[^T8][^T8c] Status: ACTIVE_DEBATE / INDIRECT_DATA.
+
+***
+## 5d. *Homo floresiensis* — 100,000 to 60,000 years
+<!-- catalogue-id: floresiensis -->
+**Phylogeny:** Described in 2004 from Liang Bua (Flores, Indonesia).[^FL4] Older remains from Mata Menge, about 700,000 years old, are described as *H. floresiensis*-like.[^FL2]
+
+**Chronology:** skeletal remains date to ~100–60 ka and the stone tools attributed to the species to ~190–50 ka.[^FL3] Whether it survived after 50 ka is unresolved.
+
+**Biometrics:** height ~106 cm for LB1, described as female;[^FL4] male height is not documented. Weight ~28 kg,[^T3b] with estimates from 16 to 41 kg depending on method.[^FL6] Brain volume ~426 cm³,[^FL5] revised from 380 cm³ in 2004.[^FL4]
+
+**Morphology:** very small body and brain, commonly interpreted in relation to island dwarfism.
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Dark skin and brown eyes are inferred for a tropical island hominin.
+
+**Debate:** the distinct-species reading now dominates over a pathology of *H. sapiens*.[^FL1] The exact ancestor, an insular *H. erectus* or an older lineage, is still discussed.
+
+***
 ## 6. Denisovans — ~400,000 to ~30,000 years
 <!-- catalogue-id: denisovan -->
 **Phylogeny:** Sister species of the Neanderthals; 3–5% Denisovan DNA persists in present-day Asian and Oceanian populations. Until 2025, known only from tiny fragments (a finger bone, teeth). In **June 2025**, Fu Qiaomei et al. (*Science* and *Cell*, Beijing) identified the "Dragon Man" skull (Harbin, China, ~146,000 years) as Denisovan via ancient proteomics and mitochondrial DNA.[^11][^12][^13][^14]
@@ -203,6 +263,63 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Pigmentation ✅ Direct ancient DNA:** *Nature* (2025, Jakobsson & Schlebusch, Uppsala/Cape Town): 28 ancient genomes from southern Africa (10,200 to 150 years BP) show that alleles for strong pigmentation, brown eyes, and lactose non-persistence are fixed throughout the ancestral population — dark skin is the robustly supported ancestral condition for *H. sapiens*, not an assumption.
 
 ***
+## 7b. *Homo sapiens* — Levant — 130,000 to 90,000 years
+<!-- catalogue-id: sapiens-levant -->
+**Phylogeny:** Early *H. sapiens* outside Africa, known from Skhul and Qafzeh (Israel). The Skhul burials are dated to ~100–135 ka.[^SL1] This early dispersal does not appear to have contributed to the present-day global population.
+
+**Biometrics:** the catalogue gives a male height of ~185 cm and a brain volume of ~1,450–1,550 cm³. Published values are lower: a mean height of ~177 cm for Skhul and Qafzeh,[^SL2] and 1,363 to 1,524 cm³ for Skhul V, Qafzeh 6 and Qafzeh 9.[^SL3] The catalogue values have not been changed here.
+
+**Morphology:** brain size within the present-day range, but a braincase not yet as globular as in living people.[^SL3]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Very dark skin is inferred from African continuity.[^2]
+
+***
+## 7c. *Homo sapiens* — Upper Palaeolithic — 45,000 to 14,000 years
+<!-- catalogue-id: sapiens-upper-paleo -->
+**Phylogeny:** Post-dispersal hunter-gatherers of Eurasia. The Ust'-Ishim man (Siberia, ~45 ka) carried about 2.3% Neanderthal ancestry.[^UP2]
+
+**Biometrics:** catalogue male height ~170–185 cm; the mean for early Upper Palaeolithic European men is ~174 cm.[^UP3] Brain volume ~1,460 ± 140 cm³, a mean for all Pleistocene *H. sapiens* and not for this period alone.[^UP1]
+
+**Morphology:** the globular braincase of living people is reached gradually, between about 100 and 35 ka.[^SL3]
+
+**Pigmentation ✅ Direct DNA:** dark skin in 347 of 348 individuals; light eyes become more common at ~14–4 ka.[^17]
+
+**Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained.
+
+***
+## 7d. *Homo sapiens* — Mesolithic — 14,000 to 7,000 years
+<!-- catalogue-id: sapiens-mesolithic -->
+**Phylogeny:** Post-glacial hunter-gatherers of Europe. Scandinavian groups mix western and eastern hunter-gatherer ancestry.[^ME1]
+
+**Biometrics:** catalogue male height ~167–172 cm; the published male mean is lower, ~164 cm.[^UP3] The catalogue value has not been changed here.
+
+**Pigmentation ✅ Direct DNA:** not uniform across Europe. La Braña 1 (Spain, ~7.9–7.7 ka) probably had dark skin and non-brown eyes, though the authors note that the exact effect of these variants is uncertain.[^ME2] Scandinavian hunter-gatherers, including the group of SF12, combined light skin with blue to light-brown eyes.[^ME1]
+
+**Debate:** why light eyes spread before light skin in western Europe is unexplained.
+
+***
+## 7e. *Homo sapiens* — Neolithic — 10,000 to 5,000 years
+<!-- catalogue-id: sapiens-neolithic -->
+**Phylogeny:** First farmers. In Europe, they largely descend from Anatolian farmers. The Iceman (Ötzi, 3350–3120 BCE) has an unusually high share of that ancestry.[^NL1]
+
+**Biometrics:** catalogue male height ~163–168 cm. Early farmers were ~3.8 cm shorter than expected compared with earlier groups; after correction for ancestry the gap falls to ~2.8 cm and is no longer statistically significant.[^NL2]
+
+**Pigmentation ✅ Direct DNA:** variable, with skin lightening under way. Ötzi probably had darker skin than present-day Europeans, with alleles linked to black hair.[^NL1]
+
+**Debate:** whether farming itself reduced height is unresolved. Another study finds similar mean heights in Mesolithic and Neolithic groups.[^UP3]
+
+***
+## 7f. *Homo sapiens* — Bronze and Iron Age — 5,000 to 2,000 years
+<!-- catalogue-id: sapiens-bronze -->
+**Phylogeny:** A period of large migrations and population replacements in Eurasia, documented by 101 ancient genomes.[^BR1]
+
+**Biometrics:** catalogue male height ~168–175 cm; the published male mean for the European Bronze Age is lower, ~167 cm.[^UP3] The catalogue value has not been changed here.
+
+**Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world.
+
+**Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed.
+
+***
 ## Consolidated summary table
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
@@ -240,7 +357,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sahelanthropus | T1, T2, T2b, T2c | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | ardipithecus | T3, T3b | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | afarensis | 1, 2, 3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| stw573 | LF1, LF2 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
+| stw573 | LF1, LF2, LF3, LF4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | habilis | 4, 2, 3, HB1, HB2, LG1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | erectus | 5, 3, E1, E2 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
@@ -250,14 +367,14 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | neanderthal | 7, 8, 9, 10, NE1, NE2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
-| naledi | T8, T8b, T8c, T8d, T8e, T8f | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-levant | 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-upper-paleo | 17, UP1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-mesolithic | 6, ME1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-neolithic | 6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-bronze | 6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-levant | 2, SL1, SL2, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| sapiens-upper-paleo | 17, UP1, UP2, UP3, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-mesolithic | 6, ME1, ME2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-neolithic | 6, NL1, NL2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-bronze | 6, BR1, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
 ## Main active scientific conflicts (2026)
@@ -348,3 +465,17 @@ that verification over the whole repository.
 [^FL6]: Montgomery S.H., "Primate brains, the 'island rule' and the evolution of *Homo floresiensis*", *Journal of Human Evolution* (2013). DOI [10.1016/j.jhevol.2013.08.006](https://doi.org/10.1016/j.jhevol.2013.08.006)
 [^UP1]: DeSilva J. et al., "Human brains have shrunk: the questions are when and why", *Frontiers in Ecology and Evolution* (2023). DOI [10.3389/fevo.2023.1191274](https://doi.org/10.3389/fevo.2023.1191274)
 [^ME1]: Günther T. et al., "Population genomics of Mesolithic Scandinavia: Investigating early postglacial migration routes and high-latitude adaptation", *PLOS Biology* (2018). DOI [10.1371/journal.pbio.2003703](https://doi.org/10.1371/journal.pbio.2003703)
+[^LF3]: Beaudet A. et al., "The endocast of StW 573 ('Little Foot') and hominin brain evolution", *Journal of Human Evolution* 126 (2019). DOI [10.1016/j.jhevol.2018.11.009](https://doi.org/10.1016/j.jhevol.2018.11.009)
+[^LF4]: Heaton J.L. et al., "The long limb bones of the StW 573 *Australopithecus* skeleton from Sterkfontein Member 2: Descriptions and proportions", *Journal of Human Evolution* (2019). DOI [10.1016/j.jhevol.2019.05.015](https://doi.org/10.1016/j.jhevol.2019.05.015)
+[^T8g]: Berger L.R. et al., "*Homo naledi*, a new species of the genus *Homo* from the Dinaledi Chamber, South Africa", *eLife* 4 (2015). DOI [10.7554/eLife.09560](https://doi.org/10.7554/eLife.09560)
+[^T8h]: Hawks J. et al., "New fossil remains of *Homo naledi* from the Lesedi Chamber, South Africa", *eLife* 6 (2017). DOI [10.7554/eLife.24232](https://doi.org/10.7554/eLife.24232)
+[^T8i]: Dirks P.H.G.M. et al., "The age of *Homo naledi* and associated sediments in the Rising Star Cave, South Africa", *eLife* 6 (2017). DOI [10.7554/eLife.24231](https://doi.org/10.7554/eLife.24231)
+[^SL1]: Grün R. et al., "U-series and ESR analyses of bones and teeth relating to the human burials from Skhul", *Journal of Human Evolution* 49 (2005). DOI [10.1016/j.jhevol.2005.04.006](https://doi.org/10.1016/j.jhevol.2005.04.006)
+[^SL2]: Carretero J.-M. et al., "Stature estimation from complete long bones in the Middle Pleistocene humans from the Sima de los Huesos, Sierra de Atapuerca (Spain)", *Journal of Human Evolution* (2012). DOI [10.1016/j.jhevol.2011.11.004](https://doi.org/10.1016/j.jhevol.2011.11.004)
+[^SL3]: Neubauer S., Hublin J.-J. & Gunz P., "The evolution of modern human brain shape", *Science Advances* 4(1) (2018). DOI [10.1126/sciadv.aao5961](https://doi.org/10.1126/sciadv.aao5961)
+[^UP2]: Fu Q. et al., "Genome sequence of a 45,000-year-old modern human from western Siberia", *Nature* 514:445–449 (2014). DOI [10.1038/nature13810](https://doi.org/10.1038/nature13810)
+[^UP3]: Cox S.L. et al., "Genetic contributions to variation in human stature in prehistoric Europe", *Proceedings of the National Academy of Sciences* 116:21484–21492 (2019). DOI [10.1073/pnas.1910606116](https://doi.org/10.1073/pnas.1910606116)
+[^ME2]: Olalde I. et al., "Derived immune and ancestral pigmentation alleles in a 7,000-year-old Mesolithic European", *Nature* 507:225–228 (2014). DOI [10.1038/nature12960](https://doi.org/10.1038/nature12960)
+[^NL1]: Wang K. et al., "High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry", *Cell Genomics* (2023). DOI [10.1016/j.xgen.2023.100377](https://doi.org/10.1016/j.xgen.2023.100377)
+[^NL2]: Marciniak S. et al., "An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers", *Proceedings of the National Academy of Sciences* 119(15) (2022). DOI [10.1073/pnas.2106743119](https://doi.org/10.1073/pnas.2106743119)
+[^BR1]: Allentoft M.E. et al., "Population genomics of Bronze Age Eurasia", *Nature* 522 (2015). DOI [10.1038/nature14507](https://doi.org/10.1038/nature14507)
