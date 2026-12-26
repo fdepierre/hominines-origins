@@ -1580,7 +1580,7 @@ html[data-map-ready="1"] #map {
 #band-tooltip.is-pinned, #band-tooltip.is-reachable { pointer-events: auto; max-width: 400px; font-size: 15px; }
 /* Invisible margin: the pointer can cross the gap between the loupe and the card */
 #band-tooltip.is-reachable::before { content: ''; position: absolute; inset: -12px; z-index: -1; }
-.evidence-triangle { float: right; margin-left: 8px; }
+.evidence-triangle { float: right; margin-left: 8px; isolation: isolate; }
 /* Reaches the card edge, so that the close button never causes a horizontal scrollbar */
 #band-tooltip.is-pinned .tip-scroll { margin-right: -14px; padding-right: 14px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
 .plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
@@ -1623,7 +1623,13 @@ html[data-map-ready="1"] #map {
 .side-panel-header--plain .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 .side-panel-header--plain .species-name { font-size: 1rem; margin: 4px 0; }
 .side-panel-header--plain .period-label { order: 2; margin: 0; }
-.evidence-section { padding: 0 var(--space-6) var(--space-3); font-size: 14px; line-height: 1.45; }
+.evidence-section { margin-top: var(--space-4); padding: var(--space-3) var(--space-6); border-top: 1px solid var(--color-border); font-size: 14px; line-height: 1.45; }
+.evidence-section h3 { margin: 0; font-size: 16px; font-weight: 700; }
+/* Species card: figure and colours first, kept short so that the text starts on the first screen */
+.side-panel-header--plain ~ .pigmentation-section { padding-bottom: 0; }
+.side-panel-header--plain ~ .pigmentation-section .pigmentation-grid { row-gap: var(--space-2); margin-bottom: 0; }
+.side-panel-header--plain ~ .pigmentation-section .panel-note:empty { display: none; }
+.side-panel-header--plain ~ .panel-group-members { border-bottom: 0; }
 @media (max-width: 768px) {
   #band-tooltip.is-pinned { max-height: none; overflow: visible; font-size: 15px; line-height: 1.45; }
 }
@@ -5938,8 +5944,7 @@ function renderPanel(species) {
         </div>
         ${plain ? '' : renderCertaintyTriIcon(species, T)}
       </div>
-      ${plain ? speciesPlainHtml(species, T) : renderSpeciesUncertaintyNotes(species, T)}
-      ${renderPanelGroupMembers(species)}
+      ${plain ? '' : renderSpeciesUncertaintyNotes(species, T) + renderPanelGroupMembers(species)}
 
       <!-- Human figure + biometrics table (label | value) -->
       <div class="human-figure-container">
@@ -5969,13 +5974,13 @@ function renderPanel(species) {
             <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.hair.desc) : pig.hair.desc)}</div>
           </div>
         </div>
-        <p class="panel-note">
-          ${hasSplitPigmentation(pig) ? T('splitVariant', 'Shared swatches (☯) mark variability within the species.') : ''}
-        </p>
+        <p class="panel-note">${hasSplitPigmentation(pig) ? T('splitVariant', 'Shared swatches (☯) mark variability within the species.') : ''}</p>
       </div>
 
 
-      ${plain ? '<div class="evidence-section">' + evidenceBlockHtml('species-evidence', speciesEvidenceHtml(species, T)) + '</div>' : `
+      ${plain ? speciesPlainHtml(species, T) + renderPanelGroupMembers(species) +
+        '<section class="evidence-section" aria-labelledby="species-evidence-title"><h3 id="species-evidence-title">' + bandTipEscapeHtml(T('evidenceTitle', 'The scientific evidence')) + '</h3>' +
+        '<div class="evidence-body">' + speciesEvidenceHtml(species, T) + '</div></section>' : `
       <!-- Tools -->
       <div class="tools-section">
         <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
