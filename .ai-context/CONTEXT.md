@@ -149,7 +149,7 @@ When new research is published:
 7. If the visual layout changed intentionally, update snapshots: `UPDATE_SNAPSHOTS=1 node tests/visual.test.js`.
 8. Open a pull request to `main` with the DOI of the new source. The site is published from `stable` only (see [`CONTRIBUTING.md`](../CONTRIBUTING.md#branches-and-publication)).
 
-**Rule:** Every factual claim must have a DOI. If you cannot find a DOI, mark the claim as `debate` or `inference`. Do not strengthen or silently drop epistemic qualifications when mirroring into JSON.
+**Rule:** Every factual claim must have a DOI. If you cannot find a DOI, do not add the claim. Do not label it `debate` or `inference` to get around a missing source. Do not strengthen or silently drop epistemic qualifications when mirroring into JSON.
 
 **A DOI that resolves is not automatically the right DOI.** `scripts/check_dois.py`
 also compares the first author recorded by Crossref against the citing text,
