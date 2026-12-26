@@ -132,6 +132,13 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Pomeroy et al. (2026) — Evidence for funerary behaviour and lethal trauma in a new Neanderthal individual from Shanidar Cave | 10.1038/s41598-026-69193-z | Neanderthal mortuary behaviour |
 | Quiles et al. (2016) — A high-precision chronological model for the decorated Upper Paleolithic cave of Chauvet-Pont d’Arc, Ardèche, France | 10.1073/pnas.1523158113 | Chauvet chronology |
 | Stiner et al. (2022) — An endemic pathway to sheep and goat domestication at Aşıklı Höyük (Central Anatolia, Turkey) | 10.1073/pnas.2110930119 | Goat and sheep domestication |
+| d'Errico et al. (2005) — Nassarius kraussianus shell beads from Blombos Cave: evidence for symbolic behaviour in the Middle Stone Age | 10.1016/j.jhevol.2004.09.002 | Blombos beads |
+| Mylopotamitaki et al. (2024) — Homo sapiens reached the higher latitudes of Europe by 45,000 years ago | 10.1038/s41586-023-06923-7 | Ranis, H. sapiens in Europe |
+| Pike et al. (2012) — U-Series Dating of Paleolithic Art in 11 Caves in Spain | 10.1126/science.1219957 | Altamira, oldest minimum age |
+| García-Diez et al. (2013) — Uranium series dating reveals a long sequence of rock art at Altamira Cave (Santillana del Mar, Cantabria) | 10.1016/j.jas.2013.05.011 | Altamira, painting sequence |
+| Valladas et al. (2001) — Radiocarbon AMS Dates for Paleolithic Cave Paintings | 10.1017/S0033822200041643 | Altamira bison |
+| Ducasse & Langlais (2019) — Twenty years on, a new date with Lascaux. Reassessing the chronology of the cave's Paleolithic occupations through new 14C AMS dating | 10.4000/paleo.4558 | Lascaux chronology |
+| Reiche et al. (2024) — The ornamentation steps of the Bull Rotunda of the Lascaux cave give new insights into the Upper Palaeolithic natural life cycle | 10.1111/arcm.12960 | Lascaux paintings and chronology |
 
 ## Out of Africa
 

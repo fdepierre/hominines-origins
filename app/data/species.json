@@ -2578,8 +2578,8 @@
         "en": "~70 kg"
       },
       "hominin:brain": {
-        "fr": "~1 450–1 550 cm³",
-        "en": "~1,450–1,550 cm³"
+        "fr": "1 363–1 524 cm³ (trois crânes)",
+        "en": "1,363–1,524 cm³ (three crania)"
       },
       "hominin:dimorphism": {
         "fr": "Faible",
@@ -2708,6 +2708,16 @@
           "name": "Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403",
           "identifier": "10.1006/jhev.2000.0403",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Carretero et al. (2012) 10.1016/j.jhevol.2011.11.004",
+          "identifier": "10.1016/j.jhevol.2011.11.004",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Neubauer et al. (2018) 10.1126/sciadv.aao5961",
+          "identifier": "10.1126/sciadv.aao5961",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -3015,8 +3025,8 @@
           "lat": 45.05,
           "lng": 1.07,
           "note": {
-            "fr": "Peintures rupestres — ~17 ka",
-            "en": "Cave paintings — ~17 ka"
+            "fr": "Peintures rupestres — ~21 ka (âge des vestiges associés)",
+            "en": "Cave paintings — ~21 ka (age of associated remains)"
           }
         },
         {
@@ -3027,8 +3037,8 @@
           "lat": 43.38,
           "lng": -4.1,
           "note": {
-            "fr": "Peintures rupestres bisons — ~35 ka",
-            "en": "Bison cave paintings — ~35 ka"
+            "fr": "Art pariétal — au moins 35,6 ka ; bisons ~18–16,5 ka",
+            "en": "Cave art — at least 35.6 ka; bison ~18–16.5 ka"
           }
         },
         {
@@ -3144,12 +3154,12 @@
       "hominin:color": "#909030",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~167–172 cm",
-        "en": "~167–172 cm"
+        "fr": "~164 cm",
+        "en": "~164 cm"
       },
       "hominin:heightF": {
-        "fr": "~155–163 cm",
-        "en": "~155–163 cm"
+        "fr": "~157 cm (moyenne avec le Paléolithique supérieur)",
+        "en": "~157 cm (mean including the Upper Palaeolithic)"
       },
       "hominin:weightM": {
         "fr": "~65 kg",
@@ -3295,6 +3305,16 @@
           "name": "Günther et al. (2018) 10.1371/journal.pbio.2003703",
           "identifier": "10.1371/journal.pbio.2003703",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Cox et al. (2019) 10.1073/pnas.1910606116",
+          "identifier": "10.1073/pnas.1910606116",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
+          "identifier": "10.1073/pnas.2106743119",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -3315,8 +3335,8 @@
         "en": "~163–168 cm (slight reduction)"
       },
       "hominin:heightF": {
-        "fr": "~152–158 cm",
-        "en": "~152–158 cm"
+        "fr": "~151 cm",
+        "en": "~151 cm"
       },
       "hominin:weightM": {
         "fr": "~60–65 kg",
@@ -3331,8 +3351,8 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Intermédiaire → claire en augmentation (SLC24A5 en diffusion) ; Ötzi : peau sombre attestée",
-        "en": "Intermediate → lightening (SLC24A5 spreading); Ötzi: dark skin confirmed"
+        "fr": "Intermédiaire → claire en augmentation (SLC24A5 en diffusion) ; Ötzi : peau probablement plus foncée que celle des Européens actuels",
+        "en": "Intermediate → lightening (SLC24A5 spreading); Ötzi: skin probably darker than in present-day Europeans"
       },
       "hominin:skinColor": "#8a5030",
       "hominin:skinVariantColor": "#d0a078",
@@ -3345,8 +3365,8 @@
       "hominin:eyesVariantColor": "#6ea0c8",
       "hominin:eyesVariant": "split",
       "hominin:hairDesc": {
-        "fr": "Variables ; Ötzi : cheveux noirs (ADN direct)",
-        "en": "Variable; Ötzi: black hair (direct DNA)"
+        "fr": "Variables ; Ötzi : allèles liés aux cheveux noirs (ADN direct)",
+        "en": "Variable; Ötzi: alleles linked to black hair (direct DNA)"
       },
       "hominin:hairColor": "#2a1000",
       "hominin:hairVariantColor": "#7a5020",
@@ -3383,8 +3403,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "La réduction de taille est liée à la sédentarisation et aux déficiences alimentaires. Tri-hybridation WHG + EEF (agriculteurs anatoliens) + début apport Yamna.",
-        "en": "Stature reduction linked to sedentism and dietary deficiencies. Three-way admixture of WHG + EEF (Anatolian farmers) + early Yamnaya input."
+        "fr": "Les premiers agriculteurs semblent plus petits que les groupes antérieurs, mais le rôle de l'agriculture (alimentation, maladies) ou de l'ascendance n'est pas tranché. Tri-hybridation WHG + EEF (agriculteurs anatoliens) + début apport Yamna.",
+        "en": "Early farmers appear shorter than earlier groups, but the respective roles of farming (diet, disease) and ancestry are unresolved. Three-way admixture of WHG + EEF (Anatolian farmers) + early Yamnaya input."
       },
       "hominin:regions": [
         {
@@ -3423,8 +3443,8 @@
           "lat": 46.78,
           "lng": 10.84,
           "note": {
-            "fr": "\"L'homme des glaces\" — peau sombre + cheveux noirs, ~5 300 ans",
-            "en": "\"The Iceman\" — dark skin + black hair, ~5,300 years"
+            "fr": "\"L'homme des glaces\" — peau probablement plus foncée que celle des Européens actuels, ~5 300 ans",
+            "en": "\"The Iceman\" — skin probably darker than in present-day Europeans, ~5,300 years"
           }
         },
         {
@@ -3479,6 +3499,16 @@
           "name": "Beleza et al. (2013) 10.1093/molbev/mss207",
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Wang et al. (2023) 10.1016/j.xgen.2023.100377",
+          "identifier": "10.1016/j.xgen.2023.100377",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
+          "identifier": "10.1073/pnas.2106743119",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -3495,12 +3525,12 @@
       "hominin:color": "#A06020",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~168–175 cm",
-        "en": "~168–175 cm"
+        "fr": "~167 cm (âge du bronze)",
+        "en": "~167 cm (Bronze Age)"
       },
       "hominin:heightF": {
-        "fr": "~156–163 cm",
-        "en": "~156–163 cm"
+        "fr": "~156 cm (âge du bronze)",
+        "en": "~156 cm (Bronze Age)"
       },
       "hominin:weightM": {
         "fr": "~65–70 kg",
@@ -3667,6 +3697,16 @@
           "name": "Beleza et al. (2013) 10.1093/molbev/mss207",
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Cox et al. (2019) 10.1073/pnas.1910606116",
+          "identifier": "10.1073/pnas.1910606116",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
+          "identifier": "10.1073/pnas.2106743119",
+          "hominin:supports": "biometrics"
         }
       ]
     }
