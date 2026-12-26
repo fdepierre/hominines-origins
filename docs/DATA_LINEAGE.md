@@ -93,6 +93,8 @@ cannot truncate data when an ordinary banner comment is inserted.
 7. **DOI verification** — `python scripts/check_dois.py` resolves every DOI cited in
    `data/`, `docs/` and `app/data/` against Crossref and fails when an identifier is
    dead or points at a paper whose first author does not appear in the citing text.
+   It also fails (exit status 2) when a DOI could not be checked, for example after
+   repeated HTTP 429 answers. Verified DOIs are cached for 30 days in `.cache/`.
    An identifier inside an inline code span is treated as quoted, not cited, so the
    validation notes can discuss identifiers that were found to be wrong.
 8. **Markdown↔JSON correspondence** — `python scripts/check_md_json.py` requires

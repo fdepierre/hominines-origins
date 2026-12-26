@@ -150,8 +150,9 @@ async function runMapLibreTests() {
       const map = window.__mapLibreMap;
       function featureCount(sourceId) {
         const source = map.getSource(sourceId);
-        return source && source._data && Array.isArray(source._data.features)
-          ? source._data.features.length
+        const data = source && source._data && source._data.geojson;
+        return data && Array.isArray(data.features)
+          ? data.features.length
           : 0;
       }
       const start = Date.now();

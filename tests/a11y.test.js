@@ -539,6 +539,32 @@ async function runA11yTests(options = {}) {
       });
     }
 
+    await test('Language selector overrides ?lang= for both chrome and catalogue', async () => {
+      const { browser: bLang, page: pLang } = await launch();
+      try {
+        const base = await startAppHttpServer();
+        await pLang.goto(`${base}/index.html?lang=fr`, { waitUntil: 'domcontentloaded' });
+        await pLang.waitForFunction(() => window.__HOMININ_CERTAINTY_READY === true && i18next.isInitialized);
+        const read = () => pLang.evaluate(() => ({
+          chrome: document.documentElement.lang,
+          name: SPECIES_DATA[0].common,
+          names: window._RAW_SPECIES_JSON.itemListElement[0].name,
+        }));
+        const fr = await read();
+        assert(fr.chrome === 'fr' && fr.name === fr.names.fr, `?lang=fr starts in French (got "${fr.name}")`);
+        await pLang.evaluate(() => {
+          const sel = document.getElementById('catalogue-lang-select');
+          sel.value = 'en';
+          sel.dispatchEvent(new Event('change'));
+        });
+        const en = await read();
+        assert(en.chrome === 'en', `Chrome switches to English (got "${en.chrome}")`);
+        assert(en.name === en.names.en, `Catalogue switches to English (got "${en.name}")`);
+      } finally {
+        await bLang.close();
+      }
+    });
+
     await test('Explicit language choice lasts for this view; reload follows the browser', async () => {
       const { browser: bManual, page: pManual } = await launch({ locale: 'fr-FR' });
       try {
@@ -725,6 +751,36 @@ async function runA11yTests(options = {}) {
       await b3.close();
     }
   });
+
+  // The library and the map style come from two hosts: either one can fail.
+  for (const [label, blocks] of [
+    ['every third-party host', () => true],
+    ['the map style only', (url) => url.includes('demotiles.maplibre.org')],
+  ]) {
+    await test(`A new visitor can use the app when it cannot reach ${label}`, async () => {
+      const base = await startAppHttpServer();
+      const { browser: b4, page: p4 } = await launch();
+      try {
+        await p4.route('**', (route) => {
+          const url = route.request().url();
+          return !url.startsWith(base) && blocks(url) ? route.abort('failed') : route.fallback();
+        });
+        await p4.goto(`${base}/index.html`, { waitUntil: 'domcontentloaded' });
+        await p4.click('#welcome-start-btn');
+        await p4.waitForSelector('#welcome-modal-overlay', { state: 'hidden', timeout: 15000 });
+        const message = p4.locator('#map-unavailable');
+        assert(await message.isVisible(), 'a visible message says the map could not load');
+        assert(/timeline/i.test(await message.innerText()), 'the message says the timeline still works');
+        // A real click fails if anything still covers the button.
+        await p4.click('#play-btn', { timeout: 5000 });
+        const before = await p4.evaluate(() => currentTime);
+        await p4.waitForFunction((t) => currentTime > t, before, { timeout: 5000 });
+        assert(true, 'Play moves the timeline without a map');
+      } finally {
+        await b4.close();
+      }
+    });
+  }
 
   return errors;
 }
