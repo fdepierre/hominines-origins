@@ -153,7 +153,7 @@ A single HTML file: [`app/index.html`](app/index.html).
 
 | Dependency | Role |
 |------------|------|
-| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 5.24.2 | Interactive vector world map (lazy-loaded from CDN with SRI; a message replaces the map if it cannot load) |
+| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 6.23.1 | Interactive vector world map (lazy-loaded from CDN with SRI; a message replaces the map if it cannot load) |
 | [Prism](https://prismjs.com/) 1.30.0 | JSON syntax highlighting in the data viewer only (deferred CDN, guarded — unhighlighted JSON if it fails) |
 | Atkinson Hyperlegible Next + Mono | Typography (Google Fonts CDN; system fonts if it fails) |
 
