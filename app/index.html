@@ -175,6 +175,12 @@
   --fur:           #7a4522; /* fur on timeline bars: lighter here so it stands out from the dark background */
   --tooltip-bg:    #2b4555;
   --tooltip-border:#a9c3d0;
+  /* Guided introduction: magenta is used by no map, path or milestone colour. */
+  --demo-callout-bg:     #a8005c;
+  --demo-callout-border: #ffffff;
+  --demo-callout-text:   #ffffff;
+  --demo-accent:         #ff7ac6;
+  --demo-accent-casing:  #04090d;
   --tip-title-min: 0.82;  /* oklch lightness floor / ceiling of coloured titles */
   --tip-title-max: 1;
   --lane-ink:      #ffffff;
@@ -219,6 +225,9 @@
   --fur:           #2a1507;
   --tooltip-bg:    #ffffff;
   --tooltip-border:#2f4350;
+  --demo-callout-border: #5c0033;
+  --demo-accent:         #c2006a;
+  --demo-accent-casing:  #ffffff;
   --tip-title-min: 0;
   --tip-title-max: 0.46;
   --lane-ink:      #0a1720;
@@ -2578,23 +2587,33 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   z-index: 1;
 }
 .demo-svg-arrows line {
-  stroke: var(--color-primary);
-  stroke-width: 2.2;
-  stroke-linecap: round;
+  stroke: var(--demo-accent);
+  stroke-width: 4;
   marker-end: url(#demo-arrow-head);
+}
+.demo-svg-arrows line.demo-arrow-casing {
+  stroke: var(--demo-accent-casing);
+  stroke-width: 8;
+  marker-end: none;
+}
+#demo-arrow-head path {
+  fill: var(--demo-accent);
+  stroke: var(--demo-accent-casing);
+  stroke-width: 2;
+  paint-order: stroke;
 }
 .demo-tooltip {
   position: absolute;
   z-index: 3;
   max-width: min(360px, calc(100vw - 24px));
-  background: var(--tooltip-bg);
-  border: 2px solid var(--tooltip-border);
+  background: var(--demo-callout-bg);
+  border: 2px solid var(--demo-callout-border);
   border-radius: var(--tooltip-radius);
   padding: var(--tooltip-pad);
   font-size: var(--tooltip-size);
   font-family: var(--tooltip-font);
   line-height: var(--tooltip-lh);
-  color: var(--tooltip-color);
+  color: var(--demo-callout-text);
   box-shadow: var(--tooltip-shadow);
 }
 .demo-tooltip[hidden],
@@ -2646,17 +2665,18 @@ html.demo-active .event-marker.demo-event-keep { opacity: 1; }
 html.demo-active .species-lane.demo-lane-spotlight {
   opacity: 1 !important;
   filter: brightness(1.25);
-  box-shadow: 0 0 0 2px var(--color-primary), 0 0 12px color-mix(in srgb, var(--color-primary) 55%, transparent);
+  box-shadow: 0 0 0 2px var(--demo-accent), 0 0 12px color-mix(in srgb, var(--demo-accent) 55%, transparent);
   z-index: 8;
 }
 html.demo-active .event-marker.demo-artifact-spotlight,
 html.demo-active .maplibre-event-marker.demo-artifact-spotlight,
 html.demo-active .maplibre-walking-figure.demo-figure-spotlight {
-  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--color-primary) 95%, transparent));
+  /* !important: the milestone pulse sets its own glow the same way */
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--demo-accent) 95%, transparent)) !important;
   z-index: 8;
 }
 html.demo-active #side-panel.demo-panel-spotlight {
-  box-shadow: inset 0 0 0 2px var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--demo-accent);
 }
 html.demo-active .event-marker.demo-artifact-spotlight {
   opacity: 1;
@@ -14018,6 +14038,39 @@ var demoController = (function () {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r };
   }
 
+  /** Box around a figure and its name label, so the arrow covers neither. */
+  function targetBox(el) {
+    var c = rectCenter(el);
+    var label = c && el.querySelector('.maplibre-walking-figure-label');
+    var l = label && rectCenter(label);
+    if (!l) return c;
+    var left = Math.min(c.r.left, l.r.left);
+    var top = Math.min(c.r.top, l.r.top);
+    var width = Math.max(c.r.right, l.r.right) - left;
+    var height = Math.max(c.r.bottom, l.r.bottom) - top;
+    return { x: left + width / 2, y: top + height / 2, r: { width: width, height: height } };
+  }
+
+  /** Leave the bubble from the edge that faces the target. */
+  function arrowStart(c) {
+    var tr = tipEl().getBoundingClientRect();
+    return { x: tr.left + tr.width / 2, y: c.y < tr.top ? tr.top : tr.bottom };
+  }
+
+  /** Stop beside a figure or pictogram instead of covering it; larger targets keep their centre. */
+  function arrowEnd(origin, c) {
+    if (c.r.width > 120 || c.r.height > 120) return c;
+    var dx = c.x - origin.x;
+    var dy = c.y - origin.y;
+    var gap = 4;
+    var share = Math.min(
+      dx ? (c.r.width / 2 + gap) / Math.abs(dx) : Infinity,
+      dy ? (c.r.height / 2 + gap) / Math.abs(dy) : Infinity
+    );
+    if (share >= 1) return c;
+    return { x: c.x - dx * share, y: c.y - dy * share };
+  }
+
   function drawArrowsTo(els) {
     clearArrows();
     var svg = arrowsSvg();
@@ -14032,16 +14085,38 @@ var demoController = (function () {
       return false;
     });
     if (!target) return;
-    var tr = tip.getBoundingClientRect();
-    var origin = { x: tr.left + tr.width / 2, y: tr.bottom };
-    var c = rectCenter(target);
-    var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('x1', String(origin.x));
-    line.setAttribute('y1', String(origin.y));
-    line.setAttribute('x2', String(c.x));
-    line.setAttribute('y2', String(c.y));
-    svg.appendChild(line);
+    var box = targetBox(target);
+    var origin = arrowStart(box);
+    var end = arrowEnd(origin, box);
+    // The casing goes first, so the coloured line is painted over it.
+    ['demo-arrow-casing', 'demo-arrow'].forEach(function (cls) {
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      line.setAttribute('class', cls);
+      line.setAttribute('x1', String(origin.x));
+      line.setAttribute('y1', String(origin.y));
+      line.setAttribute('x2', String(end.x));
+      line.setAttribute('y2', String(end.y));
+      svg.appendChild(line);
+    });
     state.arrowTargets = [target];
+    followArrowTarget(target, end);
+  }
+
+  /** The map may still be recentring, or the figure walking: keep the arrow on its target. */
+  function followArrowTarget(target, last) {
+    var drawn = state.arrowTargets; // replaced as soon as the arrow is cleared or redrawn
+    requestAnimationFrame(function () {
+      if (state.arrowTargets !== drawn) return;
+      var c = targetBox(target);
+      if (c) {
+        var end = arrowEnd(arrowStart(c), c);
+        if (Math.abs(end.x - last.x) + Math.abs(end.y - last.y) >= 0.5) {
+          drawArrowsTo([target]);
+          return;
+        }
+      }
+      followArrowTarget(target, last);
+    });
   }
 
   function placeTooltip(text, anchors, where) {
@@ -14074,6 +14149,13 @@ var demoController = (function () {
     el.style.right = 'auto';
     requestAnimationFrame(function () {
       var box = el.getBoundingClientRect();
+      // On a phone the top of the map holds the title, the Continue button and
+      // the first milestones: put the bubble just above the timeline instead.
+      var sheet = where === 'map' && isMobileViewport() && document.getElementById('timeline');
+      if (sheet) {
+        el.style.top = Math.max(pad, sheet.getBoundingClientRect().top - box.height - 12) + 'px';
+        box = el.getBoundingClientRect();
+      }
       if (box.right > window.innerWidth - pad) {
         el.style.left = Math.max(pad, window.innerWidth - box.width - pad) + 'px';
       }
@@ -16123,8 +16205,8 @@ bootWelcome();
     </div>
     <svg class="demo-svg-arrows" id="demo-svg-arrows" aria-hidden="true">
       <defs>
-        <marker id="demo-arrow-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-          <path d="M0,0 L8,4 L0,8 z" fill="var(--color-primary)"></path>
+        <marker id="demo-arrow-head" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="21" refY="12" orient="auto">
+          <path d="M2,3 L21,12 L2,21 z"></path>
         </marker>
       </defs>
     </svg>
