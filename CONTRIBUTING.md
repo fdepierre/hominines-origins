@@ -23,7 +23,8 @@ The data lives in `data/` — start at [`data/README.md`](data/README.md), which
 When updating data:
 - Add or update the DOI reference and evidence / debate notes in the relevant English file under `data/`
 - Mirror substantive changes in `app/data/` (`species.json`, `events.json`) — that is what the app loads at runtime
-- If you rely on offline or `file://` behaviour, update the `_EMBEDDED_*` JSON blobs in `app/index.html` to match (see `.ai-context/CONTEXT.md`)
+- After any change to `app/data/*.json`, run `python scripts/sync_embedded.py`. It regenerates the `_EMBEDDED_*` blobs in `app/index.html`; never edit them by hand, CI fails when they differ
+- After any change to `README.md`, `data/README.md` or the two reference documents, run `python scripts/sync_docs.py`. It regenerates `app/docs/`; never edit those copies by hand
 - Note whether the claim is `DNA direct` / `Genetic inference` / `Morphological inference` / `Debate`
 - If the scientific community is divided, mark it as a debate and represent both positions
 - Do not remove debate entries — science works by exposing uncertainty, not hiding it
@@ -31,20 +32,20 @@ When updating data:
 
 ### 2. Translations (interface vs catalogue)
 
-**Chrome UI:** English in `app/index.html`. Readers use the browser’s **Translate this page** feature; the root document stays `translate="yes"` on purpose.
+**Interface:** bundled in English and French, in the `TRANSLATIONS` object of `app/index.html`. Change both languages together. For any other language, readers use the browser’s **Translate this page** feature; the root document stays `translate="yes"` in English on purpose.
 
-**Catalogue narrative:** `{en,fr}` fields in `app/data/species.json` and `events.json`. Improve the `fr` strings there — do not flatten debates. The burger **Catalogue language** control switches them.
+**Catalogue narrative:** `{en,fr}` fields in `app/data/species.json` and `events.json`. Improve the `fr` strings there — do not flatten debates. The burger **Language** control switches the interface and the catalogue together.
 
-**Editorial Markdown:** English only. It is copied into `app/docs/` for in-app reading (browser-translatable HTML). Do not add a parallel French Markdown source of truth.
+**Editorial Markdown:** English only. It is read on GitHub, and `scripts/sync_docs.py` publishes a copy in `app/docs/`. Do not add a parallel French Markdown source of truth.
 
-For one-off classroom use, tell users to run **Translate this page**, then optionally set Catalogue language to Français.
+For one-off classroom use, French readers can set **Language** to Français; for other languages, tell users to keep English and run **Translate this page**.
 
 #### Browser “Translate this page” — manual QA (before a release)
 
 Chrome / Edge / Firefox can translate the static DOM; **MapLibre DOM markers/popups** and the **#band-tooltip** panel are filled in JavaScript, so behaviour varies by browser and timing.
 
 1. Set the browser UI to a language you do not maintain (e.g. Spanish).
-2. Open the app over HTTP, set **Catalogue language** to English or Français, then run **Translate this page**.
+2. Open the app over HTTP, keep **Language** on English (the French view is marked `translate="no"`), then run **Translate this page**.
 3. Check: burger labels, timeline play/pause, layer **titles** on hover, **map tooltips** (sites, ranges, migrations, events), **timeline band** tooltips (skin + events), side panel narrative after selecting a species.
 4. Confirm **Latin taxon names** still look correct (they are marked `translate="no"` or escaped where injected).
 5. If a string shows raw HTML entities or a missing key, fix the template (prefer `bandTipEscapeHtml()` / `scientificNameHtml()` in `app/index.html`) rather than loosening `translate="yes"` on `<html>`.
@@ -97,11 +98,26 @@ If you see content that violates these values, open an issue.
 
 ---
 
+## Branches and publication
+
+| Branch | Role |
+|--------|------|
+| `main` | Integration. Every pull request targets this branch. |
+| `stable` | Published version. The site is deployed from this branch only. |
+
+1. Work on a branch and open a pull request to `main`. Both `main` and `stable` are protected and require the `test` check.
+2. To publish, the maintainer opens a pull request from `main` to `stable`.
+3. Merging it runs the full test suite again, then deploys `app/` to <https://ho.lookingforanswers.eu/> (`.github/workflows/static.yml`). Nothing is deployed if a test fails.
+
+A change merged into `main` is therefore not online until it reaches `stable`.
+
+---
+
 ## Pull request checklist
 
 - [ ] Tests pass: `node tests/run-all.js`
 - [ ] Data lineage intact: `python scripts/sync_embedded.py --check`
-- [ ] In-app editorial copies: `python scripts/sync_docs.py --check`
+- [ ] Published editorial copies: `python scripts/sync_docs.py --check`
 - [ ] Markdown↔JSON correspondence: `python scripts/check_md_json.py`
 - [ ] Citations verified: `python scripts/check_dois.py`
 - [ ] New data has DOI references

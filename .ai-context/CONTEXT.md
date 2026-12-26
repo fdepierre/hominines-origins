@@ -38,7 +38,7 @@ hominines-origins/
 │   └── ROADMAP.md
 ├── scripts/
 │   ├── sync_embedded.py        ← JSON → embedded mirrors in app/index.html (one-way); --check for CI
-│   ├── sync_docs.py            ← editorial Markdown → app/docs/ for in-app Sources; --check for CI
+│   ├── sync_docs.py            ← editorial Markdown → app/docs/ (published copies); --check for CI
 │   ├── check_dois.py           ← Resolves every cited DOI against Crossref; --quiet for CI
 │   └── check_md_json.py        ← Catalogue ids, DOI sets, debate/evidence tokens Markdown↔JSON
 ├── tests/
@@ -78,7 +78,7 @@ place that states how many species and milestones exist; run
 2. On success, JSON-LD `itemListElement` arrays are mapped with **`adaptSpecies`** / **`adaptEvent`** into **`SPECIES_DATA`** and **`EVENTS_DATA`** (`let` arrays in script scope — **not** on `window`). **`adaptSpecies`** copies the six `hominin:*DebateLevel` / `hominin:*EvidenceType` keys from each JSON item when present (`HOMININ_CERTAINTY_KEYS`).
 3. **`window.__HOMININ_CERTAINTY_READY = true`** is set (tests wait on this flag in the harness), then **`bootApp()`** runs.
 
-If `fetch` fails (`file://`, missing files, strict offline), the same **`_EMBEDDED_SPECIES`** and **`_EMBEDDED_EVENTS`** blobs inside `app/index.html` are used instead. **When you change the JSON files, update these embedded mirrors** so offline and `file://` users see the same catalogue as HTTP users.
+If `fetch` fails (`file://`, missing files, strict offline), the same **`_EMBEDDED_SPECIES`** and **`_EMBEDDED_EVENTS`** blobs inside `app/index.html` are used instead. **When you change the JSON files, run `python scripts/sync_embedded.py`** so offline and `file://` users see the same catalogue as HTTP users.
 
 **`file://`** may block or restrict `fetch`; use a local static server or the Playwright harness (serves `app/` over **http://127.0.0.1**).
 
@@ -112,21 +112,21 @@ Longitude deltas that feed `getBearing` (and the migration polyline / walking-fi
 
 **Goal:** any visitor should be able to read the app in **their** language. Two mechanisms work together:
 
-1. **Browser page translation** (Chrome / Edge / Safari / Firefox “Translate this page”) — primary path for every UI language other than English. Keep `<html lang="en" translate="yes">`. Do **not** blanket `translate="no"` on panels or map chrome. Reserve `translate="no"` for machine-stable islands (`#json-code`, **Latin taxon names**, the catalogue-language `<select>`, and bundled French catalogue narrative when `ho_catalogue_lang` is `fr`).
+1. **Browser page translation** (Chrome / Edge / Safari / Firefox “Translate this page”) — path for every UI language other than English and French. `applyDocumentSourceLang()` sets `<html lang="en" translate="yes">` in English and `<html lang="fr" translate="no">` in French; keep `translate="yes"` in English. Do **not** blanket `translate="no"` on panels or map chrome. Reserve `translate="no"` for machine-stable islands (`#json-code`, **Latin taxon names**, the language `<select>`, and bundled French catalogue narrative).
 
-2. **Catalogue language** (`#catalogue-lang-select`, `localStorage` `ho_catalogue_lang`, `?lang=fr|en`) — switches JSON `{en,fr}` via `pickLang()` / `relocaliseData()`. A French browser (`navigator.language` starting with `fr`) selects **Français** automatically until the visitor overrides it. Chrome strings stay English. Missing `{fr,en}` fields fall back to **English**.
+2. **Bundled English and French** (`#catalogue-lang-select`, `?lang=fr|en`) — switches the interface (`TRANSLATIONS`) and the JSON `{en,fr}` fields together, via `setCatalogueLang()`, `pickLang()` and `relocaliseData()`. A French browser (`navigator.language` starting with `fr`) starts in **Français**, any other in English. `?lang=` sets the starting language, and the visitor’s selection wins over it for the current view only: nothing is stored, and old `ho_catalogue_lang` keys are removed. Missing `{fr,en}` fields fall back to **English**.
 
-The `TRANSLATIONS` object holds **English chrome strings** only. Do not add a third bundled UI language — use browser page translation.
+The `TRANSLATIONS` object holds the interface strings in **English and French**; add or change both together. Do not add a third bundled UI language — use browser page translation.
 
 Any HTML built from JSON for MapLibre popups/markers or `#band-tooltip` must go through **`bandTipEscapeHtml()`**; roster names use **`scientificNameHtml()`** (`translate="no"`).
 
 ### Theme
 
-The app has dark (default) and light modes controlled by `data-theme` on `<html>`. CSS variables are defined in `:root` (dark) and `[data-theme="light"]`. Both modes must pass WCAG AA contrast (≥ 4.5:1).
+The app has dark and light modes controlled by `data-theme` on `<html>`. The visitor’s saved choice (`localStorage` `ho_theme`) wins; without one, the app follows the operating system setting (`prefers-color-scheme`), and falls back to light. CSS variables are defined in `:root` (dark) and `[data-theme="light"]`. Both modes must pass WCAG AA contrast (≥ 4.5:1).
 
 ### npm / Playwright
 
-The **application** has no npm dependency at runtime. MapLibre, Prism and Google Fonts still load from CDNs (with SRI on the script/CSS files); chrome UI strings are English in the DOM. The **repository** uses **`package.json`** and Playwright for automated tests. Contributors run `npx playwright install chromium` once, then `node tests/run-all.js` (or `npm test`).
+The **application** has no npm dependency at runtime. MapLibre, Prism and Google Fonts still load from CDNs (with SRI on the script/CSS files); the static DOM text is English, and `applyTranslations()` replaces it in French. The **repository** uses **`package.json`** and Playwright for automated tests. Contributors run `npx playwright install chromium` once, then `node tests/run-all.js` (or `npm test`).
 
 ---
 
@@ -141,7 +141,7 @@ When new research is published:
 5. Verify correspondence and citations: `python scripts/check_md_json.py` then `python scripts/check_dois.py`.
 6. Run tests: `node tests/run-all.js`.
 7. If the visual layout changed intentionally, update snapshots: `UPDATE_SNAPSHOTS=1 node tests/visual.test.js`.
-8. Open a pull request with the DOI of the new source.
+8. Open a pull request to `main` with the DOI of the new source. The site is published from `stable` only (see [`CONTRIBUTING.md`](../CONTRIBUTING.md#branches-and-publication)).
 
 **Rule:** Every factual claim must have a DOI. If you cannot find a DOI, mark the claim as `debate` or `inference`. Do not strengthen or silently drop epistemic qualifications when mirroring into JSON.
 
@@ -194,15 +194,15 @@ not require editing tests.
 
 ### Improving a French catalogue translation
 
-"In `app/data/species.json`, improve the `fr` string for `hominin:debate` on `@id` `longi` without making the controversy more definite than the English. Do not add a third bundled UI language — chrome stays English and uses browser page translation."
+"In `app/data/species.json`, improve the `fr` string for `hominin:debate` on `@id` `longi` without making the controversy more definite than the English. Do not add a third bundled UI language — English and French are bundled, and other languages use browser page translation."
 
 ### Updating a species' pigmentation data
 
-"In `app/data/species.json`, find the `Species` item with `@id` `heidelbergensis`. Update the `hominin:skinDesc` / related fields from [new paper DOI]. Mirror the change in `data/Hominins-Morphology-Pigmentation.md`. If you maintain offline parity, update `_EMBEDDED_SPECIES` in `app/index.html` and run `node tests/run-all.js`."
+"In `app/data/species.json`, find the `Species` item with `@id` `heidelbergensis`. Update the `hominin:skinDesc` / related fields from [new paper DOI]. Mirror the change in `data/Hominins-Morphology-Pigmentation.md`. Run `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`, then `node tests/run-all.js`."
 
 ### Adding a new cultural milestone
 
-"Add a new `Event` to `app/data/events.json` (and the embedded `_EMBEDDED_EVENTS` copy if used): e.g. earliest seafaring [DOI], with `hominin:category`, `hominin:icon`, GeoCoordinates, and `description` / `name` `fr`/`en`. Add the same milestone to `data/Prehistoric-Chronology-Scientific-Reference.md`. Run `node tests/run-all.js`."
+"Add a new `Event` to `app/data/events.json`: e.g. earliest seafaring [DOI], with `hominin:category`, `hominin:icon`, GeoCoordinates, and `description` / `name` `fr`/`en`. Add the same milestone to `data/Prehistoric-Chronology-Scientific-Reference.md`. Run `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`, then `node tests/run-all.js`."
 
 ### Fixing a visual bug
 
