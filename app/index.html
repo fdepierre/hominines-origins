@@ -5070,6 +5070,7 @@ function syncMapLibreMigrationCues(visible) {
               leg.from[0] + (end[0] - leg.from[0]) * t,
             ],
           });
+          if (leg.hop) return; // the path goes on from the other edge: no arrival dot here
           cueItems.push({
             id: idBase + '-dot',
             kind: 'dot',
@@ -8215,7 +8216,7 @@ function wrapLng(lng) {
  * Short path, drawn as pieces that stay well inside [-180, 180].
  * A point on the date line (±180) is redrawn by MapLibre the long way,
  * so Siberia → Alaska became a stroke across the North Atlantic.
- * Stop in Chukotka and resume in Alaska: the gap is the Bering Strait.
+ * Leave by one edge of the map and come back by the other, just short of ±180.
  */
 function migrationDisplayLegs(mig) {
   const fromLng = mig.from[1];
@@ -8227,11 +8228,11 @@ function migrationDisplayLegs(mig) {
     return [{ from: [fromLat, fromLng], to: [toLat, toUnwrapped], label: mig.label }];
   }
   const eastward = toUnwrapped > fromLng;
-  const edge = eastward ? 165 : -165;
+  const edge = eastward ? 179.9 : -179.9;
   const span = toUnwrapped - fromLng;
   const t = span === 0 ? 1 : (edge - fromLng) / span;
   const latB = fromLat + (toLat - fromLat) * t;
-  const resumeLng = eastward ? -165 : 165;
+  const resumeLng = eastward ? -179.9 : 179.9;
   return [
     { from: [fromLat, fromLng], to: [latB, edge], label: mig.label, hop: true },
     { from: [latB, resumeLng], to: [toLat, wrapLng(toUnwrapped)], label: mig.label }
