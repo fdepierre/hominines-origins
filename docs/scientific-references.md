@@ -151,6 +151,17 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Zhu et al. (2018) — Hominin occupation of the Chinese Loess Plateau since about 2.1 million years ago | 10.1038/s41586-018-0299-4 | Shangchen, earliest East Asian presence |
 | Shao et al. (2024) — Reconstruction of human dispersal during the Aurignacian on a pan-European scale | 10.1038/s41467-024-51349-y | Aurignacian expansion |
 | Springer et al. (2026) — Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum | 10.1126/sciadv.aeh0707 | White Sands footprints, 23.5–21.7 ka |
+| Hallett et al. (2025) — Major expansion in the human niche preceded out of Africa dispersal | 10.1038/s41586-025-09154-0 | African occupation 120–14 ka, main dispersal ~50 ka |
+| Martinón-Torres et al. (2021) — Earliest known human burial in Africa | 10.1038/s41586-021-03457-8 | Panga ya Saidi, ~78 ka |
+| Groucutt et al. (2018) — Homo sapiens in Arabia by 85,000 years ago | 10.1038/s41559-018-0518-2 | Al Wusta |
+| Freidline et al. (2023) — Early presence of Homo sapiens in Southeast Asia by 86–68 kyr at Tam Pà Ling, Northern Laos | 10.1038/s41467-023-38715-y | Early dispersal to Laos |
+| Westaway et al. (2017) — An early modern human presence in Sumatra 73,000–63,000 years ago | 10.1038/nature23452 | Lida Ajer |
+| Hershkovitz et al. (2015) — Levantine cranium from Manot Cave (Israel) foreshadows the first European modern humans | 10.1038/nature14134 | Manot 1, ~55 ka |
+| O'Connell et al. (2018) — When did Homo sapiens first reach Southeast Asia and Sahul? | 10.1073/pnas.1808385115 | Critique of dates older than 50 ka |
+| Sümer et al. (2025) — Earliest modern human genomes constrain timing of Neanderthal admixture | 10.1038/s41586-024-08420-x | Admixture at 45–49 ka, pigmentation variants |
+| Villa et al. (2012) — Border Cave and the beginning of the Later Stone Age in South Africa | 10.1073/pnas.1202629109 | Later Stone Age at ~44 ka |
+| Scerri et al. (2021) — Continuity of the Middle Stone Age into the Holocene | 10.1038/s41598-020-79418-4 | Middle Stone Age until ~11 ka in Senegal |
+| Cameron et al. (2021) — Small body size phenotypes among Middle and Later Stone Age Southern Africans | 10.1016/j.jhevol.2020.102943 | Body size at Klasies River |
 
 ---
 

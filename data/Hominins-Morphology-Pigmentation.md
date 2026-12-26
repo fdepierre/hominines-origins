@@ -28,6 +28,10 @@
 > that the catalogue height exceeded the published one: the ~177 cm mean covers both
 > sexes — 26 December 2026.
 >
+> **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
+> catalogue left empty after the Levant section. Several sources were read as abstracts
+> only (marked in the references) — 26 December 2026.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -279,6 +283,19 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Pigmentation ⚠️ Evolutionary inference:** No DNA. Very dark skin is inferred from African continuity.[^2]
 
 ***
+## 7b2. *Homo sapiens* — Africa and Out of Africa — 100,000 to 45,000 years
+<!-- catalogue-id: sapiens-dispersal -->
+**Phylogeny:** *H. sapiens* did not disappear between the Levant fossils and the Upper Palaeolithic. In Africa, a database of radiometrically dated occupation layers covers the whole 120–14 ka window.[^OA1] A child buried at Panga ya Saidi (Kenya) at 78.3 ± 4.1 ka has a morphology consistent with *H. sapiens*, with some primitive dental features.[^OA2] Outside Africa, *H. sapiens* is reported at Al Wusta (Arabia) before ~85 ka,[^OA3] at Tam Pà Ling (Laos) by 70 ± 3 ka and possibly 77 ± 9 ka,[^OA4] at Lida Ajer (Sumatra) at 73–63 ka[^OA5] and at Manot (Israel) at 54.7 ± 5.5 ka, an age measured on the calcite crust covering the skull.[^OA6]
+
+**Chronology:** the two limits are catalogue conventions, not biological events. 100 ka is the end of the Early Africa section and 45 ka the start of the Upper Palaeolithic section. The end of the African Middle Stone Age is not a single date: the Later Stone Age emerges at ~44 ka at Border Cave (South Africa),[^OA7] and the Middle Stone Age lasts until ~11 ka in Senegal.[^OA8]
+
+**Biometrics:** no mean height or weight was found for this period, so none is given. Most of the limb and trunk bones studied at Klasies River (South Africa) group with small-bodied Later Stone Age people,[^OA9] so the ~185 cm of the Early Africa row must not be extended to this section. Brain volume ~1,460 ± 140 cm³ is a mean for all Pleistocene *H. sapiens*, not for this period alone.[^UP1]
+
+**Pigmentation ⚠️ Evolutionary inference:** No genome from this period. Dark skin is inferred from African continuity.[^2] Two high-coverage *H. sapiens* genomes from Europe, dated to about its end (~45 ka), carry no variant linked to light skin or light hair.[^OA10]
+
+**Debate:** when the main dispersal began. Genetic and ecological work places the expansion ancestral to living non-Africans at ~50 ka,[^OA1] and the shared Neanderthal admixture at 45–49 ka; older remains outside Africa would then belong to other populations.[^OA10] The sites above, and artefacts at Madjedbebe (Australia) dated to ~65 ka,[^OA11] point to earlier arrivals. O'Connell et al. (2018) judge the evidence for *H. sapiens* in Southeast Asia and Sahul before 50 ka not compelling: possible displacement of artefacts at Madjedbebe, uncertain original position of the Lida Ajer teeth, and questions about the first Tam Pà Ling skull.[^OA12] That critique predates the 2023 Tam Pà Ling study. If the early dates hold, these groups left little or no detectable ancestry in living people.[^OA1][^OA4] Status: ACTIVE_DEBATE / INDIRECT_DATA.
+
+***
 ## 7c. *Homo sapiens* — Upper Palaeolithic — 45,000 to 14,000 years
 <!-- catalogue-id: sapiens-upper-paleo -->
 **Phylogeny:** Post-dispersal hunter-gatherers of Eurasia. The Ust'-Ishim man (Siberia, ~45 ka) carried about 2.3% Neanderthal ancestry.[^UP2]
@@ -345,6 +362,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
 | sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ✅ African DNA |
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
+| sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
 | sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** (347/348 individuals) | Dark; light-eye peak ~14–4 ka | Dark | ✅ 348 genomes |
 | sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
@@ -376,6 +394,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-levant | 2, SL1, SL2, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-upper-paleo | 17, UP1, UP2, UP3, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6, NL1, NL2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
@@ -484,3 +503,15 @@ that verification over the whole repository.
 [^NL1]: Wang K. et al., "High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry", *Cell Genomics* (2023). DOI [10.1016/j.xgen.2023.100377](https://doi.org/10.1016/j.xgen.2023.100377)
 [^NL2]: Marciniak S. et al., "An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers", *Proceedings of the National Academy of Sciences* 119(15) (2022). DOI [10.1073/pnas.2106743119](https://doi.org/10.1073/pnas.2106743119)
 [^BR1]: Allentoft M.E. et al., "Population genomics of Bronze Age Eurasia", *Nature* 522 (2015). DOI [10.1038/nature14507](https://doi.org/10.1038/nature14507)
+[^OA1]: Hallett E.Y. et al., "Major expansion in the human niche preceded out of Africa dispersal", *Nature* 644:115–121 (2025). DOI [10.1038/s41586-025-09154-0](https://doi.org/10.1038/s41586-025-09154-0)
+[^OA2]: Martinón-Torres M. et al., "Earliest known human burial in Africa", *Nature* 593:95–100 (2021). DOI [10.1038/s41586-021-03457-8](https://doi.org/10.1038/s41586-021-03457-8)
+[^OA3]: Groucutt H.S. et al., "*Homo sapiens* in Arabia by 85,000 years ago", *Nature Ecology & Evolution* 2:800–809 (2018). DOI [10.1038/s41559-018-0518-2](https://doi.org/10.1038/s41559-018-0518-2) (abstract read)
+[^OA4]: Freidline S.E. et al., "Early presence of *Homo sapiens* in Southeast Asia by 86–68 kyr at Tam Pà Ling, Northern Laos", *Nature Communications* 14:3193 (2023). DOI [10.1038/s41467-023-38715-y](https://doi.org/10.1038/s41467-023-38715-y)
+[^OA5]: Westaway K.E. et al., "An early modern human presence in Sumatra 73,000–63,000 years ago", *Nature* 548:322–325 (2017). DOI [10.1038/nature23452](https://doi.org/10.1038/nature23452) (abstract read)
+[^OA6]: Hershkovitz I. et al., "Levantine cranium from Manot Cave (Israel) foreshadows the first European modern humans", *Nature* 520:216–219 (2015). DOI [10.1038/nature14134](https://doi.org/10.1038/nature14134) (abstract and figure captions read)
+[^OA7]: Villa P. et al., "Border Cave and the beginning of the Later Stone Age in South Africa", *Proceedings of the National Academy of Sciences* 109:13208–13213 (2012). DOI [10.1073/pnas.1202629109](https://doi.org/10.1073/pnas.1202629109)
+[^OA8]: Scerri E.M.L. et al., "Continuity of the Middle Stone Age into the Holocene", *Scientific Reports* 11:70 (2021). DOI [10.1038/s41598-020-79418-4](https://doi.org/10.1038/s41598-020-79418-4)
+[^OA9]: Cameron M.E., Pfeiffer S. & Stock J., "Small body size phenotypes among Middle and Later Stone Age Southern Africans", *Journal of Human Evolution* 152:102943 (2021). DOI [10.1016/j.jhevol.2020.102943](https://doi.org/10.1016/j.jhevol.2020.102943) (abstract read)
+[^OA10]: Sümer A.P. et al., "Earliest modern human genomes constrain timing of Neanderthal admixture", *Nature* 638:711–717 (2025). DOI [10.1038/s41586-024-08420-x](https://doi.org/10.1038/s41586-024-08420-x)
+[^OA11]: Clarkson C. et al., "Human occupation of northern Australia by 65,000 years ago", *Nature* 547:306–310 (2017). DOI [10.1038/nature22968](https://doi.org/10.1038/nature22968) (cited from the chronology file)
+[^OA12]: O'Connell J.F. et al., "When did *Homo sapiens* first reach Southeast Asia and Sahul?", *Proceedings of the National Academy of Sciences* 115:8482–8490 (2018). DOI [10.1073/pnas.1808385115](https://doi.org/10.1073/pnas.1808385115)

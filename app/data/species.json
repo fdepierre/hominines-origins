@@ -2723,6 +2723,239 @@
     },
     {
       "@type": "Species",
+      "@id": "sapiens-dispersal",
+      "taxon:scientificName": "Homo sapiens",
+      "name": {
+        "fr": "Afrique et grande sortie d'Afrique",
+        "en": "Africa and the main Out-of-Africa"
+      },
+      "hominin:periodStart": -100000,
+      "hominin:periodEnd": -45000,
+      "hominin:color": "#C85A28",
+      "hominin:lane": 4,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "~1 460 ± 140 cm³ (moyenne de H. sapiens au Pléistocène)",
+        "en": "~1,460 ± 140 cm³ (Pleistocene H. sapiens mean)"
+      },
+      "hominin:dimorphism": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:skinDesc": {
+        "fr": "Très sombre (continuité africaine)",
+        "en": "Very dark (African continuity)"
+      },
+      "hominin:skinColor": "#2a1000",
+      "hominin:skinVariant": null,
+      "hominin:eyesDesc": {
+        "fr": "Bruns foncés",
+        "en": "Dark brown"
+      },
+      "hominin:eyesColor": "#2a1400",
+      "hominin:hairDesc": {
+        "fr": "Noirs",
+        "en": "Black"
+      },
+      "hominin:hairColor": "#080400",
+      "hominin:pigmentationCertainty": "inference",
+      "hominin:pigmentationCertLabel": {
+        "fr": "⚠️ Inférence par continuité africaine",
+        "en": "⚠️ Inference from African continuity"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Industrie MSA (Middle Stone Age)",
+          "en": "MSA industry (Middle Stone Age)"
+        },
+        {
+          "fr": "Later Stone Age dès ~44 ka en Afrique du Sud",
+          "en": "Later Stone Age from ~44 ka in South Africa"
+        },
+        {
+          "fr": "Sépulture d'enfant (Panga ya Saidi)",
+          "en": "Child burial (Panga ya Saidi)"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "Date de la grande sortie d'Afrique débattue. Des travaux génétiques et écologiques récents placent vers 50 ka l'expansion dont descendent les non-Africains actuels. Des restes au Laos (~77–70 ka) et à Sumatra (73–63 ka), et des outils en Australie (~65 ka), suggèrent des arrivées plus anciennes. Une étude de 2018 juge peu convaincantes les preuves antérieures à 50 ka en Asie du Sud-Est et en Australie ; elle précède la nouvelle datation du Laos (2023). Si ces dates tiennent, ces groupes ont laissé peu ou pas d'ascendance détectable.",
+        "en": "The date of the main Out-of-Africa is debated. Recent genetic and ecological work places the expansion ancestral to living non-Africans at ~50 ka. Remains in Laos (~77–70 ka) and Sumatra (73–63 ka), and tools in Australia (~65 ka), suggest earlier arrivals. A 2018 study finds the evidence before 50 ka in Southeast Asia and Australia not compelling; it predates the new dating in Laos (2023). If these dates hold, these groups left little or no detectable ancestry."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Afrique",
+            "en": "Africa"
+          },
+          "lat": 5,
+          "lng": 20,
+          "radius": 3000000,
+          "note": {
+            "fr": "Sites d'occupation datés sur toute la période",
+            "en": "Dated occupation sites across the whole period"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Border Cave (Afrique du Sud)",
+            "en": "Border Cave (South Africa)"
+          },
+          "lat": -27.02,
+          "lng": 31.99,
+          "note": {
+            "fr": "Début du Later Stone Age — ~44 ka",
+            "en": "Start of the Later Stone Age — ~44 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Panga ya Saidi (Kenya)",
+            "en": "Panga ya Saidi (Kenya)"
+          },
+          "lat": -3.68,
+          "lng": 39.74,
+          "note": {
+            "fr": "Sépulture d'enfant — ~78 ka",
+            "en": "Child burial — ~78 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Al Wusta (Arabie saoudite)",
+            "en": "Al Wusta (Saudi Arabia)"
+          },
+          "lat": 27.42,
+          "lng": 39.42,
+          "note": {
+            "fr": "Os de doigt — avant ~85 ka",
+            "en": "Finger bone — before ~85 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Manot (Israël)",
+            "en": "Manot (Israel)"
+          },
+          "lat": 33.04,
+          "lng": 35.2,
+          "note": {
+            "fr": "Crâne partiel — ~55 ka",
+            "en": "Partial skull — ~55 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Tam Pà Ling (Laos)",
+            "en": "Tam Pà Ling (Laos)"
+          },
+          "lat": 20.21,
+          "lng": 103.41,
+          "note": {
+            "fr": "Os frontal ~70 ka, tibia ~77 ka ; présence avant 50 ka débattue",
+            "en": "Frontal bone ~70 ka, tibia ~77 ka; presence before 50 ka debated"
+          }
+        }
+      ],
+      "hominin:migrations": [],
+      "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
+      "hominin:taxonomyEvidenceType": "DIRECT_DATA",
+      "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
+      "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:lastReviewed": "2026-12-26",
+      "hominin:behaviorUncertaintyNote": {
+        "fr": "Le débat porte sur la date de la grande sortie d'Afrique, pas sur la présence continue de l'espèce en Afrique.",
+        "en": "The debate is about the date of the main Out-of-Africa, not about the species' continued presence in Africa."
+      },
+      "hominin:references": [
+        {
+          "name": "Hallett et al. (2025) 10.1038/s41586-025-09154-0",
+          "identifier": "10.1038/s41586-025-09154-0",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Martinón-Torres et al. (2021) 10.1038/s41586-021-03457-8",
+          "identifier": "10.1038/s41586-021-03457-8",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Groucutt et al. (2018) 10.1038/s41559-018-0518-2",
+          "identifier": "10.1038/s41559-018-0518-2",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Freidline et al. (2023) 10.1038/s41467-023-38715-y",
+          "identifier": "10.1038/s41467-023-38715-y",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Westaway et al. (2017) 10.1038/nature23452",
+          "identifier": "10.1038/nature23452",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Hershkovitz et al. (2015) 10.1038/nature14134",
+          "identifier": "10.1038/nature14134",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
+          "identifier": "10.1073/pnas.1202629109",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Scerri et al. (2021) 10.1038/s41598-020-79418-4",
+          "identifier": "10.1038/s41598-020-79418-4",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Cameron et al. (2021) 10.1016/j.jhevol.2020.102943",
+          "identifier": "10.1016/j.jhevol.2020.102943",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Clarkson et al. (2017) 10.1038/nature22968",
+          "identifier": "10.1038/nature22968",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "O'Connell et al. (2018) 10.1073/pnas.1808385115",
+          "identifier": "10.1073/pnas.1808385115",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403",
+          "identifier": "10.1006/jhev.2000.0403",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Sümer et al. (2025) 10.1038/s41586-024-08420-x",
+          "identifier": "10.1038/s41586-024-08420-x",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "DeSilva et al. (2023) 10.3389/fevo.2023.1191274",
+          "identifier": "10.3389/fevo.2023.1191274",
+          "hominin:supports": "biometrics"
+        }
+      ]
+    },
+    {
+      "@type": "Species",
       "@id": "floresiensis",
       "taxon:scientificName": "Homo floresiensis",
       "name": {
