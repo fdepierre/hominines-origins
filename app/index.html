@@ -3485,7 +3485,10 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <!-- Row 2: species lanes track -->
       <div class="timeline-species-track" id="timeline-species-track">
         <div class="timeline-rail"></div>
-        <div id="timeline-lanes" role="toolbar" aria-orientation="vertical" aria-label="Species" data-i18n-aria="ui.tabSpecies"></div>
+        <!-- Named by an element, not aria-label: with aria-label on the container, Google
+             Translate skips the rows added later (e.g. when switching to the detailed view) -->
+        <span class="sr-only" id="timeline-lanes-name" aria-hidden="true" data-i18n="ui.tabSpecies">Species</span>
+        <div id="timeline-lanes" role="toolbar" aria-orientation="vertical" aria-labelledby="timeline-lanes-name"></div>
         <div id="timeline-appear-marks" aria-hidden="true"></div>
       </div>
 
@@ -3500,8 +3503,8 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 
       <!-- Row 5: technology / events band -->
       <div class="events-band" id="events-band">
-        <div class="timeline-band-label">Milestones</div>
-        <div class="events-band-track" id="events-band-track" role="toolbar" aria-label="Milestones" data-i18n-aria="ui.eventsBand"></div>
+        <div class="timeline-band-label" id="events-band-name">Milestones</div>
+        <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
       </div>
 
       <!-- Draggable scrubber knob — sibling after bands, paints above lanes + shaft -->
