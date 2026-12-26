@@ -1580,7 +1580,6 @@ html[data-map-ready="1"] #map {
 #band-tooltip.is-pinned, #band-tooltip.is-reachable { pointer-events: auto; max-width: 400px; font-size: 15px; }
 /* Invisible margin: the pointer can cross the gap between the loupe and the card */
 #band-tooltip.is-reachable::before { content: ''; position: absolute; inset: -12px; z-index: -1; }
-.evidence-triangle { float: right; margin-left: 8px; isolation: isolate; }
 /* Reaches the card edge, so that the close button never causes a horizontal scrollbar */
 #band-tooltip.is-pinned .tip-scroll { margin-right: -14px; padding-right: 14px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
 .plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
@@ -1617,10 +1616,24 @@ html[data-map-ready="1"] #map {
 .is-reachable .tip-close { visibility: hidden; }
 .map-event-popup--plain { pointer-events: auto; }
 .plain-section { padding: var(--space-4) var(--space-6) var(--space-2); font-size: 16px; line-height: 1.5; }
-.plain-status { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
-.plain-status th, .plain-status td { padding: 6px 0; border-top: 1px solid var(--color-border); text-align: start; vertical-align: top; }
-.plain-status th { font-weight: 400; padding-inline-end: 12px; }
-.plain-status td { font-weight: 700; }
+.evidence-topic { border-top: 1px solid var(--color-border); }
+.evidence-topic:last-of-type { border-bottom: 1px solid var(--color-border); }
+.evidence-topic summary {
+  display: grid; grid-template-columns: minmax(0, 1fr) 14px; column-gap: 8px; align-items: center;
+  padding: 8px 0; cursor: pointer; list-style: none;
+}
+.evidence-topic summary::-webkit-details-marker { display: none; }
+.evidence-topic summary::after {
+  content: ''; grid-column: 2; grid-row: 1 / span 2; justify-self: center; width: 8px; height: 8px; margin-top: -4px;
+  border: solid var(--color-primary); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.evidence-topic[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
+.evidence-topic summary:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.evidence-topic-status { font-weight: 700; }
+.evidence-topic-body { padding-bottom: 10px; }
+.evidence-topic-body h4 { font-weight: 600; }
+.evidence-body .uncertainty-notes { padding: 0; color: inherit; font-size: inherit; }
+.evidence-reviewed { margin-top: 10px; color: var(--color-text-muted); }
 .side-panel-header--plain .side-panel-header-text { display: flex; flex-direction: column; }
 .side-panel-header--plain .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
 .side-panel-header--plain .species-name { font-size: 1rem; margin: 4px 0; }
@@ -7210,45 +7223,61 @@ function eventPlainHtml(ev) {
 function eventEvidenceHtml(ev) {
   const h = function (k, fb) { return '<h4>' + bandTipEscapeHtml(uiT(k, fb)) + '</h4>'; };
   const dl = ev['hominin:debateLevel'], et = ev['hominin:evidenceType'];
+  const note = ev['hominin:uncertaintyNote'], reviewed = ev['hominin:lastReviewed'];
   return '<p class="plain-agree"><strong>' + bandTipEscapeHtml(uiT('plainAgree_' + dl, '')) + '</strong> ' + bandTipEscapeHtml(ev.plainOpen) + '</p>' +
     h('evidenceTitle', 'The scientific evidence') + '<p>' + bandTipEscapeHtml(ev.label + '. ' + ev.desc) + '</p>' +
+    (note ? '<p>' + bandTipEscapeHtml(note) + '</p>' : '') +
     h('evidenceDebate', 'Level of debate') + '<p>' + bandTipEscapeHtml(capitalise(certaintyDebateLevelLabel(dl, uiT))) + '</p>' +
     h('evidenceType', 'Type of evidence') + '<p>' + bandTipEscapeHtml(capitalise(certaintyEvidShortLabel(et, uiT))) + '</p>' +
-    (ev.source ? h('evidenceSources', 'Published articles') + sourceLinksHtml(ev.source.split(/;\s*/)) : '');
+    (ev.source ? h('evidenceSources', 'Published articles') + sourceLinksHtml(ev.source.split(/;\s*/)) : '') +
+    (reviewed ? '<p class="evidence-reviewed">' + bandTipEscapeHtml(uiT('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '');
 }
 
 /** Level 1 of a species: plain summary. The rest unfolds below it. */
 function speciesPlainHtml(species, T) {
   return '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p>' +
-    evidenceBlockHtml('species', species.id, speciesAgreementHtml(species, T) + speciesEvidenceHtml(species, T)) + '</div>';
+    evidenceBlockHtml('species', species.id, speciesEvidenceHtml(species, T)) + '</div>';
 }
 
-/** What is still unsettled, then one status line per topic. */
-function speciesAgreementHtml(species, T) {
-  const rows = [['taxonomy', 'plainTopicTaxonomy', 'Its place in our family'], ['behavior', 'plainTopicBehavior', 'How it lived'], ['pigmentation', 'plainTopicPigmentation', 'Skin, eyes and hair']];
-  return '<p class="plain-agree"><strong>' + bandTipEscapeHtml(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + bandTipEscapeHtml(species.plainOpen) + '</p>' +
-    '<table class="plain-status"><tbody>' + rows.map(function (r) {
-      const dl = species['hominin:' + r[0] + 'DebateLevel'];
-      return '<tr><th scope="row">' + bandTipEscapeHtml(T(r[1], r[2])) + '</th><td><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' +
-        bandTipEscapeHtml(T('plainStatus_' + dl, '')) + '</td></tr>';
-    }).join('') + '</tbody></table>';
-}
-
-/** Level 2 of a species: certainty by topic, technologies, debate, every reference. */
+/**
+ * Level 2 of a species: what is unsettled, then one foldable block per topic (agreement, facts, notes,
+ * articles), the open debates and any article not tied to a topic. Nothing depends on hovering.
+ */
 function speciesEvidenceHtml(species, T) {
-  const h = function (t, cls) { return '<h4' + (cls ? ' class="' + cls + '"' : '') + '>' + bandTipEscapeHtml(t) + '</h4>'; };
-  const topic = function (k, label) {
-    const status = [certaintyDebateLevelLabel(species['hominin:' + k + 'DebateLevel'], T), certaintyEvidShortLabel(species['hominin:' + k + 'EvidenceType'], T)].filter(Boolean).join(' · ');
-    return h(label) + '<p>' + bandTipEscapeHtml(capitalise(status)) + '</p>';
-  };
-  return h(T('evidenceTitle', 'The scientific evidence')) + '<div class="evidence-triangle">' + renderCertaintyTriIcon(species, T) + '</div>' +
-    topic('taxonomy', T('certaintyDomainTax', 'Taxonomy')) +
-    topic('behavior', T('certaintyDomainBehavior', 'Behaviour')) +
-    topic('pigmentation', T('certaintyDomainPig', 'Pigmentation')) + '<p>' + certLabelHtml(species.pigmentation.certLabel) + '</p><p>' + bandTipEscapeHtml([species.pigmentation.skin.desc, species.pigmentation.eyes.desc, species.pigmentation.hair.desc].join(' · ')) + '</p>' +
-    renderSpeciesUncertaintyNotes(species, T) +
-    h(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + '<ul>' + species.tools.map(function (t) { return '<li>' + bandTipEscapeHtml(t) + '</li>'; }).join('') + '</ul>' +
-    (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + bandTipEscapeHtml(species.debate) + '</div></div>' : '') +
-    h(T('evidenceSources', 'Published articles')) + sourceLinksHtml((species['hominin:references'] || []).map(function (r) { return r.name; }));
+  const E = bandTipEscapeHtml;
+  const h = function (t, cls) { return '<h4' + (cls ? ' class="' + cls + '"' : '') + '>' + E(t) + '</h4>'; };
+  const p = function (t) { return t ? '<p>' + E(t) + '</p>' : ''; };
+  const list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ul>'; };
+  const site = function (x) { return x.name + (x.note ? ' — ' + x.note : ''); };
+  const refs = species['hominin:references'] || [];
+  const articles = function (rs, title) { return rs.length ? h(title) + sourceLinksHtml(rs.map(function (r) { return r.name; })) : ''; };
+  const pig = species.pigmentation, sites = species.sites || [], dna = certaintyGeneticSites(species);
+  const topics = [
+    ['taxonomy', T('plainTopicTaxonomy', 'Its place in our family'), T('certaintyDomainTax', 'Taxonomy'),
+      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
+    ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
+      p(species['hominin:behaviorUncertaintyNote']) + h(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)],
+    ['pigmentation', T('plainTopicPigmentation', 'Skin, eyes and hair'), T('certaintyDomainPig', 'Pigmentation'),
+      '<p>' + certLabelHtml(pig.certLabel) + '</p>' +
+      list([T('certaintySkin', 'Skin') + ': ' + pig.skin.desc, T('certaintyEyes', 'Eyes') + ': ' + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + ': ' + pig.hair.desc]) +
+      (dna.length ? h(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')]
+  ];
+  const known = topics.map(function (t) { return t[0]; });
+  const others = refs.filter(function (r) { return known.indexOf(r['hominin:supports']) < 0; });
+  const reviewed = species['hominin:lastReviewed'];
+  return '<p class="plain-agree"><strong>' + E(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + E(species.plainOpen) + '</p>' +
+    h(T('evidenceTitle', 'The scientific evidence')) + '<div class="uncertainty-notes">' +
+    topics.map(function (t) {
+      const dl = species['hominin:' + t[0] + 'DebateLevel'];
+      const status = [certaintyDebateLevelLabel(dl, T), certaintyEvidShortLabel(species['hominin:' + t[0] + 'EvidenceType'], T)].filter(Boolean).join(' · ');
+      return '<details class="evidence-topic" data-topic="' + t[0] + '"><summary><span class="evidence-topic-name">' + E(t[1]) + '</span>' +
+        '<span class="evidence-topic-status"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' + E(T('plainStatus_' + dl, '')) + '</span></summary>' +
+        '<div class="evidence-topic-body"><p><strong>' + E(t[2]) + '.</strong> ' + E(capitalise(status)) + '</p>' + t[3] +
+        articles(refs.filter(function (r) { return r['hominin:supports'] === t[0]; }), T('evidenceSources', 'Published articles')) + '</div></details>';
+    }).join('') +
+    (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + E(species.debate) + '</div></div>' : '') +
+    articles(others, T('evidenceSources', 'Published articles')) +
+    (reviewed ? '<p class="evidence-reviewed">' + E(T('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '') + '</div>';
 }
 
 /** HTML for an events-band tooltip (same fields as the map popup). */
