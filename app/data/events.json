@@ -69,6 +69,18 @@
           "latitude": 3.38,
           "longitude": 35.83
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les plus anciens outils connus ?",
+        "en": "The oldest known tools?"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, on a trouvé des pierres qui semblent avoir été cassées exprès il y a environ 3,3 millions d’années. Si ce sont bien des outils, ils ont environ 700 000 ans de plus que ceux que l’on connaissait avant. On ne sait pas qui les a fabriqués.",
+        "en": "In Kenya, researchers found stones that seem to have been broken on purpose about 3.3 million years ago. If they really are tools, they are about 700,000 years older than those known before. We do not know who made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore pour savoir si ces pierres ont vraiment été taillées volontairement.",
+        "en": "Whether these stones were really shaped on purpose is still discussed."
       }
     },
     {
@@ -364,6 +376,18 @@
           "latitude": 52.28,
           "longitude": 0.9
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Allumer un feu soi-même",
+        "en": "Making fire on purpose"
+      },
+      "hominin:plainText": {
+        "fr": "En Angleterre, on a trouvé de la terre chauffée, des outils de silex éclatés par la chaleur et deux morceaux de pyrite, un minéral qui sert à faire des étincelles. Ces traces ont environ 400 000 ans. Pour les chercheurs, ce feu a été allumé volontairement, et pas seulement récupéré dans la nature.",
+        "en": "In England, researchers found heated earth, flint tools cracked by heat and two pieces of pyrite, a mineral used to strike sparks. These traces are about 400,000 years old. For the researchers, this fire was lit on purpose, not just collected from nature."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas qui l’a allumé : aucun reste humain identifiable n’a été trouvé sur place.",
+        "en": "We do not know who lit it: no identifiable human remains were found at the site."
       }
     },
     {
@@ -392,6 +416,18 @@
           "latitude": 31.85,
           "longitude": -8.87
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "De très anciens Homo sapiens au Maroc",
+        "en": "Very early Homo sapiens in Morocco"
+      },
+      "hominin:plainText": {
+        "fr": "Au Maroc, on a trouvé les restes d’au moins cinq personnes qui vivaient il y a environ 315 000 ans. Leur visage ressemblait beaucoup au nôtre, mais leur crâne était plus allongé. Pour les chercheurs, cela indique que toute l’Afrique a joué un rôle dans la naissance de notre espèce, et pas une seule région.",
+        "en": "In Morocco, researchers found the remains of at least five people who lived about 315,000 years ago. Their faces looked much like ours, but their skulls were longer. For the researchers, this indicates that the whole of Africa played a part in the birth of our species, not just one region."
+      },
+      "hominin:plainOpen": {
+        "fr": "Le rôle exact de chaque région d’Afrique reste discuté.",
+        "en": "The exact role of each region of Africa is still discussed."
       }
     },
     {
@@ -425,6 +461,18 @@
           "latitude": -26.02,
           "longitude": 27.71
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Homo naledi enterrait-il ses morts ?",
+        "en": "Did Homo naledi bury its dead?"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, de nombreux ossements d’Homo naledi ont été découverts au fond d’une grotte. Une équipe pense que les corps y ont été enterrés volontairement. Ce serait un geste étonnant pour une espèce au cerveau bien plus petit que le nôtre.",
+        "en": "In South Africa, many bones of Homo naledi were found deep inside a cave. One team thinks the bodies were buried there on purpose. That would be surprising for a species with a much smaller brain than ours."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres chercheurs jugent les preuves insuffisantes : les corps ont pu arriver là naturellement.",
+        "en": "Other researchers find the evidence insufficient: the bodies may have ended up there naturally."
       }
     },
     {
@@ -481,6 +529,18 @@
           "latitude": 44.17,
           "longitude": 1.66
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "D’étranges cercles au fond d’une grotte",
+        "en": "Strange circles deep inside a cave"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Sud-Ouest de la France, loin de l’entrée d’une grotte, on a trouvé des cercles faits de morceaux de stalagmites cassées. Ils ont environ 176 000 ans et sont attribués à des Néandertaliens. Personne ne sait à quoi ils servaient.",
+        "en": "In south-west France, far from the entrance of a cave, researchers found circles made of broken pieces of stalagmite. They are about 176,000 years old and are attributed to Neanderthals. Nobody knows what they were for."
+      },
+      "hominin:plainOpen": {
+        "fr": "Un usage rituel est possible, mais rien ne le montre directement.",
+        "en": "A ritual use is possible, but nothing shows it directly."
       }
     },
     {
@@ -822,6 +882,18 @@
           "latitude": 45.05,
           "longitude": 1.07
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les peintures de la grotte de Lascaux",
+        "en": "The paintings of Lascaux cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Dordogne, des humains ont couvert de peintures les parois d’une grotte. Des restes de rennes retrouvés sur place ont entre 21 000 et 21 500 ans. On suppose que les peintures datent de la même époque, mais elles n’ont pas été datées directement.",
+        "en": "In the Dordogne, France, people covered the walls of a cave with paintings. Reindeer remains found there are 21,000 to 21,500 years old. The paintings are assumed to date from the same time, but they have not been dated directly."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de leur âge et du groupe humain qui les a peintes.",
+        "en": "Their age, and which group of people painted them, are still discussed."
       }
     },
     {

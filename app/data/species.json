@@ -134,7 +134,15 @@
           "identifier": "10.1016/j.jhevol.2024.103557",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Toumaï est connu par un crâne et quelques os trouvés au Tchad. Il vivait il y a environ 7 millions d’années. C’est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Toumaï is known from a skull and a few bones found in Chad. It lived about 7 million years ago. It may be the oldest known member of our family."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -2007,7 +2015,15 @@
           "identifier": "10.1038/s41598-026-69193-z",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Néandertaliens ont vécu en Europe et en Asie de l’Ouest. Leur ADN montre qu’ils étaient nos plus proches cousins et qu’ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes en portent encore une petite part aujourd’hui, surtout hors d’Afrique.",
+        "en": "Neanderthals lived in Europe and western Asia. Their DNA shows that they were our closest cousins and that they had children with our ancestors. Many people still carry a small part of it today, mostly outside Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
+        "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      }
     },
     {
       "@type": "Species",
@@ -2551,7 +2567,15 @@
           "identifier": "10.1006/jhev.2000.0403",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Tout indique qu’ils avaient la peau très foncée.",
+        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. Everything indicates that they had very dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent.",
+        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent."
+      }
     },
     {
       "@type": "Species",

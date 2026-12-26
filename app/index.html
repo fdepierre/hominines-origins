@@ -1576,6 +1576,50 @@ html[data-map-ready="1"] #map {
   #timeline { padding: var(--space-2) var(--space-3); }
 }
 
+/* ===== PLAIN TEXT FIRST, EVIDENCE ON REQUEST ===== */
+#band-tooltip.is-pinned { pointer-events: auto; max-width: 400px; font-size: 15px; }
+#band-tooltip.is-pinned .tip-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
+.plain-text { display: block; }
+.plain-agree { display: block; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--color-border); }
+.plain-hint { display: block; margin-top: 8px; font-weight: 700; color: var(--color-primary); }
+.evidence-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; min-height: 44px; margin-top: 12px; padding: 8px 12px;
+  border: 2px solid var(--color-primary); border-radius: 0;
+  background: transparent; color: var(--color-primary);
+  font: inherit; font-weight: 700; text-align: start; cursor: pointer;
+}
+.evidence-toggle::after { content: '+'; font-size: 1.4em; line-height: 1; }
+.evidence-toggle[aria-expanded="true"]::after { content: '\2212'; }
+.evidence-toggle:hover, .evidence-toggle[aria-expanded="true"] { background: var(--color-primary); color: var(--color-surface); }
+.evidence-toggle:focus-visible, .tip-close:focus-visible { outline: 3px solid var(--color-text); outline-offset: 2px; }
+.evidence-body { padding-top: 10px; }
+.evidence-body[hidden] { display: none; }
+.evidence-body h4 { margin: 12px 0 2px; font-size: 1em; font-weight: 700; }
+.evidence-body h4:first-child { margin-top: 0; }
+.evidence-body p { margin: 0; }
+.evidence-body ul { margin: 0; padding: 0; list-style: none; }
+.evidence-body li { margin: 4px 0; overflow-wrap: anywhere; }
+.evidence-body a { color: var(--color-primary); text-decoration: underline; }
+.tip-close {
+  float: right; width: 44px; height: 44px; margin: -10px -12px 0 4px;
+  border: 0; background: none; color: var(--color-text); font-size: 26px; line-height: 1; cursor: pointer;
+}
+.plain-section { padding: var(--space-4) var(--space-6) 0; font-size: 16px; line-height: 1.5; }
+.plain-status { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
+.plain-status th, .plain-status td { padding: 6px 0; border-top: 1px solid var(--color-border); text-align: start; vertical-align: top; }
+.plain-status th { font-weight: 400; padding-inline-end: 12px; }
+.plain-status td { font-weight: 700; }
+.side-panel-header--plain .side-panel-header-text { display: flex; flex-direction: column; }
+.side-panel-header--plain .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.side-panel-header--plain .species-name { font-size: 1rem; margin: 4px 0; }
+.side-panel-header--plain .period-label { order: 2; margin: 0; }
+.evidence-section { padding: 0 var(--space-6) var(--space-3); font-size: 14px; line-height: 1.45; }
+@media (max-width: 768px) {
+  #band-tooltip.is-pinned { max-height: none; overflow: visible; font-size: 15px; line-height: 1.45; }
+}
+
 /* ===== LEGEND ===== */
 .map-legend {
   display: none;
@@ -4813,6 +4857,10 @@ function mapLibreEventPopupHtml(ev) {
   var debate = dl ? certaintyDebateLevelLabel(dl, uiT) : '';
   var evid = et ? certaintyEvidShortLabel(et, uiT) : '';
   var meta = [debate, evid].filter(Boolean).join(' · ');
+  if (ev && ev.plainText) {
+    return '<div class="map-event-popup">' + eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
+      '<span class="plain-hint">' + bandTipEscapeHtml(uiT('plainClickHint', 'Click to see the evidence')) + '</span></div>';
+  }
   var desc = mapPopupShortText(ev && ev.desc, 90);
   return (
     '<div class="map-event-popup">' +
@@ -4887,6 +4935,11 @@ function ensureMapLibreEventMarker(ev) {
   });
   el.addEventListener('click', function (e) {
     e.stopPropagation();
+    if (ev.plainText) {
+      if (mapLibreEventPopup) mapLibreEventPopup.remove();
+      activateEventFromBand(ev, document.querySelector('#events-band-track .event-marker[data-event-id="' + CSS.escape(ev.id) + '"]'));
+      return;
+    }
     stopPlay();
     suppressMobileNarrativeFit(2000);
     setTime(ev.time);
@@ -5838,6 +5891,7 @@ function renderPanel(species) {
   const catLang = currentDataLang();
   const catTranslate = catLang === 'fr' ? 'no' : 'yes';
   const hasTri = !!species['hominin:taxonomyDebateLevel'];
+  const plain = !!species.plainText;
   const bioMorphoRows = [
     [T('heightM', 'Height ♂'), bio.heightM],
     [T('heightF', 'Height ♀'), bio.heightF],
@@ -5853,15 +5907,15 @@ function renderPanel(species) {
     '</tbody></table>';
   const html = `
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
-      <div class="side-panel-header${hasTri ? ' side-panel-header--certainty' : ''}">
+      <div class="side-panel-header${plain ? ' side-panel-header--plain' : hasTri ? ' side-panel-header--certainty' : ''}">
         <div class="side-panel-header-text">
-          <div class="period-label">${formatTimeHtml(species.start)} ${T('periodTo','to')} ${formatTimeHtml(species.end)}</div>
+          <div class="period-label">${plain ? bandTipEscapeHtml(T('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end))) : formatTimeHtml(species.start) + ' ' + T('periodTo','to') + ' ' + formatTimeHtml(species.end)}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
-        ${renderCertaintyTriIcon(species, T)}
+        ${plain ? '' : renderCertaintyTriIcon(species, T)}
       </div>
-      ${renderSpeciesUncertaintyNotes(species, T)}
+      ${plain ? speciesPlainHtml(species, T) : renderSpeciesUncertaintyNotes(species, T)}
       ${renderPanelGroupMembers(species)}
 
       <!-- Human figure + biometrics table (label | value) -->
@@ -5879,17 +5933,17 @@ function renderPanel(species) {
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
             <div class="pig-label">${T('skinLabel','Skin colour')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(pig.skin.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.skin.desc) : pig.skin.desc)}</div>
           </div>
           <div class="pig-card">
             ${getEyeSwatch(pig.eyes)}
             <div class="pig-label">${T('eyesLabel','Eyes')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(pig.eyes.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.eyes.desc) : pig.eyes.desc)}</div>
           </div>
           <div class="pig-card">
             ${getHairSwatch(pig.hair)}
             <div class="pig-label">${T('hairLabel','Hair / fur')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(pig.hair.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.hair.desc) : pig.hair.desc)}</div>
           </div>
         </div>
         <p class="panel-note">
@@ -5898,6 +5952,7 @@ function renderPanel(species) {
       </div>
 
 
+      ${plain ? '<div class="evidence-section">' + evidenceBlockHtml('species-evidence', speciesEvidenceHtml(species, T)) + '</div>' : `
       <!-- Tools -->
       <div class="tools-section">
         <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
@@ -5916,7 +5971,7 @@ function renderPanel(species) {
       <!-- Certainty badge -->
       <div style="padding:var(--space-3) var(--space-6) 0">
         <span class="certainty-badge ${getCertaintyClass(pig.certainty)}">${certLabelHtml(pig.certLabel)}</span>
-      </div>
+      </div>`}
 
       <!-- Footer attribution -->
       <div style="padding:var(--space-4) var(--space-6);text-align:center">
@@ -6143,17 +6198,17 @@ function initTimeline() {
     lane.appendChild(lbl);
 
     function showLaneTip() {
-      if (isMobileViewport()) return;
+      if (isMobileViewport() || isCardPinned()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (!tipEl) return;
-      tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek');
+      tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned');
       tipEl.classList.add('band-tooltip--species');
       tipEl.innerHTML = tipHtml;
       tipEl.style.display = 'block';
       requestAnimationFrame(function () { positionBandTipNearIcon(lane); });
     }
     function hideLaneTip() {
-      if (isMobileViewport()) return;
+      if (isMobileViewport() || isCardPinned()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (tipEl) tipEl.style.display = 'none';
     }
@@ -6171,7 +6226,7 @@ function initTimeline() {
       if (isMobileViewport()) {
         const tipEl = document.getElementById('band-tooltip');
         if (tipEl) {
-          tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek');
+          tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned');
           tipEl.classList.add('band-tooltip--species');
           tipEl.innerHTML = model.kind === 'group' ? groupLaneTooltipHtml(model) : speciesLaneTooltipHtml(sp);
           tipEl.style.display = 'block';
@@ -6618,15 +6673,15 @@ function buildSkinBand() {
     el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
 
     el.addEventListener('mouseenter', function () {
-      if (isMobileViewport() || !tip) return;
-      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek');
+      if (isMobileViewport() || !tip || isCardPinned()) return;
+      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned');
       tip.classList.add('band-tooltip--skin');
       tip.innerHTML = skinBandTooltipHtml(seg);
       tip.style.display = 'block';
       requestAnimationFrame(function () { positionBandTipNearIcon(el); });
     });
     el.addEventListener('mouseleave', function () {
-      if (isMobileViewport() || !tip) return;
+      if (isMobileViewport() || !tip || isCardPinned()) return;
       tip.style.display = 'none';
     });
     el.addEventListener('click', function (e) {
@@ -6637,7 +6692,7 @@ function buildSkinBand() {
         closeMobileBandTooltip();
         return;
       }
-      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek');
+      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned');
       tip.classList.add('band-tooltip--skin');
       tip.innerHTML = skinBandTooltipHtml(seg);
       tip.style.display = 'block';
@@ -6845,7 +6900,7 @@ function closeMobileBandTooltip() {
   const tip = document.getElementById('band-tooltip');
   if (tip) {
     tip.style.display = 'none';
-    tip.classList.remove('band-tooltip--skin', 'band-tooltip--species', 'band-tooltip--peek');
+    tip.classList.remove('band-tooltip--skin', 'band-tooltip--species', 'band-tooltip--peek', 'is-pinned');
   }
   _bandTipPinKey = null;
 }
@@ -6987,6 +7042,7 @@ function installBandTooltipGlobalCloserIfNeeded() {
       return;
     }
     if (_eventsPeek.pinnedTipId) {
+      tip.classList.remove('is-pinned');
       tip.style.display = 'none';
       _eventsPeek.ownsTip = false;
       _eventsPeek.pinnedTipId = null;
@@ -6994,8 +7050,145 @@ function installBandTooltipGlobalCloserIfNeeded() {
   }, false);
 }
 
+/* ---- Plain text first, evidence on request -------------------------------
+   Level 1 (plain) is for any reader; level 2 (evidence) keeps the full scientific note.
+   The choice is remembered while the page is open, for milestones and species alike. */
+let _evidenceOpen = false;
+
+/** Date in full words: "315,000 years ago", never "315 ka". */
+function plainYears(t) {
+  const lang = currentDataLang() === 'fr' ? 'fr-FR' : 'en-GB';
+  const y = Math.abs(t);
+  return y >= 1e6
+    ? uiT('plainMillionYears', '{n} million years').replace('{n}', (Math.round(y / 1e5) / 10).toLocaleString(lang))
+    : uiT('plainYears', '{n} years').replace('{n}', y.toLocaleString(lang));
+}
+function plainDate(t) {
+  return uiT('plainAbout', 'About {t} ago').replace('{t}', plainYears(t));
+}
+
+/** Clickable DOI links from "Author, Journal (year) 10.xxxx/yyy; ..." */
+function sourceLinksHtml(list) {
+  return '<ul>' + list.map(function (src) {
+    const m = /\b10\.\d{4,9}\/\S+/.exec(src);
+    const name = bandTipEscapeHtml(m ? src.replace(m[0], '').trim() : src);
+    return '<li>' + name + (m ? ' <a href="https://doi.org/' + bandTipEscapeHtml(m[0]) + '" target="_blank" rel="noopener noreferrer" translate="no">' + bandTipEscapeHtml(m[0]) + '</a>' : '') + '</li>';
+  }).join('') + '</ul>';
+}
+
+function capitalise(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+/** Button + folded block shared by the milestone card and the species panel. */
+function evidenceBlockHtml(id, inner) {
+  return '<button type="button" class="evidence-toggle" aria-expanded="' + _evidenceOpen + '" aria-controls="' + id + '">' +
+    bandTipEscapeHtml(uiT('evidenceTitle', 'The scientific evidence')) + '</button>' +
+    '<div class="evidence-body" id="' + id + '"' + (_evidenceOpen ? '' : ' hidden') + '>' + inner + '</div>';
+}
+
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest && e.target.closest('.evidence-toggle');
+  if (btn) {
+    _evidenceOpen = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(_evidenceOpen));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !_evidenceOpen;
+    if (btn.closest('#band-tooltip')) fitPinnedTip();
+    return;
+  }
+  if (e.target.closest && e.target.closest('.tip-close')) closePinnedTip();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closePinnedTip();
+});
+
+/** True while a clicked milestone card is open: hovering the bands must not replace it. */
+function isCardPinned() {
+  const tip = document.getElementById('band-tooltip');
+  return !!tip && tip.classList.contains('is-pinned') && tip.style.display === 'block';
+}
+
+/** Gene names and allele jargon belong to the evidence, where the full text is kept. */
+function plainPigment(desc) {
+  return String(desc || '').replace(/\s*\((?=[^)]*(MC1R|OCA2|all[eè]les?|fix[eé]))[^)]*\)/gi, '');
+}
+
+/** Close the card opened by a click or a tap. */
+function closePinnedTip() {
+  const tip = document.getElementById('band-tooltip');
+  if (!tip || !tip.classList.contains('is-pinned')) return;
+  _eventsPeek.pinnedTipId = null;
+  _eventsPeek.ownsTip = false;
+  _eventsPeek.tipEvId = null;
+  closeMobileBandTooltip();
+}
+
+/** Keep the bottom edge of the card in place while the evidence unfolds, and scroll inside if needed. */
+function fitPinnedTip() {
+  const tip = document.getElementById('band-tooltip');
+  const box = tip && tip.querySelector('.tip-scroll');
+  if (!box || !tip.classList.contains('is-pinned')) return;
+  const bottom = tip._pinBottom || tip.getBoundingClientRect().bottom;
+  tip._pinBottom = bottom;
+  const frame = tip.offsetHeight - box.offsetHeight;
+  box.style.maxHeight = Math.max(160, bottom - 8 - frame) + 'px';
+  tip.style.top = Math.max(8, bottom - tip.offsetHeight) + 'px';
+}
+
+/** Level 1 of a milestone: what was found, why it matters, do specialists agree. */
+function eventPlainHtml(ev) {
+  const dl = ev['hominin:debateLevel'];
+  return '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(ev.plainTitle) + '</strong>' +
+    '<span class="plain-date">' + bandTipEscapeHtml(plainDate(ev.time)) + '</span>' +
+    '<span class="plain-text">' + bandTipEscapeHtml(ev.plainText) + '</span>' +
+    '<span class="plain-agree"><strong>' + bandTipEscapeHtml(uiT('plainAgree_' + dl, '')) + '</strong> ' +
+    bandTipEscapeHtml(ev.plainOpen) + '</span>';
+}
+
+/** Level 2 of a milestone: the current scientific note, unchanged, with clickable sources. */
+function eventEvidenceHtml(ev) {
+  const h = function (k, fb) { return '<h4>' + bandTipEscapeHtml(uiT(k, fb)) + '</h4>'; };
+  const dl = ev['hominin:debateLevel'], et = ev['hominin:evidenceType'];
+  return h('evidenceNote', 'Scientific note') + '<p><strong>' + bandTipEscapeHtml(ev.label) + '.</strong> ' + bandTipEscapeHtml(ev.desc) + '</p>' +
+    h('evidenceDebate', 'Level of debate') + '<p>' + bandTipEscapeHtml(capitalise(certaintyDebateLevelLabel(dl, uiT)) + '. ' + uiT('uncertaintyDebate_' + dl, '')) + '</p>' +
+    h('evidenceType', 'Type of evidence') + '<p>' + bandTipEscapeHtml(capitalise(certaintyEvidShortLabel(et, uiT)) + '. ' + uiT('uncertaintyEvid_' + et, '')) + '</p>' +
+    (ev.source ? h('evidenceSources', 'Published articles') + sourceLinksHtml(ev.source.split(/;\s*/)) : '');
+}
+
+/** Level 1 of a species: plain summary, then one status line per topic. */
+function speciesPlainHtml(species, T) {
+  const rows = [['taxonomy', 'plainTopicTaxonomy', 'Its place in our family'], ['behavior', 'plainTopicBehavior', 'How it lived'], ['pigmentation', 'plainTopicPigmentation', 'Skin, eyes and hair']];
+  return '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p>' +
+    '<p class="plain-agree"><strong>' + bandTipEscapeHtml(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + bandTipEscapeHtml(species.plainOpen) + '</p>' +
+    '<table class="plain-status"><tbody>' + rows.map(function (r) {
+      const dl = species['hominin:' + r[0] + 'DebateLevel'];
+      return '<tr><th scope="row">' + bandTipEscapeHtml(T(r[1], r[2])) + '</th><td><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' +
+        bandTipEscapeHtml(T('plainStatus_' + dl, '')) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+}
+
+/** Level 2 of a species: certainty by topic, technologies, debate, every reference. */
+function speciesEvidenceHtml(species, T) {
+  const h = function (t) { return '<h4>' + bandTipEscapeHtml(t) + '</h4>'; };
+  const topic = function (k, label) {
+    const status = [certaintyDebateLevelLabel(species['hominin:' + k + 'DebateLevel'], T), certaintyEvidShortLabel(species['hominin:' + k + 'EvidenceType'], T)].filter(Boolean).join(' · ');
+    return h(label) + '<p>' + bandTipEscapeHtml(capitalise(status)) + '</p>';
+  };
+  return topic('taxonomy', T('certaintyDomainTax', 'Taxonomy')) +
+    topic('behavior', T('certaintyDomainBehavior', 'Behaviour')) +
+    topic('pigmentation', T('certaintyDomainPig', 'Pigmentation')) + '<p>' + certLabelHtml(species.pigmentation.certLabel) + '</p><p>' + bandTipEscapeHtml([species.pigmentation.skin.desc, species.pigmentation.eyes.desc, species.pigmentation.hair.desc].join(' · ')) + '</p>' +
+    renderSpeciesUncertaintyNotes(species, T) +
+    h(T('toolsTitle', 'Technologies & behaviours')) + '<ul>' + species.tools.map(function (t) { return '<li>' + bandTipEscapeHtml(t) + '</li>'; }).join('') + '</ul>' +
+    (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + bandTipEscapeHtml(species.debate) + '</div></div>' : '') +
+    h(T('evidenceSources', 'Published articles')) + sourceLinksHtml((species['hominin:references'] || []).map(function (r) { return r.name; }));
+}
+
 /** HTML for an events-band tooltip (same fields as the map popup). */
-function eventTooltipHtml(ev) {
+function eventTooltipHtml(ev, pinned) {
+  if (ev.plainText) {
+    if (!pinned) return eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
+      '<span class="plain-hint">' + bandTipEscapeHtml(uiT('plainClickHint', 'Click to see the evidence')) + '</span>';
+    return '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' + eventCardPictogramHtml(ev) +
+      eventPlainHtml(ev) + evidenceBlockHtml('event-evidence', eventEvidenceHtml(ev)) + '</div>';
+  }
   const catLabel = getCategoryLabel(ev.category);
   const srcHtml  = ev.source
     ? '<span class="tip-meta">' + bandTipEscapeHtml(ev.source) + '</span>'
@@ -7029,11 +7222,29 @@ function showEventTooltipPinned(ev, markerEl) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !ev) return;
   tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
-  tip.innerHTML = eventTooltipHtml(ev);
+  tip.innerHTML = eventTooltipHtml(ev, true);
+  tip.classList.toggle('is-pinned', !!ev.plainText);
+  tip._pinBottom = 0;
   tip.style.display = 'block';
   const place = function () {
+    if (!tip.classList.contains('is-pinned')) { positionBandTipNearIcon(eventPeekItemById(ev.id) || markerEl); return; }
+    const box = tip.querySelector('.tip-scroll');
+    if (isMobileViewport()) { // phone: docked above the timeline sheet, never over the milestones
+      const roof = document.getElementById('timeline').getBoundingClientRect().top - 6;
+      tip.style.left = '8px';
+      tip.style.right = '8px';
+      tip.style.bottom = 'auto';
+      tip._pinBottom = roof;
+      fitPinnedTip();
+      return;
+    }
+    const peek = document.getElementById('events-peek');
     const anchor = eventPeekItemById(ev.id) || markerEl;
+    const top = (peek && peek.classList.contains('is-open') ? peek : anchor).getBoundingClientRect().top;
+    box.style.maxHeight = Math.max(160, top - 40) + 'px';
     positionBandTipNearIcon(anchor);
+    tip._pinBottom = 0;
+    fitPinnedTip();
   };
   requestAnimationFrame(function () {
     requestAnimationFrame(place);
@@ -7165,6 +7376,8 @@ function hideEventsPeek() {
   _eventsPeek.frozen = null;
   _eventsPeek.lastPinnedId = null;
   _eventsPeek.touch = false;
+  const pinnedCard = document.querySelector('#band-tooltip.is-pinned');
+  if (pinnedCard && pinnedCard.style.display === 'block') { ensureBandTipCaret(pinnedCard); pinnedCard.classList.remove('band-tooltip--peek'); return; }
   if (_eventsPeek.ownsTip) {
     const tip = document.getElementById('band-tooltip');
     if (tip && !tip.classList.contains('band-tooltip--skin') && !tip.classList.contains('band-tooltip--species')) {
@@ -7247,6 +7460,7 @@ function eventsPeekInnerHtml(ev) {
 function showEventsPeekTooltip(ev, cx, cy) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || isMobileViewport()) return;
+  if (tip.classList.contains('is-pinned') && tip.style.display === 'block') return;
   tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
   tip.innerHTML = eventTooltipHtml(ev);
   tip.style.display = 'block';
@@ -7264,6 +7478,7 @@ function showEventsPeekTooltip(ev, cx, cy) {
 function syncEventsPeekTargetTooltip(ev) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || isMobileViewport() || !ev) return;
+  if (tip.classList.contains('is-pinned') && tip.style.display === 'block') return;
   if (_eventsPeek.pinnedTipId && _eventsPeek.pinnedTipId !== ev.id) return;
   if (_eventsPeek.tipEvId !== ev.id) {
     tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
@@ -8563,7 +8778,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2024.103557",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Toumaï est connu par un crâne et quelques os trouvés au Tchad. Il vivait il y a environ 7 millions d’années. C’est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Toumaï is known from a skull and a few bones found in Chad. It lived about 7 million years ago. It may be the oldest known member of our family."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -10436,7 +10659,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41598-026-69193-z",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Néandertaliens ont vécu en Europe et en Asie de l’Ouest. Leur ADN montre qu’ils étaient nos plus proches cousins et qu’ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes en portent encore une petite part aujourd’hui, surtout hors d’Afrique.",
+        "en": "Neanderthals lived in Europe and western Asia. Their DNA shows that they were our closest cousins and that they had children with our ancestors. Many people still carry a small part of it today, mostly outside Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
+        "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      }
     },
     {
       "@type": "Species",
@@ -10980,7 +11211,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1006/jhev.2000.0403",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Tout indique qu’ils avaient la peau très foncée.",
+        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. Everything indicates that they had very dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent.",
+        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent."
+      }
     },
     {
       "@type": "Species",
@@ -12447,6 +12686,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 3.38,
           "longitude": 35.83
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les plus anciens outils connus ?",
+        "en": "The oldest known tools?"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, on a trouvé des pierres qui semblent avoir été cassées exprès il y a environ 3,3 millions d’années. Si ce sont bien des outils, ils ont environ 700 000 ans de plus que ceux que l’on connaissait avant. On ne sait pas qui les a fabriqués.",
+        "en": "In Kenya, researchers found stones that seem to have been broken on purpose about 3.3 million years ago. If they really are tools, they are about 700,000 years older than those known before. We do not know who made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore pour savoir si ces pierres ont vraiment été taillées volontairement.",
+        "en": "Whether these stones were really shaped on purpose is still discussed."
       }
     },
     {
@@ -12742,6 +12993,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 52.28,
           "longitude": 0.9
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Allumer un feu soi-même",
+        "en": "Making fire on purpose"
+      },
+      "hominin:plainText": {
+        "fr": "En Angleterre, on a trouvé de la terre chauffée, des outils de silex éclatés par la chaleur et deux morceaux de pyrite, un minéral qui sert à faire des étincelles. Ces traces ont environ 400 000 ans. Pour les chercheurs, ce feu a été allumé volontairement, et pas seulement récupéré dans la nature.",
+        "en": "In England, researchers found heated earth, flint tools cracked by heat and two pieces of pyrite, a mineral used to strike sparks. These traces are about 400,000 years old. For the researchers, this fire was lit on purpose, not just collected from nature."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas qui l’a allumé : aucun reste humain identifiable n’a été trouvé sur place.",
+        "en": "We do not know who lit it: no identifiable human remains were found at the site."
       }
     },
     {
@@ -12770,6 +13033,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 31.85,
           "longitude": -8.87
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "De très anciens Homo sapiens au Maroc",
+        "en": "Very early Homo sapiens in Morocco"
+      },
+      "hominin:plainText": {
+        "fr": "Au Maroc, on a trouvé les restes d’au moins cinq personnes qui vivaient il y a environ 315 000 ans. Leur visage ressemblait beaucoup au nôtre, mais leur crâne était plus allongé. Pour les chercheurs, cela indique que toute l’Afrique a joué un rôle dans la naissance de notre espèce, et pas une seule région.",
+        "en": "In Morocco, researchers found the remains of at least five people who lived about 315,000 years ago. Their faces looked much like ours, but their skulls were longer. For the researchers, this indicates that the whole of Africa played a part in the birth of our species, not just one region."
+      },
+      "hominin:plainOpen": {
+        "fr": "Le rôle exact de chaque région d’Afrique reste discuté.",
+        "en": "The exact role of each region of Africa is still discussed."
       }
     },
     {
@@ -12803,6 +13078,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -26.02,
           "longitude": 27.71
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Homo naledi enterrait-il ses morts ?",
+        "en": "Did Homo naledi bury its dead?"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, de nombreux ossements d’Homo naledi ont été découverts au fond d’une grotte. Une équipe pense que les corps y ont été enterrés volontairement. Ce serait un geste étonnant pour une espèce au cerveau bien plus petit que le nôtre.",
+        "en": "In South Africa, many bones of Homo naledi were found deep inside a cave. One team thinks the bodies were buried there on purpose. That would be surprising for a species with a much smaller brain than ours."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres chercheurs jugent les preuves insuffisantes : les corps ont pu arriver là naturellement.",
+        "en": "Other researchers find the evidence insufficient: the bodies may have ended up there naturally."
       }
     },
     {
@@ -12859,6 +13146,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 44.17,
           "longitude": 1.66
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "D’étranges cercles au fond d’une grotte",
+        "en": "Strange circles deep inside a cave"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Sud-Ouest de la France, loin de l’entrée d’une grotte, on a trouvé des cercles faits de morceaux de stalagmites cassées. Ils ont environ 176 000 ans et sont attribués à des Néandertaliens. Personne ne sait à quoi ils servaient.",
+        "en": "In south-west France, far from the entrance of a cave, researchers found circles made of broken pieces of stalagmite. They are about 176,000 years old and are attributed to Neanderthals. Nobody knows what they were for."
+      },
+      "hominin:plainOpen": {
+        "fr": "Un usage rituel est possible, mais rien ne le montre directement.",
+        "en": "A ritual use is possible, but nothing shows it directly."
       }
     },
     {
@@ -13200,6 +13499,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 45.05,
           "longitude": 1.07
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les peintures de la grotte de Lascaux",
+        "en": "The paintings of Lascaux cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Dordogne, des humains ont couvert de peintures les parois d’une grotte. Des restes de rennes retrouvés sur place ont entre 21 000 et 21 500 ans. On suppose que les peintures datent de la même époque, mais elles n’ont pas été datées directement.",
+        "en": "In the Dordogne, France, people covered the walls of a cave with paintings. Reindeer remains found there are 21,000 to 21,500 years old. The paintings are assumed to date from the same time, but they have not been dated directly."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de leur âge et du groupe humain qui les a peintes.",
+        "en": "Their age, and which group of people painted them, are still discussed."
       }
     },
     {
@@ -13276,7 +13587,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'd9dfdaa4876a';
+const DATA_VERSION = '7f988f593a3a';
 async function loadData() {
   let sj, ej;
   try {
@@ -13393,6 +13704,8 @@ function adaptSpecies(item) {
     id:     item['@id'],
     name:   item['taxon:scientificName'],
     common: pickLang(item.name),
+    plainText: pickLang(item['hominin:plainText']),
+    plainOpen: pickLang(item['hominin:plainOpen']),
     start:  item['hominin:periodStart'],
     end:    item['hominin:periodEnd'],
     color:  item['hominin:color'],
@@ -13459,6 +13772,9 @@ function adaptEvent(item) {
     lat:      geo.latitude  || 0,
     lng:      geo.longitude || 0,
     source:   item['hominin:dateReference'] || '',
+    plainTitle: pickLang(item['hominin:plainTitle']),
+    plainText:  pickLang(item['hominin:plainText']),
+    plainOpen:  pickLang(item['hominin:plainOpen']),
   };
   EVENT_CERTAINTY_KEYS.forEach((k) => {
     if (item[k] !== undefined && item[k] !== null) ev[k] = item[k];
@@ -15045,6 +15361,30 @@ const TRANSLATIONS = {
         certaintyEyes: 'Eyes',
         certaintyHair: 'Hair / coat',
         certaintySites: 'Sites',
+        plainMillionYears: '{n} million years',
+        plainYears: '{n} years',
+        plainAbout: 'About {t} ago',
+        plainFromTo: 'From {a} to {b} ago',
+        plainAgree_STRONG_CONSENSUS: 'Specialists largely agree.',
+        plainAgree_MODERATE_CONSENSUS: 'Specialists agree on the main point.',
+        plainAgree_ACTIVE_DEBATE: 'Specialists do not agree.',
+        plainAgree_SPECULATIVE_HYPOTHESIS: 'This is a fragile idea.',
+        plainAgree_UNASSESSED: 'Not assessed yet.',
+        plainStatus_STRONG_CONSENSUS: 'widely accepted',
+        plainStatus_MODERATE_CONSENSUS: 'accepted overall, details discussed',
+        plainStatus_ACTIVE_DEBATE: 'debated',
+        plainStatus_SPECULATIVE_HYPOTHESIS: 'fragile idea',
+        plainTopicTaxonomy: 'Its place in our family',
+        plainTopicBehavior: 'Its way of life',
+        plainTopicPigmentation: 'Skin, eyes and hair',
+        plainOpenTitle: 'What is still unsettled.',
+        plainClickHint: 'Click to see the evidence',
+        plainClose: 'Close',
+        evidenceTitle: 'The scientific evidence',
+        evidenceNote: 'Scientific note',
+        evidenceDebate: 'Level of debate',
+        evidenceType: 'Type of evidence',
+        evidenceSources: 'Published articles',
         certaintyCited: 'Cited',
         certaintyTraces: 'Material traces',
         certaintyEvidShort_DIRECT_DATA: 'direct data',
@@ -15205,6 +15545,30 @@ const TRANSLATIONS = {
         certaintyEyes: 'Yeux',
         certaintyHair: 'Cheveux / pelage',
         certaintySites: 'Sites',
+        plainMillionYears: '{n} millions d’années',
+        plainYears: '{n} ans',
+        plainAbout: 'Il y a environ {t}',
+        plainFromTo: 'Il y a {a} à {b}',
+        plainAgree_STRONG_CONSENSUS: 'Les spécialistes sont largement d’accord.',
+        plainAgree_MODERATE_CONSENSUS: 'Les spécialistes sont d’accord sur l’essentiel.',
+        plainAgree_ACTIVE_DEBATE: 'Les spécialistes ne sont pas d’accord.',
+        plainAgree_SPECULATIVE_HYPOTHESIS: 'C’est une idée fragile.',
+        plainAgree_UNASSESSED: 'Pas encore évalué.',
+        plainStatus_STRONG_CONSENSUS: 'largement admis',
+        plainStatus_MODERATE_CONSENSUS: 'admis dans l’ensemble, détails discutés',
+        plainStatus_ACTIVE_DEBATE: 'débattu',
+        plainStatus_SPECULATIVE_HYPOTHESIS: 'idée fragile',
+        plainTopicTaxonomy: 'Sa place dans notre famille',
+        plainTopicBehavior: 'Son mode de vie',
+        plainTopicPigmentation: 'Peau, yeux et cheveux',
+        plainOpenTitle: 'Ce qu’on ne sait pas encore.',
+        plainClickHint: 'Cliquer pour voir les preuves',
+        plainClose: 'Fermer',
+        evidenceTitle: 'Les preuves scientifiques',
+        evidenceNote: 'Note scientifique',
+        evidenceDebate: 'Niveau de débat',
+        evidenceType: 'Type de preuve',
+        evidenceSources: 'Articles publiés',
         certaintyCited: 'Références',
         certaintyTraces: 'Traces matérielles',
         certaintyEvidShort_DIRECT_DATA: 'donnée directe',
