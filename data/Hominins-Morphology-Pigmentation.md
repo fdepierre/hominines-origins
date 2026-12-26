@@ -50,7 +50,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: sahelanthropus -->
 **Phylogeny:** Oldest known pre-human, discovered in 2001 at Toros-Menalla (Djourab Desert, Chad) by the French–Chadian MPFT mission led by Michel Brunet.[^T1]
 
-**Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm; estimated weight ~35 kg (inferred from femur TM 266-01-063).
+**Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm, sexes not separated; estimated weight ~35 kg (inferred from femur TM 266-01-063).
 
 **Morphology:** short, flat face (rare for this antiquity), very pronounced brow ridges, canines reduced compared to contemporary great apes. The centred foramen magnum suggests habitual bipedalism, but the position of the later-discovered femur remains contested and is the subject of competing peer-reviewed analyses (2025–2026).[^T1][^T2][^T2b][^T2c]
 
@@ -328,7 +328,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ## Consolidated summary table
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
-| sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~115 / n/a | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
+| sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~110–120, sexes not separated | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
 | ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | Not documented / ~120 | Not documented / ~50 (~32 in a 2016 study) | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | afarensis | *A. afarensis* | 4.1–2.7 Ma | 150 / 105 | 42 / 29 | 385–550 | Fur + lightly pigmented skin | Brown | Fur | ⚠️ |
 | stw573 | *Australopithecus* sp., StW 573 ("Little Foot") | 3.83–3.51 Ma | Not documented | Not documented | ≥ 408 (minimum; endocast crushed) | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxonomy and chronology both disputed |

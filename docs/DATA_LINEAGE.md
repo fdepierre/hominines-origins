@@ -34,8 +34,8 @@ app/index.html            ← derived embedded mirror
 
 - **`data/`** is the editorial source of truth: English scientific reference
   documents with DOI links, evidence types, and debate notes. `scripts/check_md_json.py`
-  opens these files only to verify that catalogue identifiers, DOIs, and
-  `DebateLevel` / `EvidenceType` tokens match `app/data/*.json`. It does not
+  opens these files only to verify that catalogue identifiers, DOIs,
+  `DebateLevel` / `EvidenceType` tokens, dates and measurements match `app/data/*.json`. It does not
   generate JSON. Keeping prose aligned with JSON remains a human process.
 - **`app/data/`** is the executable source of truth: what the running app and the
   non-regression tests actually consume. Counts and field values here win over
@@ -102,7 +102,10 @@ cannot truncate data when an ordinary banner comment is inserted.
    paired Markdown DOIs, event `debateLevel` / `evidenceType` to match the
    Markdown tokens, and species taxonomy / behaviour / pigmentation debate and
    evidence tokens to match the morphology catalogue map. `UNASSESSED` on an
-   event is explicit “not yet synthesised”, not consensus.
+   event is explicit “not yet synthesised”, not consensus. It also compares each
+   event date with the Markdown Date cell, and each species period, heights,
+   weight and brain volume with the consolidated summary table, in both
+   languages. Text in parentheses is not compared.
 
 ---
 

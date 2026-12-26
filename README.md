@@ -194,7 +194,7 @@ Four data-integrity gates run in CI before the browser suites:
 
 ```bash
 python scripts/sync_embedded.py --check   # JSON ↔ embedded mirrors agree
-python scripts/check_md_json.py           # Markdown ids, DOIs, debate/evidence tokens
+python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements
 python scripts/sync_docs.py --check       # editorial Markdown copies in app/docs/
 python scripts/check_dois.py              # every cited DOI resolves and matches its text
 ```
