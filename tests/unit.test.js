@@ -591,6 +591,31 @@ async function runUnitTests() {
     assert(ok.asian, 'Expected #lane-grp-asian-clade in simple timeline mode');
   });
 
+  await test('Simple mode groups early hominins and keeps each member and its debate reachable', async () => {
+    const r = await page.evaluate(() => {
+      setTimelineViewMode('simple');
+      const ids = ['sahelanthropus', 'ardipithecus', 'afarensis', 'stw573', 'australopithecus-ledi-geraru'];
+      const members = ids.map((id) => speciesRecordByCatalogueId(id));
+      const model = buildTimelineLaneModels().find((m) => m.id === 'grp-early-hominins');
+      document.getElementById('lane-grp-early-hominins').click();
+      const opened = ids.filter((id) => {
+        document.querySelector('.panel-group-member[data-species-id="' + id + '"]').click();
+        const debate = document.querySelector('#panel-content .debate-item');
+        return selectedSpecies.id === id && debate && debate.textContent.trim().length > 0;
+      });
+      return {
+        opened, n: ids.length,
+        span: model.start === Math.min(...members.map((m) => m.start)) && model.end === Math.max(...members.map((m) => m.end)),
+        habilis: !!document.getElementById('lane-habilis'),
+        captions: members.every((m) => figureMapCaption(m).label === m.name),
+      };
+    });
+    assert(r.opened.length === r.n, `Every member opens with its debate (${r.opened.join(', ')})`);
+    assert(r.span, 'The bar spans exactly the catalogue dates of its members');
+    assert(r.habilis, 'H. habilis keeps its own lane');
+    assert(r.captions, 'Map captions keep each species name');
+  });
+
   await test('2026 catalogue taxa have timeline lane elements', async () => {
     await page.evaluate(() => {
       if (typeof setTimelineViewMode === 'function') setTimelineViewMode('detailed');
