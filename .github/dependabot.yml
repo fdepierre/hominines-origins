@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # maplibre-gl and prismjs are listed in package.json only so that they are
+  # watched here. The app loads them from a CDN: when Dependabot bumps one, the
+  # unit tests fail until the version and SRI hashes in app/index.html follow.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    ignore:
+      # MapLibre 6 ships ES modules only: the app has to be adapted first
+      - dependency-name: maplibre-gl
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

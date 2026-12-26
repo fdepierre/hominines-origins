@@ -5,7 +5,7 @@
 [![Live app](https://img.shields.io/badge/Live%20app-open%20now-orange)](https://ho.lookingforanswers.eu/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-green)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-blue)](https://creativecommons.org/licenses/by/4.0/)
-[![Tests](https://img.shields.io/badge/Tests-passing-brightgreen)](#tests)
+[![Tests](https://github.com/fdepierre/hominines-origins/actions/workflows/test.yml/badge.svg?branch=main&event=push)](https://github.com/fdepierre/hominines-origins/actions/workflows/test.yml)
 [![Fork this](https://img.shields.io/badge/Fork%20this-please-blueviolet)](https://github.com/fdepierre/hominines-origins/fork)
 
 ---
@@ -28,7 +28,7 @@ Hominines Origins is an interactive web application that visualises the full sto
 - **How they moved** — directional migration arrows, animated in real time
 - **What they invented** — fire, tools, symbolic art, intentional burial, agriculture
 
-The application runs entirely in the browser. No server, no database, no login. Download the file and it works offline.
+The application runs entirely in the browser. No server, no database, no login. Download the file and the timeline, species panel and milestones work offline; the map needs a connection, and a message takes its place without one.
 
 ---
 
@@ -81,7 +81,7 @@ When new research is published:
 5. Verify correspondence and the citation you added: `python scripts/check_md_json.py` then `python scripts/check_dois.py`
 6. Run `node tests/run-all.js` to verify nothing is broken
 
-Many JSON-LD narrative fields carry both `en` and `fr`. The **page chrome is English** (`<html lang="en" translate="yes">`) so the browser’s **Translate this page** can localise menus. A burger **Catalogue language** control (`ho_catalogue_lang`, or `?lang=fr` / `?lang=en`) switches only the scientific JSON strings. A French browser selects that French catalogue automatically. Bundled French catalogue text is marked `translate="no"` so a page translator does not rewrite the curated debates. Continent labels are English and translatable; country names use the browser’s `Intl.DisplayNames`.
+Many JSON-LD narrative fields carry both `en` and `fr`, and the **interface is bundled in English and French** too. One burger **Language** control switches both together. A French browser starts in French, any other in English; `?lang=fr` or `?lang=en` in the address sets the starting language. The choice applies to the current view and is not stored. In English the page is marked `translate="yes"` so the browser’s **Translate this page** can localise it into any other language; in French it is marked `translate="no"` so a page translator does not rewrite the curated debates. Continent labels follow the selected language; country names use the browser’s `Intl.DisplayNames`.
 
 ---
 
@@ -153,11 +153,11 @@ A single HTML file: [`app/index.html`](app/index.html).
 
 | Dependency | Role |
 |------------|------|
-| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 5.24.2 | Interactive vector world map (lazy-loaded from CDN with SRI; map is blank offline) |
+| [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 5.24.2 | Interactive vector world map (lazy-loaded from CDN with SRI; a message replaces the map if it cannot load) |
 | [Prism](https://prismjs.com/) 1.30.0 | JSON syntax highlighting in the data viewer only (deferred CDN, guarded — unhighlighted JSON if it fails) |
 | Atkinson Hyperlegible Next + Mono | Typography (Google Fonts CDN; system fonts if it fails) |
 
-The menu chrome is **English**. Use the browser’s **Translate this page** for any other UI language. Scientific catalogue strings still ship as `{en,fr}` in JSON; the burger **Catalogue language** control switches them (`localStorage` key `ho_catalogue_lang`, or `?lang=fr` / `?lang=en`). A French browser selects Français automatically. Editorial Markdown is English and is also readable inside the app (Sources drawer), so a page translator can localise it.
+The interface and the scientific catalogue are available in **English and French**, switched together by the burger **Language** control (see [above](#the-relationship-between-the-two)). For any other language, keep English and use the browser’s **Translate this page**. Editorial Markdown is English only and is read on GitHub; the app links to the repository.
 
 ---
 
@@ -186,11 +186,11 @@ library and work on any Python ≥ 3.9.
 | Suite | What it catches |
 |-------|-----------------|
 | Unit | Broken species/events data, exact catalogue counts, embedded-fallback parity, wrong arrow direction, timeline math, skin periods |
-| Visual | Missing UI elements, WCAG contrast, layout; PNG diff against 8 reference tiles (per-OS baselines, `npm run test:update-snapshots` to refresh) |
+| Visual | Missing UI elements, WCAG contrast, layout; PNG diff against 10 reference tiles (per-OS baselines, `npm run test:update-snapshots` to refresh) |
 | A11y | Play/pause, FR/EN i18n, welcome hints (`locale` es/fr/en), touch targets, tablet layout |
 | MapLibre | Map sources and layers, neutral basemap, app-managed labels, walking figures, event markers |
 
-Three data-integrity gates run in CI before the browser suites:
+Four data-integrity gates run in CI before the browser suites:
 
 ```bash
 python scripts/sync_embedded.py --check   # JSON ↔ embedded mirrors agree
@@ -207,7 +207,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 The short version:
 - Researchers: update `data/` English scientific reference documents with new findings and a DOI
-- Translators: improve the `{en,fr}` catalogue strings in `app/data/*.json`, or rely on the browser’s **Translate this page** for the English chrome (see [CONTRIBUTING.md](CONTRIBUTING.md))
+- Translators: improve the `{en,fr}` catalogue strings in `app/data/*.json`, or the bundled French interface strings in `app/index.html`; other languages rely on the browser’s **Translate this page** (see [CONTRIBUTING.md](CONTRIBUTING.md))
 - Developers: fix a bug, improve the UI, open an issue first for big changes
 - Educators: tell us what doesn't work for your classroom
 

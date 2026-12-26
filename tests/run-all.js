@@ -1,6 +1,6 @@
 /**
  * TEST RUNNER — hominines app
- * Runs all three test suites in sequence and prints a summary report.
+ * Runs all four test suites (unit, visual, a11y, MapLibre) in sequence and prints a summary report.
  *
  * Run: node tests/run-all.js
  * CI mode: node tests/run-all.js --ci  (same exit behaviour; --ci kept for CI workflows)

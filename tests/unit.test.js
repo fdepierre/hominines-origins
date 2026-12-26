@@ -7,6 +7,7 @@
  */
 
 'use strict';
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const { launch, loadApp, setTime, assert, assertSoft, getStats, resetStats,
@@ -50,6 +51,25 @@ async function runUnitTests() {
     const count = await page.evaluate(() => SPECIES_DATA?.length);
     assert(expected > 0, `species.json is not empty (got ${expected} items)`);
     assert(count === expected, `SPECIES_DATA.length === ${expected} from species.json (got ${count})`);
+  });
+
+  // The app loads these from a CDN, so package.json is only how Dependabot sees
+  // them. This keeps the two in step: a bump on one side alone fails here.
+  await test('CDN library versions and MapLibre SRI hashes match package.json', async () => {
+    const root = path.resolve(__dirname, '..');
+    const html = fs.readFileSync(path.join(root, 'app', 'index.html'), 'utf8');
+    const declared = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).devDependencies;
+    for (const lib of ['maplibre-gl', 'prismjs']) {
+      const used = [...new Set([...html.matchAll(new RegExp(`/${lib}@([^/]+)/`, 'g'))].map((m) => m[1]))];
+      assert(used.length === 1 && used[0] === declared[lib],
+        `${lib}: app/index.html loads ${used.join(', ') || 'none'}, package.json declares ${declared[lib]}`);
+    }
+    const cdn = await page.evaluate(() => MAPLIBRE_CDN);
+    for (const [file, integrity] of [['maplibre-gl.js', cdn.jsIntegrity], ['maplibre-gl.css', cdn.cssIntegrity]]) {
+      const bytes = fs.readFileSync(path.join(root, 'node_modules', 'maplibre-gl', 'dist', file));
+      const expected = `sha384-${crypto.createHash('sha384').update(bytes).digest('base64')}`;
+      assert(integrity === expected, `${file}: SRI hash in app/index.html matches the npm package (${expected})`);
+    }
   });
 
   await test('Stable data-testid hooks exist for automation', async () => {

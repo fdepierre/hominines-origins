@@ -1,14 +1,14 @@
 # Scientific References
 
 A curated list of key publications underpinning the data in this project.
-All claims in `data/` (English scientific reference documents) should link back to one or more of these.
+Every DOI cited in the reference documents in `data/` should also be listed here.
 
 Every DOI on this page resolves on Crossref and matches the author and title
 stated beside it. Run `python scripts/check_dois.py` to re-verify the whole
 repository; it fails when a DOI is dead or points at a different paper.
 
-Last updated: 29 August 2026 — aligned with the review dates of the two
-reference documents in [`data/`](../data/README.md).
+Last updated: 26 December 2026 — includes every DOI cited in the two reference
+documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 
 ---
 
@@ -24,6 +24,7 @@ reference documents in [`data/`](../data/README.md).
 | Wilde et al. (2014) — Direct evidence for positive selection of skin, hair and eye pigmentation in Europeans | 10.1073/pnas.1316513111 | European pigmentation selection |
 | Günther & Jakobsson (2016) — Genes mirror migrations and cultures in prehistoric Europe | 10.1016/j.gde.2016.09.004 | Ancient genomics review |
 | Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
+| Günther et al. (2018) — Population genomics of Mesolithic Scandinavia | 10.1371/journal.pbio.2003703 | Scandinavian hunter-gatherer pigmentation, SF12 |
 
 ## Ancient genomics & population movements
 
@@ -40,6 +41,11 @@ reference documents in [`data/`](../data/README.md).
 | Iasi et al. (2024) — Neanderthal ancestry through time | 10.1126/science.adq3010 | OCA2 introgression, admixture frequencies |
 | Fu et al. (2025) — The proteome of the late Middle Pleistocene Harbin individual | 10.1126/science.adu9677 | "Dragon Man" identified as Denisovan (proteomics) |
 | Fu et al. (2025) — Denisovan mitochondrial DNA from dental calculus of the Harbin cranium | 10.1016/j.cell.2025.05.040 | Harbin mtDNA confirmation |
+| Xing et al. (2026) — The proteome of Middle Pleistocene Xujiayao and common Denisovan morphology | 10.1038/s41586-026-11132-z | Xujiayao placed in the Denisovan lineage |
+| Rao et al. (2026) — Ancient proteins identify various Denisovan remains from Southwest China | 10.1038/s41586-026-10976-9 | Bianfu Cave Denisovan remains |
+| Ruan et al. (2026) — Denisovans from southwestern China and their subsistence strategies | 10.1038/s41586-026-10997-4 | Bianfu Cave archaeological record |
+| Xing et al. (2026) — Middle–Late Pleistocene Denisovans and unresolved Homo in southern China | 10.1038/s41586-026-11341-6 | Guangxi teeth, one lineage unresolved |
+| Gelabert et al. (2026) — Early Gravettian genomic data from Western Europe reveal population movements before the LGM | 10.1126/sciadv.aeh6128 | East–west gene flow in the Gravettian |
 
 ## Hominine fossil record
 
@@ -60,6 +66,44 @@ reference documents in [`data/`](../data/README.md).
 | Bae & Wu (2024) — Author correction to the above | 10.1038/s41467-024-55313-8 | Editorial correction one month after publication |
 | Feng et al. (2025) — The phylogenetic position of the Yunxian cranium | 10.1126/science.ado9202 | H. longi clade including Denisovans |
 | Hublin et al. (2026) — Early hominins from Morocco basal to the Homo sapiens lineage | 10.1038/s41586-025-09914-y | Thomas Quarry I, ~773 ka |
+| Brunet et al. (2002) — A new hominid from the Upper Miocene of Chad, Central Africa | 10.1038/nature00879 | S. tchadensis (Toumaï) |
+| Macchiarelli et al. (2020) — Nature and relationships of Sahelanthropus tchadensis | 10.1016/j.jhevol.2020.102898 | Toumaï status debate |
+| Cazenave et al. (2025) — Postcranial evidence does not support habitual bipedalism in Sahelanthropus tchadensis: A reply to Daver et al. (2022) | 10.1016/j.jhevol.2024.103557 | Toumaï femur debate |
+| Williams et al. (2026) — Earliest evidence of hominin bipedalism in Sahelanthropus tchadensis | 10.1126/sciadv.adv0130 | Toumaï femur debate, opposing conclusion |
+| White et al. (2009) — Ardipithecus ramidus and the Paleobiology of Early Hominids | 10.1126/science.1175802 | A. ramidus ("Ardi") |
+| Johanson & Taieb (1976) — Plio-Pleistocene hominid discoveries in Hadar, Ethiopia | 10.1038/260293a0 | A. afarensis, "Lucy" |
+| Carbonell et al. (2008) — The first hominin of Europe | 10.1038/nature06815 | Sima del Elefante, Atapuerca |
+| Gordon et al. (2008) — The Homo floresiensis cranium (LB1): size, scaling, and early Homo affinities | 10.1073/pnas.0710041105 | H. floresiensis affinities |
+| Richter et al. (2017) — The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age | 10.1038/nature22335 | Jebel Irhoud dating |
+| Vidal et al. (2022) — Age of the oldest known Homo sapiens from eastern Africa | 10.1038/s41586-021-04275-8 | Omo Kibish minimum age |
+| Tu et al. (2026) — The oldest in situ Homo erectus crania in eastern Asia: The Yunxian site dates to ~1.77 Ma | 10.1126/sciadv.ady2270 | Yunxian burial dating, debated |
+| Liao et al. (2026) — Evidence for late Middle Pleistocene Homo erectus in mainland East Asia | 10.1038/s41586-026-11271-3 | Late H. erectus, ~324–184 ka |
+| Westaway et al. (2026) — Rainforest adaptation in late Homo erectus from southern China | 10.1038/s41586-026-11155-6 | Companion study of the same sites |
+| Sutikna et al. (2016) — Revised stratigraphy and chronology for Homo floresiensis at Liang Bua in Indonesia | 10.1038/nature17179 | H. floresiensis chronology |
+| Brown et al. (2004) — A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia | 10.1038/nature02999 | H. floresiensis description, LB1 |
+| Kubo et al. (2013) — Brain size of Homo floresiensis and its evolutionary implications | 10.1098/rspb.2013.0338 | LB1 brain volume |
+| Montgomery (2013) — Primate brains, the 'island rule' and the evolution of Homo floresiensis | 10.1016/j.jhevol.2013.08.006 | LB1 body mass range |
+| Jungers et al. (2016) — The evolution of body size and shape in the human career | 10.1098/rstb.2015.0247 | Body size comparisons |
+| Will & Stock (2015) — Spatial and temporal variation of body size among early Homo | 10.1016/j.jhevol.2015.02.009 | Dmanisi height |
+| Pablos et al. (2012) — New foot remains from the Gran Dolina-TD6 Early Pleistocene site | 10.1016/j.jhevol.2012.06.008 | H. antecessor height |
+| Robbins et al. (2021) — Providing context to the Homo naledi fossils | 10.1016/j.chemgeo.2021.120108 | H. naledi minimum age, ~241 ka |
+| Garvin et al. (2017) — Body size, brain size, and sexual dimorphism in Homo naledi from the Dinaledi Chamber | 10.1016/j.jhevol.2017.06.010 | H. naledi height and weight |
+| Madupe et al. (2026) — Proteomic analysis of dental enamel from 20 Homo naledi individuals shows no male markers | 10.1016/j.cell.2026.05.044 | H. naledi sex determination |
+| DeSilva et al. (2023) — Human brains have shrunk: the questions are when and why | 10.3389/fevo.2023.1191274 | Pleistocene H. sapiens brain volume |
+| Beaudet et al. (2019) — The endocast of StW 573 ('Little Foot') and hominin brain evolution | 10.1016/j.jhevol.2018.11.009 | Little Foot brain volume |
+| Heaton et al. (2019) — The long limb bones of the StW 573 Australopithecus skeleton from Sterkfontein Member 2: Descriptions and proportions | 10.1016/j.jhevol.2019.05.015 | Little Foot limb proportions |
+| Berger et al. (2015) — Homo naledi, a new species of the genus Homo from the Dinaledi Chamber, South Africa | 10.7554/eLife.09560 | H. naledi description |
+| Hawks et al. (2017) — New fossil remains of Homo naledi from the Lesedi Chamber, South Africa | 10.7554/eLife.24232 | H. naledi, Lesedi Chamber |
+| Dirks et al. (2017) — The age of Homo naledi and associated sediments in the Rising Star Cave, South Africa | 10.7554/eLife.24231 | H. naledi first dating |
+| Grün et al. (2005) — U-series and ESR analyses of bones and teeth relating to the human burials from Skhul | 10.1016/j.jhevol.2005.04.006 | Skhul dating |
+| Carretero et al. (2012) — Stature estimation from complete long bones in the Middle Pleistocene humans from the Sima de los Huesos, Sierra de Atapuerca (Spain) | 10.1016/j.jhevol.2011.11.004 | Skhul and Qafzeh height |
+| Neubauer, Hublin & Gunz (2018) — The evolution of modern human brain shape | 10.1126/sciadv.aao5961 | Brain volume and shape |
+| Fu et al. (2014) — Genome sequence of a 45,000-year-old modern human from western Siberia | 10.1038/nature13810 | Ust'-Ishim genome |
+| Cox et al. (2019) — Genetic contributions to variation in human stature in prehistoric Europe | 10.1073/pnas.1910606116 | Height in prehistoric Europe |
+| Olalde et al. (2014) — Derived immune and ancestral pigmentation alleles in a 7,000-year-old Mesolithic European | 10.1038/nature12960 | La Braña 1 pigmentation |
+| Wang et al. (2023) — High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry | 10.1016/j.xgen.2023.100377 | Ötzi genome and pigmentation |
+| Marciniak et al. (2022) — An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers | 10.1073/pnas.2106743119 | Height of early farmers |
+| Allentoft et al. (2015) — Population genomics of Bronze Age Eurasia | 10.1038/nature14507 | Bronze Age genomes and pigmentation |
 
 ## Key cultural milestones
 
@@ -79,6 +123,15 @@ reference documents in [`data/`](../data/README.md).
 | Martinón-Torres et al. (2024) — No scientific evidence that Homo naledi buried their dead | 10.1016/j.jhevol.2023.103464 | Counter-position to the above |
 | Oktaviana et al. (2026) — Rock art from at least 67,800 years ago in Sulawesi | 10.1038/s41586-025-09968-y | Oldest dated rock art |
 | Oktaviana et al. (2024) — Narrative cave art in Indonesia by 51,200 years ago | 10.1038/s41586-024-07541-7 | Narrative composition in early art |
+| Lepre et al. (2011) — An earlier origin for the Acheulian | 10.1038/nature10372 | Kokiselei 4, ~1.76 Ma |
+| Braun et al. (2026) — The oldest known elephant butchery event | 10.1038/s41586-026-11386-7 | Ali Toyta 2, 2.6 Ma |
+| Berna et al. (2012) — Microstratigraphic evidence of in situ fire in the Acheulean strata of Wonderwerk Cave, Northern Cape province, South Africa | 10.1073/pnas.1117620109 | Fire use, distinct from fire-making |
+| Bouzouggar et al. (2007) — 82,000-year-old shell beads from North Africa and implications for the origins of modern human behavior | 10.1073/pnas.0703877104 | Taforalt Nassarius beads |
+| Bedetti & Meneganzin (2026) — Buried, or maybe not: adherence to evidential standards in paleoanthropology | 10.1007/s10539-026-10026-8 | Evidential standards in the naledi debate |
+| Robitaille et al. (2026) — Direct evidence for ochre-assisted hide processing by northern Neanderthals | 10.1126/sciadv.aej0132 | Neanderthal behaviour, >51 ka |
+| Pomeroy et al. (2026) — Evidence for funerary behaviour and lethal trauma in a new Neanderthal individual from Shanidar Cave | 10.1038/s41598-026-69193-z | Neanderthal mortuary behaviour |
+| Quiles et al. (2016) — A high-precision chronological model for the decorated Upper Paleolithic cave of Chauvet-Pont d’Arc, Ardèche, France | 10.1073/pnas.1523158113 | Chauvet chronology |
+| Stiner et al. (2022) — An endemic pathway to sheep and goat domestication at Aşıklı Höyük (Central Anatolia, Turkey) | 10.1073/pnas.2110930119 | Goat and sheep domestication |
 
 ## Out of Africa
 
@@ -90,6 +143,7 @@ reference documents in [`data/`](../data/README.md).
 | Surovell et al. (2026) — A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America | 10.1126/science.adw9217 | Americas peopling debate |
 | Zhu et al. (2018) — Hominin occupation of the Chinese Loess Plateau since about 2.1 million years ago | 10.1038/s41586-018-0299-4 | Shangchen, earliest East Asian presence |
 | Shao et al. (2024) — Reconstruction of human dispersal during the Aurignacian on a pan-European scale | 10.1038/s41467-024-51349-y | Aurignacian expansion |
+| Springer et al. (2026) — Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum | 10.1126/sciadv.aeh0707 | White Sands footprints, 23.5–21.7 ka |
 
 ---
 

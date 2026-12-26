@@ -61,6 +61,7 @@
   } catch (e) { /* ignore */ }
   var lng = bootLang();
   document.documentElement.lang = lng;
+  document.documentElement.setAttribute('data-source-lang', lng);
   document.documentElement.setAttribute('translate', lng === 'en' ? 'yes' : 'no');
   try {
     if (localStorage.getItem('ho_welcomed_v3') === '1') {
@@ -1204,6 +1205,20 @@ html[data-map-ready="1"] #map {
 .timeline-needle-handle:hover {
   background: var(--color-primary-hover);
 }
+/* The arrow shape would clip the focus ring */
+.timeline-needle-handle:focus-visible {
+  clip-path: none;
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+.species-lane:focus-visible,
+.event-marker:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 1px;
+  z-index: 6;
+}
+.species-lane:focus-visible { outline-offset: 0; opacity: 1; }
+#welcome-modal:focus { outline: none; }
 /* Old needle (keep for compat) */
 .timeline-needle {
   display: none;
@@ -3201,7 +3216,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   #play-btn:hover { background: none; color: var(--color-primary); }
   #play-btn.pulse svg { animation: playPulseIcon 1.8s ease-in-out infinite; }
   .timeline-current-label {
-    left: 78px !important;
+    left: max(78px, calc(var(--play-btn-width, 0px) + 12px)) !important;
     right: auto !important;
     top: 24px !important;
     height: 32px;
@@ -3368,13 +3383,15 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 
   <!-- MAIN -->
   <main id="main">
+    <h1 class="sr-only" translate="no">Hominines Origins</h1>
     <!-- MAP -->
     <div class="map-container">
       <div id="map" data-testid="map"></div>
       <p id="map-unavailable" data-testid="map-unavailable" role="alert" hidden></p>
 
       <!-- Burger menu button — top-left of map -->
-      <button id="burger-btn" type="button" data-testid="burger-menu-button">
+      <button id="burger-btn" type="button" data-testid="burger-menu-button"
+              aria-haspopup="dialog" aria-expanded="false" aria-controls="burger-panel">
         <span class="sr-only" data-i18n="ui.menu">Menu</span>
         <span aria-hidden="true">☰</span>
       </button>
@@ -3469,7 +3486,10 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <!-- Row 2: species lanes track -->
       <div class="timeline-species-track" id="timeline-species-track">
         <div class="timeline-rail"></div>
-        <div id="timeline-lanes"></div>
+        <!-- Named by an element, not aria-label: with aria-label on the container, Google
+             Translate skips the rows added later (e.g. when switching to the detailed view) -->
+        <span class="sr-only" id="timeline-lanes-name" aria-hidden="true" data-i18n="ui.tabSpecies">Species</span>
+        <div id="timeline-lanes" role="toolbar" aria-orientation="vertical" aria-labelledby="timeline-lanes-name"></div>
         <div id="timeline-appear-marks" aria-hidden="true"></div>
       </div>
 
@@ -3484,12 +3504,13 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 
       <!-- Row 5: technology / events band -->
       <div class="events-band" id="events-band">
-        <div class="timeline-band-label">Milestones</div>
-        <div class="events-band-track" id="events-band-track"></div>
+        <div class="timeline-band-label" id="events-band-name">Milestones</div>
+        <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
       </div>
 
       <!-- Draggable scrubber knob — sibling after bands, paints above lanes + shaft -->
-      <div class="timeline-needle-handle" id="timeline-scrubber" data-i18n-title="ui.scrubberTitle"></div>
+      <div class="timeline-needle-handle" id="timeline-scrubber" data-i18n-title="ui.scrubberTitle"
+           role="slider" tabindex="0" aria-label="Date on the timeline" data-i18n-aria="ui.timelineSlider"></div>
 
     </div><!-- /needle-wrapper -->
     <!-- Mobile only, large sheet: milestones of the visible window (renderMobileMilestones) -->
@@ -3600,6 +3621,56 @@ function formatTime(t) {
   return `— ${Math.round(abs)} ans`;
 }
 
+/** “300,000 years to 2,000 years”, without the dashes that stand for “before present”. */
+function spokenPeriod(start, end) {
+  return [formatTime(start), formatPeriodSeparator(), formatTime(end)].join(' ').replace(/— /g, '');
+}
+
+/** Date in words for screen readers: “438,000 years ago” rather than “— 438,000 years”. */
+function spokenTime(t) {
+  return uiT('timeAgo', '{time} ago').replace('{time}', formatTime(t).replace('— ', ''));
+}
+
+/** formatTime() as HTML; “Ma” is kept as is (page translators read it as the month of May). */
+function formatTimeHtml(t) {
+  return bandTipEscapeHtml(formatTime(t)).replace(/ Ma$/, ' <span translate="no">Ma</span>');
+}
+
+/** True once the browser has translated the page: Google adds a class, Firefox only changes lang. */
+function pageIsTranslated() {
+  const root = document.documentElement;
+  return /\btranslated-(ltr|rtl)\b/.test(root.className) || root.lang !== root.getAttribute('data-source-lang');
+}
+
+/**
+ * Date next to the needle. Number and unit are separate nodes: only the number
+ * changes during playback, so a translated unit stays translated.
+ */
+function updateTimeLabel() {
+  const el = document.getElementById('timeline-current-label');
+  if (!el) return;
+  const parts = /^(.*\d) (\D+)$/.exec(formatTime(currentTime));
+  let number = parts[1];
+  const unit = parts[2];
+  if (pageIsTranslated()) {
+    const abs = Math.abs(currentTime);
+    const digits = unit === 'Ma' ? 1 : 0;
+    const value = unit === 'Ma' ? abs / 1000000 : (abs >= 1000 ? Math.round(abs / 1000) * 1000 : Math.round(abs));
+    try {
+      number = '— ' + value.toLocaleString(document.documentElement.lang,
+        { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    } catch (e) { /* unknown language tag: keep the source format */ }
+  }
+  let numberEl = el.querySelector('.time-number');
+  if (!numberEl || el.dataset.unit !== unit) {
+    el.innerHTML = '<span class="time-number" translate="no"></span> <span' +
+      (unit === 'Ma' ? ' translate="no"' : '') + '>' + bandTipEscapeHtml(unit) + '</span>';
+    el.dataset.unit = unit;
+    numberEl = el.querySelector('.time-number');
+  }
+  numberEl.textContent = number;
+}
+
 /** Word between two dates in a period (“à” / “to”). */
 function formatPeriodSeparator() {
   return currentDataLang() === 'en' ? 'to' : 'à';
@@ -3644,6 +3715,7 @@ const SIMPLE_TIMELINE_GROUPS = [
     id: 'grp-asian-clade',
     memberIds: ['longi', 'denisovan'],
     laneLabel: { fr: 'Clade asiatique', en: 'Asian clade' },
+    translateLabel: true,
     tooltipExtra: {
       fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue détaillée pour les distinguer.',
       en: 'Simplified: H. longi / H. juluensis (morphometry, active debate) and Denisovans (DNA / proteomics). Two readings of the same Asian material — detailed view to separate them.'
@@ -3756,6 +3828,7 @@ function buildTimelineLaneModels() {
       kind: 'group',
       id: g.id,
       laneLabel: g.laneLabel,
+      translateLabel: g.translateLabel,
       tooltipExtra: g.tooltipExtra,
       members: members,
       start: Math.min.apply(null, members.map(function (m) { return m.start; })),
@@ -3822,6 +3895,7 @@ function applyFigureMapCaption(root, species) {
   if (!labelEl) return;
   var cap = figureMapCaption(species);
   labelEl.textContent = cap.label;
+  root.setAttribute('aria-label', cap.label);
   labelEl.style.color = '#1a1208';
   labelEl.style.borderColor = cap.color;
 }
@@ -3906,13 +3980,13 @@ function groupLaneTooltipHtml(model) {
   var membersLines = model.members.map(function (sp) {
     return '&nbsp;&nbsp;' + scientificNameHtml(sp.name) +
       '<span style="color:var(--color-text-muted);font-size:10px;margin-left:4px;font-family:var(--font-body)">' +
-      bandTipEscapeHtml(formatTime(sp.start)) + ' → ' + bandTipEscapeHtml(formatTime(sp.end)) + '</span>';
+      formatTimeHtml(sp.start) + ' → ' + formatTimeHtml(sp.end) + '</span>';
   }).join('<br>');
   return (
     '<strong style="color:var(--color-text)">' + bandTipEscapeHtml(groupLaneTimelineLabel(model)) + '</strong>' +
     (extra ? '<br><span style="color:var(--color-text-muted);font-size:11px">' + bandTipEscapeHtml(extra) + '</span>' : '') +
     '<br><span style="color:var(--color-text-muted);font-size:10px;font-family:var(--font-body)">' +
-    bandTipEscapeHtml(formatTime(model.start)) + ' → ' + bandTipEscapeHtml(formatTime(model.end)) + '</span>' +
+    formatTimeHtml(model.start) + ' → ' + formatTimeHtml(model.end) + '</span>' +
     '<br><span style="color:var(--color-text);font-size:11px">' +
     '<span translate="yes">Includes:</span><br>' + membersLines + '</span>'
   );
@@ -4282,6 +4356,21 @@ function clearMapUnavailable() {
   if (el) el.hidden = true;
 }
 
+/** Names of the map region and zoom buttons, in the interface language. */
+function localiseMapControls() {
+  const map = document.getElementById('map');
+  [
+    ['.maplibregl-canvas', uiT('tabMap', 'Map')],
+    ['.maplibregl-ctrl-zoom-in', uiT('zoomIn', 'Zoom in')],
+    ['.maplibregl-ctrl-zoom-out', uiT('zoomOut', 'Zoom out')],
+  ].forEach(function (c) {
+    const el = map && map.querySelector(c[0]);
+    if (!el) return;
+    el.setAttribute('aria-label', c[1]);
+    if (el.title) el.title = c[1];
+  });
+}
+
 /** Create the MapLibre map, apply the neutral style, then draw app layers. */
 function initMapLibre() {
   if (typeof maplibregl === 'undefined') return;
@@ -4303,6 +4392,7 @@ function initMapLibre() {
   mapLibreMap.touchZoomRotate.disableRotation();
   mapLibreMap.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
   mapLibreMap.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-right');
+  localiseMapControls();
   // An error before any style has loaded means the style itself is unreachable.
   let styleLoaded = false;
   mapLibreMap.once('style.load', function () { styleLoaded = true; });
@@ -4390,7 +4480,7 @@ function updateMapLegend(visible) {
   const legendContent = document.getElementById('legend-content');
   if (!legendContent) return;
   legendContent.innerHTML = visible.length === 0
-    ? '<div style="font-size:var(--text-xs);color:var(--color-text-faint)">Aucune espèce à cette période</div>'
+    ? '<div style="font-size:var(--text-xs);color:var(--color-text-faint)">' + uiT('noSpecies', 'No species at this period') + '</div>'
     : visible.map(s => `
       <div class="map-legend-item">
         <div class="legend-dot" style="background:${s.color}"></div>
@@ -4619,7 +4709,7 @@ function eventCertaintyHtml(ev) {
       bandTipEscapeHtml(note) + '</span>';
   }
   if (reviewed) {
-    html += '<span class="tip-meta">Last reviewed ' +
+    html += '<span class="tip-meta">' + uiT('lastReviewed', 'Last reviewed') + ' ' +
       bandTipEscapeHtml(reviewed) + '</span>';
   }
   return html;
@@ -4659,6 +4749,7 @@ function syncMapLibreEventMarkers(visibleEvents) {
     const existing = mapLibreEventMarkers.get(ev.id);
     if (existing) {
       existing.setLngLat([ev.lng, ev.lat]);
+      existing.getElement().setAttribute('aria-label', eventSpokenLabel(ev));
       return;
     }
     ensureMapLibreEventMarker(ev);
@@ -4684,6 +4775,10 @@ function ensureMapLibreEventMarker(ev) {
   const el = document.createElement('div');
   el.className = 'maplibre-event-marker';
   el.dataset.eventId = ev.id;
+  /* Not a Tab stop: the milestones band offers the same buttons to the keyboard */
+  el.setAttribute('role', 'button');
+  el.tabIndex = -1;
+  el.setAttribute('aria-label', eventSpokenLabel(ev));
   el.style.cssText = 'display:flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;font-size:23px;line-height:1;cursor:pointer;will-change:transform;';
   el.style.setProperty('--glyph-color', ev.color || 'currentColor');
   el.innerHTML = '<span class="maplibre-event-marker-inner" style="display:flex;align-items:center;justify-content:center;will-change:transform;">' + eventMapMarkerInnerContent(ev) + '</span>';
@@ -4824,6 +4919,9 @@ function updateMapLibreLabels() {
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(p.lngLat)
       .addTo(mapLibreMap);
+    /* Plain text: drop the “Map marker” button role that MapLibre adds */
+    el.removeAttribute('role');
+    el.removeAttribute('aria-label');
     mapLibreLabelMarkers.set(p.id, marker);
   });
 }
@@ -4900,10 +4998,14 @@ function syncMapLibreMigrationCues(visible) {
     }
     const el = document.createElement('div');
     el.className = 'maplibre-migration-cue';
+    el.setAttribute('aria-hidden', 'true');
     el.innerHTML = el._hoHtml = html;
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(item.lngLat)
       .addTo(mapLibreMap);
+    /* Decorative: drop the “Map marker” button role that MapLibre adds */
+    el.removeAttribute('role');
+    el.removeAttribute('aria-label');
     mapLibreMigrationMarkers.set(item.id, marker);
   });
 }
@@ -5200,7 +5302,7 @@ function drawHumanFigure(pigmentation) {
       : 'Homo sapiens — une seule espèce';
     return (
       '<div class="human-figure-spectrum-wrap human-figure-spectrum-wrap--stacked" role="group" ' +
-      'aria-label="Diversité de l\'espèce Homo sapiens">' +
+      'aria-label="' + escapeHtmlAttr(uiT('figureSpectrumAria', 'Diversity of the species Homo sapiens')) + '">' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(dark, '#2a1400', '#080400', 60) +
@@ -5221,7 +5323,7 @@ function drawHumanFigure(pigmentation) {
   // Same skin.color + fur variant as timeline lane / pig swatch (speciesSkinVisual)
   return `
     <svg class="human-figure-svg" viewBox="0 0 120 172" fill="none"
-         xmlns="http://www.w3.org/2000/svg" aria-label="Silhouette morphologique">
+         xmlns="http://www.w3.org/2000/svg" aria-label="${escapeHtmlAttr(uiT('figureAria', 'Body silhouette'))}">
       ${humanFigureSVG(skin.color, eyeColor, hairColor, 60, furVariant)}
     </svg>
   `;
@@ -5450,7 +5552,7 @@ function renderSpeciesUncertaintyNotes(species, T) {
       '.</strong> ' + bandTipEscapeHtml(beh) + '</p>');
   }
   if (reviewed) {
-    chunks.push('<p class="uncertainty-note uncertainty-note--reviewed">Last reviewed ' +
+    chunks.push('<p class="uncertainty-note uncertainty-note--reviewed">' + T('lastReviewed', 'Last reviewed') + ' ' +
       bandTipEscapeHtml(reviewed) + '</p>');
   }
   if (!chunks.length) return '';
@@ -5575,7 +5677,7 @@ function renderPanel(species) {
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
       <div class="side-panel-header${hasTri ? ' side-panel-header--certainty' : ''}">
         <div class="side-panel-header-text">
-          <div class="period-label">${formatTime(species.start)} ${T('periodTo','to')} ${formatTime(species.end)}</div>
+          <div class="period-label">${formatTimeHtml(species.start)} ${T('periodTo','to')} ${formatTimeHtml(species.end)}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
@@ -5597,7 +5699,7 @@ function renderPanel(species) {
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
-            <div class="pig-label">${T('skinLabel','Skin')}</div>
+            <div class="pig-label">${T('skinLabel','Skin colour')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.skin.desc)}</div>
           </div>
           <div class="pig-card">
@@ -5607,7 +5709,7 @@ function renderPanel(species) {
           </div>
           <div class="pig-card">
             ${getHairSwatch(pig.hair)}
-            <div class="pig-label">${T('hairLabel','Hair / pelage')}</div>
+            <div class="pig-label">${T('hairLabel','Hair / fur')}</div>
             <div class="pig-desc">${bandTipEscapeHtml(pig.hair.desc)}</div>
           </div>
         </div>
@@ -5818,7 +5920,7 @@ function initTimeline() {
       laneDomId = species.id;
       laneBg = speciesSkinVisual(species).laneFill;
       dataId = species.id;
-      ariaT = species.name + ' (' + formatTime(species.start) + ' ' + formatPeriodSeparator() + ' ' + formatTime(species.end) + ')';
+      ariaT = species.name + ' (' + spokenPeriod(species.start, species.end) + ')';
       labelTxt = species.name.replace('Homo sapiens — ', 'H.s. ');
       tipHtml = speciesLaneTooltipHtml(species);
       onClickSpecies = species;
@@ -5829,7 +5931,7 @@ function initTimeline() {
       laneDomId = model.id;
       laneBg = buildGroupedSpeciesLaneBackground(model.start, model.end, model.members);
       dataId = model.id;
-      ariaT = groupLaneTimelineLabel(model) + ' (' + formatTime(model.start) + ' ' + formatPeriodSeparator() + ' ' + formatTime(model.end) + ')';
+      ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
       labelTxt = groupLaneTimelineLabel(model);
       tipHtml = groupLaneTooltipHtml(model);
       onClickSpecies = speciesForGroupedLaneClick(model, currentTime);
@@ -5850,15 +5952,17 @@ function initTimeline() {
     if (model.kind === 'group') {
       lane.setAttribute('data-group-ids', model.members.map(function (m) { return m.id; }).join(','));
     }
+    lane.setAttribute('role', 'button');
     lane.setAttribute('aria-label', ariaT);
 
     const lbl = document.createElement('span');
     lbl.className = 'species-lane-label';
-    lbl.setAttribute('translate', 'no');
+    // Taxon names stay as they are; a descriptive group name can be translated.
+    lbl.setAttribute('translate', model.translateLabel && currentDataLang() === 'en' ? 'yes' : 'no');
     lbl.textContent = labelTxt;
     lane.appendChild(lbl);
 
-    lane.addEventListener('mouseenter', function () {
+    function showLaneTip() {
       if (isMobileViewport()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (!tipEl) return;
@@ -5867,12 +5971,16 @@ function initTimeline() {
       tipEl.innerHTML = tipHtml;
       tipEl.style.display = 'block';
       requestAnimationFrame(function () { positionBandTipNearIcon(lane); });
-    });
-    lane.addEventListener('mouseleave', function () {
+    }
+    function hideLaneTip() {
       if (isMobileViewport()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (tipEl) tipEl.style.display = 'none';
-    });
+    }
+    lane.addEventListener('mouseenter', showLaneTip);
+    lane.addEventListener('mouseleave', hideLaneTip);
+    lane.addEventListener('focus', function () { if (lane.matches(':focus-visible')) showLaneTip(); });
+    lane.addEventListener('blur', hideLaneTip);
 
     lane.addEventListener('click', function () {
       const sp = model.kind === 'group' ? speciesForGroupedLaneClick(model, currentTime) : onClickSpecies;
@@ -5901,6 +6009,8 @@ function initTimeline() {
     });
     lanesEl.appendChild(lane);
   });
+  wireRovingFocus(lanesEl, '.species-lane');
+  syncRovingFocus(lanesEl);
 
   layoutSpeciesLanesForCurrentTime();
 
@@ -5908,9 +6018,9 @@ function initTimeline() {
   const keyTimes = [
     { t: -7000000, label: '7 Ma' },
     { t: -5000000, label: '5 Ma', dx: -4, minor: true },
-    { t: -4100000, label: '4,1 Ma', dx: 4 },
-    { t: -2400000, label: '2,4 Ma', minor: true },
-    { t: -1800000, label: '1,8 Ma' },
+    { t: -4100000, label: '4.1 Ma', dx: 4 },
+    { t: -2400000, label: '2.4 Ma', minor: true },
+    { t: -1800000, label: '1.8 Ma' },
     { t: -700000,  label: '700 ka' },
     { t: -400000,  label: '400 ka', dx: -4, minor: true },
     { t: -315000,  label: '315 ka', dx: 4 },
@@ -5928,7 +6038,7 @@ function initTimeline() {
     tick.style.left = xpct + '%';
     if (kt.dx) tick.style.setProperty('--tick-dx', kt.dx + 'px');
     if (kt.minor) tick.classList.add('is-minor');
-    tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text">' + kt.label + '</span>';
+    tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text" translate="no">' + (currentDataLang() === 'fr' ? kt.label.replace('.', ',') : kt.label) + '</span>';
     tick.style.cursor = 'pointer';
     tick.addEventListener('click', () => setTime(kt.t));
     ticksRow.appendChild(tick);
@@ -5969,7 +6079,9 @@ function initTimeline() {
     document.addEventListener('mouseup', () => { _timelineScrubDragging = false; });
     document.addEventListener('touchend', () => { _timelineScrubDragging = false; });
 
+    scrubber.addEventListener('keydown', onTimelineSliderKeydown);
     track.addEventListener('click', (e) => {
+      if (!e.detail) return; // keyboard or screen reader: no pointer position to read
       if (e.target.closest('#timeline-scrubber')) return;
       var trEl = getTimelineSpeciesTrackEl();
       if (!trEl) return;
@@ -6091,7 +6203,7 @@ function renderMobileMilestones() {
       return '<button type="button" class="mobile-milestone" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
         '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color) + '">' + eventMapMarkerInnerContent(ev) + '</span>' +
         '<span>' + bandTipEscapeHtml(ev.label) + '</span>' +
-        '<span class="mobile-milestone-date">' + formatTime(ev.time) + '</span></button>';
+        '<span class="mobile-milestone-date">' + formatTimeHtml(ev.time) + '</span></button>';
     }).join('');
   }
   const near = list.reduce(function (best, ev) { return !best || dist(ev) < dist(best) ? ev : best; }, null);
@@ -6283,7 +6395,7 @@ function skinBandTooltipHtml(seg) {
   return (
     '<strong style="color:var(--color-primary)">' + bandTipEscapeHtml(label) + '</strong><br>' +
     '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
-    bandTipEscapeHtml(formatTime(seg.start)) + ' → ' + bandTipEscapeHtml(formatTime(seg.end)) + '</span><br>' +
+    formatTimeHtml(seg.start) + ' → ' + formatTimeHtml(seg.end) + '</span><br>' +
     '<span style="color:var(--color-text)">' + bandTipEscapeHtml(tip) + '</span>'
   );
 }
@@ -6293,7 +6405,7 @@ function speciesLaneTooltipHtml(species) {
   return (
     '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(species.color) + '">' + scientificNameHtml(species.name) + '</strong>' +
     '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
-    bandTipEscapeHtml(formatTime(species.start)) + ' → ' + bandTipEscapeHtml(formatTime(species.end)) + '</span>'
+    formatTimeHtml(species.start) + ' → ' + formatTimeHtml(species.end) + '</span>'
   );
 }
 
@@ -6326,6 +6438,7 @@ function buildSkinBand() {
     } else {
       el.style.background = seg.color;
     }
+    el.setAttribute('role', 'img');
     el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
     if (seg.cssClass === 'fur') {
       el.innerHTML = '';
@@ -6793,6 +6906,11 @@ function activateEventFromBand(ev, markerEl) {
   }
 }
 
+/** Name of a milestone and its date, for screen readers. */
+function eventSpokenLabel(ev) {
+  return ev.label + ', ' + spokenTime(ev.time);
+}
+
 /** Place event-marker icons on #events-band from EVENTS_DATA. */
 function buildEventsBand() {
   const band = document.getElementById('events-band');
@@ -6807,6 +6925,8 @@ function buildEventsBand() {
     el.className = 'event-marker';
     el.setAttribute('data-t-linear', String(tLin));
     el.setAttribute('data-event-id', ev.id);
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', eventSpokenLabel(ev));
     el.style.left = '0px';
 
     // Human/migration markers use data-driven SVG; other milestones keep their compact pictogram.
@@ -6823,6 +6943,8 @@ function buildEventsBand() {
     });
     track.appendChild(el);
   });
+  wireRovingFocus(track, '.event-marker');
+  syncRovingFocus(track);
   installBandTooltipGlobalCloserIfNeeded();
   installEventsPeekLayer();
   syncTimelineBandsToSpeciesTrack();
@@ -7243,7 +7365,15 @@ function updatePlayButtonPosition() {
   leftPx = Math.max(pad, Math.min(leftPx, wRect.width - btnW - pad));
   const topPx = hRect.top - wRect.top + hRect.height / 2 - btnH / 2;
   btn.style.left = leftPx + 'px';
+  wrapper.style.setProperty('--play-btn-width', btnW + 'px');
   btn.style.top = Math.round(topPx) + 'px';
+}
+// A translated or switched label changes the width of Play: move the date with it.
+if (typeof ResizeObserver !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', function () {
+    const btn = document.getElementById('play-btn');
+    if (btn) new ResizeObserver(function () { updateNeedlePosition(); }).observe(btn);
+  });
 }
 /** Ligne d’unité : segment du centre (axe X) du contrôle le plus à gauche au centre du plus à droite. */
 function updateNeedleControlRailPosition() {
@@ -7410,6 +7540,79 @@ function panMobileTimeline() {
   if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
 }
 
+/** Date read by screen readers on the timeline slider. */
+function updateTimelineSliderValue() {
+  const scrub = document.getElementById('timeline-scrubber');
+  if (!scrub) return;
+  scrub.setAttribute('aria-valuemin', TIMELINE_MIN);
+  scrub.setAttribute('aria-valuemax', TIMELINE_MAX);
+  scrub.setAttribute('aria-valuenow', Math.round(currentTime));
+  // Page translators skip aria-valuetext: read the visible label, which they do translate.
+  const text = pageIsTranslated()
+    ? document.getElementById('timeline-current-label').textContent.replace('— ', '')
+    : spokenTime(currentTime);
+  if (scrub.getAttribute('aria-valuetext') !== text) scrub.setAttribute('aria-valuetext', text);
+}
+
+/** Arrows move the date by 0.5 % of the timeline, Page Up / Down by 5 %, Home / End to its ends. */
+function onTimelineSliderKeydown(e) {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const step = {
+    ArrowRight: 0.005, ArrowUp: 0.005, ArrowLeft: -0.005, ArrowDown: -0.005,
+    PageUp: 0.05, PageDown: -0.05, Home: -1, End: 1,
+  }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  setTime(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) + step))));
+}
+
+/**
+ * One Tab stop for a row of items: arrows, Home and End move inside it,
+ * Enter or Space clicks. Items can be rebuilt; call syncRovingFocus() after.
+ */
+function wireRovingFocus(box, selector) {
+  if (box._rovingSelector) return;
+  box._rovingSelector = selector;
+  box.addEventListener('focusin', function (e) {
+    const item = e.target.closest(selector);
+    if (item) syncRovingFocus(box, item);
+  });
+  box.addEventListener('keydown', function (e) {
+    const item = e.target.closest(selector);
+    if (!item || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      item.click();
+      return;
+    }
+    const items = rovingItems(box);
+    const at = items.indexOf(item);
+    const to = {
+      ArrowRight: at + 1, ArrowDown: at + 1, ArrowLeft: at - 1, ArrowUp: at - 1,
+      Home: 0, End: items.length - 1,
+    }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    if (items[to]) items[to].focus();
+  });
+}
+
+/** Items in visual order: top to bottom, or left to right on the milestones band. */
+function rovingItems(box) {
+  const vertical = box.getAttribute('aria-orientation') === 'vertical';
+  return Array.from(box.querySelectorAll(box._rovingSelector)).map(function (el) {
+    const r = el.getBoundingClientRect();
+    return { el: el, at: vertical ? r.top + r.height / 2 : r.left + r.width / 2 };
+  }).sort(function (a, b) { return a.at - b.at; }).map(function (x) { return x.el; });
+}
+
+/** Give the Tab stop to `current`, or to the first item. */
+function syncRovingFocus(box, current) {
+  const items = box.querySelectorAll(box._rovingSelector);
+  const stop = current || items[0];
+  items.forEach(function (el) { el.tabIndex = el === stop ? 0 : -1; });
+}
+
 /** Move the vertical needle, play button and time label to currentTime. */
 function updateNeedlePosition() {
   panMobileTimeline();
@@ -7546,9 +7749,10 @@ function setTime(time) {
   if (playbackArrivalCues && Math.abs(timeToLinear(currentTime) - timeToLinear(prevTime)) > 0.008) {
     _introHoldUntil = 0;
   }
-  document.getElementById('timeline-current-label').textContent = formatTime(currentTime);
+  updateTimeLabel();
   if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
   updateNeedlePosition();
+  updateTimelineSliderValue();
   if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
 
   // During play: only rebuild the full map when the visible species set changes.
@@ -8116,16 +8320,16 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#8C5A2B",
       "hominin:lane": 0,
       "hominin:heightM": {
-        "fr": "~120 cm (estimé)",
-        "en": "~120 cm (estimated)"
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:heightF": {
         "fr": "~120 cm (Ardi)",
         "en": "~120 cm (Ardi)"
       },
       "hominin:weightM": {
-        "fr": "~50 kg",
-        "en": "~50 kg"
+        "fr": "~50 kg (Ardi, femme ; ~32 kg selon une étude de 2016)",
+        "en": "~50 kg (Ardi, female; ~32 kg in a 2016 study)"
       },
       "hominin:brain": {
         "fr": "300–350 cm³",
@@ -8227,6 +8431,11 @@ const _EMBEDDED_SPECIES = {
           "name": "White et al. (2009) 10.1126/science.1175802",
           "identifier": "10.1126/science.1175802",
           "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Jungers et al. (2016) 10.1098/rstb.2015.0247",
+          "identifier": "10.1098/rstb.2015.0247",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -8637,7 +8846,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "\"L'homme habile\" — 1er genre Homo",
         "en": "\"Handy Man\" — first Homo genus"
       },
-      "hominin:periodStart": -2780000,
+      "hominin:periodStart": -2400000,
       "hominin:periodEnd": -1400000,
       "hominin:color": "#A07820",
       "hominin:lane": 1,
@@ -8697,8 +8906,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Statut d'espèce cohérente débattu (Wood & Collard 1999). Probablement un groupement de plusieurs espèces. Dents Homo à Ledi-Geraru ~2,78 Ma (Villmoare et al. 2025) remontent le genre près de la dernière apparition d'A. afarensis.",
-        "en": "Coherence as a single species debated (Wood & Collard 1999). Probably a grouping of several species. Homo teeth at Ledi-Geraru ~2.78 Ma (Villmoare et al. 2025) push the genus near the last appearance of A. afarensis."
+        "fr": "Statut d'espèce cohérente débattu (Wood & Collard 1999). Probablement un groupement de plusieurs espèces. Dents Homo à Ledi-Geraru ~2,78 Ma (Villmoare et al. 2025) remontent le genre près de la dernière apparition d'A. afarensis. Début fixé à ~2,4 Ma d'après le maxillaire A.L. 666-1 (Hadar), décrit comme Homo aff. H. habilis ; Spoor et al. (2015) l'en séparent, mais font remonter la lignée avant 2,3 Ma.",
+        "en": "Coherence as a single species debated (Wood & Collard 1999). Probably a grouping of several species. Homo teeth at Ledi-Geraru ~2.78 Ma (Villmoare et al. 2025) push the genus near the last appearance of A. afarensis. Start set at ~2.4 Ma from the A.L. 666-1 maxilla (Hadar), described as Homo aff. H. habilis; Spoor et al. (2015) separate it from the species but place the lineage's origin before 2.3 Ma."
       },
       "hominin:regions": [
         {
@@ -8760,8 +8969,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 11.3,
           "lng": 40.65,
           "note": {
-            "fr": "Dents Homo ~2,78 Ma (Villmoare et al. 2025)",
-            "en": "Homo teeth ~2.78 Ma (Villmoare et al. 2025)"
+            "fr": "Homo sp. — dents ~2,78 Ma, espèce non précisée (Villmoare et al. 2025)",
+            "en": "Homo sp. — teeth ~2.78 Ma, species not specified (Villmoare et al. 2025)"
           }
         }
       ],
@@ -8787,6 +8996,11 @@ const _EMBEDDED_SPECIES = {
           "name": "Rogers et al. (2004) 10.1086/381006",
           "identifier": "10.1086/381006",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Spoor et al. (2015) 10.1038/nature14224",
+          "identifier": "10.1038/nature14224",
+          "hominin:supports": "chronology"
         }
       ]
     },
@@ -8803,12 +9017,12 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#A06020",
       "hominin:lane": 2,
       "hominin:heightM": {
-        "fr": "~145–166 cm",
-        "en": "~145–166 cm"
+        "fr": "~147–153 cm (sexe non attribué)",
+        "en": "~147–153 cm (sex not assigned)"
       },
       "hominin:heightF": {
-        "fr": "~140 cm (estimé)",
-        "en": "~140 cm (estimated)"
+        "fr": "Non documenté séparément",
+        "en": "Not documented separately"
       },
       "hominin:weightM": {
         "fr": "~40–50 kg",
@@ -8917,6 +9131,11 @@ const _EMBEDDED_SPECIES = {
           "name": "Lordkipanidze et al. (2013) 10.1126/science.1238484",
           "identifier": "10.1126/science.1238484",
           "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Will & Stock (2015) 10.1016/j.jhevol.2015.02.009",
+          "identifier": "10.1016/j.jhevol.2015.02.009",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -9184,16 +9403,16 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#B46A3A",
       "hominin:lane": 3,
       "hominin:heightM": {
-        "fr": "~165–175 cm",
-        "en": "~165–175 cm"
+        "fr": "~173 cm (minimum ; formule masculine)",
+        "en": "~173 cm (minimum; male formula)"
       },
       "hominin:heightF": {
-        "fr": "~160 cm (estimé)",
-        "en": "~160 cm (estimated)"
+        "fr": "~168 cm (minimum ; formule féminine, même os)",
+        "en": "~168 cm (minimum; female formula, same bone)"
       },
       "hominin:weightM": {
-        "fr": "~60–70 kg",
-        "en": "~60–70 kg"
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "~1 000 cm³",
@@ -9305,6 +9524,11 @@ const _EMBEDDED_SPECIES = {
           "name": "Hublin et al. (2026) 10.1038/s41586-025-09914-y",
           "identifier": "10.1038/s41586-025-09914-y",
           "hominin:supports": "debate"
+        },
+        {
+          "name": "Pablos et al. (2012) 10.1016/j.jhevol.2012.06.008",
+          "identifier": "10.1016/j.jhevol.2012.06.008",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -10193,20 +10417,20 @@ const _EMBEDDED_SPECIES = {
         "en": "A late anatomical mosaic from southern Africa"
       },
       "hominin:periodStart": -335000,
-      "hominin:periodEnd": -236000,
+      "hominin:periodEnd": -241000,
       "hominin:color": "#8C5A2B",
       "hominin:lane": 3,
       "hominin:heightM": {
-        "fr": "~145 cm",
-        "en": "~145 cm"
+        "fr": "~144 cm (139–156), sexes non séparés",
+        "en": "~144 cm (139–156), sexes not separated"
       },
       "hominin:heightF": {
-        "fr": "~140 cm",
-        "en": "~140 cm"
+        "fr": "Non documenté séparément",
+        "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~45 kg",
-        "en": "~45 kg"
+        "fr": "~37 kg (34–44), sexes non séparés",
+        "en": "~37 kg (34–44), sexes not separated"
       },
       "hominin:brain": {
         "fr": "465–610 cm³",
@@ -10279,8 +10503,8 @@ const _EMBEDDED_SPECIES = {
           "lat": -25.92,
           "lng": 27.73,
           "note": {
-            "fr": "Dinaledi Chamber — espèce décrite en 2015, datée ~335–236 ka",
-            "en": "Dinaledi Chamber — species described in 2015, dated ~335–236 ka"
+            "fr": "Dinaledi Chamber — espèce décrite en 2015, datée ~335–241 ka",
+            "en": "Dinaledi Chamber — species described in 2015, dated ~335–241 ka"
           }
         },
         {
@@ -10313,6 +10537,21 @@ const _EMBEDDED_SPECIES = {
           "name": "Martinon-Torres et al. (2024) 10.1016/j.jhevol.2023.103464",
           "identifier": "10.1016/j.jhevol.2023.103464",
           "hominin:supports": "debate"
+        },
+        {
+          "name": "Robbins et al. (2021) 10.1016/j.chemgeo.2021.120108",
+          "identifier": "10.1016/j.chemgeo.2021.120108",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Garvin et al. (2017) 10.1016/j.jhevol.2017.06.010",
+          "identifier": "10.1016/j.jhevol.2017.06.010",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Madupe et al. (2026) 10.1016/j.cell.2026.05.044",
+          "identifier": "10.1016/j.cell.2026.05.044",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -10652,24 +10891,24 @@ const _EMBEDDED_SPECIES = {
         "en": "The Flores \"Hobbit\""
       },
       "hominin:periodStart": -100000,
-      "hominin:periodEnd": -50000,
+      "hominin:periodEnd": -60000,
       "hominin:color": "#B46A3A",
       "hominin:lane": 2,
       "hominin:heightM": {
-        "fr": "~106 cm",
-        "en": "~106 cm"
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:heightF": {
-        "fr": "~100 cm",
-        "en": "~100 cm"
+        "fr": "~106 cm (LB1)",
+        "en": "~106 cm (LB1)"
       },
       "hominin:weightM": {
-        "fr": "~30 kg",
-        "en": "~30 kg"
+        "fr": "~28 kg (16–41 selon la méthode), sexes non séparés",
+        "en": "~28 kg (16–41 depending on method), sexes not separated"
       },
       "hominin:brain": {
-        "fr": "~380–430 cm³",
-        "en": "~380–430 cm³"
+        "fr": "~426 cm³",
+        "en": "~426 cm³"
       },
       "hominin:dimorphism": {
         "fr": "Faible",
@@ -10738,8 +10977,8 @@ const _EMBEDDED_SPECIES = {
           "lat": -8.53,
           "lng": 120.45,
           "note": {
-            "fr": "LB1 et autres fossiles — ~100 à 50 ka",
-            "en": "LB1 and other fossils — ~100 to 50 ka"
+            "fr": "LB1 et autres fossiles — ~100 à 60 ka ; outils attribués : ~190 à 50 ka",
+            "en": "LB1 and other fossils — ~100 to 60 ka; attributed stone tools: ~190 to 50 ka"
           }
         },
         {
@@ -10772,6 +11011,31 @@ const _EMBEDDED_SPECIES = {
           "name": "van den Bergh et al. (2016) 10.1038/nature17999",
           "identifier": "10.1038/nature17999",
           "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Sutikna et al. (2016) 10.1038/nature17179",
+          "identifier": "10.1038/nature17179",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Brown et al. (2004) 10.1038/nature02999",
+          "identifier": "10.1038/nature02999",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Kubo et al. (2013) 10.1098/rspb.2013.0338",
+          "identifier": "10.1098/rspb.2013.0338",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Jungers et al. (2016) 10.1098/rstb.2015.0247",
+          "identifier": "10.1098/rstb.2015.0247",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Montgomery (2013) 10.1016/j.jhevol.2013.08.006",
+          "identifier": "10.1016/j.jhevol.2013.08.006",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -10800,8 +11064,8 @@ const _EMBEDDED_SPECIES = {
         "en": "~70 kg"
       },
       "hominin:brain": {
-        "fr": "~1 350–1 500 cm³",
-        "en": "~1,350–1,500 cm³"
+        "fr": "~1 460 ± 140 cm³ (moyenne de H. sapiens au Pléistocène)",
+        "en": "~1,460 ± 140 cm³ (Pleistocene H. sapiens mean)"
       },
       "hominin:dimorphism": {
         "fr": "Faible",
@@ -11030,6 +11294,11 @@ const _EMBEDDED_SPECIES = {
           "name": "Perretti et al. (2025) 10.1073/pnas.2502158122",
           "identifier": "10.1073/pnas.2502158122",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "DeSilva et al. (2023) 10.3389/fevo.2023.1191274",
+          "identifier": "10.3389/fevo.2023.1191274",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -11145,14 +11414,14 @@ const _EMBEDDED_SPECIES = {
         },
         {
           "name": {
-            "fr": "Skateholm (Suède)",
-            "en": "Skateholm (Sweden)"
+            "fr": "Stora Karlsö / Gotland (Suède)",
+            "en": "Stora Karlsö / Gotland (Sweden)"
           },
-          "lat": 55.5,
-          "lng": 13.57,
+          "lat": 57.29,
+          "lng": 17.97,
           "note": {
-            "fr": "SF12 — peau sombre + yeux clairs, ~9 ka",
-            "en": "SF12 — dark skin + light eyes, ~9 ka"
+            "fr": "SF12 — groupe à peau claire, yeux bleus à brun clair, ~9 ka ; île exacte non précisée",
+            "en": "SF12 — group with light skin, blue to light-brown eyes, ~9 ka; exact island not specified"
           }
         },
         {
@@ -11191,6 +11460,11 @@ const _EMBEDDED_SPECIES = {
         {
           "name": "Beleza et al. (2013) 10.1093/molbev/mss207",
           "identifier": "10.1093/molbev/mss207",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Günther et al. (2018) 10.1371/journal.pbio.2003703",
+          "identifier": "10.1371/journal.pbio.2003703",
           "hominin:supports": "pigmentation"
         }
       ]
@@ -12097,10 +12371,10 @@ const _EMBEDDED_EVENTS = {
       "hominin:category": "migration",
       "hominin:debateLevel": "STRONG_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
-      "hominin:dateReference": "Gordon et al., PNAS 105:1342 (2008) 10.1073/pnas.0710041105; van den Bergh et al., Nature 534:245 (2016) 10.1038/nature17999",
+      "hominin:dateReference": "Gordon et al., PNAS 105:1342 (2008) 10.1073/pnas.0710041105; van den Bergh et al., Nature 534:245 (2016) 10.1038/nature17999; Sutikna et al., Nature 532:366 (2016) 10.1038/nature17179",
       "description": {
-        "fr": "Série de restes graciles (LB1 et associés) — Liang Bua, île de Flores, Indonésie. Stature ~1 m, volume cérébral ~426 cm³. Nanisme insulaire sur un Homo archaïque, disparu vers ~50 ka. Les hypothèses pathologiques (microcéphalie, crétinisme endémique) ont été largement réfutées par analyses morphométriques comparatives. Débat résiduel sur l'ancêtre exact (H. erectus insulaire vs lignée plus basale) et sur les modalités d'extinction.",
-        "en": "Series of gracile remains (LB1 and associated) — Liang Bua, Flores Island, Indonesia. Stature ~1 m, brain volume ~426 cm³. Insular dwarfism on an archaic Homo lineage, extinct ~50 ka. Pathological hypotheses (microcephaly, endemic cretinism) largely refuted by comparative morphometric analyses. Residual debate on exact ancestor (insular H. erectus vs more basal lineage) and mode of extinction."
+        "fr": "Série de restes graciles (LB1 et associés) — Liang Bua, île de Flores, Indonésie. Stature ~1 m, volume cérébral ~426 cm³. Nanisme insulaire sur un Homo archaïque, ossements datés de ~100–60 ka, outils attribués de ~190–50 ka ; survie après 50 ka non tranchée. Les hypothèses pathologiques (microcéphalie, crétinisme endémique) ont été largement réfutées par analyses morphométriques comparatives. Débat résiduel sur l'ancêtre exact (H. erectus insulaire vs lignée plus basale) et sur les modalités d'extinction.",
+        "en": "Series of gracile remains (LB1 and associated) — Liang Bua, Flores Island, Indonesia. Stature ~1 m, brain volume ~426 cm³. Insular dwarfism on an archaic Homo lineage, skeletal remains dated ~100–60 ka, attributed stone tools ~190–50 ka; survival after 50 ka unresolved. Pathological hypotheses (microcephaly, endemic cretinism) largely refuted by comparative morphometric analyses. Residual debate on exact ancestor (insular H. erectus vs more basal lineage) and mode of extinction."
       },
       "location": {
         "@type": "Place",
@@ -12734,6 +13008,7 @@ function makeMapLibreFigureElement(species) {
   const el = document.createElement('div');
   el.className = 'maplibre-walking-figure';
   el.setAttribute('data-species-id', species.id || '');
+  el.setAttribute('role', 'img');
   el.style.cssText = 'width:' + w + 'px;height:' + h + 'px;';
   const label = document.createElement('div');
   label.className = 'maplibre-walking-figure-label';
@@ -13280,8 +13555,6 @@ var demoController = (function () {
   function setChromeCopy() {
     var title = document.getElementById('demo-title');
     if (title) title.textContent = demoT('demoTitle', 'Discovering the application');
-    var ov = overlay();
-    if (ov) ov.setAttribute('aria-label', demoT('demoTitle', 'Discovering the application'));
   }
 
   function setFinaleCopy() {
@@ -14012,6 +14285,50 @@ function bootApp() {
 document.addEventListener('DOMContentLoaded', loadData);
 
 // =====================================================================
+// DIALOG FOCUS — menu, JSON drawer, welcome panel
+// =====================================================================
+// Only the top open dialog can take the focus; the page behind is inert.
+// The state is read from the DOM, so every way of closing a dialog counts.
+document.addEventListener('DOMContentLoaded', function initDialogFocus() {
+  var app = document.getElementById('app');
+  var burgerBtn = document.getElementById('burger-btn');
+  function hasClass(name) { return function (el) { return el.classList.contains(name); }; }
+  // Topmost first
+  var dialogs = [
+    { id: 'data-viewer-drawer', focus: 'btn-close-data-viewer', isOpen: hasClass('open') },
+    { id: 'burger-panel', focus: 'burger-close', isOpen: hasClass('open') },
+    { id: 'welcome-modal-overlay', focus: 'welcome-modal', isOpen: function (el) { return getComputedStyle(el).display !== 'none'; } },
+  ].map(function (d) { d.el = document.getElementById(d.id); return d; })
+    .filter(function (d) { return d.el; });
+
+  function sync() {
+    var active = document.activeElement;
+    var openNow = dialogs.filter(function (d) { return d.el.isConnected && d.isOpen(d.el); });
+    var top = openNow[0];
+    var opened = null;
+    var closed = null;
+    dialogs.forEach(function (d) {
+      var open = openNow.indexOf(d) >= 0;
+      if (open && !d.open) { d.opener = active; opened = opened || d; }
+      if (!open && d.open) closed = d;
+      d.open = open;
+      d.el.inert = d !== top;
+    });
+    app.inert = !!top;
+    if (burgerBtn) burgerBtn.setAttribute('aria-expanded', String(document.getElementById('burger-panel').classList.contains('open')));
+    if (opened) document.getElementById(opened.focus).focus({ preventScroll: true });
+    else if (closed && closed.opener && closed.opener !== document.body) closed.opener.focus({ preventScroll: true });
+  }
+
+  var observer = new MutationObserver(sync);
+  dialogs.forEach(function (d) {
+    observer.observe(d.el, { attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+  });
+  observer.observe(document.body, { childList: true });
+  sync();
+});
+
+// =====================================================================
 // BURGER MENU — init on DOMContentLoaded so panel HTML is available
 // =====================================================================
 // Language, JSON data-viewer, uncertainty explainer, and GitHub link
@@ -14038,7 +14355,12 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   btn.addEventListener('click', openBurger);
   if (closeBtn) closeBtn.addEventListener('click', closeBurger);
   overlay.addEventListener('click', closeBurger);
-  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeBurger(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Escape') return;
+    // The JSON drawer opens above the menu and closes first
+    if (document.getElementById('data-viewer-drawer').classList.contains('open')) return;
+    closeBurger();
+  });
   var replayBtn = document.getElementById('burger-replay-demo');
   if (replayBtn) {
     replayBtn.addEventListener('click', function () {
@@ -14091,8 +14413,8 @@ const TRANSLATIONS = {
         pageTitle: 'Hominines — Evolution & Migrations on Earth',
         appSubtitle: 'Explore nearly seven and a half million years of human migrations',
         language: 'Language',
-        pageTranslateDesigned: 'This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
-        browserTranslateHint: 'This page can be translated from its core languages (EN, FR) into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
+        pageTranslateDesigned: 'This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
+        browserTranslateHint: 'This page can be translated from English into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
         mapLayers: 'Map layers',
         displayBurgerSection: 'Display',
         aboutAppTitle: 'The project',
@@ -14113,10 +14435,12 @@ const TRANSLATIONS = {
         debateTitle: 'Scientific debate',
         logoSub: 'Evolution · Migrations · Pigmentation',
         noSpecies: 'No species at this period',
+        lastReviewed: 'Last reviewed',
+        figureAria: 'Body silhouette', figureSpectrumAria: 'Diversity of the species Homo sapiens',
         mapUnavailable: 'The map could not load. The timeline and the species details still work. Check your connection and reload to see the map.',
         // Panel details
         period: 'Period', pigmentationTitle: 'Pigmentation',
-        skinLabel: 'Skin', eyesLabel: 'Eyes', hairLabel: 'Hair / Coat',
+        skinLabel: 'Skin colour', eyesLabel: 'Eyes', hairLabel: 'Hair / fur',
         splitVariant: 'Split swatches (☯) indicate variability within the species.',
         biometricsTitle: 'Biometrics',
         heightM: 'Height (♂)', heightF: 'Height (♀)',
@@ -14132,6 +14456,8 @@ const TRANSLATIONS = {
         // Tooltips UI
         playTitle: 'Auto-play — watch migrations in real time',
         scrubberTitle: 'Drag to navigate through time',
+        timelineSlider: 'Date on the timeline', timeAgo: '{time} ago',
+        zoomIn: 'Zoom in', zoomOut: 'Zoom out',
         layerSitesTitle: 'Show / hide fossil sites',
         layerMigrationsTitle: 'Show / hide migration routes',
         layerRangeTitle: 'Show / hide geographic ranges',
@@ -14220,7 +14546,7 @@ const TRANSLATIONS = {
         welcomeStart: 'Discover',
         welcomeIconHominin: 'Hominins',
         welcomeIconHomininSub: '(The different human species)',
-        welcomeIconArt: 'Works and traces',
+        welcomeIconArt: 'Artworks and traces',
         welcomeIconTools: 'Tools and objects',
         welcomeBlurb: 'Discover the application in 30 seconds through the story of Homo sapiens.',
         demoTitle: 'Discovering the application',
@@ -14250,8 +14576,8 @@ const TRANSLATIONS = {
         pageTitle: 'Hominines — Évolution et migrations sur Terre',
         appSubtitle: 'Explorer près de sept millions et demi d’années de migrations humaines',
         language: 'Langue',
-        pageTranslateDesigned: 'Cette page peut être traduite depuis ses langues d’origine (EN, FR) vers n’importe quelle autre langue. Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
-        browserTranslateHint: 'Cette page peut être traduite depuis ses langues d’origine (EN, FR) vers n’importe quelle autre langue, y compris le <strong>{lang}</strong> (<code>{code}</code>). Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
+        pageTranslateDesigned: 'Cette page peut être traduite de l’anglais vers n’importe quelle autre langue. Choisissez d’abord <strong>English</strong> ci-dessus. Utilisez ensuite un navigateur comme Chrome ou Edge et cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
+        browserTranslateHint: 'Cette page peut être traduite de l’anglais vers n’importe quelle autre langue, y compris le <strong>{lang}</strong> (<code>{code}</code>). Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
         mapLayers: 'Couches de la carte',
         displayBurgerSection: 'Affichage',
         aboutAppTitle: 'Le projet',
@@ -14272,6 +14598,8 @@ const TRANSLATIONS = {
         debateTitle: 'Débat scientifique',
         logoSub: 'Évolution · Migrations · Pigmentation',
         noSpecies: 'Aucune espèce à cette période',
+        lastReviewed: 'Dernière révision :',
+        figureAria: 'Silhouette morphologique', figureSpectrumAria: 'Diversité de l’espèce Homo sapiens',
         mapUnavailable: 'La carte n’a pas pu se charger. La frise et les fiches des espèces restent utilisables. Vérifiez votre connexion et rechargez la page pour voir la carte.',
         period: 'Période', pigmentationTitle: 'Pigmentation',
         skinLabel: 'Peau', eyesLabel: 'Yeux', hairLabel: 'Cheveux / pelage',
@@ -14289,6 +14617,8 @@ const TRANSLATIONS = {
         experimentalWarning: 'Expérimental · Généré avec l’IA · Vérifier les sources',
         playTitle: 'Lecture automatique — voir les migrations en temps réel',
         scrubberTitle: 'Glisser pour parcourir le temps',
+        timelineSlider: 'Date sur la frise', timeAgo: 'il y a {time}',
+        zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière',
         layerSitesTitle: 'Afficher / masquer les sites fossiles',
         layerMigrationsTitle: 'Afficher / masquer les routes de migration',
         layerRangeTitle: 'Afficher / masquer les aires géographiques',
@@ -14461,8 +14791,15 @@ window.i18next = (function () {
 // APPLY TRANSLATIONS TO DOM
 // =====================================================================
 function pageTranslateActive() {
-  return /\btranslated-(ltr|rtl)\b/.test(document.documentElement.className || '');
+  return pageIsTranslated();
 }
+
+// The browser translated the page: drop the invitation and format the date for the new language.
+new MutationObserver(function () {
+  if (!pageTranslateActive()) return;
+  syncBrowserTranslateHint();
+  updateTimeLabel();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'lang'] });
 
 function browserPrimaryLang() {
   try {
@@ -14499,7 +14836,7 @@ function i18nHtmlOrFallback(key, fallback) {
 function pageTranslateDesignedHtml() {
   return i18nHtmlOrFallback(
     'ui.pageTranslateDesigned',
-    'This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).'
+    'This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).'
   );
 }
 
@@ -14507,7 +14844,7 @@ function browserTranslateHintHtml() {
   if (!browserWantsPageTranslate()) return '';
   const code = browserPrimaryLang();
   const name = humanBrowserLangName(code);
-  const fallback = 'This page can be translated from its core languages (EN, FR) into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).';
+  const fallback = 'This page can be translated from English into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).';
   const tpl = i18nHtmlOrFallback('ui.browserTranslateHint', fallback);
   return String(tpl).split('{lang}').join(name).split('{code}').join(code);
 }
@@ -14521,7 +14858,7 @@ function syncBrowserTranslateHint() {
   const bannerText = document.getElementById('page-translate-banner-text');
   if (welcomeHint && welcomePanel) {
     welcomeHint.innerHTML = html;
-    welcomePanel.hidden = !html;
+    welcomePanel.hidden = !html || pageTranslateActive();
   }
   if (burgerHint) {
     burgerHint.innerHTML = pageTranslateDesignedHtml();
@@ -14543,6 +14880,7 @@ function applyDocumentSourceLang() {
   if (pageTranslateActive()) return;
   const lng = (typeof currentDataLang === 'function') ? currentDataLang() : 'en';
   document.documentElement.setAttribute('lang', lng);
+  document.documentElement.setAttribute('data-source-lang', lng);
   document.documentElement.setAttribute('translate', lng === 'en' ? 'yes' : 'no');
 }
 
@@ -14580,7 +14918,7 @@ function setWelcomeCopy() {
   setHtml('welcome-tagline', t('welcomeTagline', 'From African origins to the peopling of the world'));
   setHtml('welcome-critics-note', t('welcomeCriticsNote', 'Experimental - Draft for comments'));
   setHtml('welcome-icon-hominin', t('welcomeIconHominin', 'Hominins') + '<span class="welcome-landmark-sub" id="welcome-icon-hominin-sub">' + t('welcomeIconHomininSub', '(The different human species)') + '</span>');
-  setHtml('welcome-icon-art', t('welcomeIconArt', 'Works and traces'));
+  setHtml('welcome-icon-art', t('welcomeIconArt', 'Artworks and traces'));
   setHtml('welcome-icon-tools', t('welcomeIconTools', 'Tools and objects'));
   setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in 30 seconds through the story of Homo sapiens.'));
   setHtml('welcome-start-label', t('welcomeStart', 'Discover'));
@@ -14683,6 +15021,12 @@ function applyTranslations() {
     const fullKey = key.startsWith('ui.') ? key : ('ui.' + key);
     el.title = t(fullKey);
   });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  updateTimelineSliderValue();
+  localiseMapControls();
 
   // Rebuild skin band and events band so data-tip tooltips are translated
   if (typeof buildSkinBand === 'function') {
@@ -14961,6 +15305,7 @@ window.addEventListener('load', initDataViewer);
 
   // Click on bands (not on the handle) jumps to that time — ignore Play (inside this wrapper)
   wrapper.addEventListener('click', function(e) {
+    if (!e.detail) return; // keyboard or screen reader: no pointer position to read
     if (e.target === document.getElementById('timeline-scrubber')) return;
     if (e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
     applyX(e.clientX);
@@ -15057,11 +15402,6 @@ function initWelcome() {
       if (banner) banner.hidden = true;
     });
   }
-  try {
-    new MutationObserver(function () {
-      if (pageTranslateActive()) syncBrowserTranslateHint();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  } catch (e) { /* ignore */ }
 
   var btn = document.getElementById('welcome-start-btn');
   if (btn) {
@@ -15091,7 +15431,7 @@ bootWelcome();
 
 </script>
 <div id="data-viewer-overlay" class="data-viewer-overlay" hidden aria-hidden="true"></div>
-<aside id="data-viewer-drawer" class="data-viewer-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dvh">
+<div id="data-viewer-drawer" class="data-viewer-drawer" hidden role="dialog" aria-modal="true" aria-labelledby="dvh">
   <div class="data-viewer-header">
     <h2 id="dvh" class="data-viewer-title">Raw data (JSON-LD)</h2>
     <button id="btn-copy-json" class="btn-copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span id="copy-label">Copy</span></button>
@@ -15105,11 +15445,11 @@ bootWelcome();
     <button role="tab" aria-selected="false" data-tab="events"  class="dv-tab">Milestones</button>
   </div>
   <div class="data-viewer-body"><pre class="data-viewer-pre"><code class="language-json" id="json-code" translate="no"></code></pre></div>
-</aside>
+</div>
 
   <!-- ===== BURGER PANEL ===== -->
   <div id="burger-overlay"></div>
-  <div id="burger-panel" role="dialog" aria-label="Menu">
+  <div id="burger-panel" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div id="burger-panel-header">
       <div id="burger-app-title">Hominin<span>es</span></div>
       <button id="burger-close" type="button" data-testid="burger-close">
@@ -15134,7 +15474,7 @@ bootWelcome();
             <span data-i18n="ui.themeLabel">Theme</span>
           </button>
         </div>
-        <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from its core languages (EN, FR) into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
+        <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
         <div class="burger-btn-row" style="margin-top:var(--space-3)">
           <button id="burger-replay-demo" type="button" class="layer-btn" data-testid="burger-replay-demo">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
@@ -15171,7 +15511,7 @@ bootWelcome();
 
   <!-- ===== WELCOME MODAL ===== -->
   <div id="welcome-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
-    <div id="welcome-modal">
+    <div id="welcome-modal" tabindex="-1">
       <div>
         <div class="welcome-logo" id="welcome-title">Hominin<span>es</span> Origins</div>
         <div class="welcome-tagline" id="welcome-tagline">From African origins to the peopling of the world</div>
@@ -15207,7 +15547,7 @@ bootWelcome();
             <span class="welcome-glyph" id="welcome-glyph-beads" title="Symbolic behaviour" data-picto="📿"></span>
             <span class="welcome-glyph" id="welcome-glyph-burial" title="Symbolic behaviour" data-picto="⚰"></span>
           </span>
-          <div class="welcome-landmark-label" id="welcome-icon-art">Works and traces</div>
+          <div class="welcome-landmark-label" id="welcome-icon-art">Artworks and traces</div>
         </div>
         <div class="welcome-landmark">
           <span class="welcome-landmark-icon welcome-landmark-icon--cluster" aria-hidden="true">
@@ -15243,7 +15583,7 @@ bootWelcome();
   <!-- Shared tooltip for events band (JS-driven, matches app tooltip style) -->
   <div id="band-tooltip"></div>
 
-  <div id="demo-overlay" hidden data-testid="demo-overlay" role="region" aria-label="Introduction">
+  <div id="demo-overlay" hidden data-testid="demo-overlay" role="region" aria-labelledby="demo-title">
     <div class="demo-chrome">
       <div class="demo-title" id="demo-title">Discovering the application</div>
       <div class="demo-chrome-actions">
