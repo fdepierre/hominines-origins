@@ -24,6 +24,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Wilde et al. (2014) — Direct evidence for positive selection of skin, hair and eye pigmentation in Europeans | 10.1073/pnas.1316513111 | European pigmentation selection |
 | Günther & Jakobsson (2016) — Genes mirror migrations and cultures in prehistoric Europe | 10.1016/j.gde.2016.09.004 | Ancient genomics review |
 | Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
+| Günther et al. (2018) — Population genomics of Mesolithic Scandinavia | 10.1371/journal.pbio.2003703 | Scandinavian hunter-gatherer pigmentation, SF12 |
 
 ## Ancient genomics & population movements
 
@@ -78,6 +79,17 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Tu et al. (2026) — The oldest in situ Homo erectus crania in eastern Asia: The Yunxian site dates to ~1.77 Ma | 10.1126/sciadv.ady2270 | Yunxian burial dating, debated |
 | Liao et al. (2026) — Evidence for late Middle Pleistocene Homo erectus in mainland East Asia | 10.1038/s41586-026-11271-3 | Late H. erectus, ~324–184 ka |
 | Westaway et al. (2026) — Rainforest adaptation in late Homo erectus from southern China | 10.1038/s41586-026-11155-6 | Companion study of the same sites |
+| Sutikna et al. (2016) — Revised stratigraphy and chronology for Homo floresiensis at Liang Bua in Indonesia | 10.1038/nature17179 | H. floresiensis chronology |
+| Brown et al. (2004) — A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia | 10.1038/nature02999 | H. floresiensis description, LB1 |
+| Kubo et al. (2013) — Brain size of Homo floresiensis and its evolutionary implications | 10.1098/rspb.2013.0338 | LB1 brain volume |
+| Montgomery (2013) — Primate brains, the 'island rule' and the evolution of Homo floresiensis | 10.1016/j.jhevol.2013.08.006 | LB1 body mass range |
+| Jungers et al. (2016) — The evolution of body size and shape in the human career | 10.1098/rstb.2015.0247 | Body size comparisons |
+| Will & Stock (2015) — Spatial and temporal variation of body size among early Homo | 10.1016/j.jhevol.2015.02.009 | Dmanisi height |
+| Pablos et al. (2012) — New foot remains from the Gran Dolina-TD6 Early Pleistocene site | 10.1016/j.jhevol.2012.06.008 | H. antecessor height |
+| Robbins et al. (2021) — Providing context to the Homo naledi fossils | 10.1016/j.chemgeo.2021.120108 | H. naledi minimum age, ~241 ka |
+| Garvin et al. (2017) — Body size, brain size, and sexual dimorphism in Homo naledi from the Dinaledi Chamber | 10.1016/j.jhevol.2017.06.010 | H. naledi height and weight |
+| Madupe et al. (2026) — Proteomic analysis of dental enamel from 20 Homo naledi individuals shows no male markers | 10.1016/j.cell.2026.05.044 | H. naledi sex determination |
+| DeSilva et al. (2023) — Human brains have shrunk: the questions are when and why | 10.3389/fevo.2023.1191274 | Pleistocene H. sapiens brain volume |
 
 ## Key cultural milestones
 

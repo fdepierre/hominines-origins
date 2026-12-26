@@ -13,6 +13,12 @@
 > pending" is Cazenave et al. (2025), a reply to Daver et al. (2022), not to
 > Williams et al. (2026) — 25 December 2026.
 >
+> **Dates and measurements update:** dates, heights, weights and brain volumes
+> aligned with `app/data/species.json` from cited sources for *H. habilis*,
+> *H. naledi*, *H. floresiensis*, *H. antecessor*, *H. e. georgicus*,
+> *Ardipithecus* and Upper Palaeolithic *H. sapiens*. Some sources were read as
+> abstracts only — 26 December 2026.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -50,7 +56,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: ardipithecus -->
 **Phylogeny:** Forest-dwelling hominin described in 2009 by Tim White et al. "Ardi" skeleton (ARA-VP-6/500) from Aramis (Middle Awash, Ethiopia). Preceded by *Ardipithecus kadabba* (5.8–5.2 Ma).[^T3]
 
-**Biometrics:** female height ~120 cm; female weight ~50 kg; cranial volume 300–350 cm³.
+**Biometrics:** female height ~120 cm; female weight ~50 kg (single skeleton, "Ardi");[^T3] a 2016 study gives ~32 kg for the same skeleton.[^T3b] Male values are not documented. Cranial volume 300–350 cm³.
 
 **Morphology:** remarkable evolutionary mosaic: short, broad pelvis adapted to bipedalism but a divergent, opposable big toe permitting climbing. Long arms, long flexible fingers. Reduced sexual dimorphism in canines (suggesting less competitive sociality than chimpanzees). Lived in a wooded habitat, contradicting the savanna hypothesis for the origin of bipedalism.
 
@@ -75,6 +81,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 ## 2. *Homo habilis* — 2.4 to 1.4 million years
 <!-- catalogue-id: habilis -->
 **Phylogeny:** First recognised member of the genus *Homo*; contemporary with *Australopithecus*. Coherent species status still debated (Wood & Collard 1999).[^4]
+
+**Chronology:** the ~2.4 Ma start follows the A.L. 666-1 maxilla from Hadar (2.33 ± 0.07 Ma), described as *Homo* aff. *H. habilis*.[^HB1] Spoor et al. (2015) separate that maxilla from *H. habilis*, but infer that the *H. habilis* lineage originated before 2.3 Ma.[^HB2] The older *Homo* teeth from Ledi-Geraru (~2.78 Ma) are shown as *Homo* sp., not as *H. habilis*.[^LG1]
 
 **Biometrics:** male height ~130–135 cm; female height ~100–120 cm; male weight ~37 kg; brain volume 500–900 cm³.
 
@@ -102,7 +110,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: georgicus -->
 **Phylogeny:** Archaic *Homo erectus* population found at Dmanisi (Georgia). Oldest known hominins outside Africa. Five skulls described by Lordkipanidze et al. (2013) show exceptionally wide morphological variability within a single synchronous population.[^T4]
 
-**Biometrics:** male height ~145–166 cm; male weight ~40–50 kg; cranial volume 546–775 cm³ (skull D4500: 546 cm³).
+**Biometrics:** height ~147–153 cm (two individuals, sex not assigned);[^T4b] a 2016 study gives ~139 cm for one Dmanisi individual.[^T3b] The earlier 145–166 cm range could not be confirmed in an accessible source (26 December 2026). Weight ~40–50 kg; cranial volume 546–775 cm³ (skull D4500: 546 cm³).
 
 **Morphology:** skull D4500 ("Skull 5"): a very small neurocranium combined with a massive, prognathic face — an unmatched combination. Gracile stature, modern-like limb proportions. No chin, brow ridge marked but variable.
 
@@ -142,6 +150,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 ## 5b. *Homo antecessor* — ~1.2 million to 770,000 years
 <!-- catalogue-id: antecessor -->
 **Phylogeny:** Discovered 1994–1997 at Atapuerca (Spain; Sima del Elefante and Gran Dolina TD6). Long considered a candidate for the common ancestor of Neanderthals and *Sapiens*. This interpretation is **revised in 2026** by Hublin et al. in light of the Thomas Quarry I fossils (Morocco, 773 ka), which now occupy this basal position.[^T5][^T6]
+
+**Biometrics:** minimum height ~173 cm (male formula) or ~168 cm (female formula). Both come from the same foot bone, not from two individuals.[^T5b] Weight not documented.
 
 **Debate:** phylogenetic status entirely rethought in 2026: a sister population (not an ancestor) to the clade leading to the Thomas Quarry I hominins and beyond. The modern-looking facial traits would represent morphological convergence.
 
@@ -197,24 +207,24 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
 | sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~115 / n/a | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
-| ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | n/a / ~120 | n/a / ~50 | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
+| ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | Not documented / ~120 | Not documented / ~50 (~32 in a 2016 study) | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | afarensis | *A. afarensis* | 4.1–2.7 Ma | 150 / 105 | 42 / 29 | 385–550 | Fur + lightly pigmented skin | Brown | Fur | ⚠️ |
 | stw573 | *Australopithecus* sp., StW 573 ("Little Foot") | 3.83–3.51 Ma | Not documented | Not documented | ≥ 408 (minimum; endocast crushed) | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxonomy and chronology both disputed |
 | australopithecus-ledi-geraru | *Australopithecus* sp., Ledi-Geraru (unnamed) | 2.8–2.6 Ma | Not documented (13 teeth only) | Not documented | Not documented — no associated cranium | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxon not formally named |
 | habilis | *H. habilis* | 2.4–1.4 Ma | 130–135 / 100–120 | 37 / 32 | 500–900 | Pelage → dark transition | Brown | Transitional | ⚠️ |
 | erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Black/very dark** since ~1.2 Ma | Brown | Black, curly | 🔬 MC1R |
-| georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | 145–166 / n/a | 40–50 / n/a | 546–775 | Dark | Brown | Dark, curly | ⚠️ |
-| antecessor | *H. antecessor* | 1.2 Ma–770 ka | 165–175 / n/a | n/a | ~1,000 | Dark | Brown | Dark | ⚠️ |
+| georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50 / n/a | 546–775 | Dark | Brown | Dark, curly | ⚠️ |
+| antecessor | *H. antecessor* | 1.2 Ma–770 ka | ~173 / ~168 (minimum; two formulas, same bone) | Not documented | ~1,000 | Dark | Brown | Dark | ⚠️ |
 | heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / 51 | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
-| naledi | *H. naledi* | 335–241 ka | 145 / n/a | 40 / n/a | 465–610 | Dark | Brown | Dark | ⚠️ |
-| floresiensis | *H. floresiensis* | 190–50 ka | n/a / 106 | n/a / 25 | ~426 | Dark | Brown | Dark | ⚠️ |
+| naledi | *H. naledi* | 335–241 ka | ~144 (139–156), sexes not separated | ~37 (34–44), sexes not separated | 465–610 | Dark | Brown | Dark | ⚠️ |
+| floresiensis | *H. floresiensis* | 100–60 ka (attributed stone tools: 190–50 ka) | Not documented / ~106 | ~28 (16–41 depending on method), sexes not separated | ~426 | Dark | Brown | Dark | ⚠️ |
 | neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / ~54 | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
 | sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ✅ African DNA |
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | ~1,450–1,550 | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
-| sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,400 | **Dark** (347/348 individuals) | Dark; light-eye peak ~14–4 ka | Dark | ✅ 348 genomes |
-| sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~167–172 / ~155–163 | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
+| sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** (347/348 individuals) | Dark; light-eye peak ~14–4 ka | Dark | ✅ 348 genomes |
+| sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~167–172 / ~155–163 | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~152–158 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: black (direct DNA) | ✅ Direct DNA |
 | sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~168–175 / ~156–163 | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
 | — | *H. sapiens* Present (global) | 0 ka | Highly variable (≈155–185 / ≈145–175) | Highly variable (≈50–90 / ≈40–80) | ~1,200–1,500 | Continuous spectrum, very dark to very light; dark skin is the ancestral state and remains the global majority; light skin = recent regional adaptations | Brown dominant globally; light eyes common mainly in Europe and parts of West Asia | Highly diverse (black, brown, blond, red; straight to curly), polygenic architecture | ✅ Modern genomics + multi-regional ancient DNA |
@@ -228,24 +238,24 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | id | Footnotes | TaxonomyDebateLevel | TaxonomyEvidenceType | BehaviorDebateLevel | BehaviorEvidenceType | PigmentationDebateLevel | PigmentationEvidenceType |
 |---|---|---|---|---|---|---|---|
 | sahelanthropus | T1, T2, T2b, T2c | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| ardipithecus | T3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| ardipithecus | T3, T3b | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | afarensis | 1, 2, 3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | stw573 | LF1, LF2 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
-| habilis | 4, 2, 3 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| habilis | 4, 2, 3, HB1, HB2, LG1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | erectus | 5, 3, E1, E2 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
-| georgicus | T4 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| antecessor | T5, T6 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| georgicus | T4, T4b, T3b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | neanderthal | 7, 8, 9, 10, NE1, NE2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
-| naledi | T8, T8b, T8c | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| floresiensis | FL1, FL2 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| naledi | T8, T8b, T8c, T8d, T8e, T8f | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-levant | 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-upper-paleo | 17 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-mesolithic | 6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-upper-paleo | 17, UP1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-mesolithic | 6, ME1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-bronze | 6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
@@ -324,3 +334,17 @@ that verification over the whole repository.
 [^DV3]: Ruan Q.-J. et al., "Denisovans from southwestern China and their subsistence strategies", *Nature* (2026). DOI [10.1038/s41586-026-10997-4](https://doi.org/10.1038/s41586-026-10997-4)
 [^DV4]: Xing S. et al., "Middle–Late Pleistocene Denisovans and unresolved *Homo* in southern China", *Nature* (2026). DOI [10.1038/s41586-026-11341-6](https://doi.org/10.1038/s41586-026-11341-6)
 [^TU1]: Tu H. et al., "The oldest in situ *Homo erectus* crania in eastern Asia: The Yunxian site dates to ~1.77 Ma", *Science Advances* 12(8) (2026). DOI [10.1126/sciadv.ady2270](https://doi.org/10.1126/sciadv.ady2270)
+[^HB1]: Kimbel W.H., Johanson D.C. & Rak Y., "Systematic assessment of a maxilla of *Homo* from Hadar, Ethiopia", *American Journal of Physical Anthropology* 103:235–262 (1997). PMID [9209580](https://pubmed.ncbi.nlm.nih.gov/9209580/). Its DOI, `10.1002/(SICI)1096-8644(199706)103:2<235::AID-AJPA8>3.0.CO;2-S`, uses an old format that `scripts/check_dois.py` cannot parse; it was checked by hand on Crossref on 26 December 2026.
+[^HB2]: Spoor F. et al., "Reconstructed *Homo habilis* type OH 7 suggests deep-rooted species diversity in early *Homo*", *Nature* 519:83–86 (2015). DOI [10.1038/nature14224](https://doi.org/10.1038/nature14224)
+[^T3b]: Jungers W.L. et al., "The evolution of body size and shape in the human career", *Philosophical Transactions of the Royal Society B* (2016). DOI [10.1098/rstb.2015.0247](https://doi.org/10.1098/rstb.2015.0247)
+[^T4b]: Will M. & Stock J.T., "Spatial and temporal variation of body size among early *Homo*", *Journal of Human Evolution* 82:15–33 (2015). DOI [10.1016/j.jhevol.2015.02.009](https://doi.org/10.1016/j.jhevol.2015.02.009)
+[^T5b]: Pablos A. et al., "New foot remains from the Gran Dolina-TD6 Early Pleistocene site (Sierra de Atapuerca, Burgos, Spain)", *Journal of Human Evolution* (2012). DOI [10.1016/j.jhevol.2012.06.008](https://doi.org/10.1016/j.jhevol.2012.06.008)
+[^T8d]: Robbins J.L. et al., "Providing context to the *Homo naledi* fossils", *Chemical Geology* (2021). DOI [10.1016/j.chemgeo.2021.120108](https://doi.org/10.1016/j.chemgeo.2021.120108)
+[^T8e]: Garvin H.M. et al., "Body size, brain size, and sexual dimorphism in *Homo naledi* from the Dinaledi Chamber", *Journal of Human Evolution* (2017). DOI [10.1016/j.jhevol.2017.06.010](https://doi.org/10.1016/j.jhevol.2017.06.010)
+[^T8f]: Madupe P.P. et al., "Proteomic analysis of dental enamel from 20 *Homo naledi* individuals shows no male markers", *Cell* 189:4415–4424 (2026). DOI [10.1016/j.cell.2026.05.044](https://doi.org/10.1016/j.cell.2026.05.044). The authors do not rule out males that had lost the tested gene.
+[^FL3]: Sutikna T. et al., "Revised stratigraphy and chronology for *Homo floresiensis* at Liang Bua in Indonesia", *Nature* 532:366–369 (2016). DOI [10.1038/nature17179](https://doi.org/10.1038/nature17179)
+[^FL4]: Brown P. et al., "A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia", *Nature* (2004). DOI [10.1038/nature02999](https://doi.org/10.1038/nature02999)
+[^FL5]: Kubo D. et al., "Brain size of *Homo floresiensis* and its evolutionary implications", *Proceedings of the Royal Society B* (2013). DOI [10.1098/rspb.2013.0338](https://doi.org/10.1098/rspb.2013.0338)
+[^FL6]: Montgomery S.H., "Primate brains, the 'island rule' and the evolution of *Homo floresiensis*", *Journal of Human Evolution* (2013). DOI [10.1016/j.jhevol.2013.08.006](https://doi.org/10.1016/j.jhevol.2013.08.006)
+[^UP1]: DeSilva J. et al., "Human brains have shrunk: the questions are when and why", *Frontiers in Ecology and Evolution* (2023). DOI [10.3389/fevo.2023.1191274](https://doi.org/10.3389/fevo.2023.1191274)
+[^ME1]: Günther T. et al., "Population genomics of Mesolithic Scandinavia: Investigating early postglacial migration routes and high-latitude adaptation", *PLOS Biology* (2018). DOI [10.1371/journal.pbio.2003703](https://doi.org/10.1371/journal.pbio.2003703)
