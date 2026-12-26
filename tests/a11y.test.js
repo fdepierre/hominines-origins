@@ -61,12 +61,101 @@ async function runA11yTests(options = {}) {
     assert(label && label.length > 0, `Catalogue language selector has aria-label: "${label}"`);
   });
 
-  await test('Map container has a role or landmark', async () => {
-    const hasRole = await page.evaluate(() => {
-      const map = document.getElementById('map');
-      return map ? (!!map.getAttribute('role') || !!map.getAttribute('aria-label') || map.tagName === 'MAIN') : false;
+  await test('Map is a named region with named controls', async () => {
+    const names = await page.evaluate(() => ['.maplibregl-canvas', '.maplibregl-ctrl-zoom-in', '.maplibregl-ctrl-zoom-out']
+      .map((q) => (document.querySelector('#map ' + q) || document.body).getAttribute('aria-label')));
+    assert(names.join() === 'Map,Zoom in,Zoom out', `Map region and zoom buttons are named (got ${names.join()})`);
+  });
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // KEYBOARD AND SCREEN READER
+  // ═══════════════════════════════════════════════════════════════════════════
+  console.log(`\n${BOLD}◆ KEYBOARD AND SCREEN READER${RESET}`);
+
+  await test('Timeline slider follows the keyboard', async () => {
+    await setTime(page, -438000);
+    await page.focus('#timeline-scrubber');
+    const read = () => page.evaluate(() => {
+      const el = document.getElementById('timeline-scrubber');
+      return { time: currentTime, now: Number(el.getAttribute('aria-valuenow')), text: el.getAttribute('aria-valuetext') };
     });
-    assertSoft(hasRole, 'Map container has ARIA role or label (nice to have)');
+    const start = await read();
+    assert(start.text === '438,000 years ago', `Slider reads the date in words (got "${start.text}")`);
+    await page.keyboard.press('ArrowRight');
+    const right = await read();
+    assert(right.time > start.time && right.now === Math.round(right.time), 'Right arrow moves forward in time');
+    await page.keyboard.press('PageDown');
+    const pageDown = await read();
+    assert(pageDown.time < start.time, 'Page Down moves back by a larger step');
+    await page.keyboard.press('Home');
+    assert((await read()).now === -7500000, 'Home goes to the start of the timeline');
+    await page.keyboard.press('End');
+    assert((await read()).now === -2000, 'End goes to the end of the timeline');
+  });
+
+  for (const [name, box, item] of [
+    ['Species rows', '#timeline-lanes', '.species-lane'],
+    ['Milestones band', '#events-band-track', '.event-marker'],
+  ]) {
+    await test(`${name}: one Tab stop, arrows and Enter`, async () => {
+      const stops = await page.evaluate(([b, i]) => document.querySelectorAll(`${b} ${i}[tabindex="0"]`).length, [box, item]);
+      assert(stops === 1, `${name} take one Tab stop (got ${stops})`);
+      await page.focus(`${box} ${item}[tabindex="0"]`);
+      await page.keyboard.press('Home');
+      await page.keyboard.press('ArrowDown');
+      const focused = await page.evaluate((i) => {
+        const el = document.activeElement;
+        return { ok: el.matches(i), name: el.getAttribute('aria-label'), id: el.dataset.eventId || '' };
+      }, item);
+      assert(focused.ok && focused.name, `Arrow key moves to "${focused.name}"`);
+      await setTime(page, -7500000);
+      await page.keyboard.press('Enter');
+      const after = await page.evaluate((id) => {
+        const ev = EVENTS_DATA.find((e) => e.id === id);
+        return { time: currentTime, expected: ev ? ev.time : null };
+      }, focused.id);
+      assert(after.expected === null ? after.time > -7500000 : after.time === after.expected,
+        `Enter moves the timeline (now ${after.time})`);
+    });
+  }
+
+  await test('Map markers are named after what they show', async () => {
+    await page.evaluate(() => setMapSpeciesFocus(null)); // the species picked above filters the milestones
+    await setTime(page, -2000);
+    const st = await page.evaluate(() => ({
+      generic: document.querySelectorAll('#map [aria-label="Map marker"]').length,
+      events: [...document.querySelectorAll('.maplibre-event-marker')].map((el) => el.getAttribute('aria-label')),
+    }));
+    assert(st.generic === 0, `No marker is announced as "Map marker" (got ${st.generic})`);
+    assert(st.events.length > 0 && st.events.every((n) => / ago$/.test(n)), `Milestones give name and date ("${st.events[0]}")`);
+  });
+
+  await test('Menu and JSON drawer hold the focus and give it back', async () => {
+    const state = () => page.evaluate(() => ({
+      focus: document.activeElement.id,
+      expanded: document.getElementById('burger-btn').getAttribute('aria-expanded'),
+      app: document.getElementById('app').inert,
+      menu: document.getElementById('burger-panel').inert,
+      drawer: document.getElementById('data-viewer-drawer').inert,
+    }));
+    const is = (s, ...v) => [s.focus, s.expanded, s.app, s.menu, s.drawer].join() === v.join();
+    const closed = await state();
+    assert(!closed.app && closed.menu && closed.drawer, 'Closed panels cannot take the focus');
+    await page.focus('#burger-btn');
+    await page.keyboard.press('Enter');
+    let s = await state();
+    assert(is(s, 'burger-close', 'true', true, false, true), `Menu takes the focus (${JSON.stringify(s)})`);
+    await page.focus('#btn-data-viewer');
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(100);
+    s = await state();
+    assert(is(s, 'btn-close-data-viewer', 'true', true, true, false), `JSON drawer takes the focus (${JSON.stringify(s)})`);
+    await page.keyboard.press('Escape');
+    s = await state();
+    assert(is(s, 'btn-data-viewer', 'true', true, false, true), `Escape returns to the menu (${JSON.stringify(s)})`);
+    await page.keyboard.press('Escape');
+    s = await state();
+    assert(is(s, 'burger-btn', 'false', false, true, true), `Escape returns to the page (${JSON.stringify(s)})`);
   });
 
   // ═══════════════════════════════════════════════════════════════════════════

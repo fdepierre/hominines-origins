@@ -120,6 +120,12 @@ The `TRANSLATIONS` object holds the interface strings in **English and French**;
 
 Any HTML built from JSON for MapLibre popups/markers or `#band-tooltip` must go through **`bandTipEscapeHtml()`**; roster names use **`scientificNameHtml()`** (`translate="no"`).
 
+Page translators do not all behave alike, so:
+- Name a container whose content changes with **`aria-labelledby`**, not `aria-label`: with `aria-label`, Google’s translator stops translating what is added to it later.
+- Text that changes many times per second must keep its words in a separate node (see `updateTimeLabel()`), otherwise it falls back to English while the timeline plays.
+- Keep `Ma` / `ka` in `translate="no"` when they stand alone (`formatTimeHtml()`, timeline ticks).
+- To know whether the page is translated, call `pageIsTranslated()`: Firefox changes `lang` but adds no class.
+
 ### Theme
 
 The app has dark and light modes controlled by `data-theme` on `<html>`. The visitor’s saved choice (`localStorage` `ho_theme`) wins; without one, the app follows the operating system setting (`prefers-color-scheme`), and falls back to light. CSS variables are defined in `:root` (dark) and `[data-theme="light"]`. Both modes must pass WCAG AA contrast (≥ 4.5:1).
