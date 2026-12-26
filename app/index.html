@@ -6324,7 +6324,7 @@ const SKIN_PERIODS = [
   {
     start: -10000, end: -5000, color: '#8a5030',
     label: { fr: 'Néolithique : transition intermédiaire', en: 'Neolithic: intermediate transition' },
-    tip: { fr: 'SLC24A5 en diffusion ; Ötzi (5 300 ans) : peau sombre attestée par ADN', en: 'SLC24A5 spreading; Ötzi (5,300 years): dark skin confirmed by DNA' },
+    tip: { fr: 'SLC24A5 en diffusion ; Ötzi (5 300 ans) : peau probablement plus foncée que celle des Européens actuels (ADN)', en: 'SLC24A5 spreading; Ötzi (5,300 years): skin probably darker than in present-day Europeans (DNA)' },
   },
   { start: -5000, end: -2000,
     color: '#2a1000',
@@ -10749,8 +10749,8 @@ const _EMBEDDED_SPECIES = {
         "en": "~70 kg"
       },
       "hominin:brain": {
-        "fr": "~1 450–1 550 cm³",
-        "en": "~1,450–1,550 cm³"
+        "fr": "1 363–1 524 cm³ (trois crânes)",
+        "en": "1,363–1,524 cm³ (three crania)"
       },
       "hominin:dimorphism": {
         "fr": "Faible",
@@ -10879,6 +10879,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403",
           "identifier": "10.1006/jhev.2000.0403",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Carretero et al. (2012) 10.1016/j.jhevol.2011.11.004",
+          "identifier": "10.1016/j.jhevol.2011.11.004",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Neubauer et al. (2018) 10.1126/sciadv.aao5961",
+          "identifier": "10.1126/sciadv.aao5961",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -11186,8 +11196,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 45.05,
           "lng": 1.07,
           "note": {
-            "fr": "Peintures rupestres — ~17 ka",
-            "en": "Cave paintings — ~17 ka"
+            "fr": "Peintures rupestres — ~21 ka (âge des vestiges associés)",
+            "en": "Cave paintings — ~21 ka (age of associated remains)"
           }
         },
         {
@@ -11198,8 +11208,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 43.38,
           "lng": -4.1,
           "note": {
-            "fr": "Peintures rupestres bisons — ~35 ka",
-            "en": "Bison cave paintings — ~35 ka"
+            "fr": "Art pariétal — au moins 35,6 ka ; bisons ~18–16,5 ka",
+            "en": "Cave art — at least 35.6 ka; bison ~18–16.5 ka"
           }
         },
         {
@@ -11315,12 +11325,12 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#909030",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~167–172 cm",
-        "en": "~167–172 cm"
+        "fr": "~164 cm",
+        "en": "~164 cm"
       },
       "hominin:heightF": {
-        "fr": "~155–163 cm",
-        "en": "~155–163 cm"
+        "fr": "~157 cm (moyenne avec le Paléolithique supérieur)",
+        "en": "~157 cm (mean including the Upper Palaeolithic)"
       },
       "hominin:weightM": {
         "fr": "~65 kg",
@@ -11466,6 +11476,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Günther et al. (2018) 10.1371/journal.pbio.2003703",
           "identifier": "10.1371/journal.pbio.2003703",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Cox et al. (2019) 10.1073/pnas.1910606116",
+          "identifier": "10.1073/pnas.1910606116",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
+          "identifier": "10.1073/pnas.2106743119",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -11486,8 +11506,8 @@ const _EMBEDDED_SPECIES = {
         "en": "~163–168 cm (slight reduction)"
       },
       "hominin:heightF": {
-        "fr": "~152–158 cm",
-        "en": "~152–158 cm"
+        "fr": "~151 cm",
+        "en": "~151 cm"
       },
       "hominin:weightM": {
         "fr": "~60–65 kg",
@@ -11502,8 +11522,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Intermédiaire → claire en augmentation (SLC24A5 en diffusion) ; Ötzi : peau sombre attestée",
-        "en": "Intermediate → lightening (SLC24A5 spreading); Ötzi: dark skin confirmed"
+        "fr": "Intermédiaire → claire en augmentation (SLC24A5 en diffusion) ; Ötzi : peau probablement plus foncée que celle des Européens actuels",
+        "en": "Intermediate → lightening (SLC24A5 spreading); Ötzi: skin probably darker than in present-day Europeans"
       },
       "hominin:skinColor": "#8a5030",
       "hominin:skinVariantColor": "#d0a078",
@@ -11516,8 +11536,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:eyesVariantColor": "#6ea0c8",
       "hominin:eyesVariant": "split",
       "hominin:hairDesc": {
-        "fr": "Variables ; Ötzi : cheveux noirs (ADN direct)",
-        "en": "Variable; Ötzi: black hair (direct DNA)"
+        "fr": "Variables ; Ötzi : allèles liés aux cheveux noirs (ADN direct)",
+        "en": "Variable; Ötzi: alleles linked to black hair (direct DNA)"
       },
       "hominin:hairColor": "#2a1000",
       "hominin:hairVariantColor": "#7a5020",
@@ -11554,8 +11574,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "La réduction de taille est liée à la sédentarisation et aux déficiences alimentaires. Tri-hybridation WHG + EEF (agriculteurs anatoliens) + début apport Yamna.",
-        "en": "Stature reduction linked to sedentism and dietary deficiencies. Three-way admixture of WHG + EEF (Anatolian farmers) + early Yamnaya input."
+        "fr": "Les premiers agriculteurs semblent plus petits que les groupes antérieurs, mais le rôle de l'agriculture (alimentation, maladies) ou de l'ascendance n'est pas tranché. Tri-hybridation WHG + EEF (agriculteurs anatoliens) + début apport Yamna.",
+        "en": "Early farmers appear shorter than earlier groups, but the respective roles of farming (diet, disease) and ancestry are unresolved. Three-way admixture of WHG + EEF (Anatolian farmers) + early Yamnaya input."
       },
       "hominin:regions": [
         {
@@ -11594,8 +11614,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 46.78,
           "lng": 10.84,
           "note": {
-            "fr": "\"L'homme des glaces\" — peau sombre + cheveux noirs, ~5 300 ans",
-            "en": "\"The Iceman\" — dark skin + black hair, ~5,300 years"
+            "fr": "\"L'homme des glaces\" — peau probablement plus foncée que celle des Européens actuels, ~5 300 ans",
+            "en": "\"The Iceman\" — skin probably darker than in present-day Europeans, ~5,300 years"
           }
         },
         {
@@ -11650,6 +11670,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Beleza et al. (2013) 10.1093/molbev/mss207",
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Wang et al. (2023) 10.1016/j.xgen.2023.100377",
+          "identifier": "10.1016/j.xgen.2023.100377",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
+          "identifier": "10.1073/pnas.2106743119",
+          "hominin:supports": "biometrics"
         }
       ]
     },
@@ -11666,12 +11696,12 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#A06020",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~168–175 cm",
-        "en": "~168–175 cm"
+        "fr": "~167 cm (âge du bronze)",
+        "en": "~167 cm (Bronze Age)"
       },
       "hominin:heightF": {
-        "fr": "~156–163 cm",
-        "en": "~156–163 cm"
+        "fr": "~156 cm (âge du bronze)",
+        "en": "~156 cm (Bronze Age)"
       },
       "hominin:weightM": {
         "fr": "~65–70 kg",
@@ -11838,6 +11868,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Beleza et al. (2013) 10.1093/molbev/mss207",
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Cox et al. (2019) 10.1073/pnas.1910606116",
+          "identifier": "10.1073/pnas.1910606116",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
+          "identifier": "10.1073/pnas.2106743119",
+          "hominin:supports": "biometrics"
         }
       ]
     }
@@ -12425,12 +12465,12 @@ const _EMBEDDED_EVENTS = {
       "hominin:color": "#E08020",
       "hominin:dateYearsBP": -75000,
       "hominin:category": "symbolic",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "J. Hum. Evol. 48:3 (2005)",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "d'Errico et al., J. Hum. Evol. 48:3 (2005) 10.1016/j.jhevol.2004.09.002",
       "description": {
-        "fr": "41+ perles Nassarius kraussianus — Blombos Cave, Afrique du Sud. 75 000 ans (OSL/TL).",
-        "en": "41+ Nassarius kraussianus beads — Blombos Cave, South Africa. 75,000 years (OSL/TL)."
+        "fr": "41 perles Nassarius kraussianus — Blombos Cave, Afrique du Sud. ~75 000 ans (sédiments datés par OSL/TL).",
+        "en": "41 Nassarius kraussianus beads — Blombos Cave, South Africa. ~75,000 years (sediments dated by OSL/TL)."
       },
       "location": {
         "@type": "Place",
@@ -12537,12 +12577,12 @@ const _EMBEDDED_EVENTS = {
       "hominin:color": "#E08020",
       "hominin:dateYearsBP": -47500,
       "hominin:category": "migration",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "Nature 626:341 (2024)",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Mylopotamitaki et al., Nature 626:341 (2024) 10.1038/s41586-023-06923-7",
       "description": {
-        "fr": "Ossements + industrie LRJ — Grotte de Ranis, Thuringe, Allemagne. Légèrement révisé de 45 000 à 47 500 ans (Nature 2024).",
-        "en": "Bones + LRJ industry — Ranis Cave, Thuringia, Germany. Revised from 45,000 to 47,500 years (Nature 2024)."
+        "fr": "Ossements (ADN mitochondrial) + industrie LRJ — Grotte de Ranis, Thuringe, Allemagne. Couches LRJ à partir de ~47 500 ans ; ossements datés directement entre ~47 000 et 42 200 ans.",
+        "en": "Bones (mitochondrial DNA) + LRJ industry — Ranis Cave, Thuringia, Germany. LRJ layers from ~47,500 years; bones directly dated to between ~47,000 and 42,200 years."
       },
       "location": {
         "@type": "Place",
@@ -12619,19 +12659,19 @@ const _EMBEDDED_EVENTS = {
       "@type": "Event",
       "@id": "art-altamira",
       "name": {
-        "fr": "Altamira (bisons, ~35 ka)",
-        "en": "Altamira (bison, ~35 ka)"
+        "fr": "Altamira (≥ 35,6 ka)",
+        "en": "Altamira (≥ 35.6 ka)"
       },
       "hominin:icon": "🎨",
       "hominin:color": "#A070D0",
-      "hominin:dateYearsBP": -35000,
+      "hominin:dateYearsBP": -35600,
       "hominin:category": "art",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Pike et al., Science 336:1409 (2012) 10.1126/science.1219957; García-Diez et al., J. Archaeol. Sci. 40:4098 (2013) 10.1016/j.jas.2013.05.011; Valladas et al., Radiocarbon 43:977 (2001) 10.1017/S0033822200041643",
       "description": {
-        "fr": "Peintures rupestres bisons — Altamira, Espagne. ~35 000 ans.",
-        "en": "Bison cave paintings — Altamira, Spain. ~35,000 years."
+        "fr": "Art pariétal — Altamira, Espagne. Un signe claviforme a au moins 35 600 ans (uranium-thorium). Les bisons polychromes sont bien plus récents : ~18 000 à 16 500 ans (carbone 14).",
+        "en": "Cave art — Altamira, Spain. A claviform sign is at least 35,600 years old (uranium-thorium). The polychrome bison are much younger: ~18,000 to 16,500 years (radiocarbon)."
       },
       "location": {
         "@type": "Place",
@@ -12647,19 +12687,19 @@ const _EMBEDDED_EVENTS = {
       "@type": "Event",
       "@id": "art-lascaux",
       "name": {
-        "fr": "Lascaux (~17 000 ans)",
-        "en": "Lascaux (~17,000 years)"
+        "fr": "Lascaux (~21 000 ans)",
+        "en": "Lascaux (~21,000 years)"
       },
       "hominin:icon": "🎨",
       "hominin:color": "#B080E0",
-      "hominin:dateYearsBP": -17000,
+      "hominin:dateYearsBP": -21000,
       "hominin:category": "art",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Ducasse & Langlais, Paléo 30-1:130 (2019) 10.4000/paleo.4558; Reiche et al., Archaeometry 66:877 (2024) 10.1111/arcm.12960",
       "description": {
-        "fr": "Chef-d'œuvre pariétal — Lascaux, Dordogne, France. ~17 000 ans.",
-        "en": "Cave painting masterpiece — Lascaux, Dordogne, France. ~17,000 years."
+        "fr": "Chef-d'œuvre pariétal — Lascaux, Dordogne, France. Restes de renne associés : ~21 500 à 21 000 ans (carbone 14 calibré). Les peintures ne sont pas datées directement.",
+        "en": "Cave painting masterpiece — Lascaux, Dordogne, France. Associated reindeer remains: ~21,500 to 21,000 years (calibrated radiocarbon). The paintings are not directly dated."
       },
       "location": {
         "@type": "Place",
