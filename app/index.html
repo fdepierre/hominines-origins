@@ -1395,7 +1395,7 @@ html[data-map-ready="1"] #map {
   position: fixed;
   z-index: 9000;
   width: 300px;
-  height: 80px;
+  height: 64px;
   pointer-events: auto;
   color: var(--tooltip-color);
   font-family: var(--tooltip-font);
@@ -1420,17 +1420,6 @@ html[data-map-ready="1"] #map {
   background: var(--color-border);
   opacity: 0.4;
   pointer-events: none;
-}
-.events-peek-focus {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  width: 40px;
-  transform: translateX(-50%);
-  border-radius: 0;
-  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
-  pointer-events: none;
-  transition: left 0.12s ease;
 }
 .events-peek-items { position: absolute; inset: 0; }
 .events-peek-item {
@@ -7053,7 +7042,7 @@ function buildEventsBand() {
 }
 
 const EVENTS_PEEK_W = 300;
-const EVENTS_PEEK_H = 80;
+const EVENTS_PEEK_H = 64;
 const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
@@ -7327,9 +7316,6 @@ function updateEventsPeekFrame() {
     const anchorTop = Math.min(br.top, tr.top);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
-    if (anchorTop - attach - peekH < 8) {
-      peekH = Math.max(64, anchorTop - attach - 8);
-    }
     left = x - peekW / 2;
     if (left < 8) left = 8;
     if (left + peekW > window.innerWidth - 8) left = window.innerWidth - peekW - 8;
@@ -7376,8 +7362,6 @@ function updateEventsPeekFrame() {
 
   renderEventsPeekItems(cluster, xs, pinnedId);
 
-  const focus = document.getElementById('events-peek-focus');
-  if (focus) focus.style.left = xs[pinIdx] + 'px';
   const caret = document.getElementById('events-peek-caret');
   if (caret) {
     const realX = cluster[pinIdx].x - left;
@@ -15714,7 +15698,6 @@ bootWelcome();
   <!-- Desktop jalon peek (hidden on mobile; JS-driven) -->
   <div id="events-peek" aria-hidden="true">
     <div class="events-peek-chrome">
-      <div class="events-peek-focus" id="events-peek-focus"></div>
       <div class="events-peek-rail"></div>
       <div class="events-peek-items" id="events-peek-items"></div>
       <div class="events-peek-caret" id="events-peek-caret"></div>
