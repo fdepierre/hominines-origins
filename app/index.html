@@ -1450,6 +1450,15 @@ html[data-map-ready="1"] #map {
   background: none;
   pointer-events: none;
 }
+/* Opened with a finger: 44px targets */
+#events-peek.is-touch .events-peek-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+#events-peek.is-touch .events-peek-pin { inset: 0; }
 .events-peek-caret {
   position: absolute;
   bottom: -8px;
@@ -7050,6 +7059,10 @@ const EVENTS_PEEK_WINDOW = 120;
 const EVENTS_PEEK_GAP = 35;
 const EVENTS_PEEK_CAP = 8;
 const EVENTS_PEEK_PAD = 22;
+/* Finger: 44px targets, wide enough for EVENTS_PEEK_CAP of them */
+const EVENTS_PEEK_TOUCH_W = 392;
+const EVENTS_PEEK_TOUCH_GAP = 48;
+const EVENTS_PEEK_TOUCH_PAD = 28;
 
 const _eventsPeek = {
   installed: false,
@@ -7064,6 +7077,7 @@ const _eventsPeek = {
   ids: '',
   frozen: null,
   lastPinnedId: null,
+  touch: false, // last pointer over the band was a finger
 };
 
 /** Close the clustered-events peek layer. */
@@ -7078,6 +7092,7 @@ function hideEventsPeek() {
   _eventsPeek.ids = '';
   _eventsPeek.frozen = null;
   _eventsPeek.lastPinnedId = null;
+  _eventsPeek.touch = false;
   if (_eventsPeek.ownsTip) {
     const tip = document.getElementById('band-tooltip');
     if (tip && !tip.classList.contains('band-tooltip--skin') && !tip.classList.contains('band-tooltip--species')) {
@@ -7119,6 +7134,13 @@ function eventsPeekCollectMarkers() {
     out.push({ el: el, ev: ev, x: r.left + r.width / 2 });
   });
   return out;
+}
+
+/** Marker whose centre is closest to clientX. */
+function eventsPeekNearest(markers, x) {
+  return markers.reduce(function (best, item) {
+    return Math.abs(item.x - x) < Math.abs(best.x - x) ? item : best;
+  });
 }
 
 /** Spread overlapping peek icons on X so they do not sit on top of each other. */
@@ -7269,15 +7291,8 @@ function updateEventsPeekFrame() {
   const markers = eventsPeekCollectMarkers();
   if (!markers.length) return hideEventsPeek();
 
-  let nearest = markers[0];
-  let nearestDist = Math.abs(nearest.x - x);
-  for (let i = 1; i < markers.length; i++) {
-    const d = Math.abs(markers[i].x - x);
-    if (d < nearestDist) {
-      nearest = markers[i];
-      nearestDist = d;
-    }
-  }
+  const nearest = eventsPeekNearest(markers, x);
+  const nearestDist = Math.abs(nearest.x - x);
   const insidePeek = overPeek || overBridge;
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
@@ -7290,6 +7305,7 @@ function updateEventsPeekFrame() {
   let left;
   let top;
   let xs;
+  let touch;
   const band = document.getElementById('events-band') || track;
   const br = band.getBoundingClientRect();
   const tr = track.getBoundingClientRect();
@@ -7300,6 +7316,7 @@ function updateEventsPeekFrame() {
     left = _eventsPeek.frozen.left;
     top = _eventsPeek.frozen.top;
     xs = _eventsPeek.frozen.xs;
+    touch = _eventsPeek.frozen.touch;
     cluster = _eventsPeek.frozen.ids.map(function (id) {
       return markers.find(function (item) { return item.ev.id === id; });
     }).filter(Boolean);
@@ -7312,7 +7329,9 @@ function updateEventsPeekFrame() {
       .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
     if (!cluster.length) return hideEventsPeek();
 
-    peekW = Math.min(EVENTS_PEEK_W, Math.max(240, window.innerWidth - 16));
+    touch = _eventsPeek.touch;
+    const pad = touch ? EVENTS_PEEK_TOUCH_PAD : EVENTS_PEEK_PAD;
+    peekW = Math.min(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, Math.max(240, window.innerWidth - 16));
     const anchorTop = Math.min(br.top, tr.top);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
@@ -7323,14 +7342,15 @@ function updateEventsPeekFrame() {
 
     const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
     const layoutIdx = pinForLayout < 0 ? 0 : pinForLayout;
-    const pinX = Math.max(EVENTS_PEEK_PAD, Math.min(peekW - EVENTS_PEEK_PAD, x - left));
-    xs = eventsPeekResolveXs(cluster, layoutIdx, pinX, EVENTS_PEEK_PAD, peekW - EVENTS_PEEK_PAD, EVENTS_PEEK_GAP);
+    const pinX = Math.max(pad, Math.min(peekW - pad, x - left));
+    xs = eventsPeekResolveXs(cluster, layoutIdx, pinX, pad, peekW - pad, touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
     _eventsPeek.frozen = {
       w: peekW,
       h: peekH,
       left: left,
       top: top,
       xs: xs,
+      touch: touch,
       ids: cluster.map(function (item) { return item.ev.id; }),
     };
   }
@@ -7339,6 +7359,7 @@ function updateEventsPeekFrame() {
   peek.style.height = peekH + 'px';
   peek.style.left = left + 'px';
   peek.style.top = top + 'px';
+  peek.classList.toggle('is-touch', touch);
   peek.classList.add('is-open');
   peek.setAttribute('aria-hidden', 'false');
   _eventsPeek.open = true;
@@ -7376,6 +7397,79 @@ function scheduleEventsPeekFrame() {
   _eventsPeek.raf = requestAnimationFrame(updateEventsPeekFrame);
 }
 
+/**
+ * Finger on the milestones (tablet, touch laptop). Touching or sliding on the band opens
+ * the peek above the finger; lifting selects the framed milestone and leaves the peek open,
+ * so that a neighbour can be tapped. Lifting away from the band and the peek selects nothing.
+ * The phone layout keeps its own gestures.
+ */
+function installEventsPeekTouch(track, peek) {
+  let active = false;
+
+  function follow(touch) {
+    const tr = track.getBoundingClientRect();
+    const onBand = touch.clientY >= tr.top;
+    /* The band touches the screen edge: a finger that drifts below or past its ends stays on it */
+    _eventsPeek.x = onBand ? Math.max(tr.left, Math.min(tr.right, touch.clientX)) : touch.clientX;
+    _eventsPeek.y = onBand ? Math.min(tr.bottom, touch.clientY) : touch.clientY;
+    _eventsPeek.touch = true;
+  }
+
+  function start(e) {
+    if (isMobileViewport()) return;
+    if (e.touches.length > 1) {
+      if (active) hideEventsPeek();
+      active = false;
+      return;
+    }
+    const x = e.touches[0].clientX;
+    const markers = eventsPeekCollectMarkers();
+    const onPeek = peek.contains(e.target);
+    if (!onPeek && (!markers.length || Math.abs(eventsPeekNearest(markers, x).x - x) > EVENTS_PEEK_NEAR)) {
+      hideEventsPeek(); // empty stretch of the band: the touch sets the date, as elsewhere
+      return;
+    }
+    e.preventDefault(); // no emulated mouse events, no long-press menu
+    e.stopPropagation(); // #needle-wrapper would move the date
+    active = true;
+    _eventsPeek.pinnedTipId = null;
+    follow(e.touches[0]);
+    scheduleEventsPeekFrame();
+  }
+
+  function move(e) {
+    if (!active) return;
+    e.preventDefault();
+    e.stopPropagation();
+    follow(e.touches[0]);
+    scheduleEventsPeekFrame();
+  }
+
+  function end(e) {
+    if (!active) return;
+    active = false;
+    e.preventDefault();
+    updateEventsPeekFrame(); // a quick tap can end before the scheduled frame
+    const id = _eventsPeek.open ? _eventsPeek.lastPinnedId : null;
+    const hit = id && eventsPeekCollectMarkers().find(function (item) { return item.ev.id === id; });
+    if (hit) activateEventFromBand(hit.ev, hit.el);
+  }
+
+  [track, peek].forEach(function (el) {
+    el.addEventListener('touchstart', start, { passive: false });
+    el.addEventListener('touchmove', move, { passive: false });
+    el.addEventListener('touchend', end, { passive: false });
+    el.addEventListener('touchcancel', function () {
+      if (active) hideEventsPeek();
+      active = false;
+    });
+  });
+
+  document.addEventListener('touchstart', function (e) {
+    if (_eventsPeek.open && !track.contains(e.target) && !peek.contains(e.target)) hideEventsPeek();
+  }, { capture: true, passive: true });
+}
+
 /** Create the peek overlay and bind pointermove (once). */
 function installEventsPeekLayer() {
   const track = document.getElementById('events-band-track');
@@ -7385,6 +7479,7 @@ function installEventsPeekLayer() {
 
   function onPtr(e) {
     if (e.pointerType === 'touch') return;
+    _eventsPeek.touch = false;
     _eventsPeek.x = e.clientX;
     _eventsPeek.y = e.clientY;
     _eventsPeek.armed = true;
@@ -7398,10 +7493,12 @@ function installEventsPeekLayer() {
   peek.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
 
   track.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && peek.contains(e.relatedTarget)) return;
     scheduleEventsPeekFrame();
   });
   peek.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && track.contains(e.relatedTarget)) return;
     scheduleEventsPeekFrame();
   });
@@ -7415,8 +7512,11 @@ function installEventsPeekLayer() {
   }, { passive: true });
 
   window.addEventListener('resize', function () {
-    if (_eventsPeek.open) scheduleEventsPeekFrame();
+    if (_eventsPeek.touch) hideEventsPeek(); // tablet rotated: the finger position is stale
+    else if (_eventsPeek.open) scheduleEventsPeekFrame();
   });
+
+  installEventsPeekTouch(track, peek);
 }
 
 /** Place Play next to the scrubber round — right of handle when needle is left, left when right (PC + mobile). */
