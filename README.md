@@ -12,6 +12,13 @@
 
 ## Introduction
 
+> [!WARNING]
+> **Experimental - Draft for comments**
+>
+> **Experimental · AI-generated · Verify sources**
+>
+> This project is experimental. Its data and texts were compiled with the help of AI and **have not been validated by expert scientists**. Check the cited papers before relying on or reusing any claim. Corrections and comments are welcome: [open an issue](https://github.com/fdepierre/hominines-origins/issues).
+
 Hominines Origins is a structured collection of data extracted from research papers with the help of AI. The application is generated from that knowledge to make hominine species, fossil sites, migrations, pigmentation evidence, and cultural milestones easier to explore.
 
 The goal is to keep the data traceable, correctable, and reusable. Factual claims should stay linked to scientific sources, preferably with DOI references when available.

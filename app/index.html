@@ -34,7 +34,7 @@
 <meta name="generator" content="Hominines Origins">
 <meta name="author" content="fdepierre">
 <title>Hominines — Evolution & Migrations on Earth</title>
-<meta name="description" content="Interactive map of hominin evolution: emergence, migrations, pigmentation and tools from 4.1 Ma to 2,000 years BP.">
+<meta name="description" content="Interactive map of hominin evolution: emergence, migrations, pigmentation and tools from 7.5 million to 2,000 years ago.">
 <script>
 // Bundled UI is English or French only.
 // French browser (navigator.language starts with "fr") → French chrome + JSON.
@@ -172,6 +172,7 @@
   --map-water:     #0b1a26;
   --figure-bg:     #3a5362;
   --figure-edge:   rgba(255, 255, 255, 0.9);
+  --fur:           #7a4522; /* fur on timeline bars: lighter here so it stands out from the dark background */
   --tooltip-bg:    #2b4555;
   --tooltip-border:#a9c3d0;
   --tip-title-min: 0.82;  /* oklch lightness floor / ceiling of coloured titles */
@@ -215,6 +216,7 @@
   --map-water:     #bcd7e4;
   --figure-bg:     #dbe6ec;
   --figure-edge:   transparent;
+  --fur:           #2a1507;
   --tooltip-bg:    #ffffff;
   --tooltip-border:#2f4350;
   --tip-title-min: 0;
@@ -888,28 +890,17 @@ html[data-map-ready="1"] #map {
 .pig-swatch.split {
   background: conic-gradient(var(--c1) 0% 60%, var(--c2) 60% 100%);
 }
-/* Fur / partial-fur: light skin underneath + dark hatching for body hair */
+/* Fur / partial-fur: dark coat hanging over the light skin (shorter when partial) */
 .pig-swatch.fur::after,
 .pig-swatch.partial-fur::after {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   pointer-events: none;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #1a0800 0 2.5px,
-    transparent 2.5px 6px
-  );
-  opacity: 0.75;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cpath d='M0 0H36V17H0ZM4.8 16Q4.8 23.8 2 30.2Q-0.3 23.8 -0.3 16ZM9.3 15.9Q9.4 23.8 7.4 30.3Q4.4 23.9 4.2 16.1ZM13.8 15.9Q14.1 23.5 12.7 29.8Q9 23.7 8.7 16.1ZM18.3 15.9Q18.6 23 17.7 28.8Q13.6 23.2 13.2 16.1ZM22.8 15.9Q23.1 22.2 22.3 27.5Q18 22.5 17.7 16.1ZM27.3 15.9Q27.5 21.5 26.6 26.1Q22.5 21.7 22.2 16.1ZM31.8 15.9Q31.9 20.9 30.6 24.9Q26.9 21 26.7 16.1ZM36.3 16Q36.3 20.4 34.3 24.1Q31.3 20.5 31.2 16Z' fill='%231f0f05'/%3E%3Cpath d='M6.3 10.7Q6.5 15.1 5 18.8Q5.1 15.2 4.9 10.8ZM10.2 11.7Q10.4 16.1 8.9 19.8Q9 16.2 8.8 11.8ZM14 11.9Q14.2 16.3 12.7 20Q12.8 16.4 12.6 12ZM17.5 11.2Q17.7 15.6 16.2 19.3Q16.3 15.7 16.1 11.3ZM20.7 9.8Q20.9 14.2 19.4 17.9Q19.5 14.3 19.3 9.9ZM23.5 7.8Q23.7 12.2 22.2 15.9Q22.3 12.3 22.1 7.9ZM26.1 5.7Q26.3 10.1 24.8 13.8Q24.9 10.2 24.7 5.8ZM28.4 3.9Q28.6 8.3 27.1 11.9Q27.2 8.3 27 3.9ZM30.7 2.5Q30.9 6.9 29.4 10.6Q29.5 7 29.3 2.6Z' fill='%237a5230'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 .pig-swatch.partial-fur::after {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #1a0800 0 2px,
-    transparent 2px 7px
-  );
-  opacity: 0.65;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' width='36' height='36'%3E%3Cpath d='M0 0H36V9H0ZM6.4 8Q6.4 13.7 2.7 18.3Q-0.4 13.7 -0.4 8ZM12.4 7.9Q12.5 13.6 9.6 18.4Q5.8 13.8 5.6 8.1ZM18.4 7.9Q18.6 13.4 16.3 18Q11.8 13.7 11.6 8.1ZM24.4 7.8Q24.6 13 22.8 17.3Q17.9 13.3 17.6 8.2ZM30.4 7.8Q30.6 12.5 28.9 16.3Q23.9 12.8 23.6 8.2ZM36.4 7.9Q36.5 11.9 34.7 15.4Q29.8 12.2 29.6 8.1Z' fill='%231f0f05'/%3E%3Cpath d='M8.2 4.6Q8.3 7.3 6.8 9.7Q6.9 7.4 6.8 4.7ZM16 4.9Q16.2 7.6 14.6 10Q14.8 7.7 14.6 5ZM23.7 5Q23.8 7.7 22.2 10Q22.4 7.8 22.3 5ZM31.1 4.7Q31.2 7.5 29.7 9.8Q29.8 7.6 29.7 4.8Z' fill='%237a5230'/%3E%3C/svg%3E");
 }
 .pig-desc {
   align-self: start;
@@ -1106,27 +1097,25 @@ html[data-map-ready="1"] #map {
   z-index: 1;
   box-shadow: 0 1px 4px rgba(0,0,0,0.35);
 }
-/* Fur hatching across the full species bar (light skin under body hair) */
+/* Fur on species bars and on the skin band: a fringe of locks over the light skin.
+   The mask gives the shape and --fur the colour, so each theme keeps its contrast. */
 .species-lane--fur::after,
-.species-lane--partial-fur::after {
+.species-lane--partial-fur::after,
+.band-segment.fur::after,
+.band-segment.partial-fur::after {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: inherit;
   pointer-events: none;
   z-index: 1;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(0, 0, 0, 0.5) 0 1.5px,
-    transparent 1.5px 5px
-  );
+  background: var(--fur);
+  --fur-fringe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10' width='17' height='10'%3E%3Cpath d='M0 0H17V2.2H0ZM2.3 1.1Q2.9 3.8 1 6.5Q-0.1 4.4 -0.7 1.7ZM19.3 1.1Q19.9 3.8 18 6.5Q16.9 4.4 16.3 1.7ZM4.7 1.1Q5.5 4.8 3.9 8.4Q2.6 5.5 1.7 1.7ZM7.1 1.1Q7.6 3.5 5.7 6.1Q4.7 4.2 4.1 1.7ZM9.5 1.1Q10.4 5.1 8.8 9Q7.5 5.8 6.5 1.7ZM11.9 1.1Q12.5 4 10.7 6.9Q9.6 4.6 8.9 1.7ZM14.3 1.1Q15.1 4.7 13.4 8.2Q12.2 5.4 11.3 1.7ZM-0.3 1.1Q0.2 3.6 -1.6 6.3Q-2.7 4.3 -3.3 1.7ZM16.7 1.1Q17.2 3.6 15.4 6.3Q14.3 4.3 13.7 1.7Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--fur-fringe) 0 0 / auto 100% repeat-x;
+  mask: var(--fur-fringe) 0 0 / auto 100% repeat-x;
 }
-.species-lane--partial-fur::after {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(0, 0, 0, 0.38) 0 1px,
-    transparent 1px 6px
-  );
+.species-lane--partial-fur::after,
+.band-segment.partial-fur::after {
+  --fur-fringe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 10' width='23' height='10'%3E%3Cpath d='M0 0H23V1.2H0ZM2.8 0.3Q3.2 1.9 1.3 3.7Q0.5 2.5 0.2 0.9ZM25.8 0.3Q26.2 1.9 24.3 3.7Q23.5 2.5 23.2 0.9ZM6.3 0.3Q7 3.3 5.4 6.3Q4.4 3.9 3.7 0.9ZM10.3 0.3Q10.7 2.1 8.9 4.1Q8.1 2.7 7.7 0.9ZM13.9 0.3Q14.6 3.5 13 6.6Q12 4.1 11.3 0.9ZM17.7 0.3Q18.1 1.9 16.2 3.7Q15.4 2.5 15.1 0.9ZM21.3 0.3Q21.9 3 20.2 5.7Q19.3 3.6 18.7 0.9Z'/%3E%3C/svg%3E");
 }
 /* Lane label — clair sur toutes les barres (lisible comme le bouton Play : clair + halo) */
 .species-lane-label {
@@ -1450,6 +1439,15 @@ html[data-map-ready="1"] #map {
   background: none;
   pointer-events: none;
 }
+/* Opened with a finger: 44px targets */
+#events-peek.is-touch .events-peek-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+}
+#events-peek.is-touch .events-peek-pin { inset: 0; }
 .events-peek-caret {
   position: absolute;
   bottom: -8px;
@@ -2273,23 +2271,6 @@ html[data-map-ready="1"] #map {
 
 /* Walking figure — no map click zones */
 .walking-figure { pointer-events: none !important; }
-
-/* === FUR TEXTURE on skin band === */
-.band-segment.fur {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(0,0,0,0.45) 0 1.5px,
-    transparent 1.5px 5px
-  );
-}
-/* Transition period — sparser hatching for partial fur loss */
-.band-segment.partial-fur {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(0,0,0,0.35) 0 1px,
-    transparent 1px 6px
-  );
-}
 
 /* === WELCOME HINT OVERLAY === */
 #welcome-hint {
@@ -3484,7 +3465,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
         </span>
       </button>
       <!-- Time label floats next to play btn -->
-      <span class="timeline-current-label" id="timeline-current-label">— 4.1 Ma</span>
+      <span class="timeline-current-label" id="timeline-current-label">— 7.5 Ma</span>
       <!-- Mobile only: handle of the bottom sheet (folded, medium, large) -->
       <button type="button" id="mobile-timeline-expand-btn" data-testid="mobile-timeline-expand"
               aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M4 11 22 4 40 11"/></svg></button>
@@ -3729,8 +3710,18 @@ const SIMPLE_TIMELINE_GROUPS = [
   },
   {
     id: 'grp-sapiens',
-    memberIds: ['sapiens-africa', 'sapiens-levant', 'sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
+    memberIds: ['sapiens-africa', 'sapiens-levant', 'sapiens-dispersal', 'sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
     laneLabel: { fr: 'Homo sapiens', en: 'Homo sapiens' },
+    /* Same species name for every member: the tooltip names the phase instead. */
+    memberLabels: {
+      'sapiens-africa': { fr: 'Afrique ancienne', en: 'Early Africa' },
+      'sapiens-levant': { fr: 'Levant', en: 'Levant' },
+      'sapiens-dispersal': { fr: 'Afrique et dispersion', en: 'Africa and dispersal' },
+      'sapiens-upper-paleo': { fr: 'Paléolithique supérieur', en: 'Upper Palaeolithic' },
+      'sapiens-mesolithic': { fr: 'Mésolithique', en: 'Mesolithic' },
+      'sapiens-neolithic': { fr: 'Néolithique', en: 'Neolithic' },
+      'sapiens-bronze': { fr: 'Âges du bronze et du fer', en: 'Bronze and Iron Age' },
+    },
     tooltipExtra: {
       fr: 'Lecture simplifiée : phases chronologiques du même taxon sur une ligne (vue détaillée = segments du catalogue).',
       en: 'Simplified: chronological phases of the same species on one row (detailed = catalogue segments).'
@@ -3796,7 +3787,7 @@ function speciesRecordByCatalogueId(id) {
 
 /**
  * Pigmentation visual shared by timeline bars, panel swatches and human figure.
- * Fur / partial-fur → light skin fill + hatch; otherwise solid skin or taxonomic colour on the frieze.
+ * Fur / partial-fur → light skin fill + fur drawing; otherwise solid skin or taxonomic colour on the frieze.
  */
 function speciesSkinVisual(species) {
   const skin = species && species.pigmentation && species.pigmentation.skin;
@@ -3813,7 +3804,13 @@ function speciesSkinVisual(species) {
   };
 }
 
-/** Extra CSS class for a lane bar when the species is drawn with fur hatching. */
+/** 'fur', 'partial-fur', or null for a species drawn without fur. */
+function speciesFurVariant(species) {
+  const v = speciesSkinVisual(species);
+  return v.hasFur ? v.variant : null;
+}
+
+/** Extra CSS class for a lane bar when the species is drawn with fur. */
 function speciesFurLaneClass(species) {
   const v = speciesSkinVisual(species);
   return v.hasFur ? (' species-lane--' + v.variant) : '';
@@ -3854,6 +3851,7 @@ function buildTimelineLaneModels() {
       kind: 'group',
       id: g.id,
       laneLabel: g.laneLabel,
+      memberLabels: g.memberLabels,
       translateLabel: g.translateLabel,
       tooltipExtra: g.tooltipExtra,
       listMembersInPanel: g.listMembersInPanel,
@@ -4048,11 +4046,12 @@ function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   return 'linear-gradient(to right, ' + gradientParts.join(', ') + ')';
 }
 
-/** HTML for the grouped-lane tooltip (name, extra note, member list). */
+/** HTML for the grouped-lane tooltip (name, extra note, member list; phase names when the group has them). */
 function groupLaneTooltipHtml(model) {
   var extra = pickLang(model.tooltipExtra, '');
   var membersLines = model.members.map(function (sp) {
-    return '&nbsp;&nbsp;' + scientificNameHtml(sp.name) +
+    var phase = pickLang((model.memberLabels || {})[sp.id], '');
+    return '&nbsp;&nbsp;' + (phase ? bandTipEscapeHtml(phase) : scientificNameHtml(sp.name)) +
       '<span style="color:var(--color-text-muted);font-size:10px;margin-left:4px;font-family:var(--font-body)">' +
       formatTimeHtml(sp.start) + ' → ' + formatTimeHtml(sp.end) + '</span>';
   }).join('<br>');
@@ -5251,7 +5250,7 @@ function hasSplitPigmentation(pig) {
   });
 }
 
-/** Colour chip for skin (solid, split, spectrum gradient, or fur hatch). */
+/** Colour chip for skin (solid, split, spectrum gradient, or fur over light skin). */
 function getSkinSwatch(pig, T) {
   if (pig.variant === 'spectrum' && pig.spectrumColors) {
     const stops = pig.spectrumColors.join(', ');
@@ -5274,7 +5273,7 @@ function getSkinSwatch(pig, T) {
       background: conic-gradient(${pig.color} 0% 60%, ${pig.variantColor} 60% 100%);
     "></div>`;
   }
-  // Light skin under fur: hatching conveys body hair covering lightly pigmented skin
+  // Light skin under fur: a dark coat hangs over the lightly pigmented skin
   if (pig.variant === 'fur' || pig.variant === 'partial-fur') {
     const furLabel = pig.variant === 'fur'
       ? (typeof T === 'function'
@@ -5326,45 +5325,131 @@ function getCertaintyClass(c) {
   return map[c] || 'inference';
 }
 
-/** SVG body of a standing figure; optional hatch pattern when furVariant is set. */
-function humanFigureSVG(skinColor, eyeColor, hairColor, cx=60, furVariant=null) {
-  const cid = 'furpat-' + String(cx) + '-' + (furVariant || 'x') + '-' + Math.random().toString(36).slice(2, 8);
-  let furDefs = '';
-  let bodyFur = '';
-  let limbFur = '';
-  if (furVariant) {
-    const gap = furVariant === 'partial-fur' ? 7 : 5;
-    const sw = furVariant === 'partial-fur' ? 2.2 : 2.8;
-    furDefs = `
-      <defs>
-        <pattern id="${cid}" patternUnits="userSpaceOnUse" width="${gap}" height="${gap}" patternTransform="rotate(-45)">
-          <line x1="0" y1="0" x2="0" y2="${gap}" stroke="#1a0800" stroke-width="${sw}"/>
-        </pattern>
-      </defs>`;
-    // Body + head: skin fill then opaque hatch pattern on top
-    bodyFur = `
-      <ellipse cx="${cx}" cy="110" rx="22" ry="34" fill="url(#${cid})" opacity="0.9"/>
-      <ellipse cx="${cx}" cy="45" rx="22" ry="26" fill="url(#${cid})" opacity="0.9"/>
-    `;
-    // Limbs: same skin base + diagonal hatch pattern as torso/head
-    limbFur = `
-      <path d="M${cx-22} 90 Q${cx-32} 110 ${cx-28} 130" stroke="url(#${cid})" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
-      <path d="M${cx+22} 90 Q${cx+32} 110 ${cx+28} 130" stroke="url(#${cid})" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.9"/>
-      <path d="M${cx-10} 140 Q${cx-14} 155 ${cx-12} 158" stroke="url(#${cid})" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.9"/>
-      <path d="M${cx+10} 140 Q${cx+14} 155 ${cx+12} 158" stroke="url(#${cid})" stroke-width="11" stroke-linecap="round" fill="none" opacity="0.9"/>
-    `;
+/** One lock of fur: a curved, pointed path from (x, y) along the unit vector (dx, dy). */
+function furLock(x, y, dx, dy, len, halfWidth, curl) {
+  const nx = -dy, ny = dx, w = halfWidth;
+  const p = function (a, b) { return a.toFixed(1) + ' ' + b.toFixed(1); };
+  const mx = x + dx * len * 0.55, my = y + dy * len * 0.55;
+  return 'M' + p(x - nx * w, y - ny * w) +
+    'Q' + p(mx - nx * w, my - ny * w) + ' ' + p(x + dx * len + nx * curl, y + dy * len + ny * curl) +
+    'Q' + p(mx + nx * w, my + ny * w) + ' ' + p(x + nx * w, y + ny * w) + 'Z';
+}
+
+/** Repeatable variation between -1 and 1, so that the same figure is always drawn the same way. */
+function furJitter(i) {
+  return Math.sin(i * 12.9898);
+}
+
+/** Locks around an ellipse, from angle a0 to a1; `droop` pulls them downwards. */
+function furContour(cx, cy, rx, ry, count, droop, len, halfWidth, a0 = 0, a1 = 2 * Math.PI) {
+  let d = '';
+  for (let i = 0; i < count; i++) {
+    const a = a0 + (a1 - a0) * (i + 0.5) / count;
+    const dx = Math.cos(a), dy = Math.sin(a) + droop, norm = Math.hypot(dx, dy) || 1;
+    d += furLock(cx + rx * 0.93 * Math.cos(a), cy + ry * 0.95 * Math.sin(a), dx / norm, dy / norm,
+      len * (1 + 0.2 * furJitter(i)), halfWidth, 1.5 * furJitter(i + 5));
   }
+  return d;
+}
+
+/** Staggered rows of locks hanging inside an ellipse. */
+function furRows(cx, cy, rx, ry, step, len, halfWidth) {
+  let d = '', row = 0, i = 0;
+  for (let y = cy - ry * 0.9; y < cy + ry * 0.8; y += step * 0.8, row++) {
+    const half = rx * Math.sqrt(1 - Math.pow((y - cy) / ry, 2)) - halfWidth * 0.6;
+    for (let x = -half + (row % 2 ? step / 2 : 0); x <= half; x += step) {
+      d += furLock(cx + x, y, 0.08 * Math.sign(x), 1, len * (1 + 0.15 * furJitter(++i)), halfWidth, furJitter(i + 3));
+    }
+  }
+  return d;
+}
+
+/** Arms then legs: start, control and end points relative to the figure axis, and half width. */
+const FIGURE_LIMBS = [
+  { p: [[-22, 90], [-32, 110], [-28, 130]], w: 5 }, { p: [[22, 90], [32, 110], [28, 130]], w: 5 },
+  { p: [[-10, 140], [-14, 155], [-12, 158]], w: 5.5 }, { p: [[10, 140], [14, 155], [12, 158]], w: 5.5 },
+];
+
+/** Point at fraction t of a limb. */
+function limbPoint(limb, t) {
+  return [0, 1].map(function (k) {
+    return (1 - t) * (1 - t) * limb.p[0][k] + 2 * t * (1 - t) * limb.p[1][k] + t * t * limb.p[2][k];
+  });
+}
+
+/** Locks on both sides of a limb, on its first `reach` part: hands and feet stay bare. */
+function furLimb(cx, limb, count, len, halfWidth, reach) {
+  let d = '';
+  for (let i = 0; i < count; i++) {
+    const pt = limbPoint(limb, (i + 0.3) / count * reach);
+    [-1, 1].forEach(function (side) {
+      d += furLock(cx + pt[0] + side * limb.w * 0.8, pt[1], side * 0.6, 0.8, len, halfWidth, side);
+    });
+  }
+  return d;
+}
+
+/**
+ * Fur drawn over the light body of humanFigureSVG. Dense fur covers all but the face, the hands,
+ * the feet and a thin patch on the belly; partial fur leaves the skin widely visible.
+ * It is a drawing of an evolutionary inference: it says nothing certain about the bare skin.
+ * `small` draws fewer, larger locks for the silhouettes of the map.
+ */
+function furCoatSVG(cx, furVariant, skinColor, small) {
+  const FUR = '#331b0b', SHEEN = '#7a5230', k = small ? 1.5 : 1;
+  const path = function (d, fill) { return '<path d="' + d + '" fill="' + fill + '"/>'; };
+  const ellipse = function (cy, rx, ry, fill) {
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '"/>';
+  };
+  if (furVariant === 'partial-fur') {
+    return path(
+      FIGURE_LIMBS.map(function (l) { return furLimb(cx, l, 6, 6.5 * k, 2.3 * k, 0.75); }).join('') +
+      furContour(cx, 110, 22, 33, small ? 14 : 26, 0.9, 6.5 * k, 2.6 * k) +
+      furRows(cx, 88, 19, 14, (small ? 9 : 7) * k, 7.5 * k, 2.1 * k) +
+      furRows(cx, 121, 17, 20, (small ? 13 : 9.5) * k, 6.5 * k, 1.4 * k) +
+      furContour(cx, 45, 22, 26, 11, 0.8, 6.5 * k, 2.8 * k, Math.PI * 0.72, Math.PI * 1.2) +
+      furContour(cx, 45, 22, 26, 11, 0.8, 6.5 * k, 2.8 * k, -Math.PI * 0.2, Math.PI * 0.28), FUR);
+  }
+  const limbs = FIGURE_LIMBS.map(function (l, index) {
+    const pts = [0, 0.2, 0.4, 0.6].map(function (t) {
+      const pt = limbPoint(l, t);
+      return (cx + pt[0]).toFixed(1) + ' ' + pt[1].toFixed(1);
+    });
+    // Short uneven locks at the wrists, so that the coat does not end like a sleeve
+    const end = limbPoint(l, 0.68);
+    const cuff = (index < 2 ? [-3.6, 0, 3.6] : []).map(function (dx, i) {
+      return furLock(cx + end[0] + dx, end[1], 0, 1, 9.5 + 1.5 * furJitter(i + 1), 2.6, furJitter(i));
+    }).join('');
+    return '<path d="M' + pts.join('L') + '" stroke="' + FUR + '" stroke-width="' + (l.w * 2 + 2) +
+      '" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' + path(furLimb(cx, l, 5, 7 * k, 3 * k, 0.75) + cuff, FUR);
+  }).join('');
+  return limbs +
+    ellipse(109, 23.5, 34, FUR) + path(furContour(cx, 109, 23.5, 34, 24, 0.9, 9 * k, 3.6 * k), FUR) +
+    ellipse(115, 13.5, 20, skinColor) +
+    path(furContour(cx, 115, 15, 21.5, small ? 9 : 17, 0.5, (small ? -6 : -7), 2.7 * k) +
+      furRows(cx, 113, 13, 19, (small ? 9 : 7) * k, 8 * k, 1.5 * k), FUR) +
+    path(furRows(cx, 86, 15, 7, 7 * k, 6 * k, 0.9 * k), SHEEN) +
+    ellipse(44, 24, 27, FUR) + path(furContour(cx, 44, 24, 27, 22, 0.5, 8 * k, 3.6 * k), FUR) +
+    ellipse(49, 17, 17.5, skinColor) + path(furContour(cx, 49, 18.5, 19, 18, 0, -5, 2.5), FUR);
+}
+
+/** SVG body of a standing figure; furVariant ('fur' | 'partial-fur') adds a coat, `small` suits the map. */
+function humanFigureSVG(skinColor, eyeColor, hairColor, cx=60, furVariant=null, small=false) {
+  const hasFur = furVariant === 'fur' || furVariant === 'partial-fur';
+  const furCoat = hasFur ? furCoatSVG(cx, furVariant, skinColor, small) : '';
+  // Tousled hair, so that the cap does not sit on the fur like a hat, and a mouth on the bare face
+  const furHead = hasFur ? '<path d="' + furContour(cx, 27, 22, 12, 10, -0.2, 6, 3, Math.PI, 2 * Math.PI) + '" fill="' + hairColor + '"/>' +
+    '<path d="M' + (cx - 6) + ' 57Q' + cx + ' 60 ' + (cx + 6) + ' 57" stroke="#5a2f14" stroke-width="1.8" stroke-linecap="round" fill="none"/>' : '';
   return `
-    ${furDefs}
     <ellipse cx="${cx}" cy="110" rx="22" ry="34" fill="${skinColor}"/>
     <ellipse cx="${cx}" cy="45" rx="22" ry="26" fill="${skinColor}"/>
     <path d="M${cx-22} 90 Q${cx-32} 110 ${cx-28} 130" stroke="${skinColor}" stroke-width="10" stroke-linecap="round" fill="none"/>
     <path d="M${cx+22} 90 Q${cx+32} 110 ${cx+28} 130" stroke="${skinColor}" stroke-width="10" stroke-linecap="round" fill="none"/>
     <path d="M${cx-10} 140 Q${cx-14} 155 ${cx-12} 158" stroke="${skinColor}" stroke-width="11" stroke-linecap="round" fill="none"/>
     <path d="M${cx+10} 140 Q${cx+14} 155 ${cx+12} 158" stroke="${skinColor}" stroke-width="11" stroke-linecap="round" fill="none"/>
-    ${bodyFur}
-    ${limbFur}
+    ${furCoat}
     <ellipse cx="${cx}" cy="26" rx="22" ry="12" fill="${hairColor}"/>
+    ${furHead}
     <ellipse cx="${cx-8}" cy="44" rx="5" ry="4" fill="${eyeColor}" opacity="0.9"/>
     <ellipse cx="${cx+8}" cy="44" rx="5" ry="4" fill="${eyeColor}" opacity="0.9"/>
     <ellipse cx="${cx-8}" cy="44" rx="2" ry="2" fill="#000" opacity="0.8"/>
@@ -6524,18 +6609,13 @@ function buildSkinBand() {
       const stops = seg.gradientColors.join(', ');
       el.style.background = `linear-gradient(to right, ${stops})`;
     } else if (seg.cssClass === 'fur' || seg.cssClass === 'partial-fur') {
-      // backgroundColor only — keep CSS hatching from .band-segment.fur / .partial-fur
+      // The fur itself is drawn by .band-segment.fur::after / .partial-fur::after
       el.style.backgroundColor = seg.color;
     } else {
       el.style.background = seg.color;
     }
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
-    if (seg.cssClass === 'fur') {
-      el.innerHTML = '';
-    } else if (seg.cssClass === 'partial-fur') {
-      el.innerHTML = '';
-    }
 
     el.addEventListener('mouseenter', function () {
       if (isMobileViewport() || !tip) return;
@@ -6640,6 +6720,7 @@ function eventFigurePigmentation(ev) {
     skin: (pig.skin  && pig.skin.color)  || '#8B6347',
     eye:  (pig.eyes  && pig.eyes.color)  || '#2a1400',
     hair: (pig.hair  && pig.hair.color)  || '#1a0800',
+    fur:  active.length ? speciesFurVariant(active[0]) : null,
   };
 }
 
@@ -6752,7 +6833,7 @@ function eventMapMarkerInnerContent(ev) {
   return (
     '<svg width="17" height="24" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg"' +
     ' style="display:block;shape-rendering:geometricPrecision;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.55))">' +
-    humanFigureSVG(c.skin, c.eye, c.hair, 60) + '</svg>'
+    humanFigureSVG(c.skin, c.eye, c.hair, 60, c.fur, true) + '</svg>'
   );
 }
 
@@ -7050,6 +7131,10 @@ const EVENTS_PEEK_WINDOW = 120;
 const EVENTS_PEEK_GAP = 35;
 const EVENTS_PEEK_CAP = 8;
 const EVENTS_PEEK_PAD = 22;
+/* Finger: 44px targets, wide enough for EVENTS_PEEK_CAP of them */
+const EVENTS_PEEK_TOUCH_W = 392;
+const EVENTS_PEEK_TOUCH_GAP = 48;
+const EVENTS_PEEK_TOUCH_PAD = 28;
 
 const _eventsPeek = {
   installed: false,
@@ -7064,6 +7149,7 @@ const _eventsPeek = {
   ids: '',
   frozen: null,
   lastPinnedId: null,
+  touch: false, // last pointer over the band was a finger
 };
 
 /** Close the clustered-events peek layer. */
@@ -7078,6 +7164,7 @@ function hideEventsPeek() {
   _eventsPeek.ids = '';
   _eventsPeek.frozen = null;
   _eventsPeek.lastPinnedId = null;
+  _eventsPeek.touch = false;
   if (_eventsPeek.ownsTip) {
     const tip = document.getElementById('band-tooltip');
     if (tip && !tip.classList.contains('band-tooltip--skin') && !tip.classList.contains('band-tooltip--species')) {
@@ -7119,6 +7206,13 @@ function eventsPeekCollectMarkers() {
     out.push({ el: el, ev: ev, x: r.left + r.width / 2 });
   });
   return out;
+}
+
+/** Marker whose centre is closest to clientX. */
+function eventsPeekNearest(markers, x) {
+  return markers.reduce(function (best, item) {
+    return Math.abs(item.x - x) < Math.abs(best.x - x) ? item : best;
+  });
 }
 
 /** Spread overlapping peek icons on X so they do not sit on top of each other. */
@@ -7269,15 +7363,8 @@ function updateEventsPeekFrame() {
   const markers = eventsPeekCollectMarkers();
   if (!markers.length) return hideEventsPeek();
 
-  let nearest = markers[0];
-  let nearestDist = Math.abs(nearest.x - x);
-  for (let i = 1; i < markers.length; i++) {
-    const d = Math.abs(markers[i].x - x);
-    if (d < nearestDist) {
-      nearest = markers[i];
-      nearestDist = d;
-    }
-  }
+  const nearest = eventsPeekNearest(markers, x);
+  const nearestDist = Math.abs(nearest.x - x);
   const insidePeek = overPeek || overBridge;
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
@@ -7290,6 +7377,7 @@ function updateEventsPeekFrame() {
   let left;
   let top;
   let xs;
+  let touch;
   const band = document.getElementById('events-band') || track;
   const br = band.getBoundingClientRect();
   const tr = track.getBoundingClientRect();
@@ -7300,6 +7388,7 @@ function updateEventsPeekFrame() {
     left = _eventsPeek.frozen.left;
     top = _eventsPeek.frozen.top;
     xs = _eventsPeek.frozen.xs;
+    touch = _eventsPeek.frozen.touch;
     cluster = _eventsPeek.frozen.ids.map(function (id) {
       return markers.find(function (item) { return item.ev.id === id; });
     }).filter(Boolean);
@@ -7312,7 +7401,9 @@ function updateEventsPeekFrame() {
       .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
     if (!cluster.length) return hideEventsPeek();
 
-    peekW = Math.min(EVENTS_PEEK_W, Math.max(240, window.innerWidth - 16));
+    touch = _eventsPeek.touch;
+    const pad = touch ? EVENTS_PEEK_TOUCH_PAD : EVENTS_PEEK_PAD;
+    peekW = Math.min(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, Math.max(240, window.innerWidth - 16));
     const anchorTop = Math.min(br.top, tr.top);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
@@ -7323,14 +7414,15 @@ function updateEventsPeekFrame() {
 
     const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
     const layoutIdx = pinForLayout < 0 ? 0 : pinForLayout;
-    const pinX = Math.max(EVENTS_PEEK_PAD, Math.min(peekW - EVENTS_PEEK_PAD, x - left));
-    xs = eventsPeekResolveXs(cluster, layoutIdx, pinX, EVENTS_PEEK_PAD, peekW - EVENTS_PEEK_PAD, EVENTS_PEEK_GAP);
+    const pinX = Math.max(pad, Math.min(peekW - pad, x - left));
+    xs = eventsPeekResolveXs(cluster, layoutIdx, pinX, pad, peekW - pad, touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
     _eventsPeek.frozen = {
       w: peekW,
       h: peekH,
       left: left,
       top: top,
       xs: xs,
+      touch: touch,
       ids: cluster.map(function (item) { return item.ev.id; }),
     };
   }
@@ -7339,6 +7431,7 @@ function updateEventsPeekFrame() {
   peek.style.height = peekH + 'px';
   peek.style.left = left + 'px';
   peek.style.top = top + 'px';
+  peek.classList.toggle('is-touch', touch);
   peek.classList.add('is-open');
   peek.setAttribute('aria-hidden', 'false');
   _eventsPeek.open = true;
@@ -7376,6 +7469,79 @@ function scheduleEventsPeekFrame() {
   _eventsPeek.raf = requestAnimationFrame(updateEventsPeekFrame);
 }
 
+/**
+ * Finger on the milestones (tablet, touch laptop). Touching or sliding on the band opens
+ * the peek above the finger; lifting selects the framed milestone and leaves the peek open,
+ * so that a neighbour can be tapped. Lifting away from the band and the peek selects nothing.
+ * The phone layout keeps its own gestures.
+ */
+function installEventsPeekTouch(track, peek) {
+  let active = false;
+
+  function follow(touch) {
+    const tr = track.getBoundingClientRect();
+    const onBand = touch.clientY >= tr.top;
+    /* The band touches the screen edge: a finger that drifts below or past its ends stays on it */
+    _eventsPeek.x = onBand ? Math.max(tr.left, Math.min(tr.right, touch.clientX)) : touch.clientX;
+    _eventsPeek.y = onBand ? Math.min(tr.bottom, touch.clientY) : touch.clientY;
+    _eventsPeek.touch = true;
+  }
+
+  function start(e) {
+    if (isMobileViewport()) return;
+    if (e.touches.length > 1) {
+      if (active) hideEventsPeek();
+      active = false;
+      return;
+    }
+    const x = e.touches[0].clientX;
+    const markers = eventsPeekCollectMarkers();
+    const onPeek = peek.contains(e.target);
+    if (!onPeek && (!markers.length || Math.abs(eventsPeekNearest(markers, x).x - x) > EVENTS_PEEK_NEAR)) {
+      hideEventsPeek(); // empty stretch of the band: the touch sets the date, as elsewhere
+      return;
+    }
+    e.preventDefault(); // no emulated mouse events, no long-press menu
+    e.stopPropagation(); // #needle-wrapper would move the date
+    active = true;
+    _eventsPeek.pinnedTipId = null;
+    follow(e.touches[0]);
+    scheduleEventsPeekFrame();
+  }
+
+  function move(e) {
+    if (!active) return;
+    e.preventDefault();
+    e.stopPropagation();
+    follow(e.touches[0]);
+    scheduleEventsPeekFrame();
+  }
+
+  function end(e) {
+    if (!active) return;
+    active = false;
+    e.preventDefault();
+    updateEventsPeekFrame(); // a quick tap can end before the scheduled frame
+    const id = _eventsPeek.open ? _eventsPeek.lastPinnedId : null;
+    const hit = id && eventsPeekCollectMarkers().find(function (item) { return item.ev.id === id; });
+    if (hit) activateEventFromBand(hit.ev, hit.el);
+  }
+
+  [track, peek].forEach(function (el) {
+    el.addEventListener('touchstart', start, { passive: false });
+    el.addEventListener('touchmove', move, { passive: false });
+    el.addEventListener('touchend', end, { passive: false });
+    el.addEventListener('touchcancel', function () {
+      if (active) hideEventsPeek();
+      active = false;
+    });
+  });
+
+  document.addEventListener('touchstart', function (e) {
+    if (_eventsPeek.open && !track.contains(e.target) && !peek.contains(e.target)) hideEventsPeek();
+  }, { capture: true, passive: true });
+}
+
 /** Create the peek overlay and bind pointermove (once). */
 function installEventsPeekLayer() {
   const track = document.getElementById('events-band-track');
@@ -7385,6 +7551,7 @@ function installEventsPeekLayer() {
 
   function onPtr(e) {
     if (e.pointerType === 'touch') return;
+    _eventsPeek.touch = false;
     _eventsPeek.x = e.clientX;
     _eventsPeek.y = e.clientY;
     _eventsPeek.armed = true;
@@ -7398,10 +7565,12 @@ function installEventsPeekLayer() {
   peek.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
 
   track.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && peek.contains(e.relatedTarget)) return;
     scheduleEventsPeekFrame();
   });
   peek.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && track.contains(e.relatedTarget)) return;
     scheduleEventsPeekFrame();
   });
@@ -7415,8 +7584,11 @@ function installEventsPeekLayer() {
   }, { passive: true });
 
   window.addEventListener('resize', function () {
-    if (_eventsPeek.open) scheduleEventsPeekFrame();
+    if (_eventsPeek.touch) hideEventsPeek(); // tablet rotated: the finger position is stale
+    else if (_eventsPeek.open) scheduleEventsPeekFrame();
   });
+
+  installEventsPeekTouch(track, peek);
 }
 
 /** Place Play next to the scrubber round — right of handle when needle is left, left when right (PC + mobile). */
@@ -10980,6 +11152,239 @@ const _EMBEDDED_SPECIES = {
     },
     {
       "@type": "Species",
+      "@id": "sapiens-dispersal",
+      "taxon:scientificName": "Homo sapiens",
+      "name": {
+        "fr": "Afrique et grande sortie d'Afrique",
+        "en": "Africa and the main Out-of-Africa"
+      },
+      "hominin:periodStart": -100000,
+      "hominin:periodEnd": -45000,
+      "hominin:color": "#C85A28",
+      "hominin:lane": 4,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "~1 460 ± 140 cm³ (moyenne de H. sapiens au Pléistocène)",
+        "en": "~1,460 ± 140 cm³ (Pleistocene H. sapiens mean)"
+      },
+      "hominin:dimorphism": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:skinDesc": {
+        "fr": "Très sombre (continuité africaine)",
+        "en": "Very dark (African continuity)"
+      },
+      "hominin:skinColor": "#2a1000",
+      "hominin:skinVariant": null,
+      "hominin:eyesDesc": {
+        "fr": "Bruns foncés",
+        "en": "Dark brown"
+      },
+      "hominin:eyesColor": "#2a1400",
+      "hominin:hairDesc": {
+        "fr": "Noirs",
+        "en": "Black"
+      },
+      "hominin:hairColor": "#080400",
+      "hominin:pigmentationCertainty": "inference",
+      "hominin:pigmentationCertLabel": {
+        "fr": "⚠️ Inférence par continuité africaine",
+        "en": "⚠️ Inference from African continuity"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Industrie MSA (Middle Stone Age)",
+          "en": "MSA industry (Middle Stone Age)"
+        },
+        {
+          "fr": "Later Stone Age dès ~44 ka en Afrique du Sud",
+          "en": "Later Stone Age from ~44 ka in South Africa"
+        },
+        {
+          "fr": "Sépulture d'enfant (Panga ya Saidi)",
+          "en": "Child burial (Panga ya Saidi)"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "Date de la grande sortie d'Afrique débattue. Des travaux génétiques et écologiques récents placent vers 50 ka l'expansion dont descendent les non-Africains actuels. Des restes au Laos (~77–70 ka) et à Sumatra (73–63 ka), et des outils en Australie (~65 ka), suggèrent des arrivées plus anciennes. Une étude de 2018 juge peu convaincantes les preuves antérieures à 50 ka en Asie du Sud-Est et en Australie ; elle précède la nouvelle datation du Laos (2023). Si ces dates tiennent, ces groupes ont laissé peu ou pas d'ascendance détectable.",
+        "en": "The date of the main Out-of-Africa is debated. Recent genetic and ecological work places the expansion ancestral to living non-Africans at ~50 ka. Remains in Laos (~77–70 ka) and Sumatra (73–63 ka), and tools in Australia (~65 ka), suggest earlier arrivals. A 2018 study finds the evidence before 50 ka in Southeast Asia and Australia not compelling; it predates the new dating in Laos (2023). If these dates hold, these groups left little or no detectable ancestry."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Afrique",
+            "en": "Africa"
+          },
+          "lat": 5,
+          "lng": 20,
+          "radius": 3000000,
+          "note": {
+            "fr": "Sites d'occupation datés sur toute la période",
+            "en": "Dated occupation sites across the whole period"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Border Cave (Afrique du Sud)",
+            "en": "Border Cave (South Africa)"
+          },
+          "lat": -27.02,
+          "lng": 31.99,
+          "note": {
+            "fr": "Début du Later Stone Age — ~44 ka",
+            "en": "Start of the Later Stone Age — ~44 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Panga ya Saidi (Kenya)",
+            "en": "Panga ya Saidi (Kenya)"
+          },
+          "lat": -3.68,
+          "lng": 39.74,
+          "note": {
+            "fr": "Sépulture d'enfant — ~78 ka",
+            "en": "Child burial — ~78 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Al Wusta (Arabie saoudite)",
+            "en": "Al Wusta (Saudi Arabia)"
+          },
+          "lat": 27.42,
+          "lng": 39.42,
+          "note": {
+            "fr": "Os de doigt — avant ~85 ka",
+            "en": "Finger bone — before ~85 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Manot (Israël)",
+            "en": "Manot (Israel)"
+          },
+          "lat": 33.04,
+          "lng": 35.2,
+          "note": {
+            "fr": "Crâne partiel — ~55 ka",
+            "en": "Partial skull — ~55 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Tam Pà Ling (Laos)",
+            "en": "Tam Pà Ling (Laos)"
+          },
+          "lat": 20.21,
+          "lng": 103.41,
+          "note": {
+            "fr": "Os frontal ~70 ka, tibia ~77 ka ; présence avant 50 ka débattue",
+            "en": "Frontal bone ~70 ka, tibia ~77 ka; presence before 50 ka debated"
+          }
+        }
+      ],
+      "hominin:migrations": [],
+      "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
+      "hominin:taxonomyEvidenceType": "DIRECT_DATA",
+      "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
+      "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:lastReviewed": "2026-12-26",
+      "hominin:behaviorUncertaintyNote": {
+        "fr": "Le débat porte sur la date de la grande sortie d'Afrique, pas sur la présence continue de l'espèce en Afrique.",
+        "en": "The debate is about the date of the main Out-of-Africa, not about the species' continued presence in Africa."
+      },
+      "hominin:references": [
+        {
+          "name": "Hallett et al. (2025) 10.1038/s41586-025-09154-0",
+          "identifier": "10.1038/s41586-025-09154-0",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Martinón-Torres et al. (2021) 10.1038/s41586-021-03457-8",
+          "identifier": "10.1038/s41586-021-03457-8",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Groucutt et al. (2018) 10.1038/s41559-018-0518-2",
+          "identifier": "10.1038/s41559-018-0518-2",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Freidline et al. (2023) 10.1038/s41467-023-38715-y",
+          "identifier": "10.1038/s41467-023-38715-y",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Westaway et al. (2017) 10.1038/nature23452",
+          "identifier": "10.1038/nature23452",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Hershkovitz et al. (2015) 10.1038/nature14134",
+          "identifier": "10.1038/nature14134",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
+          "identifier": "10.1073/pnas.1202629109",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Scerri et al. (2021) 10.1038/s41598-020-79418-4",
+          "identifier": "10.1038/s41598-020-79418-4",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Cameron et al. (2021) 10.1016/j.jhevol.2020.102943",
+          "identifier": "10.1016/j.jhevol.2020.102943",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Clarkson et al. (2017) 10.1038/nature22968",
+          "identifier": "10.1038/nature22968",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "O’Connell et al. (2018) 10.1073/pnas.1808385115",
+          "identifier": "10.1073/pnas.1808385115",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403",
+          "identifier": "10.1006/jhev.2000.0403",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Sümer et al. (2025) 10.1038/s41586-024-08420-x",
+          "identifier": "10.1038/s41586-024-08420-x",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "DeSilva et al. (2023) 10.3389/fevo.2023.1191274",
+          "identifier": "10.3389/fevo.2023.1191274",
+          "hominin:supports": "biometrics"
+        }
+      ]
+    },
+    {
+      "@type": "Species",
       "@id": "floresiensis",
       "taxon:scientificName": "Homo floresiensis",
       "name": {
@@ -12869,12 +13274,13 @@ const _EMBEDDED_EVENTS = {
 // Order: fetch both files → stash raw JSON on window._RAW_* (language
 // switch re-adapts from these) → map to SPECIES_DATA / EVENTS_DATA →
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
-// The cache-bust query is bumped when the catalogue changes so Pages
-// clients do not keep a stale JSON after deploy.
+// DATA_VERSION goes in the query so browsers do not keep a stale JSON after
+// a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
+const DATA_VERSION = 'd9dfdaa4876a';
 async function loadData() {
   let sj, ej;
   try {
-    const cacheBust = '?v=catalogue-21-20260828';
+    const cacheBust = '?v=' + DATA_VERSION;
     const [sr, er] = await Promise.all([
       fetch('./data/species.json' + cacheBust),
       fetch('./data/events.json' + cacheBust),
@@ -13145,7 +13551,7 @@ function makeMapLibreFigureElement(species) {
   body.style.cssText = 'width:' + w + 'px;height:' + h + 'px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.72));';
   body.innerHTML = '<svg width="' + w + '" height="' + h + '" viewBox="0 0 120 160" fill="none"' +
     ' xmlns="http://www.w3.org/2000/svg" style="display:block">' +
-    humanFigureSVG(skinColor, eyeColor, hairColor, 60) + '</svg>';
+    humanFigureSVG(skinColor, eyeColor, hairColor, 60, speciesFurVariant(species), true) + '</svg>';
   el.appendChild(body);
   applyFigureMapCaption(el, species);
   return el;

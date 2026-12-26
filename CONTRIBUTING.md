@@ -113,6 +113,14 @@ A change merged into `main` is therefore not online until it reaches `stable`.
 
 ---
 
+## Language on GitHub
+
+Write in **English** on GitHub: pull request titles and descriptions, commit messages, branch names, issues and comments. This also applies to coding assistants, whatever language they are prompted in.
+
+French stays in the bundled French text of the app (see [Translations](#2-translations-interface-vs-catalogue)).
+
+---
+
 ## Pull request checklist
 
 - [ ] Tests pass: `node tests/run-all.js`
@@ -124,6 +132,7 @@ A change merged into `main` is therefore not online until it reaches `stable`.
 - [ ] No claims about "racial" biology
 - [ ] If layout changed: snapshots updated
 - [ ] Description explains what changed and why
+- [ ] Title, description, commits and branch name are in English
 
 ---
 
