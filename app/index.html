@@ -981,6 +981,26 @@ html[data-map-ready="1"] #map {
 }
 
 /* Debate section */
+.panel-group-members {
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+.panel-group-member {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-left: 3px solid transparent;
+  color: var(--color-text);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: start;
+  cursor: pointer;
+}
+.panel-group-member:hover { background: var(--color-divider); }
+.panel-group-member[aria-pressed="true"] { border-left-color: var(--color-primary); font-weight: 700; }
+.panel-group-member:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 .debate-section {
   padding: var(--space-4) var(--space-6);
 }
@@ -3693,6 +3713,22 @@ let timelineViewMode = 'simple';
  */
 const SIMPLE_TIMELINE_GROUPS = [
   {
+    id: 'grp-early-hominins',
+    memberIds: ['sahelanthropus', 'ardipithecus', 'afarensis', 'stw573', 'australopithecus-ledi-geraru'],
+    laneLabel: {
+      fr: 'Hominines anciens (Sahelanthropus à Australopithecus)',
+      en: 'Early hominins (Sahelanthropus to Australopithecus)'
+    },
+    translateLabel: true,
+    /* Different genera, not phases of one taxon: keep each member named, reachable and its gaps visible. */
+    listMembersInPanel: true,
+    showGaps: true,
+    tooltipExtra: {
+      fr: 'Regroupement de lecture, pas une lignée établie. Débattus ou sans nom d’espèce : Sahelanthropus, StW 573, Ledi-Geraru. L’Australopithecus de Ledi-Geraru coexiste avec les premiers Homo (~2,78 Ma). Vue détaillée : une ligne par espèce.',
+      en: 'Reading aid, not an established lineage. Debated or without a species name: Sahelanthropus, StW 573, Ledi-Geraru. The Ledi-Geraru Australopithecus coexists with early Homo (~2.78 Ma). Detailed view: one row per species.'
+    },
+  },
+  {
     id: 'grp-erectus-sl',
     /* catalogue has georgicus + erectus only; regional "ergaster" is intended within erectus entries */
     memberIds: ['georgicus', 'erectus'],
@@ -3761,6 +3797,7 @@ function setTimelineViewMode(mode) {
   syncTimelineViewToggleUI();
   _lastLaneLayoutKey = '';
   initTimeline();
+  if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
 }
 
 /** Look up a SPECIES_DATA row by catalogue id, or undefined. */
@@ -3830,6 +3867,8 @@ function buildTimelineLaneModels() {
       laneLabel: g.laneLabel,
       translateLabel: g.translateLabel,
       tooltipExtra: g.tooltipExtra,
+      listMembersInPanel: g.listMembersInPanel,
+      showGaps: g.showGaps,
       members: members,
       start: Math.min.apply(null, members.map(function (m) { return m.start; })),
       end: Math.max.apply(null, members.map(function (m) { return m.end; })),
@@ -3870,8 +3909,9 @@ function speciesForGroupedLaneClick(model, t) {
  * Map caption for a walking figure: the same name as its timeline row.
  * Text stays black on a light chip; the chip border uses that row’s fill
  * (per species, including each stripe of a grouped bar).
- * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Asian clade);
- * detailed view uses each catalogue name.
+ * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Asian clade),
+ * except for groups that list their members (early hominins), which keep each
+ * catalogue name; detailed view uses each catalogue name.
  */
 function figureMapCaption(species) {
   var label = ((species && species.name) || '').replace('Homo sapiens — ', 'H.s. ');
@@ -3881,7 +3921,7 @@ function figureMapCaption(species) {
     for (var i = 0; i < models.length; i++) {
       var model = models[i];
       if (model.kind === 'group' && model.members.some(function (m) { return m.id === species.id; })) {
-        label = groupLaneTimelineLabel(model);
+        if (!model.listMembersInPanel) label = groupLaneTimelineLabel(model);
         break;
       }
     }
@@ -3910,6 +3950,49 @@ function refreshWalkingFigureCaptions() {
   });
 }
 
+/** Simple-view group whose members the side panel must list for this species, or null. */
+function panelMemberGroup(species) {
+  if (timelineViewMode === 'detailed' || !species) return null;
+  return buildTimelineLaneModels().find(function (model) {
+    return model.kind === 'group' && model.listMembersInPanel &&
+      model.members.some(function (m) { return m.id === species.id; });
+  }) || null;
+}
+
+/** Side-panel buttons giving access to every member of a merged row, with its own card and debates. */
+function renderPanelGroupMembers(species) {
+  var group = panelMemberGroup(species);
+  if (!group) return '';
+  return '<div class="panel-group-members" role="group" aria-labelledby="panel-group-members-title">' +
+    '<div class="section-title" id="panel-group-members-title">' + bandTipEscapeHtml(groupLaneTimelineLabel(group)) + '</div>' +
+    group.members.map(function (m) {
+      return '<button type="button" class="panel-group-member" translate="no" data-species-id="' + bandTipEscapeHtml(m.id) +
+        '" aria-pressed="' + (m.id === species.id) + '">' + bandTipEscapeHtml(m.name) + '</button>';
+    }).join('') + '</div>';
+}
+
+/** Open the clicked member's card and move the timeline to its period. */
+function bindPanelGroupMembers(root) {
+  root.querySelectorAll('.panel-group-member').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var sp = speciesRecordByCatalogueId(btn.getAttribute('data-species-id'));
+      if (!sp) return;
+      clearMapSpeciesFocus();
+      pickSpeciesAtItsPeriod(sp);
+      var again = root.querySelector('.panel-group-member[data-species-id="' + sp.id + '"]');
+      if (again) again.focus({ preventScroll: true });
+    });
+  });
+}
+
+/** User choice of a species: go to the middle of its period, then show its card. */
+function pickSpeciesAtItsPeriod(sp) {
+  setTime((sp.start + sp.end) / 2);
+  window._userPickedSpecies = true;
+  selectSpecies(sp);
+  window._userPickedSpecies = false;
+}
+
 /** Display name of a grouped lane in the active UI language. */
 function groupLaneTimelineLabel(model) {
   var lang = currentDataLang() === 'en' ? 'en' : 'fr';
@@ -3930,8 +4013,9 @@ function groupTimelinePositionPercent(tAbsolute, gs, ge) {
 /**
  * Simple-mode grouped rows: gradient across the union interval using each member’s catalogue colour
  * on its chronological span inside the bar (aligns hues with arrows / markers in detailed mode).
+ * showGaps fades the periods that no member covers.
  */
-function buildGroupedSpeciesLaneBackground(gs, ge, members) {
+function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   if (!members || !members.length) return '#888';
   var clips = [];
   members.forEach(function (m) {
@@ -3966,8 +4050,9 @@ function buildGroupedSpeciesLaneBackground(gs, ge, members) {
       gradientParts.push(active[1].color + ' ' + midPct.toFixed(3) + '%');
       gradientParts.push(active[1].color + ' ' + high.toFixed(3) + '%');
     } else {
-      gradientParts.push(clips[0].color + ' ' + low.toFixed(3) + '%');
-      gradientParts.push(clips[0].color + ' ' + high.toFixed(3) + '%');
+      var gapColor = showGaps ? 'color-mix(in srgb, ' + clips[0].color + ' 25%, transparent)' : clips[0].color;
+      gradientParts.push(gapColor + ' ' + low.toFixed(3) + '%');
+      gradientParts.push(gapColor + ' ' + high.toFixed(3) + '%');
     }
   }
   if (!gradientParts.length) return clips[Math.floor(clips.length / 2)].color;
@@ -3988,7 +4073,7 @@ function groupLaneTooltipHtml(model) {
     '<br><span style="color:var(--color-text-muted);font-size:10px;font-family:var(--font-body)">' +
     formatTimeHtml(model.start) + ' → ' + formatTimeHtml(model.end) + '</span>' +
     '<br><span style="color:var(--color-text);font-size:11px">' +
-    '<span translate="yes">Includes:</span><br>' + membersLines + '</span>'
+    (currentDataLang() === 'fr' ? 'Comprend :' : '<span translate="yes">Includes:</span>') + '<br>' + membersLines + '</span>'
   );
 }
 
@@ -5684,6 +5769,7 @@ function renderPanel(species) {
         ${renderCertaintyTriIcon(species, T)}
       </div>
       ${renderSpeciesUncertaintyNotes(species, T)}
+      ${renderPanelGroupMembers(species)}
 
       <!-- Human figure + biometrics table (label | value) -->
       <div class="human-figure-container">
@@ -5755,6 +5841,7 @@ function renderPanel(species) {
   /* Ne pas défiler vers le bas automatiquement : priorité à la silhouette pendant le défilement du temps. */
   panelEl.scrollTop = 0;
   bindCertaintyTriPops();
+  bindPanelGroupMembers(panelContent);
 }
 // =====================================================================
 // TIMELINE — needle, species lanes, scrub
@@ -5929,7 +6016,7 @@ function initTimeline() {
       x2pct = timeToLinear(model.end) * 100;
       widthPct = Math.abs(x2pct - x1pct);
       laneDomId = model.id;
-      laneBg = buildGroupedSpeciesLaneBackground(model.start, model.end, model.members);
+      laneBg = buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
       dataId = model.id;
       ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
       labelTxt = groupLaneTimelineLabel(model);
@@ -6001,11 +6088,7 @@ function initTimeline() {
           });
         }
       }
-      const midTime = (sp.start + sp.end) / 2;
-      setTime(midTime);
-      window._userPickedSpecies = true;
-      selectSpecies(sp);
-      window._userPickedSpecies = false;
+      pickSpeciesAtItsPeriod(sp);
     });
     lanesEl.appendChild(lane);
   });

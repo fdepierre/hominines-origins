@@ -258,7 +258,9 @@ async function runVisualTests(options = {}) {
     const currentPath  = path.join(SNAPSHOT_DIR, `${snapshotName}-current.png`);
     const referencePath = path.join(SNAPSHOT_DIR, `${snapshotName}-reference-${PLATFORM}.png`);
 
-    await p2.screenshot({ path: currentPath, fullPage: false });
+    // Freeze CSS animations: the Play button pulses, so its colour depended on
+    // the moment of the capture.
+    await p2.screenshot({ path: currentPath, fullPage: false, animations: 'disabled' });
     await b2.close();
 
     if (!UPDATE_MODE && IS_CI && !fs.existsSync(referencePath)) {
