@@ -65,7 +65,7 @@ async function runUnitTests() {
         `${lib}: app/index.html loads ${used.join(', ') || 'none'}, package.json declares ${declared[lib]}`);
     }
     const cdn = await page.evaluate(() => MAPLIBRE_CDN);
-    for (const [file, integrity] of [['maplibre-gl.js', cdn.jsIntegrity], ['maplibre-gl.css', cdn.cssIntegrity]]) {
+    for (const [file, integrity] of [['maplibre-gl.mjs', cdn.jsIntegrity], ['maplibre-gl-worker.mjs', cdn.workerIntegrity], ['maplibre-gl.css', cdn.cssIntegrity]]) {
       const bytes = fs.readFileSync(path.join(root, 'node_modules', 'maplibre-gl', 'dist', file));
       const expected = `sha384-${crypto.createHash('sha384').update(bytes).digest('base64')}`;
       assert(integrity === expected, `${file}: SRI hash in app/index.html matches the npm package (${expected})`);
