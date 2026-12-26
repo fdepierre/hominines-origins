@@ -578,12 +578,12 @@
       "hominin:color": "#E08020",
       "hominin:dateYearsBP": -75000,
       "hominin:category": "symbolic",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "J. Hum. Evol. 48:3 (2005)",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "d'Errico et al., J. Hum. Evol. 48:3 (2005) 10.1016/j.jhevol.2004.09.002",
       "description": {
-        "fr": "41+ perles Nassarius kraussianus — Blombos Cave, Afrique du Sud. 75 000 ans (OSL/TL).",
-        "en": "41+ Nassarius kraussianus beads — Blombos Cave, South Africa. 75,000 years (OSL/TL)."
+        "fr": "41 perles Nassarius kraussianus — Blombos Cave, Afrique du Sud. ~75 000 ans (sédiments datés par OSL/TL).",
+        "en": "41 Nassarius kraussianus beads — Blombos Cave, South Africa. ~75,000 years (sediments dated by OSL/TL)."
       },
       "location": {
         "@type": "Place",
@@ -690,12 +690,12 @@
       "hominin:color": "#E08020",
       "hominin:dateYearsBP": -47500,
       "hominin:category": "migration",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "Nature 626:341 (2024)",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Mylopotamitaki et al., Nature 626:341 (2024) 10.1038/s41586-023-06923-7",
       "description": {
-        "fr": "Ossements + industrie LRJ — Grotte de Ranis, Thuringe, Allemagne. Légèrement révisé de 45 000 à 47 500 ans (Nature 2024).",
-        "en": "Bones + LRJ industry — Ranis Cave, Thuringia, Germany. Revised from 45,000 to 47,500 years (Nature 2024)."
+        "fr": "Ossements (ADN mitochondrial) + industrie LRJ — Grotte de Ranis, Thuringe, Allemagne. Couches LRJ à partir de ~47 500 ans ; ossements datés directement entre ~47 000 et 42 200 ans.",
+        "en": "Bones (mitochondrial DNA) + LRJ industry — Ranis Cave, Thuringia, Germany. LRJ layers from ~47,500 years; bones directly dated to between ~47,000 and 42,200 years."
       },
       "location": {
         "@type": "Place",
@@ -772,19 +772,19 @@
       "@type": "Event",
       "@id": "art-altamira",
       "name": {
-        "fr": "Altamira (bisons, ~35 ka)",
-        "en": "Altamira (bison, ~35 ka)"
+        "fr": "Altamira (≥ 35,6 ka)",
+        "en": "Altamira (≥ 35.6 ka)"
       },
       "hominin:icon": "🎨",
       "hominin:color": "#A070D0",
-      "hominin:dateYearsBP": -35000,
+      "hominin:dateYearsBP": -35600,
       "hominin:category": "art",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Pike et al., Science 336:1409 (2012) 10.1126/science.1219957; García-Diez et al., J. Archaeol. Sci. 40:4098 (2013) 10.1016/j.jas.2013.05.011; Valladas et al., Radiocarbon 43:977 (2001) 10.1017/S0033822200041643",
       "description": {
-        "fr": "Peintures rupestres bisons — Altamira, Espagne. ~35 000 ans.",
-        "en": "Bison cave paintings — Altamira, Spain. ~35,000 years."
+        "fr": "Art pariétal — Altamira, Espagne. Un signe claviforme a au moins 35 600 ans (uranium-thorium). Les bisons polychromes sont bien plus récents : ~18 000 à 16 500 ans (carbone 14).",
+        "en": "Cave art — Altamira, Spain. A claviform sign is at least 35,600 years old (uranium-thorium). The polychrome bison are much younger: ~18,000 to 16,500 years (radiocarbon)."
       },
       "location": {
         "@type": "Place",
@@ -800,19 +800,19 @@
       "@type": "Event",
       "@id": "art-lascaux",
       "name": {
-        "fr": "Lascaux (~17 000 ans)",
-        "en": "Lascaux (~17,000 years)"
+        "fr": "Lascaux (~21 000 ans)",
+        "en": "Lascaux (~21,000 years)"
       },
       "hominin:icon": "🎨",
       "hominin:color": "#B080E0",
-      "hominin:dateYearsBP": -17000,
+      "hominin:dateYearsBP": -21000,
       "hominin:category": "art",
-      "hominin:debateLevel": "UNASSESSED",
-      "hominin:evidenceType": "UNASSESSED",
-      "hominin:dateReference": "",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Ducasse & Langlais, Paléo 30-1:130 (2019) 10.4000/paleo.4558; Reiche et al., Archaeometry 66:877 (2024) 10.1111/arcm.12960",
       "description": {
-        "fr": "Chef-d'œuvre pariétal — Lascaux, Dordogne, France. ~17 000 ans.",
-        "en": "Cave painting masterpiece — Lascaux, Dordogne, France. ~17,000 years."
+        "fr": "Chef-d'œuvre pariétal — Lascaux, Dordogne, France. Restes de renne associés : ~21 500 à 21 000 ans (carbone 14 calibré). Les peintures ne sont pas datées directement.",
+        "en": "Cave painting masterpiece — Lascaux, Dordogne, France. Associated reindeer remains: ~21,500 to 21,000 years (calibrated radiocarbon). The paintings are not directly dated."
       },
       "location": {
         "@type": "Place",

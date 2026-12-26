@@ -23,6 +23,11 @@
 > have one (1b, 1c, 5c, 5d, 7b–7f). Debate levels are unchanged. Some sources
 > were read as abstracts only — 26 December 2026.
 >
+> **Heights update:** Mesolithic, Neolithic (female) and Bronze Age heights and the
+> Levant brain volume now follow the cited means. The Levant section wrongly said
+> that the catalogue height exceeded the published one: the ~177 cm mean covers both
+> sexes — 26 December 2026.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -45,7 +50,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: sahelanthropus -->
 **Phylogeny:** Oldest known pre-human, discovered in 2001 at Toros-Menalla (Djourab Desert, Chad) by the French–Chadian MPFT mission led by Michel Brunet.[^T1]
 
-**Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm; estimated weight ~35 kg (inferred from femur TM 266-01-063).
+**Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm, sexes not separated; estimated weight ~35 kg (inferred from femur TM 266-01-063).
 
 **Morphology:** short, flat face (rare for this antiquity), very pronounced brow ridges, canines reduced compared to contemporary great apes. The centred foramen magnum suggests habitual bipedalism, but the position of the later-discovered femur remains contested and is the subject of competing peer-reviewed analyses (2025–2026).[^T1][^T2][^T2b][^T2c]
 
@@ -267,7 +272,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 <!-- catalogue-id: sapiens-levant -->
 **Phylogeny:** Early *H. sapiens* outside Africa, known from Skhul and Qafzeh (Israel). The Skhul burials are dated to ~100–135 ka.[^SL1] This early dispersal does not appear to have contributed to the present-day global population.
 
-**Biometrics:** the catalogue gives a male height of ~185 cm and a brain volume of ~1,450–1,550 cm³. Published values are lower: a mean height of ~177 cm for Skhul and Qafzeh,[^SL2] and 1,363 to 1,524 cm³ for Skhul V, Qafzeh 6 and Qafzeh 9.[^SL3] The catalogue values have not been changed here.
+**Biometrics:** male height ~185 cm and female height ~170 cm. The published mean for Skhul and Qafzeh, ~177 cm, averages male and female values calculated separately,[^SL2] and the two catalogue values are consistent with it; that study was read as an abstract, which does not print the values by sex. Brain volume 1,363 to 1,524 cm³ for Skhul V, Qafzeh 6 and Qafzeh 9.[^SL3]
 
 **Morphology:** brain size within the present-day range, but a braincase not yet as globular as in living people.[^SL3]
 
@@ -291,7 +296,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 <!-- catalogue-id: sapiens-mesolithic -->
 **Phylogeny:** Post-glacial hunter-gatherers of Europe. Scandinavian groups mix western and eastern hunter-gatherer ancestry.[^ME1]
 
-**Biometrics:** catalogue male height ~167–172 cm; the published male mean is lower, ~164 cm.[^UP3] The catalogue value has not been changed here.
+**Biometrics:** mean male height ~164 cm.[^UP3] No female mean was found for the Mesolithic alone: ~157 cm is the mean of a small sample that also includes the Upper Palaeolithic, and in that sample the male mean is higher, ~169 cm.[^NL2]
 
 **Pigmentation ✅ Direct DNA:** not uniform across Europe. La Braña 1 (Spain, ~7.9–7.7 ka) probably had dark skin and non-brown eyes, though the authors note that the exact effect of these variants is uncertain.[^ME2] Scandinavian hunter-gatherers, including the group of SF12, combined light skin with blue to light-brown eyes.[^ME1]
 
@@ -302,7 +307,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 <!-- catalogue-id: sapiens-neolithic -->
 **Phylogeny:** First farmers. In Europe, they largely descend from Anatolian farmers. The Iceman (Ötzi, 3350–3120 BCE) has an unusually high share of that ancestry.[^NL1]
 
-**Biometrics:** catalogue male height ~163–168 cm. Early farmers were ~3.8 cm shorter than expected compared with earlier groups; after correction for ancestry the gap falls to ~2.8 cm and is no longer statistically significant.[^NL2]
+**Biometrics:** male height ~163–168 cm (published mean ~165 cm) and mean female height ~151 cm.[^NL2] After accounting for genetic height scores, early farmers were ~3.8 cm shorter than earlier groups; after correction for ancestry the gap falls to ~2.8 cm and is no longer statistically significant.[^NL2]
 
 **Pigmentation ✅ Direct DNA:** variable, with skin lightening under way. Ötzi probably had darker skin than present-day Europeans, with alleles linked to black hair.[^NL1]
 
@@ -313,7 +318,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 <!-- catalogue-id: sapiens-bronze -->
 **Phylogeny:** A period of large migrations and population replacements in Eurasia, documented by 101 ancient genomes.[^BR1]
 
-**Biometrics:** catalogue male height ~168–175 cm; the published male mean for the European Bronze Age is lower, ~167 cm.[^UP3] The catalogue value has not been changed here.
+**Biometrics:** Bronze Age means are ~167 cm for men[^UP3][^NL2] and ~156 cm for women.[^NL2] The Iron Age sample in the same study has only seven individuals (~166 and ~158 cm).[^NL2] These figures concern Europe.
 
 **Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world.
 
@@ -323,7 +328,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ## Consolidated summary table
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
-| sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~115 / n/a | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
+| sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~110–120, sexes not separated | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
 | ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | Not documented / ~120 | Not documented / ~50 (~32 in a 2016 study) | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | afarensis | *A. afarensis* | 4.1–2.7 Ma | 150 / 105 | 42 / 29 | 385–550 | Fur + lightly pigmented skin | Brown | Fur | ⚠️ |
 | stw573 | *Australopithecus* sp., StW 573 ("Little Foot") | 3.83–3.51 Ma | Not documented | Not documented | ≥ 408 (minimum; endocast crushed) | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxonomy and chronology both disputed |
@@ -339,11 +344,11 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
 | sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ✅ African DNA |
-| sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | ~1,450–1,550 | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
+| sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
 | sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** (347/348 individuals) | Dark; light-eye peak ~14–4 ka | Dark | ✅ 348 genomes |
-| sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~167–172 / ~155–163 | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
-| sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~152–158 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: black (direct DNA) | ✅ Direct DNA |
-| sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~168–175 / ~156–163 | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
+| sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
+| sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
+| sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~167 / ~156 (Bronze Age) | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
 | — | *H. sapiens* Present (global) | 0 ka | Highly variable (≈155–185 / ≈145–175) | Highly variable (≈50–90 / ≈40–80) | ~1,200–1,500 | Continuous spectrum, very dark to very light; dark skin is the ancestral state and remains the global majority; light skin = recent regional adaptations | Brown dominant globally; light eyes common mainly in Europe and parts of West Asia | Highly diverse (black, brown, blond, red; straight to curly), polygenic architecture | ✅ Modern genomics + multi-regional ancient DNA |
 
 The Present (global) row has no counterpart in `app/data/` (timeline ends at 2 ka). Treat its `id` of — as editorial-only.
@@ -372,9 +377,9 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-levant | 2, SL1, SL2, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-upper-paleo | 17, UP1, UP2, UP3, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-mesolithic | 6, ME1, ME2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6, NL1, NL2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-bronze | 6, BR1, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-bronze | 6, BR1, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
 ## Main active scientific conflicts (2026)
