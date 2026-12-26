@@ -34,7 +34,7 @@
 <meta name="generator" content="Hominines Origins">
 <meta name="author" content="fdepierre">
 <title>Hominines — Evolution & Migrations on Earth</title>
-<meta name="description" content="Interactive map of hominin evolution: emergence, migrations, pigmentation and tools from 4.1 Ma to 2,000 years BP.">
+<meta name="description" content="Interactive map of hominin evolution: emergence, migrations, pigmentation and tools from 7.5 million to 2,000 years ago.">
 <script>
 // Bundled UI is English or French only.
 // French browser (navigator.language starts with "fr") → French chrome + JSON.
@@ -3465,7 +3465,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
         </span>
       </button>
       <!-- Time label floats next to play btn -->
-      <span class="timeline-current-label" id="timeline-current-label">— 4.1 Ma</span>
+      <span class="timeline-current-label" id="timeline-current-label">— 7.5 Ma</span>
       <!-- Mobile only: handle of the bottom sheet (folded, medium, large) -->
       <button type="button" id="mobile-timeline-expand-btn" data-testid="mobile-timeline-expand"
               aria-expanded="false" data-i18n-title="ui.mobileTimelineExpand" title="Show full timeline"><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M4 11 22 4 40 11"/></svg></button>
@@ -13274,12 +13274,13 @@ const _EMBEDDED_EVENTS = {
 // Order: fetch both files → stash raw JSON on window._RAW_* (language
 // switch re-adapts from these) → map to SPECIES_DATA / EVENTS_DATA →
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
-// The cache-bust query is bumped when the catalogue changes so Pages
-// clients do not keep a stale JSON after deploy.
+// DATA_VERSION goes in the query so browsers do not keep a stale JSON after
+// a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
+const DATA_VERSION = 'd9dfdaa4876a';
 async function loadData() {
   let sj, ej;
   try {
-    const cacheBust = '?v=catalogue-21-20260828';
+    const cacheBust = '?v=' + DATA_VERSION;
     const [sr, er] = await Promise.all([
       fetch('./data/species.json' + cacheBust),
       fetch('./data/events.json' + cacheBust),
