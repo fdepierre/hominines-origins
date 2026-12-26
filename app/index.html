@@ -1395,7 +1395,7 @@ html[data-map-ready="1"] #map {
   position: fixed;
   z-index: 9000;
   width: 300px;
-  height: 80px;
+  height: 64px;
   pointer-events: auto;
   color: var(--tooltip-color);
   font-family: var(--tooltip-font);
@@ -1420,17 +1420,6 @@ html[data-map-ready="1"] #map {
   background: var(--color-border);
   opacity: 0.4;
   pointer-events: none;
-}
-.events-peek-focus {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  width: 40px;
-  transform: translateX(-50%);
-  border-radius: 0;
-  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
-  pointer-events: none;
-  transition: left 0.12s ease;
 }
 .events-peek-items { position: absolute; inset: 0; }
 .events-peek-item {
@@ -4181,44 +4170,62 @@ function mapWorldCenter() {
 }
 
 // MapLibre (~large) loads after the document and i18n; timeline + shell paint first on slow links.
-// Pinned with SRI hashes: recompute both when bumping the version, otherwise the
+// Pinned with SRI hashes: recompute all three when bumping the version, otherwise the
 // browser refuses the files and the map silently fails to load.
 //   curl -sfL <url> | openssl dgst -sha384 -binary | openssl base64 -A
 const MAPLIBRE_CDN = {
-  css: 'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css',
-  js:  'https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js',
-  cssIntegrity: 'sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK',
-  jsIntegrity:  'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF',
+  css:    'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.css',
+  js:     'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl.mjs',
+  worker: 'https://unpkg.com/maplibre-gl@6.23.1/dist/maplibre-gl-worker.mjs',
+  cssIntegrity:    'sha384-0VSxjfmKF/t6E4OLAwRKd90fl8AF2H9tSH2JdL/wZEGOZ02aH7SJvhJj29HLYGS8',
+  jsIntegrity:     'sha384-5JKYOf952FMbke/L/yT2gDmThpALZY9TcxlRgcdksJ1g0GtVdCIq46Jn7EqDZqmY',
+  workerIntegrity: 'sha384-MJFPzhRoR8RQY3I/RZGnXEirJ79TFbwW2imAqN2rAevm/S8dHKh4Qn8kVMsSpFIE',
 };
 
-/** Inject MapLibre CSS+JS from the CDN (once) and resolve when the script loads. */
-function loadMapLibre() {
-  if (typeof maplibregl !== 'undefined' && maplibregl) {
-    return Promise.resolve();
-  }
-  if (window.__maplibreLoadPromise) {
-    return window.__maplibreLoadPromise;
-  }
-  window.__maplibreLoadPromise = new Promise(function (resolve, reject) {
-    var head = document.head;
-    if (!document.querySelector('link[href="' + MAPLIBRE_CDN.css + '"]')) {
-      var link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = MAPLIBRE_CDN.css;
-      link.integrity = MAPLIBRE_CDN.cssIntegrity;
-      link.crossOrigin = 'anonymous';
-      head.appendChild(link);
-    }
+/** Load the library, an ES module, and resolve with its exports. import() cannot carry an
+    SRI hash, so a <script> tag fetches and checks the file; import() then reuses that copy. */
+function importMapLibre() {
+  return new Promise(function (resolve, reject) {
     var s = document.createElement('script');
+    s.type = 'module';
     s.src = MAPLIBRE_CDN.js;
     s.integrity = MAPLIBRE_CDN.jsIntegrity;
     s.crossOrigin = 'anonymous';
-    s.async = true;
     s.setAttribute('data-ho-maplibre', '1');
-    s.onload = function () { resolve(); };
+    s.onload = resolve;
     s.onerror = function () { reject(new Error('MapLibre failed to load')); };
-    head.appendChild(s);
-  });
+    document.head.appendChild(s);
+  }).then(function () { return import(MAPLIBRE_CDN.js); });
+}
+
+/** The worker is a second file. Left alone, MapLibre would load it without an SRI check. */
+function fetchMapLibreWorker() {
+  return fetch(MAPLIBRE_CDN.worker, { integrity: MAPLIBRE_CDN.workerIntegrity })
+    .then(function (r) {
+      if (!r.ok) throw new Error('MapLibre worker failed to load (' + r.status + ')');
+      return r.text();
+    })
+    .then(function (code) {
+      return URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    });
+}
+
+/** Load MapLibre from the CDN (once) and resolve when window.maplibregl is usable. */
+function loadMapLibre() {
+  if (window.__maplibreLoadPromise) {
+    return window.__maplibreLoadPromise;
+  }
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = MAPLIBRE_CDN.css;
+  link.integrity = MAPLIBRE_CDN.cssIntegrity;
+  link.crossOrigin = 'anonymous';
+  document.head.appendChild(link);
+  window.__maplibreLoadPromise = Promise.all([importMapLibre(), fetchMapLibreWorker()])
+    .then(function (loaded) {
+      loaded[0].setWorkerUrl(loaded[1]);
+      window.maplibregl = loaded[0];
+    });
   return window.__maplibreLoadPromise;
 }
 
@@ -5052,6 +5059,7 @@ function syncMapLibreMigrationCues(visible) {
               leg.from[0] + (end[0] - leg.from[0]) * t,
             ],
           });
+          if (leg.hop) return; // the path goes on from the other edge: no arrival dot here
           cueItems.push({
             id: idBase + '-dot',
             kind: 'dot',
@@ -7034,7 +7042,7 @@ function buildEventsBand() {
 }
 
 const EVENTS_PEEK_W = 300;
-const EVENTS_PEEK_H = 80;
+const EVENTS_PEEK_H = 64;
 const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
@@ -7308,9 +7316,6 @@ function updateEventsPeekFrame() {
     const anchorTop = Math.min(br.top, tr.top);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
-    if (anchorTop - attach - peekH < 8) {
-      peekH = Math.max(64, anchorTop - attach - 8);
-    }
     left = x - peekW / 2;
     if (left < 8) left = 8;
     if (left + peekW > window.innerWidth - 8) left = window.innerWidth - peekW - 8;
@@ -7357,8 +7362,6 @@ function updateEventsPeekFrame() {
 
   renderEventsPeekItems(cluster, xs, pinnedId);
 
-  const focus = document.getElementById('events-peek-focus');
-  if (focus) focus.style.left = xs[pinIdx] + 'px';
   const caret = document.getElementById('events-peek-caret');
   if (caret) {
     const realX = cluster[pinIdx].x - left;
@@ -8197,7 +8200,7 @@ function wrapLng(lng) {
  * Short path, drawn as pieces that stay well inside [-180, 180].
  * A point on the date line (±180) is redrawn by MapLibre the long way,
  * so Siberia → Alaska became a stroke across the North Atlantic.
- * Stop in Chukotka and resume in Alaska: the gap is the Bering Strait.
+ * Leave by one edge of the map and come back by the other, just short of ±180.
  */
 function migrationDisplayLegs(mig) {
   const fromLng = mig.from[1];
@@ -8209,11 +8212,11 @@ function migrationDisplayLegs(mig) {
     return [{ from: [fromLat, fromLng], to: [toLat, toUnwrapped], label: mig.label }];
   }
   const eastward = toUnwrapped > fromLng;
-  const edge = eastward ? 165 : -165;
+  const edge = eastward ? 179.9 : -179.9;
   const span = toUnwrapped - fromLng;
   const t = span === 0 ? 1 : (edge - fromLng) / span;
   const latB = fromLat + (toLat - fromLat) * t;
-  const resumeLng = eastward ? -165 : 165;
+  const resumeLng = eastward ? -179.9 : 179.9;
   return [
     { from: [fromLat, fromLng], to: [latB, edge], label: mig.label, hop: true },
     { from: [latB, resumeLng], to: [toLat, wrapLng(toUnwrapped)], label: mig.label }
@@ -15695,7 +15698,6 @@ bootWelcome();
   <!-- Desktop jalon peek (hidden on mobile; JS-driven) -->
   <div id="events-peek" aria-hidden="true">
     <div class="events-peek-chrome">
-      <div class="events-peek-focus" id="events-peek-focus"></div>
       <div class="events-peek-rail"></div>
       <div class="events-peek-items" id="events-peek-items"></div>
       <div class="events-peek-caret" id="events-peek-caret"></div>

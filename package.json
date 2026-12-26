@@ -28,7 +28,7 @@
   "author": "Franck Depierre <franck.depierre@gmail.com>",
   "license": "MIT",
   "devDependencies": {
-    "maplibre-gl": "5.24.2",
+    "maplibre-gl": "6.23.1",
     "playwright": "^1.66.1",
     "prismjs": "1.30.0"
   },
