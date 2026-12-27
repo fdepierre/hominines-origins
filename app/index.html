@@ -5818,6 +5818,7 @@ function initTimeline() {
         }
       }
       pickSpeciesAtItsPeriod(sp);
+      if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true }); // on a phone, setTime() already does it
     });
     lanesEl.appendChild(lane);
   });
@@ -6925,6 +6926,8 @@ function activateEventFromBand(ev, markerEl) {
     });
   }
   if (isMobileViewport() && typeof switchMobileTabToMap === 'function') switchMobileTabToMap();
+  /* A species picked earlier hides the milestones, and this click never reaches the listener that clears it */
+  clearMapSpeciesFocus();
   if (typeof focusEventOnMap === 'function') focusEventOnMap(ev.id);
   setTime(ev.time);
   scheduleTimelineBandSync();
@@ -6979,15 +6982,15 @@ function buildEventsBand() {
   syncTimelineBandsToSpeciesTrack();
 }
 
-const EVENTS_PEEK_W = 300;
+const EVENTS_PEEK_W = 300; // minimum: the peek widens to hold all its icons
 const EVENTS_PEEK_H = 64;
 const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
 const EVENTS_PEEK_WINDOW = 120;
-const EVENTS_PEEK_GAP = 35;
+const EVENTS_PEEK_GAP = 44; // the frame around one icon stays clear of its neighbours
 const EVENTS_PEEK_CAP = 8;
-const EVENTS_PEEK_PAD = 22;
+const EVENTS_PEEK_PAD = 32; // half an icon, its frame and a margin
 /* Finger: 44px targets, wide enough for EVENTS_PEEK_CAP of them */
 const EVENTS_PEEK_TOUCH_W = 392;
 const EVENTS_PEEK_TOUCH_GAP = 48;
@@ -7074,24 +7077,14 @@ function eventsPeekNearest(markers, x) {
   });
 }
 
-/** Spread overlapping peek icons on X so they do not sit on top of each other. */
-function eventsPeekResolveXs(items, pinIdx, pinX, minX, maxX, gap) {
-  const xs = items.map(function (item, i) {
-    return i === pinIdx ? pinX : pinX + (item.x - items[pinIdx].x);
-  });
+/** X offsets of the peek icons from the pinned one, spread so that they do not overlap. */
+function eventsPeekSpread(items, pinIdx, gap) {
+  const xs = items.map(function (item) { return item.x - items[pinIdx].x; });
   for (let i = pinIdx + 1; i < xs.length; i++) {
     xs[i] = Math.max(xs[i], xs[i - 1] + gap);
   }
   for (let i = pinIdx - 1; i >= 0; i--) {
     xs[i] = Math.min(xs[i], xs[i + 1] - gap);
-  }
-  if (xs[xs.length - 1] > maxX) {
-    const shift = xs[xs.length - 1] - maxX;
-    for (let i = 0; i < xs.length; i++) xs[i] -= shift;
-  }
-  if (xs[0] < minX) {
-    const shift = minX - xs[0];
-    for (let i = 0; i < xs.length; i++) xs[i] += shift;
   }
   return xs;
 }
@@ -7291,19 +7284,21 @@ function updateEventsPeekFrame() {
 
     touch = _eventsPeek.touch;
     const pad = touch ? EVENTS_PEEK_TOUCH_PAD : EVENTS_PEEK_PAD;
-    peekW = Math.min(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, Math.max(240, window.innerWidth - 16));
+    const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
+    const offsets = eventsPeekSpread(cluster, Math.max(0, pinForLayout), touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
+    const first = offsets[0];
+    const last = offsets[offsets.length - 1];
+    peekW = Math.min(Math.max(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, last - first + 2 * pad), window.innerWidth - 16);
     const anchorTop = Math.min(br.top, tr.top);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
-    left = x - peekW / 2;
-    if (left < 8) left = 8;
-    if (left + peekW > window.innerWidth - 8) left = window.innerWidth - peekW - 8;
+    /* Centred on the pointer, moved only as far as the outermost icons or the screen edges require */
+    left = Math.min(Math.max(x - peekW / 2, x + last + pad - peekW), x + first - pad);
+    left = Math.max(8, Math.min(window.innerWidth - peekW - 8, left));
     top = anchorTop - peekH - attach;
 
-    const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
-    const layoutIdx = pinForLayout < 0 ? 0 : pinForLayout;
-    const pinX = Math.max(pad, Math.min(peekW - pad, x - left));
-    xs = eventsPeekResolveXs(cluster, layoutIdx, pinX, pad, peekW - pad, touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
+    const pinX = Math.max(pad - first, Math.min(peekW - pad - last, x - left));
+    xs = offsets.map(function (offset) { return pinX + offset; });
     _eventsPeek.frozen = {
       w: peekW,
       h: peekH,
@@ -7869,7 +7864,7 @@ function fitMapToVisibleNarrative(opts) {
     const lngSpan = Math.abs(ne.lng - sw.lng);
     const maxZ = mobile ? (lngSpan > 60 ? 2.4 : 4.5) : 5;
     mapLibreMap.fitBounds(bounds, {
-      padding: mobile ? { top: 56, bottom: 28, left: 36, right: 56 } : [pad, pad],
+      padding: mobile ? { top: 56, bottom: 28, left: 36, right: 56 } : pad,
       maxZoom: maxZ,
       duration: opts && opts.animate ? 400 : 0,
     });
