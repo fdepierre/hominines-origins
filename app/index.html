@@ -1821,6 +1821,59 @@ html[data-map-ready="1"] #map {
 [data-theme="light"] .timeline-segmented__button:not(.is-active) {
   color: color-mix(in srgb, var(--color-text) 82%, transparent 18%);
 }
+/* Read aloud: a switch, filled when on */
+#voice-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 3px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+#voice-btn[hidden] { display: none; }
+#voice-btn:hover { background: var(--color-primary-highlight); }
+#voice-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+#voice-btn[aria-pressed="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+#voice-btn svg { width: 14px; height: 14px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; }
+#voice-btn .voice-speaker { fill: currentColor; stroke: none; }
+#voice-btn[aria-pressed="false"] .voice-waves,
+#voice-btn[aria-pressed="true"] .voice-cross { display: none; }
+#voice-notice {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 1000;
+  padding: 6px 10px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  max-width: min(320px, 60vw);
+}
+#voice-notice:empty { display: none; }
+#voice-script {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 320px;
+  clip-path: inset(0 0 calc(100% - 1px) calc(100% - 1px));
+  pointer-events: none;
+}
+html.demo-active #voice-btn { pointer-events: none; }
+html.demo-active #voice-btn:not(.demo-voice-spotlight) { opacity: 0.28; }
+html.demo-active #voice-btn.demo-voice-spotlight { box-shadow: 0 0 0 3px var(--demo-accent); }
 #tl-app-name {
   font-size: var(--text-xs);
   font-weight: 800;
@@ -3158,7 +3211,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   #needle-control-rail { display: none !important; }
 
   /* Folded: overview of the whole period */
-  html:not([data-mobile-timeline="expanded"]) #tl-title-strip,
+  html:not([data-mobile-timeline="expanded"]) .timeline-view-switch,
   html:not([data-mobile-timeline="expanded"]) #timeline-lanes,
   html:not([data-mobile-timeline="expanded"]) #timeline-ticks-row,
   html:not([data-mobile-timeline="expanded"]) #skin-band,
@@ -3190,8 +3243,19 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   /* Unfolded: the needle stays in the middle and a wider timeline slides under it
      (see panMobileTimeline). Rows, ticks and bands share one width and one offset. */
   html[data-mobile-timeline="expanded"] #timeline-appear-marks,
-  html[data-mobile-timeline="expanded"] .tl-title-brand { display: none !important; }
-  html[data-mobile-timeline="expanded"] #tl-title-strip.timeline-header {
+  .tl-title-brand { display: none !important; }
+  /* Same place at every height of the sheet: right end of the handle row */
+  #voice-btn {
+    position: absolute;
+    top: -27px;
+    right: 0;
+    height: 24px;
+    min-width: 48px;
+    justify-content: center;
+  }
+  html:not([data-mobile-timeline="expanded"]) #voice-btn { height: 36px; }
+  #voice-label { display: none; }
+  #tl-title-strip.timeline-header {
     position: absolute;
     top: 28px;
     right: var(--space-3);
@@ -3325,6 +3389,11 @@ html.demo-active .event-marker.demo-artifact-spotlight {
         ▶ Press <strong style="color:var(--color-primary)">Play</strong> to watch evolution unfold
       </div>
 
+      <!-- Why the voice could not be turned on (see NARRATION) -->
+      <p id="voice-notice" role="status"></p>
+      <!-- What the voice reads. On screen for page translators (they may skip hidden text), clipped for everyone else. -->
+      <div id="voice-script" translate="yes" aria-hidden="true"><p id="voice-on-text" data-i18n="ui.voiceOn">Voice on.</p><p id="voice-text"></p></div>
+
       <!-- Key of the map signs (folded on a phone, see initMapKey) -->
       <details class="map-key" id="map-key" open>
         <summary id="map-key-title">Map key</summary>
@@ -3391,6 +3460,12 @@ html.demo-active .event-marker.demo-artifact-spotlight {
             data-testid="timeline-view-detailed" data-timeline-mode="detailed" aria-pressed="false" tabindex="-1"
             data-i18n="ui.timelineViewDetailed">Detailed view</button></div>
       </div>
+      <!-- Read aloud (see NARRATION). Hidden when the browser has no speech synthesis. -->
+      <button type="button" id="voice-btn" data-testid="voice-toggle" aria-pressed="true"
+              data-i18n-title="ui.voiceTitle" data-i18n-aria="ui.voiceAria" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="voice-speaker" d="M3 9v6h4l6 5V4L7 9z"/><path class="voice-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="voice-cross" d="M16.5 9l6 6M22.5 9l-6 6"/></svg>
+        <span id="voice-label" data-i18n="ui.voice">Voice</span>
+      </button>
     </div>
 
     <!-- Needle wrapper — play btn + time label float inside as overlays -->
@@ -5540,6 +5615,7 @@ function selectSpecies(species) {
   selectedSpecies = species;
   renderPanel(species);
   updateMap();
+  if (window._userPickedSpecies) narrateDisplayedSpecies();
   document.dispatchEvent(new CustomEvent('speciesSelected', { detail: species }));
 }
 
@@ -8125,6 +8201,7 @@ function setTime(time) {
   // A manual jump (scrub, intro, rewind) must not stay frozen on the previous arrival.
   if (playbackArrivalCues && Math.abs(timeToLinear(currentTime) - timeToLinear(prevTime)) > 0.008) {
     _introHoldUntil = 0;
+    narrateAfterJump();
   }
   updateTimeLabel();
   if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
@@ -8374,10 +8451,12 @@ function startPlay() {
   if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
   resumeAllFigureWalks();
   checkAndSpawnFigures();
+  resumeNarration();
 
   const speedEl = document.getElementById('play-speed');
 
   const tick = () => {
+    updateNarration();
     if (_leavePickedSpeciesAt && performance.now() >= _leavePickedSpeciesAt) {
       _leavePickedSpeciesAt = 0;
       clearMapSpeciesFocus();
@@ -8392,14 +8471,17 @@ function startPlay() {
     const stepPerTick = (totalLogRange / PLAY_TOTAL_TICKS) * speed;
     const currentLinear = timeToLinear(currentTime);
     const newLinear = currentLinear + stepPerTick;
+    if (narrationHoldsNeedle(newLinear >= 1 ? Infinity : linearToTime(newLinear))) return;
 
     if (newLinear >= 1) {
       _introHoldUntil = 0;
       setTime(TIMELINE_MIN);
       return;
     }
+    const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
     setTime(linearToTime(newLinear));
     checkAndSpawnFigures(); // spawn figures for newly visible species
+    arrivals.forEach(narrateSpecies);
   };
 
   playInterval = setInterval(tick, 1000 / PLAY_FPS);
@@ -8414,6 +8496,7 @@ function stopPlay() {
   playbackArrivalCues = false;
   if (playInterval) clearInterval(playInterval);
   playInterval = null;
+  pauseNarration();
   // Cancel rAF loops but leave markers visible (pause — figures stay in place)
   Object.keys(speciesFigures).forEach(function(id) {
     const e = speciesFigures[id];
@@ -8459,11 +8542,378 @@ function startTimelineFromOrigin() {
   if (isPlaying) stopPlay();
   _seenArrivalIds.clear();
   _introHoldUntil = 0;
+  clearNarration();
   if (typeof clearAllWalkingFigures === 'function') clearAllWalkingFigures();
   _lastVisibleIds = '';
   setTime(TIMELINE_MIN);
   if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
   startPlay();
+}
+
+// =====================================================================
+// NARRATION — the plain text of each species, read aloud by the browser
+// =====================================================================
+// On by default; only a choice to turn it off is remembered (ho_voice). Uses the
+// voices of the browser (Web Speech API): no file, no key. Play moves on while a text is read, and only waits when the next
+// species is about to appear or when the one being read is about to leave.
+// Texts are spoken one sentence at a time: Chrome cuts long utterances with
+// online voices, and Pause can then resume at the same sentence.
+// When the browser translates the page, the text goes through #voice-text: the
+// translator changes it there, and the voice reads the result in that language.
+const _narration = {
+  on: false,
+  queue: [],         // ids waiting for their turn
+  id: null,          // species being read; null for the short "Voice on" message
+  parts: [], part: 0,
+  busy: false,       // a text has begun and is not finished, even if paused
+  talking: false,    // the browser is speaking right now
+  blocked: false,    // the browser refused to speak: try again at the next click
+  unlocked: false,   // speak() was called in a click or a key press, which iOS requires once
+  run: 0,            // events of a cancelled utterance carry an older number
+  heard: false,      // the browser has spoken at least once
+  lang: null,        // language of the text being read; null: that of the page
+  lastId: null,
+  displayedAt: 0,    // after a jump of the needle: when to read the species on display
+  timer: null, noticeTimer: null,
+  utterance: null,   // kept here, or Chrome may drop it before its end event
+};
+
+function narrationSupported() {
+  return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+}
+
+/** Sentences, in any script, none too long for an online voice. */
+function sentencesOf(text) {
+  const out = [];
+  (String(text || '').replace(/\s+/g, ' ').match(/.+?(?:[.!?…؟।]+["»”’)]*(?=\s|$)|[。！？]+[」』”]*)|.+$/g) || []).forEach(function (x) {
+    let rest = x.trim();
+    while (rest.length > 200) {
+      const at = Math.max(rest.lastIndexOf(' ', 200), rest.lastIndexOf('，', 200), rest.lastIndexOf('、', 200));
+      const end = at > 0 ? at + 1 : 200;
+      out.push(rest.slice(0, end).trim());
+      rest = rest.slice(end);
+    }
+    if (rest.trim()) out.push(rest.trim());
+  });
+  return out;
+}
+
+/** Language of the text on the page: that of the menu, or the one chosen in the browser's translator. */
+function narrationLang() {
+  const source = currentDataLang() === 'fr' ? 'fr' : 'en';
+  const root = document.documentElement;
+  if (pageIsTranslated() && root.lang) return root.lang;
+  // A translator that leaves no mark on <html>: its result is seen on a sentence that is always there.
+  const probe = document.getElementById('voice-on-text').textContent.trim();
+  const user = String(navigator.language || '');
+  if (probe !== _playUiT('voiceOn', 'Voice on.') && user.slice(0, 2).toLowerCase() !== source) return user || source;
+  return source;
+}
+
+function narrationIsTranslated() {
+  return narrationLang().slice(0, 2) !== (currentDataLang() === 'fr' ? 'fr' : 'en');
+}
+
+/** { lang, voice, missing }: a natural voice if there is one, otherwise the browser's own choice for the language. */
+function narrationVoice(wantedLang) {
+  const norm = function (l) {
+    const t = String(l).replace(/_/g, '-').toLowerCase();
+    const old = { iw: 'he', jw: 'jv', no: 'nb', tl: 'fil', 'in': 'id' };
+    const parts = t.split('-');
+    parts[0] = old[parts[0]] || parts[0];
+    return parts.join('-');
+  };
+  const wanted = norm(wantedLang);
+  const lang = wanted.split('-')[0];
+  const all = window.speechSynthesis.getVoices();
+  const own = all.filter(function (v) { return norm(v.lang).split('-')[0] === lang; });
+  // Region: the one asked for, then the reader's own, then the usual one.
+  const regions = [wanted].concat((navigator.languages || []).map(norm), [lang === 'en' ? 'en-us' : lang + '-' + lang])
+    .filter(function (l) { return l.split('-')[0] === lang && l.indexOf('-') > 0; });
+  const regionOf = function (list) {
+    for (let i = 0; i < regions.length; i++) {
+      const v = list.find(function (x) { return norm(x.lang) === regions[i]; });
+      if (v) return v;
+    }
+    return null;
+  };
+  const best = function (pattern) {
+    const good = own.filter(function (v) { return pattern.test(v.name); });
+    return regionOf(good) || (wanted.indexOf('-') < 0 ? good[0] : null);
+  };
+  const voice = best(/natural|premium|enhanced/i) || best(/google/i)
+    || (wanted.indexOf('-') < 0 && own.find(function (v) { return v.default; })) || regionOf(own) || own[0] || null;
+  // An empty list proves nothing: some browsers fill it late.
+  return { lang: voice ? voice.lang.replace('_', '-') : wantedLang, voice: voice, missing: all.length > 0 && !own.length, none: !all.length };
+}
+
+function speciesOnStage(id) {
+  const s = SPECIES_DATA.find(function (x) { return x.id === id; });
+  return s && s.start <= currentTime && s.end >= currentTime ? s : null;
+}
+
+/** Species whose period begins between two dates, oldest first. */
+function speciesArriving(from, to) {
+  return SPECIES_DATA.filter(function (s) { return s.start > from && s.start <= to; })
+    .sort(function (a, b) { return a.start - b.start; });
+}
+
+function hushBrowser() {
+  _narration.run++;
+  _narration.talking = false;
+  clearTimeout(_narration.timer);
+  const synth = window.speechSynthesis;
+  if (!synth || !(synth.speaking || synth.pending)) return false;
+  synth.cancel();
+  return true;
+}
+
+function clearNarration() {
+  hushBrowser();
+  _narration.queue = [];
+  _narration.busy = false;
+  _narration.id = null;
+  _narration.parts = [];
+  _narration.blocked = false;
+  _narration.displayedAt = 0;
+}
+
+function pauseNarration() {
+  if (_narration.talking) hushBrowser();
+}
+
+/** Read a species, or "Voice on" when id is null. */
+function beginNarration(id) {
+  const n = _narration;
+  hushBrowser();
+  const run = n.run;
+  n.id = id;
+  n.parts = [];
+  n.part = 0;
+  n.busy = true;
+  n.talking = true;
+  n.blocked = false;
+  if (id === null) {
+    n.parts = sentencesOf(document.getElementById('voice-on-text').textContent);
+    speakSentence();
+    return;
+  }
+  const species = SPECIES_DATA.find(function (x) { return x.id === id; });
+  const source = String((species && species.plainText) || '').replace(/\s+/g, ' ').trim();
+  const el = document.getElementById('voice-text');
+  const read = function (text, lang) {
+    n.parts = sentencesOf(text);
+    n.lang = lang;
+    speakSentence();
+  };
+  el.textContent = source;
+  if (!narrationIsTranslated()) { read(source, null); return; }
+  // Wait until the translator has replaced the text and no longer touches it.
+  const start = performance.now();
+  let last = source;
+  let since = start;
+  const look = function () {
+    if (run !== n.run) return;
+    const now = performance.now();
+    const text = el.textContent.replace(/\s+/g, ' ').trim();
+    if (text !== last) { last = text; since = now; }
+    if (text && text !== source && now - since >= 300) { read(text, narrationLang()); return; }
+    // The translator gave up: the panel shows the original too, so read that, in its own language.
+    if (now - start > 6000) { read(source, currentDataLang() === 'fr' ? 'fr' : 'en'); return; }
+    n.timer = setTimeout(look, 100);
+  };
+  n.timer = setTimeout(look, 100);
+}
+
+function speakNextInQueue() {
+  const n = _narration;
+  n.busy = false;
+  n.talking = false;
+  n.id = null;
+  while (n.queue.length) {
+    const s = speciesOnStage(n.queue.shift());
+    if (!s || !s.plainText) continue;
+    n.lastId = s.id;
+    // The panel shows what is being read.
+    if (!_demoLockSelection && (!selectedSpecies || selectedSpecies.id !== s.id)) selectSpecies(s);
+    beginNarration(s.id);
+    return;
+  }
+}
+
+function speakSentence() {
+  const n = _narration;
+  if (n.part >= n.parts.length) { speakNextInQueue(); return; }
+  const wasTalking = hushBrowser();
+  const run = n.run;
+  const choice = narrationVoice(n.lang || narrationLang());
+  if (choice.missing) { giveUpNarration(); return; }
+  const text = n.parts[n.part];
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = choice.lang;
+  if (choice.voice) u.voice = choice.voice;
+  const next = function () {
+    if (run !== n.run) return;
+    clearTimeout(n.timer);
+    if (!n.heard) {
+      if (choice.none && !window.speechSynthesis.getVoices().length) { giveUpNarration(); return; }
+      hushBrowser(); // not allowed yet: the next click tries again, and Play does not wait
+      n.blocked = true;
+      return;
+    }
+    n.part++;
+    speakSentence();
+  };
+  u.onstart = function () {
+    if (run !== n.run) return;
+    n.heard = true;
+    clearTimeout(n.timer);
+    n.timer = setTimeout(next, 8000 + text.length * 300);
+  };
+  u.onend = function () { if (run === n.run) { n.heard = true; next(); } };
+  u.onerror = next;
+  n.utterance = u;
+  n.talking = true;
+  const speak = function () {
+    if (run !== n.run) return;
+    window.speechSynthesis.speak(u);
+    // Some browsers never start, or never send the end event: do not leave Play waiting for ever.
+    n.timer = setTimeout(next, n.heard ? 8000 + text.length * 300 : 4000);
+  };
+  // Right after cancel(), some browsers ignore speak(). Otherwise stay in the click: iOS requires it.
+  if (wasTalking) n.timer = setTimeout(speak, 80);
+  else speak();
+}
+
+/** Add a species to the texts to read. */
+function narrateSpecies(species) {
+  const n = _narration;
+  if (!n.on || !species || n.id === species.id || n.queue.indexOf(species.id) >= 0) return;
+  n.queue.push(species.id);
+  if (!n.busy) speakNextInQueue();
+}
+
+/** Read the species on display now, in place of whatever was being read. */
+function narrateDisplayedSpecies() {
+  if (!_narration.on || !selectedSpecies || _demoLockSelection) return;
+  if (_narration.talking && _narration.id === selectedSpecies.id) return;
+  clearNarration();
+  narrateSpecies(selectedSpecies);
+}
+
+/** The needle was moved far during Play: wait until it settles, then read the species on display. */
+function narrateAfterJump() {
+  if (!_narration.on) return;
+  clearNarration();
+  _narration.displayedAt = performance.now() + 600;
+}
+
+/** Called at each tick of Play. */
+function updateNarration() {
+  const n = _narration;
+  if (n.id && !speciesOnStage(n.id)) { hushBrowser(); speakNextInQueue(); }
+  if (n.displayedAt && performance.now() >= n.displayedAt) {
+    n.displayedAt = 0;
+    if (selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
+  }
+}
+
+function resumeNarration() {
+  const n = _narration;
+  if (!n.on) return;
+  if (n.id && !speciesOnStage(n.id)) { clearNarration(); }
+  if (n.busy && !n.talking) retryNarration();
+  if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
+    narrateSpecies(selectedSpecies);
+  }
+}
+
+/** Go on after a pause or a refusal: same sentence, or the whole text if it was still being translated. */
+function retryNarration() {
+  _narration.blocked = false;
+  if (_narration.parts.length) speakSentence();
+  else beginNarration(_narration.id);
+}
+
+function narrationHoldsNeedle(nextTime) {
+  const n = _narration;
+  if (!n.on || !n.busy || n.blocked) return false;
+  if (n.queue.length || nextTime === Infinity) return true;
+  const s = n.id && speciesOnStage(n.id);
+  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0;
+}
+
+/** The menu or the browser's translator changed the language. */
+function restartNarrationInNewLanguage() {
+  const n = _narration;
+  if (!n.on || !n.busy) return;
+  if (n.talking) beginNarration(n.id);
+  else n.parts = [];
+}
+
+function setNarration(on) {
+  const n = _narration;
+  clearNarration();
+  n.on = on;
+  n.lastId = null;
+  document.getElementById('voice-btn').setAttribute('aria-pressed', String(on));
+  showNarrationNotice('');
+}
+
+/** The person pressed the button. */
+function toggleNarration() {
+  const n = _narration;
+  setNarration(!n.on);
+  try {
+    if (n.on) localStorage.removeItem('ho_voice');
+    else localStorage.setItem('ho_voice', 'off');
+  } catch (e) { /* ignore */ }
+  if (!n.on) return;
+  n.heard = false;
+  n.lang = null;
+  beginNarration(null); // said at once: it confirms that the sound works
+  if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
+}
+
+function giveUpNarration() {
+  setNarration(false);
+  showNarrationNotice(_playUiT('voiceNone', 'This device has no voice for this language.'));
+}
+
+function showNarrationNotice(text) {
+  clearTimeout(_narration.noticeTimer);
+  document.getElementById('voice-notice').textContent = text;
+  if (text) _narration.noticeTimer = setTimeout(function () { showNarrationNotice(''); }, 8000);
+}
+
+/** Runs after the page's own click handlers: iOS stays silent until speak() is called in a click once. */
+function unlockNarration() {
+  const n = _narration;
+  if (!n.on) return;
+  const synth = window.speechSynthesis;
+  if (!n.unlocked) {
+    n.unlocked = true;
+    if (!synth.speaking && !synth.pending) {
+      const silent = new SpeechSynthesisUtterance(' ');
+      silent.volume = 0;
+      synth.speak(silent);
+    }
+  }
+  if (n.blocked && isPlaying) retryNarration();
+}
+
+function initNarration() {
+  if (!narrationSupported()) return;
+  const btn = document.getElementById('voice-btn');
+  btn.hidden = false;
+  let off = false;
+  try { off = localStorage.getItem('ho_voice') === 'off'; } catch (e) { /* ignore */ }
+  setNarration(!off);
+  btn.addEventListener('click', toggleNarration);
+  window.addEventListener('click', unlockNarration);
+  window.addEventListener('keydown', unlockNarration);
+  window.speechSynthesis.getVoices(); // starts loading the list in Chrome
+  window.addEventListener('pagehide', function () { clearNarration(); }); // otherwise Chrome goes on talking
 }
 
 window.startPlay = startPlay;
@@ -14331,6 +14781,7 @@ function relocaliseData() {
   } else if (typeof updateMap === 'function') {
     updateMap();
   }
+  restartNarrationInNewLanguage();
   // The data viewer drawer is refreshed by applyTranslations(), which runs from
   // the same 'languageChanged' handler; `_dv` is not reachable from this scope.
 
@@ -14863,9 +15314,9 @@ var demoController = (function () {
   }
 
   function clearHighlights() {
-    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep')
+    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep, .demo-voice-spotlight')
       .forEach(function (n) {
-        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep');
+        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-voice-spotlight');
       });
     var panel = document.getElementById('side-panel');
     if (panel) panel.classList.remove('demo-panel-spotlight');
@@ -15002,6 +15453,10 @@ var demoController = (function () {
       var tr = track ? track.getBoundingClientRect() : null;
       top = tr ? Math.max(pad, tr.top - 88) : window.innerHeight - 140;
       left = pad + 8;
+    } else if (where === 'voice') {
+      var vr = document.getElementById('voice-btn').getBoundingClientRect();
+      top = vr.top - 112;
+      left = vr.right - 400;
     } else if (where === 'map') {
       var map = document.getElementById('map');
       var mr = map ? map.getBoundingClientRect() : null;
@@ -15364,6 +15819,22 @@ var demoController = (function () {
     }
     var msg = demoT('demoStep5', 'The panel on the right presents characteristics and information associated with selected items.');
     placeTooltip(msg, panel ? [panel] : (fig ? [fig] : []), 'panel');
+    if (state.reducedMotion) showNext(function () { runVoiceStep(); });
+    else addTimer(runVoiceStep, TIP_HOLD_MS);
+  }
+
+  /** Last bubble: the voice starts with the timeline, right after the introduction. */
+  function runVoiceStep() {
+    if (!state.active) return;
+    var btn = document.getElementById('voice-btn');
+    if (!btn || btn.hidden) { showFinale(); return; }
+    clearHighlights();
+    btn.classList.add('demo-voice-spotlight');
+    placeTooltip(
+      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the text of each species is read aloud as it appears.'),
+      [btn],
+      'voice'
+    );
     if (state.reducedMotion) showNext(function () { showFinale(); });
     else addTimer(showFinale, TIP_HOLD_MS);
   }
@@ -15683,6 +16154,7 @@ function bootApp() {
   initLayerToggles();
   initMapKey();
   initThemeToggle();
+  initNarration();
 
   function afterMapInited() {
     if (window.demoController && window.demoController.isActive()) return;
@@ -16040,6 +16512,9 @@ const TRANSLATIONS = {
         uncertaintyEvid_MEDIA_NARRATIVE: 'Mostly media relay, weakly anchored in primary sources.',
         uncertaintyEvid_UNASSESSED: 'Evidence type not yet assessed.',
         timelineViewGroupAria: 'Control how timeline rows are grouped (merged view or full catalogue rows).',
+        voice: 'Voice', voiceAria: 'Voice: read the texts aloud',
+        voiceTitle: 'Read the text of each species aloud as it appears',
+        voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Simple view',
         timelineViewDetailed: 'Detailed view',
         mobileTimelineExpand: 'Show full timeline',
@@ -16072,6 +16547,7 @@ const TRANSLATIONS = {
         demoStep2: 'At the bottom, the timeline shows periods. The cursor indicates the moment being viewed.',
         demoStep3: 'On the map, figures and paths show movements through time and space.',
         demoStep4: 'Objects and traces are linked to a place and a period. Click them later to explore their source and interpretation.',
+        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the text of each species is read aloud as it appears.',
         demoStep5: 'The panel on the right presents characteristics and information associated with selected items.',
         demoFinale: 'Enjoy exploring different hominins, their time periods, and their movements across the world.',
       }
@@ -16226,6 +16702,9 @@ const TRANSLATIONS = {
         uncertaintyEvid_MEDIA_NARRATIVE: 'Surtout un relais médiatique, faiblement ancré dans les sources primaires.',
         uncertaintyEvid_UNASSESSED: 'Type de preuve pas encore évalué.',
         timelineViewGroupAria: 'Regroupement des lignes de la frise (vue fusionnée ou catalogue complet).',
+        voice: 'Voix', voiceAria: 'Voix : lire les textes à voix haute',
+        voiceTitle: 'Lire à voix haute le texte de chaque espèce quand elle apparaît',
+        voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Vue simple',
         timelineViewDetailed: 'Vue détaillée',
         mobileTimelineExpand: 'Afficher la frise complète',
@@ -16258,6 +16737,7 @@ const TRANSLATIONS = {
         demoStep2: 'En bas, la frise montre les périodes. Le curseur indique le moment observé.',
         demoStep3: 'Sur la carte, les figures et leurs trajectoires montrent des déplacements dans le temps et l’espace.',
         demoStep4: 'Les objets et traces sont reliés à un lieu et à une période. Cliquez-les ensuite pour en connaître la source et l’interprétation.',
+        demoStepVoice: 'Ce bouton active ou coupe la voix. Pendant la lecture de la frise, le texte de chaque espèce est lu à voix haute quand elle apparaît.',
         demoStep5: 'Le panneau de droite présente les caractéristiques et les informations associées aux éléments sélectionnés.',
         demoFinale: 'Bonne découverte des différents hominines, de leurs périodes et de leurs déplacements à travers le monde.',
       }
@@ -16329,6 +16809,15 @@ window.i18next = (function () {
 function pageTranslateActive() {
   return pageIsTranslated();
 }
+
+// Translated, or back to the original: the voice follows.
+let _pageLangSeen = '';
+new MutationObserver(function () {
+  const lang = document.documentElement.lang;
+  if (lang === _pageLangSeen) return;
+  _pageLangSeen = lang;
+  restartNarrationInNewLanguage();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
 // The browser translated the page: drop the invitation and format the date for the new language.
 new MutationObserver(function () {
