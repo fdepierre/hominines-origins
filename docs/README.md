@@ -1,5 +1,7 @@
 # Documentation index
 
+The app is online at <https://ho.lookingforanswers.eu/>.
+
 Read in this order. Every document below describes current policy.
 
 | Document | What it is for |
@@ -15,4 +17,5 @@ Read in this order. Every document below describes current policy.
 | [`../data/README.md`](../data/README.md) | Entry point for the science: which reference document to read first, how the summary table works, which layer wins when two disagree. |
 | [`../data/data-schema.md`](../data/data-schema.md) | Field-by-field data dictionary: every JSON-LD key, its runtime counterpart, and the allowed values of every enum. |
 | [`../.ai-context/CONTEXT.md`](../.ai-context/CONTEXT.md) | Architecture, the project tree, what not to change and why. |
-| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | How to propose a data update, a translation, or a code change. |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | How to propose a data update, a translation, or a code change, and how the site is published. |
+| [`../SECURITY.md`](../SECURITY.md) | How to report a vulnerability. |

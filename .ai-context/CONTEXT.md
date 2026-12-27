@@ -43,17 +43,20 @@ hominines-origins/
 │   └── check_md_json.py        ← Catalogue ids, DOI sets, tokens, dates, measurements Markdown↔JSON
 ├── tests/
 │   ├── run-all.js              ← Run all tests: node tests/run-all.js
+│   ├── run-smoke.js            ← Faster check, without the reference images
 │   ├── unit.test.js            ← Data integrity, maths, arrow bearings, embedded-fallback parity
 │   ├── visual.test.js          ← Layout, contrast, pixel snapshots
 │   ├── a11y.test.js            ← ARIA, touch, i18n, play/pause
 │   ├── maplibre.test.js        ← Map sources, layers, labels, markers
-│   ├── utils/harness.js        ← Shared Playwright setup
+│   ├── utils/                  ← Shared Playwright setup (harness.js) and PNG comparison (png.js)
 │   └── snapshots/              ← Reference PNGs for visual regression
+├── .github/                    ← CI and deployment workflows, issue templates, Dependabot
 ├── .ai-context/
 │   └── CONTEXT.md              ← This file (AI / contributor orientation — not human data docs)
-├── package.json                ← Dev/test only: Playwright; `npm test` → run-all.js
+├── package.json                ← Dev/test only: Playwright, plus the MapLibre and Prism versions watched by Dependabot
 ├── README.md
 ├── CONTRIBUTING.md
+├── SECURITY.md
 └── LICENSE
 ```
 
@@ -89,12 +92,28 @@ let SPECIES_DATA   // Filled by loadData(); one entry per catalogue species
 let EVENTS_DATA    // Filled by loadData(); one entry per milestone
 SKIN_PERIODS       // const — skin tone segments for the timeline band (see data-schema.md)
 TIMELINE_MIN       // const — -7500000 (years BP, negative)
-TIMELINE_MAX       // const — -2000 (years BP — alignée repère « 2 ka », fin dernier segment catalogue / peau)
+TIMELINE_MAX       // const — -2000 (years BP — the "2 ka" tick, where the last catalogue and skin segments end)
 ```
 
-**Timeline rows:** The UI renders **one horizontal row per species** in `SPECIES_DATA`, ordered by **`buildRowOrder()`** (sort by `start` descending — oldest at the bottom). There is **no** `LANE_ASSIGNMENTS` object in code. JSON may still contain **`hominin:lane`** on items; **`adaptSpecies` does not copy it** into the runtime object — treat it as legacy / documentation-only unless you extend the adapter.
+**Timeline rows:** `buildTimelineLaneModels()` builds the rows. The **simple view** (default) merges some species into the groups of `SIMPLE_TIMELINE_GROUPS`; the **detailed view** shows one row per species. The oldest row is at the bottom. There is **no** `LANE_ASSIGNMENTS` object in code. JSON may still contain **`hominin:lane`** on items; **`adaptSpecies` does not copy it** into the runtime object — treat it as legacy / documentation-only unless you extend the adapter.
 
 Full field lists: [`data/data-schema.md`](../data/data-schema.md).
+
+### Reading order: plain text first, science next
+
+The text for beginners (`plainText`, plus `plainTitle` on milestones) comes before the science. Keep that order.
+
+- **Milestone card** (timeline and map): plain text only, then an arrow button (`.evidence-toggle`) that unfolds the scientific part (`eventEvidenceHtml()`). The button has no visible text but has a name for screen readers.
+- **Species panel** (`renderPanel()`): figure and measurements, colours, plain text, then the scientific part (`speciesEvidenceHtml()`), all visible by scrolling. It has one section per domain (pigmentation, taxonomy, behaviour), each with its debate level in words.
+- Colours whose evidence type is `EVOLUTIONARY_INFERENCE` are labelled “(assumed)”.
+- The sentence about agreement between specialists comes from the debate level (`plainAgree_*` in `TRANSLATIONS`). Do not write it by hand.
+- Do not add content that is reachable by hover only.
+
+Writing rules: [`data/data-schema.md`](../data/data-schema.md#plain-texts).
+
+### Map library
+
+MapLibre 6 ships ES modules only, in two files plus a stylesheet. `MAPLIBRE_CDN` pins the version and **three SRI hashes** (library, worker, CSS): recompute all three when the version changes, and keep `package.json` on the same version (a unit test checks it).
 
 ### Timeline scale
 
@@ -132,7 +151,7 @@ The app has dark and light modes controlled by `data-theme` on `<html>`. The vis
 
 ### npm / Playwright
 
-The **application** has no npm dependency at runtime. MapLibre, Prism and Google Fonts still load from CDNs (with SRI on the script/CSS files); the static DOM text is English, and `applyTranslations()` replaces it in French. The **repository** uses **`package.json`** and Playwright for automated tests. Contributors run `npx playwright install chromium` once, then `node tests/run-all.js` (or `npm test`).
+The **application** has no npm dependency at runtime. MapLibre, Prism and Google Fonts still load from CDNs (with SRI on the MapLibre and Prism files); the static DOM text is English, and `applyTranslations()` replaces it in French. The **repository** uses **`package.json`** and Playwright for automated tests. Contributors run `npx playwright install chromium` once, then `node tests/run-all.js` (or `npm test`).
 
 ---
 
@@ -141,9 +160,9 @@ The **application** has no npm dependency at runtime. MapLibre, Prism and Google
 When new research is published:
 
 1. Update the relevant English scientific reference Markdown file in `data/` (see [`data/README.md`](../data/README.md) for the reading order and table conventions).
-2. Update the corresponding JSON-LD in `app/data/` (`species.json` and/or `events.json` as appropriate). For species, keep the six certainty keys and `hominin:references` on the same object as the rest of the catalogue data. For events, set `hominin:debateLevel` and `hominin:evidenceType` (use `UNASSESSED` only when the chronology Markdown has no synthesis yet).
+2. Update the corresponding JSON-LD in `app/data/` (`species.json` and/or `events.json` as appropriate). For species, keep the six certainty keys and `hominin:references` on the same object as the rest of the catalogue data. For events, set `hominin:debateLevel` and `hominin:evidenceType` (use `UNASSESSED` only when the chronology Markdown has no synthesis yet). Review the plain texts in both languages, and `SKIN_PERIODS` in `app/index.html` if a pigmentation claim changed: no script compares them with the Markdown.
 3. Regenerate the embedded mirrors: `python scripts/sync_embedded.py`. Never hand-edit **`_EMBEDDED_SPECIES`** / **`_EMBEDDED_EVENTS`** — the next sync overwrites them.
-4. If editorial Markdown changed, copy it into the app: `python scripts/sync_docs.py`. Never hand-edit **`app/docs/`**.
+4. If `README.md`, `data/README.md` or a reference document changed, copy it into the app: `python scripts/sync_docs.py`. Never hand-edit **`app/docs/`**.
 5. Verify correspondence and citations: `python scripts/check_md_json.py` then `python scripts/check_dois.py`.
 6. Run tests: `node tests/run-all.js`.
 7. If the visual layout changed intentionally, update snapshots: `UPDATE_SNAPSHOTS=1 node tests/visual.test.js`.
@@ -225,8 +244,11 @@ Source code: `https://github.com/fdepierre/hominines-origins`
 - Logarithmic timeline (intentional, not a bug).
 - Catalogue loaded from JSON-LD on disk, with embedded mirrors for fetch failure.
 - Cool, high-contrast interface palette (dark and light); warm tones are reserved for the data (skin, species, fire, bone).
+- Magenta (`--demo-*` variables) is reserved for the guided introduction, so that its callouts stand out from the map.
+- Fur is drawn as a coat (`furCoatSVG()`), dense or partial, not as hatching.
 - Fonts: Atkinson Hyperlegible Next, and Atkinson Hyperlegible Mono for the JSON view (Google Fonts CDN).
 - Atlas look: square corners, no shadows or glow, sentence-case labels, one drawn pictogram per milestone (`EVENT_PICTOGRAMS`, by event id; `GLYPH_PICTOGRAMS` is the fallback for new events) instead of emoji.
+- Milestone band: hovering it, or touching it on a tablet, opens a magnified row of the nearby milestones (`_eventsPeek`). Phones use the list of the large sheet instead.
 - Mobile, unfolded timeline: the needle is fixed in the centre and a wider timeline slides under it (`panMobileTimeline`); only rows crossing the window are listed.
 - Mobile timeline is a bottom sheet with three heights (`setMobileSheet`: folded, medium, large). Play, date, marker and handle keep the same look and place at every height; the large one lists the milestones of the visible window (`renderMobileMilestones`).
 - Map: MapLibre GL JS with neutral vector styling and app-managed labels.

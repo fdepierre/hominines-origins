@@ -25,8 +25,10 @@ When updating data:
 - Mirror substantive changes in `app/data/` (`species.json`, `events.json`) — that is what the app loads at runtime
 - After any change to `app/data/*.json`, run `python scripts/sync_embedded.py`. It regenerates the `_EMBEDDED_*` blobs in `app/index.html`; never edit them by hand, CI fails when they differ
 - After any change to `README.md`, `data/README.md` or the two reference documents, run `python scripts/sync_docs.py`. It regenerates `app/docs/`; never edit those copies by hand
-- Note whether the claim is `DNA direct` / `Genetic inference` / `Morphological inference` / `Debate`
-- If the scientific community is divided, mark it as a debate and represent both positions
+- Set the two uncertainty axes separately, with the definitions in [`README.md`](README.md#uncertainty-axes): the **debate level** (do specialists agree?) and the **evidence type** (what does the claim rest on?). Indirect evidence does not by itself mean an active debate
+- When you hesitate between two debate levels, take the less affirmative one and say so in the pull request
+- If the scientific community is divided, represent both positions
+- Review the plain texts of the entry (`hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen`), in English and French. They exist only in the JSON and must not say more than the scientific description. Rules: [`data/data-schema.md`](data/data-schema.md#plain-texts)
 - Do not remove debate entries — science works by exposing uncertainty, not hiding it
 - Do not strengthen, simplify, or silently drop epistemic qualifications when moving a claim from the reference document into JSON
 
@@ -46,7 +48,7 @@ Chrome / Edge / Firefox can translate the static DOM; **MapLibre DOM markers/pop
 
 1. Set the browser UI to a language you do not maintain (e.g. Spanish).
 2. Open the app over HTTP, keep **Language** on English (the French view is marked `translate="no"`), then run **Translate this page**.
-3. Check: burger labels, timeline play/pause, layer **titles** on hover, **map tooltips** (sites, ranges, migrations, events), **timeline band** tooltips (skin + events), side panel narrative after selecting a species.
+3. Check: burger labels, timeline play/pause, **map cards** (sites, milestones), **timeline** tooltips (species rows, skin band), milestone cards with their scientific part unfolded, and the whole side panel after selecting a species.
 4. Confirm **Latin taxon names** still look correct (they are marked `translate="no"` or escaped where injected).
 5. If a string shows raw HTML entities or a missing key, fix the template (prefer `bandTipEscapeHtml()` / `scientificNameHtml()` in `app/index.html`) rather than loosening `translate="yes"` on `<html>`.
 
@@ -72,7 +74,8 @@ git add tests/snapshots/*-reference-*.png
 Reference snapshots are **per operating system** (`…-reference-linux.png`,
 `…-reference-win32.png`) because text rasterisation differs between platforms.
 Update the baseline for the platform you run on and leave the others alone; a
-platform with no baseline yet generates one on its first run.
+platform with no baseline yet generates one on its first local run. In CI a missing
+baseline is a failure.
 
 ### 4. Issues and feedback
 

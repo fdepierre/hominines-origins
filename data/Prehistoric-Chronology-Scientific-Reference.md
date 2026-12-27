@@ -23,6 +23,9 @@
 > a DOI and tokens. The ~35 ka age at Altamira belongs to a sign, not to the bison;
 > Lascaux moves from ~17 ka (uncalibrated) to ~21 ka (calibrated) — 26 December 2026.
 >
+> **Milestones corrected:** Tinshemet (~100 ka, both dating methods given) and the
+> Aurignacian (four phases proposed by a numerical model) — 27 December 2026.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue `id` / `DebateLevel` / `EvidenceType` tokens added so Markdown and `events.json` can be checked against each other. Citation audit of 29 August 2026 still stands.
 
 ## How to read this document
