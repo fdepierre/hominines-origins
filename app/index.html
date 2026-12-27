@@ -2651,6 +2651,11 @@ html.demo-active .maplibre-walking-figure.demo-figure-spotlight {
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--demo-accent) 95%, transparent)) !important;
   z-index: 8;
 }
+html.demo-active .mobile-tab.demo-tab-spotlight {
+  outline: 3px solid var(--demo-accent);
+  outline-offset: 3px;
+  color: var(--color-text);
+}
 html.demo-active #side-panel.demo-panel-spotlight {
   box-shadow: inset 0 0 0 2px var(--demo-accent);
 }
@@ -15292,7 +15297,6 @@ var demoController = (function () {
     playSpeed: 0.00036,
     currentTip: '',
     saidTips: [],
-    panelOpened: false, // phone: the introduction switched from the map to the panel
     arrowTargets: [],
     panelSubstep: 0,
     suppressArtifactsUntil: 0,
@@ -15412,9 +15416,9 @@ var demoController = (function () {
   }
 
   function clearHighlights() {
-    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep, .demo-voice-spotlight')
+    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep, .demo-voice-spotlight, .demo-tab-spotlight')
       .forEach(function (n) {
-        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-voice-spotlight');
+        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-voice-spotlight', 'demo-tab-spotlight');
       });
     var panel = document.getElementById('side-panel');
     if (panel) panel.classList.remove('demo-panel-spotlight');
@@ -15559,7 +15563,7 @@ var demoController = (function () {
     } else if (where === 'voice') {
       var vr = document.getElementById('voice-btn').getBoundingClientRect();
       top = vr.top - 112;
-      left = vr.right - 400;
+      left = Math.max(pad, vr.right - 400);
     } else if (where === 'map') {
       var map = document.getElementById('map');
       var mr = map ? map.getBoundingClientRect() : null;
@@ -15688,9 +15692,6 @@ var demoController = (function () {
     else if (typeof isPlaying !== 'undefined') isPlaying = false;
     if (restoreSnapshot && state.snapshot) restoreApp(state.snapshot);
     else restoreFullViewKeepTime();
-    // On a phone the introduction ended on the panel, while the bar still says "Map".
-    if (state.panelOpened) switchMobileTabToMap();
-    state.panelOpened = false;
     state.active = false;
     state.phase = PHASE.IDLE;
     state.paused = false;
@@ -15911,19 +15912,25 @@ var demoController = (function () {
     state.phase = PHASE.PANEL;
     pausePlayLoop();
     clearHighlights();
-    var fig = spotlightFigure();
-    var panel = document.getElementById('side-panel');
-    if (panel) panel.classList.add('demo-panel-spotlight');
-    if (typeof isMobileViewport === 'function' && isMobileViewport()) {
-      var main = document.getElementById('main');
-      if (main) {
-        main.classList.remove('view-map');
-        main.classList.add('view-detail');
-        state.panelOpened = true;
-      }
+    var tab = document.getElementById('tab-detail');
+    if (tab && isMobileViewport()) {
+      // On a phone the panel is behind an icon: show the icon, and stay on the map.
+      tab.classList.add('demo-tab-spotlight');
+      placeTooltip(
+        demoT('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.'),
+        [tab],
+        'map'
+      );
+    } else {
+      var fig = spotlightFigure();
+      var panel = document.getElementById('side-panel');
+      if (panel) panel.classList.add('demo-panel-spotlight');
+      placeTooltip(
+        demoT('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.'),
+        panel ? [panel] : (fig ? [fig] : []),
+        'panel'
+      );
     }
-    var msg = demoT('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.');
-    placeTooltip(msg, panel ? [panel] : (fig ? [fig] : []), 'panel');
     if (state.reducedMotion) showNext(function () { runVoiceStep(); });
     else afterBubble(runVoiceStep);
   }
@@ -16673,6 +16680,7 @@ const TRANSLATIONS = {
         demoStep3: 'On the map, you will follow the figures. The arrows will show you where they moved.',
         demoStep4: 'Here are objects and traces found by researchers. You will be able to click on them to see their description.',
         demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.',
+        demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
         demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
       }
@@ -16863,6 +16871,7 @@ const TRANSLATIONS = {
         demoStep3: 'Sur la carte, vous suivrez les silhouettes. Les flèches vous montreront leurs déplacements.',
         demoStep4: 'Voici des objets et des traces retrouvés par les chercheurs. Vous pourrez cliquer dessus pour voir leur description.',
         demoStepVoice: 'Ce bouton coupe ou remet la voix. Pendant la frise, elle vous présentera chaque espèce.',
+        demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
       }
