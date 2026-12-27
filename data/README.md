@@ -95,10 +95,11 @@ The Markdown here is prose. The structured schema — every JSON-LD key, its
 runtime counterpart, and the allowed values of every enum — lives in
 [`data-schema.md`](data-schema.md).
 
-The two uncertainty axes carried by every species entry are documented at length
+The two uncertainty axes carried by every species and milestone are documented at length
 in the [project README](../README.md#scientific-uncertainty-framework):
-`hominin:*DebateLevel` (how settled the debate is) and `hominin:*EvidenceType`
-(what kind of evidence the claim rests on).
+the debate level (how settled the debate is) and the evidence type
+(what kind of evidence the claim rests on). A species has one pair for each of three
+domains, a milestone has a single pair.
 
 ---
 
@@ -107,8 +108,12 @@ in the [project README](../README.md#scientific-uncertainty-framework):
 1. Edit the relevant file here: add the finding, its evidence type, the debate
    it affects, and a DOI. Bump **Last reviewed**.
 2. Decide whether `app/data/species.json` or `app/data/events.json` must change,
-   and mirror the substance — never the epistemic status alone.
-3. Regenerate the offline mirrors: `python scripts/sync_embedded.py`.
+   and mirror the substance — never the epistemic status alone. Review the plain
+   texts for beginners as well: they exist only in the JSON, and must not say
+   more than the scientific description
+   ([rules](data-schema.md#plain-texts)).
+3. Regenerate the derived copies: `python scripts/sync_embedded.py` (offline mirrors)
+   and `python scripts/sync_docs.py` (`app/docs/`).
 4. Verify: `python scripts/check_md_json.py` then `python scripts/check_dois.py` then `node tests/run-all.js`.
 
 **The non-negotiable rule:** conversion between layers may change format only.

@@ -32,6 +32,15 @@
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
 >
+> **Claims corrected:** *S. tchadensis* is now "possibly" the oldest known pre-human;
+> the skin colour of early African *H. sapiens* is an inference, not direct DNA; the
+> Upper Palaeolithic skin colours rest on 12 genomes, not 348. Pigmentation levels of
+> `sapiens-africa` and `sapiens-upper-paleo` lowered to match — 27 December 2026.
+>
+> **Citation correction:** the 2021 *PNAS* article on skin pigmentation in West Eurasia
+> is by Ju & Mathieson, not Ju & Kelleher; the 2025 one is now cited by its first
+> author, Perretti, instead of Ghirotto (checked against Crossref) — 27 December 2026.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -409,7 +418,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 
 **3. Is Dragon Man a Denisovan?** Proteomics and mtDNA confirm Denisovan affiliation (Fu Qiaomei et al., 2025). Several teams are awaiting nuclear DNA before concluding definitively.
 
-**4. Timing of skin lightening in Europe.** Ghirotto et al. (*PNAS*, 2025) and Ju & Kelleher (*PNAS*, 2021) agree the process is recent (~3,000 years) but disagree on the precise tempo of positive selection vs. drift vs. migration.
+**4. Timing of skin lightening in Europe.** Perretti et al. (*PNAS*, 2025)[^17] and Ju & Mathieson (*PNAS*, 2021)[^UP4] agree the process is recent (~3,000 years) but disagree on the precise tempo of positive selection vs. drift vs. migration.
 
 **5. Is *Homo juluensis* a valid species or an over-split grouping?** Bae & Wu (*Nature Communications*, 2024) defend a new taxon on morphological grounds. Stringer prefers to lump most of these fossils under the earlier name *H. longi*. Ni Xijun — himself the author of the original *H. longi* description — considers the data insufficient to validate an additional taxon. The Yunxian 2 reconstruction (Feng et al., *Science*, 2025, co-signed by Stringer and Ni) strengthens the case for a single, deep *H. longi* clade without closing the debate. A 2026 proteomic study places Xujiayao, the *H. juluensis* holotype, in the Denisovan lineage;[^DV1] species naming remains unsettled. See section 6b.
 

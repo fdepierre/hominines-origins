@@ -7,7 +7,7 @@ Every DOI on this page resolves on Crossref and matches the author and title
 stated beside it. Run `python scripts/check_dois.py` to re-verify the whole
 repository; it fails when a DOI is dead or points at a different paper.
 
-Last updated: 26 December 2026 — includes every DOI cited in the two reference
+Last updated: 27 December 2026 — includes every DOI cited in the two reference
 documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 
 ---
@@ -23,7 +23,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Lalueza-Fox et al. (2007) — A melanocortin 1 receptor allele suggests varying pigmentation among Neanderthals | 10.1126/science.1147417 | Neanderthal MC1R R307G variant |
 | Wilde et al. (2014) — Direct evidence for positive selection of skin, hair and eye pigmentation in Europeans | 10.1073/pnas.1316513111 | European pigmentation selection |
 | Günther & Jakobsson (2016) — Genes mirror migrations and cultures in prehistoric Europe | 10.1016/j.gde.2016.09.004 | Ancient genomics review |
-| Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
+| Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihoods | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
 | Ju & Mathieson (2021) — The evolution of skin pigmentation-associated variation in West Eurasia | 10.1073/pnas.2009227118 | Few light-skin alleles in the Early Upper Palaeolithic; limits of colour prediction |
 | Günther et al. (2018) — Population genomics of Mesolithic Scandinavia | 10.1371/journal.pbio.2003703 | Scandinavian hunter-gatherer pigmentation, SF12 |
 
