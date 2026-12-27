@@ -304,9 +304,9 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 
 **Morphology:** the globular braincase of living people is reached gradually, between about 100 and 35 ka.[^SL3]
 
-**Pigmentation ✅ Direct DNA:** dark skin in almost all of the 12 Palaeolithic individuals studied (one, Kostenki 14, is intermediate). The study covers 348 genomes, all periods included. Light eyes become more common at ~14–4 ka.[^17]
+**Pigmentation ✅ Direct DNA:** dark skin in almost all of the 12 Palaeolithic individuals studied (one, Kostenki 14, is intermediate). The study covers 348 genomes, all periods included. Light eyes become more common at ~14–4 ka.[^17] An earlier study with another method finds few light-skin alleles in Early Upper Palaeolithic individuals, but its authors state that this does not allow confident statements about the skin colour of ancient populations.[^UP4]
 
-**Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained.
+**Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained. Colours are predicted from variants known in present-day populations, which limits certainty for such old genomes.[^UP4]
 
 ***
 ## 7d. *Homo sapiens* — Mesolithic — 14,000 to 7,000 years
@@ -395,7 +395,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-levant | 2, SL1, SL2, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-upper-paleo | 17, UP1, UP2, UP3, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6, NL1, NL2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-bronze | 6, BR1, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
@@ -499,6 +499,7 @@ that verification over the whole repository.
 [^SL3]: Neubauer S., Hublin J.-J. & Gunz P., "The evolution of modern human brain shape", *Science Advances* 4(1) (2018). DOI [10.1126/sciadv.aao5961](https://doi.org/10.1126/sciadv.aao5961)
 [^UP2]: Fu Q. et al., "Genome sequence of a 45,000-year-old modern human from western Siberia", *Nature* 514:445–449 (2014). DOI [10.1038/nature13810](https://doi.org/10.1038/nature13810)
 [^UP3]: Cox S.L. et al., "Genetic contributions to variation in human stature in prehistoric Europe", *Proceedings of the National Academy of Sciences* 116:21484–21492 (2019). DOI [10.1073/pnas.1910606116](https://doi.org/10.1073/pnas.1910606116)
+[^UP4]: Ju D. & Mathieson I., "The evolution of skin pigmentation-associated variation in West Eurasia", *Proceedings of the National Academy of Sciences* 118(1): e2009227118 (2021). DOI [10.1073/pnas.2009227118](https://doi.org/10.1073/pnas.2009227118)
 [^ME2]: Olalde I. et al., "Derived immune and ancestral pigmentation alleles in a 7,000-year-old Mesolithic European", *Nature* 507:225–228 (2014). DOI [10.1038/nature12960](https://doi.org/10.1038/nature12960)
 [^NL1]: Wang K. et al., "High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry", *Cell Genomics* (2023). DOI [10.1016/j.xgen.2023.100377](https://doi.org/10.1016/j.xgen.2023.100377)
 [^NL2]: Marciniak S. et al., "An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers", *Proceedings of the National Academy of Sciences* 119(15) (2022). DOI [10.1073/pnas.2106743119](https://doi.org/10.1073/pnas.2106743119)

@@ -11654,8 +11654,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Découplage yeux/peau : les yeux clairs précèdent la peau claire de plusieurs millénaires. Mécanisme sélectif non élucidé (sélection sexuelle ? dérive ? pléiotropie ?).",
-        "en": "Eye/skin decoupling: light eyes precede light skin by several millennia. Selective mechanism still unexplained (sexual selection? drift? pleiotropy?)."
+        "fr": "Découplage yeux/peau : les yeux clairs précèdent la peau claire de plusieurs millénaires. Mécanisme sélectif non élucidé (sélection sexuelle ? dérive ? pléiotropie ?). Les couleurs sont prédites à partir de variants génétiques connus chez des populations actuelles ; Ju et Mathieson (2021) trouvent peu de variants de peau claire chez les individus les plus anciens, mais jugent que cela ne permet pas d'affirmer leur couleur de peau avec certitude.",
+        "en": "Eye/skin decoupling: light eyes precede light skin by several millennia. Selective mechanism still unexplained (sexual selection? drift? pleiotropy?). Colours are predicted from genetic variants known in present-day populations; Ju and Mathieson (2021) find few light-skin variants in the oldest individuals, but consider that this does not allow confident statements about their skin colour."
       },
       "hominin:regions": [
         {
@@ -11820,12 +11820,17 @@ const _EMBEDDED_SPECIES = {
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
       "hominin:pigmentationEvidenceType": "DIRECT_DATA",
       "hominin:references": [
         {
           "name": "Perretti et al. (2025) 10.1073/pnas.2502158122",
           "identifier": "10.1073/pnas.2502158122",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Ju & Mathieson (2021) 10.1073/pnas.2009227118",
+          "identifier": "10.1073/pnas.2009227118",
           "hominin:supports": "pigmentation"
         },
         {
@@ -11839,8 +11844,8 @@ const _EMBEDDED_SPECIES = {
         "en": "These women and men of our species lived by hunting and gathering in Europe and Asia, during an ice age. They painted caves, carved figurines and wore ornaments. According to the DNA studied, almost all of them had dark skin."
       },
       "hominin:plainOpen": {
-        "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés.",
-        "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied."
+        "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés, et prédire une couleur de peau à partir d’un ADN aussi ancien reste incertain.",
+        "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied, and predicting skin colour from such old DNA remains uncertain."
       }
     },
     {
@@ -13700,7 +13705,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '9352e2389395';
+const DATA_VERSION = '76d8044302a9';
 async function loadData() {
   let sj, ej;
   try {

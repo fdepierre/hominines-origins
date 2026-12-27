@@ -24,6 +24,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Wilde et al. (2014) — Direct evidence for positive selection of skin, hair and eye pigmentation in Europeans | 10.1073/pnas.1316513111 | European pigmentation selection |
 | Günther & Jakobsson (2016) — Genes mirror migrations and cultures in prehistoric Europe | 10.1016/j.gde.2016.09.004 | Ancient genomics review |
 | Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
+| Ju & Mathieson (2021) — The evolution of skin pigmentation-associated variation in West Eurasia | 10.1073/pnas.2009227118 | Few light-skin alleles in the Early Upper Palaeolithic; limits of colour prediction |
 | Günther et al. (2018) — Population genomics of Mesolithic Scandinavia | 10.1371/journal.pbio.2003703 | Scandinavian hunter-gatherer pigmentation, SF12 |
 
 ## Ancient genomics & population movements
