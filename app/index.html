@@ -5818,6 +5818,7 @@ function initTimeline() {
         }
       }
       pickSpeciesAtItsPeriod(sp);
+      if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true }); // on a phone, setTime() already does it
     });
     lanesEl.appendChild(lane);
   });
@@ -6478,6 +6479,7 @@ let _bandTipPinKey = null;
 
 /** Hide the pinned mobile tooltip and clear _bandTipPinKey. */
 function closeMobileBandTooltip() {
+  _eventsPeek.held = null;
   const tip = document.getElementById('band-tooltip');
   if (tip) {
     tip.style.display = 'none';
@@ -6855,6 +6857,8 @@ function positionBandTipAtCursor(cx, cy) {
 function showEventTooltipPinned(ev, markerEl, atRect) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !ev) return;
+  _eventsPeek.held = null;
+  tip._pinId = ev.id;
   tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
   tip.innerHTML = eventTooltipHtml(ev, true);
   tip.classList.toggle('is-pinned', !!ev.plainText);
@@ -6862,6 +6866,7 @@ function showEventTooltipPinned(ev, markerEl, atRect) {
   tip._pinBottom = 0;
   tip.style.display = 'block';
   const place = function () {
+    if (_eventsPeek.held) return; // the peek already shows another milestone
     if (!tip.classList.contains('is-pinned')) { positionBandTipNearIcon(eventPeekItemById(ev.id) || markerEl); return; }
     const box = tip.querySelector('.tip-scroll');
     if (isMobileViewport()) { // phone: docked above the timeline sheet, never over the milestones
@@ -6925,6 +6930,8 @@ function activateEventFromBand(ev, markerEl) {
     });
   }
   if (isMobileViewport() && typeof switchMobileTabToMap === 'function') switchMobileTabToMap();
+  /* A species picked earlier hides the milestones, and this click never reaches the listener that clears it */
+  clearMapSpeciesFocus();
   if (typeof focusEventOnMap === 'function') focusEventOnMap(ev.id);
   setTime(ev.time);
   scheduleTimelineBandSync();
@@ -6979,15 +6986,15 @@ function buildEventsBand() {
   syncTimelineBandsToSpeciesTrack();
 }
 
-const EVENTS_PEEK_W = 300;
+const EVENTS_PEEK_W = 300; // minimum: the peek widens to hold all its icons
 const EVENTS_PEEK_H = 64;
 const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
 const EVENTS_PEEK_WINDOW = 120;
-const EVENTS_PEEK_GAP = 35;
+const EVENTS_PEEK_GAP = 44; // the frame around one icon stays clear of its neighbours
 const EVENTS_PEEK_CAP = 8;
-const EVENTS_PEEK_PAD = 22;
+const EVENTS_PEEK_PAD = 32; // half an icon, its frame and a margin
 /* Finger: 44px targets, wide enough for EVENTS_PEEK_CAP of them */
 const EVENTS_PEEK_TOUCH_W = 392;
 const EVENTS_PEEK_TOUCH_GAP = 48;
@@ -7007,7 +7014,51 @@ const _eventsPeek = {
   frozen: null,
   lastPinnedId: null,
   touch: false, // last pointer over the band was a finger
+  held: null, // clicked card, set aside while the peek shows another milestone
+  cleared: false, // the clicked card was moved off the peek since it opened
 };
+
+/** Set the clicked card aside, as it stands, so that the card can follow the framed icon. */
+function holdPinnedCard(tip) {
+  _eventsPeek.held = {
+    id: tip._pinId,
+    html: tip.innerHTML,
+    className: tip.className,
+    style: tip.style.cssText,
+    pinBottom: tip._pinBottom,
+    scroll: tip.querySelector('.tip-scroll').scrollTop,
+  };
+  _eventsPeek.pinnedTipId = null;
+  tip.classList.remove('is-pinned');
+}
+
+/** Bring back the clicked card: its icon is framed again, or the pointer has left the peek. */
+function restorePinnedCard(tip) {
+  const held = _eventsPeek.held;
+  _eventsPeek.held = null;
+  tip.innerHTML = held.html;
+  tip.className = held.className;
+  tip.style.cssText = held.style;
+  tip._pinId = held.id;
+  tip._pinBottom = held.pinBottom;
+  tip.querySelector('.tip-scroll').scrollTop = held.scroll;
+  _eventsPeek.ownsTip = true;
+  _eventsPeek.pinnedTipId = held.id;
+  _eventsPeek.tipEvId = held.id;
+}
+
+/** The framed icon is the clicked one: show its card. For another icon, make room and return false. */
+function pinnedCardMatches(tip, ev) {
+  if (_eventsPeek.held && _eventsPeek.held.id === ev.id) restorePinnedCard(tip);
+  if (!isCardPinned()) return false;
+  if (tip._pinId !== ev.id) { holdPinnedCard(tip); return false; }
+  if (!_eventsPeek.cleared) { // opened while the peek was closed, the card can stand where the peek is now
+    _eventsPeek.cleared = true;
+    const t = tip.getBoundingClientRect(), p = document.getElementById('events-peek').getBoundingClientRect();
+    if (t.left < p.right && t.right > p.left && t.top < p.bottom && t.bottom > p.top) showEventTooltipPinned(ev, null);
+  }
+  return true;
+}
 
 /** Close the clustered-events peek layer. */
 function hideEventsPeek() {
@@ -7022,6 +7073,8 @@ function hideEventsPeek() {
   _eventsPeek.frozen = null;
   _eventsPeek.lastPinnedId = null;
   _eventsPeek.touch = false;
+  _eventsPeek.cleared = false;
+  if (_eventsPeek.held) restorePinnedCard(document.getElementById('band-tooltip'));
   const pinnedCard = document.querySelector('#band-tooltip.is-pinned');
   if (pinnedCard && pinnedCard.style.display === 'block') { ensureBandTipCaret(pinnedCard); pinnedCard.classList.remove('band-tooltip--peek'); return; }
   if (_eventsPeek.ownsTip) {
@@ -7074,24 +7127,14 @@ function eventsPeekNearest(markers, x) {
   });
 }
 
-/** Spread overlapping peek icons on X so they do not sit on top of each other. */
-function eventsPeekResolveXs(items, pinIdx, pinX, minX, maxX, gap) {
-  const xs = items.map(function (item, i) {
-    return i === pinIdx ? pinX : pinX + (item.x - items[pinIdx].x);
-  });
+/** X offsets of the peek icons from the pinned one, spread so that they do not overlap. */
+function eventsPeekSpread(items, pinIdx, gap) {
+  const xs = items.map(function (item) { return item.x - items[pinIdx].x; });
   for (let i = pinIdx + 1; i < xs.length; i++) {
     xs[i] = Math.max(xs[i], xs[i - 1] + gap);
   }
   for (let i = pinIdx - 1; i >= 0; i--) {
     xs[i] = Math.min(xs[i], xs[i + 1] - gap);
-  }
-  if (xs[xs.length - 1] > maxX) {
-    const shift = xs[xs.length - 1] - maxX;
-    for (let i = 0; i < xs.length; i++) xs[i] -= shift;
-  }
-  if (xs[0] < minX) {
-    const shift = minX - xs[0];
-    for (let i = 0; i < xs.length; i++) xs[i] += shift;
   }
   return xs;
 }
@@ -7105,8 +7148,7 @@ function eventsPeekInnerHtml(ev) {
 /** Show the jalon tooltip while the peek strip is open. */
 function showEventsPeekTooltip(ev, cx, cy) {
   const tip = document.getElementById('band-tooltip');
-  if (!tip || isMobileViewport()) return;
-  if (tip.classList.contains('is-pinned') && tip.style.display === 'block') return;
+  if (!tip || isMobileViewport() || pinnedCardMatches(tip, ev)) return;
   tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
   tip.innerHTML = eventTooltipHtml(ev);
   tip.classList.toggle('is-reachable', !!ev.plainText);
@@ -7124,8 +7166,7 @@ function showEventsPeekTooltip(ev, cx, cy) {
 /** Reposition the peek tooltip onto the given event. */
 function syncEventsPeekTargetTooltip(ev) {
   const tip = document.getElementById('band-tooltip');
-  if (!tip || isMobileViewport() || !ev) return;
-  if (tip.classList.contains('is-pinned') && tip.style.display === 'block') return;
+  if (!tip || isMobileViewport() || !ev || pinnedCardMatches(tip, ev)) return;
   if (_eventsPeek.pinnedTipId && _eventsPeek.pinnedTipId !== ev.id) return;
   if (_eventsPeek.tipEvId !== ev.id) {
     tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
@@ -7204,10 +7245,10 @@ function renderEventsPeekItems(cluster, xs, pinnedId) {
   });
 }
 
-/** Hovered card with a link in it: the pointer may enter it (and cross the gap) without closing it. */
+/** Hovered or clicked milestone card: the pointer may enter it (and cross the gap) without closing the peek. */
 function pointerOnReachableCard(x, y) {
   const tip = document.getElementById('band-tooltip');
-  if (!tip || tip.style.display !== 'block' || !tip.classList.contains('is-reachable')) return false;
+  if (!tip || tip.style.display !== 'block' || !(tip.classList.contains('is-reachable') || tip.classList.contains('is-pinned'))) return false;
   const r = tip.getBoundingClientRect();
   return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12;
 }
@@ -7221,7 +7262,7 @@ function aimingAtCard() {
   document.addEventListener('pointermove', function (e) {
     const dx = e.clientX - px, dy = e.clientY - py;
     px = e.clientX; py = e.clientY;
-    if (e.pointerType === 'touch' || !_eventsPeek.open || !(dy < 0 && -dy >= Math.abs(dx) * 0.15)) return;
+    if (e.pointerType === 'touch' || !_eventsPeek.open || !(dy < 0 && -dy >= Math.abs(dx) * 0.5)) return;
     _eventsPeek.climbAt = performance.now();
     clearTimeout(timer);
     timer = setTimeout(scheduleEventsPeekFrame, 170); // stopped on an icon after all: show it
@@ -7239,10 +7280,11 @@ function updateEventsPeekFrame() {
 
   const x = _eventsPeek.x;
   const y = _eventsPeek.y;
+  /* First: the card can cover the play button and the scrubber */
+  if (_eventsPeek.open && pointerOnReachableCard(x, y)) return;
   if (eventsPeekRectContains(document.getElementById('play-btn'), x, y)) return hideEventsPeek();
   if (eventsPeekRectContains(document.getElementById('timeline-scrubber'), x, y)) return hideEventsPeek();
 
-  if (_eventsPeek.open && pointerOnReachableCard(x, y)) return;
   const overTrack = eventsPeekRectContains(track, x, y);
   const overPeek = _eventsPeek.open && eventsPeekRectContains(peek, x, y);
   const overBridge = _eventsPeek.open && eventsPeekRectContains(document.getElementById('events-peek-bridge'), x, y);
@@ -7291,19 +7333,21 @@ function updateEventsPeekFrame() {
 
     touch = _eventsPeek.touch;
     const pad = touch ? EVENTS_PEEK_TOUCH_PAD : EVENTS_PEEK_PAD;
-    peekW = Math.min(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, Math.max(240, window.innerWidth - 16));
+    const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
+    const offsets = eventsPeekSpread(cluster, Math.max(0, pinForLayout), touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
+    const first = offsets[0];
+    const last = offsets[offsets.length - 1];
+    peekW = Math.min(Math.max(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, last - first + 2 * pad), window.innerWidth - 16);
     const anchorTop = Math.min(br.top, tr.top);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
-    left = x - peekW / 2;
-    if (left < 8) left = 8;
-    if (left + peekW > window.innerWidth - 8) left = window.innerWidth - peekW - 8;
+    /* Centred on the pointer, moved only as far as the outermost icons or the screen edges require */
+    left = Math.min(Math.max(x - peekW / 2, x + last + pad - peekW), x + first - pad);
+    left = Math.max(8, Math.min(window.innerWidth - peekW - 8, left));
     top = anchorTop - peekH - attach;
 
-    const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
-    const layoutIdx = pinForLayout < 0 ? 0 : pinForLayout;
-    const pinX = Math.max(pad, Math.min(peekW - pad, x - left));
-    xs = eventsPeekResolveXs(cluster, layoutIdx, pinX, pad, peekW - pad, touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
+    const pinX = Math.max(pad - first, Math.min(peekW - pad - last, x - left));
+    xs = offsets.map(function (offset) { return pinX + offset; });
     _eventsPeek.frozen = {
       w: peekW,
       h: peekH,
@@ -7869,7 +7913,7 @@ function fitMapToVisibleNarrative(opts) {
     const lngSpan = Math.abs(ne.lng - sw.lng);
     const maxZ = mobile ? (lngSpan > 60 ? 2.4 : 4.5) : 5;
     mapLibreMap.fitBounds(bounds, {
-      padding: mobile ? { top: 56, bottom: 28, left: 36, right: 56 } : [pad, pad],
+      padding: mobile ? { top: 56, bottom: 28, left: 36, right: 56 } : pad,
       maxZoom: maxZ,
       duration: opts && opts.animate ? 400 : 0,
     });
