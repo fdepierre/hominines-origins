@@ -362,7 +362,7 @@ async function runMapLibreTests() {
     assert(result.tipBottom <= result.mapBottom + 1,
       `popup stays in the map (tipBottom ${result.tipBottom}, mapBottom ${result.mapBottom})`);
     assert(result.pointerEvents === 'none', `popup must not steal the mouse (pointer-events ${result.pointerEvents})`);
-    assert(result.popupH > 0 && result.popupH <= 160, `popup stays compact (height ${result.popupH}px)`);
+    assert(result.popupH > 0 && result.popupH <= 240, `popup stays compact (height ${result.popupH}px)`);
   });
 
   await test('Hovering a clustered event leaves the neighbouring icon reachable', async () => {

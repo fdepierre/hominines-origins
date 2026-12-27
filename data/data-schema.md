@@ -30,7 +30,8 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:tools`, `hominin:debate`, `hominin:migrations` | Arrays / strings → same names on runtime object |
 | `hominin:taxonomyDebateLevel`, `hominin:taxonomyEvidenceType`, `hominin:behaviorDebateLevel`, `hominin:behaviorEvidenceType`, `hominin:pigmentationDebateLevel`, `hominin:pigmentationEvidenceType` | Uncertainty axes → copied onto runtime object by `adaptSpecies()` (`HOMININ_CERTAINTY_KEYS`) |
 | `hominin:lastReviewed` | Optional ISO date (`YYYY-MM-DD`). Copy the editorial **Last reviewed** when the entry is touched. Copied by `adaptSpecies()`. |
-| `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown under the certainty triangle; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
+| `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
+| `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
 | `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The last two are recorded as sources but not shown in the panel. Copied by `adaptSpecies()`. |
 | `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline layout uses **one row per species** via `buildRowOrder(SPECIES_DATA)` |
 
@@ -125,6 +126,17 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 | `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. |
 | `hominin:lastReviewed` | Optional ISO date. Copied by `adaptEvent()`. |
 | `hominin:uncertaintyNote` | Optional `{en,fr}` note (e.g. date vs phylogeny). Shown with the certainty lines; does **not** replace `description`. `adaptEvent()` unwraps it with `pickLang()`. |
+| `hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: title, short summary, what is still unsettled. See *Plain texts* below. Copied by `adaptEvent()` as `plainTitle`, `plainText`, `plainOpen`. |
+
+### Plain texts
+
+Every species and milestone opens on a text written for beginners; the scientific description comes after it.
+These texts live only in the JSON files, not in the Markdown documents.
+
+- Two to four short sentences, in both languages: no acronym, no unexplained technical term, dates in years.
+- They say nothing more certain than the scientific description. When that description changes, review them too.
+- `plainOpen` keeps the main reservation or debate. An inferred skin, eye or hair colour is said to be inferred.
+- The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
 
 ---
 
@@ -197,6 +209,7 @@ There is **no** shared multi-species “lane” map in code.
 
 - [ ] Add or extend the section(s) in `data/Hominins-Morphology-Pigmentation.md` with DOI, evidence type, and debate notes, **add a row to its consolidated summary table**, and list the `@id` in the catalogue identifier map — that table is expected to cover every catalogue entry.
 - [ ] Add a new `Species` object to `app/data/species.json` (`@id`, periods, regions, sites, migrations as `[lat,lng]`, the six `hominin:*DebateLevel` / `hominin:*EvidenceType` keys, `hominin:references` with at least one DOI, etc.).
+- [ ] Write `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
 - [ ] Regenerate the offline mirror: `python scripts/sync_embedded.py`.
 - [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements).
 - [ ] Verify citations: `python scripts/check_dois.py`.
@@ -206,6 +219,7 @@ There is **no** shared multi-species “lane” map in code.
 
 - [ ] Add the milestone to `data/Prehistoric-Chronology-Scientific-Reference.md` with `id`, `DebateLevel`, `EvidenceType`, and DOI. Name the first author in the reference cell — `check_dois.py` compares it against Crossref.
 - [ ] Add a new `Event` to `app/data/events.json` (`@id`, `hominin:dateYearsBP`, `hominin:debateLevel`, `hominin:evidenceType`, `location`, `description`, …).
+- [ ] Write `hominin:plainTitle`, `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
 - [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements).
 - [ ] Regenerate the offline mirror: `python scripts/sync_embedded.py`.
 - [ ] Verify citations: `python scripts/check_dois.py`.

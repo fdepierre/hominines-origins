@@ -24,6 +24,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Wilde et al. (2014) — Direct evidence for positive selection of skin, hair and eye pigmentation in Europeans | 10.1073/pnas.1316513111 | European pigmentation selection |
 | Günther & Jakobsson (2016) — Genes mirror migrations and cultures in prehistoric Europe | 10.1016/j.gde.2016.09.004 | Ancient genomics review |
 | Perretti et al. (2025) — Inference of human pigmentation from ancient DNA by genotype likelihood | 10.1073/pnas.2502158122 | Method behind the Upper Palaeolithic pigmentation counts |
+| Ju & Mathieson (2021) — The evolution of skin pigmentation-associated variation in West Eurasia | 10.1073/pnas.2009227118 | Few light-skin alleles in the Early Upper Palaeolithic; limits of colour prediction |
 | Günther et al. (2018) — Population genomics of Mesolithic Scandinavia | 10.1371/journal.pbio.2003703 | Scandinavian hunter-gatherer pigmentation, SF12 |
 
 ## Ancient genomics & population movements
@@ -112,7 +113,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Harmand et al. (2015) — 3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya | 10.1038/nature14464 | Lomekwian tools — oldest known |
 | Aubert et al. (2019) — Earliest hunting scene in prehistoric art | 10.1038/s41586-019-1806-y | Sulawesi figurative art |
 | Hoffmann et al. (2018) — U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art | 10.1126/science.aap7778 | Neanderthal cave art |
-| Jaubert et al. (2016) — Early Neanderthal constructions deep in Bruniquel Cave | 10.1038/nature18291 | Bruniquel ritual structure |
+| Jaubert et al. (2016) — Early Neanderthal constructions deep in Bruniquel Cave | 10.1038/nature18291 | Bruniquel stalagmite structures |
 | McBrearty & Brooks (2000) — The revolution that wasn't | 10.1006/jhev.2000.0435 | Middle Stone Age symbolism |
 | Hublin et al. (2017) — New fossils from Jebel Irhoud | 10.1038/nature22336 | H. sapiens at 315 ka |
 | Posth et al. (2023) — Palaeogenomics of Upper Palaeolithic to Neolithic European hunter-gatherers | 10.1038/s41586-023-05726-0 | European hunter-gatherer population history |

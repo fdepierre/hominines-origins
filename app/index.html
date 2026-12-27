@@ -414,76 +414,23 @@ a { color: var(--color-primary); }
   margin: 0 0 var(--space-4);
 }
 
-/* Panel — compact scientific certainty (tri-icon in header) */
-.side-panel-header--certainty {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: var(--space-3);
-  row-gap: var(--space-2);
-}
 .side-panel-header-text {
   max-width: 100%;
 }
-.side-panel-header--certainty .side-panel-header-text {
-  /* minmax(0,1fr) côté grid + min-width ici : évite une colonne titre quasi nulle (affichage lettre à lettre) */
-  min-width: 0;
-}
-.certainty-tri-slot {
-  position: relative;
-  margin-top: 2px;
-  justify-self: end;
-  z-index: 1201;
-}
-.certainty-tri-hit {
-  display: block;
-  outline: none;
-  cursor: help;
-  border: none;
-  background: transparent;
-  padding: 0;
-  border-radius: 50%;
-  line-height: 0;
-}
-.certainty-tri-hit:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-primary);
-}
-.certainty-tri-svg {
-  display: block;
-  width: 44px;
-  height: 44px;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
-}
-.certainty-tri-wedge {
-  stroke: var(--color-surface);
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-}
-.certainty-tri-wedge--strong { fill: var(--certainty-strong-consensus); }
-.certainty-tri-wedge--moderate { fill: var(--certainty-moderate-consensus); }
-.certainty-tri-wedge--active-debate { fill: var(--certainty-active-debate); }
-.certainty-tri-wedge--speculative { fill: var(--certainty-speculative); }
-.certainty-tri-wedge--unknown { fill: var(--certainty-unknown); }
-.certainty-tri-pop-legend {
-  font-size: 11px;
-  font-family: var(--font-body);
-  color: var(--color-text-muted);
-  margin: 0 0 var(--space-3);
-  line-height: 1.45;
-}
-.certainty-tri-legend-keys {
+/* Colour key and level swatches of the scientific part */
+.certainty-legend-keys {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35em 0.85em;
   margin-top: 0.4em;
 }
-.certainty-tri-legend-key {
+.certainty-legend-key {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
   white-space: nowrap;
 }
-.certainty-tri-swatch {
+.certainty-swatch {
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
@@ -491,115 +438,13 @@ a { color: var(--color-primary); }
   flex-shrink: 0;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.28);
 }
-[data-theme="dark"] .certainty-tri-swatch {
+[data-theme="dark"] .certainty-swatch {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
-.certainty-tri-swatch--strong { background: var(--certainty-strong-consensus); }
-.certainty-tri-swatch--moderate { background: var(--certainty-moderate-consensus); }
-.certainty-tri-swatch--active-debate { background: var(--certainty-active-debate); }
-.certainty-tri-swatch--speculative { background: var(--certainty-speculative); }
-.certainty-tri-pop {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(920px, calc(100vw - 40px));
-  max-height: none;
-  overflow-x: hidden;
-  overflow-y: hidden;
-  overscroll-behavior: contain;
-  padding: var(--space-4) var(--space-5);
-  background: var(--color-surface-offset);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: 1.45;
-  text-align: left;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  /* Portaled to body (see bindCertaintyTriPops) so it stacks above #map / MapLibre labels. */
-  z-index: 1200;
-  isolation: isolate;
-  transform: translateZ(0);
-  transition: opacity 0.15s ease, visibility 0.15s;
-  box-shadow: var(--shadow-md);
-}
-.certainty-tri-pop.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-/* Invisible corridor so the cursor can leave the icon toward the popover without closing it. */
-.certainty-tri-pop-bridge {
-  position: fixed;
-  z-index: 1199;
-  pointer-events: none;
-}
-.certainty-tri-pop-bridge.is-open {
-  pointer-events: auto;
-}
-.certainty-tri-pop-title {
-  font-size: 1.15rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--color-text);
-  line-height: 1.25;
-  margin-bottom: var(--space-2);
-}
-.certainty-tri-pop-domains {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--space-5);
-  row-gap: var(--space-3);
-  align-items: start;
-}
-.certainty-tri-row {
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  border-bottom: none;
-}
-.certainty-tri-row--pigmentation {
-  grid-column: 1 / -1;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-divider);
-}
-@media (max-width: 720px) {
-  .certainty-tri-pop-domains {
-    grid-template-columns: 1fr;
-  }
-  .certainty-tri-row--pigmentation {
-    padding-top: 0;
-    border-top: none;
-  }
-}
-.certainty-tri-row strong {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  color: var(--color-text);
-  font-size: var(--text-xs);
-  margin-bottom: 4px;
-}
-.certainty-tri-row-level {
-  margin: 0 0 0.35em;
-  font-size: 10px;
-  color: var(--color-text-faint);
-}
-.certainty-tri-row-gloss {
-  margin: 0 0 0.45em;
-  color: var(--color-text);
-  font-weight: 500;
-}
-.certainty-tri-row-fact {
-  margin: 0 0 0.35em;
-  color: var(--color-text-muted);
-}
-.certainty-tri-row-fact:last-child {
-  margin-bottom: 0;
-}
+.certainty-swatch--strong { background: var(--certainty-strong-consensus); }
+.certainty-swatch--moderate { background: var(--certainty-moderate-consensus); }
+.certainty-swatch--active-debate { background: var(--certainty-active-debate); }
+.certainty-swatch--speculative { background: var(--certainty-speculative); }
 
 /* ===== MAIN CONTENT ===== */
 #main {
@@ -747,7 +592,6 @@ html[data-map-ready="1"] #map {
 .maplibre-event-marker .event-picto {
   filter: drop-shadow(1px 0 0 var(--color-surface)) drop-shadow(-1px 0 0 var(--color-surface)) drop-shadow(0 1px 0 var(--color-surface)) drop-shadow(0 -1px 0 var(--color-surface));
 }
-.certainty-badge .event-picto { display: inline-block; vertical-align: -0.2em; }
 
 /* Custom markers */
 .hominine-marker {
@@ -807,7 +651,7 @@ html[data-map-ready="1"] #map {
   z-index: 10;
   overflow: visible;
 }
-/* default: single column header text; .side-panel-header--certainty adds flex row (see certainty-tri rules) */
+/* default: single column header text */
 
 .period-label,
 .pigmentation-title,
@@ -917,28 +761,6 @@ html[data-map-ready="1"] #map {
   line-height: 1.35;
 }
 
-/* Certainty badge */
-.certainty-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: 12px;
-  line-height: 1.35;
-  font-weight: 500;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-full);
-  font-family: var(--font-body);
-}
-.certainty-badge.dna-direct { background: rgba(94,140,74,0.18); color: #9be07c; border: 1px solid rgba(94,140,74,0.5); }
-.certainty-badge.genetic { background: rgba(74,122,155,0.18); color: #9ad4f7; border: 1px solid rgba(74,122,155,0.5); }
-.certainty-badge.inference { background: rgba(212,130,10,0.18); color: #ffc46b; border: 1px solid rgba(212,130,10,0.5); }
-.certainty-badge.debate { background: rgba(168,64,64,0.18); color: #ffaaa3; border: 1px solid rgba(168,64,64,0.5); }
-/* Light mode overrides for better contrast */
-[data-theme="light"] .certainty-badge.dna-direct { color: #2a6018; background: rgba(94,140,74,0.2); }
-[data-theme="light"] .certainty-badge.genetic { color: #0e3e6a; background: rgba(74,122,155,0.2); }
-[data-theme="light"] .certainty-badge.inference { color: #6a3800; background: rgba(212,130,10,0.25); }
-[data-theme="light"] .certainty-badge.debate { color: #6a0e0e; background: rgba(168,64,64,0.2); }
-
 /* Biometrics */
 .biometrics-section {
   padding: var(--space-5) var(--space-6);
@@ -964,20 +786,6 @@ html[data-map-ready="1"] #map {
   font-size: inherit;
   font-weight: 600;
   color: var(--color-text);
-}
-
-/* Tools & technology */
-.tools-section {
-  padding: var(--space-5) var(--space-6);
-}
-.tools-section .section-title,
-.debate-section .section-title {
-  margin-bottom: var(--space-2);
-}
-.tool-tag {
-  display: block;
-  font-size: 14px;
-  line-height: 1.4;
 }
 
 /* Debate section */
@@ -1583,6 +1391,69 @@ html[data-map-ready="1"] #map {
   .timeline-needle-handle { width: 28px; height: 28px; }
   .event-marker { font-size: 16px; }
   #timeline { padding: var(--space-2) var(--space-3); }
+}
+
+/* ===== PLAIN TEXT FIRST, EVIDENCE ON REQUEST ===== */
+#band-tooltip.is-pinned, #band-tooltip.is-reachable { pointer-events: auto; max-width: 400px; font-size: 15px; }
+/* Invisible margin: the pointer can cross the gap between the loupe and the card */
+#band-tooltip.is-reachable::before { content: ''; position: absolute; inset: -12px; z-index: -1; }
+/* Reaches the card edge, so that the close button never causes a horizontal scrollbar */
+#band-tooltip.is-pinned .tip-scroll { margin-right: -14px; padding-right: 14px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
+.plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
+.plain-text { display: block; }
+.plain-agree { display: block; margin: 0; padding: 8px 0 4px; border-top: 1px solid var(--color-border); font-size: 15px; }
+.evidence-body .plain-agree { margin: 0; }
+/* A chevron alone says "there is more"; the whole strip is clickable, its name is spoken and shown on hover */
+.evidence-toggle {
+  display: flex; align-items: center; justify-content: center; clear: both;
+  width: 100%; height: 28px; margin-top: 4px; padding: 0;
+  border: 0; background: none; color: var(--color-primary); cursor: pointer;
+}
+.evidence-toggle::after {
+  content: ''; width: 10px; height: 10px; margin-top: -6px;
+  border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.evidence-toggle[aria-expanded="true"]::after { margin-top: 6px; transform: rotate(-135deg); }
+.evidence-toggle:hover { color: var(--color-text); }
+@media (pointer: coarse) { .evidence-toggle { height: 44px; } }
+.evidence-toggle:focus-visible, .tip-close:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.evidence-body { padding-top: 4px; font-size: 14px; line-height: 1.45; }
+.evidence-body .event-picto { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
+.evidence-body[hidden] { display: none; }
+.evidence-body h4 { margin: 10px 0 0; font-size: 1em; font-weight: 700; }
+.evidence-body h4:first-child { margin-top: 0; }
+.evidence-body p { margin: 0; }
+.evidence-body ul { margin: 0; padding: 0; list-style: none; }
+.evidence-body li { margin: 4px 0; overflow-wrap: anywhere; }
+.evidence-body a { color: var(--color-primary); text-decoration: underline; }
+.tip-close {
+  float: right; width: 44px; height: 44px; margin: -10px -12px 0 4px;
+  border: 0; background: none; color: var(--color-text); font-size: 26px; line-height: 1; cursor: pointer;
+}
+.is-reachable .tip-close { visibility: hidden; }
+.map-event-popup--plain { pointer-events: auto; }
+.plain-section { padding: var(--space-4) var(--space-6) var(--space-2); font-size: 16px; line-height: 1.5; }
+#species-evidence { padding-top: var(--space-2); font-size: 14px; line-height: 1.45; }
+.evidence-legend { margin-bottom: 10px; color: var(--color-text-muted); }
+.evidence-topic { padding: 10px 0; border-top: 1px solid var(--color-border); }
+.evidence-topic:last-of-type { border-bottom: 1px solid var(--color-border); }
+.evidence-topic > h4 { margin: 0; font-size: 15px; }
+.evidence-topic > h5 { margin: 8px 0 0; font-size: 1em; font-weight: 600; }
+.evidence-body .evidence-level { margin: 2px 0; font-weight: 600; }
+.evidence-gloss { color: var(--color-text-muted); }
+.evidence-body .uncertainty-notes { padding: 0; color: inherit; font-size: inherit; }
+.evidence-reviewed { margin-top: 10px; color: var(--color-text-muted); }
+.side-panel-header .side-panel-header-text { display: flex; flex-direction: column; }
+.side-panel-header .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.side-panel-header .species-name { font-size: 1rem; margin: 4px 0; }
+.side-panel-header .period-label { order: 2; margin: 0; }
+/* Species card: figure and colours first, kept short so that the text starts on the first screen */
+.side-panel-header ~ .pigmentation-section { padding-bottom: 0; }
+.side-panel-header ~ .pigmentation-section .pigmentation-grid { row-gap: var(--space-2); margin-bottom: 0; }
+.side-panel-header ~ .pigmentation-section .panel-note:empty { display: none; }
+.side-panel-header ~ .panel-group-members { border-bottom: 0; }
+@media (max-width: 768px) {
+  #band-tooltip.is-pinned { max-height: none; overflow: visible; font-size: 15px; line-height: 1.45; }
 }
 
 /* ===== LEGEND ===== */
@@ -2811,7 +2682,8 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 }
 
 /* MapLibre: the hover card paints above markers; pointer-events: none lets the
-   mouse still reach a neighbouring jalon (flame → Little Foot) through the card. */
+   mouse still reach a neighbouring jalon (flame → Little Foot) through the card.
+   Cards with a link (.map-event-popup--plain) are the exception: the pointer can enter them. */
 .maplibregl-map .maplibregl-popup {
   z-index: 2000 !important;
 }
@@ -4520,6 +4392,9 @@ function initMapLibre() {
     revealMapLibreWhenStyled();
   });
   mapLibreMap.on('zoomend', updateMapLibreLabels);
+  mapLibreMap.on('move', function () {
+    if (mapLibreEventPopup && mapLibreEventPopup.isOpen()) pinMapLibrePopupInMap(mapLibreEventPopup);
+  });
 }
 
 /** Entry point used by bootApp — currently just initMapLibre(). */
@@ -4763,25 +4638,34 @@ function mapLibreHoverPopupOptions(offsetPx) {
   };
 }
 
-/** Flip anchor if needed; never slide the box across the map (that hid other icons). */
+/** Keep the whole hover card in the visible map: take the first side of the marker where it fits,
+    and slide it only when no side is large enough. */
 function pinMapLibrePopupInMap(popup) {
-  if (!popup || !mapLibreMap) return;
-  requestAnimationFrame(function () {
-    var el = popup.getElement && popup.getElement();
-    var mapEl = mapLibreMap.getContainer();
-    if (!el || !mapEl) return;
-    var mapRect = mapEl.getBoundingClientRect();
-    var tipRect = el.getBoundingClientRect();
-    var next = popup.options.anchor;
-    if (tipRect.bottom > mapRect.bottom - 2) next = 'bottom';
-    else if (tipRect.top < mapRect.top + 2) next = 'top';
-    else if (tipRect.left < mapRect.left + 2) next = 'left';
-    else if (tipRect.right > mapRect.right - 2) next = 'right';
-    if (next && next !== popup.options.anchor) {
-      popup.options.anchor = next;
-      popup.setOffset(10);
-    }
+  const el = popup && popup.getElement && popup.getElement();
+  const box = el && el.querySelector('.maplibregl-popup-content');
+  if (!box || !mapLibreMap) return;
+  const map = mapLibreMap.getContainer().getBoundingClientRect();
+  const m = 6, gap = 14, reach = gap + 10; // reach: marker offset + arrow
+  const area = { l: m, t: m, r: map.width - m, b: Math.min(map.bottom, document.getElementById('timeline').getBoundingClientRect().top) - map.top - m };
+  const at = mapLibreMap.project(popup.getLngLat());
+  const w = box.offsetWidth, h = box.offsetHeight;
+  const sides = [
+    ['bottom', at.x - w / 2, at.y - reach - h, 0, -gap],
+    ['top', at.x - w / 2, at.y + reach, 0, gap],
+    ['left', at.x + reach, at.y - h / 2, gap, 0],
+    ['right', at.x - reach - w, at.y - h / 2, -gap, 0],
+    ['bottom-left', at.x, at.y - reach - h, 0, -gap],
+    ['bottom-right', at.x - w, at.y - reach - h, 0, -gap],
+    ['top-left', at.x, at.y + reach, 0, gap],
+    ['top-right', at.x - w, at.y + reach, 0, gap]
+  ].map(function (s) {
+    const dx = Math.max(area.l - s[1], Math.min(0, area.r - w - s[1]));
+    const dy = Math.max(area.t - s[2], Math.min(0, area.b - h - s[2]));
+    return { anchor: s[0], offset: [s[3] + dx, s[4] + dy], slide: Math.abs(dx) + Math.abs(dy) };
   });
+  const best = sides.reduce(function (a, b) { return b.slide < a.slide ? b : a; });
+  popup.options.anchor = best.anchor;
+  popup.setOffset(best.offset);
 }
 
 function mapPopupShortText(text, maxLen) {
@@ -4833,6 +4717,10 @@ function mapLibreEventPopupHtml(ev) {
   var debate = dl ? certaintyDebateLevelLabel(dl, uiT) : '';
   var evid = et ? certaintyEvidShortLabel(et, uiT) : '';
   var meta = [debate, evid].filter(Boolean).join(' · ');
+  if (ev && ev.plainText) {
+    return '<div class="map-event-popup map-event-popup--plain">' + eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
+      evidenceOpenerHtml(ev) + '</div>';
+  }
   var desc = mapPopupShortText(ev && ev.desc, 90);
   return (
     '<div class="map-event-popup">' +
@@ -4875,6 +4763,13 @@ function clearMapLibreEventMarkers() {
   mapLibreEventMarkers.clear();
 }
 
+/** Leave the pointer time to go from the marker to its card. */
+let _mapCardTimer = 0;
+function closeMapCardSoon() {
+  clearTimeout(_mapCardTimer);
+  _mapCardTimer = setTimeout(function () { if (mapLibreEventPopup) mapLibreEventPopup.remove(); }, 350);
+}
+
 /** Create or reuse the DOM marker for one milestone; click jumps the timeline. */
 function ensureMapLibreEventMarker(ev) {
   if (!mapLibreMap || !ev) return null;
@@ -4901,12 +4796,24 @@ function ensureMapLibreEventMarker(ev) {
       .setHTML(mapLibreEventPopupHtml(ev))
       .addTo(mapLibreMap);
     pinMapLibrePopupInMap(mapLibreEventPopup);
+    clearTimeout(_mapCardTimer);
+    const card = mapLibreEventPopup.getElement() && mapLibreEventPopup.getElement().querySelector('.map-event-popup--plain');
+    if (card) {
+      card.addEventListener('mouseenter', function () { clearTimeout(_mapCardTimer); });
+      card.addEventListener('mouseleave', closeMapCardSoon);
+    }
   });
   el.addEventListener('mouseleave', function () {
+    if (ev.plainText) { closeMapCardSoon(); return; }
     if (mapLibreEventPopup) mapLibreEventPopup.remove();
   });
   el.addEventListener('click', function (e) {
     e.stopPropagation();
+    if (ev.plainText) {
+      if (mapLibreEventPopup) mapLibreEventPopup.remove();
+      activateEventFromBand(ev, document.querySelector('#events-band-track .event-marker[data-event-id="' + CSS.escape(ev.id) + '"]'));
+      return;
+    }
     stopPlay();
     suppressMobileNarrativeFit(2000);
     setTime(ev.time);
@@ -5339,12 +5246,6 @@ function certLabelHtml(label) {
   return glyphPictogramHtml(m[1]) + ' ' + bandTipEscapeHtml(m[2]);
 }
 
-/** CSS class for a pigmentation-certainty badge (dna-direct, genetic, …). */
-function getCertaintyClass(c) {
-  const map = { 'dna-direct': 'dna-direct', 'genetic': 'genetic', 'inference': 'inference', 'debate': 'debate' };
-  return map[c] || 'inference';
-}
-
 /** One lock of fur: a curved, pointed path from (x, y) along the unit vector (dx, dy). */
 function furLock(x, y, dx, dy, len, halfWidth, curl) {
   const nx = -dy, ny = dx, w = halfWidth;
@@ -5535,33 +5436,22 @@ function selectSpecies(species) {
   document.dispatchEvent(new CustomEvent('speciesSelected', { detail: species }));
 }
 
-/** Classe CSS du secteur : palette globale (identique pour toutes les espèces). */
-function certaintyDebateLevelWedgeClass(level) {
-  switch (level) {
-    case 'STRONG_CONSENSUS': return 'certainty-tri-wedge certainty-tri-wedge--strong';
-    case 'MODERATE_CONSENSUS': return 'certainty-tri-wedge certainty-tri-wedge--moderate';
-    case 'ACTIVE_DEBATE': return 'certainty-tri-wedge certainty-tri-wedge--active-debate';
-    case 'SPECULATIVE_HYPOTHESIS': return 'certainty-tri-wedge certainty-tri-wedge--speculative';
-    default: return 'certainty-tri-wedge certainty-tri-wedge--unknown';
-  }
-}
-
 function certaintyDebateLevelSwatchClass(level) {
   switch (level) {
-    case 'STRONG_CONSENSUS': return 'certainty-tri-swatch certainty-tri-swatch--strong';
-    case 'MODERATE_CONSENSUS': return 'certainty-tri-swatch certainty-tri-swatch--moderate';
-    case 'ACTIVE_DEBATE': return 'certainty-tri-swatch certainty-tri-swatch--active-debate';
-    case 'SPECULATIVE_HYPOTHESIS': return 'certainty-tri-swatch certainty-tri-swatch--speculative';
-    default: return 'certainty-tri-swatch';
+    case 'STRONG_CONSENSUS': return 'certainty-swatch certainty-swatch--strong';
+    case 'MODERATE_CONSENSUS': return 'certainty-swatch certainty-swatch--moderate';
+    case 'ACTIVE_DEBATE': return 'certainty-swatch certainty-swatch--active-debate';
+    case 'SPECULATIVE_HYPOTHESIS': return 'certainty-swatch certainty-swatch--speculative';
+    default: return 'certainty-swatch';
   }
 }
 
 function certaintyDebateLevelLabel(level, T) {
   switch (level) {
-    case 'STRONG_CONSENSUS': return T('certaintyTriLegendStrong', 'strong consensus');
-    case 'MODERATE_CONSENSUS': return T('certaintyTriLegendModerate', 'moderate consensus');
-    case 'ACTIVE_DEBATE': return T('certaintyTriLegendDebate', 'active debate');
-    case 'SPECULATIVE_HYPOTHESIS': return T('certaintyTriLegendSpeculative', 'speculative hypothesis');
+    case 'STRONG_CONSENSUS': return T('certaintyLegendStrong', 'strong consensus');
+    case 'MODERATE_CONSENSUS': return T('certaintyLegendModerate', 'moderate consensus');
+    case 'ACTIVE_DEBATE': return T('certaintyLegendDebate', 'active debate');
+    case 'SPECULATIVE_HYPOTHESIS': return T('certaintyLegendSpeculative', 'speculative hypothesis');
     default: return '';
   }
 }
@@ -5576,78 +5466,11 @@ function certaintyEvidShortLabel(et, T) {
   }
 }
 
-function certaintyRefLabel(ref) {
-  if (!ref) return '';
-  return String(ref.name || '').replace(/\s*10\.\d{4,}[^\s]*/g, '').replace(/\s+/g, ' ').trim();
-}
-
-function certaintyRefsForDomain(species, domain) {
-  const refs = species && species['hominin:references'];
-  if (!Array.isArray(refs)) return [];
-  return refs.filter(function (r) { return r && r['hominin:supports'] === domain; })
-    .map(certaintyRefLabel).filter(Boolean).slice(0, 2);
-}
-
 function certaintyGeneticSites(species) {
   return (species.sites || []).filter(function (s) {
     const blob = String((s && s.name) || '') + ' ' + String((s && s.note) || '');
     return /adn|dna|g[ée]nome|genome|mc1r|slc24|slc45|oca2|haplotype|pigment/i.test(blob);
   }).slice(0, 3);
-}
-
-function certaintyDebateFitsDomain(debate, key) {
-  if (!debate) return false;
-  if (key === 'pigmentation') return /peau|skin|mc1r|pigment|œil|oeil|eye|hair|cheveu|pelage|fur/i.test(debate);
-  if (key === 'taxonomy') return /taxon|esp[eè]ce|species|split|lump|prometheus|juluensis|nomenclature|clade/i.test(debate);
-  if (key === 'behavior') return /outil|tool|buria|s[ée]pulture|art|feu|fire|symbol|industrie|oldowan|acheul/i.test(debate);
-  return false;
-}
-
-function certaintyFactP(text) {
-  if (!text) return '';
-  return '<p class="certainty-tri-row-fact">' + bandTipEscapeHtml(text) + '</p>';
-}
-
-/** Species-specific “why this rating” lines from the catalogue (not the generic enum gloss). */
-function certaintyDomainFactsHtml(species, key, T) {
-  const parts = [];
-  if (key === 'pigmentation') {
-    const pig = species.pigmentation || {};
-    const look = [];
-    if (pig.skin && pig.skin.desc) look.push(T('certaintySkin', 'Skin') + ': ' + pig.skin.desc);
-    if (pig.eyes && pig.eyes.desc) look.push(T('certaintyEyes', 'Eyes') + ': ' + pig.eyes.desc);
-    if (pig.hair && pig.hair.desc) look.push(T('certaintyHair', 'Hair / coat') + ': ' + pig.hair.desc);
-    if (look.length) parts.push(look.join(' · '));
-    if (pig.certLabel) parts.push(pig.certLabel);
-    const sites = certaintyGeneticSites(species).map(function (s) {
-      return s.name + (s.note ? ' — ' + s.note : '');
-    });
-    if (sites.length) parts.push(T('certaintySites', 'Sites') + ': ' + sites.join('; '));
-    const refs = certaintyRefsForDomain(species, 'pigmentation');
-    if (refs.length) parts.push(T('certaintyCited', 'Cited') + ': ' + refs.join('; '));
-    if (certaintyDebateFitsDomain(species.debate, 'pigmentation')) parts.push(species.debate);
-  } else if (key === 'taxonomy') {
-    const named = (species.name || '') + (species.common ? ' — ' + species.common : '');
-    if (named) parts.push(T('certaintyCataloguedAs', 'Listed as') + ' ' + named + '.');
-    const note = species['hominin:taxonomyUncertaintyNote'];
-    if (note) parts.push(note);
-    else if (certaintyDebateFitsDomain(species.debate, 'taxonomy')) parts.push(species.debate);
-    const sites = (species.sites || []).slice(0, 2).map(function (s) {
-      return s.name + (s.note ? ' — ' + s.note : '');
-    });
-    if (sites.length) parts.push(T('certaintySites', 'Sites') + ': ' + sites.join('; '));
-    const refs = certaintyRefsForDomain(species, 'taxonomy');
-    if (refs.length) parts.push(T('certaintyCited', 'Cited') + ': ' + refs.join('; '));
-  } else {
-    const note = species['hominin:behaviorUncertaintyNote'];
-    if (note) parts.push(note);
-    const tools = (species.tools || []).slice(0, 3);
-    if (tools.length) parts.push(T('certaintyTraces', 'Material traces') + ': ' + tools.join('; '));
-    if (certaintyDebateFitsDomain(species.debate, 'behavior')) parts.push(species.debate);
-    const refs = certaintyRefsForDomain(species, 'behavior');
-    if (refs.length) parts.push(T('certaintyCited', 'Cited') + ': ' + refs.join('; '));
-  }
-  return parts.map(certaintyFactP).join('');
 }
 
 function certaintyDomainGloss(key, T) {
@@ -5656,196 +5479,12 @@ function certaintyDomainGloss(key, T) {
   return T('certaintyDomainGlossPig', 'Skin colour, eyes, and hair or coat.');
 }
 
-/** One 120° pie sector path, i = 0..2 from top (-90°), clockwise. */
-function certaintyTriSectorPath(cx, cy, r, i) {
-  const a0 = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
-  const a1 = a0 + (2 * Math.PI) / 3;
-  const x0 = cx + r * Math.cos(a0);
-  const y0 = cy + r * Math.sin(a0);
-  const x1 = cx + r * Math.cos(a1);
-  const y1 = cy + r * Math.sin(a1);
-  return 'M ' + cx + ' ' + cy + ' L ' + x0 + ' ' + y0 + ' A ' + r + ' ' + r + ' 0 0 1 ' + x1 + ' ' + y1 + ' Z';
-}
-
 /** Escape a string for use inside an HTML attribute. */
 function escapeHtmlAttr(s) {
   return String(s)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;');
-}
-
-/**
- * Compact header icon: 3 wedges (taxonomy, behaviour, pigmentation).
- * Couleurs = échelle sémantique globale (--certainty-*), pas la couleur de la ligne espèce.
- */
-function renderCertaintyTriIcon(species, T) {
-  if (!species['hominin:taxonomyDebateLevel']) return '';
-  const domains = [
-    { key: 'taxonomy', label: T('certaintyDomainTax', 'Taxonomy') },
-    { key: 'behavior', label: T('certaintyDomainBehavior', 'Behaviour') },
-    { key: 'pigmentation', label: T('certaintyDomainPig', 'Pigmentation') },
-  ];
-  const cx = 24;
-  const cy = 24;
-  const r = 20;
-  const paths = domains.map(function (d, i) {
-    const dl = species['hominin:' + d.key + 'DebateLevel'];
-    const cls = certaintyDebateLevelWedgeClass(dl);
-    return '<path class="' + cls + '" d="' + certaintyTriSectorPath(cx, cy, r, i) + '"/>';
-  }).join('');
-  const popRows = domains.map(function (d) {
-    const dl = species['hominin:' + d.key + 'DebateLevel'];
-    const et = species['hominin:' + d.key + 'EvidenceType'];
-    const level = certaintyDebateLevelLabel(dl, T);
-    const evid = certaintyEvidShortLabel(et, T);
-    const status = [level, evid].filter(Boolean).join(' · ');
-    return '<div class="certainty-tri-row' + (d.key === 'pigmentation' ? ' certainty-tri-row--pigmentation' : '') + '">' +
-      '<strong><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span>' + d.label + '</strong>' +
-      (status ? '<p class="certainty-tri-row-level">' + bandTipEscapeHtml(status) + '</p>' : '') +
-      '<p class="certainty-tri-row-gloss">' + bandTipEscapeHtml(certaintyDomainGloss(d.key, T)) + '</p>' +
-      certaintyDomainFactsHtml(species, d.key, T) +
-      '</div>';
-  }).join('');
-  const aria = T('certaintyTriAria',
-    'Certainty by topic: top sector taxonomy, then behaviour, then pigmentation (clockwise). Hover or focus the icon for full detail.');
-  return (
-    '<div class="certainty-tri-slot">' +
-    '<button type="button" class="certainty-tri-hit">' +
-    '<span class="sr-only">' + bandTipEscapeHtml(aria) + '</span>' +
-    '<svg class="certainty-tri-svg" viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
-    paths +
-    '</svg></button>' +
-    '<div class="certainty-tri-pop" role="tooltip">' +
-    '<div class="certainty-tri-pop-title">' + T('certaintyPanelTitle', 'Certainty by topic') + '</div>' +
-    '<div class="certainty-tri-pop-legend">' +
-    '<div>' + T('certaintyTriLegendIntro', 'Same key for every species:') + '</div>' +
-    '<div class="certainty-tri-legend-keys">' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--strong" aria-hidden="true"></span>' + T('certaintyTriLegendStrong', 'strong consensus') + '</span>' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--moderate" aria-hidden="true"></span>' + T('certaintyTriLegendModerate', 'moderate consensus') + '</span>' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--active-debate" aria-hidden="true"></span>' + T('certaintyTriLegendDebate', 'active debate') + '</span>' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--speculative" aria-hidden="true"></span>' + T('certaintyTriLegendSpeculative', 'speculative hypothesis') + '</span>' +
-    '</div></div>' +
-    '<div class="certainty-tri-pop-domains">' +
-    popRows +
-    '</div></div></div>'
-  );
-}
-
-/** Compact domain notes under the certainty triangle — does not replace `debate`. */
-function renderSpeciesUncertaintyNotes(species, T) {
-  if (!species) return '';
-  const chunks = [];
-  const tax = species['hominin:taxonomyUncertaintyNote'];
-  const beh = species['hominin:behaviorUncertaintyNote'];
-  const reviewed = species['hominin:lastReviewed'];
-  if (tax) {
-    chunks.push('<p class="uncertainty-note"><strong>' +
-      bandTipEscapeHtml(T('certaintyDomainTax', 'Taxonomy')) +
-      '.</strong> ' + bandTipEscapeHtml(tax) + '</p>');
-  }
-  if (beh) {
-    chunks.push('<p class="uncertainty-note"><strong>' +
-      bandTipEscapeHtml(T('certaintyDomainBehavior', 'Behaviour')) +
-      '.</strong> ' + bandTipEscapeHtml(beh) + '</p>');
-  }
-  if (reviewed) {
-    chunks.push('<p class="uncertainty-note uncertainty-note--reviewed">' + T('lastReviewed', 'Last reviewed') + ' ' +
-      bandTipEscapeHtml(reviewed) + '</p>');
-  }
-  if (!chunks.length) return '';
-  return '<div class="uncertainty-notes">' + chunks.join('') + '</div>';
-}
-
-/** Place the certainty popover over the map, left of the trigger icon so it stays visible. */
-function layoutCertaintyTriPop(slot, pop) {
-  const hit = slot && slot.querySelector('.certainty-tri-hit');
-  if (!pop || !hit) return;
-  const r = hit.getBoundingClientRect();
-  const margin = 12;
-  /* Wider than --shadow-md blur (16px) so the popover shadow cannot cover the icon. */
-  const gap = 28;
-  const map = document.getElementById('map');
-  const timeline = document.getElementById('timeline');
-  const mapBox = map ? map.getBoundingClientRect() : { top: margin, left: 0 };
-  const top = Math.max(margin, Math.round(mapBox.top + 8));
-  const bottomLimit = timeline ? timeline.getBoundingClientRect().top : window.innerHeight;
-  const avail = Math.max(160, bottomLimit - top - margin);
-  const maxRight = r.left - gap;
-  const cssW = Math.min(920, Math.max(160, maxRight - margin));
-  pop.style.width = cssW + 'px';
-  pop.style.left = 'auto';
-  pop.style.right = Math.round(Math.max(margin, window.innerWidth - maxRight)) + 'px';
-  pop.style.top = top + 'px';
-  pop.style.maxHeight = 'none';
-  pop.style.overflowY = 'hidden';
-  const needed = pop.scrollHeight;
-  if (needed > avail + 2) {
-    pop.style.maxHeight = Math.round(avail) + 'px';
-    pop.style.overflowY = 'auto';
-  }
-  const bridge = pop._hoverBridge;
-  if (bridge) {
-    const popR = pop.getBoundingClientRect();
-    const topEdge = Math.min(popR.top, r.top);
-    const bottomEdge = Math.max(popR.bottom, r.bottom);
-    bridge.style.top = Math.round(topEdge) + 'px';
-    bridge.style.height = Math.max(0, Math.round(bottomEdge - topEdge)) + 'px';
-    bridge.style.left = Math.round(popR.right) + 'px';
-    bridge.style.width = Math.max(0, Math.round(r.left - popR.right)) + 'px';
-    bridge.classList.toggle('is-open', pop.classList.contains('is-open'));
-  }
-}
-
-function bindCertaintyTriPops() {
-  document.querySelectorAll('body > .certainty-tri-pop, body > .certainty-tri-pop-bridge').forEach(function (p) { p.remove(); });
-  document.querySelectorAll('.certainty-tri-slot').forEach(function (slot) {
-    const pop = slot.querySelector('.certainty-tri-pop');
-    if (!pop) return;
-    document.body.appendChild(pop);
-    const bridge = document.createElement('div');
-    bridge.className = 'certainty-tri-pop-bridge';
-    bridge.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bridge);
-    pop._hoverBridge = bridge;
-    let hideTimer = null;
-    function show() {
-      clearTimeout(hideTimer);
-      pop.classList.add('is-open');
-      layoutCertaintyTriPop(slot, pop);
-      requestAnimationFrame(function () { layoutCertaintyTriPop(slot, pop); });
-    }
-    function hideSoon() {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () {
-        pop.classList.remove('is-open');
-        if (pop._hoverBridge) pop._hoverBridge.classList.remove('is-open');
-      }, 400);
-    }
-    slot.addEventListener('mouseenter', show);
-    slot.addEventListener('focusin', show);
-    slot.addEventListener('mouseleave', hideSoon);
-    slot.addEventListener('focusout', hideSoon);
-    pop.addEventListener('mouseenter', show);
-    pop.addEventListener('mouseleave', hideSoon);
-    bridge.addEventListener('mouseenter', show);
-    bridge.addEventListener('mouseleave', hideSoon);
-  });
-}
-
-if (!window._certaintyTriPopGlobals) {
-  window._certaintyTriPopGlobals = true;
-  window.addEventListener('resize', function () {
-    const pop = document.querySelector('body > .certainty-tri-pop.is-open');
-    const slot = document.querySelector('.certainty-tri-slot');
-    if (pop && slot) layoutCertaintyTriPop(slot, pop);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    document.querySelectorAll('body > .certainty-tri-pop.is-open').forEach(function (p) {
-      p.classList.remove('is-open');
-    });
-  });
 }
 
 /** Build the side-panel HTML for one species (biometrics, pigmentation, tools). */
@@ -5857,7 +5496,6 @@ function renderPanel(species) {
 
   const catLang = currentDataLang();
   const catTranslate = catLang === 'fr' ? 'no' : 'yes';
-  const hasTri = !!species['hominin:taxonomyDebateLevel'];
   const bioMorphoRows = [
     [T('heightM', 'Height ♂'), bio.heightM],
     [T('heightF', 'Height ♀'), bio.heightF],
@@ -5873,16 +5511,13 @@ function renderPanel(species) {
     '</tbody></table>';
   const html = `
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
-      <div class="side-panel-header${hasTri ? ' side-panel-header--certainty' : ''}">
+      <div class="side-panel-header">
         <div class="side-panel-header-text">
-          <div class="period-label">${formatTimeHtml(species.start)} ${T('periodTo','to')} ${formatTimeHtml(species.end)}</div>
+          <div class="period-label">${bandTipEscapeHtml(T('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end)))}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
-        ${renderCertaintyTriIcon(species, T)}
       </div>
-      ${renderSpeciesUncertaintyNotes(species, T)}
-      ${renderPanelGroupMembers(species)}
 
       <!-- Human figure + biometrics table (label | value) -->
       <div class="human-figure-container">
@@ -5894,49 +5529,31 @@ function renderPanel(species) {
 
       <!-- Pigmentation -->
       <div class="pigmentation-section">
-        <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}</div>
+        <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}${species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed', '(assumed)') : ''}</div>
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
             <div class="pig-label">${T('skinLabel','Skin colour')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(pig.skin.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plainPigment(pig.skin.desc))}</div>
           </div>
           <div class="pig-card">
             ${getEyeSwatch(pig.eyes)}
             <div class="pig-label">${T('eyesLabel','Eyes')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(pig.eyes.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plainPigment(pig.eyes.desc))}</div>
           </div>
           <div class="pig-card">
             ${getHairSwatch(pig.hair)}
             <div class="pig-label">${T('hairLabel','Hair / fur')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(pig.hair.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plainPigment(pig.hair.desc))}</div>
           </div>
         </div>
-        <p class="panel-note">
-          ${hasSplitPigmentation(pig) ? T('splitVariant', 'Shared swatches (☯) mark variability within the species.') : ''}
-        </p>
+        <p class="panel-note">${hasSplitPigmentation(pig) ? T('splitVariant', 'Shared swatches (☯) mark variability within the species.') : ''}</p>
       </div>
 
 
-      <!-- Tools -->
-      <div class="tools-section">
-        <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
-        <div>
-          ${species.tools.map(t => `<span class="tool-tag">${bandTipEscapeHtml(t)}</span>`).join('')}
-        </div>
-      </div>
-
-      <!-- Debate -->
-      ${species.debate ? `
-      <div class="debate-section">
-        <div class="section-title">${T('debateSection','Active scientific debates')}</div>
-        <div class="debate-item">${bandTipEscapeHtml(species.debate)}</div>
-      </div>` : ''}
-
-      <!-- Certainty badge -->
-      <div style="padding:var(--space-3) var(--space-6) 0">
-        <span class="certainty-badge ${getCertaintyClass(pig.certainty)}">${certLabelHtml(pig.certLabel)}</span>
-      </div>
+      ${speciesPlainHtml(species)}
+      ${renderPanelGroupMembers(species)}
+      <div class="plain-section evidence-body" id="species-evidence">${speciesEvidenceHtml(species, T)}</div>
 
       <!-- Footer attribution -->
       <div style="padding:var(--space-4) var(--space-6);text-align:center">
@@ -5953,7 +5570,6 @@ function renderPanel(species) {
   const panelEl = document.getElementById('side-panel');
   /* Ne pas défiler vers le bas automatiquement : priorité à la silhouette pendant le défilement du temps. */
   panelEl.scrollTop = 0;
-  bindCertaintyTriPops();
   bindPanelGroupMembers(panelContent);
 }
 // =====================================================================
@@ -6163,17 +5779,17 @@ function initTimeline() {
     lane.appendChild(lbl);
 
     function showLaneTip() {
-      if (isMobileViewport()) return;
+      if (isMobileViewport() || isCardPinned()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (!tipEl) return;
-      tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek');
+      tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
       tipEl.classList.add('band-tooltip--species');
       tipEl.innerHTML = tipHtml;
       tipEl.style.display = 'block';
       requestAnimationFrame(function () { positionBandTipNearIcon(lane); });
     }
     function hideLaneTip() {
-      if (isMobileViewport()) return;
+      if (isMobileViewport() || isCardPinned()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (tipEl) tipEl.style.display = 'none';
     }
@@ -6191,7 +5807,7 @@ function initTimeline() {
       if (isMobileViewport()) {
         const tipEl = document.getElementById('band-tooltip');
         if (tipEl) {
-          tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek');
+          tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
           tipEl.classList.add('band-tooltip--species');
           tipEl.innerHTML = model.kind === 'group' ? groupLaneTooltipHtml(model) : speciesLaneTooltipHtml(sp);
           tipEl.style.display = 'block';
@@ -6505,11 +6121,11 @@ const SKIN_PERIODS = [
   {
     start: -315000, end: -45000, color: '#2a1000',
     label: { fr: 'H. sapiens Afrique / Levant : très sombre', en: 'H. sapiens Africa / Levant: very dark' },
-    tip: { fr: 'H. sapiens précoce : peau très sombre/noire, allèles fixés (ADN africain 2025)', en: 'Early H. sapiens: very dark/black skin, fixed alleles (African DNA 2025)' },
+    tip: { fr: 'H. sapiens précoce : peau très sombre/noire, déduite (pas d\'ADN de cette période)', en: 'Early H. sapiens: very dark/black skin, inferred (no DNA from this period)' },
   },
   {
     start: -45000, end: -11000, color: '#4a2800',
-    label: { fr: 'Paléo. sup. Eurasie : sombre (347/348 génomes)', en: 'Upper Palaeolithic Eurasia: dark (347/348 genomes)' },
+    label: { fr: 'Paléo. sup. Eurasie : sombre chez presque tous (12 génomes)', en: 'Upper Palaeolithic Eurasia: dark in almost all (12 genomes)' },
     tip: { fr: 'Chasseurs-cueilleurs eurasiens : peau sombre quasi-unanime jusqu\'à ~11 000 ans (PNAS 2025)', en: 'Eurasian hunter-gatherers: dark skin near-unanimous until ~11,000 years ago (PNAS 2025)' },
   },
   {
@@ -6638,15 +6254,15 @@ function buildSkinBand() {
     el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
 
     el.addEventListener('mouseenter', function () {
-      if (isMobileViewport() || !tip) return;
-      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek');
+      if (isMobileViewport() || !tip || isCardPinned()) return;
+      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
       tip.classList.add('band-tooltip--skin');
       tip.innerHTML = skinBandTooltipHtml(seg);
       tip.style.display = 'block';
       requestAnimationFrame(function () { positionBandTipNearIcon(el); });
     });
     el.addEventListener('mouseleave', function () {
-      if (isMobileViewport() || !tip) return;
+      if (isMobileViewport() || !tip || isCardPinned()) return;
       tip.style.display = 'none';
     });
     el.addEventListener('click', function (e) {
@@ -6657,7 +6273,7 @@ function buildSkinBand() {
         closeMobileBandTooltip();
         return;
       }
-      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek');
+      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
       tip.classList.add('band-tooltip--skin');
       tip.innerHTML = skinBandTooltipHtml(seg);
       tip.style.display = 'block';
@@ -6865,7 +6481,7 @@ function closeMobileBandTooltip() {
   const tip = document.getElementById('band-tooltip');
   if (tip) {
     tip.style.display = 'none';
-    tip.classList.remove('band-tooltip--skin', 'band-tooltip--species', 'band-tooltip--peek');
+    tip.classList.remove('band-tooltip--skin', 'band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
   }
   _bandTipPinKey = null;
 }
@@ -7007,6 +6623,7 @@ function installBandTooltipGlobalCloserIfNeeded() {
       return;
     }
     if (_eventsPeek.pinnedTipId) {
+      tip.classList.remove('is-pinned');
       tip.style.display = 'none';
       _eventsPeek.ownsTip = false;
       _eventsPeek.pinnedTipId = null;
@@ -7014,8 +6631,198 @@ function installBandTooltipGlobalCloserIfNeeded() {
   }, false);
 }
 
+/* ---- Plain text first, evidence on request -------------------------------
+   Level 1 (plain) is for any reader; level 2 (evidence) keeps the full scientific note.
+   Every card starts on level 1; what the reader unfolds stays open while that card is shown. */
+let _evidenceFor = null; // id of the milestone whose evidence is unfolded
+
+/** Date in full words: "315,000 years ago", never "315 ka". */
+function plainYears(t) {
+  const lang = currentDataLang() === 'fr' ? 'fr-FR' : 'en-GB';
+  const y = Math.abs(t);
+  return y >= 1e6
+    ? uiT(y < 1.95e6 ? 'plainMillionYearsOne' : 'plainMillionYears', '{n} million years').replace('{n}', (Math.round(y / 1e5) / 10).toLocaleString(lang))
+    : uiT('plainYears', '{n} years').replace('{n}', y.toLocaleString(lang));
+}
+function plainDate(t) {
+  return uiT('plainAbout', 'About {t} ago').replace('{t}', plainYears(t));
+}
+
+/** Clickable DOI links from "Author, Journal (year) 10.xxxx/yyy; ..." */
+function sourceLinksHtml(list) {
+  return '<ul>' + list.map(function (src) {
+    const m = /\b10\.\d{4,9}\/\S+/.exec(src);
+    const name = bandTipEscapeHtml(m ? src.replace(m[0], '').trim() : src);
+    return '<li>' + name + (m ? ' <a href="https://doi.org/' + bandTipEscapeHtml(m[0]) + '" target="_blank" rel="noopener noreferrer" translate="no">' + bandTipEscapeHtml(m[0]) + '</a>' : '') + '</li>';
+  }).join('') + '</ul>';
+}
+
+function capitalise(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
+
+/** Chevron-only button: its name is for screen readers and the mouse tooltip. */
+function evidenceButtonHtml(attrs) {
+  const name = bandTipEscapeHtml(uiT('evidenceMore', 'More: what specialists think, and the scientific evidence'));
+  return '<button type="button" class="evidence-toggle" aria-label="' + name + '" title="' + name + '" ' + attrs + '></button>';
+}
+
+/** Button + folded block of the milestone card. */
+function evidenceBlockHtml(id, inner) {
+  const open = _evidenceFor === id;
+  return evidenceButtonHtml('data-evidence-for="' + bandTipEscapeHtml(id) + '" aria-expanded="' + open + '" aria-controls="event-evidence"') +
+    '<div class="evidence-body" id="event-evidence"' + (open ? '' : ' hidden') + '>' + inner + '</div>';
+}
+
+/** Same button on a card that is only hovered: it pins the card where it stands and unfolds the rest. */
+function evidenceOpenerHtml(ev) {
+  return evidenceButtonHtml('data-open-event="' + bandTipEscapeHtml(ev.id) + '" aria-expanded="false"');
+}
+
+function openEvidenceFromHover(btn) {
+  const ev = EVENTS_DATA.find(function (x) { return x.id === btn.dataset.openEvent; });
+  const popup = btn.closest('.maplibregl-popup-content');
+  const rect = (popup || document.getElementById('band-tooltip')).getBoundingClientRect();
+  if (!ev) return;
+  stopPlay();
+  _evidenceFor = ev.id;
+  _eventsPeek.ownsTip = true;
+  _eventsPeek.pinnedTipId = ev.id;
+  if (isMobileViewport()) _bandTipPinKey = 'event:' + ev.id;
+  if (popup && mapLibreEventPopup) mapLibreEventPopup.remove();
+  showEventTooltipPinned(ev, null, rect);
+}
+
+document.addEventListener('click', function (e) {
+  const btn = e.target.closest && e.target.closest('.evidence-toggle');
+  if (btn && btn.dataset.openEvent) { openEvidenceFromHover(btn); return; }
+  if (btn) {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    _evidenceFor = open ? btn.dataset.evidenceFor : null;
+    btn.setAttribute('aria-expanded', String(open));
+    document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
+    if (btn.closest('#band-tooltip')) fitPinnedTip();
+    return;
+  }
+  if (e.target.closest && e.target.closest('.tip-close')) closePinnedTip();
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closePinnedTip();
+});
+
+/** True while a clicked milestone card is open: hovering the bands must not replace it. */
+function isCardPinned() {
+  const tip = document.getElementById('band-tooltip');
+  return !!tip && tip.classList.contains('is-pinned') && tip.style.display === 'block';
+}
+
+/** Gene names and allele jargon belong to the evidence, where the full text is kept. */
+function plainPigment(desc) {
+  return String(desc || '').replace(/\s*\((?=[^)]*(MC1R|OCA2|all[eè]les?|fix[eé]))[^)]*\)/gi, '');
+}
+
+/** Close the card opened by a click or a tap. */
+function closePinnedTip() {
+  const tip = document.getElementById('band-tooltip');
+  if (!tip || !tip.classList.contains('is-pinned')) return;
+  _evidenceFor = null;
+  _eventsPeek.pinnedTipId = null;
+  _eventsPeek.ownsTip = false;
+  _eventsPeek.tipEvId = null;
+  closeMobileBandTooltip();
+}
+
+/** Keep the bottom edge of the card in place while the evidence unfolds, and scroll inside if needed. */
+function fitPinnedTip() {
+  const tip = document.getElementById('band-tooltip');
+  const box = tip && tip.querySelector('.tip-scroll');
+  if (!box || !tip.classList.contains('is-pinned')) return;
+  const bottom = tip._pinBottom || tip.getBoundingClientRect().bottom;
+  tip._pinBottom = bottom;
+  const frame = tip.offsetHeight - box.offsetHeight;
+  box.style.maxHeight = Math.max(160, bottom - 8 - frame) + 'px';
+  tip.style.top = Math.max(8, bottom - tip.offsetHeight) + 'px';
+}
+
+/** Level 1 of a milestone: what was found and why it matters. */
+function eventPlainHtml(ev) {
+  return '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(ev.plainTitle) + '</strong>' +
+    '<span class="plain-date">' + bandTipEscapeHtml(plainDate(ev.time)) + '</span>' +
+    '<span class="plain-text">' + bandTipEscapeHtml(ev.plainText) + '</span>';
+}
+
+/** Level 2 of a milestone: do specialists agree, then the scientific note, unchanged, with clickable sources. */
+function eventEvidenceHtml(ev) {
+  const h = function (k, fb) { return '<h4>' + bandTipEscapeHtml(uiT(k, fb)) + '</h4>'; };
+  const dl = ev['hominin:debateLevel'], et = ev['hominin:evidenceType'];
+  const note = ev['hominin:uncertaintyNote'], reviewed = ev['hominin:lastReviewed'];
+  return '<p class="plain-agree"><strong>' + bandTipEscapeHtml(uiT('plainAgree_' + dl, '')) + '</strong> ' + bandTipEscapeHtml(ev.plainOpen) + '</p>' +
+    h('evidenceTitle', 'The scientific evidence') + '<p>' + bandTipEscapeHtml(ev.label + '. ' + ev.desc) + '</p>' +
+    (note ? '<p>' + bandTipEscapeHtml(note) + '</p>' : '') +
+    h('evidenceDebate', 'Level of debate') + '<p>' + bandTipEscapeHtml(capitalise(certaintyDebateLevelLabel(dl, uiT))) + '</p>' +
+    h('evidenceType', 'Type of evidence') + '<p>' + bandTipEscapeHtml(capitalise(certaintyEvidShortLabel(et, uiT))) + '</p>' +
+    (ev.source ? h('evidenceSources', 'Published articles') + sourceLinksHtml(ev.source.split(/;\s*/)) : '') +
+    (reviewed ? '<p class="evidence-reviewed">' + bandTipEscapeHtml(uiT('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '');
+}
+
+/** Level 1 of a species: plain summary. The scientific part follows further down the panel. */
+function speciesPlainHtml(species) {
+  return species.plainText ? '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p></div>' : '';
+}
+
+/**
+ * Level 2 of a species: what is unsettled, the colour key, then one block per topic (agreement, facts, notes,
+ * articles), the open debates and any article not tied to a topic. All visible by scrolling.
+ */
+function speciesEvidenceHtml(species, T) {
+  const E = bandTipEscapeHtml;
+  const h = function (t) { return '<h4>' + E(t) + '</h4>'; };
+  const h5 = function (t, cls) { return '<h5' + (cls ? ' class="' + cls + '"' : '') + '>' + E(t) + '</h5>'; };
+  const p = function (t) { return t ? '<p>' + E(t) + '</p>' : ''; };
+  const list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ul>'; };
+  const site = function (x) { return x.name + (x.note ? ' — ' + x.note : ''); };
+  const refs = species['hominin:references'] || [];
+  const articles = function (rs, head) { return rs.length ? head(T('evidenceSources', 'Published articles')) + sourceLinksHtml(rs.map(function (r) { return r.name; })) : ''; };
+  const pig = species.pigmentation, sites = species.sites || [], dna = certaintyGeneticSites(species);
+  const topics = [
+    ['pigmentation', T('plainTopicPigmentation', 'Skin, eyes and hair'), T('certaintyDomainPig', 'Pigmentation'),
+      '<p>' + certLabelHtml(pig.certLabel) + '</p>' +
+      list([T('certaintySkin', 'Skin') + T('colon', ': ') + pig.skin.desc, T('certaintyEyes', 'Eyes') + T('colon', ': ') + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + T('colon', ': ') + pig.hair.desc]) +
+      (dna.length ? h5(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')],
+    ['taxonomy', T('plainTopicTaxonomy', 'Its name and classification'), T('certaintyDomainTax', 'Taxonomy'),
+      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
+    ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
+      p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)]
+  ];
+  const known = topics.map(function (t) { return t[0]; });
+  const others = refs.filter(function (r) { return known.indexOf(r['hominin:supports']) < 0; });
+  const reviewed = species['hominin:lastReviewed'];
+  return (species.plainOpen ? '<p class="plain-agree"><strong>' + E(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + E(species.plainOpen) + '</p>' : '') +
+    h(T('evidenceTitle', 'The scientific evidence')) + '<div class="uncertainty-notes">' +
+    '<div class="evidence-legend">' + E(T('certaintyLegendIntro', 'Same key for every species:')) + '<div class="certainty-legend-keys">' +
+    ['STRONG_CONSENSUS', 'MODERATE_CONSENSUS', 'ACTIVE_DEBATE', 'SPECULATIVE_HYPOTHESIS'].map(function (dl) {
+      return '<span class="certainty-legend-key"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span>' + E(certaintyDebateLevelLabel(dl, T)) + '</span>';
+    }).join('') + '</div></div>' +
+    topics.map(function (t) {
+      const dl = species['hominin:' + t[0] + 'DebateLevel'];
+      const evid = certaintyEvidShortLabel(species['hominin:' + t[0] + 'EvidenceType'], T);
+      return '<section class="evidence-topic" data-topic="' + t[0] + '"><h4>' + E(t[1]) + '</h4>' +
+        '<p class="evidence-level"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' + E(capitalise(certaintyDebateLevelLabel(dl, T))) + '</p>' +
+        '<p class="evidence-gloss">' + E(t[2] + '. ' + certaintyDomainGloss(t[0], T)) + '</p>' +
+        (evid ? '<p>' + E(T('evidenceType', 'Type of evidence') + T('colon', ': ') + evid) + '</p>' : '') + t[3] +
+        articles(refs.filter(function (r) { return r['hominin:supports'] === t[0]; }), h5) + '</section>';
+    }).join('') +
+    (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + E(species.debate) + '</div></div>' : '') +
+    articles(others, h) +
+    (reviewed ? '<p class="evidence-reviewed">' + E(T('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '') + '</div>';
+}
+
 /** HTML for an events-band tooltip (same fields as the map popup). */
-function eventTooltipHtml(ev) {
+function eventTooltipHtml(ev, pinned) {
+  if (ev.plainText) {
+    if (!pinned) return '<span class="tip-close" aria-hidden="true"></span>' + eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
+      evidenceOpenerHtml(ev);
+    return '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' + eventCardPictogramHtml(ev) +
+      eventPlainHtml(ev) + evidenceBlockHtml(ev.id, eventEvidenceHtml(ev)) + '</div>';
+  }
   const catLabel = getCategoryLabel(ev.category);
   const srcHtml  = ev.source
     ? '<span class="tip-meta">' + bandTipEscapeHtml(ev.source) + '</span>'
@@ -7045,17 +6852,47 @@ function positionBandTipAtCursor(cx, cy) {
 }
 
 /** Pin the events tooltip next to a band marker (touch / click). */
-function showEventTooltipPinned(ev, markerEl) {
+function showEventTooltipPinned(ev, markerEl, atRect) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !ev) return;
   tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
-  tip.innerHTML = eventTooltipHtml(ev);
+  tip.innerHTML = eventTooltipHtml(ev, true);
+  tip.classList.toggle('is-pinned', !!ev.plainText);
+  tip.classList.remove('is-reachable');
+  tip._pinBottom = 0;
   tip.style.display = 'block';
   const place = function () {
+    if (!tip.classList.contains('is-pinned')) { positionBandTipNearIcon(eventPeekItemById(ev.id) || markerEl); return; }
+    const box = tip.querySelector('.tip-scroll');
+    if (isMobileViewport()) { // phone: docked above the timeline sheet, never over the milestones
+      const roof = Math.min(document.getElementById('timeline').getBoundingClientRect().top, window.innerHeight) - 6;
+      tip.style.left = '8px';
+      tip.style.right = '8px';
+      tip.style.bottom = 'auto';
+      tip._pinBottom = roof;
+      fitPinnedTip();
+      return;
+    }
+    if (atRect) { // opened from a hovered card: stay there
+      box.style.maxHeight = (window.innerHeight - 48) + 'px';
+      const h = tip.offsetHeight;
+      const top = h <= atRect.bottom - 8 ? atRect.bottom - h : Math.max(8, Math.min(atRect.top, window.innerHeight - 8 - h));
+      tip.classList.remove('band-tooltip--peek');
+      tip.style.left = Math.max(8, Math.min(atRect.left, window.innerWidth - tip.offsetWidth - 8)) + 'px';
+      tip._pinBottom = top + h;
+      fitPinnedTip();
+      return;
+    }
+    const peek = document.getElementById('events-peek');
     const anchor = eventPeekItemById(ev.id) || markerEl;
+    const top = (peek && peek.classList.contains('is-open') ? peek : anchor).getBoundingClientRect().top;
+    box.style.maxHeight = Math.max(160, top - 40) + 'px';
     positionBandTipNearIcon(anchor);
+    tip._pinBottom = 0;
+    fitPinnedTip();
   };
-  requestAnimationFrame(function () {
+  if (atRect) place();
+  else requestAnimationFrame(function () {
     requestAnimationFrame(place);
   });
   return place;
@@ -7185,6 +7022,8 @@ function hideEventsPeek() {
   _eventsPeek.frozen = null;
   _eventsPeek.lastPinnedId = null;
   _eventsPeek.touch = false;
+  const pinnedCard = document.querySelector('#band-tooltip.is-pinned');
+  if (pinnedCard && pinnedCard.style.display === 'block') { ensureBandTipCaret(pinnedCard); pinnedCard.classList.remove('band-tooltip--peek'); return; }
   if (_eventsPeek.ownsTip) {
     const tip = document.getElementById('band-tooltip');
     if (tip && !tip.classList.contains('band-tooltip--skin') && !tip.classList.contains('band-tooltip--species')) {
@@ -7267,8 +7106,10 @@ function eventsPeekInnerHtml(ev) {
 function showEventsPeekTooltip(ev, cx, cy) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || isMobileViewport()) return;
+  if (tip.classList.contains('is-pinned') && tip.style.display === 'block') return;
   tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
   tip.innerHTML = eventTooltipHtml(ev);
+  tip.classList.toggle('is-reachable', !!ev.plainText);
   tip.style.display = 'block';
   _eventsPeek.ownsTip = true;
   _eventsPeek.pinnedTipId = null;
@@ -7284,10 +7125,12 @@ function showEventsPeekTooltip(ev, cx, cy) {
 function syncEventsPeekTargetTooltip(ev) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || isMobileViewport() || !ev) return;
+  if (tip.classList.contains('is-pinned') && tip.style.display === 'block') return;
   if (_eventsPeek.pinnedTipId && _eventsPeek.pinnedTipId !== ev.id) return;
   if (_eventsPeek.tipEvId !== ev.id) {
     tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
     tip.innerHTML = eventTooltipHtml(ev);
+    tip.classList.toggle('is-reachable', !!ev.plainText);
     _eventsPeek.tipEvId = ev.id;
   }
   tip.style.display = 'block';
@@ -7302,13 +7145,13 @@ function bindEventsPeekItem(itemEl) {
   if (itemEl._hoPeekBound) return;
   itemEl._hoPeekBound = true;
   itemEl.addEventListener('mouseenter', function (e) {
-    if (isMobileViewport()) return;
+    if (isMobileViewport() || aimingAtCard()) return;
     const id = itemEl.getAttribute('data-event-id');
     const ev = EVENTS_DATA.find(function (item) { return item.id === id; });
     if (ev) showEventsPeekTooltip(ev, e.clientX, e.clientY);
   });
   itemEl.addEventListener('mousemove', function () {
-    if (isMobileViewport() || !_eventsPeek.ownsTip) return;
+    if (isMobileViewport() || !_eventsPeek.ownsTip || isCardPinned() || _eventsPeek.tipEvId !== itemEl.getAttribute('data-event-id')) return;
     positionBandTipNearIcon(itemEl);
   });
   itemEl.addEventListener('click', function (e) {
@@ -7361,6 +7204,30 @@ function renderEventsPeekItems(cluster, xs, pinnedId) {
   });
 }
 
+/** Hovered card with a link in it: the pointer may enter it (and cross the gap) without closing it. */
+function pointerOnReachableCard(x, y) {
+  const tip = document.getElementById('band-tooltip');
+  if (!tip || tip.style.display !== 'block' || !tip.classList.contains('is-reachable')) return false;
+  const r = tip.getBoundingClientRect();
+  return x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 12 && y <= r.bottom + 12;
+}
+
+/** True while the pointer climbs towards the card: icons crossed on the way must not replace it. */
+function aimingAtCard() {
+  return performance.now() - (_eventsPeek.climbAt || 0) < 150;
+}
+(function () {
+  let px = 0, py = 0, timer = 0;
+  document.addEventListener('pointermove', function (e) {
+    const dx = e.clientX - px, dy = e.clientY - py;
+    px = e.clientX; py = e.clientY;
+    if (e.pointerType === 'touch' || !_eventsPeek.open || !(dy < 0 && -dy >= Math.abs(dx) * 0.15)) return;
+    _eventsPeek.climbAt = performance.now();
+    clearTimeout(timer);
+    timer = setTimeout(scheduleEventsPeekFrame, 170); // stopped on an icon after all: show it
+  }, { capture: true, passive: true });
+})();
+
 /** Position and size the peek layer over the events band. */
 function updateEventsPeekFrame() {
   _eventsPeek.raf = 0;
@@ -7375,6 +7242,7 @@ function updateEventsPeekFrame() {
   if (eventsPeekRectContains(document.getElementById('play-btn'), x, y)) return hideEventsPeek();
   if (eventsPeekRectContains(document.getElementById('timeline-scrubber'), x, y)) return hideEventsPeek();
 
+  if (_eventsPeek.open && pointerOnReachableCard(x, y)) return;
   const overTrack = eventsPeekRectContains(track, x, y);
   const overPeek = _eventsPeek.open && eventsPeekRectContains(peek, x, y);
   const overBridge = _eventsPeek.open && eventsPeekRectContains(document.getElementById('events-peek-bridge'), x, y);
@@ -7385,7 +7253,7 @@ function updateEventsPeekFrame() {
 
   const nearest = eventsPeekNearest(markers, x);
   const nearestDist = Math.abs(nearest.x - x);
-  const insidePeek = overPeek || overBridge;
+  const insidePeek = overPeek || overBridge || (_eventsPeek.open && aimingAtCard());
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
   const hoverItem = document.elementFromPoint(x, y);
@@ -7464,7 +7332,7 @@ function updateEventsPeekFrame() {
   }
 
   let pinnedId = nearest.ev.id;
-  if (peekHover) pinnedId = peekHover.getAttribute('data-event-id') || pinnedId;
+  if (peekHover && !aimingAtCard()) pinnedId = peekHover.getAttribute('data-event-id') || pinnedId;
   else if (insidePeek && _eventsPeek.lastPinnedId) pinnedId = _eventsPeek.lastPinnedId;
 
   let pinIdx = cluster.findIndex(function (item) { return item.ev.id === pinnedId; });
@@ -8465,8 +8333,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sahelanthropus",
       "taxon:scientificName": "Sahelanthropus tchadensis",
       "name": {
-        "fr": "Toumaï — le plus ancien préhumain",
-        "en": "Toumaï — earliest known prehuman"
+        "fr": "Toumaï — peut-être le plus ancien préhumain",
+        "en": "Toumaï — possibly the earliest known prehuman"
       },
       "hominin:periodStart": -7200000,
       "hominin:periodEnd": -6800000,
@@ -8583,7 +8451,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2024.103557",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Toumaï est connu par un crâne et quelques os trouvés au Tchad. Il vivait il y a environ 7 millions d’années. C’est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Toumaï is known from a skull and a few bones found in Chad. It lived about 7 million years ago. It may be the oldest known member of our family."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -8715,7 +8591,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1098/rstb.2015.0247",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ardi est connue par un squelette trouvé en Éthiopie. Elle vivait en forêt et mesurait environ 1,20 m. Elle marchait sans doute debout au sol, mais son gros orteil écarté lui servait encore à grimper aux arbres.",
+        "en": "Ardi is known from a skeleton found in Ethiopia. She lived in woodland and stood about 1.2 m tall. She probably walked upright on the ground, but her splayed big toe still helped her climb trees."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-elle vraiment souvent debout ? Appartenait-elle à notre lignée ? Tous les chercheurs ne sont pas d’accord. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did she really walk upright often? Did she belong to our lineage? Not all researchers agree. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -8890,7 +8774,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1086/381006",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "C’est l’espèce de la célèbre Lucy, qui a vécu en Afrique de l’Est. Elle marchait debout, mais savait encore bien grimper. Son cerveau était environ trois fois plus petit que le nôtre. C’est peut-être l’un de nos ancêtres.",
+        "en": "This is the species of the famous Lucy, who lived in East Africa. It walked upright but could still climb well. Its brain was about three times smaller than ours. It may be one of our ancestors."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9007,7 +8899,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/nature14268",
           "hominin:supports": "taxonomy"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "« Little Foot » est un squelette complet à plus de 90 %, trouvé dans une grotte d’Afrique du Sud. Ses bras étaient plus courts que ses jambes, et son cerveau était petit. C’est un australopithèque, un groupe de lointains parents qui a vécu en Afrique.",
+        "en": "“Little Foot” is a skeleton more than 90% complete, found in a cave in South Africa. Its arms were shorter than its legs, and its brain was small. It is an australopith, a group of distant relatives that lived in Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "Son espèce et son âge sont tous deux discutés. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Its species and its age are both disputed. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9114,7 +9014,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41586-025-09390-4",
           "hominin:supports": "taxonomy"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "De cette espèce, on ne connaît que des dents, trouvées en Éthiopie. Elles ne ressemblent à celles d’aucune espèce déjà nommée. On ne peut donc pas dire quelle taille elle avait, ni à quoi elle ressemblait.",
+        "en": "All we know of this species is teeth, found in Ethiopia. They do not match those of any named species. So we cannot say how tall it was, or what it looked like."
+      },
+      "hominin:plainOpen": {
+        "fr": "Elle attend encore un nom et une place dans notre famille. L’image montrée ici est donc supposée.",
+        "en": "It still awaits a name and a place in our family. The picture shown here is therefore assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9280,7 +9188,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/nature14224",
           "hominin:supports": "chronology"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo habilis, « l’homme habile », est l’un des premiers membres du genre Homo, le nôtre. Il a vécu en Afrique. Il avait un cerveau un peu plus gros que celui des australopithèques et de longs bras. On l’associe à des outils de pierre simples.",
+        "en": "Homo habilis, the “handy man”, is one of the first members of the genus Homo, our own. It lived in Africa. It had a slightly larger brain than the australopiths, and long arms. It is associated with simple stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Some think that this name actually covers several species. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -9415,7 +9331,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2015.02.009",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains vivaient dans l’actuelle Géorgie il y a environ 1,8 million d’années. Ils comptent parmi les plus anciens connus hors d’Afrique. Ils mesuraient environ 1,50 m, avaient un petit cerveau et des outils de pierre simples.",
+        "en": "These humans lived in what is now Georgia about 1.8 million years ago. They are among the oldest known outside Africa. They stood about 1.5 m tall, had a small brain and used simple stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? On en discute. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Are they a separate species or a group of Homo erectus? This is debated. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -9666,7 +9590,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41586-026-11155-6",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo erectus avait un corps proche du nôtre, fait pour marcher longtemps, mais un cerveau plus petit et un front fuyant. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années, bien plus longtemps que notre espèce jusqu’ici.",
+        "en": "Homo erectus had a body close to ours, built for walking long distances, but a smaller brain and a sloping forehead. It lived in Africa and Asia for more than one and a half million years, far longer than our species so far."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ce nom regroupe peut-être plusieurs espèces. Sa peau est devenue foncée, sans doute il y a environ 1,2 million d’années : c’est une estimation tirée des gènes d’humains actuels.",
+        "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
+      }
     },
     {
       "@type": "Species",
@@ -9808,7 +9740,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2012.06.008",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains ont vécu en Espagne, dans la région d’Atapuerca, il y a environ un million d’années. Leur visage ressemblait au nôtre par certains traits. Des marques sur leurs os montrent que certains ont été mangés par d’autres humains.",
+        "en": "These humans lived in Spain, in the Atapuerca area, about one million years ago. Some features of their face looked like ours. Marks on their bones show that some were eaten by other humans."
+      },
+      "hominin:plainOpen": {
+        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -9992,7 +9932,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1126/sciadv.ady2270",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "En Chine, plusieurs crânes anciens ne ressemblent ni à Homo erectus, ni à nous. Certains chercheurs les réunissent sous le nom d’Homo longi, d’autres proposent Homo juluensis. Certains de ces fossiles semblent être des Dénisoviens, de proches cousins de Néandertal.",
+        "en": "In China, several ancient skulls look neither like Homo erectus nor like us. Some researchers group them under the name Homo longi, others propose Homo juluensis. Some of these fossils seem to be Denisovans, close cousins of the Neanderthals."
+      },
+      "hominin:plainOpen": {
+        "fr": "Combien d’espèces, et sous quel nom ? Rien n’est tranché, faute d’ADN suffisant. Leur couleur de peau est supposée.",
+        "en": "How many species, and under what name? Nothing is settled, for lack of enough DNA. Their skin colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -10192,7 +10140,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "On donne ce nom à des humains grands et robustes, qui ont vécu en Afrique et en Europe. Leur cerveau approchait la taille du nôtre et ils taillaient de beaux bifaces, des outils de pierre à deux faces. Ils sont peut-être les ancêtres des Néandertaliens, voire les nôtres.",
+        "en": "This name is given to tall, sturdy humans who lived in Africa and Europe. Their brain was close to ours in size, and they made fine handaxes, stone tools shaped on both sides. They may be the ancestors of the Neanderthals, and possibly ours."
+      },
+      "hominin:plainOpen": {
+        "fr": "Beaucoup de chercheurs se demandent si c’est vraiment une seule espèce. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Many researchers wonder whether this is really a single species. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -10456,7 +10412,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41598-026-69193-z",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Néandertaliens ont vécu en Europe et en Asie de l’Ouest. Leur ADN montre qu’ils étaient nos plus proches cousins et qu’ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes en portent encore une petite part aujourd’hui, surtout hors d’Afrique.",
+        "en": "Neanderthals lived in Europe and western Asia. Their DNA shows that they were our closest cousins and that they had children with our ancestors. Many people still carry a small part of it today, mostly outside Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
+        "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      }
     },
     {
       "@type": "Species",
@@ -10684,7 +10648,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1038/s41586-026-11341-6",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Dénisoviens sont de proches cousins des Néandertaliens. On les a découverts grâce à l’ADN d’un os de doigt trouvé en Sibérie. En 2025, un crâne chinois surnommé « Dragon Man » leur a été rattaché. Des habitants d’Asie et d’Océanie portent encore une part de leur ADN.",
+        "en": "The Denisovans are close cousins of the Neanderthals. They were discovered through the DNA of a finger bone found in Siberia. In 2025, a Chinese skull nicknamed “Dragon Man” was linked to them. Some people in Asia and Oceania still carry a share of their DNA."
+      },
+      "hominin:plainOpen": {
+        "fr": "On connaît mal leur mode de vie, et l’on ignore si d’autres crânes chinois leur appartiennent. Leur peau foncée est déduite de l’ADN de très peu d’individus.",
+        "en": "Little is known about how they lived, and whether other Chinese skulls belong to them. Their dark skin is deduced from the DNA of very few individuals."
+      }
     },
     {
       "@type": "Species",
@@ -10831,7 +10803,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.cell.2026.05.044",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo naledi a été découvert au fond d’une grotte d’Afrique du Sud. Il mesurait environ 1,45 m et son cerveau était petit, mais ses mains étaient habiles. Il vivait il y a environ 300 000 ans, alors que notre espèce existait déjà ailleurs en Afrique.",
+        "en": "Homo naledi was discovered deep inside a cave in South Africa. It stood about 1.45 m tall and had a small brain, but skilful hands. It lived about 300,000 years ago, when our species already existed elsewhere in Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "Enterrait-il ses morts ? Se servait-il du feu ? Une équipe l’affirme, d’autres jugent les preuves insuffisantes. Sa couleur de peau est supposée : on n’a pas son ADN.",
+        "en": "Did it bury its dead? Did it use fire? One team says so, others find the evidence insufficient. Its skin colour is assumed: we do not have its DNA."
+      }
     },
     {
       "@type": "Species",
@@ -10866,14 +10846,14 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (allèles fixés)",
-        "en": "Very dark/black (fixed alleles)"
+        "fr": "Très sombre / noire (déduit)",
+        "en": "Very dark/black (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
-        "fr": "Bruns foncés (fixés)",
-        "en": "Dark brown (fixed)"
+        "fr": "Bruns foncés (déduit)",
+        "en": "Dark brown (inferred)"
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
@@ -10881,10 +10861,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Black coiled"
       },
       "hominin:hairColor": "#080400",
-      "hominin:pigmentationCertainty": "dna-direct",
+      "hominin:pigmentationCertainty": "inference",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN africain ancien (Nature 2025)",
-        "en": "✅ Ancient African DNA (Nature 2025)"
+        "fr": "⚠️ Inférence évolutive",
+        "en": "⚠️ Evolutionary inference"
       },
       "hominin:tools": [
         {
@@ -10982,8 +10962,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
-      "hominin:pigmentationEvidenceType": "DIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
           "name": "Hublin et al. (2017) 10.1038/nature22336",
@@ -11000,7 +10980,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1006/jhev.2000.0403",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Ils avaient sans doute la peau très foncée.",
+        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. They probably had very dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
+        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -11168,7 +11156,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1126/sciadv.aao5961",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, dans l’actuel Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in what is now Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They do not seem to be the ancestors of people today: other departures from Africa followed. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -11401,7 +11397,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.3389/fevo.2023.1191274",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Notre espèce vivait dans toute l’Afrique, puis s’est répandue sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
+        "en": "Our species lived across Africa, then spread to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
+        "en": "Older remains and tools in Asia and Australia suggest earlier departures. Their age is disputed. Skin colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -11558,7 +11562,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1016/j.jhevol.2013.08.006",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains de l’île de Flores, en Indonésie, mesuraient environ un mètre. On les surnomme les « Hobbits ». Leur cerveau était à peu près trois fois plus petit que le nôtre. On leur attribue pourtant des outils de pierre.",
+        "en": "These humans from the island of Flores, in Indonesia, stood about one metre tall. They are nicknamed the “Hobbits”. Their brain was roughly three times smaller than ours. Yet stone tools are attributed to them."
+      },
+      "hominin:plainOpen": {
+        "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -11593,8 +11605,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Sombre (347/348 individus sur toute la période)",
-        "en": "Dark (347/348 individuals across the period)"
+        "fr": "Sombre chez presque tous les individus étudiés (12 génomes du Paléolithique)",
+        "en": "Dark in almost all individuals studied (12 Palaeolithic genomes)"
       },
       "hominin:skinColor": "#4a2800",
       "hominin:skinVariant": null,
@@ -11612,8 +11624,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — 348 génomes (PNAS 2025)",
-        "en": "✅ Direct DNA — 348 genomes (PNAS 2025)"
+        "fr": "✅ ADN direct — 12 génomes du Paléolithique (PNAS 2025)",
+        "en": "✅ Direct DNA — 12 Palaeolithic genomes (PNAS 2025)"
       },
       "hominin:tools": [
         {
@@ -11642,8 +11654,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Découplage yeux/peau : les yeux clairs précèdent la peau claire de plusieurs millénaires. Mécanisme sélectif non élucidé (sélection sexuelle ? dérive ? pléiotropie ?).",
-        "en": "Eye/skin decoupling: light eyes precede light skin by several millennia. Selective mechanism still unexplained (sexual selection? drift? pleiotropy?)."
+        "fr": "Découplage yeux/peau : les yeux clairs précèdent la peau claire de plusieurs millénaires. Mécanisme sélectif non élucidé (sélection sexuelle ? dérive ? pléiotropie ?). Les couleurs sont prédites à partir de variants génétiques connus chez des populations actuelles ; Ju et Mathieson (2021) trouvent peu de variants de peau claire chez les individus les plus anciens, mais jugent que cela ne permet pas d'affirmer leur couleur de peau avec certitude.",
+        "en": "Eye/skin decoupling: light eyes precede light skin by several millennia. Selective mechanism still unexplained (sexual selection? drift? pleiotropy?). Colours are predicted from genetic variants known in present-day populations; Ju and Mathieson (2021) find few light-skin variants in the oldest individuals, but consider that this does not allow confident statements about their skin colour."
       },
       "hominin:regions": [
         {
@@ -11808,7 +11820,7 @@ const _EMBEDDED_SPECIES = {
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
       "hominin:pigmentationEvidenceType": "DIRECT_DATA",
       "hominin:references": [
         {
@@ -11817,11 +11829,24 @@ const _EMBEDDED_SPECIES = {
           "hominin:supports": "pigmentation"
         },
         {
+          "name": "Ju & Mathieson (2021) 10.1073/pnas.2009227118",
+          "identifier": "10.1073/pnas.2009227118",
+          "hominin:supports": "pigmentation"
+        },
+        {
           "name": "DeSilva et al. (2023) 10.3389/fevo.2023.1191274",
           "identifier": "10.3389/fevo.2023.1191274",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces femmes et ces hommes de notre espèce vivaient de chasse et de cueillette en Europe et en Asie, pendant une période glaciaire. Ils ont peint des grottes, sculpté des statuettes et porté des parures. D’après l’ADN étudié, presque tous avaient la peau foncée.",
+        "en": "These women and men of our species lived by hunting and gathering in Europe and Asia, during an ice age. They painted caves, carved figurines and wore ornaments. According to the DNA studied, almost all of them had dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés, et prédire une couleur de peau à partir d’un ADN aussi ancien reste incertain.",
+        "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied, and predicting skin colour from such old DNA remains uncertain."
+      }
     },
     {
       "@type": "Species",
@@ -11998,7 +12023,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Après la dernière période glaciaire, les Européens vivaient encore de chasse, de pêche et de cueillette. Leur aspect variait. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs ; en Scandinavie, d’autres avaient la peau claire.",
+        "en": "After the last ice age, Europeans still lived by hunting, fishing and gathering. Their looks varied. A man found in Spain probably had dark skin and light eyes; in Scandinavia, others had light skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi les yeux clairs se sont répandus avant la peau claire dans l’ouest de l’Europe.",
+        "en": "Why light eyes spread before light skin in western Europe is not known."
+      }
     },
     {
       "@type": "Species",
@@ -12192,7 +12225,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Des humains commencent à cultiver des plantes et à élever des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. L’homme des glaces, Ötzi, en est proche. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "People begin to grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey. The Iceman, Ötzi, is close to them. His skin was probably darker than that of Europeans today."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
+        "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+      }
     },
     {
       "@type": "Species",
@@ -12390,7 +12431,15 @@ const _EMBEDDED_SPECIES = {
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
+        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
+      },
+      "hominin:plainOpen": {
+        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
+        "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
+      }
     }
   ]
 };
@@ -12439,6 +12488,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -26.02,
           "longitude": 27.73
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Un squelette presque complet",
+        "en": "An almost complete skeleton"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, des chercheurs ont dégagé de la roche d’une grotte le squelette presque complet d’un très lointain parent, surnommé « Little Foot » (petit pied). Une mesure lui donne environ 3,7 millions d’années. Il est très rare de retrouver un squelette aussi complet pour une époque aussi ancienne.",
+        "en": "In South Africa, researchers freed from the rock of a cave the almost complete skeleton of a very distant relative, nicknamed “Little Foot”. One measurement gives it an age of about 3.7 million years. Finding such a complete skeleton from so long ago is very rare."
+      },
+      "hominin:plainOpen": {
+        "fr": "Deux questions restent ouvertes : son âge exact, et l’espèce à laquelle il appartient.",
+        "en": "Two questions are still open: its exact age, and which species it belongs to."
       }
     },
     {
@@ -12467,6 +12528,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 3.38,
           "longitude": 35.83
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les plus anciens outils connus ?",
+        "en": "The oldest known tools?"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, on a trouvé des pierres qui semblent avoir été cassées exprès il y a environ 3,3 millions d’années. Si ce sont bien des outils, ils ont environ 700 000 ans de plus que ceux que l’on connaissait avant. On ne sait pas qui les a fabriqués.",
+        "en": "In Kenya, researchers found stones that seem to have been broken on purpose about 3.3 million years ago. If they really are tools, they are about 700,000 years older than those known before. We do not know who made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore pour savoir si ces pierres ont vraiment été taillées volontairement.",
+        "en": "Whether these stones were really shaped on purpose is still discussed."
       }
     },
     {
@@ -12495,6 +12568,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 11.1,
           "longitude": 40.6
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Lucy, une lointaine parente qui marchait debout",
+        "en": "Lucy, a distant relative who walked upright"
+      },
+      "hominin:plainText": {
+        "fr": "En Éthiopie, on a retrouvé environ 40 % du squelette d’un même individu, surnommé Lucy. Elle vivait il y a environ 3,2 millions d’années et mesurait à peine plus d’un mètre. En Tanzanie, des empreintes de pas encore plus anciennes confirment que l’on marchait déjà debout à cette époque lointaine.",
+        "en": "In Ethiopia, researchers found about 40% of the skeleton of a single individual, nicknamed Lucy. She lived about 3.2 million years ago and stood only a little over one metre tall. In Tanzania, even older footprints confirm that walking upright already existed in those distant times."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore du temps que son espèce passait dans les arbres.",
+        "en": "How much time her species spent in the trees is still discussed."
       }
     },
     {
@@ -12523,6 +12608,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 11.3,
           "longitude": 40.65
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Plusieurs espèces à la même époque",
+        "en": "Several species at the same time"
+      },
+      "hominin:plainText": {
+        "fr": "En Éthiopie, treize dents fossiles ont été attribuées à deux espèces différentes. Les unes appartiennent au genre Homo, le nôtre. Les autres viennent d’un australopithèque qui n’a pas encore de nom. Pour les chercheurs, au moins trois lignées ont vécu dans cette région entre 3 et 2,5 millions d’années : notre histoire n’est pas une ligne droite.",
+        "en": "In Ethiopia, thirteen fossil teeth were attributed to two different species. Some belong to the genus Homo, our own. The others come from an australopith that has no name yet. For the researchers, at least three lineages lived in this region between 3 and 2.5 million years ago: our story is not a straight line."
+      },
+      "hominin:plainOpen": {
+        "fr": "La place de l’espèce sans nom dans notre famille reste à établir.",
+        "en": "Where the unnamed species fits in our family remains to be established."
       }
     },
     {
@@ -12556,7 +12653,19 @@ const _EMBEDDED_EVENTS = {
         "fr": "Autre site : Ali Toyta 2 (Ledi-Geraru, 2,6 Ma) montre le dépeçage d'un éléphant ; le résumé ne désigne pas de taxon fabricant.",
         "en": "Separate site: Ali Toyta 2 (Ledi-Geraru, 2.6 Ma) records elephant butchery; the abstract names no toolmaking taxon."
       },
-      "hominin:lastReviewed": "2026-12-25"
+      "hominin:lastReviewed": "2026-12-25",
+      "hominin:plainTitle": {
+        "fr": "Une même façon de tailler la pierre, très longtemps",
+        "en": "One way of making stone tools, for a very long time"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, un même site a livré des outils de pierre simples, faits de façon semblable pendant environ 300 000 ans. En frappant une pierre contre une autre, on détachait des éclats coupants. Cette habitude a duré alors que le climat changeait beaucoup.",
+        "en": "In Kenya, a single site yielded simple stone tools made in a similar way for about 300,000 years. Striking one stone against another broke off sharp flakes. The habit lasted while the climate was changing a great deal."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a fabriqué ces outils.",
+        "en": "We do not know which species made these tools."
+      }
     },
     {
       "@type": "Event",
@@ -12584,6 +12693,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 34.0,
           "longitude": 109.5
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des outils très anciens en Chine",
+        "en": "Very old tools in China"
+      },
+      "hominin:plainText": {
+        "fr": "En Chine, on a trouvé des pierres taillées vieilles d’environ 2,1 millions d’années. Si cet âge est juste, des humains très anciens ont quitté l’Afrique plus tôt qu’on ne le pensait. Aucun os n’a été trouvé avec ces outils : on ne sait donc pas qui les a faits.",
+        "en": "In China, researchers found worked stones about 2.1 million years old. If this age is right, very early humans left Africa earlier than was thought. No human bones were found with these tools, so we do not know who made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge de ces outils et leurs auteurs restent discutés.",
+        "en": "The age of these tools, and who made them, are still discussed."
       }
     },
     {
@@ -12612,6 +12733,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 41.33,
           "longitude": 44.35
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Parmi les premiers humains hors d’Afrique",
+        "en": "Among the first humans outside Africa"
+      },
+      "hominin:plainText": {
+        "fr": "À Dmanissi, en Géorgie, on a trouvé cinq crânes vieux d’environ 1,8 million d’années. Ils comptent parmi les plus anciens restes humains connus hors d’Afrique. Ces cinq individus, qui vivaient au même endroit, étaient très différents les uns des autres.",
+        "en": "At Dmanisi, in Georgia, researchers found five skulls about 1.8 million years old. They are among the oldest human remains known outside Africa. These five individuals, who lived in the same place, looked very different from one another."
+      },
+      "hominin:plainOpen": {
+        "fr": "Certains en concluent que plusieurs espèces anciennes n’en formaient qu’une. Cette idée n’est pas acceptée par tous.",
+        "en": "Some conclude that several early species were in fact only one. Not everyone accepts this idea."
       }
     },
     {
@@ -12640,6 +12773,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 3.5,
           "longitude": 35.7
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Le biface, un outil taillé des deux côtés",
+        "en": "The handaxe, a tool shaped on both sides"
+      },
+      "hominin:plainText": {
+        "fr": "Au Kenya, on a trouvé de grands outils de pierre taillés sur leurs deux faces, vieux d’environ 1,76 million d’années. On les appelle des bifaces. Ils demandaient plus d’étapes que les simples éclats coupants utilisés jusque-là.",
+        "en": "In Kenya, researchers found large stone tools shaped on both faces, about 1.76 million years old. They are called handaxes. They took more steps to make than the simple sharp flakes used until then."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas avec certitude quelle espèce les a fabriqués à cet endroit.",
+        "en": "Which species made them at this site is not known for certain."
       }
     },
     {
@@ -12668,6 +12813,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -27.85,
           "longitude": 23.55
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des traces de feu dans une grotte",
+        "en": "Traces of fire in a cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, à une trentaine de mètres de l’entrée d’une grotte, on a trouvé des cendres de plantes et des os brûlés vieux d’environ un million d’années. À cette distance de l’entrée, les chercheurs pensent que des humains se servaient du feu sur place.",
+        "en": "In South Africa, about thirty metres from the entrance of a cave, researchers found plant ash and burned bones about one million years old. So far from the entrance, they think that humans were using fire there."
+      },
+      "hominin:plainOpen": {
+        "fr": "Se servir d’un feu ne veut pas dire savoir l’allumer. Et rien ne dit que tous les groupes de l’époque l’utilisaient.",
+        "en": "Using a fire does not mean knowing how to light one. And nothing says that every group at the time used it."
       }
     },
     {
@@ -12701,6 +12858,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 32.83,
           "longitude": 110.58
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des crânes chinois difficiles à classer",
+        "en": "Chinese skulls that are hard to classify"
+      },
+      "hominin:plainText": {
+        "fr": "En Chine, à Yunxian, on a trouvé des crânes humains très anciens. On leur donnait environ un million d’années ; une mesure publiée en 2026 leur en donne près de 1,8 million. Selon les équipes, il s’agit d’Homo erectus ou d’ancêtres d’un groupe asiatique proche de nous.",
+        "en": "At Yunxian, in China, researchers found very old human skulls. They were thought to be about one million years old; a measurement published in 2026 puts them at nearly 1.8 million. Depending on the team, they are Homo erectus or early members of an Asian group related to us."
+      },
+      "hominin:plainOpen": {
+        "fr": "Leur âge et leur espèce sont tous deux discutés. L’ADN qui aiderait à trancher n’a pas été retrouvé.",
+        "en": "Both their age and their species are disputed. The DNA that would help settle it has not been recovered."
       }
     },
     {
@@ -12734,6 +12903,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 33.59,
           "longitude": -7.62
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des humains proches de la racine de notre famille ?",
+        "en": "Humans close to the root of our family?"
+      },
+      "hominin:plainText": {
+        "fr": "Au Maroc, près de Casablanca, on a trouvé des restes humains vieux d’environ 773 000 ans. Cet âge est solide. Pour les chercheurs, ces humains pourraient être proches de l’ancêtre commun à notre espèce, aux Néandertaliens et aux Dénisoviens.",
+        "en": "In Morocco, near Casablanca, researchers found human remains about 773,000 years old. This age is solid. For the researchers, these humans could be close to the common ancestor of our species, the Neanderthals and the Denisovans."
+      },
+      "hominin:plainOpen": {
+        "fr": "Rien ne prouve qu’ils soient eux-mêmes cet ancêtre. Il pourrait aussi s’agir d’un groupe d’Homo erectus en train d’évoluer à part.",
+        "en": "Nothing proves that they are that ancestor themselves. They could also be a group of Homo erectus evolving on its own."
       }
     },
     {
@@ -12762,14 +12943,26 @@ const _EMBEDDED_EVENTS = {
           "latitude": 52.28,
           "longitude": 0.9
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Allumer un feu soi-même",
+        "en": "Making fire on purpose"
+      },
+      "hominin:plainText": {
+        "fr": "En Angleterre, on a trouvé de la terre chauffée, des outils de silex éclatés par la chaleur et deux morceaux de pyrite, un minéral qui sert à faire des étincelles. Ces traces ont environ 400 000 ans. Pour les chercheurs, ce feu a été allumé volontairement, et pas seulement récupéré dans la nature.",
+        "en": "In England, researchers found heated earth, flint tools cracked by heat and two pieces of pyrite, a mineral used to strike sparks. These traces are about 400,000 years old. For the researchers, this fire was lit on purpose, not just collected from nature."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas qui l’a allumé : aucun reste humain identifiable n’a été trouvé sur place.",
+        "en": "We do not know who lit it: no identifiable human remains were found at the site."
       }
     },
     {
       "@type": "Event",
       "@id": "jebel-irhoud",
       "name": {
-        "fr": "Premier H. sapiens moderne (Jebel Irhoud)",
-        "en": "First modern H. sapiens (Jebel Irhoud)"
+        "fr": "H. sapiens anciens (Jebel Irhoud)",
+        "en": "Early H. sapiens (Jebel Irhoud)"
       },
       "hominin:icon": "🦴",
       "hominin:color": "#C04010",
@@ -12779,8 +12972,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Hublin et al., Nature 546:289 (2017) 10.1038/nature22336; Richter et al., Nature 546:293 (2017) 10.1038/nature22335",
       "description": {
-        "fr": "5 individus H. sapiens à Jebel Irhoud (Maroc), datation TL 315±34 ka. Mosaïque de traits modernes (face plate) et archaïques (neurocrâne allongé). Infirme le modèle d'origine est-africaine unique.",
-        "en": "5 H. sapiens individuals at Jebel Irhoud (Morocco), TL dating 315±34 ka. Mosaic of modern (flat face) and archaic (elongated neurocranium) traits. Refutes the single East-African origin model."
+        "fr": "5 individus H. sapiens à Jebel Irhoud (Maroc), datation TL 315±34 ka. Mosaïque de traits modernes (face plate) et archaïques (neurocrâne allongé). Pour les auteurs, plaide contre une origine limitée à l'Afrique de l'Est et pour une évolution à l'échelle du continent.",
+        "en": "5 H. sapiens individuals at Jebel Irhoud (Morocco), TL dating 315±34 ka. Mosaic of modern (flat face) and archaic (elongated neurocranium) traits. The authors argue against an origin restricted to East Africa and for evolution across the whole continent."
       },
       "location": {
         "@type": "Place",
@@ -12790,6 +12983,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 31.85,
           "longitude": -8.87
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "De très anciens Homo sapiens au Maroc",
+        "en": "Very early Homo sapiens in Morocco"
+      },
+      "hominin:plainText": {
+        "fr": "Au Maroc, on a trouvé les restes d’au moins cinq personnes qui vivaient il y a environ 315 000 ans. Leur visage ressemblait beaucoup au nôtre, mais leur crâne était plus allongé. Pour les chercheurs, cela indique que toute l’Afrique a joué un rôle dans la naissance de notre espèce, et pas une seule région.",
+        "en": "In Morocco, researchers found the remains of at least five people who lived about 315,000 years ago. Their faces looked much like ours, but their skulls were longer. For the researchers, this indicates that the whole of Africa played a part in the birth of our species, not just one region."
+      },
+      "hominin:plainOpen": {
+        "fr": "Le rôle exact de chaque région d’Afrique reste discuté.",
+        "en": "The exact role of each region of Africa is still discussed."
       }
     },
     {
@@ -12823,6 +13028,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -26.02,
           "longitude": 27.71
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Homo naledi enterrait-il ses morts ?",
+        "en": "Did Homo naledi bury its dead?"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Sud, de nombreux ossements d’Homo naledi ont été découverts au fond d’une grotte. Une équipe pense que les corps y ont été enterrés volontairement. Ce serait un geste étonnant pour une espèce au cerveau bien plus petit que le nôtre.",
+        "en": "In South Africa, many bones of Homo naledi were found deep inside a cave. One team thinks the bodies were buried there on purpose. That would be surprising for a species with a much smaller brain than ours."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres chercheurs jugent les preuves insuffisantes : les corps ont pu arriver là naturellement.",
+        "en": "Other researchers find the evidence insufficient: the bodies may have ended up there naturally."
       }
     },
     {
@@ -12851,14 +13068,26 @@ const _EMBEDDED_EVENTS = {
           "latitude": 5.4,
           "longitude": 35.9
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Un Homo sapiens plus ancien que prévu",
+        "en": "A Homo sapiens older than expected"
+      },
+      "hominin:plainText": {
+        "fr": "En Éthiopie, on connaissait déjà les restes d’un Homo sapiens, que l’on croyait vieux d’environ 195 000 ans. En étudiant des cendres volcaniques déposées au-dessus, des chercheurs ont montré qu’il a sans doute plus de 230 000 ans.",
+        "en": "In Ethiopia, the remains of a Homo sapiens were already known and thought to be about 195,000 years old. By studying volcanic ash that settled above them, researchers showed that they are probably more than 230,000 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "C’est un âge minimum, avec une marge d’erreur d’environ 22 000 ans.",
+        "en": "This is a minimum age, with a margin of error of about 22,000 years."
       }
     },
     {
       "@type": "Event",
       "@id": "bruniquel",
       "name": {
-        "fr": "Structures rituelles Néandertal",
-        "en": "Neanderthal ritual structures"
+        "fr": "Structures de Bruniquel (Néandertal)",
+        "en": "Bruniquel structures (Neanderthal)"
       },
       "hominin:icon": "🗺",
       "hominin:color": "#2070B0",
@@ -12868,8 +13097,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Jaubert et al., Nature 534:111 (2016) 10.1038/nature18291",
       "description": {
-        "fr": "Structures en stalagmites à 336m de profondeur — Bruniquel, France. Plus ancien usage intentionnel de l'espace souterrain.",
-        "en": "Stalagmite structures 336m deep — Bruniquel, France. Oldest known intentional use of underground space."
+        "fr": "Structures en stalagmites brisées, à 336 m de l'entrée — grotte de Bruniquel, France. Montrent un usage intentionnel de l'espace souterrain profond. Fonction inconnue : l'usage rituel est une interprétation.",
+        "en": "Structures of broken stalagmites, 336 m from the entrance — Bruniquel Cave, France. They show intentional use of deep underground space. Function unknown: ritual use is an interpretation."
       },
       "location": {
         "@type": "Place",
@@ -12879,6 +13108,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 44.17,
           "longitude": 1.66
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "D’étranges cercles au fond d’une grotte",
+        "en": "Strange circles deep inside a cave"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Sud-Ouest de la France, loin de l’entrée d’une grotte, on a trouvé des cercles faits de morceaux de stalagmites cassées. Ils ont environ 176 000 ans et sont attribués à des Néandertaliens. Personne ne sait à quoi ils servaient.",
+        "en": "In south-west France, far from the entrance of a cave, researchers found circles made of broken pieces of stalagmite. They are about 176,000 years old and are attributed to Neanderthals. Nobody knows what they were for."
+      },
+      "hominin:plainOpen": {
+        "fr": "Un usage rituel est possible, mais rien ne le montre directement.",
+        "en": "A ritual use is possible, but nothing shows it directly."
       }
     },
     {
@@ -12907,6 +13148,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 32.67,
           "longitude": 35.07
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des coquillages portés en parure ?",
+        "en": "Shells worn as ornaments?"
+      },
+      "hominin:plainText": {
+        "fr": "En Israël et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
+        "en": "In Israel and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
+      },
+      "hominin:plainOpen": {
+        "fr": "Un coquillage peut aussi se percer naturellement : il faut examiner chaque trou et ses traces d’usure.",
+        "en": "A shell can also be pierced naturally: each hole and its traces of wear must be examined."
       }
     },
     {
@@ -12935,25 +13188,37 @@ const _EMBEDDED_EVENTS = {
           "latitude": -8.53,
           "longitude": 120.44
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "De très petits humains sur une île",
+        "en": "Very small humans on an island"
+      },
+      "hominin:plainText": {
+        "fr": "Sur l’île de Flores, en Indonésie, vivaient des humains hauts d’environ un mètre, avec un cerveau à peu près trois fois plus petit que le nôtre. Sur une île, certaines espèces deviennent plus petites au fil des générations. C’est l’explication la plus souvent donnée.",
+        "en": "On the island of Flores, in Indonesia, lived humans about one metre tall, with a brain roughly three times smaller than ours. On an island, some species become smaller over the generations. This is the explanation most often given."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore de quelle espèce plus ancienne ils descendaient, ni quand ils ont disparu.",
+        "en": "We do not yet know which older species they descended from, or when they disappeared."
       }
     },
     {
       "@type": "Event",
       "@id": "burial-tinshemet",
       "name": {
-        "fr": "1ère sépulture intentionnelle (révisé)",
-        "en": "1st intentional burial (revised)"
+        "fr": "Sépultures de Tinshemet, parmi les plus anciennes",
+        "en": "Tinshemet burials, among the oldest known"
       },
       "hominin:icon": "⚰",
       "hominin:color": "#D07010",
-      "hominin:dateYearsBP": -110000,
+      "hominin:dateYearsBP": -100000,
       "hominin:category": "symbolic",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
       "description": {
-        "fr": "5 individus en position fœtale + ocre + objets rituels — Tinshemet Cave, Israël. Révisé de 100 000 à 110 000 ans (Nature Human Behaviour 2025).",
-        "en": "5 individuals in foetal position + ochre + ritual objects — Tinshemet Cave, Israel. Revised from 100,000 to 110,000 years (Nature Human Behaviour 2025)."
+        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, Israël. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
+        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, Israel. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
       },
       "location": {
         "@type": "Place",
@@ -12963,6 +13228,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 32.6,
           "longitude": 34.97
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des morts enterrés avec soin",
+        "en": "The dead, carefully buried"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte d’Israël, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
+        "en": "In a cave in Israel, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas avec certitude à quel groupe humain appartenaient ces morts. Plusieurs groupes de la région semblent avoir partagé les mêmes gestes.",
+        "en": "Which human group these dead belonged to is not known for certain. Several groups in the region seem to have shared the same practices."
       }
     },
     {
@@ -12991,6 +13268,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -34.42,
           "longitude": 21.22
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des perles en coquillage",
+        "en": "Beads made of shell"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte d’Afrique du Sud, on a trouvé 41 petits coquillages percés, vieux d’environ 75 000 ans. Des traces d’usure montrent, selon les chercheurs, qu’ils ont été percés et portés, comme des perles.",
+        "en": "In a cave in South Africa, researchers found 41 small pierced shells about 75,000 years old. For the researchers, traces of wear show that they were pierced and worn, like beads."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas ce qu’ils signifiaient. Leur âge est celui de la terre où ils se trouvaient, pas des coquillages eux-mêmes.",
+        "en": "We do not know what they meant. Their age is that of the soil in which they lay, not of the shells themselves."
       }
     },
     {
@@ -13019,6 +13308,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -4.9,
           "longitude": 122.5
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Une main dessinée il y a très longtemps",
+        "en": "A hand painted a very long time ago"
+      },
+      "hominin:plainText": {
+        "fr": "Sur une petite île d’Indonésie, quelqu’un a laissé la silhouette de sa main sur la paroi d’une grotte. Une fine couche minérale s’est formée par-dessus. Elle montre que le dessin a au moins 67 800 ans : c’est l’art de grotte le plus ancien signalé à ce jour.",
+        "en": "On a small island in Indonesia, someone left the outline of their hand on a cave wall. A thin mineral layer formed on top of it. It shows that the image is at least 67,800 years old: the oldest cave art reported so far."
+      },
+      "hominin:plainOpen": {
+        "fr": "C’est un âge minimum : la main peut être plus ancienne, mais on ne sait pas de combien.",
+        "en": "This is a minimum age: the hand may be older, but we do not know by how much."
       }
     },
     {
@@ -13047,6 +13348,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -12.55,
           "longitude": 132.97
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les premiers habitants de l’Australie",
+        "en": "The first people of Australia"
+      },
+      "hominin:plainText": {
+        "fr": "Au nord de l’Australie, un site occupé par des humains a été daté d’environ 65 000 ans. Pour y arriver, il fallait traverser la mer. L’étude des gènes donne plutôt une arrivée il y a environ 60 000 ans, voire plus tard.",
+        "en": "In northern Australia, a site occupied by humans was dated to about 65,000 years ago. Getting there meant crossing the sea. The study of genes points instead to an arrival about 60,000 years ago, or even later."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les deux méthodes ne donnent pas la même date, et on ne sait pas encore pourquoi.",
+        "en": "The two methods do not give the same date, and we do not yet know why."
       }
     },
     {
@@ -13075,6 +13388,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": -4.55,
           "longitude": 119.55
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Une histoire racontée en peinture ?",
+        "en": "A story told in paint?"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte d’Indonésie, une peinture montre des silhouettes à l’allure humaine autour d’un cochon sauvage. Elle a au moins 51 200 ans. Pour les chercheurs, c’est la plus ancienne image connue qui semble raconter une histoire.",
+        "en": "In a cave in Indonesia, a painting shows human-like figures around a wild pig. It is at least 51,200 years old. For the researchers, it is the oldest known image that seems to tell a story."
+      },
+      "hominin:plainOpen": {
+        "fr": "Y voir une histoire est une interprétation, et une découverte plus ancienne reste possible.",
+        "en": "Seeing a story in it is an interpretation, and an older discovery remains possible."
       }
     },
     {
@@ -13103,6 +13428,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 50.67,
           "longitude": 11.57
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Notre espèce s’installe en Europe",
+        "en": "Our species settles in Europe"
+      },
+      "hominin:plainText": {
+        "fr": "En Allemagne, dans la grotte de Ranis, des fragments d’os ont été identifiés grâce à leur ADN : ce sont des Homo sapiens. Ils ont entre 42 000 et 47 000 ans environ. Notre espèce vivait donc déjà au nord des Alpes, alors que les Néandertaliens n’avaient pas encore disparu.",
+        "en": "In Germany, in the cave of Ranis, bone fragments were identified through their DNA: they are Homo sapiens. They are about 42,000 to 47,000 years old. Our species was therefore already living north of the Alps before the Neanderthals had disappeared."
+      },
+      "hominin:plainOpen": {
+        "fr": "Une arrivée plus ancienne en France, il y a environ 54 000 ans, est proposée à partir d’une dent, mais elle est moins bien établie.",
+        "en": "An earlier arrival in France, about 54,000 years ago, is proposed from a tooth, but it is less well established."
       }
     },
     {
@@ -13120,8 +13457,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y; Gelabert et al., Science Advances (2026) 10.1126/sciadv.aeh6128",
       "description": {
-        "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Deux vagues de dispersion confirmées par génomique (2024).",
-        "en": "First major H. sapiens material culture in Europe (43–28 ka). Two dispersal waves confirmed by genomics (2024)."
+        "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Un modèle numérique (2024), fondé sur des données archéologiques et climatiques, propose quatre phases de peuplement : exploration, expansion, recul, reprise.",
+        "en": "First major H. sapiens material culture in Europe (43–28 ka). A numerical model (2024), built on archaeological and climate data, proposes four settlement phases: exploration, expansion, retreat, recovery."
       },
       "location": {
         "@type": "Place",
@@ -13136,7 +13473,19 @@ const _EMBEDDED_EVENTS = {
         "fr": "Des génomes gravettiens (2026) remettent en question une continuité génétique régionale de l'Aurignacien au Solutréen.",
         "en": "Gravettian genomes (2026) challenge regional genetic continuity from the Aurignacian to the Solutrean."
       },
-      "hominin:lastReviewed": "2026-12-25"
+      "hominin:lastReviewed": "2026-12-25",
+      "hominin:plainTitle": {
+        "fr": "Une nouvelle culture à travers l’Europe",
+        "en": "A new culture across Europe"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a environ 43 000 ans, des objets fabriqués d’une même façon apparaissent dans une grande partie de l’Europe. Les chercheurs appellent cette culture l’Aurignacien, du nom d’un village français. Elle est liée à l’installation de notre espèce sur ce continent.",
+        "en": "About 43,000 years ago, objects made in a shared way appear across much of Europe. Researchers call this culture the Aurignacian, after a village in France. It is linked to the settling of our species on the continent."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des objets semblables ne veulent pas dire un seul peuple : plusieurs populations ont pu partager cette culture.",
+        "en": "Similar objects do not mean a single people: several populations may have shared this culture."
+      }
     },
     {
       "@type": "Event",
@@ -13164,6 +13513,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 44.38,
           "longitude": 4.42
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les animaux de la grotte Chauvet",
+        "en": "The animals of Chauvet Cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Ardèche, les parois d’une grotte portent de grands dessins d’animaux, comme des lions et des rhinocéros. Plus de 250 mesures montrent que des humains y sont venus à deux époques : d’abord il y a environ 37 000 à 33 500 ans, puis il y a 31 000 à 28 000 ans.",
+        "en": "In the Ardèche, France, the walls of a cave bear large drawings of animals such as lions and rhinoceroses. More than 250 measurements show that people came there in two periods: first about 37,000 to 33,500 years ago, then 31,000 to 28,000 years ago."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de la culture à laquelle appartenaient ces artistes : certains la jugent plus récente.",
+        "en": "Which culture these artists belonged to is still disputed: some consider it more recent."
       }
     },
     {
@@ -13192,6 +13553,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 43.38,
           "longitude": -4.1
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Une grotte peinte pendant des milliers d’années",
+        "en": "A cave painted over thousands of years"
+      },
+      "hominin:plainText": {
+        "fr": "En Espagne, le plafond de la grotte d’Altamira a été peint à plusieurs reprises, sur au moins 20 000 ans. Un signe peint y a au moins 35 600 ans. Les célèbres bisons, eux, sont bien plus récents : ils ont environ 18 000 à 16 500 ans.",
+        "en": "In Spain, the ceiling of Altamira cave was painted again and again over at least 20,000 years. One painted sign is at least 35,600 years old. The famous bison are much more recent: they are about 18,000 to 16,500 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge du signe est un minimum, et quelques mesures sur les bisons ne concordent pas tout à fait.",
+        "en": "The age of the sign is a minimum, and a few measurements on the bison do not quite agree."
       }
     },
     {
@@ -13220,6 +13593,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 45.05,
           "longitude": 1.07
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Les peintures de la grotte de Lascaux",
+        "en": "The paintings of Lascaux cave"
+      },
+      "hominin:plainText": {
+        "fr": "En Dordogne, des humains ont couvert de peintures les parois d’une grotte. Des restes de rennes retrouvés sur place ont entre 21 000 et 21 500 ans. On suppose que les peintures datent de la même époque, mais elles n’ont pas été datées directement.",
+        "en": "In the Dordogne, France, people covered the walls of a cave with paintings. Reindeer remains found there are 21,000 to 21,500 years old. The paintings are assumed to date from the same time, but they have not been dated directly."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de leur âge et du groupe humain qui les a peintes.",
+        "en": "Their age, and which group of people painted them, are still discussed."
       }
     },
     {
@@ -13253,7 +13638,19 @@ const _EMBEDDED_EVENTS = {
         "fr": "À White Sands, les empreintes sont datées de 23,5 à 21,7 ka ; ce site ne tranche pas à lui seul le débat.",
         "en": "At White Sands, footprints are dated to 23.5–21.7 ka; this one site does not settle the debate."
       },
-      "hominin:lastReviewed": "2026-12-25"
+      "hominin:lastReviewed": "2026-12-25",
+      "hominin:plainTitle": {
+        "fr": "Quand les humains sont-ils arrivés en Amérique ?",
+        "en": "When did humans reach the Americas?"
+      },
+      "hominin:plainText": {
+        "fr": "Des humains vivaient en Amérique il y a environ 13 000 ans. Étaient-ils là bien avant ? Aux États-Unis, des empreintes de pas sont datées de plus de 21 000 ans. Au Chili, au contraire, une étude de 2026 juge beaucoup plus récent un site longtemps considéré comme très ancien.",
+        "en": "Humans were living in the Americas about 13,000 years ago. Were they there long before? In the United States, footprints are dated to more than 21,000 years ago. In Chile, on the other hand, a 2026 study finds that a site long thought to be very old is much younger."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge de plusieurs sites est contesté, et aucun ne suffit à lui seul pour donner la date d’arrivée.",
+        "en": "The age of several sites is contested, and no single one is enough to give the date of arrival."
+      }
     },
     {
       "@type": "Event",
@@ -13281,6 +13678,18 @@ const _EMBEDDED_EVENTS = {
           "latitude": 38.35,
           "longitude": 34.17
         }
+      },
+      "hominin:plainTitle": {
+        "fr": "Des chèvres et des moutons élevés par les humains",
+        "en": "Goats and sheep raised by humans"
+      },
+      "hominin:plainText": {
+        "fr": "En Turquie, dans un très ancien village, des humains ont commencé il y a environ 10 400 ans par capturer de jeunes chèvres et moutons sauvages. Peu à peu, en un millier d’années, ils les ont fait naître sur place, puis ont gardé de grands troupeaux.",
+        "en": "In a very old village in Turkey, people began about 10,400 years ago by capturing young wild goats and sheep. Little by little, over about a thousand years, they bred them on site, then kept large herds."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres régions ont pu apprivoiser ces animaux de leur côté. On discute encore du rôle de chacune.",
+        "en": "Other regions may have domesticated these animals on their own. The role of each is still discussed."
       }
     }
   ]
@@ -13296,7 +13705,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'd9dfdaa4876a';
+const DATA_VERSION = '76d8044302a9';
 async function loadData() {
   let sj, ej;
   try {
@@ -13413,6 +13822,8 @@ function adaptSpecies(item) {
     id:     item['@id'],
     name:   item['taxon:scientificName'],
     common: pickLang(item.name),
+    plainText: pickLang(item['hominin:plainText']),
+    plainOpen: pickLang(item['hominin:plainOpen']),
     start:  item['hominin:periodStart'],
     end:    item['hominin:periodEnd'],
     color:  item['hominin:color'],
@@ -13479,6 +13890,9 @@ function adaptEvent(item) {
     lat:      geo.latitude  || 0,
     lng:      geo.longitude || 0,
     source:   item['hominin:dateReference'] || '',
+    plainTitle: pickLang(item['hominin:plainTitle']),
+    plainText:  pickLang(item['hominin:plainText']),
+    plainOpen:  pickLang(item['hominin:plainOpen']),
   };
   EVENT_CERTAINTY_KEYS.forEach((k) => {
     if (item[k] !== undefined && item[k] !== null) ev[k] = item[k];
@@ -15108,27 +15522,43 @@ const TRANSLATIONS = {
         uncertaintyEvidList_MEDIA_NARRATIVE: 'Media narrative — often simplified or ahead of specialist publications.',
         uncertaintyEvidList_UNASSESSED: 'Not yet assessed — evidence type has not yet been tied to an editorial source.',
         uncertaintyWhy: 'The three-sector panel icon uses exactly the same colours as the list below, for every species. Map and timeline colours identify the taxonomic group; they are not the same as these agreement levels.',
-        certaintyPanelTitle: 'Certainty by topic',
-        certaintyTriAria: 'Certainty by topic: top sector taxonomy, then behaviour, then pigmentation (clockwise). Hover or focus the icon for full detail.',
-        certaintyTriLegend: 'Same key for every species: green = strong consensus · blue = moderate · red = active debate · magenta = speculative hypothesis.',
-        certaintyTriLegendIntro: 'Same key for every species:',
-        certaintyTriLegendStrong: 'strong consensus',
-        certaintyTriLegendModerate: 'moderate consensus',
-        certaintyTriLegendDebate: 'active debate',
-        certaintyTriLegendSpeculative: 'speculative hypothesis',
+        certaintyLegendIntro: 'Same key for every species:',
+        certaintyLegendStrong: 'strong consensus',
+        certaintyLegendModerate: 'moderate consensus',
+        certaintyLegendDebate: 'active debate',
+        certaintyLegendSpeculative: 'speculative hypothesis',
         certaintyDomainTax: 'Taxonomy',
         certaintyDomainBehavior: 'Behaviour',
         certaintyDomainPig: 'Pigmentation',
         certaintyDomainGlossTax: 'How this group is named and classified.',
         certaintyDomainGlossBehavior: 'Tools, burials, art and other traces of how they lived.',
         certaintyDomainGlossPig: 'Skin colour, eyes, and hair or coat.',
-        certaintyCataloguedAs: 'Listed as',
         certaintySkin: 'Skin',
         certaintyEyes: 'Eyes',
         certaintyHair: 'Hair / coat',
         certaintySites: 'Sites',
-        certaintyCited: 'Cited',
-        certaintyTraces: 'Material traces',
+        plainMillionYears: '{n} million years',
+        plainMillionYearsOne: '{n} million years',
+        plainYears: '{n} years',
+        plainAbout: 'About {t} ago',
+        plainFromTo: 'From {a} to {b} ago',
+        plainAgree_STRONG_CONSENSUS: 'Specialists largely agree.',
+        plainAgree_MODERATE_CONSENSUS: 'Specialists agree on the main point.',
+        plainAgree_ACTIVE_DEBATE: 'Specialists do not agree.',
+        plainAgree_SPECULATIVE_HYPOTHESIS: 'This is a fragile idea.',
+        plainAgree_UNASSESSED: 'Not assessed yet.',
+        plainTopicTaxonomy: 'Its name and classification',
+        plainTopicBehavior: 'Its way of life',
+        plainTopicPigmentation: 'Skin, eyes and hair',
+        plainOpenTitle: 'What is still unsettled.',
+        plainClose: 'Close',
+        evidenceTitle: 'The scientific evidence',
+        plainAssumed: '(assumed)',
+        colon: ': ',
+        evidenceMore: 'More: what specialists think, and the scientific evidence',
+        evidenceDebate: 'Level of debate',
+        evidenceType: 'Type of evidence',
+        evidenceSources: 'Published articles',
         certaintyEvidShort_DIRECT_DATA: 'direct data',
         certaintyEvidShort_INDIRECT_DATA: 'fossils / archaeology',
         certaintyEvidShort_EVOLUTIONARY_INFERENCE: 'evolutionary inference',
@@ -15268,27 +15698,43 @@ const TRANSLATIONS = {
         uncertaintyEvidList_MEDIA_NARRATIVE: 'Récit médiatique — souvent simplifié ou en avance sur les publications spécialisées.',
         uncertaintyEvidList_UNASSESSED: 'Non évalué — le type de preuve n’a pas encore été rattaché à une source éditoriale.',
         uncertaintyWhy: 'L’icône à trois secteurs utilise exactement les mêmes couleurs que la liste ci-dessous, pour chaque espèce. Les couleurs de la carte et de la frise identifient le groupe taxonomique ; ce ne sont pas ces niveaux d’accord.',
-        certaintyPanelTitle: 'Certitude par domaine',
-        certaintyTriAria: 'Certitude par domaine : secteur du haut taxonomie, puis comportement, puis pigmentation (sens horaire). Survolez ou focalisez l’icône pour le détail.',
-        certaintyTriLegend: 'Même clé pour chaque espèce : vert = consensus fort · bleu = modéré · rouge = débat actif · magenta = hypothèse spéculative.',
-        certaintyTriLegendIntro: 'Même clé pour chaque espèce :',
-        certaintyTriLegendStrong: 'consensus fort',
-        certaintyTriLegendModerate: 'consensus modéré',
-        certaintyTriLegendDebate: 'débat actif',
-        certaintyTriLegendSpeculative: 'hypothèse spéculative',
+        certaintyLegendIntro: 'Même clé pour chaque espèce :',
+        certaintyLegendStrong: 'consensus fort',
+        certaintyLegendModerate: 'consensus modéré',
+        certaintyLegendDebate: 'débat actif',
+        certaintyLegendSpeculative: 'hypothèse spéculative',
         certaintyDomainTax: 'Taxonomie',
         certaintyDomainBehavior: 'Comportement',
         certaintyDomainPig: 'Pigmentation',
         certaintyDomainGlossTax: 'Comment on nomme et classe ce groupe.',
         certaintyDomainGlossBehavior: 'Outils, sépultures, art et autres traces du mode de vie.',
         certaintyDomainGlossPig: 'Couleur de la peau, des yeux, et cheveux ou pelage.',
-        certaintyCataloguedAs: 'Fiche catalogue :',
         certaintySkin: 'Peau',
         certaintyEyes: 'Yeux',
         certaintyHair: 'Cheveux / pelage',
         certaintySites: 'Sites',
-        certaintyCited: 'Références',
-        certaintyTraces: 'Traces matérielles',
+        plainMillionYears: '{n} millions d’années',
+        plainMillionYearsOne: '{n} million d’années',
+        plainYears: '{n} ans',
+        plainAbout: 'Il y a environ {t}',
+        plainFromTo: 'Il y a {a} à {b}',
+        plainAgree_STRONG_CONSENSUS: 'Les spécialistes sont largement d’accord.',
+        plainAgree_MODERATE_CONSENSUS: 'Les spécialistes sont d’accord sur l’essentiel.',
+        plainAgree_ACTIVE_DEBATE: 'Les spécialistes ne sont pas d’accord.',
+        plainAgree_SPECULATIVE_HYPOTHESIS: 'C’est une idée fragile.',
+        plainAgree_UNASSESSED: 'Pas encore évalué.',
+        plainTopicTaxonomy: 'Son nom et son classement',
+        plainTopicBehavior: 'Son mode de vie',
+        plainTopicPigmentation: 'Peau, yeux et cheveux',
+        plainOpenTitle: 'Ce qu’on ne sait pas encore.',
+        plainClose: 'Fermer',
+        evidenceTitle: 'Les preuves scientifiques',
+        plainAssumed: '(supposée)',
+        colon: ' : ',
+        evidenceMore: 'En savoir plus : l’avis des spécialistes et les preuves scientifiques',
+        evidenceDebate: 'Niveau de débat',
+        evidenceType: 'Type de preuve',
+        evidenceSources: 'Articles publiés',
         certaintyEvidShort_DIRECT_DATA: 'donnée directe',
         certaintyEvidShort_INDIRECT_DATA: 'fossiles / archéologie',
         certaintyEvidShort_EVOLUTIONARY_INFERENCE: 'inférence évolutive',

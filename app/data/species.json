@@ -16,8 +16,8 @@
       "@id": "sahelanthropus",
       "taxon:scientificName": "Sahelanthropus tchadensis",
       "name": {
-        "fr": "Toumaï — le plus ancien préhumain",
-        "en": "Toumaï — earliest known prehuman"
+        "fr": "Toumaï — peut-être le plus ancien préhumain",
+        "en": "Toumaï — possibly the earliest known prehuman"
       },
       "hominin:periodStart": -7200000,
       "hominin:periodEnd": -6800000,
@@ -134,7 +134,15 @@
           "identifier": "10.1016/j.jhevol.2024.103557",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Toumaï est connu par un crâne et quelques os trouvés au Tchad. Il vivait il y a environ 7 millions d’années. C’est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Toumaï is known from a skull and a few bones found in Chad. It lived about 7 million years ago. It may be the oldest known member of our family."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -266,7 +274,15 @@
           "identifier": "10.1098/rstb.2015.0247",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ardi est connue par un squelette trouvé en Éthiopie. Elle vivait en forêt et mesurait environ 1,20 m. Elle marchait sans doute debout au sol, mais son gros orteil écarté lui servait encore à grimper aux arbres.",
+        "en": "Ardi is known from a skeleton found in Ethiopia. She lived in woodland and stood about 1.2 m tall. She probably walked upright on the ground, but her splayed big toe still helped her climb trees."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-elle vraiment souvent debout ? Appartenait-elle à notre lignée ? Tous les chercheurs ne sont pas d’accord. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did she really walk upright often? Did she belong to our lineage? Not all researchers agree. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -441,7 +457,15 @@
           "identifier": "10.1086/381006",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "C’est l’espèce de la célèbre Lucy, qui a vécu en Afrique de l’Est. Elle marchait debout, mais savait encore bien grimper. Son cerveau était environ trois fois plus petit que le nôtre. C’est peut-être l’un de nos ancêtres.",
+        "en": "This is the species of the famous Lucy, who lived in East Africa. It walked upright but could still climb well. Its brain was about three times smaller than ours. It may be one of our ancestors."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -558,7 +582,15 @@
           "identifier": "10.1038/nature14268",
           "hominin:supports": "taxonomy"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "« Little Foot » est un squelette complet à plus de 90 %, trouvé dans une grotte d’Afrique du Sud. Ses bras étaient plus courts que ses jambes, et son cerveau était petit. C’est un australopithèque, un groupe de lointains parents qui a vécu en Afrique.",
+        "en": "“Little Foot” is a skeleton more than 90% complete, found in a cave in South Africa. Its arms were shorter than its legs, and its brain was small. It is an australopith, a group of distant relatives that lived in Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "Son espèce et son âge sont tous deux discutés. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Its species and its age are both disputed. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -665,7 +697,15 @@
           "identifier": "10.1038/s41586-025-09390-4",
           "hominin:supports": "taxonomy"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "De cette espèce, on ne connaît que des dents, trouvées en Éthiopie. Elles ne ressemblent à celles d’aucune espèce déjà nommée. On ne peut donc pas dire quelle taille elle avait, ni à quoi elle ressemblait.",
+        "en": "All we know of this species is teeth, found in Ethiopia. They do not match those of any named species. So we cannot say how tall it was, or what it looked like."
+      },
+      "hominin:plainOpen": {
+        "fr": "Elle attend encore un nom et une place dans notre famille. L’image montrée ici est donc supposée.",
+        "en": "It still awaits a name and a place in our family. The picture shown here is therefore assumed."
+      }
     },
     {
       "@type": "Species",
@@ -831,7 +871,15 @@
           "identifier": "10.1038/nature14224",
           "hominin:supports": "chronology"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo habilis, « l’homme habile », est l’un des premiers membres du genre Homo, le nôtre. Il a vécu en Afrique. Il avait un cerveau un peu plus gros que celui des australopithèques et de longs bras. On l’associe à des outils de pierre simples.",
+        "en": "Homo habilis, the “handy man”, is one of the first members of the genus Homo, our own. It lived in Africa. It had a slightly larger brain than the australopiths, and long arms. It is associated with simple stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Some think that this name actually covers several species. No remains show its skin or fur: their colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -966,7 +1014,15 @@
           "identifier": "10.1016/j.jhevol.2015.02.009",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains vivaient dans l’actuelle Géorgie il y a environ 1,8 million d’années. Ils comptent parmi les plus anciens connus hors d’Afrique. Ils mesuraient environ 1,50 m, avaient un petit cerveau et des outils de pierre simples.",
+        "en": "These humans lived in what is now Georgia about 1.8 million years ago. They are among the oldest known outside Africa. They stood about 1.5 m tall, had a small brain and used simple stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? On en discute. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Are they a separate species or a group of Homo erectus? This is debated. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -1217,7 +1273,15 @@
           "identifier": "10.1038/s41586-026-11155-6",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo erectus avait un corps proche du nôtre, fait pour marcher longtemps, mais un cerveau plus petit et un front fuyant. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années, bien plus longtemps que notre espèce jusqu’ici.",
+        "en": "Homo erectus had a body close to ours, built for walking long distances, but a smaller brain and a sloping forehead. It lived in Africa and Asia for more than one and a half million years, far longer than our species so far."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ce nom regroupe peut-être plusieurs espèces. Sa peau est devenue foncée, sans doute il y a environ 1,2 million d’années : c’est une estimation tirée des gènes d’humains actuels.",
+        "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
+      }
     },
     {
       "@type": "Species",
@@ -1359,7 +1423,15 @@
           "identifier": "10.1016/j.jhevol.2012.06.008",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains ont vécu en Espagne, dans la région d’Atapuerca, il y a environ un million d’années. Leur visage ressemblait au nôtre par certains traits. Des marques sur leurs os montrent que certains ont été mangés par d’autres humains.",
+        "en": "These humans lived in Spain, in the Atapuerca area, about one million years ago. Some features of their face looked like ours. Marks on their bones show that some were eaten by other humans."
+      },
+      "hominin:plainOpen": {
+        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -1543,7 +1615,15 @@
           "identifier": "10.1126/sciadv.ady2270",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "En Chine, plusieurs crânes anciens ne ressemblent ni à Homo erectus, ni à nous. Certains chercheurs les réunissent sous le nom d’Homo longi, d’autres proposent Homo juluensis. Certains de ces fossiles semblent être des Dénisoviens, de proches cousins de Néandertal.",
+        "en": "In China, several ancient skulls look neither like Homo erectus nor like us. Some researchers group them under the name Homo longi, others propose Homo juluensis. Some of these fossils seem to be Denisovans, close cousins of the Neanderthals."
+      },
+      "hominin:plainOpen": {
+        "fr": "Combien d’espèces, et sous quel nom ? Rien n’est tranché, faute d’ADN suffisant. Leur couleur de peau est supposée.",
+        "en": "How many species, and under what name? Nothing is settled, for lack of enough DNA. Their skin colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -1743,7 +1823,15 @@
           "identifier": "10.1093/molbev/mss207",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "On donne ce nom à des humains grands et robustes, qui ont vécu en Afrique et en Europe. Leur cerveau approchait la taille du nôtre et ils taillaient de beaux bifaces, des outils de pierre à deux faces. Ils sont peut-être les ancêtres des Néandertaliens, voire les nôtres.",
+        "en": "This name is given to tall, sturdy humans who lived in Africa and Europe. Their brain was close to ours in size, and they made fine handaxes, stone tools shaped on both sides. They may be the ancestors of the Neanderthals, and possibly ours."
+      },
+      "hominin:plainOpen": {
+        "fr": "Beaucoup de chercheurs se demandent si c’est vraiment une seule espèce. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Many researchers wonder whether this is really a single species. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -2007,7 +2095,15 @@
           "identifier": "10.1038/s41598-026-69193-z",
           "hominin:supports": "behavior"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Néandertaliens ont vécu en Europe et en Asie de l’Ouest. Leur ADN montre qu’ils étaient nos plus proches cousins et qu’ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes en portent encore une petite part aujourd’hui, surtout hors d’Afrique.",
+        "en": "Neanderthals lived in Europe and western Asia. Their DNA shows that they were our closest cousins and that they had children with our ancestors. Many people still carry a small part of it today, mostly outside Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
+        "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      }
     },
     {
       "@type": "Species",
@@ -2235,7 +2331,15 @@
           "identifier": "10.1038/s41586-026-11341-6",
           "hominin:supports": "debate"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les Dénisoviens sont de proches cousins des Néandertaliens. On les a découverts grâce à l’ADN d’un os de doigt trouvé en Sibérie. En 2025, un crâne chinois surnommé « Dragon Man » leur a été rattaché. Des habitants d’Asie et d’Océanie portent encore une part de leur ADN.",
+        "en": "The Denisovans are close cousins of the Neanderthals. They were discovered through the DNA of a finger bone found in Siberia. In 2025, a Chinese skull nicknamed “Dragon Man” was linked to them. Some people in Asia and Oceania still carry a share of their DNA."
+      },
+      "hominin:plainOpen": {
+        "fr": "On connaît mal leur mode de vie, et l’on ignore si d’autres crânes chinois leur appartiennent. Leur peau foncée est déduite de l’ADN de très peu d’individus.",
+        "en": "Little is known about how they lived, and whether other Chinese skulls belong to them. Their dark skin is deduced from the DNA of very few individuals."
+      }
     },
     {
       "@type": "Species",
@@ -2382,7 +2486,15 @@
           "identifier": "10.1016/j.cell.2026.05.044",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Homo naledi a été découvert au fond d’une grotte d’Afrique du Sud. Il mesurait environ 1,45 m et son cerveau était petit, mais ses mains étaient habiles. Il vivait il y a environ 300 000 ans, alors que notre espèce existait déjà ailleurs en Afrique.",
+        "en": "Homo naledi was discovered deep inside a cave in South Africa. It stood about 1.45 m tall and had a small brain, but skilful hands. It lived about 300,000 years ago, when our species already existed elsewhere in Africa."
+      },
+      "hominin:plainOpen": {
+        "fr": "Enterrait-il ses morts ? Se servait-il du feu ? Une équipe l’affirme, d’autres jugent les preuves insuffisantes. Sa couleur de peau est supposée : on n’a pas son ADN.",
+        "en": "Did it bury its dead? Did it use fire? One team says so, others find the evidence insufficient. Its skin colour is assumed: we do not have its DNA."
+      }
     },
     {
       "@type": "Species",
@@ -2417,14 +2529,14 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (allèles fixés)",
-        "en": "Very dark/black (fixed alleles)"
+        "fr": "Très sombre / noire (déduit)",
+        "en": "Very dark/black (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
-        "fr": "Bruns foncés (fixés)",
-        "en": "Dark brown (fixed)"
+        "fr": "Bruns foncés (déduit)",
+        "en": "Dark brown (inferred)"
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
@@ -2432,10 +2544,10 @@
         "en": "Black coiled"
       },
       "hominin:hairColor": "#080400",
-      "hominin:pigmentationCertainty": "dna-direct",
+      "hominin:pigmentationCertainty": "inference",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN africain ancien (Nature 2025)",
-        "en": "✅ Ancient African DNA (Nature 2025)"
+        "fr": "⚠️ Inférence évolutive",
+        "en": "⚠️ Evolutionary inference"
       },
       "hominin:tools": [
         {
@@ -2533,8 +2645,8 @@
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
-      "hominin:pigmentationEvidenceType": "DIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
           "name": "Hublin et al. (2017) 10.1038/nature22336",
@@ -2551,7 +2663,15 @@
           "identifier": "10.1006/jhev.2000.0403",
           "hominin:supports": "pigmentation"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Ils avaient sans doute la peau très foncée.",
+        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. They probably had very dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
+        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -2719,7 +2839,15 @@
           "identifier": "10.1126/sciadv.aao5961",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, dans l’actuel Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in what is now Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They do not seem to be the ancestors of people today: other departures from Africa followed. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -2952,7 +3080,15 @@
           "identifier": "10.3389/fevo.2023.1191274",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Notre espèce vivait dans toute l’Afrique, puis s’est répandue sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
+        "en": "Our species lived across Africa, then spread to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
+        "en": "Older remains and tools in Asia and Australia suggest earlier departures. Their age is disputed. Skin colour is assumed."
+      }
     },
     {
       "@type": "Species",
@@ -3109,7 +3245,15 @@
           "identifier": "10.1016/j.jhevol.2013.08.006",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces humains de l’île de Flores, en Indonésie, mesuraient environ un mètre. On les surnomme les « Hobbits ». Leur cerveau était à peu près trois fois plus petit que le nôtre. On leur attribue pourtant des outils de pierre.",
+        "en": "These humans from the island of Flores, in Indonesia, stood about one metre tall. They are nicknamed the “Hobbits”. Their brain was roughly three times smaller than ours. Yet stone tools are attributed to them."
+      },
+      "hominin:plainOpen": {
+        "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+      }
     },
     {
       "@type": "Species",
@@ -3144,8 +3288,8 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Sombre (347/348 individus sur toute la période)",
-        "en": "Dark (347/348 individuals across the period)"
+        "fr": "Sombre chez presque tous les individus étudiés (12 génomes du Paléolithique)",
+        "en": "Dark in almost all individuals studied (12 Palaeolithic genomes)"
       },
       "hominin:skinColor": "#4a2800",
       "hominin:skinVariant": null,
@@ -3163,8 +3307,8 @@
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — 348 génomes (PNAS 2025)",
-        "en": "✅ Direct DNA — 348 genomes (PNAS 2025)"
+        "fr": "✅ ADN direct — 12 génomes du Paléolithique (PNAS 2025)",
+        "en": "✅ Direct DNA — 12 Palaeolithic genomes (PNAS 2025)"
       },
       "hominin:tools": [
         {
@@ -3193,8 +3337,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Découplage yeux/peau : les yeux clairs précèdent la peau claire de plusieurs millénaires. Mécanisme sélectif non élucidé (sélection sexuelle ? dérive ? pléiotropie ?).",
-        "en": "Eye/skin decoupling: light eyes precede light skin by several millennia. Selective mechanism still unexplained (sexual selection? drift? pleiotropy?)."
+        "fr": "Découplage yeux/peau : les yeux clairs précèdent la peau claire de plusieurs millénaires. Mécanisme sélectif non élucidé (sélection sexuelle ? dérive ? pléiotropie ?). Les couleurs sont prédites à partir de variants génétiques connus chez des populations actuelles ; Ju et Mathieson (2021) trouvent peu de variants de peau claire chez les individus les plus anciens, mais jugent que cela ne permet pas d'affirmer leur couleur de peau avec certitude.",
+        "en": "Eye/skin decoupling: light eyes precede light skin by several millennia. Selective mechanism still unexplained (sexual selection? drift? pleiotropy?). Colours are predicted from genetic variants known in present-day populations; Ju and Mathieson (2021) find few light-skin variants in the oldest individuals, but consider that this does not allow confident statements about their skin colour."
       },
       "hominin:regions": [
         {
@@ -3359,7 +3503,7 @@
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
       "hominin:pigmentationEvidenceType": "DIRECT_DATA",
       "hominin:references": [
         {
@@ -3368,11 +3512,24 @@
           "hominin:supports": "pigmentation"
         },
         {
+          "name": "Ju & Mathieson (2021) 10.1073/pnas.2009227118",
+          "identifier": "10.1073/pnas.2009227118",
+          "hominin:supports": "pigmentation"
+        },
+        {
           "name": "DeSilva et al. (2023) 10.3389/fevo.2023.1191274",
           "identifier": "10.3389/fevo.2023.1191274",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Ces femmes et ces hommes de notre espèce vivaient de chasse et de cueillette en Europe et en Asie, pendant une période glaciaire. Ils ont peint des grottes, sculpté des statuettes et porté des parures. D’après l’ADN étudié, presque tous avaient la peau foncée.",
+        "en": "These women and men of our species lived by hunting and gathering in Europe and Asia, during an ice age. They painted caves, carved figurines and wore ornaments. According to the DNA studied, almost all of them had dark skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés, et prédire une couleur de peau à partir d’un ADN aussi ancien reste incertain.",
+        "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied, and predicting skin colour from such old DNA remains uncertain."
+      }
     },
     {
       "@type": "Species",
@@ -3549,7 +3706,15 @@
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Après la dernière période glaciaire, les Européens vivaient encore de chasse, de pêche et de cueillette. Leur aspect variait. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs ; en Scandinavie, d’autres avaient la peau claire.",
+        "en": "After the last ice age, Europeans still lived by hunting, fishing and gathering. Their looks varied. A man found in Spain probably had dark skin and light eyes; in Scandinavia, others had light skin."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi les yeux clairs se sont répandus avant la peau claire dans l’ouest de l’Europe.",
+        "en": "Why light eyes spread before light skin in western Europe is not known."
+      }
     },
     {
       "@type": "Species",
@@ -3743,7 +3908,15 @@
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Des humains commencent à cultiver des plantes et à élever des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. L’homme des glaces, Ötzi, en est proche. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "People begin to grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey. The Iceman, Ötzi, is close to them. His skin was probably darker than that of Europeans today."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
+        "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+      }
     },
     {
       "@type": "Species",
@@ -3941,7 +4114,15 @@
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
         }
-      ]
+      ],
+      "hominin:plainText": {
+        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
+        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
+      },
+      "hominin:plainOpen": {
+        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
+        "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
+      }
     }
   ]
 }
