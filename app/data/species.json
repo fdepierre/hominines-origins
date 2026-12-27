@@ -984,16 +984,28 @@
       "hominin:migrations": [
         {
           "from": [
-            2.0,
-            38.0
+            2,
+            38
           ],
           "to": [
             41.33,
             44.35
           ],
+          "bend": -0.15,
           "label": {
-            "fr": "Sortie d'Afrique vers le Caucase ~1,8 Ma",
-            "en": "Out of Africa to Caucasus ~1.8 Ma"
+            "fr": "De l’Afrique au Caucase",
+            "en": "Africa to the Caucasus"
+          },
+          "hominin:dateFrom": -1850000,
+          "hominin:dateTo": -1780000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Ferring et al. (2011) 10.1073/pnas.1106638108"
+          ],
+          "note": {
+            "fr": "Dmanisi a été occupé entre 1,85 et 1,78 million d’années. Les ancêtres auraient quitté l’Afrique plus tôt ; la route n’est pas connue.",
+            "en": "Dmanisi was occupied from 1.85 to 1.78 million years ago. The ancestors are thought to have left Africa earlier; the route is not known."
           }
         }
       ],
@@ -1205,44 +1217,29 @@
       "hominin:migrations": [
         {
           "from": [
-            5,
-            36
-          ],
-          "to": [
-            41.33,
-            44.1
-          ],
-          "label": {
-            "fr": "Sortie d'Afrique ~1,8 Ma",
-            "en": "Out of Africa ~1.8 Ma"
-          }
-        },
-        {
-          "from": [
-            41.33,
-            44.1
+            16,
+            101
           ],
           "to": [
             -7.46,
             110.83
           ],
+          "bend": 0.15,
           "label": {
-            "fr": "Dispersion asiatique ~1,5 Ma",
-            "en": "Asian dispersal ~1.5 Ma"
-          }
-        },
-        {
-          "from": [
-            41.33,
-            44.1
+            "fr": "De l’Asie du Sud-Est continentale à Java",
+            "en": "Mainland Southeast Asia to Java"
+          },
+          "hominin:dateFrom": -1800000,
+          "hominin:dateTo": -1300000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Husson et al. (2022) 10.1038/s41598-022-23206-9",
+            "Matsu’ura et al. (2020) 10.1126/science.aau8556"
           ],
-          "to": [
-            39.7,
-            115.9
-          ],
-          "label": {
-            "fr": "Dispersion Chine ~0,78 Ma",
-            "en": "China dispersal ~0.78 Ma"
+          "note": {
+            "fr": "Une équipe place l’arrivée à Java il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Le point de départ sur le continent n’est pas connu.",
+            "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
           }
         }
       ],
@@ -1793,16 +1790,28 @@
       "hominin:migrations": [
         {
           "from": [
-            8,
-            20
+            5,
+            36
           ],
           "to": [
             46,
             12
           ],
+          "bend": 0.25,
           "label": {
-            "fr": "Dispersion vers l'Europe ~600 ka",
-            "en": "Dispersal into Europe ~600 ka"
+            "fr": "De l’Afrique à l’Europe",
+            "en": "Africa to Europe"
+          },
+          "hominin:dateFrom": -700000,
+          "hominin:dateTo": -600000,
+          "hominin:debateLevel": "SPECULATIVE_HYPOTHESIS",
+          "hominin:evidenceType": "EVOLUTIONARY_INFERENCE",
+          "hominin:sources": [
+            "Timmermann et al. (2022) 10.1038/s41586-022-04600-9"
+          ],
+          "note": {
+            "fr": "Ce déplacement vient d’un modèle des climats et des habitats passés, pas de fossiles qui jalonneraient une route.",
+            "en": "This movement comes from a model of past climates and habitats, not from fossils that trace a route."
           }
         }
       ],
@@ -2026,35 +2035,46 @@
             "fr": "Extension orientale — ~70 ka",
             "en": "Eastern extension — ~70 ka"
           }
+        },
+        {
+          "name": {
+            "fr": "Grotte de Chagyrskaya (Altaï)",
+            "en": "Chagyrskaya Cave (Altai)"
+          },
+          "lat": 51.44,
+          "lng": 83.15,
+          "note": {
+            "fr": "74 restes néandertaliens — 59 à 49 ka",
+            "en": "74 Neanderthal remains — 59 to 49 ka"
+          }
         }
       ],
       "hominin:migrations": [
         {
           "from": [
-            47,
-            10
-          ],
-          "to": [
-            35,
+            48,
             38
           ],
-          "label": {
-            "fr": "Expansion vers Proche-Orient",
-            "en": "Expansion into the Near East"
-          }
-        },
-        {
-          "from": [
-            47,
-            10
-          ],
           "to": [
-            45,
-            65
+            51.44,
+            83.15
           ],
+          "bend": -0.14,
           "label": {
-            "fr": "Extension orientale ~70 ka",
-            "en": "Eastern extension ~70 ka"
+            "fr": "De l’Europe de l’Est à l’Altaï",
+            "en": "Eastern Europe to the Altai"
+          },
+          "hominin:dateFrom": -59000,
+          "hominin:dateTo": -49000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Kolobova et al. (2020) 10.1073/pnas.1918047117",
+            "Mafessoni et al. (2020) 10.1073/pnas.2004944117"
+          ],
+          "note": {
+            "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Un génome de la grotte est aussi plus proche de ceux des Néandertaliens de l’Ouest que d’un génome plus ancien de l’Altaï. Les dates sont celles de l’occupation de la grotte ; l’étude génétique place le déplacement plus tôt, il y a environ 120 000 à 80 000 ans.",
+            "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
           }
         }
       ],
@@ -2254,36 +2274,7 @@
           }
         }
       ],
-      "hominin:migrations": [
-        {
-          "from": [
-            51.4,
-            84.67
-          ],
-          "to": [
-            35.2,
-            102.5
-          ],
-          "label": {
-            "fr": "Présence tibétaine (altitude)",
-            "en": "Tibetan presence (altitude)"
-          }
-        },
-        {
-          "from": [
-            51.4,
-            84.67
-          ],
-          "to": [
-            45.8,
-            126.53
-          ],
-          "label": {
-            "fr": "Dragon Man ~146 ka",
-            "en": "Dragon Man ~146 ka"
-          }
-        }
-      ],
+      "hominin:migrations": [],
       "hominin:taxonomyDebateLevel": "MODERATE_CONSENSUS",
       "hominin:taxonomyEvidenceType": "DIRECT_DATA",
       "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
@@ -2745,8 +2736,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. La grande dispersion vient d'une vague ultérieure (~60–70 ka).",
-        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main dispersal came with a later wave (~60–70 ka)."
+        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. La grande dispersion vient d'une vague ultérieure (~70 à 50 ka, date débattue).",
+        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main dispersal came with a later wave (~70 to 50 ka, date debated)."
       },
       "hominin:regions": [
         {
@@ -2804,16 +2795,29 @@
       "hominin:migrations": [
         {
           "from": [
-            5,
-            20
+            16,
+            34
           ],
           "to": [
-            32,
-            35.5
+            32.67,
+            35.07
           ],
+          "bend": -0.14,
           "label": {
-            "fr": "Sortie d'Afrique ~130 ka",
-            "en": "Out of Africa ~130 ka"
+            "fr": "De l’Afrique du Nord-Est au Levant",
+            "en": "Northeast Africa to the Levant"
+          },
+          "hominin:dateFrom": -130000,
+          "hominin:dateTo": -75000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Groucutt et al. (2021) 10.1038/s41586-021-03863-y",
+            "Grün et al. (2005) 10.1016/j.jhevol.2005.04.006"
+          ],
+          "note": {
+            "fr": "Plusieurs arrivées en Asie du Sud-Ouest sont possibles pendant cette période. Le tracé est schématique.",
+            "en": "Several dispersals into Southwest Asia are possible in this period. The route is schematic."
           }
         }
       ],
@@ -2997,7 +3001,63 @@
           }
         }
       ],
-      "hominin:migrations": [],
+      "hominin:migrations": [
+        {
+          "from": [
+            12,
+            38
+          ],
+          "to": [
+            32,
+            53
+          ],
+          "bend": 0.16,
+          "label": {
+            "fr": "Grande sortie d’Afrique",
+            "en": "Main dispersal out of Africa"
+          },
+          "hominin:dateFrom": -70000,
+          "hominin:dateTo": -50000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Vallini et al. (2024) 10.1038/s41467-024-46161-7",
+            "Hallett et al. (2025) 10.1038/s41586-025-09154-0"
+          ],
+          "note": {
+            "fr": "La date est débattue : il y a environ 70 000 à 60 000 ans pour certaines études, environ 50 000 pour d’autres. Le plateau perse est un lieu de séjour proposé.",
+            "en": "The date is debated: about 70,000 to 60,000 years ago for some studies, about 50,000 for others. The Persian plateau is one proposed place of stay."
+          }
+        },
+        {
+          "from": [
+            5,
+            102
+          ],
+          "to": [
+            -12.55,
+            132.97
+          ],
+          "bend": 0.14,
+          "label": {
+            "fr": "De l’Asie du Sud-Est à l’Australie",
+            "en": "Southeast Asia to Australia"
+          },
+          "hominin:dateFrom": -65000,
+          "hominin:dateTo": -47000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Gandini et al. (2025) 10.1126/sciadv.ady9493",
+            "Clarkson et al. (2017) 10.1038/nature22968",
+            "O’Connell et al. (2018) 10.1073/pnas.1808385115"
+          ],
+          "note": {
+            "fr": "La date est débattue : il y a environ 65 000 ans à Madjedbebe, environ 60 000 ans d’après l’ADN, et moins de 50 000 ans pour les critiques. L’ADN suggère au moins deux routes ; une seule est dessinée.",
+            "en": "The date is debated: about 65,000 years ago at Madjedbebe, about 60,000 from DNA, and less than 50,000 for critics. DNA suggests at least two routes; only one is drawn."
+          }
+        }
+      ],
       "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
       "hominin:taxonomyEvidenceType": "DIRECT_DATA",
       "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
@@ -3458,44 +3518,82 @@
       "hominin:migrations": [
         {
           "from": [
-            5,
-            36
+            32,
+            53
           ],
           "to": [
             57.3,
             69
           ],
+          "bend": 0.15,
           "label": {
-            "fr": "Grande sortie d'Afrique ~60–70 ka",
-            "en": "Main Out of Africa ~60–70 ka"
+            "fr": "De l’Asie du Sud-Ouest à la Sibérie",
+            "en": "Southwest Asia to Siberia"
+          },
+          "hominin:dateFrom": -45000,
+          "hominin:dateTo": -45000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Vallini et al. (2022) 10.1093/gbe/evac045",
+            "Fu et al. (2014) 10.1038/nature13810"
+          ],
+          "note": {
+            "fr": "L’homme d’Ust’-Ishim a vécu il y a environ 45 000 ans : le déplacement a donc eu lieu à ce moment-là ou avant.",
+            "en": "The man of Ust’-Ishim lived about 45,000 years ago, so the movement took place at that time or before."
           }
         },
         {
           "from": [
-            57.3,
-            69
+            32,
+            53
           ],
           "to": [
-            -33.73,
-            143.05
+            47,
+            14
           ],
+          "bend": -0.12,
           "label": {
-            "fr": "Peuplement Australie ~50 ka",
-            "en": "Peopling of Australia ~50 ka"
+            "fr": "De l’Asie du Sud-Ouest à l’Europe",
+            "en": "Southwest Asia to Europe"
+          },
+          "hominin:dateFrom": -45000,
+          "hominin:dateTo": -38000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Vallini et al. (2022) 10.1093/gbe/evac045"
+          ],
+          "note": {
+            "fr": "Au moins deux vagues successives sont proposées d’après l’ADN et les outils de pierre. Le lieu de départ n’est pas situé avec précision.",
+            "en": "At least two successive waves are proposed from DNA and stone tools. The place of departure is not located precisely."
           }
         },
         {
           "from": [
-            57.3,
-            69
+            60,
+            105
           ],
           "to": [
             55,
             -120
           ],
+          "bend": -0.09,
           "label": {
-            "fr": "Béringie → Amériques ~16–20 ka",
-            "en": "Beringia → Americas ~16–20 ka"
+            "fr": "De la Sibérie aux Amériques",
+            "en": "Siberia to the Americas"
+          },
+          "hominin:dateFrom": -23000,
+          "hominin:dateTo": -13000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Raghavan et al. (2015) 10.1126/science.aab3884",
+            "Springer et al. (2026) 10.1126/sciadv.aeh0707"
+          ],
+          "note": {
+            "fr": "L’ADN indique une entrée il y a 23 000 ans au plus tôt, après un séjour en Béringie. Des empreintes de pas à White Sands (Nouveau-Mexique), datées de 23 500 à 21 700 ans, s’accordent mal avec une entrée tardive.",
+            "en": "DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry."
           }
         }
       ],
@@ -3874,15 +3972,28 @@
         {
           "from": [
             39,
-            33
+            30
           ],
           "to": [
             48,
-            18
+            16
           ],
+          "bend": 0.15,
           "label": {
-            "fr": "Expansion agriculteurs anatoliens ~7 000 ans",
-            "en": "Anatolian farmer expansion ~7,000 years"
+            "fr": "De l’Égée et de l’Anatolie à l’Europe centrale",
+            "en": "Aegean and Anatolia to central Europe"
+          },
+          "hominin:dateFrom": -9000,
+          "hominin:dateTo": -7000,
+          "hominin:debateLevel": "STRONG_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Hofmanová et al. (2016) 10.1073/pnas.1523951113",
+            "Haak et al. (2015) 10.1038/nature14317"
+          ],
+          "note": {
+            "fr": "L’ADN des premiers agriculteurs d’Europe les relie à l’Égée et à l’Anatolie. Le tracé est schématique.",
+            "en": "The DNA of the first farmers of Europe links them to the Aegean and Anatolia. The route is schematic."
           }
         }
       ],
@@ -4083,12 +4194,25 @@
             40
           ],
           "to": [
-            52,
-            18
+            51,
+            12
           ],
+          "bend": 0.14,
           "label": {
-            "fr": "Migration Yamna → Europe ~5 000 ans",
-            "en": "Yamnaya → Europe migration ~5,000 years"
+            "fr": "De la steppe pontique à l’Europe centrale",
+            "en": "Pontic steppe to central Europe"
+          },
+          "hominin:dateFrom": -4500,
+          "hominin:dateTo": -4500,
+          "hominin:debateLevel": "STRONG_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Haak et al. (2015) 10.1038/nature14317",
+            "Allentoft et al. (2015) 10.1038/nature14507"
+          ],
+          "note": {
+            "fr": "L’ADN montre une arrivée importante depuis la steppe. Le lien avec la diffusion des langues est une autre question.",
+            "en": "DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question."
           }
         }
       ],

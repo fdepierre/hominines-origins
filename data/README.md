@@ -53,7 +53,7 @@ There is deliberately **no generator** from Markdown to JSON. A converter that
 had to preserve epistemic status without ever strengthening or flattening it
 does not exist here, and writing one is a separate design problem.
 `scripts/check_md_json.py` only verifies that catalogue `id` values, DOI sets,
-debate/evidence tokens, dates, periods and measurements already match.
+debate/evidence tokens, dates, periods, measurements and movements already match.
 
 ---
 

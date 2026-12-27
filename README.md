@@ -33,10 +33,10 @@ The goal is to keep the data traceable, correctable, and reusable. Every factual
 
 Hominines Origins is an interactive web application that visualises the full story of human evolution — from the oldest hominins in the catalogue (Miocene, ~7 Ma) to *Homo sapiens* about 2,000 years ago.
 
-- **Where** each hominine species appeared and lived (fossil sites, geographic ranges)
+- **Where** each hominine species was found (points), with a halo for probable presence nearby
 - **When** — a logarithmic timeline spanning 7.5 million years, the only scale that makes both timescales visible at once
 - **How they looked** — skin, eye and hair colour, from ancient DNA where it exists; for most species it is inferred, and the app says so
-- **How they moved** — directional migration arrows, animated in real time
+- **How they moved** — dated arrows, drawn only when a peer-reviewed article supports the departure, the arrival and the date; dashed when the movement is debated
 - **What they invented** — fire, tools, symbolic art, intentional burial, agriculture
 
 **Plain words first, science next.** Each species and milestone opens on a short text for beginners. The scientific description, the level of debate, the type of evidence and the articles come after it: further down the species panel, or behind a small arrow on a milestone card.
@@ -210,7 +210,7 @@ Four data-integrity gates run in CI before the browser suites:
 
 ```bash
 python scripts/sync_embedded.py --check   # JSON ↔ embedded mirrors agree
-python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements
+python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements, movements
 python scripts/sync_docs.py --check       # editorial Markdown copies in app/docs/
 python scripts/check_dois.py              # every cited DOI resolves and matches its text
 ```

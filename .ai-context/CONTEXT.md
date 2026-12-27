@@ -40,7 +40,7 @@ hominines-origins/
 │   ├── sync_embedded.py        ← JSON → embedded mirrors in app/index.html (one-way); --check for CI
 │   ├── sync_docs.py            ← editorial Markdown → app/docs/ (published copies); --check for CI
 │   ├── check_dois.py           ← Resolves every cited DOI against Crossref; --quiet for CI
-│   └── check_md_json.py        ← Catalogue ids, DOI sets, tokens, dates, measurements Markdown↔JSON
+│   └── check_md_json.py        ← Catalogue ids, DOI sets, tokens, dates, measurements, movements Markdown↔JSON
 ├── tests/
 │   ├── run-all.js              ← Run all tests: node tests/run-all.js
 │   ├── run-smoke.js            ← Faster check, without the reference images
@@ -121,11 +121,17 @@ The timeline uses a **logarithmic scale** (log10 of absolute year value). This i
 
 Functions: `linearToTime(t)` and `timeToLinear(time)` — do not change these without updating all tests.
 
+### Map signs: point, halo, arrow
+
+One rule for every species. **Point**: found here. **Halo** around each point: probable presence nearby, a drawing convention and not a measured range (`hominin:regions` is not drawn). **Arrow**: a movement whose departure, arrival and date are supported by a peer-reviewed article with a DOI; solid for a consensus, dashed for `ACTIVE_DEBATE` or `SPECULATIVE_HYPOTHESIS`. An arrow appears when the needle reaches its `hominin:dateFrom` and stays, with its date, until the species leaves the map. When a species is picked on the timeline, all its arrows show, whatever the date. Arrows are schematic curves (`movementPath()`), not routes. Never add an arrow only because two fossils lie in two places. Figures appear and walk during Play and when the needle is moved by hand (`moveNeedleTo()`, to use for any user action instead of `setTime()`); a species without a documented movement appears but does not walk.
+
+Movements live in the table “Movements shown on the map” of `data/Hominins-Morphology-Pigmentation.md` and in `hominin:migrations`; `check_md_json.py` compares them.
+
 ### Arrow direction (migration paths)
 
 `getBearing(from, to)` returns a compass bearing in degrees (0 = North, 90 = East, 180 = South, 270 = West). The CSS triangle uses `border-bottom` which points up by default, so `rotate(bearing)` correctly points the arrowhead in the direction of travel. Do NOT add or subtract 180.
 
-Longitude deltas that feed `getBearing` (and the migration polyline / walking-figure interpolation) **must** go through `normaliseLngDelta` / `unwrapLng` / `migrationEnd`. Without that wrap, a Beringia crossing (69°E → 120°W) reads as west across Europe instead of east across the Pacific. Do not replace those helpers with a raw `to.lng - from.lng`.
+Longitude deltas that feed `getBearing` (and the migration curve / walking-figure interpolation) **must** go through `normaliseLngDelta` / `unwrapLng` / `migrationEnd`. Without that wrap, a Beringia crossing (69°E → 120°W) reads as west across Europe instead of east across the Pacific. Do not replace those helpers with a raw `to.lng - from.lng`.
 
 ### Internationalisation
 
@@ -183,7 +189,7 @@ Always run before committing:
 ```bash
 python scripts/sync_embedded.py --check   # JSON ↔ embedded mirrors agree
 python scripts/sync_docs.py --check       # editorial Markdown copies in app/docs/
-python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements
+python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements, movements
 python scripts/check_dois.py              # every cited DOI resolves and matches
 node tests/run-all.js                     # four browser suites
 ```
