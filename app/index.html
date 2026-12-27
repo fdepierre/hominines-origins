@@ -1622,6 +1622,7 @@ html[data-map-ready="1"] #map {
 .evidence-topic:last-of-type { border-bottom: 1px solid var(--color-border); }
 .evidence-topic > h4 { margin: 0; font-size: 15px; }
 .evidence-topic > h5 { margin: 8px 0 0; font-size: 1em; font-weight: 600; }
+.evidence-body .evidence-level { margin: 2px 0; font-weight: 600; }
 .evidence-gloss { color: var(--color-text-muted); }
 .evidence-body .uncertainty-notes { padding: 0; color: inherit; font-size: inherit; }
 .evidence-reviewed { margin-top: 10px; color: var(--color-text-muted); }
@@ -7245,14 +7246,14 @@ function speciesEvidenceHtml(species, T) {
   const articles = function (rs, head) { return rs.length ? head(T('evidenceSources', 'Published articles')) + sourceLinksHtml(rs.map(function (r) { return r.name; })) : ''; };
   const pig = species.pigmentation, sites = species.sites || [], dna = certaintyGeneticSites(species);
   const topics = [
-    ['taxonomy', T('plainTopicTaxonomy', 'Its place in our family'), T('certaintyDomainTax', 'Taxonomy'),
-      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
-    ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
-      p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)],
     ['pigmentation', T('plainTopicPigmentation', 'Skin, eyes and hair'), T('certaintyDomainPig', 'Pigmentation'),
       '<p>' + certLabelHtml(pig.certLabel) + '</p>' +
-      list([T('certaintySkin', 'Skin') + ': ' + pig.skin.desc, T('certaintyEyes', 'Eyes') + ': ' + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + ': ' + pig.hair.desc]) +
-      (dna.length ? h5(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')]
+      list([T('certaintySkin', 'Skin') + T('colon', ': ') + pig.skin.desc, T('certaintyEyes', 'Eyes') + T('colon', ': ') + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + T('colon', ': ') + pig.hair.desc]) +
+      (dna.length ? h5(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')],
+    ['taxonomy', T('plainTopicTaxonomy', 'Which species is it?'), T('certaintyDomainTax', 'Taxonomy'),
+      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
+    ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
+      p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)]
   ];
   const known = topics.map(function (t) { return t[0]; });
   const others = refs.filter(function (r) { return known.indexOf(r['hominin:supports']) < 0; });
@@ -7266,9 +7267,10 @@ function speciesEvidenceHtml(species, T) {
     topics.map(function (t) {
       const dl = species['hominin:' + t[0] + 'DebateLevel'];
       const evid = certaintyEvidShortLabel(species['hominin:' + t[0] + 'EvidenceType'], T);
-      return '<section class="evidence-topic" data-topic="' + t[0] + '"><h4><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' + E(t[1]) + '</h4>' +
+      return '<section class="evidence-topic" data-topic="' + t[0] + '"><h4>' + E(t[1]) + '</h4>' +
+        '<p class="evidence-level"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' + E(capitalise(certaintyDebateLevelLabel(dl, T))) + '</p>' +
         '<p class="evidence-gloss">' + E(t[2] + '. ' + certaintyDomainGloss(t[0], T)) + '</p>' +
-        '<p><strong>' + E(capitalise(T('plainStatus_' + dl, ''))) + '</strong> (' + E(certaintyDebateLevelLabel(dl, T)) + ')' + (evid ? ' · ' + E(evid) : '') + '</p>' + t[3] +
+        (evid ? '<p>' + E(T('evidenceType', 'Type of evidence') + T('colon', ': ') + evid) + '</p>' : '') + t[3] +
         articles(refs.filter(function (r) { return r['hominin:supports'] === t[0]; }), h5) + '</section>';
     }).join('') +
     (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + E(species.debate) + '</div></div>' : '') +
@@ -15945,17 +15947,14 @@ const TRANSLATIONS = {
         plainAgree_ACTIVE_DEBATE: 'Specialists do not agree.',
         plainAgree_SPECULATIVE_HYPOTHESIS: 'This is a fragile idea.',
         plainAgree_UNASSESSED: 'Not assessed yet.',
-        plainStatus_STRONG_CONSENSUS: 'widely accepted',
-        plainStatus_MODERATE_CONSENSUS: 'accepted overall, details discussed',
-        plainStatus_ACTIVE_DEBATE: 'debated',
-        plainStatus_SPECULATIVE_HYPOTHESIS: 'fragile idea',
-        plainTopicTaxonomy: 'Its place in our family',
+        plainTopicTaxonomy: 'Which species is it?',
         plainTopicBehavior: 'Its way of life',
         plainTopicPigmentation: 'Skin, eyes and hair',
         plainOpenTitle: 'What is still unsettled.',
         plainClose: 'Close',
         evidenceTitle: 'The scientific evidence',
         plainAssumed: '(assumed)',
+        colon: ': ',
         evidenceMore: 'More: what specialists think, and the scientific evidence',
         evidenceDebate: 'Level of debate',
         evidenceType: 'Type of evidence',
@@ -16130,17 +16129,14 @@ const TRANSLATIONS = {
         plainAgree_ACTIVE_DEBATE: 'Les spécialistes ne sont pas d’accord.',
         plainAgree_SPECULATIVE_HYPOTHESIS: 'C’est une idée fragile.',
         plainAgree_UNASSESSED: 'Pas encore évalué.',
-        plainStatus_STRONG_CONSENSUS: 'largement admis',
-        plainStatus_MODERATE_CONSENSUS: 'admis dans l’ensemble, détails discutés',
-        plainStatus_ACTIVE_DEBATE: 'débattu',
-        plainStatus_SPECULATIVE_HYPOTHESIS: 'idée fragile',
-        plainTopicTaxonomy: 'Sa place dans notre famille',
+        plainTopicTaxonomy: 'Quelle espèce est-ce ?',
         plainTopicBehavior: 'Son mode de vie',
         plainTopicPigmentation: 'Peau, yeux et cheveux',
         plainOpenTitle: 'Ce qu’on ne sait pas encore.',
         plainClose: 'Fermer',
         evidenceTitle: 'Les preuves scientifiques',
         plainAssumed: '(supposée)',
+        colon: ' : ',
         evidenceMore: 'En savoir plus : l’avis des spécialistes et les preuves scientifiques',
         evidenceDebate: 'Niveau de débat',
         evidenceType: 'Type de preuve',
