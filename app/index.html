@@ -1616,22 +1616,13 @@ html[data-map-ready="1"] #map {
 .is-reachable .tip-close { visibility: hidden; }
 .map-event-popup--plain { pointer-events: auto; }
 .plain-section { padding: var(--space-4) var(--space-6) var(--space-2); font-size: 16px; line-height: 1.5; }
-.evidence-topic { border-top: 1px solid var(--color-border); }
+#species-evidence { padding-top: var(--space-2); font-size: 14px; line-height: 1.45; }
+.evidence-legend { margin-bottom: 10px; color: var(--color-text-muted); }
+.evidence-topic { padding: 10px 0; border-top: 1px solid var(--color-border); }
 .evidence-topic:last-of-type { border-bottom: 1px solid var(--color-border); }
-.evidence-topic summary {
-  display: grid; grid-template-columns: minmax(0, 1fr) 14px; column-gap: 8px; align-items: center;
-  padding: 8px 0; cursor: pointer; list-style: none;
-}
-.evidence-topic summary::-webkit-details-marker { display: none; }
-.evidence-topic summary::after {
-  content: ''; grid-column: 2; grid-row: 1 / span 2; justify-self: center; width: 8px; height: 8px; margin-top: -4px;
-  border: solid var(--color-primary); border-width: 0 2px 2px 0; transform: rotate(45deg);
-}
-.evidence-topic[open] summary::after { margin-top: 4px; transform: rotate(-135deg); }
-.evidence-topic summary:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
-.evidence-topic-status { font-weight: 700; }
-.evidence-topic-body { padding-bottom: 10px; }
-.evidence-topic-body h4 { font-weight: 600; }
+.evidence-topic > h4 { margin: 0; font-size: 15px; }
+.evidence-topic > h5 { margin: 8px 0 0; font-size: 1em; font-weight: 600; }
+.evidence-gloss { color: var(--color-text-muted); }
 .evidence-body .uncertainty-notes { padding: 0; color: inherit; font-size: inherit; }
 .evidence-reviewed { margin-top: 10px; color: var(--color-text-muted); }
 .side-panel-header--plain .side-panel-header-text { display: flex; flex-direction: column; }
@@ -6003,7 +5994,8 @@ function renderPanel(species) {
       </div>
 
 
-      ${plain ? speciesPlainHtml(species, T) + renderPanelGroupMembers(species) : `
+      ${plain ? speciesPlainHtml(species) + renderPanelGroupMembers(species) +
+        '<div class="plain-section evidence-body" id="species-evidence">' + speciesEvidenceHtml(species, T) + '</div>' : `
       <!-- Tools -->
       <div class="tools-section">
         <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
@@ -7104,7 +7096,7 @@ function installBandTooltipGlobalCloserIfNeeded() {
 /* ---- Plain text first, evidence on request -------------------------------
    Level 1 (plain) is for any reader; level 2 (evidence) keeps the full scientific note.
    Every card starts on level 1; what the reader unfolds stays open while that card is shown. */
-const _evidenceFor = { event: null, species: null };
+let _evidenceFor = null; // id of the milestone whose evidence is unfolded
 
 /** Date in full words: "315,000 years ago", never "315 ka". */
 function plainYears(t) {
@@ -7135,11 +7127,11 @@ function evidenceButtonHtml(attrs) {
   return '<button type="button" class="evidence-toggle" aria-label="' + name + '" title="' + name + '" ' + attrs + '></button>';
 }
 
-/** Button + folded block shared by the milestone card and the species panel (kind: event or species). */
-function evidenceBlockHtml(kind, id, inner) {
-  const open = _evidenceFor[kind] === id;
-  return evidenceButtonHtml('data-evidence-kind="' + kind + '" data-evidence-for="' + bandTipEscapeHtml(id) + '" aria-expanded="' + open + '" aria-controls="' + kind + '-evidence"') +
-    '<div class="evidence-body" id="' + kind + '-evidence"' + (open ? '' : ' hidden') + '>' + inner + '</div>';
+/** Button + folded block of the milestone card. */
+function evidenceBlockHtml(id, inner) {
+  const open = _evidenceFor === id;
+  return evidenceButtonHtml('data-evidence-for="' + bandTipEscapeHtml(id) + '" aria-expanded="' + open + '" aria-controls="event-evidence"') +
+    '<div class="evidence-body" id="event-evidence"' + (open ? '' : ' hidden') + '>' + inner + '</div>';
 }
 
 /** Same button on a card that is only hovered: it pins the card where it stands and unfolds the rest. */
@@ -7153,7 +7145,7 @@ function openEvidenceFromHover(btn) {
   const rect = (popup || document.getElementById('band-tooltip')).getBoundingClientRect();
   if (!ev) return;
   stopPlay();
-  _evidenceFor.event = ev.id;
+  _evidenceFor = ev.id;
   _eventsPeek.ownsTip = true;
   _eventsPeek.pinnedTipId = ev.id;
   if (isMobileViewport()) _bandTipPinKey = 'event:' + ev.id;
@@ -7166,7 +7158,7 @@ document.addEventListener('click', function (e) {
   if (btn && btn.dataset.openEvent) { openEvidenceFromHover(btn); return; }
   if (btn) {
     const open = btn.getAttribute('aria-expanded') !== 'true';
-    _evidenceFor[btn.dataset.evidenceKind] = open ? btn.dataset.evidenceFor : null;
+    _evidenceFor = open ? btn.dataset.evidenceFor : null;
     btn.setAttribute('aria-expanded', String(open));
     document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
     if (btn.closest('#band-tooltip')) fitPinnedTip();
@@ -7193,7 +7185,7 @@ function plainPigment(desc) {
 function closePinnedTip() {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !tip.classList.contains('is-pinned')) return;
-  _evidenceFor.event = null;
+  _evidenceFor = null;
   _eventsPeek.pinnedTipId = null;
   _eventsPeek.ownsTip = false;
   _eventsPeek.tipEvId = null;
@@ -7233,50 +7225,54 @@ function eventEvidenceHtml(ev) {
     (reviewed ? '<p class="evidence-reviewed">' + bandTipEscapeHtml(uiT('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '');
 }
 
-/** Level 1 of a species: plain summary. The rest unfolds below it. */
-function speciesPlainHtml(species, T) {
-  return '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p>' +
-    evidenceBlockHtml('species', species.id, speciesEvidenceHtml(species, T)) + '</div>';
+/** Level 1 of a species: plain summary. The scientific part follows further down the panel. */
+function speciesPlainHtml(species) {
+  return '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p></div>';
 }
 
 /**
- * Level 2 of a species: what is unsettled, then one foldable block per topic (agreement, facts, notes,
- * articles), the open debates and any article not tied to a topic. Nothing depends on hovering.
+ * Level 2 of a species: what is unsettled, the colour key, then one block per topic (agreement, facts, notes,
+ * articles), the open debates and any article not tied to a topic. All visible by scrolling.
  */
 function speciesEvidenceHtml(species, T) {
   const E = bandTipEscapeHtml;
-  const h = function (t, cls) { return '<h4' + (cls ? ' class="' + cls + '"' : '') + '>' + E(t) + '</h4>'; };
+  const h = function (t) { return '<h4>' + E(t) + '</h4>'; };
+  const h5 = function (t, cls) { return '<h5' + (cls ? ' class="' + cls + '"' : '') + '>' + E(t) + '</h5>'; };
   const p = function (t) { return t ? '<p>' + E(t) + '</p>' : ''; };
   const list = function (items) { return '<ul>' + items.map(function (t) { return '<li>' + E(t) + '</li>'; }).join('') + '</ul>'; };
   const site = function (x) { return x.name + (x.note ? ' — ' + x.note : ''); };
   const refs = species['hominin:references'] || [];
-  const articles = function (rs, title) { return rs.length ? h(title) + sourceLinksHtml(rs.map(function (r) { return r.name; })) : ''; };
+  const articles = function (rs, head) { return rs.length ? head(T('evidenceSources', 'Published articles')) + sourceLinksHtml(rs.map(function (r) { return r.name; })) : ''; };
   const pig = species.pigmentation, sites = species.sites || [], dna = certaintyGeneticSites(species);
   const topics = [
     ['taxonomy', T('plainTopicTaxonomy', 'Its place in our family'), T('certaintyDomainTax', 'Taxonomy'),
-      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
+      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
     ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
-      p(species['hominin:behaviorUncertaintyNote']) + h(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)],
+      p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)],
     ['pigmentation', T('plainTopicPigmentation', 'Skin, eyes and hair'), T('certaintyDomainPig', 'Pigmentation'),
       '<p>' + certLabelHtml(pig.certLabel) + '</p>' +
       list([T('certaintySkin', 'Skin') + ': ' + pig.skin.desc, T('certaintyEyes', 'Eyes') + ': ' + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + ': ' + pig.hair.desc]) +
-      (dna.length ? h(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')]
+      (dna.length ? h5(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')]
   ];
   const known = topics.map(function (t) { return t[0]; });
   const others = refs.filter(function (r) { return known.indexOf(r['hominin:supports']) < 0; });
   const reviewed = species['hominin:lastReviewed'];
   return '<p class="plain-agree"><strong>' + E(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + E(species.plainOpen) + '</p>' +
     h(T('evidenceTitle', 'The scientific evidence')) + '<div class="uncertainty-notes">' +
+    '<div class="evidence-legend">' + E(T('certaintyTriLegendIntro', 'Same key for every species:')) + '<div class="certainty-tri-legend-keys">' +
+    ['STRONG_CONSENSUS', 'MODERATE_CONSENSUS', 'ACTIVE_DEBATE', 'SPECULATIVE_HYPOTHESIS'].map(function (dl) {
+      return '<span class="certainty-tri-legend-key"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span>' + E(certaintyDebateLevelLabel(dl, T)) + '</span>';
+    }).join('') + '</div></div>' +
     topics.map(function (t) {
       const dl = species['hominin:' + t[0] + 'DebateLevel'];
-      const status = [certaintyDebateLevelLabel(dl, T), certaintyEvidShortLabel(species['hominin:' + t[0] + 'EvidenceType'], T)].filter(Boolean).join(' · ');
-      return '<details class="evidence-topic" data-topic="' + t[0] + '"><summary><span class="evidence-topic-name">' + E(t[1]) + '</span>' +
-        '<span class="evidence-topic-status"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' + E(T('plainStatus_' + dl, '')) + '</span></summary>' +
-        '<div class="evidence-topic-body"><p><strong>' + E(t[2]) + '.</strong> ' + E(capitalise(status)) + '</p>' + t[3] +
-        articles(refs.filter(function (r) { return r['hominin:supports'] === t[0]; }), T('evidenceSources', 'Published articles')) + '</div></details>';
+      const evid = certaintyEvidShortLabel(species['hominin:' + t[0] + 'EvidenceType'], T);
+      return '<section class="evidence-topic" data-topic="' + t[0] + '"><h4><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span> ' + E(t[1]) + '</h4>' +
+        '<p class="evidence-gloss">' + E(t[2] + '. ' + certaintyDomainGloss(t[0], T)) + '</p>' +
+        '<p><strong>' + E(capitalise(T('plainStatus_' + dl, ''))) + '</strong> (' + E(certaintyDebateLevelLabel(dl, T)) + ')' + (evid ? ' · ' + E(evid) : '') + '</p>' + t[3] +
+        articles(refs.filter(function (r) { return r['hominin:supports'] === t[0]; }), h5) + '</section>';
     }).join('') +
     (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + E(species.debate) + '</div></div>' : '') +
-    articles(others, T('evidenceSources', 'Published articles')) +
+    articles(others, h) +
     (reviewed ? '<p class="evidence-reviewed">' + E(T('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '') + '</div>';
 }
 
@@ -7286,7 +7282,7 @@ function eventTooltipHtml(ev, pinned) {
     if (!pinned) return '<span class="tip-close" aria-hidden="true"></span>' + eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
       evidenceOpenerHtml(ev);
     return '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' + eventCardPictogramHtml(ev) +
-      eventPlainHtml(ev) + evidenceBlockHtml('event', ev.id, eventEvidenceHtml(ev)) + '</div>';
+      eventPlainHtml(ev) + evidenceBlockHtml(ev.id, eventEvidenceHtml(ev)) + '</div>';
   }
   const catLabel = getCategoryLabel(ev.category);
   const srcHtml  = ev.source
@@ -7330,7 +7326,7 @@ function showEventTooltipPinned(ev, markerEl, atRect) {
     if (!tip.classList.contains('is-pinned')) { positionBandTipNearIcon(eventPeekItemById(ev.id) || markerEl); return; }
     const box = tip.querySelector('.tip-scroll');
     if (isMobileViewport()) { // phone: docked above the timeline sheet, never over the milestones
-      const roof = document.getElementById('timeline').getBoundingClientRect().top - 6;
+      const roof = Math.min(document.getElementById('timeline').getBoundingClientRect().top, window.innerHeight) - 6;
       tip.style.left = '8px';
       tip.style.right = '8px';
       tip.style.bottom = 'auto';
