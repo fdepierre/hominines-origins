@@ -2065,11 +2065,12 @@
           "hominin:debateLevel": "MODERATE_CONSENSUS",
           "hominin:evidenceType": "INDIRECT_DATA",
           "hominin:sources": [
-            "Kolobova et al. (2020) 10.1073/pnas.1918047117"
+            "Kolobova et al. (2020) 10.1073/pnas.1918047117",
+            "Mafessoni et al. (2020) 10.1073/pnas.2004944117"
           ],
           "note": {
-            "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Les dates sont celles de l’occupation de la grotte. Les auteurs décrivent une autre arrivée, plus ancienne, dans l’Altaï.",
-            "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. The dates are those of the occupation of the cave. The authors describe an earlier, separate arrival in the Altai."
+            "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Un génome de la grotte est aussi plus proche de ceux des Néandertaliens de l’Ouest que d’un génome plus ancien de l’Altaï. Les dates sont celles de l’occupation de la grotte ; l’étude génétique place le déplacement plus tôt, il y a environ 120 000 à 80 000 ans.",
+            "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
           }
         }
       ],

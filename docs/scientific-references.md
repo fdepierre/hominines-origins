@@ -168,6 +168,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Matsu’ura et al. (2020) — Age control of the first appearance datum for Javanese Homo erectus in the Sangiran area | 10.1126/science.aau8556 | Arrival in Java, ~1.3 Ma |
 | Timmermann et al. (2022) — Climate effects on archaic human habitats and species successions | 10.1038/s41586-022-04600-9 | Habitat model, Africa to Europe |
 | Kolobova et al. (2020) — Archaeological evidence for two separate dispersals of Neanderthals into southern Siberia | 10.1073/pnas.1918047117 | Eastern Europe to the Altai |
+| Mafessoni et al. (2020) — A high-coverage Neandertal genome from Chagyrskaya Cave | 10.1073/pnas.2004944117 | Altai Neanderthal related to western populations |
 | Groucutt et al. (2021) — Multiple hominin dispersals into Southwest Asia over the past 400,000 years | 10.1038/s41586-021-03863-y | Dispersals to Arabia and the Levant |
 | Vallini et al. (2024) — The Persian plateau served as hub for Homo sapiens after the main out of Africa dispersal | 10.1038/s41467-024-46161-7 | Main dispersal ~70–60 ka, hub |
 | Gandini et al. (2025) — Genomic evidence supports the “long chronology” for the peopling of Sahul | 10.1126/sciadv.ady9493 | Sahul settled ~60 ka, at least two routes |
