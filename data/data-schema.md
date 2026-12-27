@@ -33,6 +33,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:lastReviewed` | Optional ISO date (`YYYY-MM-DD`). Copy the editorial **Last reviewed** when the entry is touched. Copied by `adaptSpecies()`. |
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
 | `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
+| `hominin:spokenText` | Optional `{en,fr}` text written to be heard: what the voice says for the species instead of `plainText`. A movement of `hominin:migrations` may have its own, told once its arrow is on the map. See *Spoken texts* below. Copied by `adaptSpecies()` as `spokenText`. |
 | `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The panel lists the first three under their own topic, and all the others after the open debates. Copied by `adaptSpecies()`. |
 | `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline rows come from `buildTimelineLaneModels()` (see *Timeline layout*) |
 
@@ -144,6 +145,15 @@ These texts live only in the JSON files, not in the Markdown documents.
 - They say nothing more certain than the scientific description. When that description changes, review them too.
 - `plainOpen` keeps the main reservation or debate. An inferred skin, eye or hair colour is said to be inferred.
 - The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
+
+### Spoken texts
+
+`hominin:spokenText` is read aloud during Play, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
+
+- Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
+- One idea per sentence, short enough to be heard once.
+- An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
+- A movement says who, from where to where, when, and what is not settled.
 
 ---
 

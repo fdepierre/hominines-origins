@@ -8538,9 +8538,11 @@ function startPlay() {
       return;
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
+    const movements = spokenMovementsArriving(currentTime, linearToTime(newLinear));
     setTime(linearToTime(newLinear));
     checkAndSpawnFigures(); // spawn figures for newly visible species
     arrivals.forEach(narrateSpecies);
+    movements.forEach(function (x) { queueNarration(x.species, x.index); });
   };
 
   playInterval = setInterval(tick, 1000 / PLAY_FPS);
@@ -8610,19 +8612,22 @@ function startTimelineFromOrigin() {
 }
 
 // =====================================================================
-// NARRATION — the plain text of each species, read aloud by the browser
+// NARRATION — the story of each species, read aloud by the browser
 // =====================================================================
 // On by default; only a choice to turn it off is remembered (ho_voice). Uses the
 // voices of the browser (Web Speech API): no file, no key. Play moves on while a text is read, and only waits when the next
 // species is about to appear or when the one being read is about to leave.
+// A species is told with its spokenText, or its plainText when it has none. A movement
+// with a spokenText is told on its own, once its arrow is on the map.
 // Texts are spoken one sentence at a time: Chrome cuts long utterances with
 // online voices, and Pause can then resume at the same sentence.
 // When the browser translates the page, the text goes through #voice-text: the
 // translator changes it there, and the voice reads the result in that language.
 const _narration = {
   on: false,
-  queue: [],         // species ids waiting for their turn
+  queue: [],         // { id, movement } waiting for their turn; movement is null for the species itself
   id: null,          // species being read; null for the introduction and the short "Voice on" message
+  movement: null,    // index of the movement being told, null when it is the species itself
   text: null,        // text of the introduction being read
   parts: [], part: 0,
   busy: false,       // a text has begun and is not finished, even if paused
@@ -8719,6 +8724,26 @@ function speciesArriving(from, to) {
     .sort(function (a, b) { return a.start - b.start; });
 }
 
+/** Movements with a text to read whose arrow appears between two dates: { species, index }. */
+function spokenMovementsArriving(from, to) {
+  const out = [];
+  SPECIES_DATA.forEach(function (s) {
+    s.migrations.forEach(function (m, index) {
+      if (m.spokenText && m.dateFrom > from && m.dateFrom <= to) out.push({ species: s, index: index });
+    });
+  });
+  return out;
+}
+
+/** What the voice says for a queue item, '' when there is nothing to say now. */
+function narrationText(item) {
+  const s = speciesOnStage(item.id);
+  if (!s) return '';
+  if (item.movement === null) return s.spokenText || s.plainText || '';
+  const m = s.migrations[item.movement];
+  return movementsAtTime(s).indexOf(m) >= 0 ? m.spokenText || '' : '';
+}
+
 function hushBrowser() {
   _narration.run++;
   _narration.talking = false;
@@ -8734,6 +8759,7 @@ function clearNarration() {
   _narration.queue = [];
   _narration.busy = false;
   _narration.id = null;
+  _narration.movement = null;
   _narration.text = null;
   _narration.parts = [];
   _narration.blocked = false;
@@ -8754,12 +8780,13 @@ function showSubtitle(text, lang) {
   if (lang) el.lang = lang;
 }
 
-/** Read a species, a text of the introduction, or "Voice on" without either. */
-function beginNarration(id, text) {
+/** Read a species or one of its movements, a text of the introduction, or "Voice on" without either. */
+function beginNarration(id, text, movement) {
   const n = _narration;
   hushBrowser();
   const run = n.run;
   n.id = id;
+  n.movement = movement === undefined ? null : movement;
   n.text = text || null;
   n.parts = [];
   n.part = 0;
@@ -8772,8 +8799,7 @@ function beginNarration(id, text) {
     speakSentence();
     return;
   }
-  const species = SPECIES_DATA.find(function (x) { return x.id === id; });
-  const source = String(n.text || (species && species.plainText) || '').replace(/\s+/g, ' ').trim();
+  const source = (n.text || narrationText({ id: id, movement: n.movement })).replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
     n.parts = sentencesOf(text);
@@ -8804,6 +8830,7 @@ function speakNextInQueue() {
   n.busy = false;
   n.talking = false;
   n.id = null;
+  n.movement = null;
   n.text = null;
   showSubtitle('');
   if (n.sayBubble) {
@@ -8812,12 +8839,13 @@ function speakNextInQueue() {
     return;
   }
   while (n.queue.length) {
-    const s = speciesOnStage(n.queue.shift());
-    if (!s || !s.plainText) continue;
+    const item = n.queue.shift();
+    if (!narrationText(item)) continue;
+    const s = speciesOnStage(item.id);
     n.lastId = s.id;
     // The panel shows what is being read.
     if (!_demoLockSelection && (!selectedSpecies || selectedSpecies.id !== s.id)) selectSpecies(s);
-    beginNarration(s.id);
+    beginNarration(s.id, null, item.movement);
     return;
   }
 }
@@ -8880,11 +8908,20 @@ function narrationIsSpeaking() {
   return _narration.on && _narration.busy && !_narration.blocked;
 }
 
-/** Add a species to the texts to read. */
+/** Add a species to the texts to read, then its movements already on the map. */
 function narrateSpecies(species) {
+  if (!_narration.on || !species) return;
+  queueNarration(species, null);
+  movementsAtTime(species).forEach(function (m) {
+    if (m.spokenText) queueNarration(species, species.migrations.indexOf(m));
+  });
+}
+
+function queueNarration(species, movement) {
   const n = _narration;
-  if (!n.on || !species || n.id === species.id || n.queue.indexOf(species.id) >= 0) return;
-  n.queue.push(species.id);
+  if (!n.on || (n.id === species.id && n.movement === movement)) return;
+  if (n.queue.some(function (x) { return x.id === species.id && x.movement === movement; })) return;
+  n.queue.push({ id: species.id, movement: movement });
   if (!n.busy) speakNextInQueue();
 }
 
@@ -8927,7 +8964,7 @@ function resumeNarration() {
 function retryNarration() {
   _narration.blocked = false;
   if (_narration.parts.length) speakSentence();
-  else beginNarration(_narration.id, _narration.text);
+  else beginNarration(_narration.id, _narration.text, _narration.movement);
 }
 
 function narrationHoldsNeedle(nextTime) {
@@ -8935,14 +8972,15 @@ function narrationHoldsNeedle(nextTime) {
   if (!n.on || !n.busy || n.blocked) return false;
   if (n.queue.length || nextTime === Infinity) return true;
   const s = n.id && speciesOnStage(n.id);
-  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0;
+  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0
+    || spokenMovementsArriving(currentTime, nextTime).length > 0;
 }
 
 /** The menu or the browser's translator changed the language. */
 function restartNarrationInNewLanguage() {
   const n = _narration;
   if (!n.on || !n.busy) return;
-  if (n.talking) beginNarration(n.id, n.text);
+  if (n.talking) beginNarration(n.id, n.text, n.movement);
   else n.parts = [];
 }
 
@@ -9603,6 +9641,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Lucy et les siens. Leur nom scientifique est Australopithecus afarensis. Ils vivaient en Afrique de l’Est. Ils marchaient debout, mais savaient encore bien grimper aux arbres. Leur cerveau était environ trois fois plus petit que le nôtre. Les femmes mesuraient environ un mètre cinq, et les hommes un mètre cinquante. Ils avaient sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre. Ce sont peut-être nos ancêtres.",
+        "en": "Meet Lucy and her kind. Their scientific name is Australopithecus afarensis. They lived in East Africa. They walked upright, but could still climb trees well. Their brain was about three times smaller than ours. Women were about 105 centimetres tall, and men about 150. They probably had dark fur over light skin. This is an assumption, because no remains show it. They may be our ancestors."
       }
     },
     {
@@ -10378,6 +10420,10 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Une équipe place l’arrivée à Java il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Le point de départ sur le continent n’est pas connu.",
             "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre un voyage d’Homo erectus. Il a gagné l’île de Java, en Asie du Sud-Est. Une équipe place son arrivée il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Et personne ne sait d’où il est parti exactement.",
+            "en": "The arrow shows a journey of Homo erectus. He reached the island of Java, in Southeast Asia. One team places his arrival about 1.8 million years ago, another about 1.3 million. And nobody knows exactly where he set out from."
           }
         }
       ],
@@ -10416,6 +10462,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Ce nom regroupe peut-être plusieurs espèces. Sa peau est devenue foncée, sans doute il y a environ 1,2 million d’années : c’est une estimation tirée des gènes d’humains actuels.",
         "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici l’homme debout. Son nom scientifique est Homo erectus. Son corps ressemblait au nôtre, et il était fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Selon les individus, il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que nous, jusqu’ici.",
+        "en": "Meet Upright Man. His scientific name is Homo erectus. His body was close to ours, and built for walking long distances. But his brain was smaller, and his forehead sloped back. Heights ranged from 130 to 185 centimetres. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people. He lived in Africa and Asia for more than one and a half million years. That is far longer than us, so far."
       }
     },
     {
@@ -11213,6 +11263,10 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Un génome de la grotte est aussi plus proche de ceux des Néandertaliens de l’Ouest que d’un génome plus ancien de l’Altaï. Les dates sont celles de l’occupation de la grotte ; l’étude génétique place le déplacement plus tôt, il y a environ 120 000 à 80 000 ans.",
             "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre un voyage des Néandertaliens. Certains sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Leurs outils et leur ADN en gardent la trace. Ils ont occupé une grotte là-bas il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
+            "en": "The arrow shows a journey of the Neanderthals. Some probably went from eastern Europe to the Altai, in Siberia. Their tools and their DNA keep the trace of it. They lived in a cave there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
           }
         }
       ],
@@ -11261,6 +11315,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
         "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les Néandertaliens, nos plus proches cousins. Leur nom scientifique est Homo neanderthalensis. Ils vivaient en Europe et en Asie de l’Ouest. Ils étaient trapus et musclés, avec un gros bourrelet au-dessus des yeux. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns avaient peut-être la peau claire et les cheveux roux, mais on en discute encore. Ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes portent encore une petite part de leur ADN, surtout hors d’Afrique.",
+        "en": "Meet the Neanderthals, our closest cousins. Their scientific name is Homo neanderthalensis. They lived in Europe and western Asia. They were stocky and muscular, with a heavy ridge above the eyes. Men were about 164 centimetres tall, and women about 155. Their DNA points to rather dark skin and brown eyes. A few may have had pale skin and red hair, but this is still discussed. They had children with our ancestors. Many people still carry a small part of their DNA, mostly outside Africa."
       }
     },
     {
@@ -14650,7 +14708,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '4ed36955a8da';
+const DATA_VERSION = '9d234316740e';
 async function loadData() {
   let sj, ej;
   try {
@@ -14769,6 +14827,7 @@ function adaptSpecies(item) {
     common: pickLang(item.name),
     plainText: pickLang(item['hominin:plainText']),
     plainOpen: pickLang(item['hominin:plainOpen']),
+    spokenText: pickLang(item['hominin:spokenText']),
     start:  item['hominin:periodStart'],
     end:    item['hominin:periodEnd'],
     color:  item['hominin:color'],
@@ -14805,6 +14864,7 @@ function adaptSpecies(item) {
       bend:  m.bend || 0,
       label: pickLang(m.label),
       note:  pickLang(m.note),
+      spokenText: pickLang(m['hominin:spokenText']),
       dateFrom:     m['hominin:dateFrom'],
       dateTo:       m['hominin:dateTo'],
       debateLevel:  m['hominin:debateLevel'],

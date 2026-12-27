@@ -465,6 +465,10 @@
       "hominin:plainOpen": {
         "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Lucy et les siens. Leur nom scientifique est Australopithecus afarensis. Ils vivaient en Afrique de l’Est. Ils marchaient debout, mais savaient encore bien grimper aux arbres. Leur cerveau était environ trois fois plus petit que le nôtre. Les femmes mesuraient environ un mètre cinq, et les hommes un mètre cinquante. Ils avaient sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre. Ce sont peut-être nos ancêtres.",
+        "en": "Meet Lucy and her kind. Their scientific name is Australopithecus afarensis. They lived in East Africa. They walked upright, but could still climb trees well. Their brain was about three times smaller than ours. Women were about 105 centimetres tall, and men about 150. They probably had dark fur over light skin. This is an assumption, because no remains show it. They may be our ancestors."
       }
     },
     {
@@ -1240,6 +1244,10 @@
           "note": {
             "fr": "Une équipe place l’arrivée à Java il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Le point de départ sur le continent n’est pas connu.",
             "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre un voyage d’Homo erectus. Il a gagné l’île de Java, en Asie du Sud-Est. Une équipe place son arrivée il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Et personne ne sait d’où il est parti exactement.",
+            "en": "The arrow shows a journey of Homo erectus. He reached the island of Java, in Southeast Asia. One team places his arrival about 1.8 million years ago, another about 1.3 million. And nobody knows exactly where he set out from."
           }
         }
       ],
@@ -1278,6 +1286,10 @@
       "hominin:plainOpen": {
         "fr": "Ce nom regroupe peut-être plusieurs espèces. Sa peau est devenue foncée, sans doute il y a environ 1,2 million d’années : c’est une estimation tirée des gènes d’humains actuels.",
         "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici l’homme debout. Son nom scientifique est Homo erectus. Son corps ressemblait au nôtre, et il était fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Selon les individus, il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que nous, jusqu’ici.",
+        "en": "Meet Upright Man. His scientific name is Homo erectus. His body was close to ours, and built for walking long distances. But his brain was smaller, and his forehead sloped back. Heights ranged from 130 to 185 centimetres. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people. He lived in Africa and Asia for more than one and a half million years. That is far longer than us, so far."
       }
     },
     {
@@ -2075,6 +2087,10 @@
           "note": {
             "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Un génome de la grotte est aussi plus proche de ceux des Néandertaliens de l’Ouest que d’un génome plus ancien de l’Altaï. Les dates sont celles de l’occupation de la grotte ; l’étude génétique place le déplacement plus tôt, il y a environ 120 000 à 80 000 ans.",
             "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre un voyage des Néandertaliens. Certains sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Leurs outils et leur ADN en gardent la trace. Ils ont occupé une grotte là-bas il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
+            "en": "The arrow shows a journey of the Neanderthals. Some probably went from eastern Europe to the Altai, in Siberia. Their tools and their DNA keep the trace of it. They lived in a cave there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
           }
         }
       ],
@@ -2123,6 +2139,10 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
         "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les Néandertaliens, nos plus proches cousins. Leur nom scientifique est Homo neanderthalensis. Ils vivaient en Europe et en Asie de l’Ouest. Ils étaient trapus et musclés, avec un gros bourrelet au-dessus des yeux. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns avaient peut-être la peau claire et les cheveux roux, mais on en discute encore. Ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes portent encore une petite part de leur ADN, surtout hors d’Afrique.",
+        "en": "Meet the Neanderthals, our closest cousins. Their scientific name is Homo neanderthalensis. They lived in Europe and western Asia. They were stocky and muscular, with a heavy ridge above the eyes. Men were about 164 centimetres tall, and women about 155. Their DNA points to rather dark skin and brown eyes. A few may have had pale skin and red hair, but this is still discussed. They had children with our ancestors. Many people still carry a small part of their DNA, mostly outside Africa."
       }
     },
     {
