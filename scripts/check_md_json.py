@@ -14,6 +14,8 @@ Compares:
   consolidated summary table
 * species heights, weight and brain volume to that same table, in English and in
   French
+* species ``hominin:migrations`` to the table of movements shown on the map:
+  same movements in the same order, coordinates, dates, tokens and DOIs
 
 Measurements are compared on their main figures. Text in parentheses (spread,
 method, specimen) is not compared and stays a matter for review. The
@@ -296,6 +298,60 @@ def morphology_index(text: str) -> dict[str, dict]:
     return found
 
 
+COORDS_RE = re.compile(r"\[(-?\d+(?:\.\d+)?), (-?\d+(?:\.\d+)?)\]")
+MOVEMENT_COLS = ("Departure", "Arrival", "Date", "Articles")
+
+
+def movement_index(text: str) -> dict[str, list[dict[str, str]]]:
+    """Rows of the movements table, by species, in the order of the document."""
+    found: dict[str, list[dict[str, str]]] = {}
+    for row in parse_tables(text):
+        if all(col in row for col in MOVEMENT_COLS) and is_catalogue(row):
+            found.setdefault(catalogue_id(row), []).append(row)
+    return found
+
+
+def check_movements(
+    item: dict, rows: list[dict[str, str]], notes: dict[str, set[str]]
+) -> list[str]:
+    sid = item["@id"]
+    moves = item.get("hominin:migrations") or []
+    if len(moves) != len(rows):
+        return [f"species {sid}: {len(moves)} movement(s) in JSON, {len(rows)} in Markdown"]
+    problems: list[str] = []
+    for number, (move, row) in enumerate(zip(moves, rows), 1):
+        where = f"species {sid}: movement {number}"
+        for key, col in (("from", "Departure"), ("to", "Arrival")):
+            match = COORDS_RE.search(row[col])
+            if not match or [float(n) for n in match.groups()] != [float(n) for n in move[key]]:
+                problems.append(f"{where}: {key} {move[key]} != Markdown {row[col]!r}")
+        years = (-(move.get("hominin:dateFrom") or 0), -(move.get("hominin:dateTo") or 0))
+        ranges = date_ranges(row["Date"])
+        if len(ranges) != 1:
+            problems.append(f"{where}: no single readable date in Markdown {row['Date']!r}")
+        elif "–" in row["Date"]:
+            if tuple(round(y) for y in ranges[0]) != years:
+                problems.append(f"{where}: date {years} != Markdown {row['Date']!r}")
+        elif years[0] != years[1] or not ranges[0][1] <= years[0] <= ranges[0][0]:
+            problems.append(f"{where}: date {years} != Markdown {row['Date']!r}")
+        for key, col, valid in (
+            ("hominin:debateLevel", "DebateLevel", DEBATE_VALUES),
+            ("hominin:evidenceType", "EvidenceType", EVIDENCE_VALUES),
+        ):
+            value = move.get(key)
+            if value not in valid or value == "UNASSESSED" or value != row.get(col):
+                problems.append(f"{where}: {key} JSON {value!r} != Markdown {row.get(col)!r}")
+        cited = dois_in(" ".join(move.get("hominin:sources") or []))
+        expected: set[str] = set()
+        for note in re.findall(r"\[\^([^\]]+)\]", row["Articles"]):
+            expected |= notes.get(note, {f"MISSING_FOOTNOTE:{note}"})
+        if not cited:
+            problems.append(f"{where}: no article with a DOI")
+        if cited != expected:
+            problems.append(f"{where}: DOIs {sorted(cited)} != Markdown {sorted(expected)}")
+    return problems
+
+
 def json_event_dois(item: dict) -> set[str]:
     return dois_in(item.get("hominin:dateReference") or "")
 
@@ -307,6 +363,8 @@ def json_species_dois(item: dict) -> set[str]:
             dois |= dois_in(json.dumps(ref, ensure_ascii=False))
         else:
             dois |= dois_in(str(ref))
+    for move in item.get("hominin:migrations") or []:
+        dois |= dois_in(" ".join(move.get("hominin:sources") or []))
     return dois
 
 
@@ -321,6 +379,8 @@ def main() -> int:
     morphology_text = MORPHOLOGY_MD.read_text(encoding="utf-8")
     morpho = morphology_index(morphology_text)
     summary = summary_index(morphology_text)
+    movements = movement_index(morphology_text)
+    notes = footnote_dois(morphology_text)
 
     problems: list[str] = []
 
@@ -369,8 +429,12 @@ def main() -> int:
         if et == "UNASSESSED" and dl != "UNASSESSED":
             problems.append(f"event {eid}: UNASSESSED evidenceType with assessed debateLevel")
 
+    for sid in sorted(set(movements) - set(species_ids)):
+        problems.append(f"movement id {sid}: no species.json entry")
+
     for item in species:
         sid = item["@id"]
+        problems.extend(check_movements(item, movements.get(sid, []), notes))
         if sid in summary:
             problems.extend(check_period(item, summary[sid]["Period"]))
             problems.extend(check_measurements(item, summary[sid]))
@@ -389,7 +453,7 @@ def main() -> int:
             problems.append(
                 f"species {sid}: JSON DOI not in mapped footnotes: {sorted(extra)}"
             )
-        if not json_species_dois(item):
+        if not dois_in(json.dumps(item.get("hominin:references") or [], ensure_ascii=False)):
             problems.append(f"species {sid}: hominin:references has no DOI")
         for key in (
             "hominin:taxonomyDebateLevel",
@@ -425,7 +489,7 @@ def main() -> int:
         print(f"\n{len(problems)} correspondence problem(s).")
         return 1
     if not args.quiet:
-        print("OK  Markdown and JSON catalogue identifiers, DOIs, tokens, dates and measurements agree.")
+        print("OK  Markdown and JSON catalogue identifiers, DOIs, tokens, dates, measurements and movements agree.")
     return 0
 
 

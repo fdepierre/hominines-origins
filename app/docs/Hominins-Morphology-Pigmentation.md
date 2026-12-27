@@ -28,6 +28,10 @@
 > that the catalogue height exceeded the published one: the ~177 cm mean covers both
 > sexes — 26 December 2026.
 >
+> **Movements:** the arrows of the map now follow one rule and have their own
+> table, with date, articles and levels (section “Movements shown on the map”).
+> *H. neanderthalensis* gains the Chagyrskaya Cave site[^MV5] — 27 December 2026.
+>
 > **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
@@ -351,6 +355,30 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed.
 
 ***
+## Movements shown on the map
+
+The map uses three signs, with the same rule for every species. A **point** is a place where remains or traces were found. The **halo** around a point suggests probable presence nearby; it is a drawing convention, not a measured range. An **arrow** is drawn only when a peer-reviewed article with a DOI supports its departure, its arrival and its date. The line is solid for `STRONG_CONSENSUS` and `MODERATE_CONSENSUS`, dashed for `ACTIVE_DEBATE` and `SPECULATIVE_HYPOTHESIS`. A species without a row below has no documented movement in this catalogue.
+
+Arrows join two regions with a schematic curve: they are not routes, and the bend of a curve is a drawing choice. Coordinates are `[latitude, longitude]`; a regional departure point is a drawing choice. DebateLevel and EvidenceType apply to the movement alone, not to the species. `scripts/check_md_json.py` compares this table with `hominin:migrations` in `species.json`. Husson et al. (2022), Matsu’ura et al. (2020), Ferring et al. (2011), Gandini et al. (2025), Hofmanová et al. (2016) and Timmermann et al. (2022) were not read in full for this table.
+
+| id | Departure | Arrival | Date | DebateLevel | EvidenceType | Articles | Reservation |
+|---|---|---|---|---|---|---|---|
+| georgicus | Africa [2, 38] | Dmanisi [41.33, 44.35] | 1.85–1.78 Ma | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV1] | Dmanisi was occupied from 1.85 to 1.78 million years ago. The ancestors are thought to have left Africa earlier; the route is not known. |
+| erectus | mainland Southeast Asia [16, 101] | Sangiran, Java [-7.46, 110.83] | 1.8–1.3 Ma | ACTIVE_DEBATE | INDIRECT_DATA | [^MV2][^MV3] | One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known. |
+| heidelbergensis | East Africa [5, 36] | Europe [46, 12] | 700–600 ka | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | [^MV4] | This movement comes from a model of past climates and habitats, not from fossils that trace a route. |
+| neanderthal | eastern Europe [48, 38] | Chagyrskaya Cave, Altai [51.44, 83.15] | 59–49 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV5][^MV14] | The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago. |
+| sapiens-levant | northeast Africa [16, 34] | Skhul, Levant [32.67, 35.07] | 130–75 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV6][^SL1] | Several dispersals into Southwest Asia are possible in this period. The route is schematic. |
+| sapiens-dispersal | Africa [12, 38] | Persian plateau [32, 53] | 70–50 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV7][^OA1] | The date is debated: about 70,000 to 60,000 years ago for some studies, about 50,000 for others. The Persian plateau is one proposed place of stay. |
+| sapiens-dispersal | Southeast Asia [5, 102] | Madjedbebe, Australia [-12.55, 132.97] | 65–47 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV8][^OA11][^OA12] | The date is debated: about 65,000 years ago at Madjedbebe, about 60,000 from DNA, and less than 50,000 for critics. DNA suggests at least two routes; only one is drawn. |
+| sapiens-upper-paleo | Southwest Asia [32, 53] | Ust’-Ishim, Siberia [57.3, 69] | 45 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9][^UP2] | The man of Ust’-Ishim lived about 45,000 years ago, so the movement took place at that time or before. |
+| sapiens-upper-paleo | Southwest Asia [32, 53] | Europe [47, 14] | 45–38 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9] | At least two successive waves are proposed from DNA and stone tools. The place of departure is not located precisely. |
+| sapiens-upper-paleo | Siberia [60, 105] | North America [55, -120] | 23–13 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV10][^MV11] | DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry. |
+| sapiens-neolithic | Aegean and Anatolia [39, 30] | central Europe [48, 16] | 9–7 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV12][^MV13] | The DNA of the first farmers of Europe links them to the Aegean and Anatolia. The route is schematic. |
+| sapiens-bronze | Pontic steppe [48, 40] | central Europe [51, 12] | 4.5 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV13][^BR1] | DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question. |
+
+Removed for lack of a source for the departure or direction: *H. erectus* to China at ~0.78 Ma (older remains are known there[^TU1]), Neanderthals to the Near East, and Denisovans to Xiahe and Harbin (find places only).
+
+***
 ## Consolidated summary table
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
@@ -382,7 +410,7 @@ The Present (global) row has no counterpart in `app/data/` (timeline ends at 2 k
 
 ## Catalogue identifier map
 
-Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that may appear in that species' `hominin:references` in `species.json` (`scripts/check_md_json.py`). DebateLevel / EvidenceType tokens must match the six `hominin:*` fields on that JSON entry.
+Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that may appear in that species' `hominin:references` and movement `hominin:sources` in `species.json` (`scripts/check_md_json.py`). DebateLevel / EvidenceType tokens must match the six `hominin:*` fields on that JSON entry.
 
 | id | Footnotes | TaxonomyDebateLevel | TaxonomyEvidenceType | BehaviorDebateLevel | BehaviorEvidenceType | PigmentationDebateLevel | PigmentationEvidenceType |
 |---|---|---|---|---|---|---|---|
@@ -392,22 +420,22 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | stw573 | LF1, LF2, LF3, LF4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | habilis | 4, 2, 3, HB1, HB2, LG1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| erectus | 5, 3, E1, E2 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
-| georgicus | T4, T4b, T3b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| erectus | 5, 3, E1, E2, MV2, MV3 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
+| georgicus | T4, T4b, T3b, MV1 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| heidelbergensis | T6, 6 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| neanderthal | 7, 8, 9, 10, NE1, NE2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| heidelbergensis | T6, 6, MV4 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-levant | 2, SL1, SL2, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-levant | 2, SL1, SL2, SL3, MV6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9, MV10, MV11 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-neolithic | 6, NL1, NL2, UP3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-bronze | 6, BR1, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-neolithic | 6, NL1, NL2, UP3, MV12, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-bronze | 6, BR1, UP3, NL2, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
 ## Main active scientific conflicts (2026)
@@ -525,3 +553,17 @@ that verification over the whole repository.
 [^OA10]: Sümer A.P. et al., "Earliest modern human genomes constrain timing of Neanderthal admixture", *Nature* 638:711–717 (2025). DOI [10.1038/s41586-024-08420-x](https://doi.org/10.1038/s41586-024-08420-x)
 [^OA11]: Clarkson C. et al., "Human occupation of northern Australia by 65,000 years ago", *Nature* 547:306–310 (2017). DOI [10.1038/nature22968](https://doi.org/10.1038/nature22968) (cited from the chronology file)
 [^OA12]: O’Connell J.F. et al., "When did *Homo sapiens* first reach Southeast Asia and Sahul?", *Proceedings of the National Academy of Sciences* 115:8482–8490 (2018). DOI [10.1073/pnas.1808385115](https://doi.org/10.1073/pnas.1808385115)
+[^MV1]: Ferring R., Oms O., Agustí J. et al., "Earliest human occupations at Dmanisi (Georgian Caucasus) dated to 1.85–1.78 Ma", *Proceedings of the National Academy of Sciences* 108:10432–10436 (2011). DOI [10.1073/pnas.1106638108](https://doi.org/10.1073/pnas.1106638108)
+[^MV2]: Husson L. et al., "Javanese *Homo erectus* on the move in SE Asia circa 1.8 Ma", *Scientific Reports* 12:19012 (2022). DOI [10.1038/s41598-022-23206-9](https://doi.org/10.1038/s41598-022-23206-9)
+[^MV3]: Matsu’ura S. et al., "Age control of the first appearance datum for Javanese *Homo erectus* in the Sangiran area", *Science* 367:210–214 (2020). DOI [10.1126/science.aau8556](https://doi.org/10.1126/science.aau8556)
+[^MV4]: Timmermann A. et al., "Climate effects on archaic human habitats and species successions", *Nature* 604:495–501 (2022). DOI [10.1038/s41586-022-04600-9](https://doi.org/10.1038/s41586-022-04600-9)
+[^MV5]: Kolobova K.A. et al., "Archaeological evidence for two separate dispersals of Neanderthals into southern Siberia", *Proceedings of the National Academy of Sciences* 117:2879–2885 (2020). DOI [10.1073/pnas.1918047117](https://doi.org/10.1073/pnas.1918047117)
+[^MV6]: Groucutt H.S. et al., "Multiple hominin dispersals into Southwest Asia over the past 400,000 years", *Nature* 597:376–380 (2021). DOI [10.1038/s41586-021-03863-y](https://doi.org/10.1038/s41586-021-03863-y)
+[^MV7]: Vallini L. et al., "The Persian plateau served as hub for *Homo sapiens* after the main out of Africa dispersal", *Nature Communications* 15 (2024). DOI [10.1038/s41467-024-46161-7](https://doi.org/10.1038/s41467-024-46161-7)
+[^MV8]: Gandini F. et al., "Genomic evidence supports the “long chronology” for the peopling of Sahul", *Science Advances* 11(48) (2025). DOI [10.1126/sciadv.ady9493](https://doi.org/10.1126/sciadv.ady9493)
+[^MV9]: Vallini L. et al., "Genetics and Material Culture Support Repeated Expansions into Paleolithic Eurasia from a Population Hub Out of Africa", *Genome Biology and Evolution* 14(4):evac045 (2022). DOI [10.1093/gbe/evac045](https://doi.org/10.1093/gbe/evac045)
+[^MV10]: Raghavan M. et al., "Genomic evidence for the Pleistocene and recent population history of Native Americans", *Science* 349 (2015). DOI [10.1126/science.aab3884](https://doi.org/10.1126/science.aab3884)
+[^MV11]: Springer K.B. et al., "Humans experienced abrupt environmental changes at White Sands during the Last Glacial Maximum", *Science Advances* (2026). DOI [10.1126/sciadv.aeh0707](https://doi.org/10.1126/sciadv.aeh0707)
+[^MV12]: Hofmanová Z. et al., "Early farmers from across Europe directly descended from Neolithic Aegeans", *Proceedings of the National Academy of Sciences* 113:6886–6891 (2016). DOI [10.1073/pnas.1523951113](https://doi.org/10.1073/pnas.1523951113)
+[^MV13]: Haak W. et al., "Massive migration from the steppe was a source for Indo-European languages in Europe", *Nature* 522:207–211 (2015). DOI [10.1038/nature14317](https://doi.org/10.1038/nature14317)
+[^MV14]: Mafessoni F. et al., "A high-coverage Neandertal genome from Chagyrskaya Cave", *Proceedings of the National Academy of Sciences* 117:15132–15136 (2020). DOI [10.1073/pnas.2004944117](https://doi.org/10.1073/pnas.2004944117)
