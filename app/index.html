@@ -7250,7 +7250,7 @@ function speciesEvidenceHtml(species, T) {
       '<p>' + certLabelHtml(pig.certLabel) + '</p>' +
       list([T('certaintySkin', 'Skin') + T('colon', ': ') + pig.skin.desc, T('certaintyEyes', 'Eyes') + T('colon', ': ') + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + T('colon', ': ') + pig.hair.desc]) +
       (dna.length ? h5(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')],
-    ['taxonomy', T('plainTopicTaxonomy', 'Which species is it?'), T('certaintyDomainTax', 'Taxonomy'),
+    ['taxonomy', T('plainTopicTaxonomy', 'Its name and classification'), T('certaintyDomainTax', 'Taxonomy'),
       p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
     ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
       p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)]
@@ -15947,7 +15947,7 @@ const TRANSLATIONS = {
         plainAgree_ACTIVE_DEBATE: 'Specialists do not agree.',
         plainAgree_SPECULATIVE_HYPOTHESIS: 'This is a fragile idea.',
         plainAgree_UNASSESSED: 'Not assessed yet.',
-        plainTopicTaxonomy: 'Which species is it?',
+        plainTopicTaxonomy: 'Its name and classification',
         plainTopicBehavior: 'Its way of life',
         plainTopicPigmentation: 'Skin, eyes and hair',
         plainOpenTitle: 'What is still unsettled.',
@@ -16129,7 +16129,7 @@ const TRANSLATIONS = {
         plainAgree_ACTIVE_DEBATE: 'Les spécialistes ne sont pas d’accord.',
         plainAgree_SPECULATIVE_HYPOTHESIS: 'C’est une idée fragile.',
         plainAgree_UNASSESSED: 'Pas encore évalué.',
-        plainTopicTaxonomy: 'Quelle espèce est-ce ?',
+        plainTopicTaxonomy: 'Son nom et son classement',
         plainTopicBehavior: 'Son mode de vie',
         plainTopicPigmentation: 'Peau, yeux et cheveux',
         plainOpenTitle: 'Ce qu’on ne sait pas encore.',
