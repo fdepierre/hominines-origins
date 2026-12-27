@@ -15848,7 +15848,7 @@ var demoController = (function () {
     pausePlayLoop();
     var fig = spotlightFigure();
     placeTooltip(
-      demoT('demoStep3', 'On the map, follow the figures. The arrows show where they moved.'),
+      demoT('demoStep3', 'On the map, you will follow the figures. The arrows will show you where they moved.'),
       fig ? [fig] : [],
       'map'
     );
@@ -15880,7 +15880,7 @@ var demoController = (function () {
     if (typeof ensureMapLibreEventMarker === 'function') ensureMapLibreEventMarker(ev);
     var els = spotlightArtifact(ev);
     placeTooltip(
-      demoT('demoStep4', 'Here are objects and traces found by researchers. Later, click on them to see their description.'),
+      demoT('demoStep4', 'Here are objects and traces found by researchers. You will be able to click on them to see their description.'),
       els,
       'map'
     );
@@ -15922,7 +15922,7 @@ var demoController = (function () {
         state.panelOpened = true;
       }
     }
-    var msg = demoT('demoStep5', 'Here you get to know each species: its height, its likely appearance and its story.');
+    var msg = demoT('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.');
     placeTooltip(msg, panel ? [panel] : (fig ? [fig] : []), 'panel');
     if (state.reducedMotion) showNext(function () { runVoiceStep(); });
     else afterBubble(runVoiceStep);
@@ -15936,7 +15936,7 @@ var demoController = (function () {
     clearHighlights();
     btn.classList.add('demo-voice-spotlight');
     placeTooltip(
-      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the voice introduces each species.'),
+      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.'),
       [btn],
       'voice'
     );
@@ -16097,7 +16097,7 @@ var demoController = (function () {
     if (!state.active || state.phase !== PHASE.PLAY) return;
     var fig = spotlightFigure();
     placeTooltip(
-      demoT('demoStep3', 'On the map, follow the figures. The arrows show where they moved.'),
+      demoT('demoStep3', 'On the map, you will follow the figures. The arrows will show you where they moved.'),
       fig ? [fig] : [],
       'map'
     );
@@ -16128,7 +16128,7 @@ var demoController = (function () {
     hideNext();
     spotlightLane();
     placeTooltip(
-      demoT('demoStep2', 'At the bottom, the timeline takes you through time. The cursor shows the date.'),
+      demoT('demoStep2', 'At the bottom, the timeline will take you through time. The cursor will show you the date.'),
       [document.getElementById('timeline-scrubber'), sapiensLaneEl()].filter(Boolean),
       'timeline'
     );
@@ -16669,11 +16669,11 @@ const TRANSLATIONS = {
         demoReplay: 'Replay introduction',
         demoReplayMenu: 'Watch the introduction again',
         demoStep1: 'This is Homo sapiens, our own species. Its story begins in Africa.',
-        demoStep2: 'At the bottom, the timeline takes you through time. The cursor shows the date.',
-        demoStep3: 'On the map, follow the figures. The arrows show where they moved.',
-        demoStep4: 'Here are objects and traces found by researchers. Later, click on them to see their description.',
-        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the voice introduces each species.',
-        demoStep5: 'Here you get to know each species: its height, its likely appearance and its story.',
+        demoStep2: 'At the bottom, the timeline will take you through time. The cursor will show you the date.',
+        demoStep3: 'On the map, you will follow the figures. The arrows will show you where they moved.',
+        demoStep4: 'Here are objects and traces found by researchers. You will be able to click on them to see their description.',
+        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.',
+        demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
       }
     }
@@ -16859,11 +16859,11 @@ const TRANSLATIONS = {
         demoReplay: 'Rejouer la démo',
         demoReplayMenu: 'Revoir la découverte',
         demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
-        demoStep2: 'En bas, la frise vous fait voyager dans le temps. Le curseur indique la date.',
-        demoStep3: 'Sur la carte, suivez les silhouettes. Les flèches montrent leurs déplacements.',
-        demoStep4: 'Voici des objets et des traces retrouvés par les chercheurs. Ensuite, cliquez dessus pour voir leur description.',
-        demoStepVoice: 'Ce bouton coupe ou remet la voix. Pendant la frise, elle vous présente chaque espèce.',
-        demoStep5: 'Ici, vous découvrez chaque espèce : sa taille, son apparence supposée et son histoire.',
+        demoStep2: 'En bas, la frise vous fera voyager dans le temps. Le curseur vous indiquera la date.',
+        demoStep3: 'Sur la carte, vous suivrez les silhouettes. Les flèches vous montreront leurs déplacements.',
+        demoStep4: 'Voici des objets et des traces retrouvés par les chercheurs. Vous pourrez cliquer dessus pour voir leur description.',
+        demoStepVoice: 'Ce bouton coupe ou remet la voix. Pendant la frise, elle vous présentera chaque espèce.',
+        demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
       }
     }
