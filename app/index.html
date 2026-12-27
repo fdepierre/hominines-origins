@@ -1863,6 +1863,27 @@ html[data-map-ready="1"] #map {
   max-width: min(320px, 60vw);
 }
 #voice-notice:empty { display: none; }
+/* The sentence being read. Always light on black, over any part of the map. */
+#voice-subtitle {
+  position: absolute;
+  left: 250px; /* right of the unfolded map key */
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 4;
+  width: fit-content;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 14px;
+  background: #000;
+  color: #fff;
+  font: 500 16px/1.4 var(--font-body);
+  text-align: center;
+  pointer-events: none;
+}
+#voice-subtitle:empty { display: none; }
+@media (max-width: 768px) {
+  #voice-subtitle { left: var(--space-2); bottom: 44px; font-size: 14px; padding: 6px 10px; }
+}
 #voice-script {
   position: fixed;
   left: 0;
@@ -1871,8 +1892,8 @@ html[data-map-ready="1"] #map {
   clip-path: inset(0 0 calc(100% - 1px) calc(100% - 1px));
   pointer-events: none;
 }
-html.demo-active #voice-btn { pointer-events: none; }
-html.demo-active #voice-btn:not(.demo-voice-spotlight) { opacity: 0.28; }
+/* The introduction is read aloud too: it can be muted at any moment. */
+html.demo-active #voice-btn { pointer-events: auto; }
 html.demo-active #voice-btn.demo-voice-spotlight { box-shadow: 0 0 0 3px var(--demo-accent); }
 #tl-app-name {
   font-size: var(--text-xs);
@@ -2386,6 +2407,37 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   }
   #burger-btn.burger-pulse-once { animation: none; }
 }
+.welcome-voice {
+  display: flex; align-items: center; gap: var(--space-3);
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-text);
+}
+.welcome-voice[hidden] { display: none; }
+.welcome-voice label { cursor: pointer; }
+#welcome-voice-btn {
+  display: flex; align-items: center; gap: var(--space-2);
+  min-height: 44px; padding: 0;
+  background: none; border: none; color: var(--color-text); cursor: pointer;
+}
+#welcome-voice-btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+#welcome-voice-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; }
+#welcome-voice-btn .voice-speaker { fill: currentColor; stroke: none; }
+.welcome-voice-track {
+  position: relative; width: 52px; height: 26px; box-sizing: border-box;
+  border: 2px solid var(--color-text); background: var(--color-surface);
+}
+.welcome-voice-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  background: var(--color-text); transition: transform 0.15s;
+}
+[aria-checked="true"] .welcome-voice-track { background: var(--color-primary); border-color: var(--color-primary); }
+[aria-checked="true"] .welcome-voice-track::after { background: var(--color-text-inverse); transform: translateX(26px); }
+[aria-checked="true"] .welcome-voice-off,
+[aria-checked="false"] .welcome-voice-on { opacity: 0.4; }
+#welcome-voice-btn[aria-checked="true"] + label .welcome-voice-word-off,
+#welcome-voice-btn[aria-checked="false"] + label .welcome-voice-word-on { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .welcome-voice-track::after { transition: none; }
+}
 #welcome-start-btn {
   align-self: flex-start;
   padding: var(--space-3) var(--space-6);
@@ -2598,6 +2650,11 @@ html.demo-active .maplibre-walking-figure.demo-figure-spotlight {
   /* !important: the milestone pulse sets its own glow the same way */
   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--demo-accent) 95%, transparent)) !important;
   z-index: 8;
+}
+html.demo-active .mobile-tab.demo-tab-spotlight {
+  outline: 3px solid var(--demo-accent);
+  outline-offset: 3px;
+  color: var(--color-text);
 }
 html.demo-active #side-panel.demo-panel-spotlight {
   box-shadow: inset 0 0 0 2px var(--demo-accent);
@@ -3391,6 +3448,8 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 
       <!-- Why the voice could not be turned on (see NARRATION) -->
       <p id="voice-notice" role="status"></p>
+      <!-- Already in the reader's language, and already on the page: neither translated nor announced. -->
+      <p id="voice-subtitle" class="notranslate" translate="no" aria-hidden="true"></p>
       <!-- What the voice reads. On screen for page translators (they may skip hidden text), clipped for everyone else. -->
       <div id="voice-script" translate="yes" aria-hidden="true"><p id="voice-on-text" data-i18n="ui.voiceOn">Voice on.</p><p id="voice-text"></p></div>
 
@@ -8562,8 +8621,9 @@ function startTimelineFromOrigin() {
 // translator changes it there, and the voice reads the result in that language.
 const _narration = {
   on: false,
-  queue: [],         // ids waiting for their turn
-  id: null,          // species being read; null for the short "Voice on" message
+  queue: [],         // species ids waiting for their turn
+  id: null,          // species being read; null for the introduction and the short "Voice on" message
+  text: null,        // text of the introduction being read
   parts: [], part: 0,
   busy: false,       // a text has begun and is not finished, even if paused
   talking: false,    // the browser is speaking right now
@@ -8573,6 +8633,7 @@ const _narration = {
   heard: false,      // the browser has spoken at least once
   lang: null,        // language of the text being read; null: that of the page
   lastId: null,
+  sayBubble: false,  // turned on during the introduction: after "Voice on", read the bubble on display
   displayedAt: 0,    // after a jump of the needle: when to read the species on display
   timer: null, noticeTimer: null,
   utterance: null,   // kept here, or Chrome may drop it before its end event
@@ -8673,33 +8734,46 @@ function clearNarration() {
   _narration.queue = [];
   _narration.busy = false;
   _narration.id = null;
+  _narration.text = null;
   _narration.parts = [];
   _narration.blocked = false;
+  _narration.sayBubble = false;
   _narration.displayedAt = 0;
+  showSubtitle('');
 }
 
 function pauseNarration() {
   if (_narration.talking) hushBrowser();
+  showSubtitle('');
 }
 
-/** Read a species, or "Voice on" when id is null. */
-function beginNarration(id) {
+/** The sentence being read, at the bottom of the map: the panel can stay on the figure. */
+function showSubtitle(text, lang) {
+  const el = document.getElementById('voice-subtitle');
+  el.textContent = text;
+  if (lang) el.lang = lang;
+}
+
+/** Read a species, a text of the introduction, or "Voice on" without either. */
+function beginNarration(id, text) {
   const n = _narration;
   hushBrowser();
   const run = n.run;
   n.id = id;
+  n.text = text || null;
   n.parts = [];
   n.part = 0;
   n.busy = true;
   n.talking = true;
   n.blocked = false;
-  if (id === null) {
+  showSubtitle('');
+  if (id === null && !n.text) {
     n.parts = sentencesOf(document.getElementById('voice-on-text').textContent);
     speakSentence();
     return;
   }
   const species = SPECIES_DATA.find(function (x) { return x.id === id; });
-  const source = String((species && species.plainText) || '').replace(/\s+/g, ' ').trim();
+  const source = String(n.text || (species && species.plainText) || '').replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
     n.parts = sentencesOf(text);
@@ -8730,6 +8804,13 @@ function speakNextInQueue() {
   n.busy = false;
   n.talking = false;
   n.id = null;
+  n.text = null;
+  showSubtitle('');
+  if (n.sayBubble) {
+    n.sayBubble = false;
+    narrateIntroduction(demoController.bubbleText());
+    return;
+  }
   while (n.queue.length) {
     const s = speciesOnStage(n.queue.shift());
     if (!s || !s.plainText) continue;
@@ -8767,6 +8848,8 @@ function speakSentence() {
   u.onstart = function () {
     if (run !== n.run) return;
     n.heard = true;
+    // The bubbles of the introduction are already on display.
+    if (n.id) showSubtitle(text, choice.lang);
     clearTimeout(n.timer);
     n.timer = setTimeout(next, 8000 + text.length * 300);
   };
@@ -8783,6 +8866,18 @@ function speakSentence() {
   // Right after cancel(), some browsers ignore speak(). Otherwise stay in the click: iOS requires it.
   if (wasTalking) n.timer = setTimeout(speak, 80);
   else speak();
+}
+
+/** Read a bubble of the introduction, in place of whatever was being read. */
+function narrateIntroduction(text) {
+  if (!_narration.on) return;
+  clearNarration();
+  if (text) beginNarration(null, text);
+}
+
+/** The introduction keeps its bubble until the voice has finished. */
+function narrationIsSpeaking() {
+  return _narration.on && _narration.busy && !_narration.blocked;
 }
 
 /** Add a species to the texts to read. */
@@ -8832,7 +8927,7 @@ function resumeNarration() {
 function retryNarration() {
   _narration.blocked = false;
   if (_narration.parts.length) speakSentence();
-  else beginNarration(_narration.id);
+  else beginNarration(_narration.id, _narration.text);
 }
 
 function narrationHoldsNeedle(nextTime) {
@@ -8847,7 +8942,7 @@ function narrationHoldsNeedle(nextTime) {
 function restartNarrationInNewLanguage() {
   const n = _narration;
   if (!n.on || !n.busy) return;
-  if (n.talking) beginNarration(n.id);
+  if (n.talking) beginNarration(n.id, n.text);
   else n.parts = [];
 }
 
@@ -8857,6 +8952,7 @@ function setNarration(on) {
   n.on = on;
   n.lastId = null;
   document.getElementById('voice-btn').setAttribute('aria-pressed', String(on));
+  document.getElementById('welcome-voice-btn').setAttribute('aria-checked', String(on));
   showNarrationNotice('');
 }
 
@@ -8871,7 +8967,9 @@ function toggleNarration() {
   if (!n.on) return;
   n.heard = false;
   n.lang = null;
+  n.sayBubble = demoController.isActive();
   beginNarration(null); // said at once: it confirms that the sound works
+  if (n.sayBubble) return;
   if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
@@ -8899,7 +8997,7 @@ function unlockNarration() {
       synth.speak(silent);
     }
   }
-  if (n.blocked && isPlaying) retryNarration();
+  if (n.blocked && (isPlaying || demoController.isActive())) retryNarration();
 }
 
 function initNarration() {
@@ -8910,6 +9008,8 @@ function initNarration() {
   try { off = localStorage.getItem('ho_voice') === 'off'; } catch (e) { /* ignore */ }
   setNarration(!off);
   btn.addEventListener('click', toggleNarration);
+  document.getElementById('welcome-voice').hidden = false;
+  document.getElementById('welcome-voice-btn').addEventListener('click', toggleNarration);
   window.addEventListener('click', unlockNarration);
   window.addEventListener('keydown', unlockNarration);
   window.speechSynthesis.getVoices(); // starts loading the list in Chrome
@@ -15196,6 +15296,7 @@ var demoController = (function () {
     demoPlayStart: null,
     playSpeed: 0.00036,
     currentTip: '',
+    saidTips: [],
     arrowTargets: [],
     panelSubstep: 0,
     suppressArtifactsUntil: 0,
@@ -15303,6 +15404,7 @@ var demoController = (function () {
       el.textContent = '';
     }
     state.currentTip = '';
+    clearNarration();
     clearArrows();
   }
 
@@ -15314,9 +15416,9 @@ var demoController = (function () {
   }
 
   function clearHighlights() {
-    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep, .demo-voice-spotlight')
+    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep, .demo-voice-spotlight, .demo-tab-spotlight')
       .forEach(function (n) {
-        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-voice-spotlight');
+        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-voice-spotlight', 'demo-tab-spotlight');
       });
     var panel = document.getElementById('side-panel');
     if (panel) panel.classList.remove('demo-panel-spotlight');
@@ -15442,9 +15544,14 @@ var demoController = (function () {
   function placeTooltip(text, anchors, where) {
     var el = tipEl();
     if (!el) return;
+    var repeated = state.saidTips.indexOf(text) >= 0; // the two objects share one text
     state.currentTip = text;
     el.textContent = text;
     el.hidden = false;
+    if (!repeated) {
+      state.saidTips.push(text);
+      narrateIntroduction(text);
+    }
     var pad = 16;
     var top = 72;
     var left = pad;
@@ -15456,7 +15563,7 @@ var demoController = (function () {
     } else if (where === 'voice') {
       var vr = document.getElementById('voice-btn').getBoundingClientRect();
       top = vr.top - 112;
-      left = vr.right - 400;
+      left = Math.max(pad, vr.right - 400);
     } else if (where === 'map') {
       var map = document.getElementById('map');
       var mr = map ? map.getBoundingClientRect() : null;
@@ -15497,7 +15604,7 @@ var demoController = (function () {
 
   function setFinaleCopy() {
     var p = document.getElementById('demo-finale-text');
-    if (p) p.textContent = demoT('demoFinale', 'Enjoy exploring different hominins, their time periods, and their movements across the world.');
+    if (p) p.textContent = demoT('demoFinale', 'Now it is your turn! Meet each species, discover when it lived and where it went.');
   }
 
   function snapshotApp() {
@@ -15742,13 +15849,12 @@ var demoController = (function () {
     pausePlayLoop();
     var fig = spotlightFigure();
     placeTooltip(
-      demoT('demoStep3', 'On the map, figures and paths show movements through time and space.'),
+      demoT('demoStep3', 'On the map, you will follow the figures. The arrows will show you where they moved.'),
       fig ? [fig] : [],
       'map'
     );
-    var hold = state.reducedMotion ? 0 : TIP_HOLD_MS;
     if (state.reducedMotion) showNext(function () { afterOoa(); });
-    else addTimer(afterOoa, hold);
+    else afterBubble(afterOoa);
   }
 
   function afterOoa() {
@@ -15775,13 +15881,12 @@ var demoController = (function () {
     if (typeof ensureMapLibreEventMarker === 'function') ensureMapLibreEventMarker(ev);
     var els = spotlightArtifact(ev);
     placeTooltip(
-      demoT('demoStep4', 'Objects and traces are linked to a place and a period. Click them later to explore their source and interpretation.'),
+      demoT('demoStep4', 'Here are objects and traces found by researchers. You will be able to click on them to see their description.'),
       els,
       'map'
     );
-    var hold = state.reducedMotion ? 0 : TIP_HOLD_MS;
     if (state.reducedMotion) showNext(function () { afterArtifact(); });
-    else addTimer(afterArtifact, hold);
+    else afterBubble(afterArtifact);
   }
 
   function afterArtifact() {
@@ -15807,20 +15912,27 @@ var demoController = (function () {
     state.phase = PHASE.PANEL;
     pausePlayLoop();
     clearHighlights();
-    var fig = spotlightFigure();
-    var panel = document.getElementById('side-panel');
-    if (panel) panel.classList.add('demo-panel-spotlight');
-    if (typeof isMobileViewport === 'function' && isMobileViewport()) {
-      var main = document.getElementById('main');
-      if (main) {
-        main.classList.remove('view-map');
-        main.classList.add('view-detail');
-      }
+    var tab = document.getElementById('tab-detail');
+    if (tab && isMobileViewport()) {
+      // On a phone the panel is behind an icon: show the icon, and stay on the map.
+      tab.classList.add('demo-tab-spotlight');
+      placeTooltip(
+        demoT('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.'),
+        [tab],
+        'map'
+      );
+    } else {
+      var fig = spotlightFigure();
+      var panel = document.getElementById('side-panel');
+      if (panel) panel.classList.add('demo-panel-spotlight');
+      placeTooltip(
+        demoT('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.'),
+        panel ? [panel] : (fig ? [fig] : []),
+        'panel'
+      );
     }
-    var msg = demoT('demoStep5', 'The panel on the right presents characteristics and information associated with selected items.');
-    placeTooltip(msg, panel ? [panel] : (fig ? [fig] : []), 'panel');
     if (state.reducedMotion) showNext(function () { runVoiceStep(); });
-    else addTimer(runVoiceStep, TIP_HOLD_MS);
+    else afterBubble(runVoiceStep);
   }
 
   /** Last bubble: the voice starts with the timeline, right after the introduction. */
@@ -15831,12 +15943,12 @@ var demoController = (function () {
     clearHighlights();
     btn.classList.add('demo-voice-spotlight');
     placeTooltip(
-      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the text of each species is read aloud as it appears.'),
+      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.'),
       [btn],
       'voice'
     );
     if (state.reducedMotion) showNext(function () { showFinale(); });
-    else addTimer(showFinale, TIP_HOLD_MS);
+    else afterBubble(showFinale);
   }
 
   function showFinale() {
@@ -15852,6 +15964,23 @@ var demoController = (function () {
     var fin = finaleEl();
     if (fin) fin.hidden = false;
     hideNext();
+    narrateIntroduction(bubbleText());
+  }
+
+  /** Go on once the bubble has been there long enough to be read, by the eye and by the voice. */
+  function afterBubble(fn) {
+    function look() {
+      if (narrationIsSpeaking()) addTimer(look, 200);
+      else fn();
+    }
+    addTimer(look, TIP_HOLD_MS);
+  }
+
+  /** Text on display, for a voice turned on during the introduction. */
+  function bubbleText() {
+    var fin = finaleEl();
+    if (fin && !fin.hidden) return document.getElementById('demo-finale-text').textContent;
+    return state.currentTip;
   }
 
   function showNext(fn) {
@@ -15963,25 +16092,26 @@ var demoController = (function () {
     var fig = spotlightFigure();
     setChromeCopy();
     placeTooltip(
-      demoT('demoStep1', 'This is Homo sapiens. Its story begins in Africa.'),
+      demoT('demoStep1', 'This is Homo sapiens, our own species. Its story begins in Africa.'),
       fig ? [fig] : [sapiensLaneEl()].filter(Boolean),
       'map'
     );
     if (state.reducedMotion) showNext(runTimelineStep);
-    else addTimer(runTimelineStep, TIP_HOLD_MS);
+    else afterBubble(runTimelineStep);
   }
 
   function showMovementTipWhilePlaying() {
     if (!state.active || state.phase !== PHASE.PLAY) return;
     var fig = spotlightFigure();
     placeTooltip(
-      demoT('demoStep3', 'On the map, figures and paths show movements through time and space.'),
+      demoT('demoStep3', 'On the map, you will follow the figures. The arrows will show you where they moved.'),
       fig ? [fig] : [],
       'map'
     );
-    addTimer(function () {
-      if (state.active && state.phase === PHASE.PLAY) hideTooltip();
-    }, TIP_HOLD_MS);
+    var tip = state.currentTip;
+    afterBubble(function () {
+      if (state.active && state.phase === PHASE.PLAY && state.currentTip === tip) hideTooltip();
+    });
   }
 
   function beginGuidedPlay() {
@@ -16005,7 +16135,7 @@ var demoController = (function () {
     hideNext();
     spotlightLane();
     placeTooltip(
-      demoT('demoStep2', 'At the bottom, the timeline shows periods. The cursor indicates the moment being viewed.'),
+      demoT('demoStep2', 'At the bottom, the timeline will take you through time. The cursor will show you the date.'),
       [document.getElementById('timeline-scrubber'), sapiensLaneEl()].filter(Boolean),
       'timeline'
     );
@@ -16013,10 +16143,10 @@ var demoController = (function () {
       showNext(function () { continueReduced(); });
       return;
     }
-    addTimer(function () {
+    afterBubble(function () {
       if (!state.active) return;
       beginGuidedPlay();
-    }, TIP_HOLD_MS);
+    });
   }
 
   function wireOnce() {
@@ -16051,6 +16181,7 @@ var demoController = (function () {
     state.paused = false;
     state.ooaDone = false;
     state.artifactsShown = [];
+    state.saidTips = [];
     state.panelSubstep = 0;
     state.suppressArtifactsUntil = 0;
     state.sapiensStart = sapiensStartTime();
@@ -16117,6 +16248,7 @@ var demoController = (function () {
     exit: exitDemo,
     refreshCopy: refreshCopy,
     isActive: function () { return state.active; },
+    bubbleText: bubbleText,
     isFiltering: function () { return state.active && _demoSpeciesOnly; },
     getState: function () {
       return {
@@ -16528,12 +16660,12 @@ const TRANSLATIONS = {
         welcomeTipCursor: 'Move the <strong>timeline cursor</strong> to travel through time and see which species were present in each period.',
         welcomeTipMarker: 'Click a <strong>marker</strong> on the map to show details for a species.',
         welcomeTipPlay: 'Press <strong>Play</strong> to animate migrations through time.',
-        welcomeStart: 'Discover',
+        welcomeStart: 'Discover', welcomeSoundOn: 'With sound', welcomeSoundOff: 'Without sound',
         welcomeIconHominin: 'Hominins',
         welcomeIconHomininSub: '(The different human species)',
         welcomeIconArt: 'Artworks and traces',
         welcomeIconTools: 'Tools and objects',
-        welcomeBlurb: 'Discover the application in 30 seconds through the story of Homo sapiens.',
+        welcomeBlurb: 'Discover the application in one minute through the story of Homo sapiens.',
         demoTitle: 'Discovering the application',
         demoSkip: 'Skip introduction',
         demoExit: 'Exit',
@@ -16543,13 +16675,14 @@ const TRANSLATIONS = {
         demoExplore: 'Explore the application',
         demoReplay: 'Replay introduction',
         demoReplayMenu: 'Watch the introduction again',
-        demoStep1: 'This is Homo sapiens. Its story begins in Africa.',
-        demoStep2: 'At the bottom, the timeline shows periods. The cursor indicates the moment being viewed.',
-        demoStep3: 'On the map, figures and paths show movements through time and space.',
-        demoStep4: 'Objects and traces are linked to a place and a period. Click them later to explore their source and interpretation.',
-        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the text of each species is read aloud as it appears.',
-        demoStep5: 'The panel on the right presents characteristics and information associated with selected items.',
-        demoFinale: 'Enjoy exploring different hominins, their time periods, and their movements across the world.',
+        demoStep1: 'This is Homo sapiens, our own species. Its story begins in Africa.',
+        demoStep2: 'At the bottom, the timeline will take you through time. The cursor will show you the date.',
+        demoStep3: 'On the map, you will follow the figures. The arrows will show you where they moved.',
+        demoStep4: 'Here are objects and traces found by researchers. You will be able to click on them to see their description.',
+        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.',
+        demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
+        demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
+        demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
       }
     }
   },
@@ -16718,12 +16851,12 @@ const TRANSLATIONS = {
         welcomeTipCursor: 'Déplacez le <strong>curseur de la frise</strong> pour voyager dans le temps et voir quelles espèces étaient présentes à chaque période.',
         welcomeTipMarker: 'Cliquez un <strong>marqueur</strong> sur la carte pour afficher le détail d’une espèce.',
         welcomeTipPlay: 'Appuyez sur <strong>Lecture</strong> pour animer les migrations dans le temps.',
-        welcomeStart: 'Découvrir',
+        welcomeStart: 'Découvrir', welcomeSoundOn: 'Avec le son', welcomeSoundOff: 'Sans le son',
         welcomeIconHominin: 'Hominines',
         welcomeIconHomininSub: '(Les différentes espèces humaines)',
         welcomeIconArt: 'Œuvres et traces',
         welcomeIconTools: 'Outils et objets',
-        welcomeBlurb: 'Découvrez l’application en 30 secondes, à travers l’histoire de Homo sapiens.',
+        welcomeBlurb: 'Découvrez l’application en une minute, à travers l’histoire d’Homo sapiens.',
         demoTitle: 'Découverte de l’application',
         demoSkip: 'Passer la démo',
         demoExit: 'Quitter',
@@ -16733,13 +16866,14 @@ const TRANSLATIONS = {
         demoExplore: 'Explorer l’application',
         demoReplay: 'Rejouer la démo',
         demoReplayMenu: 'Revoir la découverte',
-        demoStep1: 'Voici Homo sapiens. Sa présence commence en Afrique.',
-        demoStep2: 'En bas, la frise montre les périodes. Le curseur indique le moment observé.',
-        demoStep3: 'Sur la carte, les figures et leurs trajectoires montrent des déplacements dans le temps et l’espace.',
-        demoStep4: 'Les objets et traces sont reliés à un lieu et à une période. Cliquez-les ensuite pour en connaître la source et l’interprétation.',
-        demoStepVoice: 'Ce bouton active ou coupe la voix. Pendant la lecture de la frise, le texte de chaque espèce est lu à voix haute quand elle apparaît.',
-        demoStep5: 'Le panneau de droite présente les caractéristiques et les informations associées aux éléments sélectionnés.',
-        demoFinale: 'Bonne découverte des différents hominines, de leurs périodes et de leurs déplacements à travers le monde.',
+        demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
+        demoStep2: 'En bas, la frise vous fera voyager dans le temps. Le curseur vous indiquera la date.',
+        demoStep3: 'Sur la carte, vous suivrez les silhouettes. Les flèches vous montreront leurs déplacements.',
+        demoStep4: 'Voici des objets et des traces retrouvés par les chercheurs. Vous pourrez cliquer dessus pour voir leur description.',
+        demoStepVoice: 'Ce bouton coupe ou remet la voix. Pendant la frise, elle vous présentera chaque espèce.',
+        demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
+        demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
+        demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
       }
     }
   }
@@ -16945,7 +17079,7 @@ function setWelcomeCopy() {
   setHtml('welcome-icon-hominin', t('welcomeIconHominin', 'Hominins') + '<span class="welcome-landmark-sub" id="welcome-icon-hominin-sub">' + t('welcomeIconHomininSub', '(The different human species)') + '</span>');
   setHtml('welcome-icon-art', t('welcomeIconArt', 'Artworks and traces'));
   setHtml('welcome-icon-tools', t('welcomeIconTools', 'Tools and objects'));
-  setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in 30 seconds through the story of Homo sapiens.'));
+  setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in one minute through the story of Homo sapiens.'));
   setHtml('welcome-start-label', t('welcomeStart', 'Discover'));
 }
 
@@ -17438,6 +17572,7 @@ function initWelcome() {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
       launchDemo();
+      unlockNarration(); // the click stops here, and the map may not be ready yet
     });
   }
 
@@ -17587,9 +17722,17 @@ bootWelcome();
           <div class="welcome-landmark-label" id="welcome-icon-tools">Tools and objects</div>
         </div>
       </div>
-      <p class="welcome-blurb" id="welcome-blurb">Discover the application in 30 seconds through the story of Homo sapiens.</p>
+      <p class="welcome-blurb" id="welcome-blurb">Discover the application in one minute through the story of Homo sapiens.</p>
       <div class="welcome-lang-panel" id="welcome-lang-panel" translate="yes" hidden>
         <p id="welcome-translate-hint" translate="yes"></p>
+      </div>
+      <div class="welcome-voice" id="welcome-voice" hidden>
+        <button type="button" id="welcome-voice-btn" role="switch" aria-checked="true" data-i18n-aria="ui.voiceAria">
+          <svg class="welcome-voice-off" viewBox="0 0 24 24" aria-hidden="true"><path class="voice-speaker" d="M3 9v6h4l6 5V4L7 9z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>
+          <span class="welcome-voice-track" aria-hidden="true"></span>
+          <svg class="welcome-voice-on" viewBox="0 0 24 24" aria-hidden="true"><path class="voice-speaker" d="M3 9v6h4l6 5V4L7 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+        <label for="welcome-voice-btn" aria-hidden="true"><span class="welcome-voice-word-on" data-i18n="ui.welcomeSoundOn">With sound</span><span class="welcome-voice-word-off" data-i18n="ui.welcomeSoundOff">Without sound</span></label>
       </div>
       <button id="welcome-start-btn" type="button" onclick="document.getElementById('welcome-modal-overlay').style.display='none'">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
