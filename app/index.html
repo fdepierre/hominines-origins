@@ -5098,7 +5098,7 @@ function syncMapLibreMigrationCues(visible) {
           add('arrow', 0.92);
           if (legIdx > 0) return; // same path, back from the other edge of the map
           add('dot', 0);
-          add('date', 0.45);
+          add('date', 0.52);
         });
       });
     });
@@ -5128,7 +5128,7 @@ function syncMapLibreMigrationCues(visible) {
     const options = { element: el };
     if (item.kind === 'date') {
       // On the outer side of the curve, which never comes back over the date.
-      el.style.zIndex = '500';
+      el.style.setProperty('z-index', '1700', 'important'); // above the milestone icons, below the hover cards
       const out = (item.bearing + (item.bend < 0 ? -90 : 90)) * Math.PI / 180;
       const x = Math.sin(out), y = -Math.cos(out); // on screen, y goes down
       options.anchor = [y > 0.4 ? 'top' : y < -0.4 ? 'bottom' : '', x > 0.4 ? 'left' : x < -0.4 ? 'right' : ''].filter(Boolean).join('-');
