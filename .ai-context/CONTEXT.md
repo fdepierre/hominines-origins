@@ -123,7 +123,7 @@ Functions: `linearToTime(t)` and `timeToLinear(time)` — do not change these wi
 
 ### Map signs: point, halo, arrow
 
-One rule for every species. **Point**: found here. **Halo** around each point: probable presence nearby, a drawing convention and not a measured range (`hominin:regions` is not drawn). **Arrow**: a movement whose departure, arrival and date are supported by a peer-reviewed article with a DOI; solid for a consensus, dashed for `ACTIVE_DEBATE` or `SPECULATIVE_HYPOTHESIS`. An arrow appears when the needle reaches its `hominin:dateFrom` and stays, with its date, until the species leaves the map. Never add an arrow only because two fossils lie in two places. During Play, a species without a documented movement does not walk.
+One rule for every species. **Point**: found here. **Halo** around each point: probable presence nearby, a drawing convention and not a measured range (`hominin:regions` is not drawn). **Arrow**: a movement whose departure, arrival and date are supported by a peer-reviewed article with a DOI; solid for a consensus, dashed for `ACTIVE_DEBATE` or `SPECULATIVE_HYPOTHESIS`. An arrow appears when the needle reaches its `hominin:dateFrom` and stays, with its date, until the species leaves the map. Never add an arrow only because two fossils lie in two places. Figures appear and walk during Play and when the needle is moved by hand (`moveNeedleTo()`, to use for any user action instead of `setTime()`); a species without a documented movement appears but does not walk.
 
 Movements live in the table “Movements shown on the map” of `data/Hominins-Morphology-Pigmentation.md` and in `hominin:migrations`; `check_md_json.py` compares them.
 

@@ -3913,7 +3913,7 @@ function bindPanelGroupMembers(root) {
 
 /** User choice of a species: go to the middle of its period, then show its card. */
 function pickSpeciesAtItsPeriod(sp) {
-  setTime((sp.start + sp.end) / 2);
+  moveNeedleTo((sp.start + sp.end) / 2);
   window._userPickedSpecies = true;
   selectSpecies(sp);
   window._userPickedSpecies = false;
@@ -4930,7 +4930,7 @@ function ensureMapLibreEventMarker(ev) {
     }
     stopPlay();
     suppressMobileNarrativeFit(2000);
-    setTime(ev.time);
+    moveNeedleTo(ev.time);
     if (typeof scheduleTimelineBandSync === 'function') {
       scheduleTimelineBandSync();
       requestAnimationFrame(function () { scheduleTimelineBandSync(); });
@@ -5725,7 +5725,7 @@ function onTimelineScrubPointerMove(e) {
   if (!tr) return;
   var trackRect = tr.getBoundingClientRect();
   var x = (clientX - trackRect.left) / trackRect.width;
-  setTime(linearToTime(Math.max(0, Math.min(1, x))));
+  moveNeedleTo(linearToTime(Math.max(0, Math.min(1, x))));
 }
 
 /**
@@ -5955,7 +5955,7 @@ function initTimeline() {
     if (kt.minor) tick.classList.add('is-minor');
     tick.innerHTML = '<div class="tl-tick-line"></div><span class="tl-tick-text" translate="no">' + (currentDataLang() === 'fr' ? kt.label.replace('.', ',') : kt.label) + '</span>';
     tick.style.cursor = 'pointer';
-    tick.addEventListener('click', () => setTime(kt.t));
+    tick.addEventListener('click', () => moveNeedleTo(kt.t));
     ticksRow.appendChild(tick);
   });
 
@@ -6002,7 +6002,7 @@ function initTimeline() {
       if (!trEl) return;
       const rect = trEl.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
-      setTime(linearToTime(Math.max(0, Math.min(1, x))));
+      moveNeedleTo(linearToTime(Math.max(0, Math.min(1, x))));
     });
   }
 
@@ -7042,7 +7042,7 @@ function activateEventFromBand(ev, markerEl) {
   /* A species picked earlier hides the milestones, and this click never reaches the listener that clears it */
   clearMapSpeciesFocus();
   if (typeof focusEventOnMap === 'function') focusEventOnMap(ev.id);
-  setTime(ev.time);
+  moveNeedleTo(ev.time);
   scheduleTimelineBandSync();
   requestAnimationFrame(function () { scheduleTimelineBandSync(); });
   if (place) {
@@ -7862,7 +7862,7 @@ function onTimelineSliderKeydown(e) {
   }[e.key];
   if (!step) return;
   e.preventDefault();
-  setTime(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) + step))));
+  moveNeedleTo(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) + step))));
 }
 
 /**
@@ -8038,6 +8038,15 @@ function resetMapToWorldView() {
   } catch (e) { /* ignore */ }
 }
 
+/** The person moved the needle: the figures appear and walk, as they do during Play. */
+function moveNeedleTo(time) {
+  setTime(time);
+  if (isPlaying) return; // the next Play tick takes care of the figures
+  _figuresFollowNeedle = true;
+  resumeAllFigureWalks();
+  checkAndSpawnFigures();
+}
+
 // Hub for "the user (or Play) moved in time".
 // Always: clamp, label, lane highlight, needle, walking-figure visibility.
 // Map: full updateMap() only when the set of living species changes;
@@ -8045,6 +8054,11 @@ function resetMapToWorldView() {
 function setTime(time) {
   const prevTime = currentTime;
   currentTime = Math.max(TIMELINE_MIN, Math.min(TIMELINE_MAX, time));
+  // A species picked earlier filters the map. Once the needle has left its period, that would leave the map empty.
+  if (_mapFocusSpeciesIds && !getVisibleSpecies().length) {
+    _mapFocusSpeciesIds = null;
+    _lastVisibleIds = '';
+  }
   // A manual jump (scrub, intro, rewind) must not stay frozen on the previous arrival.
   if (playbackArrivalCues && Math.abs(timeToLinear(currentTime) - timeToLinear(prevTime)) > 0.008) {
     _introHoldUntil = 0;
@@ -8216,6 +8230,9 @@ let showEvents = true;
 // Wrapping at TIMELINE_MAX jumps back to TIMELINE_MIN (loop).
 let playInterval = null;
 let isPlaying = false;
+/** True after the person moved the needle by hand; Pause sets it back to false and freezes the figures. */
+let _figuresFollowNeedle = false;
+function figuresMayMove() { return isPlaying || _figuresFollowNeedle; }
 /** Play-only: freeze the needle when a taxon first appears so the figure can pop in and start walking. */
 let playbackArrivalCues = false;
 let _introHoldUntil = 0;
@@ -8327,6 +8344,7 @@ function startPlay() {
 
 /** Stop the interval and freeze walking figures in place. */
 function stopPlay() {
+  _figuresFollowNeedle = false;
   if (!isPlaying) return;
   isPlaying = false;
   playbackArrivalCues = false;
@@ -8335,7 +8353,11 @@ function stopPlay() {
   // Cancel rAF loops but leave markers visible (pause — figures stay in place)
   Object.keys(speciesFigures).forEach(function(id) {
     const e = speciesFigures[id];
-    if (e && e.raf) { cancelAnimationFrame(e.raf); e.raf = null; }
+    if (e && e.raf) {
+      cancelAnimationFrame(e.raf);
+      e.raf = null;
+      if (e.walkState) e.walkState.pausedAt = performance.now() - e.walkState.t0;
+    }
   });
 
   const btn = document.getElementById('play-btn');
@@ -8443,7 +8465,7 @@ function migrationDisplayLegs(mig) {
   const resumeLng = eastward ? -179.9 : 179.9;
   return [
     { from: [fromLat, fromLng], to: [latB, edge], label: mig.label, hop: true },
-    { from: [latB, resumeLng], to: [toLat, wrapLng(toUnwrapped)], label: mig.label }
+    { from: [latB, resumeLng], to: [toLat, wrapLng(toUnwrapped)], label: mig.label, resumesHop: true }
   ];
 }
 
@@ -14290,9 +14312,13 @@ function clearAllWalkingFigures() {
 
 // Remove figures for species that are no longer in the visible time window
 function syncFigureVisibility() {
-  const visibleIds = new Set(getVisibleSpecies().map(function(s){ return s.id; }));
+  const reached = new Map(getVisibleSpecies().map(function (s) {
+    return [s.id, movementsAtTime(s).map(function (m) { return s.migrations.indexOf(m); })];
+  }));
   Object.keys(speciesFigures).forEach(function(id) {
-    if (!visibleIds.has(id)) {
+    // Going back before a movement: the figure must return to where it was.
+    const undone = reached.has(id) && Array.from(speciesFigures[id].walked).some(function (i) { return reached.get(id).indexOf(i) < 0; });
+    if (!reached.has(id) || undone) {
       const e = speciesFigures[id];
       if (e.raf) cancelAnimationFrame(e.raf);
       if (e.walkTimer) clearTimeout(e.walkTimer);
@@ -14324,6 +14350,16 @@ function migrationWalkDuration(mig) {
   const to = migrationEnd(mig);
   const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
   return Math.max(3000, Math.min(8000, 1500 + dist * 70));
+}
+
+/** Shorter when the needle is moved by hand: the person sets the pace. */
+function figureWalkMs(mig) {
+  const ms = migrationWalkDuration(mig);
+  if (isPlaying) return ms;
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 1;
+  } catch (e) { /* ignore */ }
+  return ms * 0.6;
 }
 
 /**
@@ -14374,8 +14410,7 @@ function spawnFigure(species) {
     if (body) {
       body.classList.add('is-arriving');
       body.addEventListener('animationend', function (ev) {
-        if (ev.animationName !== 'homininArrive') return;
-        body.classList.remove('is-arriving');
+        if (ev.animationName === 'homininArrive') body.classList.remove('is-arriving');
       });
     }
     marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
@@ -14405,25 +14440,31 @@ function spawnFigure(species) {
 // Start the next queued migration walk for a species
 function advanceFigure(id) {
   const e = speciesFigures[id];
-  if (!e || !e.marker || !e.migQueue.length || !isPlaying) return;
+  if (!e || !e.marker || !e.migQueue.length || !figuresMayMove()) return;
   startWalkFigure(id, e.migQueue.shift(), 0);
 }
 
 // Animate the figure along mig; resumeElapsed allows resuming after pause
-function startWalkFigure(id, mig, resumeElapsed) {
+function startWalkFigure(id, mig, resumeElapsed, resumeDur) {
   const e = speciesFigures[id];
   if (!e || !e.marker) return;
   // Unwrapped destination: keeps the walk continuous across the antimeridian
   // (and stops `dist` — hence the duration — being inflated by a 360° jump).
   const from = mig.from, to = migrationEnd(mig);
-  const dur  = migrationWalkDuration(mig);
+  const dur  = resumeDur || figureWalkMs(mig); // same pace after a pause, or the figure would jump
+  if (!resumeElapsed) {
+    // The departure is often far from where the figure stands: show it arrive there, or the jump goes unnoticed.
+    const at = e.marker.getLngLat();
+    const body = e.marker.getElement().querySelector('.maplibre-walking-figure-body');
+    if (body && !mig.resumesHop && Math.hypot(at.lat - from[0], at.lng - from[1]) > 3) body.classList.add('is-arriving');
+  }
   const t0   = performance.now() - resumeElapsed;
   e.walkState = { mig, from, to, dur, t0 };
 
   function step(now) {
     const entry = speciesFigures[id];
     if (!entry || !entry.marker) return; // extinct
-    if (!isPlaying) {
+    if (!figuresMayMove()) {
       // Pause: store elapsed so we can resume exactly
       entry.walkState.pausedAt = now - t0;
       entry.raf = null;
@@ -14452,21 +14493,23 @@ function resumeAllFigureWalks() {
     const e = speciesFigures[id];
     if (!e || !e.marker) return;
     if (e.walkState && !e.raf) {
-      startWalkFigure(id, e.walkState.mig, e.walkState.pausedAt || 0);
+      startWalkFigure(id, e.walkState.mig, e.walkState.pausedAt || 0, e.walkState.dur);
     } else if (!e.walkState && !e.raf && !e.walkTimer && e.migQueue.length) {
       advanceFigure(id); // pending migrations not yet started
     }
   });
 }
 
-// Called every play tick: spawn figures for newly visible species
+// Called every play tick, and when the needle is moved by hand: spawn figures for newly visible species
 function checkAndSpawnFigures() {
-  if (!isPlaying) return;
+  if (!figuresMayMove()) return;
   getVisibleSpecies().forEach(function(species) {
     spawnFigure(species);
     const e = speciesFigures[species.id];
     const legs = e ? takeNewMovementLegs(species, e.walked) : [];
     if (!legs.length) return;
+    // Play waits for this walk too, as it does for an arrival.
+    if (playbackArrivalCues) _introHoldUntil = Math.max(_introHoldUntil, performance.now() + arrivalHoldMs(legs));
     const idle = !e.walkState && !e.raf && !e.walkTimer && !e.migQueue.length;
     e.migQueue.push.apply(e.migQueue, legs);
     if (idle) advanceFigure(species.id);
@@ -16598,7 +16641,7 @@ window.addEventListener('load', initDataViewer);
     var tr = speciesTrackEl.getBoundingClientRect();
     if (tr.width < 8) return;
     var x = Math.max(0, Math.min(1, (clientX - tr.left) / tr.width));
-    setTime(linearToTime(x));
+    moveNeedleTo(linearToTime(x));
   }
 
   // Unfolded mobile timeline: the finger drags the timeline, with a short glide on release.
@@ -16606,7 +16649,7 @@ window.addEventListener('load', initDataViewer);
   function slides() { return isMobileViewport() && isMobileTimelineExpanded(); }
   function panBy(dx) {
     var w = document.getElementById('timeline-species-track').offsetWidth;
-    if (w > 8) setTime(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) - dx / w))));
+    if (w > 8) moveNeedleTo(linearToTime(Math.max(0, Math.min(1, timeToLinear(currentTime) - dx / w))));
   }
   /* Several touch moves can arrive in one frame: redraw the map once for all of them */
   function queuePan(dx) {
