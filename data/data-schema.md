@@ -20,14 +20,15 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `name` | Object with `fr` / `en` common labels → runtime `common` follows the catalogue language (`en` or `fr`) |
 | `hominin:periodStart`, `hominin:periodEnd` | Years BP (negative integers) → `start`, `end` |
 | `hominin:color` | Hex lane colour → `color` |
-| `hominin:regions` | Geographic ranges → `regions` |
+| `hominin:regions` | Broad regions → `regions`. Used to frame the map, not drawn |
 | `hominin:fossilSites` | Sites (`lat`/`lng`; note: no `age` in JSON) → `sites` |
 | `hominin:skinDesc`, `hominin:skinColor`, `hominin:skinVariant`, optional `hominin:skinVariantColor`, `hominin:skinSpectrumColors` | Pigmentation → nested `pigmentation.skin` |
 | `hominin:eyesDesc`, … | → `pigmentation.eyes` |
 | `hominin:hairDesc`, … | → `pigmentation.hair` |
 | `hominin:pigmentationCertainty`, `hominin:pigmentationCertLabel` | → `pigmentation.certainty`, `pigmentation.certLabel` |
 | `hominin:heightM`, `hominin:heightF`, `hominin:weightM`, `hominin:brain`, `hominin:dimorphism` | → `biometrics.*` |
-| `hominin:tools`, `hominin:debate`, `hominin:migrations` | Arrays / strings → same names on runtime object |
+| `hominin:tools`, `hominin:debate` | Array / string → same names on runtime object |
+| `hominin:migrations` | Documented movements only: `{from, to, label, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. Dates are negative years. Each `hominin:sources` entry is `"Author et al. (year) DOI"`. Must match the table “Movements shown on the map” of the morphology document. An empty array means that no movement is documented → `migrations` |
 | `hominin:taxonomyDebateLevel`, `hominin:taxonomyEvidenceType`, `hominin:behaviorDebateLevel`, `hominin:behaviorEvidenceType`, `hominin:pigmentationDebateLevel`, `hominin:pigmentationEvidenceType` | Uncertainty axes → copied onto runtime object by `adaptSpecies()` (`HOMININ_CERTAINTY_KEYS`) |
 | `hominin:lastReviewed` | Optional ISO date (`YYYY-MM-DD`). Copy the editorial **Last reviewed** when the entry is touched. Copied by `adaptSpecies()`. |
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
@@ -67,7 +68,7 @@ count, this document does not. Shape:
   },
   tools:      Array[String],
   debate:     String,
-  migrations: Array[{ from: [lat,lng], to: [lat,lng], label: String }],
+  migrations: Array[{ from: [lat,lng], to: [lat,lng], label, note, dateFrom, dateTo, debateLevel, evidenceType, sources: Array[String] }],
 
   // From species.json, copied in adaptSpecies — use bracket notation:
   "hominin:taxonomyDebateLevel":       String,
@@ -223,10 +224,10 @@ from the catalogue: when a pigmentation claim changes in `data/`, update them by
 ## Adding a new species — checklist
 
 - [ ] Add or extend the section(s) in `data/Hominins-Morphology-Pigmentation.md` with DOI, evidence type, and debate notes, **add a row to its consolidated summary table**, and list the `@id` in the catalogue identifier map — both are expected to cover every catalogue entry. Add each new DOI to `docs/scientific-references.md`.
-- [ ] Add a new `Species` object to `app/data/species.json` (`@id`, periods, regions, sites, migrations as `[lat,lng]`, the six `hominin:*DebateLevel` / `hominin:*EvidenceType` keys, `hominin:references` with at least one DOI, etc.).
+- [ ] Add a new `Species` object to `app/data/species.json` (`@id`, periods, regions, sites, sourced `hominin:migrations` or an empty array, the six `hominin:*DebateLevel` / `hominin:*EvidenceType` keys, `hominin:references` with at least one DOI, etc.).
 - [ ] Write `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
 - [ ] Regenerate the derived copies: `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`.
-- [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements).
+- [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements, movements).
 - [ ] Verify citations: `python scripts/check_dois.py`.
 - [ ] Run `node tests/run-all.js`. No count needs updating — the tests read the catalogue size from `app/data/species.json`.
 
@@ -235,7 +236,7 @@ from the catalogue: when a pigmentation claim changes in `data/`, update them by
 - [ ] Add the milestone to `data/Prehistoric-Chronology-Scientific-Reference.md` with `id`, `DebateLevel`, `EvidenceType`, and DOI. Name the first author in the reference cell — `check_dois.py` compares it against Crossref. Add each new DOI to `docs/scientific-references.md`.
 - [ ] Add a new `Event` to `app/data/events.json` (`@id`, `hominin:dateYearsBP`, `hominin:debateLevel`, `hominin:evidenceType`, `location`, `description`, …).
 - [ ] Write `hominin:plainTitle`, `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
-- [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements).
+- [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements, movements).
 - [ ] Regenerate the derived copies: `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`.
 - [ ] Verify citations: `python scripts/check_dois.py`.
 - [ ] Run `node tests/run-all.js`. No count needs updating — the tests read the catalogue size from `app/data/events.json`.

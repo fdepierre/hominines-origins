@@ -163,6 +163,17 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Villa et al. (2012) — Border Cave and the beginning of the Later Stone Age in South Africa | 10.1073/pnas.1202629109 | Later Stone Age at ~44 ka |
 | Scerri et al. (2021) — Continuity of the Middle Stone Age into the Holocene | 10.1038/s41598-020-79418-4 | Middle Stone Age until ~11 ka in Senegal |
 | Cameron et al. (2021) — Small body size phenotypes among Middle and Later Stone Age Southern Africans | 10.1016/j.jhevol.2020.102943 | Body size at Klasies River |
+| Ferring et al. (2011) — Earliest human occupations at Dmanisi (Georgian Caucasus) dated to 1.85–1.78 Ma | 10.1073/pnas.1106638108 | Dmanisi occupied 1.85–1.78 Ma |
+| Husson et al. (2022) — Javanese Homo erectus on the move in SE Asia circa 1.8 Ma | 10.1038/s41598-022-23206-9 | Arrival in Java, ~1.8 Ma |
+| Matsu’ura et al. (2020) — Age control of the first appearance datum for Javanese Homo erectus in the Sangiran area | 10.1126/science.aau8556 | Arrival in Java, ~1.3 Ma |
+| Timmermann et al. (2022) — Climate effects on archaic human habitats and species successions | 10.1038/s41586-022-04600-9 | Habitat model, Africa to Europe |
+| Kolobova et al. (2020) — Archaeological evidence for two separate dispersals of Neanderthals into southern Siberia | 10.1073/pnas.1918047117 | Eastern Europe to the Altai |
+| Groucutt et al. (2021) — Multiple hominin dispersals into Southwest Asia over the past 400,000 years | 10.1038/s41586-021-03863-y | Dispersals to Arabia and the Levant |
+| Vallini et al. (2024) — The Persian plateau served as hub for Homo sapiens after the main out of Africa dispersal | 10.1038/s41467-024-46161-7 | Main dispersal ~70–60 ka, hub |
+| Gandini et al. (2025) — Genomic evidence supports the “long chronology” for the peopling of Sahul | 10.1126/sciadv.ady9493 | Sahul settled ~60 ka, at least two routes |
+| Vallini et al. (2022) — Genetics and Material Culture Support Repeated Expansions into Paleolithic Eurasia from a Population Hub Out of Africa | 10.1093/gbe/evac045 | Expansions to Siberia and Europe |
+| Raghavan et al. (2015) — Genomic evidence for the Pleistocene and recent population history of Native Americans | 10.1126/science.aab3884 | Entry into the Americas, 23 ka at the earliest |
+| Hofmanová et al. (2016) — Early farmers from across Europe directly descended from Neolithic Aegeans | 10.1073/pnas.1523951113 | Early European farmers from the Aegean |
 
 ---
 

@@ -1436,9 +1436,9 @@ html[data-map-ready="1"] #map {
 #species-evidence { padding-top: var(--space-2); font-size: 14px; line-height: 1.45; }
 .evidence-legend { margin-bottom: 10px; color: var(--color-text-muted); }
 .evidence-topic { padding: 10px 0; border-top: 1px solid var(--color-border); }
-.evidence-topic:last-of-type { border-bottom: 1px solid var(--color-border); }
-.evidence-topic > h4 { margin: 0; font-size: 15px; }
-.evidence-topic > h5 { margin: 8px 0 0; font-size: 1em; font-weight: 600; }
+.evidence-movements { padding: 10px 0; border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+.evidence-topic > h4, .evidence-movements > h4 { margin: 0; font-size: 15px; }
+.evidence-topic > h5, .evidence-movements > h5 { margin: 8px 0 0; font-size: 1em; font-weight: 600; }
 .evidence-body .evidence-level { margin: 2px 0; font-weight: 600; }
 .evidence-gloss { color: var(--color-text-muted); }
 .evidence-body .uncertainty-notes { padding: 0; color: inherit; font-size: inherit; }
@@ -2605,17 +2605,53 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   justify-content: center;
 }
 .maplibre-migration-cue-arrow,
-.maplibre-migration-cue-dot {
-  transition: transform 0.18s, opacity 0.18s, filter 0.18s;
-}
+.maplibre-migration-cue-dot,
+.maplibre-migration-cue-date { --cue-ink: var(--cue-color); --cue-edge: #ffffff; }
+[data-theme="dark"] .maplibre-migration-cue-arrow,
+[data-theme="dark"] .maplibre-migration-cue-dot,
+[data-theme="dark"] .maplibre-migration-cue-date { --cue-ink: color-mix(in srgb, var(--cue-color) 65%, #ffffff); --cue-edge: #0b1a26; }
 .maplibre-migration-cue-arrow {
   display: block;
+  overflow: visible;
   transform-origin: center;
+  fill: var(--cue-ink);
+  stroke: var(--cue-edge);
+  stroke-width: 1.6;
+  paint-order: stroke;
 }
 .maplibre-migration-cue-dot {
-  border-radius: 50%;
-  border: 1.5px solid currentColor;
+  width: 7px;
+  height: 7px;
+  background: var(--cue-ink);
+  outline: 1.5px solid var(--cue-edge);
 }
+.maplibre-migration-cue-date {
+  padding: 0 4px;
+  border: 1px solid var(--cue-ink);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 11px/1.45 var(--font-body);
+  white-space: nowrap;
+}
+
+/* Key of the map signs */
+.map-key {
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 3;
+  max-width: 230px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 12px/1.35 var(--font-body);
+}
+.map-key summary { padding: 6px 10px; font-weight: 600; cursor: pointer; }
+.map-key ul { margin: 0; padding: 0 10px 8px; list-style: none; }
+.map-key li { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.map-key svg { flex: none; width: 34px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+.map-key .map-key-halo { fill: currentColor; stroke: none; opacity: 0.3; }
+.map-key .map-key-head { fill: currentColor; stroke: none; }
 .maplibre-walking-figure {
   pointer-events: none;
   z-index: 1;
@@ -3286,6 +3322,17 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <div id="welcome-hint">
         ▶ Press <strong style="color:var(--color-primary)">Play</strong> to watch evolution unfold
       </div>
+
+      <!-- Key of the map signs (folded on a phone, see initMapKey) -->
+      <details class="map-key" id="map-key" open>
+        <summary id="map-key-title">Map key</summary>
+        <ul>
+          <li><svg viewBox="0 0 34 16" aria-hidden="true"><circle cx="17" cy="8" r="5"/></svg><span id="map-key-point">Found here</span></li>
+          <li><svg viewBox="0 0 34 16" aria-hidden="true"><circle class="map-key-halo" cx="17" cy="8" r="8"/></svg><span id="map-key-halo">Probable presence nearby</span></li>
+          <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h24"/><path class="map-key-head" d="M33 8 23 3v10z"/></svg><span id="map-key-solid">Documented movement, broadly accepted</span></li>
+          <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h24" stroke-dasharray="5 3.5"/><path class="map-key-head" d="M33 8 23 3v10z"/></svg><span id="map-key-dashed">Documented movement, still debated</span></li>
+        </ul>
+      </details>
 
       <!-- Legend -->
       <div class="map-legend">
@@ -4027,6 +4074,7 @@ let mapLibreMap = null;
     source is still loading, so the map skipped updates while the date was moving. */
 let mapLibreReady = false;
 let mapLibreSitePopup = null;
+let mapLibreMovementPopup = null;
 let mapLibreEventPopup = null;
 let mapLibreSiteHandlersReady = false;
 const mapLibreEventMarkers = new Map();
@@ -4287,7 +4335,11 @@ function applyMapDataContrast() {
   const color = dark
     ? ['interpolate', ['linear'], 0.35, 0, ['to-color', ['get', 'color']], 1, '#ffffff']
     : ['get', 'color'];
+  if (mapLibreMap.getLayer('hominine-migrations-casing')) {
+    mapLibreMap.setPaintProperty('hominine-migrations-casing', 'line-color', dark ? '#0b1a26' : '#ffffff');
+  }
   [['hominine-migrations', 'line-color'],
+    ['hominine-migrations-debated', 'line-color'],
     ['hominine-sites', 'circle-stroke-color'],
     ['hominine-events-halo', 'circle-stroke-color']].forEach(function (pair) {
     if (mapLibreMap.getLayer(pair[0])) mapLibreMap.setPaintProperty(pair[0], pair[1], color);
@@ -4484,6 +4536,48 @@ function setMapSourceFeatures(id, features) {
   source.setData({ type: 'FeatureCollection', features: features });
 }
 
+/** Movements already begun at the needle. They then stay on the map, with their date, until the species leaves it. */
+function movementsAtTime(species) {
+  return (species.migrations || []).filter(function (m) { return !(m.dateFrom > currentTime); });
+}
+
+function isMovementDebated(mig) {
+  return mig.debateLevel === 'ACTIVE_DEBATE' || mig.debateLevel === 'SPECULATIVE_HYPOTHESIS';
+}
+
+/** "70,000–50,000 years ago", or without "ago" for the short label of the map. */
+function movementDateText(mig, short) {
+  const lang = currentDataLang() === 'fr' ? 'fr-FR' : 'en-GB';
+  const old = Math.abs(mig.dateFrom), young = Math.abs(mig.dateTo);
+  const million = young >= 1e6;
+  const n = [old, young].filter(function (y, i, all) { return all.indexOf(y) === i; }).map(function (y) {
+    return (million ? y / 1e6 : y).toLocaleString(lang);
+  }).join('–');
+  const key = short
+    ? (million ? 'plainMillionYearsOne' : 'plainYears')
+    : (million ? 'movementMillionYears' : 'movementYears');
+  return uiT(key, '{n} years').replace('{n}', n);
+}
+
+/** Lines are thicker during Play. */
+function paintMigrationLines() {
+  const width = isPlaying ? 4 : 2.5;
+  [['hominine-migrations', width], ['hominine-migrations-debated', width], ['hominine-migrations-casing', width + 3]].forEach(function (pair) {
+    if (mapLibreMap.getLayer(pair[0])) mapLibreMap.setPaintProperty(pair[0], 'line-width', pair[1]);
+  });
+}
+
+/** Hover card of an arrow: what moved, when, how sure, and on which articles. */
+function movementPopupHtml(species, mig) {
+  const E = bandTipEscapeHtml;
+  return '<div style="font-size:13px;line-height:1.5">' +
+    '<strong class="tip-title" style="--tip-color:' + E(species.color || '#d2a45f') + '">' + E(mig.label) + '</strong>' +
+    '<em class="tip-sub">' + scientificNameHtml(species.name) + '</em>' +
+    E(movementDateText(mig)) + '<br>' + E(mig.note || '') +
+    '<span class="tip-meta">' + E([certaintyDebateLevelLabel(mig.debateLevel, uiT), certaintyEvidShortLabel(mig.evidenceType, uiT)].join(' · ')) + '</span>' +
+    '<span class="tip-meta">' + E(mig.sources.map(function (src) { return src.replace(/\s*10\.\d{4,9}\/\S+/, ''); }).join(' ; ')) + '</span></div>';
+}
+
 /** Create GeoJSON sources/layers for ranges, migrations and sites if missing. */
 function ensureMapLibreSitesLayer() {
   if (!mapLibreMap || !mapLibreReady) return false;
@@ -4499,19 +4593,11 @@ function ensureMapLibreSitesLayer() {
       type: 'circle',
       source: 'hominine-ranges',
       paint: {
-        'circle-radius': [
-          'interpolate',
-          ['linear'],
-          ['zoom'],
-          1, ['/', ['get', 'radius'], 240000],
-          4, ['/', ['get', 'radius'], 65000],
-          7, ['/', ['get', 'radius'], 14000],
-        ],
+        // A drawing convention (probable presence near a find), not a measured area.
+        'circle-radius': ['interpolate', ['exponential', 2], ['zoom'], 0, 15, 2, 30, 7, 160],
         'circle-color': ['get', 'color'],
-        'circle-opacity': 0.08,
-        'circle-stroke-color': ['get', 'color'],
-        'circle-stroke-opacity': 0.32,
-        'circle-stroke-width': 1,
+        'circle-opacity': 0.42,
+        'circle-blur': 0.7,
       },
     });
   }
@@ -4522,21 +4608,20 @@ function ensureMapLibreSitesLayer() {
     });
   }
   if (!mapLibreMap.getLayer('hominine-migrations')) {
+    const round = { 'line-cap': 'round', 'line-join': 'round' };
+    mapLibreMap.addLayer({ id: 'hominine-migrations-casing', type: 'line', source: 'hominine-migrations', layout: round, paint: { 'line-opacity': 0.8 } });
+    // Solid when specialists broadly agree, dashed when the movement is debated.
     mapLibreMap.addLayer({
-      id: 'hominine-migrations',
-      type: 'line',
-      source: 'hominine-migrations',
-      layout: {
-        'line-cap': 'round',
-        'line-join': 'round',
-      },
-      paint: {
-        'line-color': ['get', 'color'],
-        'line-opacity': 0.8,
-        'line-width': 2,
-        'line-dasharray': [3, 2],
-      },
+      id: 'hominine-migrations', type: 'line', source: 'hominine-migrations', layout: round,
+      filter: ['!=', ['get', 'debated'], true], paint: { 'line-color': ['get', 'color'] },
     });
+    mapLibreMap.addLayer({
+      id: 'hominine-migrations-debated', type: 'line', source: 'hominine-migrations',
+      filter: ['==', ['get', 'debated'], true], paint: { 'line-color': ['get', 'color'], 'line-dasharray': [2.5, 1.8] },
+    });
+    // Invisible and wide: a thin line is hard to reach with a mouse or a finger.
+    mapLibreMap.addLayer({ id: 'hominine-migrations-hit', type: 'line', source: 'hominine-migrations', paint: { 'line-width': 16, 'line-opacity': 0 } });
+    paintMigrationLines();
   }
   if (!mapLibreMap.getSource('hominine-sites')) {
     mapLibreMap.addSource('hominine-sites', {
@@ -4583,6 +4668,7 @@ function ensureMapLibreSitesLayer() {
   applyMapDataContrast();
   if (!mapLibreSiteHandlersReady) {
     mapLibreSitePopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
+    mapLibreMovementPopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
     mapLibreMap.on('mouseenter', 'hominine-sites', function (e) {
       mapLibreMap.getCanvas().style.cursor = 'pointer';
       const f = e.features && e.features[0];
@@ -4605,6 +4691,34 @@ function ensureMapLibreSitesLayer() {
     mapLibreMap.on('mouseleave', 'hominine-sites', function () {
       mapLibreMap.getCanvas().style.cursor = '';
       if (mapLibreSitePopup) mapLibreSitePopup.remove();
+    });
+    const onSite = function (e) { return mapLibreMap.queryRenderedFeatures(e.point, { layers: ['hominine-sites'] }).length > 0; };
+    mapLibreMap.on('mousemove', 'hominine-migrations-hit', function (e) {
+      if (onSite(e) || (mapLibreEventPopup && mapLibreEventPopup.isOpen())) {
+        mapLibreMovementPopup.remove();
+        return;
+      }
+      const p = e.features[0].properties;
+      const species = SPECIES_DATA.find(s => s.id === p.speciesId);
+      const mig = species && species.migrations[p.index];
+      if (!mig) return;
+      mapLibreMap.getCanvas().style.cursor = 'pointer';
+      if (mapLibreMovementPopup.isOpen() && mapLibreMovementPopup._hoId === p.id) return;
+      mapLibreMovementPopup._hoId = p.id;
+      mapLibreMovementPopup.setLngLat(e.lngLat).setHTML(movementPopupHtml(species, mig)).addTo(mapLibreMap);
+      pinMapLibrePopupInMap(mapLibreMovementPopup);
+    });
+    mapLibreMap.on('mouseleave', 'hominine-migrations-hit', function (e) {
+      if (!onSite(e)) mapLibreMap.getCanvas().style.cursor = '';
+      mapLibreMovementPopup.remove();
+    });
+    mapLibreMap.on('click', 'hominine-migrations-hit', function (e) {
+      if (onSite(e)) return; // the site under the pointer answers
+      const species = SPECIES_DATA.find(s => s.id === e.features[0].properties.speciesId);
+      if (!species) return;
+      window._userPickedSpecies = true;
+      selectSpecies(species);
+      window._userPickedSpecies = false;
     });
     mapLibreMap.on('click', 'hominine-sites', function (e) {
       const f = e.features && e.features[0];
@@ -4944,23 +5058,15 @@ function updateMapLibreLabels() {
   });
 }
 
-/** SVG for a migration arrow or destination dot (rotated by bearing). */
-function mapLibreMigrationCueHtml(kind, species, bearing) {
-  const color = species.color || '#d2a45f';
-  if (kind === 'dot') {
-    const size = isPlaying ? 9 : 7;
-    return '<span class="maplibre-migration-cue-dot" style="' +
-      'display:block;width:' + size + 'px;height:' + size + 'px;' +
-      'color:' + bandTipEscapeHtml(color) + ';background:' + bandTipEscapeHtml(color) + ';' +
-      'opacity:' + (isPlaying ? '0.9' : '0.65') + ';' +
-      'filter:' + (isPlaying ? 'drop-shadow(0 0 6px ' + bandTipEscapeHtml(color) + ')' : 'drop-shadow(0 1px 2px rgba(0,0,0,0.55))') + '"></span>';
-  }
-  const size = isPlaying ? 16 : 13;
+/** Arrowhead (rotated by bearing), departure dot or date of a movement. */
+function mapLibreMigrationCueHtml(item) {
+  const color = bandTipEscapeHtml(item.species.color || '#d2a45f');
+  if (item.kind === 'date') return '<span class="maplibre-migration-cue-date" style="--cue-color:' + color + '">' + bandTipEscapeHtml(item.text) + '</span>';
+  if (item.kind === 'dot') return '<span class="maplibre-migration-cue-dot" style="--cue-color:' + color + '"></span>';
+  const size = isPlaying ? 22 : 18;
   return '<svg class="maplibre-migration-cue-arrow" width="' + size + '" height="' + size + '" viewBox="0 0 12 12" aria-hidden="true" style="' +
-    'opacity:' + (isPlaying ? '0.92' : '0.68') + ';' +
-    'transform:rotate(' + Number(bearing || 0) + 'deg);' +
-    'filter:' + (isPlaying ? 'drop-shadow(0 0 4px ' + bandTipEscapeHtml(color) + ')' : 'drop-shadow(0 1px 2px rgba(0,0,0,0.55))') + '">' +
-    '<path d="M6 1.2 10.3 10.2 6 8.1 1.7 10.2Z" fill="' + bandTipEscapeHtml(color) + '"/></svg>';
+    '--cue-color:' + color + ';transform:rotate(' + Number(item.bearing || 0) + 'deg)">' +
+    '<path d="M6 1.2 10.3 10.2 6 8.1 1.7 10.2Z"/></svg>';
 }
 
 /** Keep arrow + endpoint markers in sync with visible species migrations. */
@@ -4969,30 +5075,29 @@ function syncMapLibreMigrationCues(visible) {
   const cueItems = [];
   if (layerStates.migrations) {
     visible.forEach(function (species) {
-      species.migrations.forEach(function (mig, idx) {
+      movementsAtTime(species).forEach(function (mig) {
+        const idBase = species.id + '-migration-' + species.migrations.indexOf(mig) + '-';
         migrationDisplayLegs(mig).forEach(function (leg, legIdx) {
           const end = migrationEnd(leg);
           const bearing = getBearing(leg.from, leg.to);
-          const t = 0.65;
-          const idBase = species.id + '-migration-' + idx + '-' + legIdx;
-          cueItems.push({
-            id: idBase + '-arrow',
-            kind: 'arrow',
-            species: species,
-            bearing: bearing,
-            lngLat: [
-              leg.from[1] + (end[1] - leg.from[1]) * t,
-              leg.from[0] + (end[0] - leg.from[0]) * t,
-            ],
-          });
-          if (leg.hop) return; // the path goes on from the other edge: no arrival dot here
-          cueItems.push({
-            id: idBase + '-dot',
-            kind: 'dot',
-            species: species,
-            bearing: bearing,
-            lngLat: [end[1], end[0]],
-          });
+          const add = function (kind, t) {
+            cueItems.push({
+              id: idBase + legIdx + '-' + kind,
+              kind: kind,
+              species: species,
+              bearing: bearing,
+              text: kind === 'date' ? movementDateText(mig, true) : '',
+              lngLat: [
+                leg.from[1] + (end[1] - leg.from[1]) * t,
+                leg.from[0] + (end[0] - leg.from[0]) * t,
+              ],
+            });
+          };
+          // The arrowhead stops just short of the arrival, where a find is often drawn.
+          add('arrow', 0.92);
+          if (legIdx > 0) return; // same path, back from the other edge of the map
+          add('dot', 0);
+          add('date', 0.45);
         });
       });
     });
@@ -5007,7 +5112,7 @@ function syncMapLibreMigrationCues(visible) {
   });
 
   cueItems.forEach(function (item) {
-    const html = mapLibreMigrationCueHtml(item.kind, item.species, item.bearing);
+    const html = mapLibreMigrationCueHtml(item);
     const existing = mapLibreMigrationMarkers.get(item.id);
     if (existing) {
       existing.setLngLat(item.lngLat);
@@ -5019,7 +5124,15 @@ function syncMapLibreMigrationCues(visible) {
     el.className = 'maplibre-migration-cue';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML = el._hoHtml = html;
-    const marker = new maplibregl.Marker({ element: el })
+    const options = { element: el };
+    if (item.kind === 'date') {
+      // Below the line, on the side it leaves free, so that the date never hides the arrow.
+      el.style.zIndex = '2';
+      const rising = item.bearing % 180 < 90; // drawn like "/"
+      options.anchor = rising ? 'top-left' : 'top-right';
+      options.offset = [rising ? 7 : -7, 5];
+    }
+    const marker = new maplibregl.Marker(options)
       .setLngLat(item.lngLat)
       .addTo(mapLibreMap);
     /* Decorative: drop the “Map marker” button role that MapLibre adds */
@@ -5035,28 +5148,21 @@ function updateMapLibre() {
   updateMapLegend(visible);
   if (!ensureMapLibreSitesLayer()) return;
   const rangeFeatures = layerStates.range ? visible.flatMap(species =>
-    species.regions.map((region, idx) => ({
+    distinctLatLngs(species.sites).map((at, idx) => ({
       type: 'Feature',
-      geometry: { type: 'Point', coordinates: [region.lng, region.lat] },
-      properties: {
-        id: species.id + '-range-' + idx,
-        speciesId: species.id,
-        speciesName: species.name,
-        regionNote: region.note,
-        radius: region.radius * 0.5,
-        color: species.color,
-      },
+      geometry: { type: 'Point', coordinates: [at[1], at[0]] },
+      properties: { id: species.id + '-range-' + idx, speciesId: species.id, color: species.color },
     }))
   ) : [];
   const migrationFeatures = layerStates.migrations ? visible.flatMap(species =>
-    species.migrations.flatMap((mig, idx) => migrationDisplayLegs(mig).map((leg, legIdx) => ({
+    movementsAtTime(species).flatMap(mig => migrationDisplayLegs(mig).map((leg, legIdx) => ({
       type: 'Feature',
       geometry: { type: 'LineString', coordinates: [[leg.from[1], leg.from[0]], [leg.to[1], leg.to[0]]] },
       properties: {
-        id: species.id + '-migration-' + idx + '-' + legIdx,
+        id: species.id + '-migration-' + species.migrations.indexOf(mig) + '-' + legIdx,
         speciesId: species.id,
-        speciesName: species.name,
-        label: leg.label,
+        index: species.migrations.indexOf(mig),
+        debated: isMovementDebated(mig),
         color: species.color,
       },
     })))
@@ -5079,11 +5185,7 @@ function updateMapLibre() {
   setMapSourceFeatures('hominine-ranges', rangeFeatures);
   setMapSourceFeatures('hominine-migrations', migrationFeatures);
   setMapSourceFeatures('hominine-sites', siteFeatures);
-  try {
-    mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 1 : 0.8);
-    mapLibreMap.setPaintProperty('hominine-migrations', 'line-width', isPlaying ? 4 : 2);
-    mapLibreMap.setPaintProperty('hominine-migrations', 'line-dasharray', isPlaying ? [1, 0] : [3, 2]);
-  } catch (e) { /* ignore */ }
+  paintMigrationLines();
   syncMapLibreMigrationCues(visible);
   updateMapLibreEvents();
 }
@@ -6794,6 +6896,13 @@ function speciesEvidenceHtml(species, T) {
     ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
       p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)]
   ];
+  const moves = species.migrations || [];
+  const movements = '<section class="evidence-movements"><h4>' + E(T('movementsTitle', 'Its documented movements')) + '</h4>' +
+    (moves.length ? moves.map(function (m) {
+      return h5(m.label) + '<p>' + E(movementDateText(m)) + '</p>' +
+        '<p class="evidence-level"><span class="' + certaintyDebateLevelSwatchClass(m.debateLevel) + '" aria-hidden="true"></span> ' + E(capitalise(certaintyDebateLevelLabel(m.debateLevel, T))) + '</p>' +
+        '<p>' + E(T('evidenceType', 'Type of evidence') + T('colon', ': ') + certaintyEvidShortLabel(m.evidenceType, T)) + '</p>' + p(m.note) + sourceLinksHtml(m.sources);
+    }).join('') : p(T('movementsNone', 'No documented movement in this catalogue: the map shows only the places of discovery.'))) + '</section>';
   const known = topics.map(function (t) { return t[0]; });
   const others = refs.filter(function (r) { return known.indexOf(r['hominin:supports']) < 0; });
   const reviewed = species['hominin:lastReviewed'];
@@ -6811,7 +6920,7 @@ function speciesEvidenceHtml(species, T) {
         '<p class="evidence-gloss">' + E(t[2] + '. ' + certaintyDomainGloss(t[0], T)) + '</p>' +
         (evid ? '<p>' + E(T('evidenceType', 'Type of evidence') + T('colon', ': ') + evid) + '</p>' : '') + t[3] +
         articles(refs.filter(function (r) { return r['hominin:supports'] === t[0]; }), h5) + '</section>';
-    }).join('') +
+    }).join('') + movements +
     (species.debate ? h(T('debateSection', 'Active scientific debates')) + '<div class="debate-section" style="padding:0"><div class="debate-item">' + E(species.debate) + '</div></div>' : '') +
     articles(others, h) +
     (reviewed ? '<p class="evidence-reviewed">' + E(T('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '') + '</div>';
@@ -7845,6 +7954,7 @@ function updateNeedlePosition() {
 }
 
 let _lastVisibleIds = ''; // cache to avoid redundant full map rebuilds during play
+let _lastMovementsKey = '';
 let _fitNarrativeTimer = null; // debounce mobile fitBounds when visible species change
 /** After flyTo on a jalon, skip debounced fitBounds briefly (avoids zoom-then-unzoom flicker on phone). */
 let _suppressMobileNarrativeFitUntil = 0;
@@ -7862,7 +7972,7 @@ function collectNarrativeLatLngs(visible) {
   visible.forEach(function (s) {
     (s.sites || []).forEach(function (p) { latlngs.push([p.lat, p.lng]); });
     (s.regions || []).forEach(function (p) { latlngs.push([p.lat, p.lng]); });
-    (s.migrations || []).forEach(function (m) {
+    movementsAtTime(s).forEach(function (m) {
       if (m.from && m.from.length === 2) latlngs.push(m.from);
       if (m.to && m.to.length === 2) latlngs.push(m.to);
     });
@@ -7949,10 +8059,13 @@ function setTime(time) {
   // Always update animated migrations (cheap) and events (cumulative).
   const currentVisibleIds = getVisibleSpecies().map(s => s.id).join(',');
   const speciesChanged = currentVisibleIds !== _lastVisibleIds;
+  const movementsKey = getVisibleSpecies().map(s => movementsAtTime(s).length).join(',');
   if (speciesChanged) {
     _lastVisibleIds = currentVisibleIds;
     updateMap(); // full rebuild — ranges, sites, migrations, events, arrows
     scheduleFitMapToVisibleNarrative();
+  } else if (isPlaying && movementsKey !== _lastMovementsKey) {
+    updateMap(); // same species, but one of its movements has just begun
   } else if (isPlaying) {
     // During play with no species change: only refresh the animated arrows + events
     if (typeof updateAnimatedMigrations === 'function') updateAnimatedMigrations();
@@ -7960,6 +8073,8 @@ function setTime(time) {
   } else {
     updateMap(); // manual scrub — always full refresh
   }
+
+  _lastMovementsKey = movementsKey;
 
   // Panel update logic
   if (_demoLockSelection) return;
@@ -7989,6 +8104,11 @@ function setTime(time) {
 // =====================================================================
 // LAYER TOGGLES
 // =====================================================================
+/** The key of the map signs starts folded on a phone, where it would hide the map. */
+function initMapKey() {
+  if (isMobileViewport()) document.getElementById('map-key').open = false;
+}
+
 // Map layers stay on. `events` is a separate flag (showEvents);
 // sites / migrations / range sit on layerStates.
 function initLayerToggles() {
@@ -8342,11 +8462,7 @@ function updateAnimatedMigrations() {
   if (!mapLibreMap) return;
   try {
     const visible = getVisibleSpecies();
-    if (mapLibreMap.getLayer('hominine-migrations')) {
-      mapLibreMap.setPaintProperty('hominine-migrations', 'line-opacity', isPlaying ? 1 : 0.8);
-      mapLibreMap.setPaintProperty('hominine-migrations', 'line-width', isPlaying ? 4 : 2);
-      mapLibreMap.setPaintProperty('hominine-migrations', 'line-dasharray', isPlaying ? [1, 0] : [3, 2]);
-    }
+    paintMigrationLines();
     syncMapLibreMigrationCues(visible);
   } catch (e) { /* ignore */ }
 }
@@ -9345,16 +9461,27 @@ const _EMBEDDED_SPECIES = {
       "hominin:migrations": [
         {
           "from": [
-            2.0,
-            38.0
+            2,
+            38
           ],
           "to": [
             41.33,
             44.35
           ],
           "label": {
-            "fr": "Sortie d'Afrique vers le Caucase ~1,8 Ma",
-            "en": "Out of Africa to Caucasus ~1.8 Ma"
+            "fr": "De l’Afrique au Caucase",
+            "en": "Africa to the Caucasus"
+          },
+          "hominin:dateFrom": -1850000,
+          "hominin:dateTo": -1780000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Ferring et al. (2011) 10.1073/pnas.1106638108"
+          ],
+          "note": {
+            "fr": "Dmanisi a été occupé entre 1,85 et 1,78 million d’années. Les ancêtres auraient quitté l’Afrique plus tôt ; la route n’est pas connue.",
+            "en": "Dmanisi was occupied from 1.85 to 1.78 million years ago. The ancestors are thought to have left Africa earlier; the route is not known."
           }
         }
       ],
@@ -9566,44 +9693,28 @@ const _EMBEDDED_SPECIES = {
       "hominin:migrations": [
         {
           "from": [
-            5,
-            36
-          ],
-          "to": [
-            41.33,
-            44.1
-          ],
-          "label": {
-            "fr": "Sortie d'Afrique ~1,8 Ma",
-            "en": "Out of Africa ~1.8 Ma"
-          }
-        },
-        {
-          "from": [
-            41.33,
-            44.1
+            16,
+            101
           ],
           "to": [
             -7.46,
             110.83
           ],
           "label": {
-            "fr": "Dispersion asiatique ~1,5 Ma",
-            "en": "Asian dispersal ~1.5 Ma"
-          }
-        },
-        {
-          "from": [
-            41.33,
-            44.1
+            "fr": "De l’Asie du Sud-Est continentale à Java",
+            "en": "Mainland Southeast Asia to Java"
+          },
+          "hominin:dateFrom": -1800000,
+          "hominin:dateTo": -1300000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Husson et al. (2022) 10.1038/s41598-022-23206-9",
+            "Matsu’ura et al. (2020) 10.1126/science.aau8556"
           ],
-          "to": [
-            39.7,
-            115.9
-          ],
-          "label": {
-            "fr": "Dispersion Chine ~0,78 Ma",
-            "en": "China dispersal ~0.78 Ma"
+          "note": {
+            "fr": "Une équipe place l’arrivée à Java il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Le point de départ sur le continent n’est pas connu.",
+            "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
           }
         }
       ],
@@ -10154,16 +10265,27 @@ const _EMBEDDED_SPECIES = {
       "hominin:migrations": [
         {
           "from": [
-            8,
-            20
+            5,
+            36
           ],
           "to": [
             46,
             12
           ],
           "label": {
-            "fr": "Dispersion vers l'Europe ~600 ka",
-            "en": "Dispersal into Europe ~600 ka"
+            "fr": "De l’Afrique à l’Europe",
+            "en": "Africa to Europe"
+          },
+          "hominin:dateFrom": -700000,
+          "hominin:dateTo": -600000,
+          "hominin:debateLevel": "SPECULATIVE_HYPOTHESIS",
+          "hominin:evidenceType": "EVOLUTIONARY_INFERENCE",
+          "hominin:sources": [
+            "Timmermann et al. (2022) 10.1038/s41586-022-04600-9"
+          ],
+          "note": {
+            "fr": "Ce déplacement vient d’un modèle des climats et des habitats passés, pas de fossiles qui jalonneraient une route.",
+            "en": "This movement comes from a model of past climates and habitats, not from fossils that trace a route."
           }
         }
       ],
@@ -10387,35 +10509,44 @@ const _EMBEDDED_SPECIES = {
             "fr": "Extension orientale — ~70 ka",
             "en": "Eastern extension — ~70 ka"
           }
+        },
+        {
+          "name": {
+            "fr": "Grotte de Chagyrskaya (Altaï)",
+            "en": "Chagyrskaya Cave (Altai)"
+          },
+          "lat": 51.44,
+          "lng": 83.15,
+          "note": {
+            "fr": "74 restes néandertaliens — 59 à 49 ka",
+            "en": "74 Neanderthal remains — 59 to 49 ka"
+          }
         }
       ],
       "hominin:migrations": [
         {
           "from": [
-            47,
-            10
-          ],
-          "to": [
-            35,
+            48,
             38
           ],
-          "label": {
-            "fr": "Expansion vers Proche-Orient",
-            "en": "Expansion into the Near East"
-          }
-        },
-        {
-          "from": [
-            47,
-            10
-          ],
           "to": [
-            45,
-            65
+            51.44,
+            83.15
           ],
           "label": {
-            "fr": "Extension orientale ~70 ka",
-            "en": "Eastern extension ~70 ka"
+            "fr": "De l’Europe de l’Est à l’Altaï",
+            "en": "Eastern Europe to the Altai"
+          },
+          "hominin:dateFrom": -59000,
+          "hominin:dateTo": -49000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Kolobova et al. (2020) 10.1073/pnas.1918047117"
+          ],
+          "note": {
+            "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Les dates sont celles de l’occupation de la grotte. Les auteurs décrivent une autre arrivée, plus ancienne, dans l’Altaï.",
+            "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. The dates are those of the occupation of the cave. The authors describe an earlier, separate arrival in the Altai."
           }
         }
       ],
@@ -10615,36 +10746,7 @@ const _EMBEDDED_SPECIES = {
           }
         }
       ],
-      "hominin:migrations": [
-        {
-          "from": [
-            51.4,
-            84.67
-          ],
-          "to": [
-            35.2,
-            102.5
-          ],
-          "label": {
-            "fr": "Présence tibétaine (altitude)",
-            "en": "Tibetan presence (altitude)"
-          }
-        },
-        {
-          "from": [
-            51.4,
-            84.67
-          ],
-          "to": [
-            45.8,
-            126.53
-          ],
-          "label": {
-            "fr": "Dragon Man ~146 ka",
-            "en": "Dragon Man ~146 ka"
-          }
-        }
-      ],
+      "hominin:migrations": [],
       "hominin:taxonomyDebateLevel": "MODERATE_CONSENSUS",
       "hominin:taxonomyEvidenceType": "DIRECT_DATA",
       "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
@@ -11106,8 +11208,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. La grande dispersion vient d'une vague ultérieure (~60–70 ka).",
-        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main dispersal came with a later wave (~60–70 ka)."
+        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. La grande dispersion vient d'une vague ultérieure (~70 à 50 ka, date débattue).",
+        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main dispersal came with a later wave (~70 to 50 ka, date debated)."
       },
       "hominin:regions": [
         {
@@ -11165,16 +11267,28 @@ const _EMBEDDED_SPECIES = {
       "hominin:migrations": [
         {
           "from": [
-            5,
-            20
+            16,
+            34
           ],
           "to": [
-            32,
-            35.5
+            32.67,
+            35.07
           ],
           "label": {
-            "fr": "Sortie d'Afrique ~130 ka",
-            "en": "Out of Africa ~130 ka"
+            "fr": "De l’Afrique du Nord-Est au Levant",
+            "en": "Northeast Africa to the Levant"
+          },
+          "hominin:dateFrom": -130000,
+          "hominin:dateTo": -75000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Groucutt et al. (2021) 10.1038/s41586-021-03863-y",
+            "Grün et al. (2005) 10.1016/j.jhevol.2005.04.006"
+          ],
+          "note": {
+            "fr": "Plusieurs arrivées en Asie du Sud-Ouest sont possibles pendant cette période. Le tracé est schématique.",
+            "en": "Several dispersals into Southwest Asia are possible in this period. The route is schematic."
           }
         }
       ],
@@ -11358,7 +11472,61 @@ const _EMBEDDED_SPECIES = {
           }
         }
       ],
-      "hominin:migrations": [],
+      "hominin:migrations": [
+        {
+          "from": [
+            12,
+            38
+          ],
+          "to": [
+            32,
+            53
+          ],
+          "label": {
+            "fr": "Grande sortie d’Afrique",
+            "en": "Main dispersal out of Africa"
+          },
+          "hominin:dateFrom": -70000,
+          "hominin:dateTo": -50000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Vallini et al. (2024) 10.1038/s41467-024-46161-7",
+            "Hallett et al. (2025) 10.1038/s41586-025-09154-0"
+          ],
+          "note": {
+            "fr": "La date est débattue : il y a environ 70 000 à 60 000 ans pour certaines études, environ 50 000 pour d’autres. Le plateau perse est un lieu de séjour proposé.",
+            "en": "The date is debated: about 70,000 to 60,000 years ago for some studies, about 50,000 for others. The Persian plateau is one proposed place of stay."
+          }
+        },
+        {
+          "from": [
+            5,
+            102
+          ],
+          "to": [
+            -12.55,
+            132.97
+          ],
+          "label": {
+            "fr": "De l’Asie du Sud-Est à l’Australie",
+            "en": "Southeast Asia to Australia"
+          },
+          "hominin:dateFrom": -65000,
+          "hominin:dateTo": -47000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Gandini et al. (2025) 10.1126/sciadv.ady9493",
+            "Clarkson et al. (2017) 10.1038/nature22968",
+            "O’Connell et al. (2018) 10.1073/pnas.1808385115"
+          ],
+          "note": {
+            "fr": "La date est débattue : il y a environ 65 000 ans à Madjedbebe, environ 60 000 ans d’après l’ADN, et moins de 50 000 ans pour les critiques. L’ADN suggère au moins deux routes ; une seule est dessinée.",
+            "en": "The date is debated: about 65,000 years ago at Madjedbebe, about 60,000 from DNA, and less than 50,000 for critics. DNA suggests at least two routes; only one is drawn."
+          }
+        }
+      ],
       "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
       "hominin:taxonomyEvidenceType": "DIRECT_DATA",
       "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
@@ -11819,44 +11987,79 @@ const _EMBEDDED_SPECIES = {
       "hominin:migrations": [
         {
           "from": [
-            5,
-            36
+            32,
+            53
           ],
           "to": [
             57.3,
             69
           ],
           "label": {
-            "fr": "Grande sortie d'Afrique ~60–70 ka",
-            "en": "Main Out of Africa ~60–70 ka"
+            "fr": "De l’Asie du Sud-Ouest à la Sibérie",
+            "en": "Southwest Asia to Siberia"
+          },
+          "hominin:dateFrom": -45000,
+          "hominin:dateTo": -45000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Vallini et al. (2022) 10.1093/gbe/evac045",
+            "Fu et al. (2014) 10.1038/nature13810"
+          ],
+          "note": {
+            "fr": "L’homme d’Ust’-Ishim a vécu il y a environ 45 000 ans : le déplacement a donc eu lieu à ce moment-là ou avant.",
+            "en": "The man of Ust’-Ishim lived about 45,000 years ago, so the movement took place at that time or before."
           }
         },
         {
           "from": [
-            57.3,
-            69
+            32,
+            53
           ],
           "to": [
-            -33.73,
-            143.05
+            47,
+            14
           ],
           "label": {
-            "fr": "Peuplement Australie ~50 ka",
-            "en": "Peopling of Australia ~50 ka"
+            "fr": "De l’Asie du Sud-Ouest à l’Europe",
+            "en": "Southwest Asia to Europe"
+          },
+          "hominin:dateFrom": -45000,
+          "hominin:dateTo": -38000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Vallini et al. (2022) 10.1093/gbe/evac045"
+          ],
+          "note": {
+            "fr": "Au moins deux vagues successives sont proposées d’après l’ADN et les outils de pierre. Le lieu de départ n’est pas situé avec précision.",
+            "en": "At least two successive waves are proposed from DNA and stone tools. The place of departure is not located precisely."
           }
         },
         {
           "from": [
-            57.3,
-            69
+            60,
+            105
           ],
           "to": [
             55,
             -120
           ],
           "label": {
-            "fr": "Béringie → Amériques ~16–20 ka",
-            "en": "Beringia → Americas ~16–20 ka"
+            "fr": "De la Sibérie aux Amériques",
+            "en": "Siberia to the Americas"
+          },
+          "hominin:dateFrom": -23000,
+          "hominin:dateTo": -13000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Raghavan et al. (2015) 10.1126/science.aab3884",
+            "Springer et al. (2026) 10.1126/sciadv.aeh0707"
+          ],
+          "note": {
+            "fr": "L’ADN indique une entrée il y a 23 000 ans au plus tôt, après un séjour en Béringie. Des empreintes de pas à White Sands (Nouveau-Mexique), datées de 23 500 à 21 700 ans, s’accordent mal avec une entrée tardive.",
+            "en": "DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry."
           }
         }
       ],
@@ -12235,15 +12438,27 @@ const _EMBEDDED_SPECIES = {
         {
           "from": [
             39,
-            33
+            30
           ],
           "to": [
             48,
-            18
+            16
           ],
           "label": {
-            "fr": "Expansion agriculteurs anatoliens ~7 000 ans",
-            "en": "Anatolian farmer expansion ~7,000 years"
+            "fr": "De l’Égée et de l’Anatolie à l’Europe centrale",
+            "en": "Aegean and Anatolia to central Europe"
+          },
+          "hominin:dateFrom": -9000,
+          "hominin:dateTo": -7000,
+          "hominin:debateLevel": "STRONG_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Hofmanová et al. (2016) 10.1073/pnas.1523951113",
+            "Haak et al. (2015) 10.1038/nature14317"
+          ],
+          "note": {
+            "fr": "L’ADN des premiers agriculteurs d’Europe les relie à l’Égée et à l’Anatolie. Le tracé est schématique.",
+            "en": "The DNA of the first farmers of Europe links them to the Aegean and Anatolia. The route is schematic."
           }
         }
       ],
@@ -12444,12 +12659,24 @@ const _EMBEDDED_SPECIES = {
             40
           ],
           "to": [
-            52,
-            18
+            51,
+            12
           ],
           "label": {
-            "fr": "Migration Yamna → Europe ~5 000 ans",
-            "en": "Yamnaya → Europe migration ~5,000 years"
+            "fr": "De la steppe pontique à l’Europe centrale",
+            "en": "Pontic steppe to central Europe"
+          },
+          "hominin:dateFrom": -4500,
+          "hominin:dateTo": -4500,
+          "hominin:debateLevel": "STRONG_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Haak et al. (2015) 10.1038/nature14317",
+            "Allentoft et al. (2015) 10.1038/nature14507"
+          ],
+          "note": {
+            "fr": "L’ADN montre une arrivée importante depuis la steppe. Le lien avec la diffusion des langues est une autre question.",
+            "en": "DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question."
           }
         }
       ],
@@ -13749,7 +13976,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '76d8044302a9';
+const DATA_VERSION = '6b817e12f238';
 async function loadData() {
   let sj, ej;
   try {
@@ -13902,6 +14129,12 @@ function adaptSpecies(item) {
       from:  m.from,
       to:    m.to,
       label: pickLang(m.label),
+      note:  pickLang(m.note),
+      dateFrom:     m['hominin:dateFrom'],
+      dateTo:       m['hominin:dateTo'],
+      debateLevel:  m['hominin:debateLevel'],
+      evidenceType: m['hominin:evidenceType'],
+      sources:      m['hominin:sources'] || [],
     })),
   };
   HOMININ_CERTAINTY_KEYS.forEach((k) => {
@@ -13984,7 +14217,7 @@ function relocaliseData() {
 // Lifecycle: appear at origin → walk migrations → stay → vanish at extinction
 // Pause freezes figures in place; Play resumes walks from exact position
 // =====================================================================
-// speciesFigures[id] = { marker, migQueue, walkState, raf }
+// speciesFigures[id] = { marker, migQueue, walked, walkState, raf }
 // walkState = { mig, from, to, dur, t0, pausedAt } | null
 const speciesFigures = {};
 
@@ -14093,34 +14326,19 @@ function migrationWalkDuration(mig) {
 }
 
 /**
- * Published migrations when the catalogue has them.
- * Otherwise, during Play only, walk distinct fossil sites so a new taxon
- * still appears and then moves. No migration line is drawn for that tour:
- * it shows where fossils are known, not a claimed route.
+ * Legs of the documented movements that have begun and that this figure has not walked yet.
+ * A species without a documented movement stays where it was found: walking it from
+ * one fossil site to the next would suggest a route that nobody has shown.
  */
-function movementQueue(species) {
-  const published = (species.migrations || []).filter(function (m) {
-    return m && m.from && m.to && m.from.length === 2 && m.to.length === 2;
+function takeNewMovementLegs(species, walked) {
+  const legs = [];
+  movementsAtTime(species).forEach(function (m) {
+    const index = species.migrations.indexOf(m);
+    if (walked.has(index)) return;
+    walked.add(index);
+    migrationDisplayLegs(m).forEach(function (leg) { legs.push(leg); });
   });
-  if (published.length) {
-    const legs = [];
-    published.forEach(function (m) {
-      migrationDisplayLegs(m).forEach(function (leg) { legs.push(leg); });
-    });
-    return legs;
-  }
-  if (!playbackArrivalCues) return [];
-  const pts = distinctLatLngs(species.sites);
-  const queue = [];
-  for (let i = 0; i < pts.length - 1; i++) {
-    queue.push({ from: pts[i], to: pts[i + 1], label: '' });
-  }
-  // One locality only: step in from nearby so the arrival is still a movement.
-  // No migration line is drawn; this is not a claimed route.
-  if (!queue.length && pts.length === 1) {
-    queue.push({ from: [pts[0][0], pts[0][1] - 8], to: pts[0], label: '' });
-  }
-  return queue;
+  return legs;
 }
 
 function arrivalHoldMs(queue) {
@@ -14140,7 +14358,8 @@ function armArrivalHold(species, queue) {
 // Spawn a figure for a newly visible species and queue its movement
 function spawnFigure(species) {
   if (speciesFigures[species.id]) return;
-  const queue = movementQueue(species);
+  const walked = new Set();
+  const queue = takeNewMovementLegs(species, walked);
   const site0 = species.sites && species.sites[0];
   const region0 = species.regions && species.regions[0];
   const origin = (queue[0] && queue[0].from)
@@ -14166,6 +14385,7 @@ function spawnFigure(species) {
   speciesFigures[species.id] = {
     marker   : marker,
     migQueue : queue,
+    walked   : walked,
     walkState: null,
     raf      : null,
     walkTimer: null,
@@ -14243,6 +14463,12 @@ function checkAndSpawnFigures() {
   if (!isPlaying) return;
   getVisibleSpecies().forEach(function(species) {
     spawnFigure(species);
+    const e = speciesFigures[species.id];
+    const legs = e ? takeNewMovementLegs(species, e.walked) : [];
+    if (!legs.length) return;
+    const idle = !e.walkState && !e.raf && !e.walkTimer && !e.migQueue.length;
+    e.migQueue.push.apply(e.migQueue, legs);
+    if (idle) advanceFigure(species.id);
   });
 }
 
@@ -15270,6 +15496,7 @@ function bootApp() {
     scheduleTimelineBandSync();
   });
   initLayerToggles();
+  initMapKey();
   initThemeToggle();
 
   function afterMapInited() {
@@ -15499,6 +15726,15 @@ const TRANSLATIONS = {
         slideTimeline: '◄ drag or tap the timeline ►',
         welcomeHint: '▶ Press <strong style="color:var(--color-primary)">Play</strong> to watch evolution unfold',
         legendTitle: 'Visible species',
+        mapKeyTitle: 'Map key',
+        mapKeyPoint: 'Found here',
+        mapKeyHalo: 'Probable presence nearby',
+        mapKeySolid: 'Documented movement, broadly accepted',
+        mapKeyDashed: 'Documented movement, still debated',
+        movementYears: '{n} years ago',
+        movementMillionYears: '{n} million years ago',
+        movementsTitle: 'Its documented movements',
+        movementsNone: 'No documented movement in this catalogue: the map shows only the places of discovery.',
         skinBand: 'Skin', eventsBand: 'Milestones',
         layerSites: 'Fossil sites', layerMigrations: 'Migrations',
         layerRange: 'Ranges', layerEvents: 'Cultural milestones',
@@ -15678,6 +15914,15 @@ const TRANSLATIONS = {
         slideTimeline: '◄ glissez ou touchez la frise ►',
         welcomeHint: '▶ Appuyez sur <strong style="color:var(--color-primary)">Lecture</strong> pour voir l’évolution se dérouler',
         legendTitle: 'Espèces visibles',
+        mapKeyTitle: 'Lire la carte',
+        mapKeyPoint: 'Trouvé ici',
+        mapKeyHalo: 'Présence probable autour',
+        mapKeySolid: 'Déplacement documenté, largement admis',
+        mapKeyDashed: 'Déplacement documenté, encore débattu',
+        movementYears: 'il y a {n} ans',
+        movementMillionYears: 'il y a {n} million d’années',
+        movementsTitle: 'Ses déplacements documentés',
+        movementsNone: 'Aucun déplacement documenté dans ce catalogue : la carte montre seulement les lieux de découverte.',
         skinBand: 'Peau', eventsBand: 'Jalons',
         layerSites: 'Sites fossiles', layerMigrations: 'Migrations',
         layerRange: 'Aires de répartition', layerEvents: 'Jalons culturels',
@@ -16064,6 +16309,10 @@ function applyTranslations() {
   // Legend title
   const legTitle = document.querySelector('.map-legend-title');
   if (legTitle) legTitle.textContent = t('ui.legendTitle');
+  [['title', 'mapKeyTitle'], ['point', 'mapKeyPoint'], ['halo', 'mapKeyHalo'], ['solid', 'mapKeySolid'], ['dashed', 'mapKeyDashed']].forEach(function (k) {
+    const el = document.getElementById('map-key-' + k[0]);
+    if (el) el.textContent = t('ui.' + k[1]);
+  });
 
   // Welcome hint (innerHTML to allow the <strong>)
   const wh = document.getElementById('welcome-hint');

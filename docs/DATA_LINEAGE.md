@@ -35,7 +35,7 @@ app/index.html            ← derived embedded mirror
 - **`data/`** is the editorial source of truth: English scientific reference
   documents with DOI links, evidence types, and debate notes. `scripts/check_md_json.py`
   opens these files only to verify that catalogue identifiers, DOIs,
-  `DebateLevel` / `EvidenceType` tokens, dates and measurements match `app/data/*.json`. It does not
+  `DebateLevel` / `EvidenceType` tokens, dates, measurements and movements match `app/data/*.json`. It does not
   generate JSON. Keeping prose aligned with JSON remains a human process.
 - **`app/data/`** is the executable source of truth: what the running app and the
   non-regression tests actually consume. Counts and field values here win over
