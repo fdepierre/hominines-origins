@@ -16,8 +16,8 @@
       "@id": "sahelanthropus",
       "taxon:scientificName": "Sahelanthropus tchadensis",
       "name": {
-        "fr": "Toumaï — le plus ancien préhumain",
-        "en": "Toumaï — earliest known prehuman"
+        "fr": "Toumaï — peut-être le plus ancien préhumain",
+        "en": "Toumaï — possibly the earliest known prehuman"
       },
       "hominin:periodStart": -7200000,
       "hominin:periodEnd": -6800000,
@@ -2529,14 +2529,14 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (allèles fixés)",
-        "en": "Very dark/black (fixed alleles)"
+        "fr": "Très sombre / noire (déduit)",
+        "en": "Very dark/black (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
-        "fr": "Bruns foncés (fixés)",
-        "en": "Dark brown (fixed)"
+        "fr": "Bruns foncés (déduit)",
+        "en": "Dark brown (inferred)"
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
@@ -2544,10 +2544,10 @@
         "en": "Black coiled"
       },
       "hominin:hairColor": "#080400",
-      "hominin:pigmentationCertainty": "dna-direct",
+      "hominin:pigmentationCertainty": "inference",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN africain ancien (Nature 2025)",
-        "en": "✅ Ancient African DNA (Nature 2025)"
+        "fr": "⚠️ Inférence évolutive",
+        "en": "⚠️ Evolutionary inference"
       },
       "hominin:tools": [
         {
@@ -2645,8 +2645,8 @@
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
-      "hominin:pigmentationEvidenceType": "DIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
           "name": "Hublin et al. (2017) 10.1038/nature22336",
@@ -2665,12 +2665,12 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Tout indique qu’ils avaient la peau très foncée.",
-        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. Everything indicates that they had very dark skin."
+        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Ils avaient sans doute la peau très foncée.",
+        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. They probably had very dark skin."
       },
       "hominin:plainOpen": {
-        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent.",
-        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent."
+        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
+        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
       }
     },
     {
@@ -3288,8 +3288,8 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Sombre (347/348 individus sur toute la période)",
-        "en": "Dark (347/348 individuals across the period)"
+        "fr": "Sombre chez presque tous les individus étudiés (12 génomes du Paléolithique)",
+        "en": "Dark in almost all individuals studied (12 Palaeolithic genomes)"
       },
       "hominin:skinColor": "#4a2800",
       "hominin:skinVariant": null,
@@ -3307,8 +3307,8 @@
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — 348 génomes (PNAS 2025)",
-        "en": "✅ Direct DNA — 348 genomes (PNAS 2025)"
+        "fr": "✅ ADN direct — 12 génomes du Paléolithique (PNAS 2025)",
+        "en": "✅ Direct DNA — 12 Palaeolithic genomes (PNAS 2025)"
       },
       "hominin:tools": [
         {

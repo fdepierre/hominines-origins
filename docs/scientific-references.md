@@ -112,7 +112,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Harmand et al. (2015) — 3.3-million-year-old stone tools from Lomekwi 3, West Turkana, Kenya | 10.1038/nature14464 | Lomekwian tools — oldest known |
 | Aubert et al. (2019) — Earliest hunting scene in prehistoric art | 10.1038/s41586-019-1806-y | Sulawesi figurative art |
 | Hoffmann et al. (2018) — U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art | 10.1126/science.aap7778 | Neanderthal cave art |
-| Jaubert et al. (2016) — Early Neanderthal constructions deep in Bruniquel Cave | 10.1038/nature18291 | Bruniquel ritual structure |
+| Jaubert et al. (2016) — Early Neanderthal constructions deep in Bruniquel Cave | 10.1038/nature18291 | Bruniquel stalagmite structures |
 | McBrearty & Brooks (2000) — The revolution that wasn't | 10.1006/jhev.2000.0435 | Middle Stone Age symbolism |
 | Hublin et al. (2017) — New fossils from Jebel Irhoud | 10.1038/nature22336 | H. sapiens at 315 ka |
 | Posth et al. (2023) — Palaeogenomics of Upper Palaeolithic to Neolithic European hunter-gatherers | 10.1038/s41586-023-05726-0 | European hunter-gatherer population history |

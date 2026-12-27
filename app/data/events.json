@@ -514,8 +514,8 @@
       "@type": "Event",
       "@id": "jebel-irhoud",
       "name": {
-        "fr": "Premier H. sapiens moderne (Jebel Irhoud)",
-        "en": "First modern H. sapiens (Jebel Irhoud)"
+        "fr": "H. sapiens anciens (Jebel Irhoud)",
+        "en": "Early H. sapiens (Jebel Irhoud)"
       },
       "hominin:icon": "🦴",
       "hominin:color": "#C04010",
@@ -525,8 +525,8 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Hublin et al., Nature 546:289 (2017) 10.1038/nature22336; Richter et al., Nature 546:293 (2017) 10.1038/nature22335",
       "description": {
-        "fr": "5 individus H. sapiens à Jebel Irhoud (Maroc), datation TL 315±34 ka. Mosaïque de traits modernes (face plate) et archaïques (neurocrâne allongé). Infirme le modèle d'origine est-africaine unique.",
-        "en": "5 H. sapiens individuals at Jebel Irhoud (Morocco), TL dating 315±34 ka. Mosaic of modern (flat face) and archaic (elongated neurocranium) traits. Refutes the single East-African origin model."
+        "fr": "5 individus H. sapiens à Jebel Irhoud (Maroc), datation TL 315±34 ka. Mosaïque de traits modernes (face plate) et archaïques (neurocrâne allongé). Pour les auteurs, plaide contre une origine limitée à l'Afrique de l'Est et pour une évolution à l'échelle du continent.",
+        "en": "5 H. sapiens individuals at Jebel Irhoud (Morocco), TL dating 315±34 ka. Mosaic of modern (flat face) and archaic (elongated neurocranium) traits. The authors argue against an origin restricted to East Africa and for evolution across the whole continent."
       },
       "location": {
         "@type": "Place",
@@ -639,8 +639,8 @@
       "@type": "Event",
       "@id": "bruniquel",
       "name": {
-        "fr": "Structures rituelles Néandertal",
-        "en": "Neanderthal ritual structures"
+        "fr": "Structures de Bruniquel (Néandertal)",
+        "en": "Bruniquel structures (Neanderthal)"
       },
       "hominin:icon": "🗺",
       "hominin:color": "#2070B0",
@@ -650,8 +650,8 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Jaubert et al., Nature 534:111 (2016) 10.1038/nature18291",
       "description": {
-        "fr": "Structures en stalagmites à 336m de profondeur — Bruniquel, France. Plus ancien usage intentionnel de l'espace souterrain.",
-        "en": "Stalagmite structures 336m deep — Bruniquel, France. Oldest known intentional use of underground space."
+        "fr": "Structures en stalagmites brisées, à 336 m de l'entrée — grotte de Bruniquel, France. Montrent un usage intentionnel de l'espace souterrain profond. Fonction inconnue : l'usage rituel est une interprétation.",
+        "en": "Structures of broken stalagmites, 336 m from the entrance — Bruniquel Cave, France. They show intentional use of deep underground space. Function unknown: ritual use is an interpretation."
       },
       "location": {
         "@type": "Place",
@@ -759,19 +759,19 @@
       "@type": "Event",
       "@id": "burial-tinshemet",
       "name": {
-        "fr": "1ère sépulture intentionnelle (révisé)",
-        "en": "1st intentional burial (revised)"
+        "fr": "Sépultures de Tinshemet, parmi les plus anciennes",
+        "en": "Tinshemet burials, among the oldest known"
       },
       "hominin:icon": "⚰",
       "hominin:color": "#D07010",
-      "hominin:dateYearsBP": -110000,
+      "hominin:dateYearsBP": -100000,
       "hominin:category": "symbolic",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
       "description": {
-        "fr": "5 individus en position fœtale + ocre + objets rituels — Tinshemet Cave, Israël. Révisé de 100 000 à 110 000 ans (Nature Human Behaviour 2025).",
-        "en": "5 individuals in foetal position + ochre + ritual objects — Tinshemet Cave, Israel. Revised from 100,000 to 110,000 years (Nature Human Behaviour 2025)."
+        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, Israël. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
+        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, Israel. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
       },
       "location": {
         "@type": "Place",
@@ -1010,8 +1010,8 @@
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y; Gelabert et al., Science Advances (2026) 10.1126/sciadv.aeh6128",
       "description": {
-        "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Deux vagues de dispersion confirmées par génomique (2024).",
-        "en": "First major H. sapiens material culture in Europe (43–28 ka). Two dispersal waves confirmed by genomics (2024)."
+        "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Un modèle numérique (2024), fondé sur des données archéologiques et climatiques, propose quatre phases de peuplement : exploration, expansion, recul, reprise.",
+        "en": "First major H. sapiens material culture in Europe (43–28 ka). A numerical model (2024), built on archaeological and climate data, proposes four settlement phases: exploration, expansion, retreat, recovery."
       },
       "location": {
         "@type": "Place",

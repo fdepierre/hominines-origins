@@ -52,7 +52,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 ***
 ## 0a. *Sahelanthropus tchadensis* (Toumaï) — ~7 million years
 <!-- catalogue-id: sahelanthropus -->
-**Phylogeny:** Oldest known pre-human, discovered in 2001 at Toros-Menalla (Djourab Desert, Chad) by the French–Chadian MPFT mission led by Michel Brunet.[^T1]
+**Phylogeny:** Possibly the oldest known pre-human (its hominin status is debated), discovered in 2001 at Toros-Menalla (Djourab Desert, Chad) by the French–Chadian MPFT mission led by Michel Brunet.[^T1]
 
 **Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm, sexes not separated; estimated weight ~35 kg (inferred from femur TM 266-01-063).
 
@@ -269,7 +269,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 <!-- catalogue-id: sapiens-africa -->
 **Phylogeny:** Jebel Irhoud fossils (315,000 years): a mosaic of modern (flat face) and archaic (elongated neurocranium) traits. Omo Kibish (195,000 years, revised to 233,000) and Herto (160,000 years) fossils: closer to present-day humans.[^15][^16]
 
-**Pigmentation ✅ Direct ancient DNA:** *Nature* (2025, Jakobsson & Schlebusch, Uppsala/Cape Town): 28 ancient genomes from southern Africa (10,200 to 150 years BP) show that alleles for strong pigmentation, brown eyes, and lactose non-persistence are fixed throughout the ancestral population — dark skin is the robustly supported ancestral condition for *H. sapiens*, not an assumption.
+**Pigmentation ⚠️ Evolutionary inference:** skin colour is inferred from adaptation to ultraviolet radiation.[^2] No DNA from this phase (315–100 ka) is cited here. *Nature* (2025, Jakobsson & Schlebusch, Uppsala/Cape Town): 28 ancient genomes from southern Africa (10,200 to 150 years BP) show that alleles for strong pigmentation, brown eyes, and lactose non-persistence are fixed in these much more recent individuals. They support dark skin as the ancestral condition for *H. sapiens*, but do not observe it directly at 315–100 ka.
 
 ***
 ## 7b. *Homo sapiens* — Levant — 130,000 to 90,000 years
@@ -304,7 +304,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 
 **Morphology:** the globular braincase of living people is reached gradually, between about 100 and 35 ka.[^SL3]
 
-**Pigmentation ✅ Direct DNA:** dark skin in 347 of 348 individuals; light eyes become more common at ~14–4 ka.[^17]
+**Pigmentation ✅ Direct DNA:** dark skin in almost all of the 12 Palaeolithic individuals studied (one, Kostenki 14, is intermediate). The study covers 348 genomes, all periods included. Light eyes become more common at ~14–4 ka.[^17]
 
 **Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained.
 
@@ -360,10 +360,10 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 | neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / ~54 | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
-| sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ✅ African DNA |
+| sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ⚠️ Evolutionary inference |
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
 | sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
-| sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** (347/348 individuals) | Dark; light-eye peak ~14–4 ka | Dark | ✅ 348 genomes |
+| sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** in almost all of 12 individuals | Dark; light-eye peak ~14–4 ka | Dark | ✅ Direct DNA (12 Palaeolithic genomes) |
 | sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
 | sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~167 / ~156 (Bronze Age) | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
@@ -392,7 +392,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-levant | 2, SL1, SL2, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-upper-paleo | 17, UP1, UP2, UP3, SL3 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |

@@ -405,76 +405,23 @@ a { color: var(--color-primary); }
   margin: 0 0 var(--space-4);
 }
 
-/* Panel — compact scientific certainty (tri-icon in header) */
-.side-panel-header--certainty {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
-  column-gap: var(--space-3);
-  row-gap: var(--space-2);
-}
 .side-panel-header-text {
   max-width: 100%;
 }
-.side-panel-header--certainty .side-panel-header-text {
-  /* minmax(0,1fr) côté grid + min-width ici : évite une colonne titre quasi nulle (affichage lettre à lettre) */
-  min-width: 0;
-}
-.certainty-tri-slot {
-  position: relative;
-  margin-top: 2px;
-  justify-self: end;
-  z-index: 1201;
-}
-.certainty-tri-hit {
-  display: block;
-  outline: none;
-  cursor: help;
-  border: none;
-  background: transparent;
-  padding: 0;
-  border-radius: 50%;
-  line-height: 0;
-}
-.certainty-tri-hit:focus-visible {
-  box-shadow: 0 0 0 2px var(--color-primary);
-}
-.certainty-tri-svg {
-  display: block;
-  width: 44px;
-  height: 44px;
-  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
-}
-.certainty-tri-wedge {
-  stroke: var(--color-surface);
-  stroke-width: 1.25;
-  stroke-linejoin: round;
-}
-.certainty-tri-wedge--strong { fill: var(--certainty-strong-consensus); }
-.certainty-tri-wedge--moderate { fill: var(--certainty-moderate-consensus); }
-.certainty-tri-wedge--active-debate { fill: var(--certainty-active-debate); }
-.certainty-tri-wedge--speculative { fill: var(--certainty-speculative); }
-.certainty-tri-wedge--unknown { fill: var(--certainty-unknown); }
-.certainty-tri-pop-legend {
-  font-size: 11px;
-  font-family: var(--font-body);
-  color: var(--color-text-muted);
-  margin: 0 0 var(--space-3);
-  line-height: 1.45;
-}
-.certainty-tri-legend-keys {
+/* Colour key and level swatches of the scientific part */
+.certainty-legend-keys {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35em 0.85em;
   margin-top: 0.4em;
 }
-.certainty-tri-legend-key {
+.certainty-legend-key {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
   white-space: nowrap;
 }
-.certainty-tri-swatch {
+.certainty-swatch {
   display: inline-block;
   width: 0.9em;
   height: 0.9em;
@@ -482,115 +429,13 @@ a { color: var(--color-primary); }
   flex-shrink: 0;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.28);
 }
-[data-theme="dark"] .certainty-tri-swatch {
+[data-theme="dark"] .certainty-swatch {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
 }
-.certainty-tri-swatch--strong { background: var(--certainty-strong-consensus); }
-.certainty-tri-swatch--moderate { background: var(--certainty-moderate-consensus); }
-.certainty-tri-swatch--active-debate { background: var(--certainty-active-debate); }
-.certainty-tri-swatch--speculative { background: var(--certainty-speculative); }
-.certainty-tri-pop {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: min(920px, calc(100vw - 40px));
-  max-height: none;
-  overflow-x: hidden;
-  overflow-y: hidden;
-  overscroll-behavior: contain;
-  padding: var(--space-4) var(--space-5);
-  background: var(--color-surface-offset);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
-  line-height: 1.45;
-  text-align: left;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  /* Portaled to body (see bindCertaintyTriPops) so it stacks above #map / MapLibre labels. */
-  z-index: 1200;
-  isolation: isolate;
-  transform: translateZ(0);
-  transition: opacity 0.15s ease, visibility 0.15s;
-  box-shadow: var(--shadow-md);
-}
-.certainty-tri-pop.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-/* Invisible corridor so the cursor can leave the icon toward the popover without closing it. */
-.certainty-tri-pop-bridge {
-  position: fixed;
-  z-index: 1199;
-  pointer-events: none;
-}
-.certainty-tri-pop-bridge.is-open {
-  pointer-events: auto;
-}
-.certainty-tri-pop-title {
-  font-size: 1.15rem;
-  font-family: var(--font-body);
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--color-text);
-  line-height: 1.25;
-  margin-bottom: var(--space-2);
-}
-.certainty-tri-pop-domains {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--space-5);
-  row-gap: var(--space-3);
-  align-items: start;
-}
-.certainty-tri-row {
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  border-bottom: none;
-}
-.certainty-tri-row--pigmentation {
-  grid-column: 1 / -1;
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-divider);
-}
-@media (max-width: 720px) {
-  .certainty-tri-pop-domains {
-    grid-template-columns: 1fr;
-  }
-  .certainty-tri-row--pigmentation {
-    padding-top: 0;
-    border-top: none;
-  }
-}
-.certainty-tri-row strong {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
-  color: var(--color-text);
-  font-size: var(--text-xs);
-  margin-bottom: 4px;
-}
-.certainty-tri-row-level {
-  margin: 0 0 0.35em;
-  font-size: 10px;
-  color: var(--color-text-faint);
-}
-.certainty-tri-row-gloss {
-  margin: 0 0 0.45em;
-  color: var(--color-text);
-  font-weight: 500;
-}
-.certainty-tri-row-fact {
-  margin: 0 0 0.35em;
-  color: var(--color-text-muted);
-}
-.certainty-tri-row-fact:last-child {
-  margin-bottom: 0;
-}
+.certainty-swatch--strong { background: var(--certainty-strong-consensus); }
+.certainty-swatch--moderate { background: var(--certainty-moderate-consensus); }
+.certainty-swatch--active-debate { background: var(--certainty-active-debate); }
+.certainty-swatch--speculative { background: var(--certainty-speculative); }
 
 /* ===== MAIN CONTENT ===== */
 #main {
@@ -738,7 +583,6 @@ html[data-map-ready="1"] #map {
 .maplibre-event-marker .event-picto {
   filter: drop-shadow(1px 0 0 var(--color-surface)) drop-shadow(-1px 0 0 var(--color-surface)) drop-shadow(0 1px 0 var(--color-surface)) drop-shadow(0 -1px 0 var(--color-surface));
 }
-.certainty-badge .event-picto { display: inline-block; vertical-align: -0.2em; }
 
 /* Custom markers */
 .hominine-marker {
@@ -798,7 +642,7 @@ html[data-map-ready="1"] #map {
   z-index: 10;
   overflow: visible;
 }
-/* default: single column header text; .side-panel-header--certainty adds flex row (see certainty-tri rules) */
+/* default: single column header text */
 
 .period-label,
 .pigmentation-title,
@@ -908,28 +752,6 @@ html[data-map-ready="1"] #map {
   line-height: 1.35;
 }
 
-/* Certainty badge */
-.certainty-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  font-size: 12px;
-  line-height: 1.35;
-  font-weight: 500;
-  padding: 2px var(--space-2);
-  border-radius: var(--radius-full);
-  font-family: var(--font-body);
-}
-.certainty-badge.dna-direct { background: rgba(94,140,74,0.18); color: #9be07c; border: 1px solid rgba(94,140,74,0.5); }
-.certainty-badge.genetic { background: rgba(74,122,155,0.18); color: #9ad4f7; border: 1px solid rgba(74,122,155,0.5); }
-.certainty-badge.inference { background: rgba(212,130,10,0.18); color: #ffc46b; border: 1px solid rgba(212,130,10,0.5); }
-.certainty-badge.debate { background: rgba(168,64,64,0.18); color: #ffaaa3; border: 1px solid rgba(168,64,64,0.5); }
-/* Light mode overrides for better contrast */
-[data-theme="light"] .certainty-badge.dna-direct { color: #2a6018; background: rgba(94,140,74,0.2); }
-[data-theme="light"] .certainty-badge.genetic { color: #0e3e6a; background: rgba(74,122,155,0.2); }
-[data-theme="light"] .certainty-badge.inference { color: #6a3800; background: rgba(212,130,10,0.25); }
-[data-theme="light"] .certainty-badge.debate { color: #6a0e0e; background: rgba(168,64,64,0.2); }
-
 /* Biometrics */
 .biometrics-section {
   padding: var(--space-5) var(--space-6);
@@ -955,20 +777,6 @@ html[data-map-ready="1"] #map {
   font-size: inherit;
   font-weight: 600;
   color: var(--color-text);
-}
-
-/* Tools & technology */
-.tools-section {
-  padding: var(--space-5) var(--space-6);
-}
-.tools-section .section-title,
-.debate-section .section-title {
-  margin-bottom: var(--space-2);
-}
-.tool-tag {
-  display: block;
-  font-size: 14px;
-  line-height: 1.4;
 }
 
 /* Debate section */
@@ -1626,15 +1434,15 @@ html[data-map-ready="1"] #map {
 .evidence-gloss { color: var(--color-text-muted); }
 .evidence-body .uncertainty-notes { padding: 0; color: inherit; font-size: inherit; }
 .evidence-reviewed { margin-top: 10px; color: var(--color-text-muted); }
-.side-panel-header--plain .side-panel-header-text { display: flex; flex-direction: column; }
-.side-panel-header--plain .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
-.side-panel-header--plain .species-name { font-size: 1rem; margin: 4px 0; }
-.side-panel-header--plain .period-label { order: 2; margin: 0; }
+.side-panel-header .side-panel-header-text { display: flex; flex-direction: column; }
+.side-panel-header .species-name-common { order: -1; color: var(--color-text); font-size: 1.25rem; font-weight: 700; line-height: 1.2; }
+.side-panel-header .species-name { font-size: 1rem; margin: 4px 0; }
+.side-panel-header .period-label { order: 2; margin: 0; }
 /* Species card: figure and colours first, kept short so that the text starts on the first screen */
-.side-panel-header--plain ~ .pigmentation-section { padding-bottom: 0; }
-.side-panel-header--plain ~ .pigmentation-section .pigmentation-grid { row-gap: var(--space-2); margin-bottom: 0; }
-.side-panel-header--plain ~ .pigmentation-section .panel-note:empty { display: none; }
-.side-panel-header--plain ~ .panel-group-members { border-bottom: 0; }
+.side-panel-header ~ .pigmentation-section { padding-bottom: 0; }
+.side-panel-header ~ .pigmentation-section .pigmentation-grid { row-gap: var(--space-2); margin-bottom: 0; }
+.side-panel-header ~ .pigmentation-section .panel-note:empty { display: none; }
+.side-panel-header ~ .panel-group-members { border-bottom: 0; }
 @media (max-width: 768px) {
   #band-tooltip.is-pinned { max-height: none; overflow: visible; font-size: 15px; line-height: 1.45; }
 }
@@ -5418,12 +5226,6 @@ function certLabelHtml(label) {
   return glyphPictogramHtml(m[1]) + ' ' + bandTipEscapeHtml(m[2]);
 }
 
-/** CSS class for a pigmentation-certainty badge (dna-direct, genetic, …). */
-function getCertaintyClass(c) {
-  const map = { 'dna-direct': 'dna-direct', 'genetic': 'genetic', 'inference': 'inference', 'debate': 'debate' };
-  return map[c] || 'inference';
-}
-
 /** One lock of fur: a curved, pointed path from (x, y) along the unit vector (dx, dy). */
 function furLock(x, y, dx, dy, len, halfWidth, curl) {
   const nx = -dy, ny = dx, w = halfWidth;
@@ -5614,33 +5416,22 @@ function selectSpecies(species) {
   document.dispatchEvent(new CustomEvent('speciesSelected', { detail: species }));
 }
 
-/** Classe CSS du secteur : palette globale (identique pour toutes les espèces). */
-function certaintyDebateLevelWedgeClass(level) {
-  switch (level) {
-    case 'STRONG_CONSENSUS': return 'certainty-tri-wedge certainty-tri-wedge--strong';
-    case 'MODERATE_CONSENSUS': return 'certainty-tri-wedge certainty-tri-wedge--moderate';
-    case 'ACTIVE_DEBATE': return 'certainty-tri-wedge certainty-tri-wedge--active-debate';
-    case 'SPECULATIVE_HYPOTHESIS': return 'certainty-tri-wedge certainty-tri-wedge--speculative';
-    default: return 'certainty-tri-wedge certainty-tri-wedge--unknown';
-  }
-}
-
 function certaintyDebateLevelSwatchClass(level) {
   switch (level) {
-    case 'STRONG_CONSENSUS': return 'certainty-tri-swatch certainty-tri-swatch--strong';
-    case 'MODERATE_CONSENSUS': return 'certainty-tri-swatch certainty-tri-swatch--moderate';
-    case 'ACTIVE_DEBATE': return 'certainty-tri-swatch certainty-tri-swatch--active-debate';
-    case 'SPECULATIVE_HYPOTHESIS': return 'certainty-tri-swatch certainty-tri-swatch--speculative';
-    default: return 'certainty-tri-swatch';
+    case 'STRONG_CONSENSUS': return 'certainty-swatch certainty-swatch--strong';
+    case 'MODERATE_CONSENSUS': return 'certainty-swatch certainty-swatch--moderate';
+    case 'ACTIVE_DEBATE': return 'certainty-swatch certainty-swatch--active-debate';
+    case 'SPECULATIVE_HYPOTHESIS': return 'certainty-swatch certainty-swatch--speculative';
+    default: return 'certainty-swatch';
   }
 }
 
 function certaintyDebateLevelLabel(level, T) {
   switch (level) {
-    case 'STRONG_CONSENSUS': return T('certaintyTriLegendStrong', 'strong consensus');
-    case 'MODERATE_CONSENSUS': return T('certaintyTriLegendModerate', 'moderate consensus');
-    case 'ACTIVE_DEBATE': return T('certaintyTriLegendDebate', 'active debate');
-    case 'SPECULATIVE_HYPOTHESIS': return T('certaintyTriLegendSpeculative', 'speculative hypothesis');
+    case 'STRONG_CONSENSUS': return T('certaintyLegendStrong', 'strong consensus');
+    case 'MODERATE_CONSENSUS': return T('certaintyLegendModerate', 'moderate consensus');
+    case 'ACTIVE_DEBATE': return T('certaintyLegendDebate', 'active debate');
+    case 'SPECULATIVE_HYPOTHESIS': return T('certaintyLegendSpeculative', 'speculative hypothesis');
     default: return '';
   }
 }
@@ -5655,78 +5446,11 @@ function certaintyEvidShortLabel(et, T) {
   }
 }
 
-function certaintyRefLabel(ref) {
-  if (!ref) return '';
-  return String(ref.name || '').replace(/\s*10\.\d{4,}[^\s]*/g, '').replace(/\s+/g, ' ').trim();
-}
-
-function certaintyRefsForDomain(species, domain) {
-  const refs = species && species['hominin:references'];
-  if (!Array.isArray(refs)) return [];
-  return refs.filter(function (r) { return r && r['hominin:supports'] === domain; })
-    .map(certaintyRefLabel).filter(Boolean).slice(0, 2);
-}
-
 function certaintyGeneticSites(species) {
   return (species.sites || []).filter(function (s) {
     const blob = String((s && s.name) || '') + ' ' + String((s && s.note) || '');
     return /adn|dna|g[ée]nome|genome|mc1r|slc24|slc45|oca2|haplotype|pigment/i.test(blob);
   }).slice(0, 3);
-}
-
-function certaintyDebateFitsDomain(debate, key) {
-  if (!debate) return false;
-  if (key === 'pigmentation') return /peau|skin|mc1r|pigment|œil|oeil|eye|hair|cheveu|pelage|fur/i.test(debate);
-  if (key === 'taxonomy') return /taxon|esp[eè]ce|species|split|lump|prometheus|juluensis|nomenclature|clade/i.test(debate);
-  if (key === 'behavior') return /outil|tool|buria|s[ée]pulture|art|feu|fire|symbol|industrie|oldowan|acheul/i.test(debate);
-  return false;
-}
-
-function certaintyFactP(text) {
-  if (!text) return '';
-  return '<p class="certainty-tri-row-fact">' + bandTipEscapeHtml(text) + '</p>';
-}
-
-/** Species-specific “why this rating” lines from the catalogue (not the generic enum gloss). */
-function certaintyDomainFactsHtml(species, key, T) {
-  const parts = [];
-  if (key === 'pigmentation') {
-    const pig = species.pigmentation || {};
-    const look = [];
-    if (pig.skin && pig.skin.desc) look.push(T('certaintySkin', 'Skin') + ': ' + pig.skin.desc);
-    if (pig.eyes && pig.eyes.desc) look.push(T('certaintyEyes', 'Eyes') + ': ' + pig.eyes.desc);
-    if (pig.hair && pig.hair.desc) look.push(T('certaintyHair', 'Hair / coat') + ': ' + pig.hair.desc);
-    if (look.length) parts.push(look.join(' · '));
-    if (pig.certLabel) parts.push(pig.certLabel);
-    const sites = certaintyGeneticSites(species).map(function (s) {
-      return s.name + (s.note ? ' — ' + s.note : '');
-    });
-    if (sites.length) parts.push(T('certaintySites', 'Sites') + ': ' + sites.join('; '));
-    const refs = certaintyRefsForDomain(species, 'pigmentation');
-    if (refs.length) parts.push(T('certaintyCited', 'Cited') + ': ' + refs.join('; '));
-    if (certaintyDebateFitsDomain(species.debate, 'pigmentation')) parts.push(species.debate);
-  } else if (key === 'taxonomy') {
-    const named = (species.name || '') + (species.common ? ' — ' + species.common : '');
-    if (named) parts.push(T('certaintyCataloguedAs', 'Listed as') + ' ' + named + '.');
-    const note = species['hominin:taxonomyUncertaintyNote'];
-    if (note) parts.push(note);
-    else if (certaintyDebateFitsDomain(species.debate, 'taxonomy')) parts.push(species.debate);
-    const sites = (species.sites || []).slice(0, 2).map(function (s) {
-      return s.name + (s.note ? ' — ' + s.note : '');
-    });
-    if (sites.length) parts.push(T('certaintySites', 'Sites') + ': ' + sites.join('; '));
-    const refs = certaintyRefsForDomain(species, 'taxonomy');
-    if (refs.length) parts.push(T('certaintyCited', 'Cited') + ': ' + refs.join('; '));
-  } else {
-    const note = species['hominin:behaviorUncertaintyNote'];
-    if (note) parts.push(note);
-    const tools = (species.tools || []).slice(0, 3);
-    if (tools.length) parts.push(T('certaintyTraces', 'Material traces') + ': ' + tools.join('; '));
-    if (certaintyDebateFitsDomain(species.debate, 'behavior')) parts.push(species.debate);
-    const refs = certaintyRefsForDomain(species, 'behavior');
-    if (refs.length) parts.push(T('certaintyCited', 'Cited') + ': ' + refs.join('; '));
-  }
-  return parts.map(certaintyFactP).join('');
 }
 
 function certaintyDomainGloss(key, T) {
@@ -5735,196 +5459,12 @@ function certaintyDomainGloss(key, T) {
   return T('certaintyDomainGlossPig', 'Skin colour, eyes, and hair or coat.');
 }
 
-/** One 120° pie sector path, i = 0..2 from top (-90°), clockwise. */
-function certaintyTriSectorPath(cx, cy, r, i) {
-  const a0 = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
-  const a1 = a0 + (2 * Math.PI) / 3;
-  const x0 = cx + r * Math.cos(a0);
-  const y0 = cy + r * Math.sin(a0);
-  const x1 = cx + r * Math.cos(a1);
-  const y1 = cy + r * Math.sin(a1);
-  return 'M ' + cx + ' ' + cy + ' L ' + x0 + ' ' + y0 + ' A ' + r + ' ' + r + ' 0 0 1 ' + x1 + ' ' + y1 + ' Z';
-}
-
 /** Escape a string for use inside an HTML attribute. */
 function escapeHtmlAttr(s) {
   return String(s)
     .replace(/&/g, '&amp;')
     .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;');
-}
-
-/**
- * Compact header icon: 3 wedges (taxonomy, behaviour, pigmentation).
- * Couleurs = échelle sémantique globale (--certainty-*), pas la couleur de la ligne espèce.
- */
-function renderCertaintyTriIcon(species, T) {
-  if (!species['hominin:taxonomyDebateLevel']) return '';
-  const domains = [
-    { key: 'taxonomy', label: T('certaintyDomainTax', 'Taxonomy') },
-    { key: 'behavior', label: T('certaintyDomainBehavior', 'Behaviour') },
-    { key: 'pigmentation', label: T('certaintyDomainPig', 'Pigmentation') },
-  ];
-  const cx = 24;
-  const cy = 24;
-  const r = 20;
-  const paths = domains.map(function (d, i) {
-    const dl = species['hominin:' + d.key + 'DebateLevel'];
-    const cls = certaintyDebateLevelWedgeClass(dl);
-    return '<path class="' + cls + '" d="' + certaintyTriSectorPath(cx, cy, r, i) + '"/>';
-  }).join('');
-  const popRows = domains.map(function (d) {
-    const dl = species['hominin:' + d.key + 'DebateLevel'];
-    const et = species['hominin:' + d.key + 'EvidenceType'];
-    const level = certaintyDebateLevelLabel(dl, T);
-    const evid = certaintyEvidShortLabel(et, T);
-    const status = [level, evid].filter(Boolean).join(' · ');
-    return '<div class="certainty-tri-row' + (d.key === 'pigmentation' ? ' certainty-tri-row--pigmentation' : '') + '">' +
-      '<strong><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span>' + d.label + '</strong>' +
-      (status ? '<p class="certainty-tri-row-level">' + bandTipEscapeHtml(status) + '</p>' : '') +
-      '<p class="certainty-tri-row-gloss">' + bandTipEscapeHtml(certaintyDomainGloss(d.key, T)) + '</p>' +
-      certaintyDomainFactsHtml(species, d.key, T) +
-      '</div>';
-  }).join('');
-  const aria = T('certaintyTriAria',
-    'Certainty by topic: top sector taxonomy, then behaviour, then pigmentation (clockwise). Hover or focus the icon for full detail.');
-  return (
-    '<div class="certainty-tri-slot">' +
-    '<button type="button" class="certainty-tri-hit">' +
-    '<span class="sr-only">' + bandTipEscapeHtml(aria) + '</span>' +
-    '<svg class="certainty-tri-svg" viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">' +
-    paths +
-    '</svg></button>' +
-    '<div class="certainty-tri-pop" role="tooltip">' +
-    '<div class="certainty-tri-pop-title">' + T('certaintyPanelTitle', 'Certainty by topic') + '</div>' +
-    '<div class="certainty-tri-pop-legend">' +
-    '<div>' + T('certaintyTriLegendIntro', 'Same key for every species:') + '</div>' +
-    '<div class="certainty-tri-legend-keys">' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--strong" aria-hidden="true"></span>' + T('certaintyTriLegendStrong', 'strong consensus') + '</span>' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--moderate" aria-hidden="true"></span>' + T('certaintyTriLegendModerate', 'moderate consensus') + '</span>' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--active-debate" aria-hidden="true"></span>' + T('certaintyTriLegendDebate', 'active debate') + '</span>' +
-    '<span class="certainty-tri-legend-key"><span class="certainty-tri-swatch certainty-tri-swatch--speculative" aria-hidden="true"></span>' + T('certaintyTriLegendSpeculative', 'speculative hypothesis') + '</span>' +
-    '</div></div>' +
-    '<div class="certainty-tri-pop-domains">' +
-    popRows +
-    '</div></div></div>'
-  );
-}
-
-/** Compact domain notes under the certainty triangle — does not replace `debate`. */
-function renderSpeciesUncertaintyNotes(species, T) {
-  if (!species) return '';
-  const chunks = [];
-  const tax = species['hominin:taxonomyUncertaintyNote'];
-  const beh = species['hominin:behaviorUncertaintyNote'];
-  const reviewed = species['hominin:lastReviewed'];
-  if (tax) {
-    chunks.push('<p class="uncertainty-note"><strong>' +
-      bandTipEscapeHtml(T('certaintyDomainTax', 'Taxonomy')) +
-      '.</strong> ' + bandTipEscapeHtml(tax) + '</p>');
-  }
-  if (beh) {
-    chunks.push('<p class="uncertainty-note"><strong>' +
-      bandTipEscapeHtml(T('certaintyDomainBehavior', 'Behaviour')) +
-      '.</strong> ' + bandTipEscapeHtml(beh) + '</p>');
-  }
-  if (reviewed) {
-    chunks.push('<p class="uncertainty-note uncertainty-note--reviewed">' + T('lastReviewed', 'Last reviewed') + ' ' +
-      bandTipEscapeHtml(reviewed) + '</p>');
-  }
-  if (!chunks.length) return '';
-  return '<div class="uncertainty-notes">' + chunks.join('') + '</div>';
-}
-
-/** Place the certainty popover over the map, left of the trigger icon so it stays visible. */
-function layoutCertaintyTriPop(slot, pop) {
-  const hit = slot && slot.querySelector('.certainty-tri-hit');
-  if (!pop || !hit) return;
-  const r = hit.getBoundingClientRect();
-  const margin = 12;
-  /* Wider than --shadow-md blur (16px) so the popover shadow cannot cover the icon. */
-  const gap = 28;
-  const map = document.getElementById('map');
-  const timeline = document.getElementById('timeline');
-  const mapBox = map ? map.getBoundingClientRect() : { top: margin, left: 0 };
-  const top = Math.max(margin, Math.round(mapBox.top + 8));
-  const bottomLimit = timeline ? timeline.getBoundingClientRect().top : window.innerHeight;
-  const avail = Math.max(160, bottomLimit - top - margin);
-  const maxRight = r.left - gap;
-  const cssW = Math.min(920, Math.max(160, maxRight - margin));
-  pop.style.width = cssW + 'px';
-  pop.style.left = 'auto';
-  pop.style.right = Math.round(Math.max(margin, window.innerWidth - maxRight)) + 'px';
-  pop.style.top = top + 'px';
-  pop.style.maxHeight = 'none';
-  pop.style.overflowY = 'hidden';
-  const needed = pop.scrollHeight;
-  if (needed > avail + 2) {
-    pop.style.maxHeight = Math.round(avail) + 'px';
-    pop.style.overflowY = 'auto';
-  }
-  const bridge = pop._hoverBridge;
-  if (bridge) {
-    const popR = pop.getBoundingClientRect();
-    const topEdge = Math.min(popR.top, r.top);
-    const bottomEdge = Math.max(popR.bottom, r.bottom);
-    bridge.style.top = Math.round(topEdge) + 'px';
-    bridge.style.height = Math.max(0, Math.round(bottomEdge - topEdge)) + 'px';
-    bridge.style.left = Math.round(popR.right) + 'px';
-    bridge.style.width = Math.max(0, Math.round(r.left - popR.right)) + 'px';
-    bridge.classList.toggle('is-open', pop.classList.contains('is-open'));
-  }
-}
-
-function bindCertaintyTriPops() {
-  document.querySelectorAll('body > .certainty-tri-pop, body > .certainty-tri-pop-bridge').forEach(function (p) { p.remove(); });
-  document.querySelectorAll('.certainty-tri-slot').forEach(function (slot) {
-    const pop = slot.querySelector('.certainty-tri-pop');
-    if (!pop) return;
-    document.body.appendChild(pop);
-    const bridge = document.createElement('div');
-    bridge.className = 'certainty-tri-pop-bridge';
-    bridge.setAttribute('aria-hidden', 'true');
-    document.body.appendChild(bridge);
-    pop._hoverBridge = bridge;
-    let hideTimer = null;
-    function show() {
-      clearTimeout(hideTimer);
-      pop.classList.add('is-open');
-      layoutCertaintyTriPop(slot, pop);
-      requestAnimationFrame(function () { layoutCertaintyTriPop(slot, pop); });
-    }
-    function hideSoon() {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function () {
-        pop.classList.remove('is-open');
-        if (pop._hoverBridge) pop._hoverBridge.classList.remove('is-open');
-      }, 400);
-    }
-    slot.addEventListener('mouseenter', show);
-    slot.addEventListener('focusin', show);
-    slot.addEventListener('mouseleave', hideSoon);
-    slot.addEventListener('focusout', hideSoon);
-    pop.addEventListener('mouseenter', show);
-    pop.addEventListener('mouseleave', hideSoon);
-    bridge.addEventListener('mouseenter', show);
-    bridge.addEventListener('mouseleave', hideSoon);
-  });
-}
-
-if (!window._certaintyTriPopGlobals) {
-  window._certaintyTriPopGlobals = true;
-  window.addEventListener('resize', function () {
-    const pop = document.querySelector('body > .certainty-tri-pop.is-open');
-    const slot = document.querySelector('.certainty-tri-slot');
-    if (pop && slot) layoutCertaintyTriPop(slot, pop);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    document.querySelectorAll('body > .certainty-tri-pop.is-open').forEach(function (p) {
-      p.classList.remove('is-open');
-    });
-  });
 }
 
 /** Build the side-panel HTML for one species (biometrics, pigmentation, tools). */
@@ -5936,8 +5476,6 @@ function renderPanel(species) {
 
   const catLang = currentDataLang();
   const catTranslate = catLang === 'fr' ? 'no' : 'yes';
-  const hasTri = !!species['hominin:taxonomyDebateLevel'];
-  const plain = !!species.plainText;
   const bioMorphoRows = [
     [T('heightM', 'Height ♂'), bio.heightM],
     [T('heightF', 'Height ♀'), bio.heightF],
@@ -5953,15 +5491,13 @@ function renderPanel(species) {
     '</tbody></table>';
   const html = `
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
-      <div class="side-panel-header${plain ? ' side-panel-header--plain' : hasTri ? ' side-panel-header--certainty' : ''}">
+      <div class="side-panel-header">
         <div class="side-panel-header-text">
-          <div class="period-label">${plain ? bandTipEscapeHtml(T('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end))) : formatTimeHtml(species.start) + ' ' + T('periodTo','to') + ' ' + formatTimeHtml(species.end)}</div>
+          <div class="period-label">${bandTipEscapeHtml(T('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end)))}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
           <div class="species-name-common" lang="${catLang}" dir="auto" translate="${catTranslate}">${bandTipEscapeHtml(species.common)}</div>
         </div>
-        ${plain ? '' : renderCertaintyTriIcon(species, T)}
       </div>
-      ${plain ? '' : renderSpeciesUncertaintyNotes(species, T) + renderPanelGroupMembers(species)}
 
       <!-- Human figure + biometrics table (label | value) -->
       <div class="human-figure-container">
@@ -5973,49 +5509,31 @@ function renderPanel(species) {
 
       <!-- Pigmentation -->
       <div class="pigmentation-section">
-        <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}${plain && species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed', '(assumed)') : ''}</div>
+        <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}${species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed', '(assumed)') : ''}</div>
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
             ${getSkinSwatch(pig.skin, T)}
             <div class="pig-label">${T('skinLabel','Skin colour')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.skin.desc) : pig.skin.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plainPigment(pig.skin.desc))}</div>
           </div>
           <div class="pig-card">
             ${getEyeSwatch(pig.eyes)}
             <div class="pig-label">${T('eyesLabel','Eyes')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.eyes.desc) : pig.eyes.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plainPigment(pig.eyes.desc))}</div>
           </div>
           <div class="pig-card">
             ${getHairSwatch(pig.hair)}
             <div class="pig-label">${T('hairLabel','Hair / fur')}</div>
-            <div class="pig-desc">${bandTipEscapeHtml(plain ? plainPigment(pig.hair.desc) : pig.hair.desc)}</div>
+            <div class="pig-desc">${bandTipEscapeHtml(plainPigment(pig.hair.desc))}</div>
           </div>
         </div>
         <p class="panel-note">${hasSplitPigmentation(pig) ? T('splitVariant', 'Shared swatches (☯) mark variability within the species.') : ''}</p>
       </div>
 
 
-      ${plain ? speciesPlainHtml(species) + renderPanelGroupMembers(species) +
-        '<div class="plain-section evidence-body" id="species-evidence">' + speciesEvidenceHtml(species, T) + '</div>' : `
-      <!-- Tools -->
-      <div class="tools-section">
-        <div class="section-title">${T('toolsTitle','Technologies & behaviours')}</div>
-        <div>
-          ${species.tools.map(t => `<span class="tool-tag">${bandTipEscapeHtml(t)}</span>`).join('')}
-        </div>
-      </div>
-
-      <!-- Debate -->
-      ${species.debate ? `
-      <div class="debate-section">
-        <div class="section-title">${T('debateSection','Active scientific debates')}</div>
-        <div class="debate-item">${bandTipEscapeHtml(species.debate)}</div>
-      </div>` : ''}
-
-      <!-- Certainty badge -->
-      <div style="padding:var(--space-3) var(--space-6) 0">
-        <span class="certainty-badge ${getCertaintyClass(pig.certainty)}">${certLabelHtml(pig.certLabel)}</span>
-      </div>`}
+      ${speciesPlainHtml(species)}
+      ${renderPanelGroupMembers(species)}
+      <div class="plain-section evidence-body" id="species-evidence">${speciesEvidenceHtml(species, T)}</div>
 
       <!-- Footer attribution -->
       <div style="padding:var(--space-4) var(--space-6);text-align:center">
@@ -6032,7 +5550,6 @@ function renderPanel(species) {
   const panelEl = document.getElementById('side-panel');
   /* Ne pas défiler vers le bas automatiquement : priorité à la silhouette pendant le défilement du temps. */
   panelEl.scrollTop = 0;
-  bindCertaintyTriPops();
   bindPanelGroupMembers(panelContent);
 }
 // =====================================================================
@@ -6584,11 +6101,11 @@ const SKIN_PERIODS = [
   {
     start: -315000, end: -45000, color: '#2a1000',
     label: { fr: 'H. sapiens Afrique / Levant : très sombre', en: 'H. sapiens Africa / Levant: very dark' },
-    tip: { fr: 'H. sapiens précoce : peau très sombre/noire, allèles fixés (ADN africain 2025)', en: 'Early H. sapiens: very dark/black skin, fixed alleles (African DNA 2025)' },
+    tip: { fr: 'H. sapiens précoce : peau très sombre/noire, déduite (pas d\'ADN de cette période)', en: 'Early H. sapiens: very dark/black skin, inferred (no DNA from this period)' },
   },
   {
     start: -45000, end: -11000, color: '#4a2800',
-    label: { fr: 'Paléo. sup. Eurasie : sombre (347/348 génomes)', en: 'Upper Palaeolithic Eurasia: dark (347/348 genomes)' },
+    label: { fr: 'Paléo. sup. Eurasie : sombre chez presque tous (12 génomes)', en: 'Upper Palaeolithic Eurasia: dark in almost all (12 genomes)' },
     tip: { fr: 'Chasseurs-cueilleurs eurasiens : peau sombre quasi-unanime jusqu\'à ~11 000 ans (PNAS 2025)', en: 'Eurasian hunter-gatherers: dark skin near-unanimous until ~11,000 years ago (PNAS 2025)' },
   },
   {
@@ -7228,7 +6745,7 @@ function eventEvidenceHtml(ev) {
 
 /** Level 1 of a species: plain summary. The scientific part follows further down the panel. */
 function speciesPlainHtml(species) {
-  return '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p></div>';
+  return species.plainText ? '<div class="plain-section"><p>' + bandTipEscapeHtml(species.plainText) + '</p></div>' : '';
 }
 
 /**
@@ -7258,11 +6775,11 @@ function speciesEvidenceHtml(species, T) {
   const known = topics.map(function (t) { return t[0]; });
   const others = refs.filter(function (r) { return known.indexOf(r['hominin:supports']) < 0; });
   const reviewed = species['hominin:lastReviewed'];
-  return '<p class="plain-agree"><strong>' + E(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + E(species.plainOpen) + '</p>' +
+  return (species.plainOpen ? '<p class="plain-agree"><strong>' + E(T('plainOpenTitle', 'What is still unsettled.')) + '</strong> ' + E(species.plainOpen) + '</p>' : '') +
     h(T('evidenceTitle', 'The scientific evidence')) + '<div class="uncertainty-notes">' +
-    '<div class="evidence-legend">' + E(T('certaintyTriLegendIntro', 'Same key for every species:')) + '<div class="certainty-tri-legend-keys">' +
+    '<div class="evidence-legend">' + E(T('certaintyLegendIntro', 'Same key for every species:')) + '<div class="certainty-legend-keys">' +
     ['STRONG_CONSENSUS', 'MODERATE_CONSENSUS', 'ACTIVE_DEBATE', 'SPECULATIVE_HYPOTHESIS'].map(function (dl) {
-      return '<span class="certainty-tri-legend-key"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span>' + E(certaintyDebateLevelLabel(dl, T)) + '</span>';
+      return '<span class="certainty-legend-key"><span class="' + certaintyDebateLevelSwatchClass(dl) + '" aria-hidden="true"></span>' + E(certaintyDebateLevelLabel(dl, T)) + '</span>';
     }).join('') + '</div></div>' +
     topics.map(function (t) {
       const dl = species['hominin:' + t[0] + 'DebateLevel'];
@@ -8796,8 +8313,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sahelanthropus",
       "taxon:scientificName": "Sahelanthropus tchadensis",
       "name": {
-        "fr": "Toumaï — le plus ancien préhumain",
-        "en": "Toumaï — earliest known prehuman"
+        "fr": "Toumaï — peut-être le plus ancien préhumain",
+        "en": "Toumaï — possibly the earliest known prehuman"
       },
       "hominin:periodStart": -7200000,
       "hominin:periodEnd": -6800000,
@@ -11309,14 +10826,14 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (allèles fixés)",
-        "en": "Very dark/black (fixed alleles)"
+        "fr": "Très sombre / noire (déduit)",
+        "en": "Very dark/black (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
-        "fr": "Bruns foncés (fixés)",
-        "en": "Dark brown (fixed)"
+        "fr": "Bruns foncés (déduit)",
+        "en": "Dark brown (inferred)"
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
@@ -11324,10 +10841,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Black coiled"
       },
       "hominin:hairColor": "#080400",
-      "hominin:pigmentationCertainty": "dna-direct",
+      "hominin:pigmentationCertainty": "inference",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN africain ancien (Nature 2025)",
-        "en": "✅ Ancient African DNA (Nature 2025)"
+        "fr": "⚠️ Inférence évolutive",
+        "en": "⚠️ Evolutionary inference"
       },
       "hominin:tools": [
         {
@@ -11425,8 +10942,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
-      "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
-      "hominin:pigmentationEvidenceType": "DIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
           "name": "Hublin et al. (2017) 10.1038/nature22336",
@@ -11445,12 +10962,12 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:plainText": {
-        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Tout indique qu’ils avaient la peau très foncée.",
-        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. Everything indicates that they had very dark skin."
+        "fr": "Ce sont les premiers membres connus de notre espèce. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Ils avaient sans doute la peau très foncée.",
+        "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. They probably had very dark skin."
       },
       "hominin:plainOpen": {
-        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent.",
-        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent."
+        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
+        "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
       }
     },
     {
@@ -12068,8 +11585,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Sombre (347/348 individus sur toute la période)",
-        "en": "Dark (347/348 individuals across the period)"
+        "fr": "Sombre chez presque tous les individus étudiés (12 génomes du Paléolithique)",
+        "en": "Dark in almost all individuals studied (12 Palaeolithic genomes)"
       },
       "hominin:skinColor": "#4a2800",
       "hominin:skinVariant": null,
@@ -12087,8 +11604,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — 348 génomes (PNAS 2025)",
-        "en": "✅ Direct DNA — 348 genomes (PNAS 2025)"
+        "fr": "✅ ADN direct — 12 génomes du Paléolithique (PNAS 2025)",
+        "en": "✅ Direct DNA — 12 Palaeolithic genomes (PNAS 2025)"
       },
       "hominin:tools": [
         {
@@ -13419,8 +12936,8 @@ const _EMBEDDED_EVENTS = {
       "@type": "Event",
       "@id": "jebel-irhoud",
       "name": {
-        "fr": "Premier H. sapiens moderne (Jebel Irhoud)",
-        "en": "First modern H. sapiens (Jebel Irhoud)"
+        "fr": "H. sapiens anciens (Jebel Irhoud)",
+        "en": "Early H. sapiens (Jebel Irhoud)"
       },
       "hominin:icon": "🦴",
       "hominin:color": "#C04010",
@@ -13430,8 +12947,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Hublin et al., Nature 546:289 (2017) 10.1038/nature22336; Richter et al., Nature 546:293 (2017) 10.1038/nature22335",
       "description": {
-        "fr": "5 individus H. sapiens à Jebel Irhoud (Maroc), datation TL 315±34 ka. Mosaïque de traits modernes (face plate) et archaïques (neurocrâne allongé). Infirme le modèle d'origine est-africaine unique.",
-        "en": "5 H. sapiens individuals at Jebel Irhoud (Morocco), TL dating 315±34 ka. Mosaic of modern (flat face) and archaic (elongated neurocranium) traits. Refutes the single East-African origin model."
+        "fr": "5 individus H. sapiens à Jebel Irhoud (Maroc), datation TL 315±34 ka. Mosaïque de traits modernes (face plate) et archaïques (neurocrâne allongé). Pour les auteurs, plaide contre une origine limitée à l'Afrique de l'Est et pour une évolution à l'échelle du continent.",
+        "en": "5 H. sapiens individuals at Jebel Irhoud (Morocco), TL dating 315±34 ka. Mosaic of modern (flat face) and archaic (elongated neurocranium) traits. The authors argue against an origin restricted to East Africa and for evolution across the whole continent."
       },
       "location": {
         "@type": "Place",
@@ -13544,8 +13061,8 @@ const _EMBEDDED_EVENTS = {
       "@type": "Event",
       "@id": "bruniquel",
       "name": {
-        "fr": "Structures rituelles Néandertal",
-        "en": "Neanderthal ritual structures"
+        "fr": "Structures de Bruniquel (Néandertal)",
+        "en": "Bruniquel structures (Neanderthal)"
       },
       "hominin:icon": "🗺",
       "hominin:color": "#2070B0",
@@ -13555,8 +13072,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Jaubert et al., Nature 534:111 (2016) 10.1038/nature18291",
       "description": {
-        "fr": "Structures en stalagmites à 336m de profondeur — Bruniquel, France. Plus ancien usage intentionnel de l'espace souterrain.",
-        "en": "Stalagmite structures 336m deep — Bruniquel, France. Oldest known intentional use of underground space."
+        "fr": "Structures en stalagmites brisées, à 336 m de l'entrée — grotte de Bruniquel, France. Montrent un usage intentionnel de l'espace souterrain profond. Fonction inconnue : l'usage rituel est une interprétation.",
+        "en": "Structures of broken stalagmites, 336 m from the entrance — Bruniquel Cave, France. They show intentional use of deep underground space. Function unknown: ritual use is an interpretation."
       },
       "location": {
         "@type": "Place",
@@ -13664,19 +13181,19 @@ const _EMBEDDED_EVENTS = {
       "@type": "Event",
       "@id": "burial-tinshemet",
       "name": {
-        "fr": "1ère sépulture intentionnelle (révisé)",
-        "en": "1st intentional burial (revised)"
+        "fr": "Sépultures de Tinshemet, parmi les plus anciennes",
+        "en": "Tinshemet burials, among the oldest known"
       },
       "hominin:icon": "⚰",
       "hominin:color": "#D07010",
-      "hominin:dateYearsBP": -110000,
+      "hominin:dateYearsBP": -100000,
       "hominin:category": "symbolic",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
       "description": {
-        "fr": "5 individus en position fœtale + ocre + objets rituels — Tinshemet Cave, Israël. Révisé de 100 000 à 110 000 ans (Nature Human Behaviour 2025).",
-        "en": "5 individuals in foetal position + ochre + ritual objects — Tinshemet Cave, Israel. Revised from 100,000 to 110,000 years (Nature Human Behaviour 2025)."
+        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, Israël. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
+        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, Israel. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
       },
       "location": {
         "@type": "Place",
@@ -13915,8 +13432,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y; Gelabert et al., Science Advances (2026) 10.1126/sciadv.aeh6128",
       "description": {
-        "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Deux vagues de dispersion confirmées par génomique (2024).",
-        "en": "First major H. sapiens material culture in Europe (43–28 ka). Two dispersal waves confirmed by genomics (2024)."
+        "fr": "1ère grande culture matérielle H. sapiens en Europe (43–28 ka). Un modèle numérique (2024), fondé sur des données archéologiques et climatiques, propose quatre phases de peuplement : exploration, expansion, recul, reprise.",
+        "en": "First major H. sapiens material culture in Europe (43–28 ka). A numerical model (2024), built on archaeological and climate data, proposes four settlement phases: exploration, expansion, retreat, recovery."
       },
       "location": {
         "@type": "Place",
@@ -14163,7 +13680,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'c7374d622cc9';
+const DATA_VERSION = '9352e2389395';
 async function loadData() {
   let sj, ej;
   try {
@@ -15918,21 +15435,17 @@ const TRANSLATIONS = {
         uncertaintyEvidList_MEDIA_NARRATIVE: 'Media narrative — often simplified or ahead of specialist publications.',
         uncertaintyEvidList_UNASSESSED: 'Not yet assessed — evidence type has not yet been tied to an editorial source.',
         uncertaintyWhy: 'The three-sector panel icon uses exactly the same colours as the list below, for every species. Map and timeline colours identify the taxonomic group; they are not the same as these agreement levels.',
-        certaintyPanelTitle: 'Certainty by topic',
-        certaintyTriAria: 'Certainty by topic: top sector taxonomy, then behaviour, then pigmentation (clockwise). Hover or focus the icon for full detail.',
-        certaintyTriLegend: 'Same key for every species: green = strong consensus · blue = moderate · red = active debate · magenta = speculative hypothesis.',
-        certaintyTriLegendIntro: 'Same key for every species:',
-        certaintyTriLegendStrong: 'strong consensus',
-        certaintyTriLegendModerate: 'moderate consensus',
-        certaintyTriLegendDebate: 'active debate',
-        certaintyTriLegendSpeculative: 'speculative hypothesis',
+        certaintyLegendIntro: 'Same key for every species:',
+        certaintyLegendStrong: 'strong consensus',
+        certaintyLegendModerate: 'moderate consensus',
+        certaintyLegendDebate: 'active debate',
+        certaintyLegendSpeculative: 'speculative hypothesis',
         certaintyDomainTax: 'Taxonomy',
         certaintyDomainBehavior: 'Behaviour',
         certaintyDomainPig: 'Pigmentation',
         certaintyDomainGlossTax: 'How this group is named and classified.',
         certaintyDomainGlossBehavior: 'Tools, burials, art and other traces of how they lived.',
         certaintyDomainGlossPig: 'Skin colour, eyes, and hair or coat.',
-        certaintyCataloguedAs: 'Listed as',
         certaintySkin: 'Skin',
         certaintyEyes: 'Eyes',
         certaintyHair: 'Hair / coat',
@@ -15959,8 +15472,6 @@ const TRANSLATIONS = {
         evidenceDebate: 'Level of debate',
         evidenceType: 'Type of evidence',
         evidenceSources: 'Published articles',
-        certaintyCited: 'Cited',
-        certaintyTraces: 'Material traces',
         certaintyEvidShort_DIRECT_DATA: 'direct data',
         certaintyEvidShort_INDIRECT_DATA: 'fossils / archaeology',
         certaintyEvidShort_EVOLUTIONARY_INFERENCE: 'evolutionary inference',
@@ -16100,21 +15611,17 @@ const TRANSLATIONS = {
         uncertaintyEvidList_MEDIA_NARRATIVE: 'Récit médiatique — souvent simplifié ou en avance sur les publications spécialisées.',
         uncertaintyEvidList_UNASSESSED: 'Non évalué — le type de preuve n’a pas encore été rattaché à une source éditoriale.',
         uncertaintyWhy: 'L’icône à trois secteurs utilise exactement les mêmes couleurs que la liste ci-dessous, pour chaque espèce. Les couleurs de la carte et de la frise identifient le groupe taxonomique ; ce ne sont pas ces niveaux d’accord.',
-        certaintyPanelTitle: 'Certitude par domaine',
-        certaintyTriAria: 'Certitude par domaine : secteur du haut taxonomie, puis comportement, puis pigmentation (sens horaire). Survolez ou focalisez l’icône pour le détail.',
-        certaintyTriLegend: 'Même clé pour chaque espèce : vert = consensus fort · bleu = modéré · rouge = débat actif · magenta = hypothèse spéculative.',
-        certaintyTriLegendIntro: 'Même clé pour chaque espèce :',
-        certaintyTriLegendStrong: 'consensus fort',
-        certaintyTriLegendModerate: 'consensus modéré',
-        certaintyTriLegendDebate: 'débat actif',
-        certaintyTriLegendSpeculative: 'hypothèse spéculative',
+        certaintyLegendIntro: 'Même clé pour chaque espèce :',
+        certaintyLegendStrong: 'consensus fort',
+        certaintyLegendModerate: 'consensus modéré',
+        certaintyLegendDebate: 'débat actif',
+        certaintyLegendSpeculative: 'hypothèse spéculative',
         certaintyDomainTax: 'Taxonomie',
         certaintyDomainBehavior: 'Comportement',
         certaintyDomainPig: 'Pigmentation',
         certaintyDomainGlossTax: 'Comment on nomme et classe ce groupe.',
         certaintyDomainGlossBehavior: 'Outils, sépultures, art et autres traces du mode de vie.',
         certaintyDomainGlossPig: 'Couleur de la peau, des yeux, et cheveux ou pelage.',
-        certaintyCataloguedAs: 'Fiche catalogue :',
         certaintySkin: 'Peau',
         certaintyEyes: 'Yeux',
         certaintyHair: 'Cheveux / pelage',
@@ -16141,8 +15648,6 @@ const TRANSLATIONS = {
         evidenceDebate: 'Niveau de débat',
         evidenceType: 'Type de preuve',
         evidenceSources: 'Articles publiés',
-        certaintyCited: 'Références',
-        certaintyTraces: 'Traces matérielles',
         certaintyEvidShort_DIRECT_DATA: 'donnée directe',
         certaintyEvidShort_INDIRECT_DATA: 'fossiles / archéologie',
         certaintyEvidShort_EVOLUTIONARY_INFERENCE: 'inférence évolutive',
