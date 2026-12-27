@@ -4511,6 +4511,8 @@ function wireMapSpeciesFocusClear() {
     if (!_mapFocusSpeciesIds) return;
     if (mapSpeciesFocusClickIsKeep(e.target)) return;
     clearMapSpeciesFocus();
+    // The map was framed on that species. Back on the timeline, show again what happens everywhere.
+    if (!isMobileViewport() && e.target.closest && e.target.closest('#timeline')) showWholeStory();
   });
 }
 
@@ -4541,7 +4543,7 @@ function setMapSourceFeatures(id, features) {
 function movementsAtTime(species) {
   const all = species.migrations || [];
   // Picked on the timeline: the map tells the whole story of that species, whatever the date.
-  if (!isPlaying && _mapFocusSpeciesIds && _mapFocusSpeciesIds.has(species.id)) return all;
+  if (_mapFocusSpeciesIds && _mapFocusSpeciesIds.has(species.id)) return all;
   return all.filter(function (m) { return !(m.dateFrom > currentTime); });
 }
 
@@ -5245,6 +5247,7 @@ function focusEventOnMap(eventId) {
   if (!mapLibreMap) return;
   const ev = EVENTS_DATA.find(item => item.id === eventId);
   if (!ev) return;
+  _keepMapViewUntil = performance.now() + 4000;
   try {
     updateMapLibreEvents();
     if (!mapLibreEventMarkers.has(eventId)) ensureMapLibreEventMarker(ev);
@@ -5923,6 +5926,7 @@ function initTimeline() {
       }
       pickSpeciesAtItsPeriod(sp);
       if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true }); // on a phone, setTime() already does it
+      if (isPlaying) holdPlayOnPickedSpecies();
     });
     lanesEl.appendChild(lane);
   });
@@ -7994,7 +7998,7 @@ function scheduleFitMapToVisibleNarrative() {
   _fitNarrativeTimer = setTimeout(function () {
     _fitNarrativeTimer = null;
     if (isMobileViewport() && Date.now() < _suppressMobileNarrativeFitUntil) return;
-    if (isPlaying) {
+    if (isPlaying && !_mapFocusSpeciesIds) {
       resetMapToWorldView();
       return;
     }
@@ -8012,6 +8016,7 @@ function fitMapToVisibleNarrative(opts) {
   }
   const latlngs = collectNarrativeLatLngs(visible);
   if (!latlngs.length) return;
+  letMapSettleBeforeWalks();
   try {
     const bounds = new maplibregl.LngLatBounds();
     latlngs.forEach(function (latlng) {
@@ -8036,8 +8041,63 @@ function fitMapToVisibleNarrative(opts) {
 function resetMapToWorldView() {
   if (!mapLibreMap) return;
   try {
-    mapLibreMap.easeTo({ center: mapWorldCenter(), zoom: mapWorldZoom(), duration: 400 });
+    mapLibreMap.easeTo({ center: mapWorldCenter(), zoom: mapWorldZoom(), duration: MAP_MOVE_MS });
   } catch (e) { /* ignore */ }
+}
+
+const MAP_MOVE_MS = 400;
+/** The map moves first and the arrows are seen; only then do the figures walk. */
+let _walksWaitUntil = 0;
+/** A milestone was just picked: its close-up must stay for a moment. */
+let _keepMapViewUntil = 0;
+/** Play only: when to leave the species picked meanwhile and show all of them again (0 = nothing to leave). */
+let _leavePickedSpeciesAt = 0;
+
+function letMapSettleBeforeWalks() {
+  _walksWaitUntil = performance.now() + MAP_MOVE_MS + 500;
+}
+
+/** The world view, or a wider one when an arrow on the map would be cut (Siberia to America on a tablet). */
+function wholeStoryCamera() {
+  const camera = { center: mapWorldCenter(), zoom: mapWorldZoom() };
+  if (isMobileViewport()) return camera; // already as wide as a phone allows
+  const bounds = new maplibregl.LngLatBounds();
+  getVisibleSpecies().forEach(function (s) {
+    movementsAtTime(s).forEach(function (m) {
+      migrationDisplayLegs(m).forEach(function (leg) {
+        leg.path.forEach(function (p) { bounds.extend([p[1], p[0]]); });
+      });
+    });
+  });
+  if (bounds.isEmpty()) return camera;
+  const fitted = mapLibreMap.cameraForBounds(bounds, { padding: 16 });
+  return fitted && fitted.zoom < camera.zoom ? { center: fitted.center, zoom: fitted.zoom } : camera;
+}
+
+/** Zoom out so that every arrow on the map is in view. Does nothing when the map is already there. */
+function showWholeStory() {
+  if (!mapLibreMap) return;
+  try {
+    const camera = wholeStoryCamera();
+    const to = mapLibreMap.project(camera.center);
+    const now = mapLibreMap.project(mapLibreMap.getCenter());
+    if (Math.abs(mapLibreMap.getZoom() - camera.zoom) < 0.05 && Math.hypot(to.x - now.x, to.y - now.y) < 12) return;
+    letMapSettleBeforeWalks();
+    mapLibreMap.easeTo({ center: camera.center, zoom: camera.zoom, duration: MAP_MOVE_MS });
+  } catch (e) { /* ignore */ }
+}
+
+/** A species was picked during Play: show its movements, then go back to everyone. */
+function holdPlayOnPickedSpecies() {
+  checkAndSpawnFigures();
+  let walks = 0;
+  getVisibleSpecies().forEach(function (s) {
+    let ms = 0;
+    movementsAtTime(s).forEach(function (m) { ms += figureWalkMs(m) + 600; });
+    walks = Math.max(walks, ms);
+  });
+  _leavePickedSpeciesAt = performance.now() + MAP_MOVE_MS + 500 + Math.max(2000, walks);
+  _introHoldUntil = Math.max(_introHoldUntil, _leavePickedSpeciesAt);
 }
 
 /** The person moved the needle: the figures appear and walk, as they do during Play. */
@@ -8060,6 +8120,7 @@ function setTime(time) {
   if (_mapFocusSpeciesIds && !getVisibleSpecies().length) {
     _mapFocusSpeciesIds = null;
     _lastVisibleIds = '';
+    if (!isMobileViewport()) showWholeStory(); // on a phone, the change of species does it below
   }
   // A manual jump (scrub, intro, rewind) must not stay frozen on the previous arrival.
   if (playbackArrivalCues && Math.abs(timeToLinear(currentTime) - timeToLinear(prevTime)) > 0.008) {
@@ -8241,9 +8302,8 @@ let _introHoldUntil = 0;
 const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
-// At speed×1 we want to traverse the full timeline in ~60 seconds at 30fps ≈ 1800 ticks
 const PLAY_FPS = 30;
-const PLAY_TOTAL_TICKS = 9600; // full sweep at speed ×1 (~5.3 min at 30fps — calmer first viewing)
+const PLAY_TOTAL_TICKS = 7200; // full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
 function _playUiT(k, d) {
@@ -8305,24 +8365,25 @@ function startPlay() {
     _lastVisibleIds = '';
   }
 
-  // Init figure markers; resume any paused walks (no-op on fresh start)
-  resumeAllFigureWalks();
-  if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
-  checkAndSpawnFigures();
+  // Play tells the story of every species, seen from the world view, even when one had been picked before.
+  _keepMapViewUntil = 0;
+  clearMapSpeciesFocus();
+  showWholeStory();
 
-  // Play favours a stable world view so long-range migrations stay readable,
-  // especially on narrow mobile screens.
-  if (isMobileViewport()) {
-    requestAnimationFrame(function () {
-      resetMapToWorldView();
-    });
-  } else {
-    resetMapToWorldView();
-  }
+  // Init figure markers; resume any paused walks (no-op on fresh start)
+  if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
+  resumeAllFigureWalks();
+  checkAndSpawnFigures();
 
   const speedEl = document.getElementById('play-speed');
 
   const tick = () => {
+    if (_leavePickedSpeciesAt && performance.now() >= _leavePickedSpeciesAt) {
+      _leavePickedSpeciesAt = 0;
+      clearMapSpeciesFocus();
+      showWholeStory();
+      _introHoldUntil = _walksWaitUntil; // the others are only coming back: no new pause for them
+    }
     // A new taxon just appeared: keep the needle here until the figure has
     // popped in and its first walk is far enough along to be seen.
     if (playbackArrivalCues && performance.now() < _introHoldUntil) return;
@@ -8349,6 +8410,7 @@ function stopPlay() {
   _figuresFollowNeedle = false;
   if (!isPlaying) return;
   isPlaying = false;
+  _leavePickedSpeciesAt = 0;
   playbackArrivalCues = false;
   if (playInterval) clearInterval(playInterval);
   playInterval = null;
@@ -14389,7 +14451,7 @@ function migrationWalkDuration(mig) {
   const from = mig.from;
   const to = migrationEnd(mig);
   const dist = Math.hypot(to[0] - from[0], to[1] - from[1]);
-  return Math.max(3000, Math.min(8000, 1500 + dist * 70));
+  return Math.max(2400, Math.min(6400, 1200 + dist * 56));
 }
 
 /** Shorter when the needle is moved by hand: the person sets the pace. */
@@ -14399,7 +14461,7 @@ function figureWalkMs(mig) {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 1;
   } catch (e) { /* ignore */ }
-  return ms * 0.6;
+  return ms * 0.75;
 }
 
 /**
@@ -14429,7 +14491,12 @@ function arrivalHoldMs(queue) {
 function armArrivalHold(species, queue) {
   if (!playbackArrivalCues || _seenArrivalIds.has(species.id)) return;
   _seenArrivalIds.add(species.id);
-  _introHoldUntil = Math.max(_introHoldUntil, performance.now() + arrivalHoldMs(queue));
+  _introHoldUntil = Math.max(_introHoldUntil, walksStartAt() + arrivalHoldMs(queue));
+}
+
+/** Now, or once the map has finished moving. */
+function walksStartAt() {
+  return Math.max(performance.now(), _walksWaitUntil);
 }
 
 // Spawn a figure for a newly visible species and queue its movement
@@ -14481,6 +14548,12 @@ function spawnFigure(species) {
 function advanceFigure(id) {
   const e = speciesFigures[id];
   if (!e || !e.marker || !e.migQueue.length || !figuresMayMove()) return;
+  const wait = _walksWaitUntil - performance.now();
+  if (wait > 0) {
+    clearTimeout(e.walkTimer);
+    e.walkTimer = setTimeout(function () { e.walkTimer = null; advanceFigure(id); }, wait);
+    return;
+  }
   startWalkFigure(id, e.migQueue.shift(), 0);
 }
 
@@ -14555,16 +14628,29 @@ function resumeAllFigureWalks() {
   });
 }
 
+/** Someone is about to appear or to walk: bring the arrows into view first, unless the person has just picked a place or a species. */
+function showArrowsBeforeWalks() {
+  if (_mapFocusSpeciesIds || performance.now() < _keepMapViewUntil) return;
+  if (!isPlaying && isMobileViewport()) return; // there, setTime() already frames the species
+  const news = getVisibleSpecies().some(function (s) {
+    const e = speciesFigures[s.id];
+    const toWalk = movementsAtTime(s).some(function (m) { return !e || !e.walked.has(s.migrations.indexOf(m)); });
+    return toWalk || (isPlaying && !e);
+  });
+  if (news) showWholeStory();
+}
+
 // Called every play tick, and when the needle is moved by hand: spawn figures for newly visible species
 function checkAndSpawnFigures() {
   if (!figuresMayMove()) return;
+  showArrowsBeforeWalks();
   getVisibleSpecies().forEach(function(species) {
     spawnFigure(species);
     const e = speciesFigures[species.id];
     const legs = e ? takeNewMovementLegs(species, e.walked) : [];
     if (!legs.length) return;
     // Play waits for this walk too, as it does for an arrival.
-    if (playbackArrivalCues) _introHoldUntil = Math.max(_introHoldUntil, performance.now() + arrivalHoldMs(legs));
+    if (playbackArrivalCues) _introHoldUntil = Math.max(_introHoldUntil, walksStartAt() + arrivalHoldMs(legs));
     const idle = !e.walkState && !e.raf && !e.walkTimer && !e.migQueue.length;
     e.migQueue.push.apply(e.migQueue, legs);
     if (idle) advanceFigure(species.id);
