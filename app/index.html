@@ -15600,7 +15600,7 @@ var demoController = (function () {
 
   function setFinaleCopy() {
     var p = document.getElementById('demo-finale-text');
-    if (p) p.textContent = demoT('demoFinale', 'Enjoy exploring different hominins, their time periods, and their movements across the world.');
+    if (p) p.textContent = demoT('demoFinale', 'Now it is your turn! Meet each species, discover when it lived and where it went.');
   }
 
   function snapshotApp() {
@@ -15848,7 +15848,7 @@ var demoController = (function () {
     pausePlayLoop();
     var fig = spotlightFigure();
     placeTooltip(
-      demoT('demoStep3', 'On the map, figures and paths show movements through time and space.'),
+      demoT('demoStep3', 'On the map, follow the figures. The arrows show where they moved.'),
       fig ? [fig] : [],
       'map'
     );
@@ -15880,7 +15880,7 @@ var demoController = (function () {
     if (typeof ensureMapLibreEventMarker === 'function') ensureMapLibreEventMarker(ev);
     var els = spotlightArtifact(ev);
     placeTooltip(
-      demoT('demoStep4', 'Objects and traces are linked to a place and a period. Click them later to explore their source and interpretation.'),
+      demoT('demoStep4', 'Here are objects and traces found by researchers. Later, click on them to see their description.'),
       els,
       'map'
     );
@@ -15922,7 +15922,7 @@ var demoController = (function () {
         state.panelOpened = true;
       }
     }
-    var msg = demoT('demoStep5', 'The panel on the right presents characteristics and information associated with selected items.');
+    var msg = demoT('demoStep5', 'Here you get to know each species: its height, its likely appearance and its story.');
     placeTooltip(msg, panel ? [panel] : (fig ? [fig] : []), 'panel');
     if (state.reducedMotion) showNext(function () { runVoiceStep(); });
     else afterBubble(runVoiceStep);
@@ -15936,7 +15936,7 @@ var demoController = (function () {
     clearHighlights();
     btn.classList.add('demo-voice-spotlight');
     placeTooltip(
-      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the text of each species is read aloud as it appears.'),
+      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the voice introduces each species.'),
       [btn],
       'voice'
     );
@@ -16085,7 +16085,7 @@ var demoController = (function () {
     var fig = spotlightFigure();
     setChromeCopy();
     placeTooltip(
-      demoT('demoStep1', 'This is Homo sapiens. Its story begins in Africa.'),
+      demoT('demoStep1', 'This is Homo sapiens, our own species. Its story begins in Africa.'),
       fig ? [fig] : [sapiensLaneEl()].filter(Boolean),
       'map'
     );
@@ -16097,7 +16097,7 @@ var demoController = (function () {
     if (!state.active || state.phase !== PHASE.PLAY) return;
     var fig = spotlightFigure();
     placeTooltip(
-      demoT('demoStep3', 'On the map, figures and paths show movements through time and space.'),
+      demoT('demoStep3', 'On the map, follow the figures. The arrows show where they moved.'),
       fig ? [fig] : [],
       'map'
     );
@@ -16128,7 +16128,7 @@ var demoController = (function () {
     hideNext();
     spotlightLane();
     placeTooltip(
-      demoT('demoStep2', 'At the bottom, the timeline shows periods. The cursor indicates the moment being viewed.'),
+      demoT('demoStep2', 'At the bottom, the timeline takes you through time. The cursor shows the date.'),
       [document.getElementById('timeline-scrubber'), sapiensLaneEl()].filter(Boolean),
       'timeline'
     );
@@ -16668,13 +16668,13 @@ const TRANSLATIONS = {
         demoExplore: 'Explore the application',
         demoReplay: 'Replay introduction',
         demoReplayMenu: 'Watch the introduction again',
-        demoStep1: 'This is Homo sapiens. Its story begins in Africa.',
-        demoStep2: 'At the bottom, the timeline shows periods. The cursor indicates the moment being viewed.',
-        demoStep3: 'On the map, figures and paths show movements through time and space.',
-        demoStep4: 'Objects and traces are linked to a place and a period. Click them later to explore their source and interpretation.',
-        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the text of each species is read aloud as it appears.',
-        demoStep5: 'The panel on the right presents characteristics and information associated with selected items.',
-        demoFinale: 'Enjoy exploring different hominins, their time periods, and their movements across the world.',
+        demoStep1: 'This is Homo sapiens, our own species. Its story begins in Africa.',
+        demoStep2: 'At the bottom, the timeline takes you through time. The cursor shows the date.',
+        demoStep3: 'On the map, follow the figures. The arrows show where they moved.',
+        demoStep4: 'Here are objects and traces found by researchers. Later, click on them to see their description.',
+        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the voice introduces each species.',
+        demoStep5: 'Here you get to know each species: its height, its likely appearance and its story.',
+        demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
       }
     }
   },
@@ -16848,7 +16848,7 @@ const TRANSLATIONS = {
         welcomeIconHomininSub: '(Les différentes espèces humaines)',
         welcomeIconArt: 'Œuvres et traces',
         welcomeIconTools: 'Outils et objets',
-        welcomeBlurb: 'Découvrez l’application en une minute, à travers l’histoire de Homo sapiens.',
+        welcomeBlurb: 'Découvrez l’application en une minute, à travers l’histoire d’Homo sapiens.',
         demoTitle: 'Découverte de l’application',
         demoSkip: 'Passer la démo',
         demoExit: 'Quitter',
@@ -16858,13 +16858,13 @@ const TRANSLATIONS = {
         demoExplore: 'Explorer l’application',
         demoReplay: 'Rejouer la démo',
         demoReplayMenu: 'Revoir la découverte',
-        demoStep1: 'Voici Homo sapiens. Sa présence commence en Afrique.',
-        demoStep2: 'En bas, la frise montre les périodes. Le curseur indique le moment observé.',
-        demoStep3: 'Sur la carte, les figures et leurs trajectoires montrent des déplacements dans le temps et l’espace.',
-        demoStep4: 'Les objets et traces sont reliés à un lieu et à une période. Cliquez-les ensuite pour en connaître la source et l’interprétation.',
-        demoStepVoice: 'Ce bouton active ou coupe la voix. Pendant la lecture de la frise, le texte de chaque espèce est lu à voix haute quand elle apparaît.',
-        demoStep5: 'Le panneau de droite présente les caractéristiques et les informations associées aux éléments sélectionnés.',
-        demoFinale: 'Bonne découverte des différents hominines, de leurs périodes et de leurs déplacements à travers le monde.',
+        demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
+        demoStep2: 'En bas, la frise vous fait voyager dans le temps. Le curseur indique la date.',
+        demoStep3: 'Sur la carte, suivez les silhouettes. Les flèches montrent leurs déplacements.',
+        demoStep4: 'Voici des objets et des traces retrouvés par les chercheurs. Ensuite, cliquez dessus pour voir leur description.',
+        demoStepVoice: 'Ce bouton coupe ou remet la voix. Pendant la frise, elle vous présente chaque espèce.',
+        demoStep5: 'Ici, vous découvrez chaque espèce : sa taille, son apparence supposée et son histoire.',
+        demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
       }
     }
   }
