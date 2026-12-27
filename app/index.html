@@ -2649,6 +2649,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 .map-key summary { padding: 6px 10px; font-weight: 600; cursor: pointer; }
 .map-key ul { margin: 0; padding: 0 10px 8px; list-style: none; }
 .map-key li { display: flex; align-items: center; gap: 8px; margin-top: 5px; }
+.map-key p { margin: 0; padding: 0 10px 8px; }
 .map-key svg { flex: none; width: 34px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
 .map-key .map-key-halo { fill: currentColor; stroke: none; opacity: 0.3; }
 .map-key .map-key-head { fill: currentColor; stroke: none; }
@@ -2664,6 +2665,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   width: 100%;
   height: 100%;
 }
+.maplibre-walking-figure.is-beside .maplibre-walking-figure-label { margin-bottom: 26px; }
 .maplibre-walking-figure-label {
   position: absolute;
   left: 50%;
@@ -3329,9 +3331,10 @@ html.demo-active .event-marker.demo-artifact-spotlight {
         <ul>
           <li><svg viewBox="0 0 34 16" aria-hidden="true"><circle cx="17" cy="8" r="5"/></svg><span id="map-key-point">Found here</span></li>
           <li><svg viewBox="0 0 34 16" aria-hidden="true"><circle class="map-key-halo" cx="17" cy="8" r="8"/></svg><span id="map-key-halo">Probable presence nearby</span></li>
-          <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h24"/><path class="map-key-head" d="M33 8 23 3v10z"/></svg><span id="map-key-solid">Documented movement, broadly accepted</span></li>
-          <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 8h24" stroke-dasharray="5 3.5"/><path class="map-key-head" d="M33 8 23 3v10z"/></svg><span id="map-key-dashed">Documented movement, still debated</span></li>
+          <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 13Q12 3 25 7"/><path class="map-key-head" d="M33 10 25 2l-3 9z"/></svg><span id="map-key-solid">Documented movement, broadly accepted</span></li>
+          <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 13Q12 3 25 7" stroke-dasharray="5 3.5"/><path class="map-key-head" d="M33 10 25 2l-3 9z"/></svg><span id="map-key-dashed">Documented movement, still debated</span></li>
         </ul>
+        <p id="map-key-note">The curves are schematic, not exact routes.</p>
       </details>
 
       <!-- Legend -->
@@ -4487,9 +4490,7 @@ function clearMapSpeciesFocus() {
   _lastVisibleIds = '';
   if (typeof updateMap === 'function') updateMap();
   if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
-  if (typeof isPlaying !== 'undefined' && isPlaying && typeof checkAndSpawnFigures === 'function') {
-    checkAndSpawnFigures();
-  }
+  if (typeof checkAndSpawnFigures === 'function') checkAndSpawnFigures();
 }
 
 function mapSpeciesFocusClickIsKeep(target) {
@@ -4538,7 +4539,10 @@ function setMapSourceFeatures(id, features) {
 
 /** Movements already begun at the needle. They then stay on the map, with their date, until the species leaves it. */
 function movementsAtTime(species) {
-  return (species.migrations || []).filter(function (m) { return !(m.dateFrom > currentTime); });
+  const all = species.migrations || [];
+  // Picked on the timeline: the map tells the whole story of that species, whatever the date.
+  if (!isPlaying && _mapFocusSpeciesIds && _mapFocusSpeciesIds.has(species.id)) return all;
+  return all.filter(function (m) { return !(m.dateFrom > currentTime); });
 }
 
 function isMovementDebated(mig) {
@@ -5078,19 +5082,16 @@ function syncMapLibreMigrationCues(visible) {
       movementsAtTime(species).forEach(function (mig) {
         const idBase = species.id + '-migration-' + species.migrations.indexOf(mig) + '-';
         migrationDisplayLegs(mig).forEach(function (leg, legIdx) {
-          const end = migrationEnd(leg);
-          const bearing = getBearing(leg.from, leg.to);
           const add = function (kind, t) {
+            const spot = pointOnPath(leg.path, t);
             cueItems.push({
               id: idBase + legIdx + '-' + kind,
               kind: kind,
               species: species,
-              bearing: bearing,
+              bearing: spot.bearing,
+              bend: mig.bend,
               text: kind === 'date' ? movementDateText(mig, true) : '',
-              lngLat: [
-                leg.from[1] + (end[1] - leg.from[1]) * t,
-                leg.from[0] + (end[0] - leg.from[0]) * t,
-              ],
+              lngLat: [spot.at[1], spot.at[0]],
             });
           };
           // The arrowhead stops just short of the arrival, where a find is often drawn.
@@ -5126,11 +5127,12 @@ function syncMapLibreMigrationCues(visible) {
     el.innerHTML = el._hoHtml = html;
     const options = { element: el };
     if (item.kind === 'date') {
-      // Below the line, on the side it leaves free, so that the date never hides the arrow.
-      el.style.zIndex = '2';
-      const rising = item.bearing % 180 < 90; // drawn like "/"
-      options.anchor = rising ? 'top-left' : 'top-right';
-      options.offset = [rising ? 7 : -7, 5];
+      // On the outer side of the curve, which never comes back over the date.
+      el.style.zIndex = '500';
+      const out = (item.bearing + (item.bend < 0 ? -90 : 90)) * Math.PI / 180;
+      const x = Math.sin(out), y = -Math.cos(out); // on screen, y goes down
+      options.anchor = [y > 0.4 ? 'top' : y < -0.4 ? 'bottom' : '', x > 0.4 ? 'left' : x < -0.4 ? 'right' : ''].filter(Boolean).join('-');
+      options.offset = [x * 8, y * 8];
     }
     const marker = new maplibregl.Marker(options)
       .setLngLat(item.lngLat)
@@ -5157,7 +5159,7 @@ function updateMapLibre() {
   const migrationFeatures = layerStates.migrations ? visible.flatMap(species =>
     movementsAtTime(species).flatMap(mig => migrationDisplayLegs(mig).map((leg, legIdx) => ({
       type: 'Feature',
-      geometry: { type: 'LineString', coordinates: [[leg.from[1], leg.from[0]], [leg.to[1], leg.to[0]]] },
+      geometry: { type: 'LineString', coordinates: leg.path.map(p => [p[1], p[0]]) },
       properties: {
         id: species.id + '-migration-' + species.migrations.indexOf(mig) + '-' + legIdx,
         speciesId: species.id,
@@ -8017,7 +8019,7 @@ function fitMapToVisibleNarrative(opts) {
     });
     const mobile = isMobileViewport();
     // Phone: leave room for labels above figures; avoid a tight crop that clips Asia.
-    const pad = mobile ? 48 : 52;
+    const pad = mobile ? 48 : 80;
     const sw = bounds.getSouthWest();
     const ne = bounds.getNorthEast();
     const lngSpan = Math.abs(ne.lng - sw.lng);
@@ -8449,24 +8451,49 @@ function wrapLng(lng) {
  * Leave by one edge of the map and come back by the other, just short of ±180.
  */
 function migrationDisplayLegs(mig) {
-  const fromLng = mig.from[1];
-  const fromLat = mig.from[0];
-  const end = migrationEnd(mig);
-  const toLat = end[0];
-  const toUnwrapped = end[1];
-  if (toUnwrapped <= 180 && toUnwrapped >= -180) {
-    return [{ from: [fromLat, fromLng], to: [toLat, toUnwrapped], label: mig.label }];
-  }
-  const eastward = toUnwrapped > fromLng;
+  const path = movementPath(mig);
+  const end = path[path.length - 1];
+  const leg = function (pts, extra) {
+    return Object.assign({ from: pts[0], to: pts[pts.length - 1], path: pts, label: mig.label }, extra);
+  };
+  if (end[1] <= 180 && end[1] >= -180) return [leg(path)];
+  const eastward = end[1] > mig.from[1];
   const edge = eastward ? 179.9 : -179.9;
-  const span = toUnwrapped - fromLng;
-  const t = span === 0 ? 1 : (edge - fromLng) / span;
-  const latB = fromLat + (toLat - fromLat) * t;
-  const resumeLng = eastward ? -179.9 : 179.9;
+  const k = path.findIndex(function (p) { return eastward ? p[1] > edge : p[1] < edge; });
+  const a = path[k - 1], b = path[k];
+  const latB = a[0] + (b[0] - a[0]) * (edge - a[1]) / (b[1] - a[1]);
+  const beyond = path.slice(k).map(function (p) { return [p[0], wrapLng(p[1])]; })
+    .filter(function (p) { return Math.abs(p[1]) < 179.9; });
   return [
-    { from: [fromLat, fromLng], to: [latB, edge], label: mig.label, hop: true },
-    { from: [latB, resumeLng], to: [toLat, wrapLng(toUnwrapped)], label: mig.label, resumesHop: true }
+    leg(path.slice(0, k).concat([[latB, edge]]), { hop: true }),
+    leg([[latB, -edge]].concat(beyond), { resumesHop: true })
   ];
+}
+
+/**
+ * Points [lat, lng] of the curve drawn for a movement, computed on the flat map so that it looks regular.
+ * The curve is schematic: `bend` is a drawing choice, not a route. Longitudes may go past ±180.
+ */
+function movementPath(mig) {
+  const toY = function (lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 180 / Math.PI; };
+  const toLat = function (y) { return Math.atan(Math.exp(y * Math.PI / 180)) * 360 / Math.PI - 90; };
+  const x0 = mig.from[1], y0 = toY(mig.from[0]);
+  const dx = migrationEnd(mig)[1] - x0, dy = toY(mig.to[0]) - y0;
+  const steps = 32, path = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const side = 4 * t * (1 - t) * (mig.bend || 0); // 1 × bend at the middle
+    path.push([toLat(y0 + dy * t - dx * side), x0 + dx * t + dy * side]);
+  }
+  return path;
+}
+
+/** Point [lat, lng] and direction at a share t (0 to 1) of a path. */
+function pointOnPath(path, t) {
+  const x = Math.max(0, Math.min(1, t)) * (path.length - 1);
+  const i = Math.min(path.length - 2, Math.floor(x));
+  const a = path[i], b = path[i + 1];
+  return { at: [a[0] + (b[0] - a[0]) * (x - i), a[1] + (b[1] - a[1]) * (x - i)], bearing: getBearing(a, b) };
 }
 
 /** Compass bearing in degrees (0 = N, 90 = E) for a rhumb line; wraps longitude. */
@@ -9490,6 +9517,7 @@ const _EMBEDDED_SPECIES = {
             41.33,
             44.35
           ],
+          "bend": -0.15,
           "label": {
             "fr": "De l’Afrique au Caucase",
             "en": "Africa to the Caucasus"
@@ -9722,6 +9750,7 @@ const _EMBEDDED_SPECIES = {
             -7.46,
             110.83
           ],
+          "bend": 0.15,
           "label": {
             "fr": "De l’Asie du Sud-Est continentale à Java",
             "en": "Mainland Southeast Asia to Java"
@@ -10294,6 +10323,7 @@ const _EMBEDDED_SPECIES = {
             46,
             12
           ],
+          "bend": 0.25,
           "label": {
             "fr": "De l’Afrique à l’Europe",
             "en": "Africa to Europe"
@@ -10555,6 +10585,7 @@ const _EMBEDDED_SPECIES = {
             51.44,
             83.15
           ],
+          "bend": -0.14,
           "label": {
             "fr": "De l’Europe de l’Est à l’Altaï",
             "en": "Eastern Europe to the Altai"
@@ -11297,6 +11328,7 @@ const _EMBEDDED_SPECIES = {
             32.67,
             35.07
           ],
+          "bend": -0.14,
           "label": {
             "fr": "De l’Afrique du Nord-Est au Levant",
             "en": "Northeast Africa to the Levant"
@@ -11505,6 +11537,7 @@ const _EMBEDDED_SPECIES = {
             32,
             53
           ],
+          "bend": 0.16,
           "label": {
             "fr": "Grande sortie d’Afrique",
             "en": "Main dispersal out of Africa"
@@ -11531,6 +11564,7 @@ const _EMBEDDED_SPECIES = {
             -12.55,
             132.97
           ],
+          "bend": 0.14,
           "label": {
             "fr": "De l’Asie du Sud-Est à l’Australie",
             "en": "Southeast Asia to Australia"
@@ -12017,6 +12051,7 @@ const _EMBEDDED_SPECIES = {
             57.3,
             69
           ],
+          "bend": 0.15,
           "label": {
             "fr": "De l’Asie du Sud-Ouest à la Sibérie",
             "en": "Southwest Asia to Siberia"
@@ -12043,6 +12078,7 @@ const _EMBEDDED_SPECIES = {
             47,
             14
           ],
+          "bend": -0.12,
           "label": {
             "fr": "De l’Asie du Sud-Ouest à l’Europe",
             "en": "Southwest Asia to Europe"
@@ -12068,6 +12104,7 @@ const _EMBEDDED_SPECIES = {
             55,
             -120
           ],
+          "bend": -0.09,
           "label": {
             "fr": "De la Sibérie aux Amériques",
             "en": "Siberia to the Americas"
@@ -12467,6 +12504,7 @@ const _EMBEDDED_SPECIES = {
             48,
             16
           ],
+          "bend": 0.15,
           "label": {
             "fr": "De l’Égée et de l’Anatolie à l’Europe centrale",
             "en": "Aegean and Anatolia to central Europe"
@@ -12685,6 +12723,7 @@ const _EMBEDDED_SPECIES = {
             51,
             12
           ],
+          "bend": 0.14,
           "label": {
             "fr": "De la steppe pontique à l’Europe centrale",
             "en": "Pontic steppe to central Europe"
@@ -13999,7 +14038,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'cb4a1e9f67e3';
+const DATA_VERSION = '4ed36955a8da';
 async function loadData() {
   let sj, ej;
   try {
@@ -14151,6 +14190,7 @@ function adaptSpecies(item) {
     migrations: (item['hominin:migrations'] || []).map(m => ({
       from:  m.from,
       to:    m.to,
+      bend:  m.bend || 0,
       label: pickLang(m.label),
       note:  pickLang(m.note),
       dateFrom:     m['hominin:dateFrom'],
@@ -14444,13 +14484,25 @@ function advanceFigure(id) {
   startWalkFigure(id, e.migQueue.shift(), 0);
 }
 
+/** Two species can end at the same place (Altai): keep both silhouettes and both names readable. */
+function standBesideNeighbour(id) {
+  const marker = speciesFigures[id].marker;
+  const here = mapLibreMap.project(marker.getLngLat());
+  const crowded = Array.from(mapLibreFigureMarkers).some(function (pair) {
+    if (pair[0] === id) return false;
+    const other = mapLibreMap.project(pair[1].getLngLat());
+    return Math.hypot(other.x - here.x, other.y - here.y) < 24;
+  });
+  if (!crowded) return;
+  marker.setOffset([-24, 0]);
+  marker.getElement().classList.add('is-beside');
+}
+
 // Animate the figure along mig; resumeElapsed allows resuming after pause
 function startWalkFigure(id, mig, resumeElapsed, resumeDur) {
   const e = speciesFigures[id];
   if (!e || !e.marker) return;
-  // Unwrapped destination: keeps the walk continuous across the antimeridian
-  // (and stops `dist` — hence the duration — being inflated by a 360° jump).
-  const from = mig.from, to = migrationEnd(mig);
+  const from = mig.from, to = mig.to;
   const dur  = resumeDur || figureWalkMs(mig); // same pace after a pause, or the figure would jump
   if (!resumeElapsed) {
     // The departure is often far from where the figure stands: show it arrive there, or the jump goes unnoticed.
@@ -14459,6 +14511,8 @@ function startWalkFigure(id, mig, resumeElapsed, resumeDur) {
     if (body && !mig.resumesHop && Math.hypot(at.lat - from[0], at.lng - from[1]) > 3) body.classList.add('is-arriving');
   }
   const t0   = performance.now() - resumeElapsed;
+  e.marker.setOffset([0, 0]);
+  e.marker.getElement().classList.remove('is-beside');
   e.walkState = { mig, from, to, dur, t0 };
 
   function step(now) {
@@ -14472,11 +14526,12 @@ function startWalkFigure(id, mig, resumeElapsed, resumeDur) {
     }
     const raw  = Math.min((now - t0) / dur, 1);
     const ease = raw < 0.5 ? 2*raw*raw : -1 + (4-2*raw)*raw;
-    setFigureMarkerPosition(entry.marker, [from[0]+(to[0]-from[0])*ease, from[1]+(to[1]-from[1])*ease]);
+    setFigureMarkerPosition(entry.marker, pointOnPath(mig.path, ease).at);
     if (raw < 1) {
       entry.raf = requestAnimationFrame(step);
     } else {
       setFigureMarkerPosition(entry.marker, to);  // stay at destination
+      if (!mig.hop) standBesideNeighbour(id);
       entry.raf       = null;
       entry.walkState = null;
       // Date-line hop: continue at once on the far side (Alaska), don't pause in the Pacific.
@@ -15775,6 +15830,7 @@ const TRANSLATIONS = {
         mapKeyHalo: 'Probable presence nearby',
         mapKeySolid: 'Documented movement, broadly accepted',
         mapKeyDashed: 'Documented movement, still debated',
+        mapKeyNote: 'The curves are schematic, not exact routes.',
         movementYears: '{n} years ago',
         movementMillionYears: '{n} million years ago',
         movementsTitle: 'Its documented movements',
@@ -15963,6 +16019,7 @@ const TRANSLATIONS = {
         mapKeyHalo: 'Présence probable autour',
         mapKeySolid: 'Déplacement documenté, largement admis',
         mapKeyDashed: 'Déplacement documenté, encore débattu',
+        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts.',
         movementYears: 'il y a {n} ans',
         movementMillionYears: 'il y a {n} million d’années',
         movementsTitle: 'Ses déplacements documentés',
@@ -16353,7 +16410,7 @@ function applyTranslations() {
   // Legend title
   const legTitle = document.querySelector('.map-legend-title');
   if (legTitle) legTitle.textContent = t('ui.legendTitle');
-  [['title', 'mapKeyTitle'], ['point', 'mapKeyPoint'], ['halo', 'mapKeyHalo'], ['solid', 'mapKeySolid'], ['dashed', 'mapKeyDashed']].forEach(function (k) {
+  [['title', 'mapKeyTitle'], ['point', 'mapKeyPoint'], ['halo', 'mapKeyHalo'], ['solid', 'mapKeySolid'], ['dashed', 'mapKeyDashed'], ['note', 'mapKeyNote']].forEach(function (k) {
     const el = document.getElementById('map-key-' + k[0]);
     if (el) el.textContent = t('ui.' + k[1]);
   });

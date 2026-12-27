@@ -991,6 +991,7 @@
             41.33,
             44.35
           ],
+          "bend": -0.15,
           "label": {
             "fr": "De l’Afrique au Caucase",
             "en": "Africa to the Caucasus"
@@ -1223,6 +1224,7 @@
             -7.46,
             110.83
           ],
+          "bend": 0.15,
           "label": {
             "fr": "De l’Asie du Sud-Est continentale à Java",
             "en": "Mainland Southeast Asia to Java"
@@ -1795,6 +1797,7 @@
             46,
             12
           ],
+          "bend": 0.25,
           "label": {
             "fr": "De l’Afrique à l’Europe",
             "en": "Africa to Europe"
@@ -2056,6 +2059,7 @@
             51.44,
             83.15
           ],
+          "bend": -0.14,
           "label": {
             "fr": "De l’Europe de l’Est à l’Altaï",
             "en": "Eastern Europe to the Altai"
@@ -2798,6 +2802,7 @@
             32.67,
             35.07
           ],
+          "bend": -0.14,
           "label": {
             "fr": "De l’Afrique du Nord-Est au Levant",
             "en": "Northeast Africa to the Levant"
@@ -3006,6 +3011,7 @@
             32,
             53
           ],
+          "bend": 0.16,
           "label": {
             "fr": "Grande sortie d’Afrique",
             "en": "Main dispersal out of Africa"
@@ -3032,6 +3038,7 @@
             -12.55,
             132.97
           ],
+          "bend": 0.14,
           "label": {
             "fr": "De l’Asie du Sud-Est à l’Australie",
             "en": "Southeast Asia to Australia"
@@ -3518,6 +3525,7 @@
             57.3,
             69
           ],
+          "bend": 0.15,
           "label": {
             "fr": "De l’Asie du Sud-Ouest à la Sibérie",
             "en": "Southwest Asia to Siberia"
@@ -3544,6 +3552,7 @@
             47,
             14
           ],
+          "bend": -0.12,
           "label": {
             "fr": "De l’Asie du Sud-Ouest à l’Europe",
             "en": "Southwest Asia to Europe"
@@ -3569,6 +3578,7 @@
             55,
             -120
           ],
+          "bend": -0.09,
           "label": {
             "fr": "De la Sibérie aux Amériques",
             "en": "Siberia to the Americas"
@@ -3968,6 +3978,7 @@
             48,
             16
           ],
+          "bend": 0.15,
           "label": {
             "fr": "De l’Égée et de l’Anatolie à l’Europe centrale",
             "en": "Aegean and Anatolia to central Europe"
@@ -4186,6 +4197,7 @@
             51,
             12
           ],
+          "bend": 0.14,
           "label": {
             "fr": "De la steppe pontique à l’Europe centrale",
             "en": "Pontic steppe to central Europe"

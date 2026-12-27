@@ -28,7 +28,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:pigmentationCertainty`, `hominin:pigmentationCertLabel` | → `pigmentation.certainty`, `pigmentation.certLabel` |
 | `hominin:heightM`, `hominin:heightF`, `hominin:weightM`, `hominin:brain`, `hominin:dimorphism` | → `biometrics.*` |
 | `hominin:tools`, `hominin:debate` | Array / string → same names on runtime object |
-| `hominin:migrations` | Documented movements only: `{from, to, label, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. Dates are negative years. Each `hominin:sources` entry is `"Author et al. (year) DOI"`. Must match the table “Movements shown on the map” of the morphology document. An empty array means that no movement is documented → `migrations` |
+| `hominin:migrations` | Documented movements only: `{from, to, bend, label, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. `bend` only shapes the drawn curve: its height as a share of the distance, positive to the right of the direction of travel, 0 for a straight line. Dates are negative years. Each `hominin:sources` entry is `"Author et al. (year) DOI"`. Must match the table “Movements shown on the map” of the morphology document. An empty array means that no movement is documented → `migrations` |
 | `hominin:taxonomyDebateLevel`, `hominin:taxonomyEvidenceType`, `hominin:behaviorDebateLevel`, `hominin:behaviorEvidenceType`, `hominin:pigmentationDebateLevel`, `hominin:pigmentationEvidenceType` | Uncertainty axes → copied onto runtime object by `adaptSpecies()` (`HOMININ_CERTAINTY_KEYS`) |
 | `hominin:lastReviewed` | Optional ISO date (`YYYY-MM-DD`). Copy the editorial **Last reviewed** when the entry is touched. Copied by `adaptSpecies()`. |
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
@@ -68,7 +68,7 @@ count, this document does not. Shape:
   },
   tools:      Array[String],
   debate:     String,
-  migrations: Array[{ from: [lat,lng], to: [lat,lng], label, note, dateFrom, dateTo, debateLevel, evidenceType, sources: Array[String] }],
+  migrations: Array[{ from: [lat,lng], to: [lat,lng], bend, label, note, dateFrom, dateTo, debateLevel, evidenceType, sources: Array[String] }],
 
   // From species.json, copied in adaptSpecies — use bracket notation:
   "hominin:taxonomyDebateLevel":       String,
