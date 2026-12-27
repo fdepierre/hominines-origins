@@ -43,6 +43,8 @@ Hominines Origins is an interactive web application that visualises the full sto
 
 The application runs entirely in the browser. No server, no database, no login. Download the file and the timeline, species panel and milestones work offline; the map needs a connection, and a message takes its place without one.
 
+The **Voice** button of the timeline reads the plain text of each species aloud as it appears, in English or French, with the voices already installed in your browser or device. Some browsers use online voices: the text is then sent to the maker of the browser.
+
 ---
 
 ## The data
