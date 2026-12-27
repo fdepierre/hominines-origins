@@ -627,99 +627,71 @@ async function runUnitTests() {
     assert(missing.length === 0, `Expected lane-* for 2026 additions (missing: ${missing.join(', ') || 'none'})`);
   });
 
-  await test('Certainty triangle wedges match JSON debate levels (ACTIVE_DEBATE must remain visible)', async () => {
-    const WEDGE = {
-      STRONG_CONSENSUS: 'certainty-tri-wedge--strong',
-      MODERATE_CONSENSUS: 'certainty-tri-wedge--moderate',
-      ACTIVE_DEBATE: 'certainty-tri-wedge--active-debate',
-      SPECULATIVE_HYPOTHESIS: 'certainty-tri-wedge--speculative',
+  await test('Certainty sections show the JSON debate level of each domain (ACTIVE_DEBATE must remain visible)', async () => {
+    const LEVELS = {
+      STRONG_CONSENSUS: ['certainty-swatch--strong', 'Strong consensus'],
+      MODERATE_CONSENSUS: ['certainty-swatch--moderate', 'Moderate consensus'],
+      ACTIVE_DEBATE: ['certainty-swatch--active-debate', 'Active debate'],
+      SPECULATIVE_HYPOTHESIS: ['certainty-swatch--speculative', 'Speculative hypothesis'],
     };
-    const ids = ['stw573', 'longi', 'naledi'];
-    const issues = await page.evaluate(({ ids: speciesIds, WEDGE: wedgeMap }) => {
+    const st = await page.evaluate((levels) => {
       const bad = [];
-      speciesIds.forEach((id) => {
-        const sp = SPECIES_DATA.find((s) => s.id === id);
-        if (!sp) { bad.push(id + ' missing from SPECIES_DATA'); return; }
+      SPECIES_DATA.forEach((sp) => {
         renderPanel(sp);
-        const paths = [...document.querySelectorAll('.certainty-tri-svg path')];
-        if (paths.length !== 3) {
-          bad.push(id + ' expected 3 wedges, got ' + paths.length);
-          return;
-        }
-        const domains = ['taxonomy', 'behavior', 'pigmentation'];
-        domains.forEach((dom, i) => {
-          const level = sp['hominin:' + dom + 'DebateLevel'];
-          const want = wedgeMap[level];
-          const got = paths[i].getAttribute('class') || '';
-          if (!want || !got.split(/\s+/).includes(want)) {
-            bad.push(id + ' ' + dom + ' JSON ' + level + ' not in class "' + got + '"');
+        const topics = [...document.querySelectorAll('#panel-content .evidence-topic')];
+        const order = topics.map((t) => t.dataset.topic).join(',');
+        if (order !== 'pigmentation,taxonomy,behavior') { bad.push(sp.id + ' sections: ' + order); return; }
+        topics.forEach((t) => {
+          const level = sp['hominin:' + t.dataset.topic + 'DebateLevel'];
+          const [cls, label] = levels[level] || [];
+          const row = t.querySelector('.evidence-level');
+          if (!cls || !row.querySelector('.' + cls) || row.textContent.trim() !== label) {
+            bad.push(sp.id + ' ' + t.dataset.topic + ' JSON ' + level + ', shown "' + row.textContent.trim() + '"');
           }
         });
       });
-      const legend = document.querySelector('.certainty-tri-pop-legend');
-      const legendText = legend ? legend.textContent : '';
-      if (!/active debate/i.test(legendText) || !/speculative/i.test(legendText)) {
-        bad.push('legend must name active debate and speculative separately (got: ' + legendText + ')');
-      }
-      if (/active debate or fragile/i.test(legendText)) {
-        bad.push('legend still merges debate and speculative');
-      }
-      return bad;
-    }, { ids, WEDGE });
-    assert(issues.length === 0, `Wedges match JSON (issues: ${issues.join('; ') || 'none'})`);
+      return { bad, n: SPECIES_DATA.length, legend: document.querySelector('.evidence-legend').textContent };
+    }, LEVELS);
+    assert(st.n > 0 && st.bad.length === 0, `Sections match JSON (issues: ${st.bad.join('; ') || 'none'})`);
+    assert(/active debate/i.test(st.legend) && /speculative/i.test(st.legend),
+      `Colour key names active debate and speculative separately (got "${st.legend}")`);
+    assert(!/active debate or fragile/i.test(st.legend), 'Colour key does not merge debate and speculative');
   });
 
-  await test('Certainty popover explains each domain with catalogue facts, not only generic agreement', async () => {
+  await test('Certainty sections explain each domain with catalogue facts, not only generic agreement', async () => {
     const st = await page.evaluate(() => {
       const sp = SPECIES_DATA.find((s) => s.id === 'sapiens-upper-paleo');
-      if (!sp) return { missing: true };
       renderPanel(sp);
-      const pop = document.querySelector('.certainty-tri-pop');
-      const text = pop ? pop.textContent : '';
-      const pigRow = pop && [...pop.querySelectorAll('.certainty-tri-row')].find((row) => /pigmentation/i.test(row.textContent || ''));
-      const behRow = pop && [...pop.querySelectorAll('.certainty-tri-row')].find((row) => /behaviour|comportement/i.test(row.textContent || ''));
-      return {
-        missing: false,
-        text,
-        pigText: pigRow ? pigRow.textContent : '',
-        behText: behRow ? behRow.textContent : '',
-        genericOnly: /Broad researcher agreement/.test(text) && !/Dark \(347/.test(text),
-      };
+      const text = (topic) => document.querySelector('.evidence-topic[data-topic="' + topic + '"]').textContent;
+      return { pig: text('pigmentation'), tax: text('taxonomy'), beh: text('behavior'), skin: sp.pigmentation.skin.desc };
     });
-    assert(!st.missing, 'sapiens-upper-paleo is in SPECIES_DATA');
-    assert(/skin colour|couleur de la peau/i.test(st.text), `Pigmentation domain is defined (got "${st.text.slice(0, 180)}")`);
-    assert(/how this group is named|comment on nomme/i.test(st.text), 'Taxonomy domain is defined');
-    assert(/tools, burials|outils, sépultures/i.test(st.text), 'Behaviour domain is defined');
-    assert(/dark \(347\/348/i.test(st.pigText), `Pigmentation cites skin colour from the catalogue (got "${st.pigText.slice(0, 240)}")`);
-    assert(/ust/i.test(st.pigText), `Pigmentation cites a genome site (got "${st.pigText.slice(0, 280)}")`);
-    assert(/348 genomes|348 génomes|direct dna/i.test(st.pigText), `Pigmentation cites the DNA evidence label (got "${st.pigText.slice(0, 280)}")`);
-    assert(/aurignacian|gravettian|cave art/i.test(st.behText), `Behaviour cites material traces (got "${st.behText.slice(0, 240)}")`);
-    assert(!st.genericOnly, 'Popover is not limited to generic “researchers agree” copy');
+    assert(/skin colour/i.test(st.pig), `Pigmentation domain is defined (got "${st.pig.slice(0, 180)}")`);
+    assert(/how this group is named/i.test(st.tax), 'Taxonomy domain is defined');
+    assert(/tools, burials/i.test(st.beh), 'Behaviour domain is defined');
+    assert(st.skin && st.pig.includes(st.skin), `Pigmentation cites skin colour from the catalogue (got "${st.pig.slice(0, 240)}")`);
+    assert(/ust/i.test(st.pig), `Pigmentation cites a genome site (got "${st.pig.slice(0, 280)}")`);
+    assert(/direct dna/i.test(st.pig), `Pigmentation cites the DNA evidence label (got "${st.pig.slice(0, 280)}")`);
+    assert(/Perretti/.test(st.pig), 'Pigmentation cites its article');
+    assert(/aurignacian|gravettian|cave art/i.test(st.beh), `Behaviour cites material traces (got "${st.beh.slice(0, 240)}")`);
   });
 
-  await test('Certainty popover sits left of the triangle so the icon stays visible', async () => {
-    const st = await page.evaluate(() => {
-      const sp = SPECIES_DATA.find((s) => s.id === 'sapiens-upper-paleo');
-      if (!sp) return { missing: true };
-      renderPanel(sp);
-      const slot = document.querySelector('.certainty-tri-slot');
-      const hit = slot && slot.querySelector('.certainty-tri-hit');
-      const pop = document.querySelector('body > .certainty-tri-pop');
-      if (!hit || !pop) return { missing: true };
-      pop.classList.add('is-open');
-      layoutCertaintyTriPop(slot, pop);
-      const pr = pop.getBoundingClientRect();
-      const hr = hit.getBoundingClientRect();
-      return {
-        missing: false,
-        gap: hr.left - pr.right,
-        hitW: hr.width,
-        hitH: hr.height,
-      };
+  await test('Certainty sections are readable by scrolling, without hover or click', async () => {
+    const st = await page.evaluate(async () => {
+      const panel = document.getElementById('side-panel');
+      renderPanel(SPECIES_DATA.find((s) => s.id === 'sapiens-upper-paleo'));
+      await Promise.all(document.querySelector('#panel-content .animate-in').getAnimations().map((a) => a.finished));
+      const box = panel.getBoundingClientRect();
+      const hidden = [...document.querySelectorAll('#species-evidence .evidence-legend, #species-evidence .evidence-topic')].filter((el) => {
+        el.scrollIntoView({ block: 'start' });
+        const r = el.getBoundingClientRect();
+        return !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || r.height < 20 ||
+          r.top >= box.bottom || r.bottom <= box.top || r.left < box.left - 1 || r.right > box.right + 1;
+      }).map((el) => el.dataset.topic || 'legend');
+      panel.scrollTop = 0;
+      return { hidden, n: document.querySelectorAll('#species-evidence .evidence-topic').length };
     });
-    assert(!st.missing, 'icon and popover present after renderPanel');
-    assert(st.hitW >= 40 && st.hitH >= 40, `triangle hit target stays laid out (got ${st.hitW}×${st.hitH})`);
-    assert(st.gap >= 24, `popover must stop left of the icon including its shadow (gap ${st.gap})`);
+    assert(st.n === 3, `Three sections in the panel (got ${st.n})`);
+    assert(st.hidden.length === 0, `Every section can be scrolled into view (hidden: ${st.hidden.join(', ') || 'none'})`);
   });
 
   await test('Certainty colours are far apart in hue (moderate vs active debate)', async () => {
