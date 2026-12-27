@@ -11,6 +11,11 @@ This is a living document. Priorities may shift based on community contributions
 - [x] The app `fetch`es these files at load time from `./data/` (with `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` fallbacks when `fetch` fails)
 - [x] Benefit: HTTP deployments can update catalogue data by editing JSON only; `scripts/sync_embedded.py` then regenerates the embedded blobs in [`app/index.html`](../app/index.html), and CI checks that they match
 
+## Plain-language texts ✓ DONE
+
+- [x] Short text for beginners on every species and milestone, in English and French
+- [x] Scientific description, debate level, evidence type and articles shown after it
+
 ## v0.3 — Ancient DNA mixing
 
 - [ ] Add a visualisation layer showing Neanderthal DNA % in modern populations
@@ -22,8 +27,8 @@ This is a living document. Priorities may shift based on community contributions
 - [ ] Full screen reader support (ARIA live regions for timeline changes)
 - [x] Keyboard navigation for the timeline, species rows and milestones
 - [ ] Keyboard navigation for the map
-- [ ] High-contrast mode
-- [ ] Reduced motion mode (partly done: several interface animations already respect `prefers-reduced-motion`)
+- [ ] High-contrast mode (partly done: both themes meet WCAG AA contrast, checked by the tests)
+- [ ] Reduced motion mode (partly done: several interface animations and the guided introduction already respect `prefers-reduced-motion`)
 
 ## v0.5 — Educator pack
 

@@ -28,7 +28,7 @@ assignees: ''
 **How to contribute:**
 
 1. The interface is bundled in English and French, in `TRANSLATIONS` in `app/index.html`. Change both together.
-2. Scientific narrative lives in JSON `{en,fr}` fields. Edit `fr` there; keep the same epistemic status as `en`, then run `python scripts/sync_embedded.py`.
+2. Scientific narrative lives in JSON `{en,fr}` fields. Edit `fr` there, plain texts included; keep the same epistemic status as `en`, then run `python scripts/sync_embedded.py`.
 3. Run `node tests/run-all.js`.
 4. Open a pull request.
 

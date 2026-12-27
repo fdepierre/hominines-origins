@@ -2,6 +2,10 @@
 
 **A research-paper data collection assisted by AI, and an interactive app generated from that knowledge.**
 
+### ▶ Try it online: <https://ho.lookingforanswers.eu/>
+
+Nothing to install. In English and French, on a computer, tablet or phone.
+
 [![Live app](https://img.shields.io/badge/Live%20app-open%20now-orange)](https://ho.lookingforanswers.eu/)
 [![License: MIT](https://img.shields.io/badge/Code-MIT-green)](LICENSE)
 [![License: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-blue)](https://creativecommons.org/licenses/by/4.0/)
@@ -21,19 +25,21 @@
 
 Hominines Origins is a structured collection of data extracted from research papers with the help of AI. The application is generated from that knowledge to make hominine species, fossil sites, migrations, pigmentation evidence, and cultural milestones easier to explore.
 
-The goal is to keep the data traceable, correctable, and reusable. Factual claims should stay linked to scientific sources, preferably with DOI references when available.
+The goal is to keep the data traceable, correctable, and reusable. Every factual claim must be linked to a peer-reviewed source with a DOI.
 
 ---
 
 ## What this project shows
 
-Hominines Origins is an interactive web application that visualises the full story of human evolution — from the oldest hominins in the catalogue (Miocene, ~7 Ma) through *Homo sapiens* today.
+Hominines Origins is an interactive web application that visualises the full story of human evolution — from the oldest hominins in the catalogue (Miocene, ~7 Ma) to *Homo sapiens* about 2,000 years ago.
 
 - **Where** each hominine species appeared and lived (fossil sites, geographic ranges)
 - **When** — a logarithmic timeline spanning 7.5 million years, the only scale that makes both timescales visible at once
-- **How they looked** — skin, eye and hair pigmentation based on genetic and fossil evidence
+- **How they looked** — skin, eye and hair colour, from ancient DNA where it exists; for most species it is inferred, and the app says so
 - **How they moved** — directional migration arrows, animated in real time
 - **What they invented** — fire, tools, symbolic art, intentional burial, agriculture
+
+**Plain words first, science next.** Each species and milestone opens on a short text for beginners. The scientific description, the level of debate, the type of evidence and the articles come after it: further down the species panel, or behind a small arrow on a milestone card.
 
 The application runs entirely in the browser. No server, no database, no login. Download the file and the timeline, species panel and milestones work offline; the map needs a connection, and a message takes its place without one.
 
@@ -60,8 +66,8 @@ W3C JSON-LD files derived from the English scientific reference documents above.
 
 | File | Contents |
 |------|----------|
-| [`app/data/species.json`](app/data/species.json) | Catalogue entries in JSON-LD: all pigmentation, biometrics, fossil sites, migrations, tools, debates, scientific uncertainty fields. Narrative fields use `en` as the source language in the running app (parallel `fr` is a bundled translation). |
-| [`app/data/events.json`](app/data/events.json) | Chronological milestones in JSON-LD: GeoCoordinates, `hominin:dateYearsBP`, DOI references. Same pattern: English-first in the UI, bundled `fr` in the data. |
+| [`app/data/species.json`](app/data/species.json) | Catalogue entries in JSON-LD: plain texts for beginners, pigmentation, biometrics, fossil sites, migrations, tools, debates, scientific uncertainty fields. Narrative fields use `en` as the source language in the running app (parallel `fr` is a bundled translation). |
+| [`app/data/events.json`](app/data/events.json) | Chronological milestones in JSON-LD: plain texts for beginners, GeoCoordinates, `hominin:dateYearsBP`, DOI references. Same pattern: English-first in the UI, bundled `fr` in the data. |
 
 **How many entries are there?** The JSON files are the answer — no prose in this
 repository states a count, on purpose. Counts drift the moment the catalogue
@@ -82,9 +88,9 @@ app/data/*.json    ←  app reads this (executable truth)
 
 When new research is published:
 1. Update the relevant English `.md` file in `data/` with the finding, evidence type, debate notes, and DOI
-2. Update the corresponding entry in `app/data/` (`species.json` and/or `events.json`) to reflect the change (species rows include the six `hominin:*DebateLevel` / `hominin:*EvidenceType` certainty fields and `hominin:references`; events include `hominin:debateLevel` / `hominin:evidenceType`)
+2. Update the corresponding entry in `app/data/` (`species.json` and/or `events.json`) to reflect the change (species rows include the six `hominin:*DebateLevel` / `hominin:*EvidenceType` certainty fields and `hominin:references`; events include `hominin:debateLevel` / `hominin:evidenceType`). Review the plain texts too (`hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen`): they exist only in the JSON and must not say more than the scientific description
 3. Regenerate the embedded mirrors so offline and `file://` users see the same catalogue: `python scripts/sync_embedded.py`. Never hand-edit `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` inside [`app/index.html`](app/index.html) — the next sync overwrites them
-4. If editorial Markdown changed, copy it into the app for GitHub Pages: `python scripts/sync_docs.py`
+4. If `README.md`, `data/README.md` or one of the two reference documents changed, copy it into the app for GitHub Pages: `python scripts/sync_docs.py`
 5. Verify correspondence and the citation you added: `python scripts/check_md_json.py` then `python scripts/check_dois.py`
 6. Run `node tests/run-all.js` to verify nothing is broken
 
@@ -125,7 +131,7 @@ A claim reaches `STRONG_CONSENSUS` when several of these lines converge and have
 
 ## Uncertainty axes
 
-Every species entry in `app/data/species.json` carries these fields for each of the three domains (taxonomy, behaviour, pigmentation):
+Every species entry in `app/data/species.json` carries these fields for each of the three domains (taxonomy, behaviour, pigmentation). A milestone in `app/data/events.json` carries one pair, for the claim it displays:
 
 - `hominin:*DebateLevel` — how settled the scientific debate is on that specific claim
 - `hominin:*EvidenceType` — what kind of evidence the claim rests on
@@ -156,13 +162,15 @@ Every species entry in `app/data/species.json` carries these fields for each of 
 
 A single HTML file: [`app/index.html`](app/index.html).
 
-**No build step. No runtime npm dependencies. No framework.** Open [`app/index.html`](app/index.html) in a browser over HTTP (or a static server) — it works. The repo includes **`package.json`** and Playwright **only** so contributors can run `node tests/run-all.js` / `npm test`.
+**No build step. No runtime npm dependencies. No framework.** Open [`app/index.html`](app/index.html) in a browser over HTTP (or a static server) — it works. The repo includes **`package.json`** **only** for the tests (Playwright) and so that Dependabot watches the versions of MapLibre and Prism.
 
 | Dependency | Role |
 |------------|------|
 | [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/) 6.23.1 | Interactive vector world map (lazy-loaded from CDN with SRI; a message replaces the map if it cannot load) |
 | [Prism](https://prismjs.com/) 1.30.0 | JSON syntax highlighting in the data viewer only (deferred CDN, guarded — unhighlighted JSON if it fails) |
 | Atkinson Hyperlegible Next + Mono | Typography (Google Fonts CDN; system fonts if it fails) |
+
+The map needs WebGL2 and a recent browser: Safari / iOS 16.4, Chrome 94, Firefox 114 or later. In an older one a message replaces the map; the timeline and the species panel still work.
 
 The interface and the scientific catalogue are available in **English and French**, switched together by the burger **Language** control (see [above](#the-relationship-between-the-two)). For any other language, keep English and use the browser’s **Translate this page**. Editorial Markdown is English only and is read on GitHub; the app links to the repository.
 
@@ -171,7 +179,8 @@ The interface and the scientific catalogue are available in **English and French
 ## Tests
 
 Four automated non-regression suites. The runner prints the authoritative case
-count and per-suite result; a full run takes about three minutes.
+count and per-suite result; a full run takes about three minutes
+(`npm run test:smoke` is a faster check without the reference images).
 
 ```bash
 npm ci                            # once — installs Playwright
@@ -193,7 +202,7 @@ library and work on any Python ≥ 3.9.
 | Suite | What it catches |
 |-------|-----------------|
 | Unit | Broken species/events data, exact catalogue counts, embedded-fallback parity, wrong arrow direction, timeline math, skin periods |
-| Visual | Missing UI elements, WCAG contrast, layout; PNG diff against 10 reference tiles (per-OS baselines, `npm run test:update-snapshots` to refresh) |
+| Visual | Missing UI elements, WCAG contrast, layout; PNG diff against reference images (per-OS baselines, `npm run test:update-snapshots` to refresh) |
 | A11y | Play/pause, FR/EN i18n, welcome hints (`locale` es/fr/en), touch targets, tablet layout |
 | MapLibre | Map sources and layers, neutral basemap, app-managed labels, walking figures, event markers |
 
@@ -228,7 +237,7 @@ A complete context file for contributors lives at [`.ai-context/CONTEXT.md`](.ai
 
 It covers the architecture, data structures, what not to change and why, and a set of ready-to-use task templates. Use it to make safe, consistent changes to this repository.
 
-The documentation index is [`docs/README.md`](docs/README.md). The data schema is in [`data/data-schema.md`](data/data-schema.md). Runtime data is loaded from `app/data/*.json` via `loadData()` in `app/index.html`, with embedded fallbacks when `fetch` fails — keep those mirrors in sync when you change JSON. The non-regression tests will tell you if you broke something. Please verify any DOI you add — do not invent or guess citation identifiers.
+The documentation index is [`docs/README.md`](docs/README.md). The data schema is in [`data/data-schema.md`](data/data-schema.md). Runtime data is loaded from `app/data/*.json` via `loadData()` in `app/index.html`, with embedded fallbacks when `fetch` fails — run `python scripts/sync_embedded.py` when you change JSON. The non-regression tests will tell you if you broke something. Please verify any DOI you add — do not invent or guess citation identifiers.
 
 ---
 
@@ -236,6 +245,7 @@ The documentation index is [`docs/README.md`](docs/README.md). The data schema i
 
 - [x] Extract data into JSON-LD files (`app/data/species.json`, `app/data/events.json`)
 - [x] Scientific Uncertainty Framework — per-domain debate and evidence fields
+- [x] Plain-language texts for every species and milestone, in English and French
 - [ ] Ancient DNA mixing visualisation (Neanderthal % in modern populations by region)
 - [ ] Offline / PWA mode
 - [ ] Educator pack with lesson plans and printable materials
@@ -247,7 +257,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list.
 
 ## Credits
 
-Scientific data compiled from published research (2022–2026).
+Scientific data compiled from published research, with priority to recent papers (2022–2026).
 Key sources: *Nature*, *Science*, *PNAS*, *Journal of Human Evolution*, *Current Biology*, Reich Lab, Copenhagen Centre for GeoGenetics, Leipzig MPI.
 Full bibliography: [`docs/scientific-references.md`](docs/scientific-references.md).
 

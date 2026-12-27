@@ -32,8 +32,8 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:lastReviewed` | Optional ISO date (`YYYY-MM-DD`). Copy the editorial **Last reviewed** when the entry is touched. Copied by `adaptSpecies()`. |
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
 | `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
-| `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The last two are recorded as sources but not shown in the panel. Copied by `adaptSpecies()`. |
-| `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline layout uses **one row per species** via `buildRowOrder(SPECIES_DATA)` |
+| `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The panel lists the first three under their own topic, and all the others after the open debates. Copied by `adaptSpecies()`. |
+| `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline rows come from `buildTimelineLaneModels()` (see *Timeline layout*) |
 
 ---
 
@@ -47,6 +47,8 @@ count, this document does not. Shape:
   id:       String,   // from @id, e.g. "erectus", "sapiens-africa"
   name:     String,   // taxon:scientificName, e.g. "Homo erectus"
   common:   String,   // name, en or fr per the selected language
+  plainText: String,  // hominin:plainText, same language
+  plainOpen: String,  // hominin:plainOpen, same language
   start:    Number,   // hominin:periodStart (years BP, negative)
   end:      Number,   // hominin:periodEnd (must be > start)
   color:    String,   // Hex for timeline bar
@@ -121,11 +123,15 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 | Key | Role |
 |-----|------|
 | `@id` | Slug used as runtime `id` |
+| `name`, `description` | `{en,fr}` scientific title and description → `label`, `desc` |
+| `hominin:category` | One of the categories below → `category` |
+| `hominin:icon`, `hominin:color` | Fallback emoji and hex colour of the pictogram → `icon`, `color` |
+| `location.geo` | `latitude` / `longitude` → `lat`, `lng` |
 | `hominin:dateYearsBP` | Years BP (negative) → `time` |
 | `hominin:dateReference` | Display citation **and** DOI, with the first-author surname on the same line |
 | `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. |
 | `hominin:lastReviewed` | Optional ISO date. Copied by `adaptEvent()`. |
-| `hominin:uncertaintyNote` | Optional `{en,fr}` note (e.g. date vs phylogeny). Shown with the certainty lines; does **not** replace `description`. `adaptEvent()` unwraps it with `pickLang()`. |
+| `hominin:uncertaintyNote` | Optional `{en,fr}` note (e.g. date vs phylogeny). Shown in the scientific part of the card; does **not** replace `description`. `adaptEvent()` unwraps it with `pickLang()`. |
 | `hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: title, short summary, what is still unsettled. See *Plain texts* below. Copied by `adaptEvent()` as `plainTitle`, `plainText`, `plainOpen`. |
 
 ### Plain texts
@@ -150,12 +156,15 @@ One object per milestone in `app/data/events.json`. Shape:
   time:     Number,   // hominin:dateYearsBP (negative)
   label:    String,   // name, en or fr per the selected language
   icon:     String,   // emoji; fallback when no pictogram is drawn for the event
-  color:    String,   // hex; aligns with CATEGORY_COLORS
+  color:    String,   // hex, chosen per milestone (may differ from CATEGORY_COLORS)
   desc:     String,   // description, en or fr per the selected language
   category: String,   // tools | fire | phylo | symbolic | art | migration | neolithic
   lat:      Number,
   lng:      Number,
   source:   String,   // hominin:dateReference (DOI / citation)
+  plainTitle: String, // hominin:plainTitle, en or fr per the selected language
+  plainText:  String, // hominin:plainText
+  plainOpen:  String, // hominin:plainOpen
   "hominin:debateLevel":   String,  // copied by adaptEvent
   "hominin:evidenceType":  String,
   "hominin:lastReviewed":  String,  // optional ISO date
@@ -186,41 +195,47 @@ Skin tone band segments for the timeline strip (not loaded from JSON):
   start:    Number,   // years BP (negative)
   end:      Number,   // must be > start
   color:    String,   // CSS hex or rgb
-  cssClass: String,   // "" | "fur" | "partial-fur"
+  cssClass: String,   // optional: "fur" | "partial-fur"
+  gradientColors: Array[String],  // optional: replaces the flat colour
   label:    { fr, en },
   tip:      { fr, en },   // tooltip + source
 }
 ```
 
-Sorted ascending by `start` (oldest / most negative first).
+Sorted ascending by `start` (oldest / most negative first). The labels and tips repeat claims
+from the catalogue: when a pigmentation claim changes in `data/`, update them by hand, in both languages.
 
 ---
 
-## Timeline layout — one row per species
+## Timeline layout — simple and detailed views
 
-There is **no** shared multi-species “lane” map in code.
+`buildTimelineLaneModels()` returns the rows for the current view:
+
+- **Simple view** (default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
+- **Detailed view**: one row per species.
 
 - **`buildRowOrder(speciesList)`** returns a copy of `speciesList` sorted by **`start` descending** (oldest species gets the **bottom** row in the track).
-- Each species in `SPECIES_DATA` gets one `.species-lane` row; count must match `SPECIES_DATA.length` (see unit/visual tests).
+- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, and `SPECIES_DATA.length` in the detailed view (see unit tests).
+- The view is kept for the browser session (`sessionStorage` `ho_timeline_view_mode`).
 
 ---
 
 ## Adding a new species — checklist
 
-- [ ] Add or extend the section(s) in `data/Hominins-Morphology-Pigmentation.md` with DOI, evidence type, and debate notes, **add a row to its consolidated summary table**, and list the `@id` in the catalogue identifier map — that table is expected to cover every catalogue entry.
+- [ ] Add or extend the section(s) in `data/Hominins-Morphology-Pigmentation.md` with DOI, evidence type, and debate notes, **add a row to its consolidated summary table**, and list the `@id` in the catalogue identifier map — both are expected to cover every catalogue entry. Add each new DOI to `docs/scientific-references.md`.
 - [ ] Add a new `Species` object to `app/data/species.json` (`@id`, periods, regions, sites, migrations as `[lat,lng]`, the six `hominin:*DebateLevel` / `hominin:*EvidenceType` keys, `hominin:references` with at least one DOI, etc.).
 - [ ] Write `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
-- [ ] Regenerate the offline mirror: `python scripts/sync_embedded.py`.
+- [ ] Regenerate the derived copies: `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`.
 - [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements).
 - [ ] Verify citations: `python scripts/check_dois.py`.
 - [ ] Run `node tests/run-all.js`. No count needs updating — the tests read the catalogue size from `app/data/species.json`.
 
 ## Adding a new milestone — checklist
 
-- [ ] Add the milestone to `data/Prehistoric-Chronology-Scientific-Reference.md` with `id`, `DebateLevel`, `EvidenceType`, and DOI. Name the first author in the reference cell — `check_dois.py` compares it against Crossref.
+- [ ] Add the milestone to `data/Prehistoric-Chronology-Scientific-Reference.md` with `id`, `DebateLevel`, `EvidenceType`, and DOI. Name the first author in the reference cell — `check_dois.py` compares it against Crossref. Add each new DOI to `docs/scientific-references.md`.
 - [ ] Add a new `Event` to `app/data/events.json` (`@id`, `hominin:dateYearsBP`, `hominin:debateLevel`, `hominin:evidenceType`, `location`, `description`, …).
 - [ ] Write `hominin:plainTitle`, `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
 - [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements).
-- [ ] Regenerate the offline mirror: `python scripts/sync_embedded.py`.
+- [ ] Regenerate the derived copies: `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`.
 - [ ] Verify citations: `python scripts/check_dois.py`.
 - [ ] Run `node tests/run-all.js`. No count needs updating — the tests read the catalogue size from `app/data/events.json`.

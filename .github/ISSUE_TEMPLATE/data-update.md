@@ -23,11 +23,25 @@ assignees: ''
 <!-- What specific value(s) should change in the data? -->
 <!-- Be as specific as possible: species ID, field name, old value → new value -->
 
-## Scientific consensus
+## Level of debate
 
-- [ ] This is a consensus finding (widely accepted)
-- [ ] This is a significant new finding that may revise consensus
-- [ ] This is a debate (multiple positions exist)
+<!-- Do specialists agree on this claim? Definitions: README.md, "Uncertainty axes" -->
+
+- [ ] Strong consensus
+- [ ] Moderate consensus
+- [ ] Active debate
+- [ ] Speculative hypothesis
+- [ ] I don't know
+
+## Type of evidence
+
+<!-- What does the claim rest on? This is a separate question from the level of debate. -->
+
+- [ ] Direct data
+- [ ] Indirect data
+- [ ] Evolutionary inference
+- [ ] Mostly a media narrative
+- [ ] I don't know
 
 ## Notes
 
