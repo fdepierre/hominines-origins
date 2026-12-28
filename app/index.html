@@ -1975,7 +1975,7 @@ html[data-timeline-view="detailed"]:not(.demo-active) .story-step { display: fle
 }
 /* The introduction is read aloud too: it can be muted at any moment. */
 html.demo-active #voice-btn { pointer-events: auto; }
-html.demo-active #voice-btn.demo-voice-spotlight { box-shadow: 0 0 0 3px var(--demo-accent); }
+html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) !important; }
 #tl-app-name {
   font-size: var(--text-xs);
   font-weight: 800;
@@ -2609,7 +2609,6 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-left: auto;
 }
 .demo-chrome-actions button,
 .demo-finale-actions button {
@@ -2717,6 +2716,17 @@ html.demo-active #skin-band {
   opacity: 0.28;
   pointer-events: none;
 }
+html.demo-active.demo-all-lanes .timeline-view-switch,
+html.demo-active.demo-all-lanes .species-lane.species-lane { opacity: 1 !important; filter: none; }
+html.demo-active .timeline-segmented { overflow: visible; }
+/* One figure at a time: the others would hide what the arrow points at. */
+html.demo-active .maplibre-walking-figure:not(.demo-figure-spotlight) { visibility: hidden; }
+/* The menu is shown, not opened as a dialog (see stepMenu). */
+html.demo-menu-open #burger-panel { transform: translateX(0); pointer-events: none; outline: 2px solid var(--demo-accent); outline-offset: -2px; }
+html.demo-menu-open #demo-title { display: none; }
+html.demo-menu-open .demo-chrome { left: 336px; }
+/* The arrows cross the dates: leave only what they point at. */
+html.demo-active .timeline-ticks-row { opacity: 0.28; }
 html.demo-active .event-marker { opacity: 0.12; }
 html.demo-active .event-marker.demo-event-keep { opacity: 1; }
 html.demo-active .species-lane.demo-lane-spotlight {
@@ -2738,7 +2748,8 @@ html.demo-active .mobile-tab.demo-tab-spotlight {
   color: var(--color-text);
 }
 html.demo-active #side-panel.demo-panel-spotlight {
-  box-shadow: inset 0 0 0 2px var(--demo-accent);
+  outline: 2px solid var(--demo-accent);
+  outline-offset: -2px;
 }
 html.demo-active .event-marker.demo-artifact-spotlight {
   opacity: 1;
@@ -2749,7 +2760,11 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   .welcome-landmark-icon { min-height: 72px; padding: 6px 4px; }
   .welcome-landmark-icon--figure .human-figure-svg { width: 44px; }
   .welcome-glyph { font-size: 18px; }
-  .demo-chrome { left: var(--space-3); top: 52px; }
+  .demo-chrome { left: 58px; justify-content: space-between; flex-wrap: nowrap; }
+  .demo-title { font-size: var(--text-xs); }
+  html.demo-menu-open .demo-chrome { left: var(--space-3); top: auto; bottom: var(--space-3); justify-content: flex-end; }
+  html.demo-active .maplibregl-ctrl-top-right,
+  html.demo-active #mobile-timeline-expand-btn { visibility: hidden; }
   .demo-finale { top: 36%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -8226,6 +8241,7 @@ function scheduleFitMapToVisibleNarrative() {
   clearTimeout(_fitNarrativeTimer);
   _fitNarrativeTimer = setTimeout(function () {
     _fitNarrativeTimer = null;
+    if (demoController.isActive()) return; // the introduction frames the map itself
     if (isMobileViewport() && Date.now() < _suppressMobileNarrativeFitUntil) return;
     if (isPlaying && !_mapFocusSpeciesIds) {
       resetMapToWorldView();
@@ -8305,7 +8321,7 @@ function wholeStoryCamera() {
 
 /** Zoom out so that every arrow on the map is in view. Does nothing when the map is already there. */
 function showWholeStory() {
-  if (!mapLibreMap) return;
+  if (!mapLibreMap || demoController.isActive()) return;
   try {
     const camera = wholeStoryCamera();
     const to = mapLibreMap.project(camera.center);
@@ -8926,7 +8942,8 @@ function beginNarration(id, text, movement, brief) {
   const source = (n.text || narrationText({ id: id, movement: n.movement, brief: n.brief })).replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
-    n.parts = sentencesOf(text);
+    // A bubble is short: read it in one go, because browsers leave a silence between two sentences sent apart.
+    n.parts = id === null && text.length <= 200 ? [text] : sentencesOf(text);
     n.lang = lang;
     speakSentence();
   };
@@ -15838,39 +15855,20 @@ window.foldUiToBurger = foldUiToBurger;
 // all go through cleanupVisuals() so a skip or Escape cannot leave a
 // partial filter. Scientific data is never mutated.
 var demoController = (function () {
-  var PHASE = {
-    IDLE: 'idle',
-    INTRO: 'intro',
-    TIMELINE: 'timeline',
-    PLAY: 'play',
-    OOA: 'ooa',
-    ARTIFACT: 'artifact',
-    PANEL: 'panel',
-    FINALE: 'finale'
-  };
-  var TIP_HOLD_MS = 5000;
+  /** Shown as the example of an object: alone in its part of the map, so nothing hides it. */
+  var OBJECT_ID = 'blombos-beads';
 
   var state = {
     active: false,
-    phase: PHASE.IDLE,
-    paused: false,
+    phase: 'idle', // 'steps' while the bubbles follow one another, then 'finale'
+    step: -1,
+    steps: [],
     reducedMotion: false,
     timers: [],
     interval: null,
-    listeners: [],
     snapshot: null,
-    ooaDone: false,
-    artifactsShown: [],
-    artifactQueue: [],
-    ooaSpecies: null,
-    sapiensStart: null,
-    demoPlayStart: null,
-    playSpeed: 0.00036,
     currentTip: '',
-    saidTips: [],
     arrowTargets: [],
-    panelSubstep: 0,
-    suppressArtifactsUntil: 0,
     wired: false
   };
 
@@ -15891,48 +15889,14 @@ var demoController = (function () {
     return (SPECIES_DATA || []).filter(function (s) { return /^sapiens-/i.test(String(s.id)); });
   }
 
-  function sapiensStartTime() {
-    var rows = sapiensRows();
-    if (!rows.length) return TIMELINE_MIN;
-    return rows.reduce(function (min, s) { return s.start < min ? s.start : min; }, rows[0].start);
-  }
-
   function firstOutOfAfricaSpecies() {
     return sapiensRows()
       .filter(function (s) { return s.migrations && s.migrations.length; })
       .sort(function (a, b) { return a.start - b.start; })[0] || null;
   }
 
-  var OTHER_TAXA_RE = /naledi|neanderthal|n[ée]andertal|floresiensis|erectus|denisov|heidelberg|rudolfensis|habilis|georgicus|longi|juluensis|australopith|paranthrop|sahelanthrop|orrorin|ardipith/i;
-
-  function eventInSapiensWindow(ev, t0, t1) {
-    return ev && ev.time >= t0 && ev.time <= t1;
-  }
-
-  function eventIsOtherTaxon(ev) {
-    var blob = String((ev && ev.label) || '') + ' ' + String((ev && ev.desc) || '');
-    if (!OTHER_TAXA_RE.test(blob)) return false;
-    return !/sapiens/i.test(blob);
-  }
-
-  function isDemoArtifact(ev) {
-    if (!ev) return false;
-    if (ev.category === 'phylo' || ev.category === 'migration') return false;
-    return !eventIsOtherTaxon(ev);
-  }
-
-  function sapiensDemoEvents() {
-    var rows = sapiensRows();
-    if (!rows.length) return [];
-    var t0 = sapiensStartTime();
-    var t1 = rows.reduce(function (max, s) { return s.end > max ? s.end : max; }, rows[0].end);
-    return (EVENTS_DATA || []).filter(function (ev) {
-      return eventInSapiensWindow(ev, t0, t1) && !eventIsOtherTaxon(ev);
-    }).sort(function (a, b) { return a.time - b.time; });
-  }
-
-  function demoArtifactQueue() {
-    return sapiensDemoEvents().filter(isDemoArtifact);
+  function objectEvent() {
+    return (EVENTS_DATA || []).find(function (ev) { return ev.id === OBJECT_ID; }) || null;
   }
 
   function addTimer(fn, ms) {
@@ -15948,19 +15912,6 @@ var demoController = (function () {
       clearInterval(state.interval);
       state.interval = null;
     }
-  }
-
-  function on(el, type, fn, opts) {
-    if (!el) return;
-    el.addEventListener(type, fn, opts);
-    state.listeners.push({ el: el, type: type, fn: fn, opts: opts });
-  }
-
-  function clearListeners() {
-    state.listeners.forEach(function (l) {
-      try { l.el.removeEventListener(l.type, l.fn, l.opts); } catch (e) { /* ignore */ }
-    });
-    state.listeners = [];
   }
 
   function overlay() { return document.getElementById('demo-overlay'); }
@@ -15986,20 +15937,20 @@ var demoController = (function () {
     state.arrowTargets = [];
   }
 
+  var HIGHLIGHTS = ['demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-btn-spotlight', 'demo-tab-spotlight'];
+
   function clearHighlights() {
-    document.querySelectorAll('.demo-lane-spotlight, .demo-artifact-spotlight, .demo-figure-spotlight, .demo-panel-spotlight, .demo-event-keep, .demo-voice-spotlight, .demo-tab-spotlight')
-      .forEach(function (n) {
-        n.classList.remove('demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-voice-spotlight', 'demo-tab-spotlight');
-      });
-    var panel = document.getElementById('side-panel');
-    if (panel) panel.classList.remove('demo-panel-spotlight');
+    document.querySelectorAll('.' + HIGHLIGHTS.join(', .')).forEach(function (n) {
+      n.classList.remove.apply(n.classList, HIGHLIGHTS);
+    });
+    document.documentElement.classList.remove('demo-all-lanes', 'demo-menu-open');
   }
 
-  function syncEventBandKeep() {
-    document.querySelectorAll('.event-marker').forEach(function (el) {
-      var id = el.getAttribute('data-event-id');
-      el.classList.toggle('demo-event-keep', !!(id && _demoEventAllow && _demoEventAllow.has(id)));
-    });
+  /** Milestones on the map: only the one being explained, if any. */
+  function showOnlyMilestone(ev) {
+    _demoEventAllow = new Set(ev ? [ev.id] : []);
+    if (typeof updateMap === 'function') updateMap();
+    if (typeof updateEvents === 'function') updateEvents();
   }
 
   function sapiensLaneEl() {
@@ -16013,6 +15964,10 @@ var demoController = (function () {
       || document.querySelector('.maplibre-walking-figure[data-species-id="sapiens-upper-paleo"]')
       || document.querySelector('.maplibre-walking-figure[data-species-id^="sapiens-"]')
       || document.querySelector('.maplibre-walking-figure');
+  }
+
+  function figureBody(figure) {
+    return figure && figure.querySelector('.maplibre-walking-figure-body');
   }
 
   function eventBandEl(id) {
@@ -16031,141 +15986,132 @@ var demoController = (function () {
     return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r };
   }
 
-  /** Box around a figure and its name label, so the arrow covers neither. */
+  /** What the arrow aims at: the figure without its name, or the nearest part of a long row or a tall panel. */
   function targetBox(el) {
     var c = rectCenter(el);
-    var label = c && el.querySelector('.maplibre-walking-figure-label');
-    var l = label && rectCenter(label);
-    if (!l) return c;
-    var left = Math.min(c.r.left, l.r.left);
-    var top = Math.min(c.r.top, l.r.top);
-    var width = Math.max(c.r.right, l.r.right) - left;
-    var height = Math.max(c.r.bottom, l.r.bottom) - top;
-    return { x: left + width / 2, y: top + height / 2, r: { width: width, height: height } };
+    if (!c) return null;
+    var tr = tipEl().getBoundingClientRect();
+    function nearest(from, start, size) {
+      return size <= 120 ? start + size / 2 : Math.max(start + 30, Math.min(from, start + size - 30));
+    }
+    c.x = nearest(tr.left + tr.width * (isMobileViewport() ? 0.25 : 0.5), c.r.left, c.r.width);
+    c.y = nearest(tr.top + tr.height / 2, c.r.top, c.r.height);
+    return c;
   }
 
   /** Leave the bubble from the edge that faces the target. */
   function arrowStart(c) {
     var tr = tipEl().getBoundingClientRect();
-    return { x: tr.left + tr.width / 2, y: c.y < tr.top ? tr.top : tr.bottom };
+    var level = c.y >= tr.top && c.y <= tr.bottom;
+    if (level) return { x: c.x < tr.left ? tr.left : tr.right, y: tr.top + tr.height / 2 };
+    // Straight up to the menu button, and on a phone to the row of the species, away from the other arrow.
+    var straight = c.x < tr.left + 40 || (isMobileViewport() && c.r.width > 120);
+    if (c.y < tr.top && straight) return { x: Math.max(tr.left + 16, c.x), y: tr.top };
+    // On a phone the date is just above the middle of the bubble: pass beside it.
+    if (c.y < tr.top) return { x: tr.left + tr.width * (isMobileViewport() ? 0.56 : 0.5), y: tr.top };
+    return { x: tr.left + tr.width / 2, y: tr.bottom };
   }
 
-  /** Stop beside a figure or pictogram instead of covering it; larger targets keep their centre. */
+  /** Stop beside the target, on the side of the bubble. */
   function arrowEnd(origin, c) {
-    if (c.r.width > 120 || c.r.height > 120) return c;
+    var gap = 6;
+    var left = c.r.left - gap, right = c.r.right + gap;
+    var top = c.r.top - gap, bottom = c.r.bottom + gap;
     var dx = c.x - origin.x;
     var dy = c.y - origin.y;
-    var gap = 4;
+    // Share of the way already inside the box, seen from the aimed point.
     var share = Math.min(
-      dx ? (c.r.width / 2 + gap) / Math.abs(dx) : Infinity,
-      dy ? (c.r.height / 2 + gap) / Math.abs(dy) : Infinity
+      dx > 0 ? (c.x - left) / dx : dx < 0 ? (c.x - right) / dx : Infinity,
+      dy > 0 ? (c.y - top) / dy : dy < 0 ? (c.y - bottom) / dy : Infinity
     );
     if (share >= 1) return c;
     return { x: c.x - dx * share, y: c.y - dy * share };
   }
 
-  function drawArrowsTo(els) {
-    clearArrows();
-    var svg = arrowsSvg();
-    var tip = tipEl();
-    if (!svg || !tip || tip.hidden) return;
-    var target = null;
-    (els || []).some(function (candidate) {
-      if (rectCenter(candidate)) {
-        target = candidate;
-        return true;
-      }
-      return false;
+  /** One arrow per target: the same object can be shown on the map and on the timeline. */
+  function drawArrows(ends) {
+    arrowsSvg().querySelectorAll('line').forEach(function (n) { n.remove(); });
+    ends.forEach(function (a) {
+      // The casing goes first, so the coloured line is painted over it.
+      ['demo-arrow-casing', 'demo-arrow'].forEach(function (cls) {
+        var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('class', cls);
+        line.setAttribute('x1', String(a.from.x));
+        line.setAttribute('y1', String(a.from.y));
+        line.setAttribute('x2', String(a.to.x));
+        line.setAttribute('y2', String(a.to.y));
+        arrowsSvg().appendChild(line);
+      });
     });
-    if (!target) return;
-    var box = targetBox(target);
-    var origin = arrowStart(box);
-    var end = arrowEnd(origin, box);
-    // The casing goes first, so the coloured line is painted over it.
-    ['demo-arrow-casing', 'demo-arrow'].forEach(function (cls) {
-      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('class', cls);
-      line.setAttribute('x1', String(origin.x));
-      line.setAttribute('y1', String(origin.y));
-      line.setAttribute('x2', String(end.x));
-      line.setAttribute('y2', String(end.y));
-      svg.appendChild(line);
-    });
-    state.arrowTargets = [target];
-    followArrowTarget(target, end);
   }
 
-  /** The map may still be recentring, or the figure walking: keep the arrow on its target. */
-  function followArrowTarget(target, last) {
-    var drawn = state.arrowTargets; // replaced as soon as the arrow is cleared or redrawn
-    requestAnimationFrame(function () {
-      if (state.arrowTargets !== drawn) return;
-      var c = targetBox(target);
-      if (c) {
-        var end = arrowEnd(arrowStart(c), c);
-        if (Math.abs(end.x - last.x) + Math.abs(end.y - last.y) >= 0.5) {
-          drawArrowsTo([target]);
-          return;
-        }
-      }
-      followArrowTarget(target, last);
-    });
+  /** Where the bubble goes, from its own size: near what it points at, never over it. */
+  function bubblePosition(where, box) {
+    var gap = 16;
+    var timeline = document.getElementById('timeline').getBoundingClientRect();
+    if (where === 'header') {
+      var btn = document.getElementById('voice-btn').getBoundingClientRect();
+      return { left: btn.right - box.width, top: timeline.top - box.height - 56 };
+    }
+    if (where === 'panel') {
+      var panel = document.getElementById('side-panel').getBoundingClientRect();
+      return { left: panel.left - box.width - 110, top: panel.top + 88 };
+    }
+    if (where === 'burger') return { left: gap, top: 128 };
+    if (where === 'menu') {
+      var menu = document.getElementById('burger-panel').getBoundingClientRect();
+      if (isMobileViewport()) return { left: gap, top: window.innerHeight - box.height - 72 };
+      return { left: menu.width + gap, top: 128 };
+    }
+    if (where === 'tab') return { left: gap, top: timeline.bottom - box.height - 64 };
+    if (isMobileViewport()) {
+      // The map is small: leave it free, and use the empty rows under Homo sapiens.
+      var lane = rectCenter(sapiensLaneEl());
+      if (lane && where === 'object') return { left: gap, top: lane.r.top - box.height - 10 }; // the milestones stay in view
+      if (lane) return { left: gap, top: lane.r.bottom + 40 };
+    }
+    // Low on the map, halfway between the map and the timeline: it points at both.
+    var key = document.getElementById('map-key');
+    return { left: key ? key.getBoundingClientRect().right + gap : gap, top: timeline.top - box.height - 40 };
   }
 
   function placeTooltip(text, anchors, where) {
     var el = tipEl();
     if (!el) return;
-    var repeated = state.saidTips.indexOf(text) >= 0; // the two objects share one text
     state.currentTip = text;
     el.textContent = text;
     el.hidden = false;
-    if (!repeated) {
-      state.saidTips.push(text);
-      narrateIntroduction(text);
-    }
-    var pad = 16;
-    var top = 72;
-    var left = pad;
-    if (where === 'timeline') {
-      var track = document.getElementById('timeline') || document.getElementById('needle-wrapper');
-      var tr = track ? track.getBoundingClientRect() : null;
-      top = tr ? Math.max(pad, tr.top - 88) : window.innerHeight - 140;
-      left = pad + 8;
-    } else if (where === 'voice') {
-      var vr = document.getElementById('voice-btn').getBoundingClientRect();
-      top = vr.top - 112;
-      left = Math.max(pad, vr.right - 400);
-    } else if (where === 'map') {
-      var map = document.getElementById('map');
-      var mr = map ? map.getBoundingClientRect() : null;
-      top = mr ? mr.top + 64 : 88;
-      left = mr ? mr.left + 12 : pad;
-    } else if (where === 'panel') {
-      var panel = document.getElementById('side-panel');
-      var pr = panel ? panel.getBoundingClientRect() : null;
-      top = pr && pr.width > 40 ? pr.top + 48 : 88;
-      left = pr && pr.width > 40 ? Math.max(pad, pr.left - 280) : pad;
-    }
-    el.style.top = top + 'px';
-    el.style.left = left + 'px';
+    layOutBubble(anchors, where);
+  }
+
+  /**
+   * Place the bubble and its arrows, and keep them right: the map may still be recentring,
+   * the figure walking, or the timeline unfolding on a phone.
+   */
+  function layOutBubble(anchors, where) {
+    var el = tipEl();
+    var targets = anchors.filter(Boolean);
+    var last = null;
+    state.arrowTargets = targets;
+    el.style.left = '0px';
     el.style.right = 'auto';
-    requestAnimationFrame(function () {
+    function look() {
+      if (state.arrowTargets !== targets) return; // another bubble, or none
+      var pad = 16;
       var box = el.getBoundingClientRect();
-      // On a phone the top of the map holds the title, the Continue button and
-      // the first milestones: put the bubble just above the timeline instead.
-      var sheet = where === 'map' && isMobileViewport() && document.getElementById('timeline');
-      if (sheet) {
-        el.style.top = Math.max(pad, sheet.getBoundingClientRect().top - box.height - 12) + 'px';
-        box = el.getBoundingClientRect();
-      }
-      if (box.right > window.innerWidth - pad) {
-        el.style.left = Math.max(pad, window.innerWidth - box.width - pad) + 'px';
-      }
-      if (box.bottom > window.innerHeight - pad) {
-        el.style.top = Math.max(pad, window.innerHeight - box.height - pad) + 'px';
-      }
-      drawArrowsTo(anchors || []);
-    });
+      var pos = bubblePosition(where, box);
+      el.style.left = Math.max(pad, Math.min(pos.left, window.innerWidth - box.width - pad)) + 'px';
+      el.style.top = Math.max(pad, Math.min(pos.top, window.innerHeight - box.height - pad)) + 'px';
+      var ends = targets.map(targetBox).filter(Boolean).map(function (c) {
+        var from = arrowStart(c);
+        return { from: from, to: arrowEnd(from, c) };
+      });
+      var key = ends.map(function (a) { return [a.from.x, a.from.y, a.to.x, a.to.y].map(Math.round).join(); }).join(';');
+      if (key !== last) drawArrows(ends);
+      last = key;
+      requestAnimationFrame(look);
+    }
+    requestAnimationFrame(look);
   }
 
   function setChromeCopy() {
@@ -16182,59 +16128,44 @@ var demoController = (function () {
     return {
       time: currentTime,
       speciesId: selectedSpecies && selectedSpecies.id,
-      playing: !!isPlaying,
       timelineView: timelineViewMode,
-      mobileView: (document.getElementById('main') || {}).className || ''
+      mobileSheet: mobileSheetDetent()
     };
-  }
-
-  function restoreApp(snap) {
-    _demoSpeciesOnly = false;
-    _demoEventAllow = null;
-    _demoLockSelection = false;
-    _mapFocusSpeciesIds = null;
-    document.documentElement.classList.remove('demo-active');
-    if (typeof stopPlay === 'function') stopPlay();
-    if (snap && snap.timelineView && typeof setTimelineViewMode === 'function') {
-      setTimelineViewMode(snap.timelineView);
-    }
-    if (snap && typeof snap.time === 'number' && typeof setTime === 'function') {
-      setTime(snap.time);
-    }
-    if (snap && snap.speciesId && typeof selectSpecies === 'function') {
-      var sp = (SPECIES_DATA || []).find(function (s) { return s.id === snap.speciesId; });
-      if (sp) selectSpecies(sp);
-    }
-    if (typeof updateMap === 'function') updateMap();
-    if (typeof updateEvents === 'function') updateEvents();
   }
 
   function applyDemoFilters() {
     _demoSpeciesOnly = true;
     _mapFocusSpeciesIds = null;
-    var allow = new Set();
-    sapiensDemoEvents().forEach(function (ev) { allow.add(ev.id); });
-    _demoEventAllow = allow;
     _demoLockSelection = true;
     document.documentElement.classList.add('demo-active');
-    if (typeof timelineViewMode !== 'undefined' && timelineViewMode !== 'simple' && typeof setTimelineViewMode === 'function') {
-      setTimelineViewMode('simple');
-    }
-    syncEventBandKeep();
-    if (typeof updateMap === 'function') updateMap();
-    if (typeof updateEvents === 'function') updateEvents();
+    setTimelineViewMode('simple');
+    // On a phone the rows, the milestones and the two views are only in the unfolded timeline.
+    if (isMobileViewport()) setMobileSheet('medium');
+    showOnlyMilestone(null);
   }
 
-  function restoreFullViewKeepTime() {
+  /** Give back the whole catalogue, and the view and timeline height the person had. */
+  function removeDemoFilters() {
     _demoSpeciesOnly = false;
     _demoEventAllow = null;
     _demoLockSelection = false;
     _mapFocusSpeciesIds = null;
     document.documentElement.classList.remove('demo-active');
     clearHighlights();
+    if (state.snapshot) {
+      if (isMobileViewport()) setMobileSheet(state.snapshot.mobileSheet);
+      setTimelineViewMode(state.snapshot.timelineView);
+    }
     if (typeof updateMap === 'function') updateMap();
     if (typeof updateEvents === 'function') updateEvents();
     if (typeof layoutSpeciesLanesForCurrentTime === 'function') layoutSpeciesLanesForCurrentTime();
+  }
+
+  function restoreApp(snap) {
+    removeDemoFilters();
+    setTime(snap.time);
+    var sp = speciesById(snap.speciesId);
+    if (sp) selectSpecies(sp);
   }
 
   function cleanupVisuals() {
@@ -16244,8 +16175,7 @@ var demoController = (function () {
     resetFinaleLayout();
     var fin = finaleEl();
     if (fin) fin.hidden = true;
-    var nextBtn = document.getElementById('demo-next-btn');
-    if (nextBtn) nextBtn.hidden = true;
+    hideNext();
     var ov = overlay();
     if (ov) {
       ov.hidden = true;
@@ -16258,19 +16188,12 @@ var demoController = (function () {
 
   function fullCleanup(restoreSnapshot) {
     cleanupVisuals();
-    clearListeners();
-    if (typeof isPlaying !== 'undefined' && isPlaying && typeof stopPlay === 'function') stopPlay();
-    else if (typeof isPlaying !== 'undefined') isPlaying = false;
+    if (typeof stopPlay === 'function') stopPlay();
     if (restoreSnapshot && state.snapshot) restoreApp(state.snapshot);
-    else restoreFullViewKeepTime();
+    else removeDemoFilters();
     state.active = false;
-    state.phase = PHASE.IDLE;
-    state.paused = false;
-    state.ooaDone = false;
-    state.artifactsShown = [];
-    state.artifactQueue = [];
+    state.phase = 'idle';
     state.snapshot = null;
-    state.panelSubstep = 0;
   }
 
   function hideWelcomeOverlay() {
@@ -16281,253 +16204,190 @@ var demoController = (function () {
     ov.classList.remove('welcome-fold-to-burger');
   }
 
-  function startPlayLoop() {
-    if (state.interval) {
-      clearInterval(state.interval);
-      state.interval = null;
-    }
-    if (state.reducedMotion) return;
-    isPlaying = true;
-    if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
-    if (typeof checkAndSpawnFigures === 'function') checkAndSpawnFigures();
-    if (typeof resumeAllFigureWalks === 'function') resumeAllFigureWalks();
-    state.interval = setInterval(function () {
-      if (!state.active || state.paused || state.phase !== PHASE.PLAY) return;
-      var lin = timeToLinear(currentTime) + state.playSpeed;
-      if (lin >= 0.98) {
-        setTime(TIMELINE_MAX);
-        goToPanel();
-        return;
-      }
-      setTime(linearToTime(lin));
-      skipEmptySapiensGap();
-      if (typeof checkAndSpawnFigures === 'function') checkAndSpawnFigures();
-      onPlayTick(currentTime);
-    }, 1000 / 30);
-  }
-
-  function pausePlayLoop() {
-    state.paused = true;
-    if (typeof isPlaying !== 'undefined') isPlaying = false;
-    var now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
-    Object.keys(speciesFigures || {}).forEach(function (id) {
-      var e = speciesFigures[id];
-      if (!e) return;
-      if (e.walkState && e.raf) {
-        e.walkState.pausedAt = now - (e.walkState.t0 || now);
-        cancelAnimationFrame(e.raf);
-        e.raf = null;
-      } else if (e.raf) {
-        cancelAnimationFrame(e.raf);
-        e.raf = null;
-      }
-    });
-    setChromeCopy();
-  }
-
-  function resumePlayLoop() {
-    state.paused = false;
-    state.phase = PHASE.PLAY;
-    isPlaying = true;
-    if (typeof resumeAllFigureWalks === 'function') resumeAllFigureWalks();
-    setChromeCopy();
-    if (!state.interval) startPlayLoop();
-  }
-
-  function userTogglePause() {
-    if (!state.active || state.phase === PHASE.FINALE) return;
-    if (state.paused) resumePlayLoop();
-    else {
-      pausePlayLoop();
-      state.phase = state.phase === PHASE.PLAY ? 'paused' : state.phase;
-    }
-  }
-
-  function spotlightLane() {
-    var lane = sapiensLaneEl();
-    if (lane) lane.classList.add('demo-lane-spotlight');
-    return lane;
-  }
-
-  function spotlightFigure() {
-    var fig = sapiensFigureEl();
-    if (fig) fig.classList.add('demo-figure-spotlight');
-    return fig;
-  }
-
-  function spotlightArtifact(ev) {
-    if (!ev) return [];
-    var els = [];
-    var mapEl = eventMapEl(ev.id);
-    if (mapEl) {
-      mapEl.classList.add('demo-artifact-spotlight');
-      els.push(mapEl);
-    }
-    var band = eventBandEl(ev.id);
-    if (band) {
-      band.classList.add('demo-artifact-spotlight', 'demo-event-keep');
-      els.push(band);
-    }
-    if (typeof pulseMapLibreEventMarker === 'function') pulseMapLibreEventMarker(ev.id, TIP_HOLD_MS);
-    return els;
-  }
-
   function speciesById(id) {
     return (SPECIES_DATA || []).find(function (s) { return s.id === id; }) || null;
   }
 
-  function skipEmptySapiensGap() {
-    var levant = speciesById('sapiens-levant');
-    var upper = speciesById('sapiens-upper-paleo');
-    var gapFrom = levant ? levant.end : -90000;
-    var gapTo = upper ? upper.start : -45000;
-    if (currentTime > gapFrom && currentTime < gapTo) {
-      setTime(gapTo);
-      if (typeof checkAndSpawnFigures === 'function') checkAndSpawnFigures();
-      if (typeof resumeAllFigureWalks === 'function') resumeAllFigureWalks();
-      if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
-      return true;
-    }
-    return false;
+  function spotlight(el, cls) {
+    if (el) el.classList.add(cls);
+    return el;
   }
 
-  function jumpToWorldwideDispersal() {
-    if (!state.active || state.phase !== PHASE.PLAY) return;
-    var upper = speciesById('sapiens-upper-paleo');
-    setTime(upper ? upper.start : -45000);
-    if (typeof checkAndSpawnFigures === 'function') checkAndSpawnFigures();
-    if (typeof resumeAllFigureWalks === 'function') resumeAllFigureWalks();
-    if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
+  /** Let time run up to a date, while the bubble is read. */
+  function playUntil(end, ms) {
+    if (state.reducedMotion) { setTime(end); return; }
+    var from = timeToLinear(currentTime);
+    var step = (timeToLinear(end) - from) / (ms / 1000 * 30);
+    isPlaying = true;
+    checkAndSpawnFigures();
+    resumeAllFigureWalks();
+    state.interval = setInterval(function () {
+      from += step;
+      setTime(Math.min(end, linearToTime(from)));
+      checkAndSpawnFigures();
+      if (currentTime >= end) stopDemoPlay();
+    }, 1000 / 30);
   }
 
-  function onPlayTick(t) {
-    skipEmptySapiensGap();
-    if (!state.ooaDone && state.ooaSpecies && t > (state.demoPlayStart || state.ooaSpecies.start)) {
-      runOoaBeat();
-      return;
-    }
-    if (Date.now() < (state.suppressArtifactsUntil || 0)) return;
-    if (state.artifactsShown.length >= 2) return;
-    var next = state.artifactQueue.find(function (ev) {
-      return ev.time < t && state.artifactsShown.indexOf(ev.id) === -1;
-    });
-    if (next) runArtifactBeat(next);
+  function stopDemoPlay() {
+    if (state.interval) clearInterval(state.interval);
+    state.interval = null;
+    isPlaying = false;
   }
 
-  function runOoaBeat() {
-    state.ooaDone = true;
-    state.phase = PHASE.OOA;
-    pausePlayLoop();
-    var fig = spotlightFigure();
+  /** On a phone or a tablet the map is small: come closer, with the place in the middle. */
+  function centreSmallMap(lng, lat) {
+    var phone = isMobileViewport();
+    if (!phone && document.getElementById('map').clientWidth > 900) return;
+    var go = function () {
+      mapLibreMap.easeTo({ center: [lng, lat], zoom: mapWorldZoom() + (phone ? 1 : 0.5), duration: MAP_MOVE_MS });
+    };
+    go();
+    addTimer(go, 500); // the timeline has finished unfolding: the map has its final height
+  }
+
+  // ---- The steps, in order. Each one shows a single bubble. ----
+
+  /** Start the voice first: moving the map and the timeline takes time, and would leave a silence. */
+  function say(key, fallback) {
+    var text = demoT(key, fallback);
+    narrateIntroduction(text);
+    return text;
+  }
+
+  function stepSpecies() {
+    var text = say('demoStep1', 'This is Homo sapiens, our own species. Its story begins in Africa.');
+    var first = firstOutOfAfricaSpecies();
+    applyDemoFilters();
+    setTime(first.start);
+    isPlaying = true;
+    checkAndSpawnFigures();
+    isPlaying = false;
+    _demoLockSelection = false;
+    selectSpecies(first);
+    _demoLockSelection = true;
+    var spawn = speciesFigures[first.id];
+    if (spawn && spawn.marker) setFigureMarkerPosition(spawn.marker, first.migrations[0].from);
+    resetMapToWorldView();
+    centreSmallMap(35, 24);
     placeTooltip(
-      demoT('demoStep3', 'On the map, you will follow the figures. The arrows will show you where they moved.'),
-      fig ? [fig] : [],
+      text,
+      [figureBody(spotlight(sapiensFigureEl(), 'demo-figure-spotlight')), spotlight(sapiensLaneEl(), 'demo-lane-spotlight')],
       'map'
     );
-    if (state.reducedMotion) showNext(function () { afterOoa(); });
-    else afterBubble(afterOoa);
   }
 
-  function afterOoa() {
-    if (!state.active || state.phase !== PHASE.OOA) return;
-    hideNext();
-    if (!state.reducedMotion) {
-      state.suppressArtifactsUntil = Date.now() + 500;
-      state.phase = PHASE.PLAY;
-      resumePlayLoop();
-      addTimer(function () {
-        if (state.phase === PHASE.PLAY) hideTooltip();
-        clearHighlights();
-        spotlightLane();
-      }, 2200);
-    } else {
-      continueReduced();
-    }
-  }
-
-  function runArtifactBeat(ev) {
-    state.artifactsShown.push(ev.id);
-    state.phase = PHASE.ARTIFACT;
-    pausePlayLoop();
-    if (typeof ensureMapLibreEventMarker === 'function') ensureMapLibreEventMarker(ev);
-    var els = spotlightArtifact(ev);
+  function stepTravel() {
+    var text = say('demoStep2', 'The timeline will take you through time. The arrows on the map will show you the movements.');
+    spotlight(sapiensFigureEl(), 'demo-figure-spotlight');
+    spotlight(sapiensLaneEl(), 'demo-lane-spotlight');
+    playUntil(firstOutOfAfricaSpecies().end - 1000, 5000);
     placeTooltip(
-      demoT('demoStep4', 'Here are objects and traces found by researchers. You will be able to click on them to see their description.'),
-      els,
+      text,
+      [document.getElementById(isMobileViewport() ? 'timeline-current-label' : 'timeline-scrubber')],
       'map'
     );
-    if (state.reducedMotion) showNext(function () { afterArtifact(); });
-    else afterBubble(afterArtifact);
   }
 
-  function afterArtifact() {
-    if (!state.active || state.phase !== PHASE.ARTIFACT) return;
-    hideNext();
-    clearHighlights();
-    spotlightLane();
-    if (state.reducedMotion) {
-      continueReduced();
-      return;
-    }
-    state.phase = PHASE.PLAY;
-    resumePlayLoop();
-    if (state.artifactsShown.length >= 2) {
-      addTimer(function () {
-        if (state.active && state.phase === PHASE.PLAY) goToPanel();
-      }, 2200);
-    }
+  function stepObject() {
+    var ev = objectEvent();
+    if (!ev) return false;
+    var text = say('demoStep4', 'Here is an object found by researchers. You will be able to click on it to learn more.');
+    setTime(ev.time);
+    showOnlyMilestone(ev);
+    centreSmallMap(ev.lng, ev.lat);
+    ensureMapLibreEventMarker(ev);
+    var onMap = spotlight(eventMapEl(ev.id), 'demo-artifact-spotlight');
+    var onBand = spotlight(eventBandEl(ev.id), 'demo-artifact-spotlight');
+    spotlight(onBand, 'demo-event-keep');
+    placeTooltip(
+      text,
+      [onMap, onBand],
+      'object'
+    );
   }
 
-  function goToPanel() {
-    if (!state.active || state.phase === PHASE.PANEL || state.phase === PHASE.FINALE) return;
-    state.phase = PHASE.PANEL;
-    pausePlayLoop();
-    clearHighlights();
-    var tab = document.getElementById('tab-detail');
-    if (tab && isMobileViewport()) {
+  function stepPanel() {
+    var text = isMobileViewport()
+      ? say('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.')
+      : say('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.');
+    showOnlyMilestone(null);
+    if (isMobileViewport()) {
       // On a phone the panel is behind an icon: show the icon, and stay on the map.
-      tab.classList.add('demo-tab-spotlight');
       placeTooltip(
-        demoT('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.'),
-        [tab],
-        'map'
+        text,
+        [spotlight(document.getElementById('tab-detail'), 'demo-tab-spotlight')],
+        'tab'
       );
-    } else {
-      var fig = spotlightFigure();
-      var panel = document.getElementById('side-panel');
-      if (panel) panel.classList.add('demo-panel-spotlight');
-      placeTooltip(
-        demoT('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.'),
-        panel ? [panel] : (fig ? [fig] : []),
-        'panel'
-      );
+      return;
     }
-    if (state.reducedMotion) showNext(function () { runVoiceStep(); });
-    else afterBubble(runVoiceStep);
+    placeTooltip(
+      text,
+      [spotlight(document.getElementById('side-panel'), 'demo-panel-spotlight')],
+      'panel'
+    );
   }
 
-  /** Last bubble: the voice starts with the timeline, right after the introduction. */
-  function runVoiceStep() {
-    if (!state.active) return;
+  function stepViews() {
+    document.documentElement.classList.add('demo-all-lanes');
+    var text = say('demoStepViews', 'The simple view will tell a short story. The detailed view will tell the story of each species.');
+    var simple = document.getElementById('timeline-view-mode-simple');
+    var detailed = document.getElementById('timeline-view-mode-detailed');
+    placeTooltip(text, [spotlight(simple, 'demo-btn-spotlight')], 'header');
+    // Turn the detailed view on when its sentence begins.
+    addTimer(function () {
+      setTimelineViewMode('detailed');
+      simple.classList.remove('demo-btn-spotlight');
+      layOutBubble([spotlight(detailed, 'demo-btn-spotlight')], 'header');
+    }, readingTime(text) / 2);
+  }
+
+  function stepVoice() {
     var btn = document.getElementById('voice-btn');
-    if (!btn || btn.hidden) { showFinale(); return; }
-    clearHighlights();
-    btn.classList.add('demo-voice-spotlight');
+    if (!btn || btn.hidden) return false;
+    var text = say('demoStepVoice', 'This button will turn the voice on or off.');
+    setTimelineViewMode('simple');
     placeTooltip(
-      demoT('demoStepVoice', 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.'),
-      [btn],
-      'voice'
+      text,
+      [spotlight(btn, 'demo-btn-spotlight')],
+      'header'
     );
-    if (state.reducedMotion) showNext(function () { showFinale(); });
-    else afterBubble(showFinale);
+  }
+
+  function stepMenu() {
+    var text = say('demoStepMenu', 'This button will open the menu. Under “Tutorial”, you will be able to watch this explanation again, or play the short or the detailed story.');
+    setTimelineViewMode('simple');
+    placeTooltip(text, [spotlight(document.getElementById('burger-btn'), 'demo-btn-spotlight')], 'burger');
+    // Then the panel slides in, while the first sentence ends. It is shown, not opened
+    // as a dialog: the voice button must stay within reach.
+    addTimer(function () {
+      document.getElementById('burger-panel-body').scrollTop = 0;
+      document.documentElement.classList.add('demo-menu-open');
+      layOutBubble([], 'menu');
+    }, 2000);
+  }
+
+  /** Go to a step; a step that has nothing to show returns false and is passed over. */
+  function runStep(i) {
+    clearTimers();
+    stopDemoPlay();
+    clearHighlights();
+    hideTooltip();
+    state.step = i;
+    if (i >= state.steps.length) { showFinale(); return; }
+    if (state.steps[i]() === false) { runStep(i + 1); return; }
+    var next = function () { if (state.active && state.step === i) runStep(i + 1); };
+    showNext(next);
+    if (!state.reducedMotion) afterBubble(next);
   }
 
   function showFinale() {
     if (!state.active) return;
-    state.phase = PHASE.FINALE;
+    state.phase = 'finale';
     hideTooltip();
     clearHighlights();
-    restoreFullViewKeepTime();
+    removeDemoFilters();
+    resetMapToWorldView();
     if (typeof stopPlay === 'function') stopPlay();
     var ov = overlay();
     if (ov) ov.hidden = false;
@@ -16538,13 +16398,26 @@ var demoController = (function () {
     narrateIntroduction(bubbleText());
   }
 
-  /** Go on once the bubble has been there long enough to be read, by the eye and by the voice. */
+  /** Time to read a text silently, a little faster than the voice. */
+  function readingTime(text) {
+    return 1000 + text.length * 45;
+  }
+
+  /** Silence between two bubbles once the voice has finished; the browser adds its own. */
+  var VOICE_GAP_MS = 100;
+
+  /** Go on as soon as the voice has finished, or without a voice after the time needed to read. */
   function afterBubble(fn) {
+    var end = performance.now() + readingTime(state.currentTip);
+    var spoken = false;
     function look() {
-      if (narrationIsSpeaking()) addTimer(look, 200);
-      else fn();
+      if (narrationIsSpeaking()) { spoken = _narration.heard; addTimer(look, 50); return; }
+      // Voice turned off or refused halfway: leave the time to read.
+      if (spoken && _narration.on && !_narration.blocked) { addTimer(fn, VOICE_GAP_MS); return; }
+      if (performance.now() >= end) fn();
+      else addTimer(look, 50);
     }
-    addTimer(look, TIP_HOLD_MS);
+    look();
   }
 
   /** Text on display, for a voice turned on during the introduction. */
@@ -16556,16 +16429,8 @@ var demoController = (function () {
 
   function showNext(fn) {
     var btn = document.getElementById('demo-next-btn');
-    if (!btn) {
-      addTimer(fn, 2400);
-      return;
-    }
     btn.hidden = false;
-    btn.onclick = function () {
-      btn.hidden = true;
-      btn.onclick = null;
-      fn();
-    };
+    btn.onclick = fn;
   }
 
   function hideNext() {
@@ -16592,7 +16457,7 @@ var demoController = (function () {
     hideTooltip();
     var chrome = document.querySelector('#demo-overlay .demo-chrome');
     if (chrome) chrome.style.visibility = 'hidden';
-    restoreFullViewKeepTime();
+    removeDemoFilters();
     if (typeof stopPlay === 'function') stopPlay();
     var ov = overlay();
     if (ov) {
@@ -16617,109 +16482,6 @@ var demoController = (function () {
     }
   }
 
-  function continueReduced() {
-    if (!state.ooaDone && state.ooaSpecies) {
-      setTime(state.demoPlayStart != null ? state.demoPlayStart : state.ooaSpecies.start);
-      if (typeof checkAndSpawnFigures === 'function') {
-        isPlaying = true;
-        checkAndSpawnFigures();
-        isPlaying = false;
-      }
-      runOoaBeat();
-      return;
-    }
-    var nextArt = state.artifactQueue.find(function (ev) {
-      return state.artifactsShown.indexOf(ev.id) === -1;
-    });
-    if (nextArt) {
-      setTime(nextArt.time);
-      if (typeof updateMap === 'function') updateMap();
-      runArtifactBeat(nextArt);
-      return;
-    }
-    goToPanel();
-  }
-
-  function runIntro() {
-    state.phase = PHASE.INTRO;
-    var start = state.demoPlayStart != null ? state.demoPlayStart : state.sapiensStart;
-    applyDemoFilters();
-    setTime(start);
-    isPlaying = true;
-    if (typeof checkAndSpawnFigures === 'function') checkAndSpawnFigures();
-    isPlaying = false;
-    var focus = state.ooaSpecies || sapiensRows().sort(function (a, b) { return a.start - b.start; })[0];
-    if (focus && typeof selectSpecies === 'function') {
-      _demoLockSelection = false;
-      selectSpecies(focus);
-      _demoLockSelection = true;
-    }
-    var spawn = focus && speciesFigures[focus.id];
-    if (spawn && spawn.marker && focus.migrations && focus.migrations[0] && typeof setFigureMarkerPosition === 'function') {
-      setFigureMarkerPosition(spawn.marker, focus.migrations[0].from);
-    }
-    if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
-    spotlightLane();
-    var fig = spotlightFigure();
-    setChromeCopy();
-    placeTooltip(
-      demoT('demoStep1', 'This is Homo sapiens, our own species. Its story begins in Africa.'),
-      fig ? [fig] : [sapiensLaneEl()].filter(Boolean),
-      'map'
-    );
-    if (state.reducedMotion) showNext(runTimelineStep);
-    else afterBubble(runTimelineStep);
-  }
-
-  function showMovementTipWhilePlaying() {
-    if (!state.active || state.phase !== PHASE.PLAY) return;
-    var fig = spotlightFigure();
-    placeTooltip(
-      demoT('demoStep3', 'On the map, you will follow the figures. The arrows will show you where they moved.'),
-      fig ? [fig] : [],
-      'map'
-    );
-    var tip = state.currentTip;
-    afterBubble(function () {
-      if (state.active && state.phase === PHASE.PLAY && state.currentTip === tip) hideTooltip();
-    });
-  }
-
-  function beginGuidedPlay() {
-    if (!state.active) return;
-    state.phase = PHASE.PLAY;
-    state.ooaDone = true;
-    state.suppressArtifactsUntil = Date.now() + 16000;
-    hideTooltip();
-    resumePlayLoop();
-    addTimer(showMovementTipWhilePlaying, 700);
-    addTimer(jumpToWorldwideDispersal, 8000);
-    addTimer(function () {
-      if (!state.active || state.phase === PHASE.FINALE || state.phase === PHASE.PANEL) return;
-      if (state.phase === PHASE.PLAY || state.phase === 'paused') goToPanel();
-    }, 28000);
-  }
-
-  function runTimelineStep() {
-    if (!state.active) return;
-    state.phase = PHASE.TIMELINE;
-    hideNext();
-    spotlightLane();
-    placeTooltip(
-      demoT('demoStep2', 'At the bottom, the timeline will take you through time. The cursor will show you the date.'),
-      [document.getElementById('timeline-scrubber'), sapiensLaneEl()].filter(Boolean),
-      'timeline'
-    );
-    if (state.reducedMotion) {
-      showNext(function () { continueReduced(); });
-      return;
-    }
-    afterBubble(function () {
-      if (!state.active) return;
-      beginGuidedPlay();
-    });
-  }
-
   function wireOnce() {
     if (state.wired) return;
     state.wired = true;
@@ -16734,10 +16496,6 @@ var demoController = (function () {
         exitDemo();
       }
     });
-    window.addEventListener('resize', function () {
-      if (!state.active || !state.currentTip) return;
-      drawArrowsTo(state.arrowTargets);
-    });
   }
 
   function prepareStart() {
@@ -16749,30 +16507,15 @@ var demoController = (function () {
     state.reducedMotion = prefersReducedMotion();
     state.snapshot = snapshotApp();
     state.active = true;
-    state.paused = false;
-    state.ooaDone = false;
-    state.artifactsShown = [];
-    state.saidTips = [];
-    state.panelSubstep = 0;
-    state.suppressArtifactsUntil = 0;
-    state.sapiensStart = sapiensStartTime();
-    state.ooaSpecies = firstOutOfAfricaSpecies();
-    state.demoPlayStart = (state.ooaSpecies && state.ooaSpecies.start) || -130000;
-    state.artifactQueue = demoArtifactQueue();
-    var t0 = timeToLinear(state.demoPlayStart);
-    var upper = (SPECIES_DATA || []).find(function (s) { return s.id === 'sapiens-upper-paleo'; });
-    var tEnd = timeToLinear(upper ? upper.end : -14000);
-    var span = Math.max(0.04, tEnd - t0);
-    state.playSpeed = span / (18 * 30);
+    state.phase = 'steps';
+    state.steps = [stepSpecies, stepTravel, stepObject, stepPanel, stepViews, stepVoice, stepMenu];
     var ov = overlay();
     if (ov) ov.hidden = false;
     var fin = finaleEl();
     if (fin) fin.hidden = true;
     resetFinaleLayout();
-    hideNext();
     setChromeCopy();
-    if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
-    runIntro();
+    runStep(0);
   }
 
   function start() {
@@ -16799,14 +16542,14 @@ var demoController = (function () {
   }
 
   function exitDemo() {
-    if (!state.active && state.phase === PHASE.IDLE) return;
+    if (!state.active && state.phase === 'idle') return;
     fullCleanup(true);
   }
 
   function refreshCopy() {
     if (!state.active) return;
     setChromeCopy();
-    if (state.phase === PHASE.FINALE) setFinaleCopy();
+    if (state.phase === 'finale') setFinaleCopy();
     else if (state.currentTip) {
       var el = tipEl();
       if (el && !el.hidden) el.textContent = state.currentTip;
@@ -16824,12 +16567,8 @@ var demoController = (function () {
     getState: function () {
       return {
         phase: state.phase,
-        active: state.active,
-        sapiensStart: state.sapiensStart,
-        demoPlayStart: state.demoPlayStart,
-        ooaId: state.ooaSpecies && state.ooaSpecies.id,
-        artifacts: state.artifactQueue.map(function (e) { return e.id; }),
-        artifactsShown: state.artifactsShown.slice()
+        step: state.step,
+        active: state.active
       };
     }
   };
@@ -17270,7 +17009,7 @@ const TRANSLATIONS = {
         welcomeIconHomininSub: '(The different human species)',
         welcomeIconArt: 'Artworks and traces',
         welcomeIconTools: 'Tools and objects',
-        welcomeBlurb: 'Discover the application in one minute through the story of Homo sapiens.',
+        welcomeBlurb: 'Discover the application in less than a minute through the story of Homo sapiens.',
         demoTitle: 'Discovering the application',
         demoSkip: 'Skip introduction',
         demoExit: 'Exit',
@@ -17281,10 +17020,11 @@ const TRANSLATIONS = {
         demoReplay: 'Replay introduction',
         demoReplayMenu: 'Watch the introduction again',
         demoStep1: 'This is Homo sapiens, our own species. Its story begins in Africa.',
-        demoStep2: 'At the bottom, the timeline will take you through time. The cursor will show you the date.',
-        demoStep3: 'On the map, you will follow the figures. The arrows will show you where they moved.',
-        demoStep4: 'Here are objects and traces found by researchers. You will be able to click on them to see their description.',
-        demoStepVoice: 'This button turns the voice on or off. While the timeline plays, the voice will introduce each species.',
+        demoStep2: 'The timeline will take you through time. The arrows on the map will show you the movements.',
+        demoStep4: 'Here is an object found by researchers. You will be able to click on it to learn more.',
+        demoStepViews: 'The simple view will tell a short story. The detailed view will tell the story of each species.',
+        demoStepVoice: 'This button will turn the voice on or off.',
+        demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this explanation again, or play the short or the detailed story.',
         demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
         demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
@@ -17483,7 +17223,7 @@ const TRANSLATIONS = {
         welcomeIconHomininSub: '(Les différentes espèces humaines)',
         welcomeIconArt: 'Œuvres et traces',
         welcomeIconTools: 'Outils et objets',
-        welcomeBlurb: 'Découvrez l’application en une minute, à travers l’histoire d’Homo sapiens.',
+        welcomeBlurb: 'Découvrez l’application en moins d’une minute, à travers l’histoire d’Homo sapiens.',
         demoTitle: 'Découverte de l’application',
         demoSkip: 'Passer la démo',
         demoExit: 'Quitter',
@@ -17494,10 +17234,11 @@ const TRANSLATIONS = {
         demoReplay: 'Rejouer la démo',
         demoReplayMenu: 'Revoir la découverte',
         demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
-        demoStep2: 'En bas, la frise vous fera voyager dans le temps. Le curseur vous indiquera la date.',
-        demoStep3: 'Sur la carte, vous suivrez les silhouettes. Les flèches vous montreront leurs déplacements.',
-        demoStep4: 'Voici des objets et des traces retrouvés par les chercheurs. Vous pourrez cliquer dessus pour voir leur description.',
-        demoStepVoice: 'Ce bouton coupe ou remet la voix. Pendant la frise, elle vous présentera chaque espèce.',
+        demoStep2: 'La frise vous fera voyager dans le temps. Sur la carte, les flèches vous montreront les déplacements.',
+        demoStep4: 'Voici un objet retrouvé par les chercheurs. Vous pourrez cliquer dessus pour en savoir plus.',
+        demoStepViews: 'La vue simple fera un récit court. La vue détaillée racontera chaque espèce.',
+        demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
+        demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette explication, ou lancer le récit court ou le récit détaillé.',
         demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
@@ -17706,7 +17447,7 @@ function setWelcomeCopy() {
   setHtml('welcome-icon-hominin', t('welcomeIconHominin', 'Hominins') + '<span class="welcome-landmark-sub" id="welcome-icon-hominin-sub">' + t('welcomeIconHomininSub', '(The different human species)') + '</span>');
   setHtml('welcome-icon-art', t('welcomeIconArt', 'Artworks and traces'));
   setHtml('welcome-icon-tools', t('welcomeIconTools', 'Tools and objects'));
-  setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in one minute through the story of Homo sapiens.'));
+  setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in less than a minute through the story of Homo sapiens.'));
   setHtml('welcome-start-label', t('welcomeStart', 'Discover'));
 }
 
@@ -18371,7 +18112,7 @@ bootWelcome();
           <div class="welcome-landmark-label" id="welcome-icon-tools">Tools and objects</div>
         </div>
       </div>
-      <p class="welcome-blurb" id="welcome-blurb">Discover the application in one minute through the story of Homo sapiens.</p>
+      <p class="welcome-blurb" id="welcome-blurb">Discover the application in less than a minute through the story of Homo sapiens.</p>
       <div class="welcome-lang-panel" id="welcome-lang-panel" translate="yes" hidden>
         <p id="welcome-translate-hint" translate="yes"></p>
       </div>
