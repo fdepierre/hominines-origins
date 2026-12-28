@@ -2724,7 +2724,7 @@ html.demo-active .maplibre-walking-figure:not(.demo-figure-spotlight) { visibili
 /* The menu is shown, not opened as a dialog (see stepMenu). */
 html.demo-menu-open #burger-panel { transform: translateX(0); pointer-events: none; outline: 2px solid var(--demo-accent); outline-offset: -2px; }
 html.demo-menu-open #demo-title { display: none; }
-html.demo-menu-open .demo-chrome { left: 336px; }
+html.demo-menu-open .demo-chrome { left: calc(min(400px, 92vw) + var(--space-4)); }
 /* The arrows cross the dates: leave only what they point at. */
 html.demo-active .timeline-ticks-row { opacity: 0.28; }
 html.demo-active .event-marker { opacity: 0.12; }
