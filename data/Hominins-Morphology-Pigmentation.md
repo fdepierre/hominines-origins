@@ -322,6 +322,8 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 
 **Pigmentation ✅ Direct DNA:** dark skin in almost all of the 12 Palaeolithic individuals studied (one, Kostenki 14, is intermediate). The study covers 348 genomes, all periods included. Light eyes become more common at ~14–4 ka.[^17] An earlier study with another method finds few light-skin alleles in Early Upper Palaeolithic individuals, but its authors state that this does not allow confident statements about the skin colour of ancient populations.[^UP4]
 
+*Artists of Chauvet and Lascaux:* no DNA of the artists is cited here. Their probably dark skin is inferred from the Palaeolithic individuals above (about 45–13 ka), none of whom is identified in that study as coming from either cave. Kostenki 14 (Russia, 38.7–36.2 ka), the one individual with intermediate skin, is close in time to the first phase of Chauvet.[^17]
+
 **Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained. Colours are predicted from variants known in present-day populations, which limits certainty for such old genomes.[^UP4]
 
 ***
