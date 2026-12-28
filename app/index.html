@@ -8791,7 +8791,8 @@ function beginNarration(id, text) {
   const source = String(n.text || (species && species.plainText) || '').replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
-    n.parts = sentencesOf(text);
+    // A bubble is short: read it in one go, because browsers leave a silence between two sentences sent apart.
+    n.parts = id === null && text.length <= 200 ? [text] : sentencesOf(text);
     n.lang = lang;
     speakSentence();
   };
@@ -15500,7 +15501,6 @@ var demoController = (function () {
     state.currentTip = text;
     el.textContent = text;
     el.hidden = false;
-    narrateIntroduction(text);
     layOutBubble(anchors, where);
   }
 
@@ -15668,7 +15668,15 @@ var demoController = (function () {
 
   // ---- The steps, in order. Each one shows a single bubble. ----
 
+  /** Start the voice first: moving the map and the timeline takes time, and would leave a silence. */
+  function say(key, fallback) {
+    var text = demoT(key, fallback);
+    narrateIntroduction(text);
+    return text;
+  }
+
   function stepSpecies() {
+    var text = say('demoStep1', 'This is Homo sapiens, our own species. Its story begins in Africa.');
     var first = firstOutOfAfricaSpecies();
     applyDemoFilters();
     setTime(first.start);
@@ -15683,18 +15691,19 @@ var demoController = (function () {
     resetMapToWorldView();
     centreSmallMap(35, 24);
     placeTooltip(
-      demoT('demoStep1', 'This is Homo sapiens, our own species. Its story begins in Africa.'),
+      text,
       [figureBody(spotlight(sapiensFigureEl(), 'demo-figure-spotlight')), spotlight(sapiensLaneEl(), 'demo-lane-spotlight')],
       'map'
     );
   }
 
   function stepTravel() {
+    var text = say('demoStep2', 'The timeline will take you through time. The arrows on the map will show you the movements.');
     spotlight(sapiensFigureEl(), 'demo-figure-spotlight');
     spotlight(sapiensLaneEl(), 'demo-lane-spotlight');
     playUntil(firstOutOfAfricaSpecies().end - 1000, 5000);
     placeTooltip(
-      demoT('demoStep2', 'The timeline will take you through time. The arrows on the map will show you the movements.'),
+      text,
       [document.getElementById(isMobileViewport() ? 'timeline-current-label' : 'timeline-scrubber')],
       'map'
     );
@@ -15703,6 +15712,7 @@ var demoController = (function () {
   function stepObject() {
     var ev = objectEvent();
     if (!ev) return false;
+    var text = say('demoStep4', 'Here is an object found by researchers. You will be able to click on it to learn more.');
     setTime(ev.time);
     showOnlyMilestone(ev);
     centreSmallMap(ev.lng, ev.lat);
@@ -15711,25 +15721,28 @@ var demoController = (function () {
     var onBand = spotlight(eventBandEl(ev.id), 'demo-artifact-spotlight');
     spotlight(onBand, 'demo-event-keep');
     placeTooltip(
-      demoT('demoStep4', 'Here is an object found by researchers. You will be able to click on it to learn more.'),
+      text,
       [onMap, onBand],
       'map'
     );
   }
 
   function stepPanel() {
+    var text = isMobileViewport()
+      ? say('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.')
+      : say('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.');
     showOnlyMilestone(null);
     if (isMobileViewport()) {
       // On a phone the panel is behind an icon: show the icon, and stay on the map.
       placeTooltip(
-        demoT('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.'),
+        text,
         [spotlight(document.getElementById('tab-detail'), 'demo-tab-spotlight')],
         'tab'
       );
       return;
     }
     placeTooltip(
-      demoT('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.'),
+      text,
       [spotlight(document.getElementById('side-panel'), 'demo-panel-spotlight')],
       'panel'
     );
@@ -15737,7 +15750,7 @@ var demoController = (function () {
 
   function stepViews() {
     document.documentElement.classList.add('demo-all-lanes');
-    var text = demoT('demoStepViews', 'The simple view will show the main points. The detailed view will show each species.');
+    var text = say('demoStepViews', 'The simple view will show the main points. The detailed view will show each species.');
     var simple = document.getElementById('timeline-view-mode-simple');
     var detailed = document.getElementById('timeline-view-mode-detailed');
     placeTooltip(text, [spotlight(simple, 'demo-btn-spotlight')], 'header');
@@ -15750,23 +15763,25 @@ var demoController = (function () {
   }
 
   function stepVoice() {
-    setTimelineViewMode('simple');
     var btn = document.getElementById('voice-btn');
     if (!btn || btn.hidden) return false;
+    var text = say('demoStepVoice', 'This button will turn the voice on or off.');
+    setTimelineViewMode('simple');
     placeTooltip(
-      demoT('demoStepVoice', 'This button will turn the voice on or off.'),
+      text,
       [spotlight(btn, 'demo-btn-spotlight')],
       'header'
     );
   }
 
   function stepMenu() {
+    var text = say('demoStepMenu', 'This menu, at the top left, will let you watch this introduction again and change the language.');
     setTimelineViewMode('simple');
     // Shown, not opened as a dialog: the voice button must stay within reach.
     document.documentElement.classList.add('demo-menu-open');
     document.getElementById('burger-panel-body').scrollTop = 0;
     placeTooltip(
-      demoT('demoStepMenu', 'This menu, at the top left, will let you watch this introduction again and change the language.'),
+      text,
       [spotlight(document.getElementById('burger-replay-demo'), 'demo-btn-spotlight')],
       'menu'
     );
@@ -15808,13 +15823,21 @@ var demoController = (function () {
     return 1000 + text.length * 45;
   }
 
-  /** Go on once the bubble has been there long enough to be read, by the eye and by the voice. */
+  /** Silence between two bubbles once the voice has finished; the browser adds its own. */
+  var VOICE_GAP_MS = 100;
+
+  /** Go on as soon as the voice has finished, or without a voice after the time needed to read. */
   function afterBubble(fn) {
+    var end = performance.now() + readingTime(state.currentTip);
+    var spoken = false;
     function look() {
-      if (narrationIsSpeaking()) addTimer(look, 200);
-      else fn();
+      if (narrationIsSpeaking()) { spoken = _narration.heard; addTimer(look, 50); return; }
+      // Voice turned off or refused halfway: leave the time to read.
+      if (spoken && _narration.on && !_narration.blocked) { addTimer(fn, VOICE_GAP_MS); return; }
+      if (performance.now() >= end) fn();
+      else addTimer(look, 50);
     }
-    addTimer(look, readingTime(state.currentTip));
+    look();
   }
 
   /** Text on display, for a voice turned on during the introduction. */
