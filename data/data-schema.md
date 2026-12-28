@@ -152,7 +152,7 @@ These texts live only in the JSON files, not in the Markdown documents.
 `hominin:spokenText` is read aloud during Play in detailed view, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
 
 - Every species, every phase of *Homo sapiens* and every movement has one. It tells more than `storyText`.
-- About 35 seconds for a species and 15 for a movement (500 and 220 characters).
+- About 35 seconds for a species and 15 for a movement (500 and 220 characters). The arrival of farming and its movement are longer: they also tell how farmers and hunter-gatherers met.
 - The last movement of the last phase closes the detailed story, as the last `storyText` closes the short one.
 - Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
 - One idea per sentence, short enough to be heard once.

@@ -35,6 +35,11 @@
 > **Levant:** the section now separates where the fossils were found (Israel) from the
 > region where the species lived, and adds the Alathar footprints — 28 December 2026.
 >
+> **Neolithic:** the section now says where farming began, what it changed in food and
+> health, and how farmers moved and mixed with hunter-gatherers. The map no longer
+> presents Anatolia as the single cradle of agriculture. Debate levels are
+> unchanged — 28 December 2026.
+>
 > **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
@@ -342,6 +347,12 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 <!-- catalogue-id: sapiens-neolithic -->
 **Phylogeny:** First farmers. In Europe, they largely descend from Anatolian farmers. The Iceman (Ötzi, 3350–3120 BCE) has an unusually high share of that ancestry.[^NL1]
 
+**Origins of farming:** plant and animal domestication began about 12,000–11,000 years ago, and at least 11 regions of the world are described as independent centres.[^NL3] In southwest Asia, wild cereals were already cultivated in the southern and central Levant about 11.7–10.7 ka; domesticated-type cereals appear in southern Syria about 10.7–10.2 ka and 400–1,000 years later in the other regions.[^NL4] The earliest farming zone runs from the southern Levant through eastern Anatolia and northern Mesopotamia to the Zagros (Iran), and several genetically distinct hunter-gatherer groups took up farming there.[^NL5]
+
+**Food and health:** hunter-gatherers relied on wild resources; farming brought a shift from broad dietary diversity to a few staple foods of limited nutritional value.[^NL6] At Çatalhöyük (about 7100–5950 BCE), cereals were the core of the diet and nearly everyone shows enamel growth defects, but bone signs of infection fall from 33% to 19% over time.[^NL7] In five cemeteries of the first farmers of central Europe (LBK), porotic lesions of the skull are frequent and differ by region. They may point to nutritional or immune stress, iron deficiency among the possible causes; the study has no hunter-gatherer sample for comparison.[^NL8] These marks do not identify one deficiency: infection or chronic disease can also cause them.[^NL2] A decline in health is therefore not a universal rule.
+
+**Movements of farmers:** farmers of Aegean and Anatolian descent reached central Europe (see “Movements shown on the map”). They then mixed with local hunter-gatherers over many centuries: hunter-gatherer ancestry is about 4–5% in the first farmers of Germany and about 17% in the Middle Neolithic.[^NL9] The meeting did not end the older way of life at once: at Blätterhöhle (Germany), a group of hunter-gatherers who ate freshwater fish lived close to farmers, with marriage or cultural boundaries kept for about 2,000 years, although some of their women may have joined the farmers.[^NL11] Towards South Asia, the picture is disputed: one study sees the Zagros as the source of an eastward expansion,[^NL5] another finds that farming began there without a large migration of farmers from western Iran.[^NL10] No arrow is drawn for it.
+
 **Biometrics:** male height ~163–168 cm (published mean ~165 cm) and mean female height ~151 cm.[^NL2] After accounting for genetic height scores, early farmers were ~3.8 cm shorter than earlier groups; after correction for ancestry the gap falls to ~2.8 cm and is no longer statistically significant.[^NL2]
 
 **Pigmentation ✅ Direct DNA:** variable, with skin lightening under way. Ötzi probably had darker skin than present-day Europeans, with alleles linked to black hair.[^NL1]
@@ -439,7 +450,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9, MV10, MV11 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-neolithic | 6, NL1, NL2, UP3, MV12, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-neolithic | 6, NL1, NL2, NL3, NL4, NL5, NL6, NL7, NL8, NL9, NL10, NL11, UP3, MV12, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-bronze | 6, BR1, UP3, NL2, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
@@ -547,6 +558,15 @@ that verification over the whole repository.
 [^ME2]: Olalde I. et al., "Derived immune and ancestral pigmentation alleles in a 7,000-year-old Mesolithic European", *Nature* 507:225–228 (2014). DOI [10.1038/nature12960](https://doi.org/10.1038/nature12960)
 [^NL1]: Wang K. et al., "High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry", *Cell Genomics* (2023). DOI [10.1016/j.xgen.2023.100377](https://doi.org/10.1016/j.xgen.2023.100377)
 [^NL2]: Marciniak S. et al., "An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers", *Proceedings of the National Academy of Sciences* 119(15) (2022). DOI [10.1073/pnas.2106743119](https://doi.org/10.1073/pnas.2106743119)
+[^NL3]: Larson G. et al., "Current perspectives and the future of domestication studies", *Proceedings of the National Academy of Sciences* 111(17):6139–6146 (2014). DOI [10.1073/pnas.1323964111](https://doi.org/10.1073/pnas.1323964111)
+[^NL4]: Arranz-Otaegui A. et al., "Regional diversity on the timing for the initial appearance of cereal cultivation and domestication in southwest Asia", *Proceedings of the National Academy of Sciences* 113(49):14001–14006 (2016). DOI [10.1073/pnas.1612797113](https://doi.org/10.1073/pnas.1612797113)
+[^NL5]: Broushaki F. et al., "Early Neolithic genomes from the eastern Fertile Crescent", *Science* 353:499–503 (2016). DOI [10.1126/science.aaf7943](https://doi.org/10.1126/science.aaf7943)
+[^NL6]: Larsen C. S., "The past 12,000 years of behavior, adaptation, population, and evolution shaped who we are today", *Proceedings of the National Academy of Sciences* 120(4) (2023). DOI [10.1073/pnas.2209613120](https://doi.org/10.1073/pnas.2209613120)
+[^NL7]: Larsen C. S. et al., "Bioarchaeology of Neolithic Çatalhöyük reveals fundamental transitions in health, mobility, and lifestyle in early farmers", *Proceedings of the National Academy of Sciences* 116(26):12615–12623 (2019). DOI [10.1073/pnas.1904345116](https://doi.org/10.1073/pnas.1904345116)
+[^NL8]: Ash A. et al., "Regional differences in health, diet and weaning patterns amongst the first Neolithic farmers of central Europe", *Scientific Reports* 6:29458 (2016). DOI [10.1038/srep29458](https://doi.org/10.1038/srep29458)
+[^NL9]: Lipson M. et al., "Parallel palaeogenomic transects reveal complex genetic history of early European farmers", *Nature* 551:368–372 (2017). DOI [10.1038/nature24476](https://doi.org/10.1038/nature24476)
+[^NL10]: Shinde V. et al., "An Ancient Harappan Genome Lacks Ancestry from Steppe Pastoralists or Iranian Farmers", *Cell* 179(3):729–735 (2019). DOI [10.1016/j.cell.2019.08.048](https://doi.org/10.1016/j.cell.2019.08.048)
+[^NL11]: Bollongino R. et al., "2000 Years of Parallel Societies in Stone Age Central Europe", *Science* 342:479–481 (2013), abstract only. DOI [10.1126/science.1245049](https://doi.org/10.1126/science.1245049)
 [^BR1]: Allentoft M.E. et al., "Population genomics of Bronze Age Eurasia", *Nature* 522 (2015). DOI [10.1038/nature14507](https://doi.org/10.1038/nature14507)
 [^OA1]: Hallett E.Y. et al., "Major expansion in the human niche preceded out of Africa dispersal", *Nature* 644:115–121 (2025). DOI [10.1038/s41586-025-09154-0](https://doi.org/10.1038/s41586-025-09154-0)
 [^OA2]: Martinón-Torres M. et al., "Earliest known human burial in Africa", *Nature* 593:95–100 (2021). DOI [10.1038/s41586-021-03457-8](https://doi.org/10.1038/s41586-021-03457-8)
