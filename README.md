@@ -60,7 +60,7 @@ Start at [`data/README.md`](data/README.md): it explains which document to read 
 | File | Contents |
 |------|----------|
 | [`Hominins-Morphology-Pigmentation.md`](data/Hominins-Morphology-Pigmentation.md) | Morphology, biometrics, pigmentation, confidence framework, active debates — with DOI |
-| [`Prehistoric-Chronology-Scientific-Reference.md`](data/Prehistoric-Chronology-Scientific-Reference.md) | Chronological milestones (tools, fire, art, burials, migrations, domestication — with DOI, evidence type, and debate notes). Keep in sync with [`app/data/events.json`](app/data/events.json). |
+| [`Prehistoric-Chronology-Scientific-Reference.md`](data/Prehistoric-Chronology-Scientific-Reference.md) | Chronological milestones (tools, fire, art, burials, migrations, farming, domestication, monuments — with DOI, evidence type, and debate notes). Keep in sync with [`app/data/events.json`](app/data/events.json). |
 
 ### `app/data/` — Machine-readable data (JSON-LD)
 

@@ -33,6 +33,8 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:lastReviewed` | Optional ISO date (`YYYY-MM-DD`). Copy the editorial **Last reviewed** when the entry is touched. Copied by `adaptSpecies()`. |
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
 | `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
+| `hominin:spokenText` | Optional `{en,fr}` text written to be heard: what the voice says for the species instead of `plainText`. A movement of `hominin:migrations` may have its own, told once its arrow is on the map. See *Spoken texts* below. Copied by `adaptSpecies()` as `spokenText`. |
+| `hominin:storyText` | Optional `{en,fr}` text of the short story told in simple view: one to three short sentences, a little more for the last one, which closes the story. A species without it is not told there. Copied by `adaptSpecies()` as `storyText`. |
 | `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The panel lists the first three under their own topic, and all the others after the open debates. Copied by `adaptSpecies()`. |
 | `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline rows come from `buildTimelineLaneModels()` (see *Timeline layout*) |
 
@@ -144,6 +146,21 @@ These texts live only in the JSON files, not in the Markdown documents.
 - They say nothing more certain than the scientific description. When that description changes, review them too.
 - `plainOpen` keeps the main reservation or debate. An inferred skin, eye or hair colour is said to be inferred.
 - The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
+
+### Spoken texts
+
+`hominin:spokenText` is read aloud during Play in detailed view, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
+
+- Every species, every phase of *Homo sapiens* and every movement has one, with one exception below. It tells more than `storyText`.
+- About 35 seconds for a species and 15 for a movement (500 and 220 characters). The arrival of farming and its movement are longer: they also tell how farmers and hunter-gatherers met.
+- The last movement of the last phase closes the detailed story, as the last `storyText` closes the short one. A movement whose arrow appears later (South America to the Caribbean) has no text, or it would be read after the end.
+- Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
+- One idea per sentence, short enough to be heard once.
+- An open question is said to be one that researchers are still discussing or studying, not that "it is debated".
+- A study is named by its year and by what it changes or adds ("a 2026 study changes this idea"). The year is that of the article cited by DOI.
+- People migrate or move to new lands; they do not "spread" (in French: émigrer, se déployer, not se répandre).
+- An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
+- A movement says who, from where to where, when, and what is not settled.
 
 ---
 

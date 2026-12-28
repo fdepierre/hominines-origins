@@ -47,6 +47,9 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Ruan et al. (2026) — Denisovans from southwestern China and their subsistence strategies | 10.1038/s41586-026-10997-4 | Bianfu Cave archaeological record |
 | Xing et al. (2026) — Middle–Late Pleistocene Denisovans and unresolved Homo in southern China | 10.1038/s41586-026-11341-6 | Guangxi teeth, one lineage unresolved |
 | Gelabert et al. (2026) — Early Gravettian genomic data from Western Europe reveal population movements before the LGM | 10.1126/sciadv.aeh6128 | East–west gene flow in the Gravettian |
+| Brace et al. (2019) — Ancient genomes indicate population replacement in Early Neolithic Britain | 10.1038/s41559-019-0871-9 | Ancestry and colouring of the first British farmers |
+| Olalde et al. (2018) — The Beaker phenomenon and the genomic transformation of northwest Europe | 10.1038/nature25738 | Population change in Britain after 2450 BC |
+| Lipson et al. (2017) — Parallel palaeogenomic transects reveal complex genetic history of early European farmers | 10.1038/nature24476 | Mixing of farmers and hunter-gatherers |
 
 ## Hominine fossil record
 
@@ -133,6 +136,9 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Pomeroy et al. (2026) — Evidence for funerary behaviour and lethal trauma in a new Neanderthal individual from Shanidar Cave | 10.1038/s41598-026-69193-z | Neanderthal mortuary behaviour |
 | Quiles et al. (2016) — A high-precision chronological model for the decorated Upper Paleolithic cave of Chauvet-Pont d’Arc, Ardèche, France | 10.1073/pnas.1523158113 | Chauvet chronology |
 | Stiner et al. (2022) — An endemic pathway to sheep and goat domestication at Aşıklı Höyük (Central Anatolia, Turkey) | 10.1073/pnas.2110930119 | Goat and sheep domestication |
+| Arranz-Otaegui et al. (2016) — Regional diversity on the timing for the initial appearance of cereal cultivation and domestication in southwest Asia | 10.1073/pnas.1612797113 | First cereal cultivation |
+| Larson et al. (2014) — Current perspectives and the future of domestication studies | 10.1073/pnas.1323964111 | Independent centres of domestication |
+| Bollongino et al. (2013) — 2000 Years of Parallel Societies in Stone Age Central Europe | 10.1126/science.1245049 | Hunter-gatherers and farmers side by side |
 | d'Errico et al. (2005) — Nassarius kraussianus shell beads from Blombos Cave: evidence for symbolic behaviour in the Middle Stone Age | 10.1016/j.jhevol.2004.09.002 | Blombos beads |
 | Mylopotamitaki et al. (2024) — Homo sapiens reached the higher latitudes of Europe by 45,000 years ago | 10.1038/s41586-023-06923-7 | Ranis, H. sapiens in Europe |
 | Pike et al. (2012) — U-Series Dating of Paleolithic Art in 11 Caves in Spain | 10.1126/science.1219957 | Altamira, oldest minimum age |
@@ -140,6 +146,13 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Valladas et al. (2001) — Radiocarbon AMS Dates for Paleolithic Cave Paintings | 10.1017/S0033822200041643 | Altamira bison |
 | Ducasse & Langlais (2019) — Twenty years on, a new date with Lascaux. Reassessing the chronology of the cave's Paleolithic occupations through new 14C AMS dating | 10.4000/paleo.4558 | Lascaux chronology |
 | Reiche et al. (2024) — The ornamentation steps of the Bull Rotunda of the Lascaux cave give new insights into the Upper Palaeolithic natural life cycle | 10.1111/arcm.12960 | Lascaux paintings and chronology |
+| Darvill et al. (2012) — Stonehenge remodelled | 10.1017/S0003598X00048225 | Stonehenge building stages |
+| Nash et al. (2020) — Origins of the sarsen megaliths at Stonehenge | 10.1126/sciadv.abc0133 | Stonehenge stones: weight, source, date |
+| Willis et al. (2016) — The dead of Stonehenge | 10.15184/aqy.2016.26 | People buried at Stonehenge |
+| Snoeck et al. (2018) — Strontium isotope analysis on cremated human remains from Stonehenge support links with west Wales | 10.1038/s41598-018-28969-8 | Origin of the people buried at Stonehenge |
+| Craig et al. (2015) — Feeding Stonehenge: cuisine and consumption at the Late Neolithic site of Durrington Walls | 10.15184/aqy.2015.110 | Food of the probable builders of Stonehenge |
+| Stevens & Fuller (2012) — Did Neolithic farming fail? The case for a Bronze Age agricultural revolution in the British Isles | 10.1017/S0003598X00047864 | Herding and cereal decline in Neolithic Britain |
+| Bishop (2015) — Did Late Neolithic farming fail or flourish? A Scottish perspective on the evidence for Late Neolithic arable cultivation in the British Isles | 10.1080/00438243.2015.1072477 | Counter-position on cereal decline |
 
 ## Out of Africa
 
