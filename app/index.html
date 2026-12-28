@@ -4089,6 +4089,9 @@ function groupTimelinePositionPercent(tAbsolute, gs, ge) {
   return Math.max(0, Math.min(100, pct));
 }
 
+/** Phases that run alongside the others of their group instead of following them. */
+const PARALLEL_PHASE_IDS = ['sapiens-americas'];
+
 /**
  * Simple-mode grouped rows: gradient across the union interval using each member’s catalogue colour
  * on its chronological span inside the bar (aligns hues with arrows / markers in detailed mode).
@@ -4096,6 +4099,17 @@ function groupTimelinePositionPercent(tAbsolute, gs, ge) {
  */
 function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   if (!members || !members.length) return '#888';
+  var aside = members.filter(function (m) { return PARALLEL_PHASE_IDS.indexOf(m.id) >= 0; });
+  if (aside.length && aside.length < members.length) {
+    // A phase of another continent runs under the others, as a strip along the bottom of the bar.
+    return aside.map(function (m) {
+      var x0 = groupTimelinePositionPercent(m.start, gs, ge).toFixed(3) + '%';
+      var x1 = groupTimelinePositionPercent(m.end, gs, ge).toFixed(3) + '%';
+      var col = speciesSkinVisual(m).laneFill;
+      return 'linear-gradient(to right, transparent ' + x0 + ', ' + col + ' ' + x0 + ', ' + col + ' ' + x1 +
+        ', transparent ' + x1 + ') bottom / 100% 40% no-repeat';
+    }).concat(buildGroupedSpeciesLaneBackground(gs, ge, members.filter(function (m) { return aside.indexOf(m) < 0; }), showGaps)).join(', ');
+  }
   var clips = [];
   members.forEach(function (m) {
     var cs = Math.max(m.start, gs), ce = Math.min(m.end, ge);
@@ -6677,15 +6691,15 @@ const EVENT_PICTOGRAMS = {
   // rough stones in cave layers, with a question mark
   'chiquihuite': '<path d="M3 45V26C5 10 14 3 24 3S43 10 45 26V45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" opacity=".55"/><path d="M8 43 11 34 18 32 22 38 19 43ZM27 43 29 35 36 33 41 39 39 43Z"/><path d="M18.5 15.5C19 9.5 29.5 9.5 29.5 16c0 4-5.5 4.5-5.5 9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><circle cx="24" cy="29.5" r="1.9"/>',
   // trail of bare footprints of different sizes
-  'white-sands': '<g transform="translate(14 34) rotate(8) scale(0.72 0.72)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(28 19) rotate(14) scale(-0.72 0.72)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(39 37) rotate(4) scale(0.42 0.42)" opacity=".55"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(43.5 24) rotate(10) scale(-0.42 0.42)" opacity=".55"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(10 9.5) rotate(0) scale(-0.42 0.42)" opacity=".55"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g>',
+  'white-sands': '<g transform="translate(13 34) rotate(8) scale(0.72 0.72)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(26.5 18) rotate(14) scale(-0.72 0.72)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(40 37) rotate(4) scale(0.42 0.42)" opacity=".55"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(41.5 21) rotate(8) scale(-0.42 0.42)" opacity=".55"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g>',
   // stemmed stone point
   'coopers-ferry': '<path d="M24 2C30 9 34 18 33.5 27L28.5 32 27.5 46H20.5L19.5 32 14.5 27C14 18 18 9 24 2Z" opacity=".55"/><path d="M24 2 25.5 14 22 20 25 27 23 34 24.5 46H20.5L19.5 32 14.5 27C14 18 18 9 24 2Z"/>',
   // a single bare footprint
-  'pilauco-footprint': '<g transform="translate(23 24.5) rotate(6) scale(1.35 1.35)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g>',
+  'pilauco-footprint': '<g transform="translate(22.5 26.5) rotate(6) scale(1.22 1.22)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g>',
   // three pairs of feet, on a beach by the sea
-  'calvert-footprints': '<g transform="translate(11 20) rotate(-8) scale(0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(24 17) rotate(4) scale(-0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(37 21) rotate(10) scale(0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><path d="M3 38c5-4 9-4 14 0s9 4 14 0 9-4 14 0M3 45c5-4 9-4 14 0s9 4 14 0 9-4 14 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
+  'calvert-footprints': '<g transform="translate(9.5 18) rotate(-8) scale(0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(24 16) rotate(4) scale(-0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(38 19) rotate(10) scale(0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><path d="M3 36c5-4 9-4 14 0s9 4 14 0 9-4 14 0M3 43c5-4 9-4 14 0s9 4 14 0 9-4 14 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
   // fluted Clovis point beside a small child laid in the ground
-  'anzick': '<path d="M12 3C17 10 19.5 18 18.5 28L17 33 12 30 7 33 5.5 28C4.5 18 7 10 12 3Z" opacity=".55"/><path d="M12 19 14.5 29 12 28 9.5 29Z"/><circle cx="30" cy="21" r="5.2"/><path d="M34.5 28C39 28 42 31 41 35L33 36.5 38 40.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M4 45H44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
+  'anzick': '<path d="M10.5 3C15 9.5 17 17 16 26L14.5 31 10.5 28 6.5 31 5 26C4 17 6 9.5 10.5 3Z" opacity=".55"/><path d="M10.5 17 13 27 10.5 26 8 27Z"/><circle cx="25" cy="31.5" r="5"/><path d="M32 35.5C35 31.5 40 31.5 42.5 34.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M42 36 36 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M3 45.5H45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
   // diver above a skull in a flooded cave
   'hoyo-negro': '<path d="M2.5 3V31C5 41 14 45.5 24 45.5S43 41 45.5 31V3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" opacity=".55"/><path d="M12 13 24 10.5 31 13.5M12 13 5.5 10.5M12 13 6.5 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><circle cx="35.5" cy="14.5" r="3.4"/><path fill-rule="evenodd" d="M24 23C17.5 23 14.5 27 14.5 31.5c0 2.5 1.5 4 3.5 5V41H30V36.5c2-1 3.5-2.5 3.5-5C33.5 27 30.5 23 24 23Zm-4 7.5a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Zm8 0a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z"/>',
   // aurochs bull
@@ -13057,7 +13071,7 @@ const _EMBEDDED_SPECIES = {
             45.9,
             -116.4
           ],
-          "bend": -0.28,
+          "bend": 0.22,
           "label": {
             "fr": "Par la côte du Pacifique",
             "en": "Along the Pacific coast"
@@ -13085,7 +13099,7 @@ const _EMBEDDED_SPECIES = {
             46,
             -110.7
           ],
-          "bend": -0.12,
+          "bend": -0.14,
           "label": {
             "fr": "Par le couloir entre les glaciers",
             "en": "Through the corridor between the ice sheets"
@@ -13112,7 +13126,7 @@ const _EMBEDDED_SPECIES = {
             -7.92,
             -79.31
           ],
-          "bend": 0.1,
+          "bend": -0.1,
           "label": {
             "fr": "De l’Amérique du Nord à l’Amérique du Sud",
             "en": "North America to South America"
@@ -13166,7 +13180,7 @@ const _EMBEDDED_SPECIES = {
             -51.57,
             -72.6
           ],
-          "bend": 0.12,
+          "bend": -0.12,
           "label": {
             "fr": "Vers le sud de la Patagonie",
             "en": "Towards southern Patagonia"
@@ -15532,7 +15546,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '3db602beaa51';
+const DATA_VERSION = '178f5064ba2a';
 async function loadData() {
   let sj, ej;
   try {

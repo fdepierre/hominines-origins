@@ -3886,7 +3886,7 @@
             45.9,
             -116.4
           ],
-          "bend": -0.28,
+          "bend": 0.22,
           "label": {
             "fr": "Par la côte du Pacifique",
             "en": "Along the Pacific coast"
@@ -3914,7 +3914,7 @@
             46,
             -110.7
           ],
-          "bend": -0.12,
+          "bend": -0.14,
           "label": {
             "fr": "Par le couloir entre les glaciers",
             "en": "Through the corridor between the ice sheets"
@@ -3941,7 +3941,7 @@
             -7.92,
             -79.31
           ],
-          "bend": 0.1,
+          "bend": -0.1,
           "label": {
             "fr": "De l’Amérique du Nord à l’Amérique du Sud",
             "en": "North America to South America"
@@ -3995,7 +3995,7 @@
             -51.57,
             -72.6
           ],
-          "bend": 0.12,
+          "bend": -0.12,
           "label": {
             "fr": "Vers le sud de la Patagonie",
             "en": "Towards southern Patagonia"
