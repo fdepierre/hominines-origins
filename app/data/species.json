@@ -463,7 +463,7 @@
         "en": "This is the species of the famous Lucy, who lived in East Africa. It walked upright but could still climb well. Its brain was about three times smaller than ours. It may be one of our ancestors."
       },
       "hominin:plainOpen": {
-        "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "fr": "Les chercheurs discutent encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
       }
     },
@@ -1032,7 +1032,7 @@
         "en": "These humans lived in what is now Georgia about 1.8 million years ago. They are among the oldest known outside Africa. They stood about 1.5 m tall, had a small brain and used simple stone tools."
       },
       "hominin:plainOpen": {
-        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? On en discute. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? Les chercheurs en discutent encore. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Are they a separate species or a group of Homo erectus? This is debated. Their skin colour is assumed: we do not have their DNA."
       }
     },
@@ -1426,8 +1426,8 @@
         "en": "These humans lived in Spain, in the Atapuerca area, about one million years ago. Some features of their face looked like ours. Marks on their bones show that some were eaten by other humans."
       },
       "hominin:plainOpen": {
-        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
-        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 change cette idée : elle précise que ce seraient plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study changes this idea: it suggests that they were cousins instead. Their skin colour is assumed: we do not have their DNA."
       }
     },
     {
@@ -2660,7 +2660,7 @@
         "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. They probably had very dark skin."
       },
       "hominin:plainOpen": {
-        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
+        "fr": "Les chercheurs discutent encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
         "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
       }
     },
@@ -2749,8 +2749,8 @@
           "lng": 35.5,
           "radius": 600000,
           "note": {
-            "fr": "1ère présence hors Afrique",
-            "en": "First presence outside Africa"
+            "fr": "Israël, territoires palestiniens, Liban, Syrie, Jordanie. Fossiles trouvés en Israël",
+            "en": "Israel, Palestinian territories, Lebanon, Syria, Jordan. Fossils found in Israel"
           }
         }
       ],
@@ -2842,11 +2842,21 @@
           "name": "Neubauer et al. (2018) 10.1126/sciadv.aao5961",
           "identifier": "10.1126/sciadv.aao5961",
           "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Blinkhorn et al. (2021) 10.1038/s41598-021-82257-6",
+          "identifier": "10.1038/s41598-021-82257-6",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Stewart et al. (2020) 10.1126/sciadv.aba8940",
+          "identifier": "10.1126/sciadv.aba8940",
+          "hominin:supports": "chronology"
         }
       ],
       "hominin:plainText": {
-        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, dans l’actuel Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
-        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in what is now Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, au Levant. Cette région couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in the Levant. Today this region covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
       },
       "hominin:plainOpen": {
         "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
@@ -3142,8 +3152,8 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Notre espèce vivait dans toute l’Afrique, puis s’est répandue sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
-        "en": "Our species lived across Africa, then spread to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
+        "fr": "Notre espèce vivait dans toute l’Afrique, puis a émigré vers les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
+        "en": "Our species lived across Africa, then migrated to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
       },
       "hominin:plainOpen": {
         "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
@@ -3311,8 +3321,8 @@
         "en": "These humans from the island of Flores, in Indonesia, stood about one metre tall. They are nicknamed the “Hobbits”. Their brain was roughly three times smaller than ours. Yet stone tools are attributed to them."
       },
       "hominin:plainOpen": {
-        "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
-        "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+        "fr": "Devant des os si petits, certains chercheurs ont d’abord pensé à des humains comme nous, dont une maladie aurait freiné la croissance. Aujourd’hui, la plupart y voient une espèce à part. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Faced with such small bones, some researchers first thought of people like us whose growth had been slowed by an illness. Today, most see a separate species. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
       }
     },
     {
@@ -4244,7 +4254,7 @@
         "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
       },
       "hominin:plainOpen": {
-        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
+        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun.",
         "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
       }
     }

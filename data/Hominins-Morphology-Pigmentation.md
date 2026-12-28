@@ -32,6 +32,9 @@
 > table, with date, articles and levels (section “Movements shown on the map”).
 > *H. neanderthalensis* gains the Chagyrskaya Cave site[^MV5] — 27 December 2026.
 >
+> **Levant:** the section now separates where the fossils were found (Israel) from the
+> region where the species lived, and adds the Alathar footprints — 28 December 2026.
+>
 > **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
@@ -287,7 +290,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ***
 ## 7b. *Homo sapiens* — Levant — 130,000 to 90,000 years
 <!-- catalogue-id: sapiens-levant -->
-**Phylogeny:** Early *H. sapiens* outside Africa, known from Skhul and Qafzeh (Israel). The Skhul burials are dated to ~100–135 ka.[^SL1] This early dispersal does not appear to have contributed to the present-day global population.
+**Phylogeny:** Early *H. sapiens* outside Africa, known from Skhul and Qafzeh (Israel). The Skhul burials are dated to ~100–135 ka.[^SL1] The fossils come from Israel, but the species is described as occupying the Levant as a region between 130 and 71 ka.[^SL4] The Levant is the land east of the Mediterranean: today Israel, the Palestinian territories, Lebanon, Syria and Jordan. Further south, seven footprints at Alathar (Nefud Desert, Saudi Arabia), bracketed between 121 ± 11 and 112 ± 10 ka, are attributed to *H. sapiens* by their authors from their size and context; no bone was found with them.[^SL5] This early dispersal does not appear to have contributed to the present-day global population.
 
 **Biometrics:** male height ~185 cm and female height ~170 cm. The published mean for Skhul and Qafzeh, ~177 cm, averages male and female values calculated separately,[^SL2] and the two catalogue values are consistent with it; that study was read as an abstract, which does not print the values by sex. Brain volume 1,363 to 1,524 cm³ for Skhul V, Qafzeh 6 and Qafzeh 9.[^SL3]
 
@@ -318,6 +321,8 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Morphology:** the globular braincase of living people is reached gradually, between about 100 and 35 ka.[^SL3]
 
 **Pigmentation ✅ Direct DNA:** dark skin in almost all of the 12 Palaeolithic individuals studied (one, Kostenki 14, is intermediate). The study covers 348 genomes, all periods included. Light eyes become more common at ~14–4 ka.[^17] An earlier study with another method finds few light-skin alleles in Early Upper Palaeolithic individuals, but its authors state that this does not allow confident statements about the skin colour of ancient populations.[^UP4]
+
+*Artists of Chauvet and Lascaux:* no DNA of the artists is cited here. Their probably dark skin is inferred from the Palaeolithic individuals above (about 45–13 ka), none of whom is identified in that study as coming from either cave. Kostenki 14 (Russia, 38.7–36.2 ka), the one individual with intermediate skin, is close in time to the first phase of Chauvet.[^17]
 
 **Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained. Colours are predicted from variants known in present-day populations, which limits certainty for such old genomes.[^UP4]
 
@@ -430,7 +435,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-levant | 2, SL1, SL2, SL3, MV6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| sapiens-levant | 2, SL1, SL2, SL3, SL4, SL5, MV6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9, MV10, MV11 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
@@ -534,6 +539,8 @@ that verification over the whole repository.
 [^SL1]: Grün R. et al., "U-series and ESR analyses of bones and teeth relating to the human burials from Skhul", *Journal of Human Evolution* 49 (2005). DOI [10.1016/j.jhevol.2005.04.006](https://doi.org/10.1016/j.jhevol.2005.04.006)
 [^SL2]: Carretero J.-M. et al., "Stature estimation from complete long bones in the Middle Pleistocene humans from the Sima de los Huesos, Sierra de Atapuerca (Spain)", *Journal of Human Evolution* (2012). DOI [10.1016/j.jhevol.2011.11.004](https://doi.org/10.1016/j.jhevol.2011.11.004)
 [^SL3]: Neubauer S., Hublin J.-J. & Gunz P., "The evolution of modern human brain shape", *Science Advances* 4(1) (2018). DOI [10.1126/sciadv.aao5961](https://doi.org/10.1126/sciadv.aao5961)
+[^SL4]: Blinkhorn J. et al., "Nubian Levallois technology associated with southernmost Neanderthals", *Scientific Reports* 11 (2021). DOI [10.1038/s41598-021-82257-6](https://doi.org/10.1038/s41598-021-82257-6)
+[^SL5]: Stewart M. et al., "Human footprints provide snapshot of last interglacial ecology in the Arabian interior", *Science Advances* 6(38) (2020). DOI [10.1126/sciadv.aba8940](https://doi.org/10.1126/sciadv.aba8940)
 [^UP2]: Fu Q. et al., "Genome sequence of a 45,000-year-old modern human from western Siberia", *Nature* 514:445–449 (2014). DOI [10.1038/nature13810](https://doi.org/10.1038/nature13810)
 [^UP3]: Cox S.L. et al., "Genetic contributions to variation in human stature in prehistoric Europe", *Proceedings of the National Academy of Sciences* 116:21484–21492 (2019). DOI [10.1073/pnas.1910606116](https://doi.org/10.1073/pnas.1910606116)
 [^UP4]: Ju D. & Mathieson I., "The evolution of skin pigmentation-associated variation in West Eurasia", *Proceedings of the National Academy of Sciences* 118(1): e2009227118 (2021). DOI [10.1073/pnas.2009227118](https://doi.org/10.1073/pnas.2009227118)
