@@ -45,6 +45,12 @@
 > Upper Palaeolithic section. Many sources were read as abstracts or through an
 > extraction tool (marked in the references) — 28 December 2026.
 >
+> **Map figures:** the skin colour of a figure follows the date for *H. erectus* (dark from
+> ~1.2 Ma) and, for the Bronze and Iron Ages, the most frequent colour in the article
+> cited.[^17] The mixing of Neanderthals and *H. sapiens* is shown on the map with its
+> exact place given as unknown (section “Meeting shown on the map”). Debate levels are
+> unchanged — 28 December 2026.
+>
 > **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
@@ -394,7 +400,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 
 **Biometrics:** Bronze Age means are ~167 cm for men[^UP3][^NL2] and ~156 cm for women.[^NL2] The Iron Age sample in the same study has only seven individuals (~166 and ~158 cm).[^NL2] These figures concern Europe.
 
-**Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world.
+**Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world. A 2025 study with another method predicts dark skin more often: of 43 Bronze Age individuals from Europe and Asia, 22 are dark, 15 intermediate and 6 light; of 11 Iron Age individuals, 6, 3 and 2.[^17] The two results are not reconciled here. The figure on the map uses dark, the most frequent colour in that study; its authors note that their category boundaries are partly arbitrary and that skin is predicted less surely than eyes or hair.
 
 **Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed.
 
@@ -428,6 +434,14 @@ Arrows join two regions with a schematic curve: they are not routes, and the ben
 | sapiens-bronze | Pontic steppe [48, 40] | central Europe [51, 12] | 4.5 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV13][^BR1] | DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question. |
 
 Removed for lack of a source for the departure or direction: *H. erectus* to China at ~0.78 Ma (older remains are known there[^TU1]), Neanderthals to the Near East, and Denisovans to Xiahe and Harbin (find places only).
+
+### Meeting shown on the map
+
+Two figures stand side by side while the needle is in the dates below. The place is a drawing choice, not a finding.
+
+| ids | Drawn at | Date | DebateLevel | EvidenceType | Articles | Reservation |
+|---|---|---|---|---|---|---|
+| neanderthal, sapiens-dispersal | Zagros [35, 47] | 49–45 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^OA10][^10][^MT1] | DNA dates the mixing shared by all non-Africans to about 49,000 to 45,000 years ago.[^OA10] The exact place is unknown. A habitat model proposes the Zagros, but for an earlier mixing, about 120,000 to 80,000 years ago.[^MT1] The level applies to the mixing and its date, not to the place. |
 
 Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA does not tell a Central American origin from a South American one, so its departure is unknown.[^MV27] The later dispersals from Mesoamerica into South America are described in section 7c2; their dates are too broad for an arrow.
 
@@ -478,7 +492,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | georgicus | T4, T4b, T3b, MV1 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6, MV4 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14, OA10, MT1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
@@ -490,7 +504,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sapiens-americas | AM1, AM2, AM3, AM4, AM5, AM6, AM7, AM8, AM9, AM10, AM11, AM12, MV10, MV11, MV15, MV16, MV17, MV18, MV19, MV20, MV21, MV22, MV23, MV24, MV25, MV26, MV27 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6, NL1, NL2, NL3, NL4, NL5, NL6, NL7, NL8, NL9, NL10, NL11, UP3, MV12, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-bronze | 6, BR1, UP3, NL2, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-bronze | 6, 17, BR1, UP3, NL2, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
 ## Main active scientific conflicts (2026)
@@ -619,6 +633,7 @@ that verification over the whole repository.
 [^OA10]: Sümer A.P. et al., "Earliest modern human genomes constrain timing of Neanderthal admixture", *Nature* 638:711–717 (2025). DOI [10.1038/s41586-024-08420-x](https://doi.org/10.1038/s41586-024-08420-x)
 [^OA11]: Clarkson C. et al., "Human occupation of northern Australia by 65,000 years ago", *Nature* 547:306–310 (2017). DOI [10.1038/nature22968](https://doi.org/10.1038/nature22968) (cited from the chronology file)
 [^OA12]: O’Connell J.F. et al., "When did *Homo sapiens* first reach Southeast Asia and Sahul?", *Proceedings of the National Academy of Sciences* 115:8482–8490 (2018). DOI [10.1073/pnas.1808385115](https://doi.org/10.1073/pnas.1808385115)
+[^MT1]: Guran S.H. et al., "Reconstructing contact and a potential interbreeding geographical zone between Neanderthals and anatomically modern humans", *Scientific Reports* 14:20475 (2024). DOI [10.1038/s41598-024-70206-y](https://doi.org/10.1038/s41598-024-70206-y) (consulted with an extraction tool)
 [^MV1]: Ferring R., Oms O., Agustí J. et al., "Earliest human occupations at Dmanisi (Georgian Caucasus) dated to 1.85–1.78 Ma", *Proceedings of the National Academy of Sciences* 108:10432–10436 (2011). DOI [10.1073/pnas.1106638108](https://doi.org/10.1073/pnas.1106638108)
 [^MV2]: Husson L. et al., "Javanese *Homo erectus* on the move in SE Asia circa 1.8 Ma", *Scientific Reports* 12:19012 (2022). DOI [10.1038/s41598-022-23206-9](https://doi.org/10.1038/s41598-022-23206-9)
 [^MV3]: Matsu’ura S. et al., "Age control of the first appearance datum for Javanese *Homo erectus* in the Sangiran area", *Science* 367:210–214 (2020). DOI [10.1126/science.aau8556](https://doi.org/10.1126/science.aau8556)
