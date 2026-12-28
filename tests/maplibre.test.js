@@ -312,6 +312,32 @@ async function runMapLibreTests() {
     assert(result.switchedOk, 'Figure labels follow the simple or detailed timeline name');
   });
 
+  await test('Map figures use the colour of their card and show its certainty on hover', async () => {
+    const r = await page.evaluate(() => {
+      const LEVELS = { STRONG_CONSENSUS: 'strong', MODERATE_CONSENSUS: 'moderate', ACTIVE_DEBATE: 'active-debate', SPECULATIVE_HYPOTHESIS: 'speculative' };
+      const tip = document.getElementById('band-tooltip');
+      const bad = [];
+      SPECIES_DATA.forEach(sp => {
+        const skin = sp.pigmentation.skin;
+        const range = skin.variant === 'spectrum' ? skin.spectrumColors : null;
+        const el = makeMapLibreFigureElement(sp);
+        document.body.appendChild(el);
+        const body = el.querySelector('.maplibre-walking-figure-body');
+        const wanted = range ? range[Math.floor(range.length / 2)] : skin.color;
+        if (mapWalkingSkinColor(sp) !== wanted || !body.innerHTML.includes(wanted)) bad.push(sp.id + ' colour');
+        body.dispatchEvent(new MouseEvent('mouseenter'));
+        const circle = tip.querySelector('.figure-tip .pig-swatch');
+        const level = tip.querySelector('.certainty-swatch--' + LEVELS[sp['hominin:pigmentationDebateLevel']]);
+        if (tip.style.display !== 'block' || !circle || !level) bad.push(sp.id + ' card');
+        body.dispatchEvent(new MouseEvent('mouseleave'));
+        if (tip.style.display !== 'none') bad.push(sp.id + ' stays open');
+        el.remove();
+      });
+      return { bad, n: SPECIES_DATA.length };
+    });
+    assert(r.n > 0 && r.bad.length === 0, `Every figure matches its card (issues: ${r.bad.join('; ') || 'none'})`);
+  });
+
   await test('Map hover popup stays in the map and does not scroll the layout', async () => {
     const result = await page.evaluate(async () => {
       if (typeof setTime === 'function') setTime(-743000);

@@ -2872,7 +2872,12 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   transform-origin: center bottom;
   width: 100%;
   height: 100%;
+  pointer-events: auto;
 }
+.figure-tip .pig-card { margin: 6px 0; }
+.figure-tip p { margin: 4px 0 0; }
+.figure-tip .event-picto { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
+.figure-tip .certainty-swatch { border-radius: 50%; vertical-align: -0.08em; }
 .maplibre-walking-figure.is-beside .maplibre-walking-figure-label { margin-bottom: 26px; }
 .maplibre-walking-figure-label {
   position: absolute;
@@ -7010,6 +7015,7 @@ function installBandTooltipGlobalCloserIfNeeded() {
     if (e.target.closest && e.target.closest('.events-peek-item')) return;
     if (e.target.closest && e.target.closest('.band-segment')) return;
     if (e.target.closest && e.target.closest('.species-lane')) return;
+    if (e.target.closest && e.target.closest('.maplibre-walking-figure-body')) return;
     if (isMobileViewport() && _bandTipPinKey) {
       closeMobileBandTooltip();
       return;
@@ -16524,19 +16530,77 @@ function relocaliseData() {
 const speciesFigures = {};
 
 /**
- * Skin fill for the walking figure only.
- * sapiens-neolithic (−10 to −5 ka, Anatolia → Europe) uses the lightening tone
- * (skinVariantColor, « claire en augmentation »), not the darker base.
- * sapiens-bronze (−5 to −2 ka) uses the pale end of the documented spectrum.
+ * Skin fill for the walking figure: the main colour of the species card.
+ * A card that describes a range of colours gives its middle tone, the same as the middle figure of its portrait;
+ * the whole range is in the card opened by hovering the figure.
  */
 function mapWalkingSkinColor(species) {
   const skin = (species && species.pigmentation && species.pigmentation.skin) || {};
-  const base = skin.color || (species && species.color) || '#8B6347';
-  if (species && species.id === 'sapiens-neolithic' && skin.variantColor) return skin.variantColor;
-  if (species && species.id === 'sapiens-bronze' && skin.spectrumColors && skin.spectrumColors.length) {
-    return skin.spectrumColors[skin.spectrumColors.length - 1];
+  const range = skin.variant === 'spectrum' && skin.spectrumColors;
+  if (range && range.length) return range[Math.floor(range.length / 2)];
+  return skin.color || (species && species.color) || '#8B6347';
+}
+
+/** Round swatch with every skin colour of the card, a range included. */
+function figureSkinCircleHtml(skin) {
+  const range = skin.variant === 'spectrum' && skin.spectrumColors;
+  if (!range || !range.length) return getSkinSwatch(skin, uiT);
+  const step = 100 / range.length;
+  return '<div class="pig-swatch" style="background:conic-gradient(' + range.map(function (c, i) {
+    return c + ' ' + (i * step).toFixed(1) + '% ' + ((i + 1) * step).toFixed(1) + '%';
+  }).join(', ') + ')"></div>';
+}
+
+/** Card of a map figure: its skin colour, what that colour rests on, and whether specialists agree. */
+function figureCertaintyHtml(species) {
+  const E = bandTipEscapeHtml, skin = species.pigmentation.skin;
+  const level = species['hominin:pigmentationDebateLevel'];
+  const colon = uiT('colon', ': ');
+  return '<div class="figure-tip" data-species-id="' + E(species.id) + '">' +
+    '<strong class="tip-title" style="--tip-color:' + E(species.color) + '">' + scientificNameHtml(species.name) + '</strong>' +
+    '<div class="pig-desc">' + E(species.common) + '</div>' +
+    '<div class="pig-card">' + figureSkinCircleHtml(skin) +
+    '<div class="pig-label">' + E(uiT('certaintySkin', 'Skin')) + '</div>' +
+    '<div class="pig-desc">' + E(plainPigment(skin.desc)) + '</div></div>' +
+    '<p>' + certLabelHtml(species.pigmentation.certLabel) + '</p>' +
+    '<p>' + E(uiT('evidenceType', 'Type of evidence') + colon + certaintyEvidShortLabel(species['hominin:pigmentationEvidenceType'], uiT)) + '</p>' +
+    '<p>' + E(uiT('evidenceDebate', 'Level of debate') + colon) + '<span class="' + certaintyDebateLevelSwatchClass(level) + '" aria-hidden="true"></span> ' +
+    E(certaintyDebateLevelLabel(level, uiT)) + '</p></div>';
+}
+
+/** Close the card of this figure, if it is the one shown. */
+function hideFigureTip(id) {
+  const tip = document.getElementById('band-tooltip');
+  const card = tip && tip.querySelector('.figure-tip');
+  if (card && card.dataset.speciesId === id && tip.style.display === 'block') closeMobileBandTooltip();
+}
+
+/** Mouse: the card shows while the pointer is on the figure. Phone: a tap opens it, a tap elsewhere closes it. */
+function wireFigureTip(body, species) {
+  function show() {
+    const tip = document.getElementById('band-tooltip');
+    if (!tip || isCardPinned()) return;
+    tip.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
+    tip.classList.add('band-tooltip--species');
+    tip.innerHTML = figureCertaintyHtml(species);
+    tip.style.display = 'block';
+    positionBandTipNearIcon(body);
   }
-  return base;
+  body.addEventListener('mouseenter', function () { if (!isMobileViewport()) show(); });
+  body.addEventListener('mouseleave', function () { if (!isMobileViewport()) hideFigureTip(species.id); });
+  // The map must not open the card of a site or an arrow under the figure at the same time.
+  body.addEventListener('mousemove', function (e) { if (!e.buttons) e.stopPropagation(); });
+  body.addEventListener('click', function (e) {
+    if (!isMobileViewport()) {
+      // Hovering is enough for the figure: a milestone hidden behind it keeps its click.
+      const under = document.elementsFromPoint(e.clientX, e.clientY).map(function (n) { return n.closest('.maplibre-event-marker'); }).find(Boolean);
+      if (under) { e.stopPropagation(); under.click(); }
+      return;
+    }
+    e.stopPropagation();
+    show();
+    _bandTipPinKey = 'figure:' + species.id;
+  });
 }
 
 /** DOM element for a walking silhouette (size from heightM). */
@@ -16566,6 +16630,7 @@ function makeMapLibreFigureElement(species) {
     ' xmlns="http://www.w3.org/2000/svg" style="display:block">' +
     humanFigureSVG(skinColor, eyeColor, hairColor, 60, speciesFurVariant(species), true) + '</svg>';
   el.appendChild(body);
+  wireFigureTip(body, species);
   applyFigureMapCaption(el, species);
   return el;
 }
@@ -16583,6 +16648,7 @@ function clearAllWalkingFigures() {
     if (e.raf) cancelAnimationFrame(e.raf);
     if (e.walkTimer) clearTimeout(e.walkTimer);
     if (e.marker) e.marker.remove();
+    hideFigureTip(id);
     mapLibreFigureMarkers.delete(id);
     delete speciesFigures[id];
     _seenArrivalIds.delete(id);
@@ -16602,6 +16668,7 @@ function syncFigureVisibility() {
       if (e.raf) cancelAnimationFrame(e.raf);
       if (e.walkTimer) clearTimeout(e.walkTimer);
       if (e.marker) e.marker.remove();
+      hideFigureTip(id);
       mapLibreFigureMarkers.delete(id);
       delete speciesFigures[id];
       // Allow the same taxon to arrive again if the needle comes back.
