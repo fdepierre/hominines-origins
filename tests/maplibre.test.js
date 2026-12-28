@@ -88,7 +88,7 @@ async function runMapLibreTests() {
     }
   });
 
-  await test('Returning visitors skip the welcome panel and the timeline starts', async () => {
+  await test('Returning visitors skip the welcome panel, find the menu open, and nothing plays by itself', async () => {
     const { browser: returningBrowser, page: returningPage } = await launch({ width: 1440, height: 900 });
     try {
       await returningPage.addInitScript(() => {
@@ -118,7 +118,7 @@ async function runMapLibreTests() {
         const filter = map ? getComputedStyle(map).filter : '';
         const overlayHidden = !overlay || overlay.classList.contains('hidden') || getComputedStyle(overlay).display === 'none';
         return overlayHidden
-          && typeof isPlaying !== 'undefined' && isPlaying
+          && document.getElementById('burger-panel').classList.contains('open')
           && Number(getComputedStyle(map).opacity) === 1
           && (filter === 'none' || filter === '');
       }, null, { timeout: 8000 });
@@ -134,12 +134,56 @@ async function runMapLibreTests() {
         };
       });
       assert(!afterReady.shown, 'Welcome panel stays hidden after the map is ready');
-      assert(afterReady.playing, 'Timeline playback starts on its own for a returning visitor');
-      assert(afterReady.time < -6000000, `Playback starts at the beginning of the timeline (time ${afterReady.time})`);
+      assert(!afterReady.playing, 'No story starts on its own for a returning visitor');
+      await returningPage.mouse.click(900, 300);
+      assert(await returningPage.evaluate(() => !document.getElementById('burger-panel').classList.contains('open') && !isPlaying),
+        'A click on the map closes the menu and starts nothing');
       assert(!/blur\(/i.test(String(afterReady.mapFilter)), 'Map blur is removed after the readable style is ready');
       assert(Number(afterReady.mapOpacity) === 1, 'Map is visible after the readable style is ready');
     } finally {
       await returningBrowser.close();
+    }
+  });
+
+  await test('A click stops the story, moving the needle or the map does not, and the card plays the whole story', async () => {
+    const { browser: storyBrowser, page: p } = await launch({ width: 1440, height: 900 });
+    try {
+      await loadMapLibreApp(p);
+      const state = () => p.evaluate(() => ({ playing: isPlaying, told: _narration.id, time: currentTime }));
+      const play = async (time) => {
+        await p.evaluate((t) => { stopPlay(); setNarration(false); setTimelineViewMode('simple'); moveNeedleTo(t); }, time);
+        await p.click('[data-tell-story]');
+      };
+      const drag = async (x, y, dx) => {
+        await p.mouse.move(x, y);
+        await p.mouse.down();
+        await p.mouse.move(x + dx / 2, y, { steps: 4 });
+        await p.mouse.move(x + dx, y, { steps: 4 });
+        await p.mouse.up();
+      };
+
+      await play(-1500000);
+      let s = await state();
+      assert(s.playing && s.time > -1600000, `The card plays the whole story from the needle (${JSON.stringify(s)})`);
+      await drag(300, 480, 60);
+      assert((await state()).playing, 'Moving the map does not stop the story');
+      const knob = await p.locator('#timeline-scrubber').boundingBox();
+      const x = await p.evaluate(() => {
+        const r = document.getElementById('timeline-species-track').getBoundingClientRect();
+        return r.left + timeToLinear(-200000) * r.width;
+      });
+      await drag(knob.x + knob.width / 2, knob.y + 6, x - knob.x - knob.width / 2);
+      await p.waitForFunction(() => !!_narration.id, null, { timeout: 4000 });
+      s = await state();
+      assert(s.playing && s.time > -230000 && s.time < -150000, `Moving the needle keeps the story going from there (${JSON.stringify(s)})`);
+      await p.mouse.click(300, 480);
+      assert(!(await state()).playing, 'A click on the map stops the story');
+
+      await play(-1500000);
+      await p.locator('.tl-tick').nth(3).click();
+      assert(!(await state()).playing, 'A click on the timeline stops the story');
+    } finally {
+      await storyBrowser.close();
     }
   });
 
