@@ -1923,6 +1923,15 @@ html[data-timeline-view="detailed"]:not(.demo-active) .story-step { display: fle
 #story-end #story-end-detailed { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
 html[data-timeline-view="detailed"] #story-end-detailed { display: none; }
 #story-end #story-end-close { position: absolute; right: 4px; top: 4px; width: 40px; min-height: 40px; border: 0; }
+#burger-btn.is-shown-pressed { animation: burger-shown-pressed 1.5s ease-in-out both; }
+@keyframes burger-shown-pressed {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-primary); }
+  35%, 65% { box-shadow: 0 0 0 8px var(--color-primary); }
+  80% { box-shadow: 0 0 0 3px var(--color-primary); background: var(--color-primary); color: var(--color-text-inverse); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #burger-btn.is-shown-pressed { animation: none; box-shadow: 0 0 0 4px var(--color-primary); }
+}
 .burger-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
 #burger-panel .burger-tile {
   display: flex;
@@ -8659,7 +8668,7 @@ function startPlay() {
       _introHoldUntil = 0;
       setTime(TIMELINE_MAX);
       stopPlay();
-      showStoryEnd();
+      endStory();
       return;
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
@@ -9253,11 +9262,28 @@ function stepSpecies(step) {
   narrateSpecies(target, true);
 }
 
-/** End of the story: replay it or go deeper. */
+let _storyEndTimer = null;
+
+/**
+ * End of the story: the menu button is pressed on screen and the menu opens on the Tutorial
+ * section, so that people learn where to find the stories again. Closing it without a choice
+ * shows the end panel: replay or go deeper.
+ */
+function endStory() {
+  const burger = document.getElementById('burger-btn');
+  burger.classList.add('is-shown-pressed');
+  clearTimeout(_storyEndTimer);
+  _storyEndTimer = setTimeout(function () {
+    burger.classList.remove('is-shown-pressed');
+    window.openBurgerMenu(showStoryEnd);
+  }, 1500);
+}
 function showStoryEnd() {
   document.getElementById('story-end').hidden = false;
 }
 function hideStoryEnd() {
+  clearTimeout(_storyEndTimer);
+  document.getElementById('burger-btn').classList.remove('is-shown-pressed');
   document.getElementById('story-end').hidden = true;
 }
 
@@ -16820,7 +16846,11 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   if (!btn || !panel) return;
 
   var resumeOnClose = false;
-  function openBurger() {
+  var afterDismiss = null;
+  /** `after`: what to do if the menu is closed without choosing anything. */
+  function openBurger(after) {
+    if (typeof after === 'function') afterDismiss = after;
+    else if (!panel.classList.contains('open')) afterDismiss = null;
     resumeOnClose = isPlaying;
     if (isPlaying) stopPlay();
     panel.classList.add('open');
@@ -16836,11 +16866,17 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   function dismissBurger() {
     closeBurger();
     if (resumeOnClose) startPlay();
+    else if (afterDismiss) afterDismiss();
     resumeOnClose = false;
+    afterDismiss = null;
   }
-  window.closeBurgerMenu = function () { resumeOnClose = false; closeBurger(); };
+  window.closeBurgerMenu = function () { resumeOnClose = false; afterDismiss = null; closeBurger(); };
   window.openBurgerMenu = openBurger;
-  btn.addEventListener('click', openBurger);
+  btn.addEventListener('click', function () {
+    const ending = btn.classList.contains('is-shown-pressed');
+    hideStoryEnd();
+    openBurger(ending ? showStoryEnd : null);
+  });
   if (closeBtn) closeBtn.addEventListener('click', dismissBurger);
   overlay.addEventListener('click', dismissBurger);
   document.addEventListener('keydown', function(e) {
