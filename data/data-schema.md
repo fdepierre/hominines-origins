@@ -158,6 +158,7 @@ These texts live only in the JSON files, not in the Markdown documents.
 - One idea per sentence, short enough to be heard once.
 - An open question is said to be one that researchers are still discussing or studying, not that "it is debated".
 - A study is named by its year and by what it changes or adds ("a 2026 study changes this idea"). The year is that of the article cited by DOI.
+- People migrate or move to new lands; they do not "spread" (in French: émigrer, se déployer, not se répandre).
 - An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
 - A movement says who, from where to where, when, and what is not settled.
 
