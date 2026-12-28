@@ -40,6 +40,11 @@
 > presents Anatolia as the single cradle of agriculture. Debate levels are
 > unchanged — 28 December 2026.
 >
+> **Section added:** 7c2 covers the first peoples of the Americas (23.5–2 ka), with
+> eight sourced movements. The arrow from Siberia to the Americas moves there from the
+> Upper Palaeolithic section. Many sources were read as abstracts or through an
+> extraction tool (marked in the references) — 28 December 2026.
+>
 > **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
@@ -332,6 +337,29 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Debate:** light eyes precede light skin by several millennia. The mechanism is unexplained. Colours are predicted from variants known in present-day populations, which limits certainty for such old genomes.[^UP4]
 
 ***
+## 7c2. *Homo sapiens* — First peoples of the Americas — 23,500 to 2,000 years
+<!-- catalogue-id: sapiens-americas -->
+**Phylogeny:** *H. sapiens* only. Ancient genomes link the first Americans to a population that left Siberia and stayed in Beringia before moving south.[^MV10][^MV21] The Anzick child (Montana, 12.9–12.7 ka[^AM12]) and early individuals from Brazil and Chile share related ancestry.[^MV21][^MV22]
+
+**Chronology:** the two limits are catalogue conventions. 23.5 ka is the oldest footprint level proposed at White Sands,[^MV11] not an agreed date of arrival; 2 ka is the end of the catalogue, not an event. Indigenous peoples of the Americas descend from these populations today.
+
+**Entry:** DNA indicates an entry no earlier than 23 ka.[^MV10] The White Sands dates[^MV11] were first contested[^AM5] and fit poorly with a late entry. The oldest camp known in Alaska, Swan Point, is dated to 14.2–13.9 ka.[^MV15] Unequivocal, widespread occupation south of the ice begins after ~13.5 ka;[^MV18] Clovis is dated to 13,050–12,750 cal BP.[^AM4]
+
+**Route:** the interior corridor opened fully at about 13.8 ka,[^MV19] after the ~16 ka proposed for Cooper's Ferry.[^MV16] A coastal route may have been practicable by 17–16 ka,[^MV17] but no secure site older than ~12.6–13.3 ka is known on the northwest coast.[^MV18][^AM11] Potter et al. (2018) consider both routes viable.[^MV18]
+
+**South America:** a radiocarbon study places the first presence at about 15.5 ka (16.6–15.1 ka), with the earliest signal in the Andes and the Pampas.[^MV20] Human presence at Huaca Prieta (Peru) starts at ~15 ka.[^AM8] Genomes describe a very rapid movement at ~14 ka, then ancestry related to Mesoamerica after ~8.7 ka (wide interval, 13.9–0.4 ka).[^MV21] A 2026 study of 128 genomes finds at least three dispersals into South America.[^AM3]
+
+**Contested older sites:** Chiquihuite (Mexico, 26.5–19 ka)[^AM9] and Santa Elina (Brazil, worked giant sloth bones around the Last Glacial Maximum).[^AM10] Prates et al. (2020) do not retain Santa Elina or Pilauco as evidence of human presence.[^MV20] Monte Verde II is dated to ~14.5 ka by its excavators[^AM7] and to the mid-Holocene by Surovell et al. (2026).[^AM6]
+
+**Later arrivals:** Paleo-Inuit from Siberia settled the American Arctic at about 5 ka, separately from the first Americans.[^MV25][^MV26] People lived in the Caribbean from about 6 ka; a farming and pottery-making population related to northeastern South America arrived from 2.5–2.3 ka.[^MV27]
+
+**Biometrics:** no mean was found. The girl of Hoyo Negro, aged 15–16, was 149 ± 4 cm tall;[^AM2] one adolescent does not represent a population.
+
+**Pigmentation 🔬 Genetic prediction:** intermediate or brown eyes, black hair, intermediate or darker skin, predicted for 29 of 42 ancient and present-day samples.[^AM1] The abstract does not separate the ancient individuals, and the methods are calibrated on present-day populations.
+
+**Debate:** date of arrival, route, and age of several sites. Status: ACTIVE_DEBATE / INDIRECT_DATA.
+
+***
 ## 7d. *Homo sapiens* — Mesolithic — 14,000 to 7,000 years
 <!-- catalogue-id: sapiens-mesolithic -->
 **Phylogeny:** Post-glacial hunter-gatherers of Europe. Scandinavian groups mix western and eastern hunter-gatherer ancestry.[^ME1]
@@ -375,7 +403,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 
 The map uses three signs, with the same rule for every species. A **point** is a place where remains or traces were found. The **halo** around a point suggests probable presence nearby; it is a drawing convention, not a measured range. An **arrow** is drawn only when a peer-reviewed article with a DOI supports its departure, its arrival and its date. The line is solid for `STRONG_CONSENSUS` and `MODERATE_CONSENSUS`, dashed for `ACTIVE_DEBATE` and `SPECULATIVE_HYPOTHESIS`. A species without a row below has no documented movement in this catalogue.
 
-Arrows join two regions with a schematic curve: they are not routes, and the bend of a curve is a drawing choice. Coordinates are `[latitude, longitude]`; a regional departure point is a drawing choice. DebateLevel and EvidenceType apply to the movement alone, not to the species. `scripts/check_md_json.py` compares this table with `hominin:migrations` in `species.json`. Husson et al. (2022), Matsu’ura et al. (2020), Ferring et al. (2011), Gandini et al. (2025), Hofmanová et al. (2016) and Timmermann et al. (2022) were not read in full for this table.
+Arrows join two regions with a schematic curve: they are not routes, and the bend of a curve is a drawing choice. Coordinates are `[latitude, longitude]`; a regional departure point is a drawing choice. DebateLevel and EvidenceType apply to the movement alone, not to the species. `scripts/check_md_json.py` compares this table with `hominin:migrations` in `species.json`. Husson et al. (2022), Matsu’ura et al. (2020), Ferring et al. (2011), Gandini et al. (2025), Hofmanová et al. (2016), Timmermann et al. (2022), Clark et al. (2022), Flegontov et al. (2019) and Raghavan et al. (2014) were not read in full for this table. The other articles on the Americas were consulted with an extraction tool, not read line by line.
 
 | id | Departure | Arrival | Date | DebateLevel | EvidenceType | Articles | Reservation |
 |---|---|---|---|---|---|---|---|
@@ -388,11 +416,20 @@ Arrows join two regions with a schematic curve: they are not routes, and the ben
 | sapiens-dispersal | Southeast Asia [5, 102] | Madjedbebe, Australia [-12.55, 132.97] | 65–47 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV8][^OA11][^OA12] | The date is debated: about 65,000 years ago at Madjedbebe, about 60,000 from DNA, and less than 50,000 for critics. DNA suggests at least two routes; only one is drawn. |
 | sapiens-upper-paleo | Southwest Asia [32, 53] | Ust’-Ishim, Siberia [57.3, 69] | 45 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9][^UP2] | The man of Ust’-Ishim lived about 45,000 years ago, so the movement took place at that time or before. |
 | sapiens-upper-paleo | Southwest Asia [32, 53] | Europe [47, 14] | 45–38 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9] | At least two successive waves are proposed from DNA and stone tools. The place of departure is not located precisely. |
-| sapiens-upper-paleo | Siberia [60, 105] | North America [55, -120] | 23–13 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV10][^MV11] | DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry. |
+| sapiens-americas | Siberia [60, 105] | Swan Point, Alaska [64.3, -146] | 23–14.2 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV10][^MV11][^MV15] | DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia, the land then exposed between Siberia and Alaska. The oldest known camp in Alaska, Swan Point, is about 14,200 years old. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry. |
+| sapiens-americas | Gulf of Alaska [59, -152] | Cooper’s Ferry, Idaho [45.9, -116.4] | 16–13.5 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV16][^MV17][^MV18] | A proposed route along the coast. Tools at Cooper’s Ferry (Idaho) are dated to about 16,000 years ago, when ice still closed the interior of Canada. But no secure site older than about 13,300 years has been found on the northwest coast, part of which is now under the sea. |
+| sapiens-americas | interior Alaska [64.3, -146] | Montana [46, -110.7] | 13.8–13 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV19][^MV18] | A passage opened through the interior of Canada as the ice melted. A 2022 study dates its full opening to about 13,800 years ago, too late for the first arrivals. A 2018 study considers that both routes, interior and coast, remain possible. |
+| sapiens-americas | western North America [42, -116] | Huaca Prieta, Peru [-7.92, -79.31] | 15.5–14 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV20][^MV21] | Radiocarbon dates place the arrival in South America about 15,500 years ago; DNA points to a very rapid movement about 14,000 years ago. The age of Monte Verde (Chile), one of the sites used, has been contested since 2026. |
+| sapiens-americas | Peruvian coast [-7.92, -79.31] | Lagoa Santa, Brazil [-19.6, -43.9] | 14–10.4 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV21][^MV22] | Two DNA studies link the early inhabitants of Lagoa Santa (Brazil), about 10,400 to 9,600 years ago, to the Anzick child, buried in North America. The route across the continent is not known. |
+| sapiens-americas | Peruvian coast [-7.92, -79.31] | Cueva del Medio, southern Patagonia [-51.57, -72.6] | 13.2–12.8 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV23][^MV24][^MV20] | The first secure traces in southern Patagonia are about 13,200 to 12,800 years old, later than in the Andes and the plains of Argentina. The route is schematic. |
+| sapiens-americas | Bering Strait [66, -172] | Canadian Arctic [72, -85] | 5 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV25][^MV26] | Much later, another group from Siberia, the Paleo-Inuit, settled the far north about 5,000 years ago. DNA shows an arrival separate from that of the first Americans. |
+| sapiens-americas | northeastern South America [8.5, -62] | Puerto Rico [18.2, -66.5] | 2.5–2.3 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV27] | DNA links these potters and farmers to northeastern South America. People had already lived on the islands since about 6,000 years ago; whether they came from Central or South America is not known, so no arrow shows them. |
 | sapiens-neolithic | Aegean and Anatolia [39, 30] | central Europe [48, 16] | 9–7 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV12][^MV13] | The DNA of the first farmers of Europe links them to the Aegean and Anatolia. The route is schematic. |
 | sapiens-bronze | Pontic steppe [48, 40] | central Europe [51, 12] | 4.5 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV13][^BR1] | DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question. |
 
 Removed for lack of a source for the departure or direction: *H. erectus* to China at ~0.78 Ma (older remains are known there[^TU1]), Neanderthals to the Near East, and Denisovans to Xiahe and Harbin (find places only).
+
+Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA does not tell a Central American origin from a South American one, so its departure is unknown.[^MV27] The later dispersals from Mesoamerica into South America are described in section 7c2; their dates are too broad for an arrow.
 
 ***
 ## Consolidated summary table
@@ -417,6 +454,7 @@ Removed for lack of a source for the departure or direction: *H. erectus* to Chi
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
 | sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
 | sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** in almost all of 12 individuals | Dark; light-eye peak ~14–4 ka | Dark | ✅ Direct DNA (12 Palaeolithic genomes) |
+| sapiens-americas | *H. sapiens* — first peoples of the Americas | 23.5–2 ka | Not documented / ~149 (one skeleton, Hoyo Negro) | Not documented | Not documented | Intermediate to darker (predicted) | Brown or intermediate (predicted) | Black (predicted) | 🔬 Genetic prediction |
 | sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
 | sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~167 / ~156 (Bronze Age) | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
@@ -448,7 +486,8 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-levant | 2, SL1, SL2, SL3, SL4, SL5, MV6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9, MV10, MV11 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-americas | AM1, AM2, AM3, AM4, AM5, AM6, AM7, AM8, AM9, AM10, AM11, AM12, MV10, MV11, MV15, MV16, MV17, MV18, MV19, MV20, MV21, MV22, MV23, MV24, MV25, MV26, MV27 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6, NL1, NL2, NL3, NL4, NL5, NL6, NL7, NL8, NL9, NL10, NL11, UP3, MV12, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-bronze | 6, BR1, UP3, NL2, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
@@ -594,3 +633,28 @@ that verification over the whole repository.
 [^MV12]: Hofmanová Z. et al., "Early farmers from across Europe directly descended from Neolithic Aegeans", *Proceedings of the National Academy of Sciences* 113:6886–6891 (2016). DOI [10.1073/pnas.1523951113](https://doi.org/10.1073/pnas.1523951113)
 [^MV13]: Haak W. et al., "Massive migration from the steppe was a source for Indo-European languages in Europe", *Nature* 522:207–211 (2015). DOI [10.1038/nature14317](https://doi.org/10.1038/nature14317)
 [^MV14]: Mafessoni F. et al., "A high-coverage Neandertal genome from Chagyrskaya Cave", *Proceedings of the National Academy of Sciences* 117:15132–15136 (2020). DOI [10.1073/pnas.2004944117](https://doi.org/10.1073/pnas.2004944117)
+[^AM1]: Carratto T.M.T. et al., "Insights on hair, skin and eye color of ancient and contemporary Native Americans", *Forensic Science International: Genetics* 48:102335 (2020). DOI [10.1016/j.fsigen.2020.102335](https://doi.org/10.1016/j.fsigen.2020.102335) (abstract read)
+[^AM2]: Chatters J.C. et al., "Late Pleistocene human skeleton and mtDNA link Paleoamericans and modern Native Americans", *Science* 344:750–754 (2014). DOI [10.1126/science.1252619](https://doi.org/10.1126/science.1252619)
+[^AM3]: Castro e Silva M.A. et al., "The evolutionary history and unique genetic diversity of Indigenous Americans", *Nature* 653:134–145 (2026). DOI [10.1038/s41586-026-10406-w](https://doi.org/10.1038/s41586-026-10406-w) (excerpts of the abstract read)
+[^AM4]: Waters M.R. et al., "The age of Clovis: 13,050 to 12,750 cal yr B.P.", *Science Advances* 6:eaaz0455 (2020). DOI [10.1126/sciadv.aaz0455](https://doi.org/10.1126/sciadv.aaz0455) (abstract read)
+[^AM5]: Oviatt C.G. et al., "A critical assessment of claims that human footprints in the Lake Otero basin, New Mexico date to the Last Glacial Maximum", *Quaternary Research* 111:138–147 (2022). DOI [10.1017/qua.2022.38](https://doi.org/10.1017/qua.2022.38) (record only)
+[^AM6]: Surovell T.A. et al., "A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America", *Science* 391:1283 (2026). DOI [10.1126/science.adw9217](https://doi.org/10.1126/science.adw9217) (cited from the chronology file)
+[^AM7]: Dillehay T.D. et al., "Archaeological and Geological Evidence at Monte Verde II, Chile, Supports a Human Occupation at ∼14,500 Years Ago", *PaleoAmerica* 12:132–143 (2026). DOI [10.1080/20555563.2026.2699017](https://doi.org/10.1080/20555563.2026.2699017)
+[^AM8]: Dillehay T.D. et al., "Simple technologies and diverse food strategies of the Late Pleistocene and Early Holocene at Huaca Prieta, Coastal Peru", *Science Advances* 3:e1602778 (2017). DOI [10.1126/sciadv.1602778](https://doi.org/10.1126/sciadv.1602778) (abstract read)
+[^AM9]: Ardelean C.F. et al., "Evidence of human occupation in Mexico around the Last Glacial Maximum", *Nature* 584:87–92 (2020). DOI [10.1038/s41586-020-2509-0](https://doi.org/10.1038/s41586-020-2509-0) (abstract read)
+[^AM10]: Pansani T.R. et al., "Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum", *Proceedings of the Royal Society B* 290 (2023). DOI [10.1098/rspb.2023.0316](https://doi.org/10.1098/rspb.2023.0316) (abstract read)
+[^AM11]: McLaren D. et al., "Terminal Pleistocene epoch human footprints from the Pacific coast of Canada", *PLOS ONE* 13:e0193522 (2018). DOI [10.1371/journal.pone.0193522](https://doi.org/10.1371/journal.pone.0193522)
+[^AM12]: Becerra-Valdivia L. et al., "Reassessing the chronology of the archaeological site of Anzick", *Proceedings of the National Academy of Sciences* 115:7000–7003 (2018). DOI [10.1073/pnas.1803624115](https://doi.org/10.1073/pnas.1803624115)
+[^MV15]: Rowe A.G. et al., "A female woolly mammoth's lifetime movements end in an ancient Alaskan hunter-gatherer camp", *Science Advances* 10 (2024). DOI [10.1126/sciadv.adk0818](https://doi.org/10.1126/sciadv.adk0818)
+[^MV16]: Davis L.G. et al., "Dating of a large tool assemblage at the Cooper’s Ferry site (Idaho, USA) to ~15,785 cal yr B.P. extends the age of stemmed points in the Americas", *Science Advances* 8:eade1248 (2022). DOI [10.1126/sciadv.ade1248](https://doi.org/10.1126/sciadv.ade1248)
+[^MV17]: Braje T.J. et al., "Fladmark + 40: What Have We Learned about a Potential Pacific Coast Peopling of the Americas?", *American Antiquity* 85:1–21 (2020). DOI [10.1017/aaq.2019.80](https://doi.org/10.1017/aaq.2019.80)
+[^MV18]: Potter B.A. et al., "Current evidence allows multiple models for the peopling of the Americas", *Science Advances* 4:eaat5473 (2018). DOI [10.1126/sciadv.aat5473](https://doi.org/10.1126/sciadv.aat5473)
+[^MV19]: Clark J. et al., "The age of the opening of the Ice-Free Corridor and implications for the peopling of the Americas", *Proceedings of the National Academy of Sciences* 119:e2118558119 (2022). DOI [10.1073/pnas.2118558119](https://doi.org/10.1073/pnas.2118558119) (abstract and a university summary read)
+[^MV20]: Prates L. et al., "Rapid radiation of humans in South America after the last glacial maximum: A radiocarbon-based study", *PLOS ONE* 15:e0236023 (2020). DOI [10.1371/journal.pone.0236023](https://doi.org/10.1371/journal.pone.0236023)
+[^MV21]: Moreno-Mayar J.V. et al., "Early human dispersals within the Americas", *Science* 362:eaav2621 (2018). DOI [10.1126/science.aav2621](https://doi.org/10.1126/science.aav2621)
+[^MV22]: Posth C. et al., "Reconstructing the Deep Population History of Central and South America", *Cell* 175 (2018). DOI [10.1016/j.cell.2018.10.027](https://doi.org/10.1016/j.cell.2018.10.027)
+[^MV23]: Metcalf J.L. et al., "Synergistic roles of climate warming and human occupation in Patagonian megafaunal extinctions during the Last Deglaciation", *Science Advances* (2016). DOI [10.1126/sciadv.1501682](https://doi.org/10.1126/sciadv.1501682)
+[^MV24]: McCulloch R.D. et al., "The nature and timing of landscape change at Cerro Benítez, Última Esperanza, southern Patagonia (52°S)", *Quaternary International* 601:116–129 (2021). DOI [10.1016/j.quaint.2021.07.018](https://doi.org/10.1016/j.quaint.2021.07.018)
+[^MV25]: Flegontov P. et al., "Palaeo-Eskimo genetic ancestry and the peopling of Chukotka and North America", *Nature* 570:236–240 (2019). DOI [10.1038/s41586-019-1251-y](https://doi.org/10.1038/s41586-019-1251-y) (abstract read)
+[^MV26]: Raghavan M. et al., "The genetic prehistory of the New World Arctic", *Science* 345 (2014). DOI [10.1126/science.1255832](https://doi.org/10.1126/science.1255832) (abstract read)
+[^MV27]: Fernandes D.M. et al., "A genetic history of the pre-contact Caribbean", *Nature* 590:103–110 (2021). DOI [10.1038/s41586-020-03053-2](https://doi.org/10.1038/s41586-020-03053-2)

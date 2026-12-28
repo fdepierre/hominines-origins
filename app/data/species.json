@@ -3584,19 +3584,6 @@
             "fr": "Peuplement ~50 ka",
             "en": "Peopling ~50 ka"
           }
-        },
-        {
-          "name": {
-            "fr": "Amériques",
-            "en": "Americas"
-          },
-          "lat": 55,
-          "lng": -120,
-          "radius": 2000000,
-          "note": {
-            "fr": "Via Béringie ~16–20 ka",
-            "en": "Via Beringia ~16–20 ka"
-          }
         }
       ],
       "hominin:fossilSites": [
@@ -3734,37 +3721,6 @@
             "fr": "Une autre flèche va vers l’Europe, il y a environ 45 000 à 38 000 ans. Une étude de 2022, sur l’ADN et les outils, propose au moins deux vagues. Leur lieu de départ n’est pas connu avec précision.",
             "en": "Another arrow goes to Europe, about 45,000 to 38,000 years ago. A 2022 study of DNA and tools suggests at least two waves. Their starting point is not known precisely."
           }
-        },
-        {
-          "from": [
-            60,
-            105
-          ],
-          "to": [
-            55,
-            -120
-          ],
-          "bend": -0.09,
-          "label": {
-            "fr": "De la Sibérie aux Amériques",
-            "en": "Siberia to the Americas"
-          },
-          "hominin:dateFrom": -23000,
-          "hominin:dateTo": -13000,
-          "hominin:debateLevel": "ACTIVE_DEBATE",
-          "hominin:evidenceType": "INDIRECT_DATA",
-          "hominin:sources": [
-            "Raghavan et al. (2015) 10.1126/science.aab3884",
-            "Springer et al. (2026) 10.1126/sciadv.aeh0707"
-          ],
-          "note": {
-            "fr": "L’ADN indique une entrée il y a 23 000 ans au plus tôt, après un séjour en Béringie. Des empreintes de pas à White Sands (Nouveau-Mexique), datées de 23 500 à 21 700 ans, s’accordent mal avec une entrée tardive.",
-            "en": "DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry."
-          },
-          "hominin:spokenText": {
-            "fr": "Cette flèche va de la Sibérie aux Amériques. D’après une étude d’ADN de 2015, l’entrée date de 23 000 ans au plus. Mais une étude de 2026 porte sur des empreintes de pas au Nouveau-Mexique. Elles auraient environ 23 500 à 21 700 ans. Les chercheurs cherchent donc encore la date de l’arrivée.",
-            "en": "This arrow goes from Siberia to the Americas. According to a 2015 DNA study, people entered 23,000 years ago at the earliest. But a 2026 study looks at footprints in New Mexico. They are reported to be about 23,500 to 21,700 years old. So researchers are still looking for the date of arrival."
-          }
         }
       ],
       "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
@@ -3805,6 +3761,589 @@
       "hominin:spokenText": {
         "fr": "Voici les Homo sapiens de la dernière période glaciaire, en Europe et en Asie. Ils vivaient de chasse et de cueillette. Ils ont peint des grottes, comme Chauvet et Lascaux. Ils ont aussi sculpté des statuettes et porté des parures. Les hommes mesuraient environ un mètre soixante-dix à un mètre quatre-vingt-cinq, et les femmes environ un mètre soixante. De quelle couleur étaient les artistes de Chauvet et de Lascaux ? On n’a pas leur ADN. Mais une étude de 2025 porte sur douze personnes de cette longue époque, en Europe et en Asie. Presque toutes avaient la peau, les yeux et les cheveux foncés. Ces artistes avaient donc sans doute la peau foncée, eux aussi. Une étude de 2021 rappelle pourtant que prédire une couleur à partir d’un ADN aussi ancien reste incertain.",
         "en": "Meet the Homo sapiens of the last ice age, in Europe and Asia. They lived by hunting and gathering. They painted caves, such as Chauvet and Lascaux. They also carved figurines and wore ornaments. Men were about 170 to 185 centimetres tall, and women about 160. What colour were the artists of Chauvet and Lascaux? We do not have their DNA. But a 2025 study looks at twelve people from this long period, in Europe and Asia. Almost all of them had dark skin, eyes and hair. So these artists probably had dark skin too. A 2021 study points out, however, that predicting a colour from such old DNA remains uncertain."
+      }
+    },
+    {
+      "@type": "Species",
+      "@id": "sapiens-americas",
+      "taxon:scientificName": "Homo sapiens",
+      "name": {
+        "fr": "Les premiers peuples des Amériques",
+        "en": "First peoples of the Americas"
+      },
+      "hominin:periodStart": -23500,
+      "hominin:periodEnd": -2000,
+      "hominin:color": "#C0406A",
+      "hominin:lane": 4,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "~149 cm (un seul squelette, Hoyo Negro)",
+        "en": "~149 cm (one skeleton, Hoyo Negro)"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:dimorphism": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:skinDesc": {
+        "fr": "Intermédiaire à foncée (prédite par l’ADN)",
+        "en": "Intermediate to darker (predicted from DNA)"
+      },
+      "hominin:skinColor": "#7a4a2a",
+      "hominin:skinVariant": null,
+      "hominin:eyesDesc": {
+        "fr": "Bruns ou intermédiaires (prédits par l’ADN)",
+        "en": "Brown or intermediate (predicted from DNA)"
+      },
+      "hominin:eyesColor": "#3a2000",
+      "hominin:hairDesc": {
+        "fr": "Noirs (prédits par l’ADN)",
+        "en": "Black (predicted from DNA)"
+      },
+      "hominin:hairColor": "#1a0800",
+      "hominin:pigmentationCertainty": "genetic",
+      "hominin:pigmentationCertLabel": {
+        "fr": "🔬 Prédiction génétique — 29 individus anciens et actuels",
+        "en": "🔬 Genetic prediction — 29 ancient and present-day individuals"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Pointes à pédoncule (Cooper’s Ferry)",
+          "en": "Stemmed points (Cooper’s Ferry)"
+        },
+        {
+          "fr": "Pointes Clovis (~13 050–12 750 ans)",
+          "en": "Clovis points (~13,050–12,750 years)"
+        },
+        {
+          "fr": "Pointes en queue de poisson (Amérique du Sud)",
+          "en": "Fishtail points (South America)"
+        },
+        {
+          "fr": "Outils simples en galet (Huaca Prieta)",
+          "en": "Simple pebble tools (Huaca Prieta)"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "La date d’arrivée n’est pas tranchée. À White Sands, 20 niveaux d’empreintes sont datés de 23,5 à 21,7 ka (Springer et al. 2026) ; Oviatt et al. (2022) contestaient les premières dates du site. L’âge de Monte Verde (~14,5 ka) est contesté par Surovell et al. (2026) et défendu par Dillehay et al. (2026). Chiquihuite et Santa Elina, proposés vers 27–19 ka, ne sont pas acceptés par tous. La route par la côte et celle du couloir intérieur restent discutées. L’ADN de génomes anciens montre au moins trois vagues vers l’Amérique du Sud (Castro e Silva et al. 2026).",
+        "en": "The date of arrival is not settled. At White Sands, 20 footprint levels are dated to 23.5–21.7 ka (Springer et al. 2026); Oviatt et al. (2022) contested the first dates of the site. The age of Monte Verde (~14.5 ka) is contested by Surovell et al. (2026) and defended by Dillehay et al. (2026). Chiquihuite and Santa Elina, proposed at about 27–19 ka, are not accepted by everyone. The coastal route and the interior corridor are both still discussed. Genomes point to at least three dispersals into South America (Castro e Silva et al. 2026)."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Amérique du Nord",
+            "en": "North America"
+          },
+          "lat": 45,
+          "lng": -110,
+          "radius": 2000000,
+          "note": {
+            "fr": "Sites sûrs à partir d’environ 13,5 ka ; plus anciens débattus",
+            "en": "Secure sites from about 13.5 ka; older ones debated"
+          }
+        },
+        {
+          "name": {
+            "fr": "Amérique du Sud",
+            "en": "South America"
+          },
+          "lat": -15,
+          "lng": -60,
+          "radius": 2000000,
+          "note": {
+            "fr": "Presque tout le continent occupé vers 11 ka",
+            "en": "Most of the continent occupied by about 11 ka"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Swan Point (Alaska)",
+            "en": "Swan Point (Alaska)"
+          },
+          "lat": 64.3,
+          "lng": -146.0,
+          "note": {
+            "fr": "Campement, foyers et défense de mammouth — ~14,2 ka",
+            "en": "Camp, hearths and mammoth tusk — ~14.2 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Île Calvert (Canada)",
+            "en": "Calvert Island (Canada)"
+          },
+          "lat": 51.65,
+          "lng": -128.1,
+          "note": {
+            "fr": "29 empreintes de pas — 13,3 à 12,6 ka",
+            "en": "29 human footprints — 13.3 to 12.6 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Cooper’s Ferry (Idaho)",
+            "en": "Cooper’s Ferry (Idaho)"
+          },
+          "lat": 45.9,
+          "lng": -116.4,
+          "note": {
+            "fr": "14 pointes de pierre — ~16 ka, âge discuté",
+            "en": "14 stone points — ~16 ka, age discussed"
+          }
+        },
+        {
+          "name": {
+            "fr": "Anzick (Montana)",
+            "en": "Anzick (Montana)"
+          },
+          "lat": 46.0,
+          "lng": -110.7,
+          "note": {
+            "fr": "Enfant enterré, génome étudié — ~12,8 ka",
+            "en": "Buried child, genome studied — ~12.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "White Sands (Nouveau-Mexique)",
+            "en": "White Sands (New Mexico)"
+          },
+          "lat": 32.8,
+          "lng": -106.3,
+          "note": {
+            "fr": "Empreintes de pas — 23,5 à 21,7 ka, âge débattu ; recherches en cours",
+            "en": "Human footprints — 23.5 to 21.7 ka, age debated; research under way"
+          }
+        },
+        {
+          "name": {
+            "fr": "Grotte de Chiquihuite (Mexique)",
+            "en": "Chiquihuite Cave (Mexico)"
+          },
+          "lat": 24.6,
+          "lng": -101.1,
+          "note": {
+            "fr": "Pierres taillées ? 26,5 à 19 ka — très contesté",
+            "en": "Worked stones? 26.5 to 19 ka — strongly contested"
+          }
+        },
+        {
+          "name": {
+            "fr": "Hoyo Negro (Mexique)",
+            "en": "Hoyo Negro (Mexico)"
+          },
+          "lat": 20.3,
+          "lng": -87.4,
+          "note": {
+            "fr": "Squelette d’une adolescente, grotte noyée — 13 à 12 ka",
+            "en": "Skeleton of a teenage girl, flooded cave — 13 to 12 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Huaca Prieta (Pérou)",
+            "en": "Huaca Prieta (Peru)"
+          },
+          "lat": -7.92,
+          "lng": -79.31,
+          "note": {
+            "fr": "Outils simples et restes de repas — à partir de ~15 ka",
+            "en": "Simple tools and food remains — from ~15 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Santa Elina (Brésil)",
+            "en": "Santa Elina (Brazil)"
+          },
+          "lat": -15.45,
+          "lng": -56.78,
+          "note": {
+            "fr": "Os de paresseux géant travaillés ? ~27 ka — contesté",
+            "en": "Worked giant sloth bones? ~27 ka — contested"
+          }
+        },
+        {
+          "name": {
+            "fr": "Lagoa Santa (Brésil)",
+            "en": "Lagoa Santa (Brazil)"
+          },
+          "lat": -19.6,
+          "lng": -43.9,
+          "note": {
+            "fr": "Génomes anciens — 10,4 à 9,8 ka",
+            "en": "Ancient genomes — 10.4 to 9.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Monte Verde (Chili)",
+            "en": "Monte Verde (Chile)"
+          },
+          "lat": -41.5,
+          "lng": -73.2,
+          "note": {
+            "fr": "Campement — ~14,5 ka ou bien plus récent, débattu",
+            "en": "Camp — ~14.5 ka or much younger, debated"
+          }
+        },
+        {
+          "name": {
+            "fr": "Cueva del Medio (Chili)",
+            "en": "Cueva del Medio (Chile)"
+          },
+          "lat": -51.57,
+          "lng": -72.6,
+          "note": {
+            "fr": "Os de cheval entaillé — ~12,8 ka",
+            "en": "Cut-marked horse bone — ~12.8 ka"
+          }
+        }
+      ],
+      "hominin:migrations": [
+        {
+          "from": [
+            60,
+            105
+          ],
+          "to": [
+            64.3,
+            -146
+          ],
+          "bend": -0.09,
+          "label": {
+            "fr": "De la Sibérie à l’Alaska",
+            "en": "Siberia to Alaska"
+          },
+          "hominin:dateFrom": -23000,
+          "hominin:dateTo": -14200,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Raghavan et al. (2015) 10.1126/science.aab3884",
+            "Springer et al. (2026) 10.1126/sciadv.aeh0707",
+            "Rowe et al. (2024) 10.1126/sciadv.adk0818"
+          ],
+          "note": {
+            "fr": "L’ADN indique une entrée il y a 23 000 ans au plus tôt, après un séjour en Béringie, la terre alors émergée entre la Sibérie et l’Alaska. Le plus ancien campement connu d’Alaska, Swan Point, a environ 14 200 ans. Des empreintes de pas à White Sands (Nouveau-Mexique), datées de 23 500 à 21 700 ans, s’accordent mal avec une entrée tardive.",
+            "en": "DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia, the land then exposed between Siberia and Alaska. The oldest known camp in Alaska, Swan Point, is about 14,200 years old. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche va de la Sibérie à l’Alaska. La mer était plus basse, et on pouvait passer à pied. Une étude d’ADN de 2015 place l’entrée il y a 23 000 ans au plus tôt. Les chercheurs discutent encore de la date.",
+            "en": "The arrow goes from Siberia to Alaska. The sea was lower, and people could walk across. A 2015 DNA study places the entry 23,000 years ago at the earliest. Researchers are still discussing the date."
+          }
+        },
+        {
+          "from": [
+            59,
+            -152
+          ],
+          "to": [
+            45.9,
+            -116.4
+          ],
+          "bend": 0.22,
+          "label": {
+            "fr": "Par la côte du Pacifique",
+            "en": "Along the Pacific coast"
+          },
+          "hominin:dateFrom": -16000,
+          "hominin:dateTo": -13500,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Davis et al. (2022) 10.1126/sciadv.ade1248",
+            "Braje et al. (2020) 10.1017/aaq.2019.80",
+            "Potter et al. (2018) 10.1126/sciadv.aat5473"
+          ],
+          "note": {
+            "fr": "Route proposée, le long de la côte. Des outils de Cooper’s Ferry (Idaho) sont datés d’environ 16 000 ans, quand la glace fermait encore l’intérieur du Canada. Mais aucun site sûr de plus de 13 300 ans environ n’a été trouvé sur la côte nord-ouest, dont une partie est aujourd’hui sous la mer.",
+            "en": "A proposed route along the coast. Tools at Cooper’s Ferry (Idaho) are dated to about 16,000 years ago, when ice still closed the interior of Canada. But no secure site older than about 13,300 years has been found on the northwest coast, part of which is now under the sea."
+          },
+          "hominin:spokenText": {
+            "fr": "Ils ont peut-être émigré vers le sud le long du Pacifique, il y a environ 16 000 ans. Une partie de cette côte est aujourd’hui sous la mer, et les chercheurs y cherchent encore des traces.",
+            "en": "They may have migrated south along the Pacific, about 16,000 years ago. Part of that coast is now under the sea, and researchers are still looking for traces there."
+          }
+        },
+        {
+          "from": [
+            64.3,
+            -146
+          ],
+          "to": [
+            46,
+            -110.7
+          ],
+          "bend": -0.14,
+          "label": {
+            "fr": "Par le couloir entre les glaciers",
+            "en": "Through the corridor between the ice sheets"
+          },
+          "hominin:dateFrom": -13800,
+          "hominin:dateTo": -13000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Clark et al. (2022) 10.1073/pnas.2118558119",
+            "Potter et al. (2018) 10.1126/sciadv.aat5473"
+          ],
+          "note": {
+            "fr": "Un passage s’est ouvert dans l’intérieur du Canada quand les glaciers ont fondu. Une étude de 2022 date son ouverture complète d’environ 13 800 ans, trop tard pour les premiers arrivants. Une étude de 2018 juge que les deux routes, intérieur et côte, restent possibles.",
+            "en": "A passage opened through the interior of Canada as the ice melted. A 2022 study dates its full opening to about 13,800 years ago, too late for the first arrivals. A 2018 study considers that both routes, interior and coast, remain possible."
+          },
+          "hominin:spokenText": {
+            "fr": "Au nord, un passage s’ouvre entre les glaciers. Une étude de 2022 le date d’environ 13 800 ans : trop tard pour les premiers arrivants.",
+            "en": "In the north, a passage opens between the ice sheets. A 2022 study dates it to about 13,800 years ago: too late for the first arrivals."
+          }
+        },
+        {
+          "from": [
+            42,
+            -116
+          ],
+          "to": [
+            -7.92,
+            -79.31
+          ],
+          "bend": -0.1,
+          "label": {
+            "fr": "De l’Amérique du Nord à l’Amérique du Sud",
+            "en": "North America to South America"
+          },
+          "hominin:dateFrom": -15500,
+          "hominin:dateTo": -14000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Prates et al. (2020) 10.1371/journal.pone.0236023",
+            "Moreno-Mayar et al. (2018) 10.1126/science.aav2621"
+          ],
+          "note": {
+            "fr": "Les dates au carbone 14 placent l’arrivée en Amérique du Sud il y a environ 15 500 ans ; l’ADN indique un déplacement très rapide il y a environ 14 000 ans. L’âge de Monte Verde (Chili), l’un des sites utilisés, est contesté depuis 2026.",
+            "en": "Radiocarbon dates place the arrival in South America about 15,500 years ago; DNA points to a very rapid movement about 14,000 years ago. The age of Monte Verde (Chile), one of the sites used, has been contested since 2026."
+          },
+          "hominin:spokenText": {
+            "fr": "Puis ils gagnent l’Amérique du Sud. Une étude de 2020 place leur arrivée il y a environ 15 500 ans. Une étude d’ADN de 2018 indique un déplacement très rapide, il y a environ 14 000 ans.",
+            "en": "Then they reach South America. A 2020 study places their arrival about 15,500 years ago. A 2018 DNA study points to a very rapid movement, about 14,000 years ago."
+          }
+        },
+        {
+          "from": [
+            -7.92,
+            -79.31
+          ],
+          "to": [
+            -19.6,
+            -43.9
+          ],
+          "bend": -0.16,
+          "label": {
+            "fr": "Vers l’est du Brésil",
+            "en": "Towards eastern Brazil"
+          },
+          "hominin:dateFrom": -14000,
+          "hominin:dateTo": -10400,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Moreno-Mayar et al. (2018) 10.1126/science.aav2621",
+            "Posth et al. (2018) 10.1016/j.cell.2018.10.027"
+          ],
+          "note": {
+            "fr": "Deux études d’ADN relient les anciens habitants de Lagoa Santa (Brésil), il y a environ 10 400 à 9 600 ans, à l’enfant d’Anzick, enterré en Amérique du Nord. Le trajet à travers le continent n’est pas connu.",
+            "en": "Two DNA studies link the early inhabitants of Lagoa Santa (Brazil), about 10,400 to 9,600 years ago, to the Anzick child, buried in North America. The route across the continent is not known."
+          },
+          "hominin:spokenText": {
+            "fr": "Une autre flèche va vers l’est du Brésil. L’ADN relie ses anciens habitants à un enfant enterré en Amérique du Nord. Leur trajet n’est pas connu.",
+            "en": "Another arrow goes to eastern Brazil. DNA links its early inhabitants to a child buried in North America. Their route is not known."
+          }
+        },
+        {
+          "from": [
+            -7.92,
+            -79.31
+          ],
+          "to": [
+            -51.57,
+            -72.6
+          ],
+          "bend": -0.12,
+          "label": {
+            "fr": "Vers le sud de la Patagonie",
+            "en": "Towards southern Patagonia"
+          },
+          "hominin:dateFrom": -13200,
+          "hominin:dateTo": -12800,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Metcalf et al. (2016) 10.1126/sciadv.1501682",
+            "McCulloch et al. (2021) 10.1016/j.quaint.2021.07.018",
+            "Prates et al. (2020) 10.1371/journal.pone.0236023"
+          ],
+          "note": {
+            "fr": "Les premières traces sûres du sud de la Patagonie ont environ 13 200 à 12 800 ans, plus tard que dans les Andes et les plaines d’Argentine. Le trajet est schématique.",
+            "en": "The first secure traces in southern Patagonia are about 13,200 to 12,800 years old, later than in the Andes and the plains of Argentina. The route is schematic."
+          },
+          "hominin:spokenText": {
+            "fr": "Des humains atteignent le sud de la Patagonie, il y a environ 13 000 ans. Le tracé ne montre pas leur route exacte.",
+            "en": "People reach southern Patagonia, about 13,000 years ago. The line does not show their exact route."
+          }
+        },
+        {
+          "from": [
+            66,
+            -172
+          ],
+          "to": [
+            72,
+            -85
+          ],
+          "bend": -0.1,
+          "label": {
+            "fr": "Vers l’Arctique américain",
+            "en": "Into the American Arctic"
+          },
+          "hominin:dateFrom": -5000,
+          "hominin:dateTo": -5000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Flegontov et al. (2019) 10.1038/s41586-019-1251-y",
+            "Raghavan et al. (2014) 10.1126/science.1255832"
+          ],
+          "note": {
+            "fr": "Bien plus tard, un autre groupe venu de Sibérie, les Paléo-Inuits, a peuplé le grand Nord il y a environ 5 000 ans. L’ADN montre une arrivée distincte de celle des premiers Américains.",
+            "en": "Much later, another group from Siberia, the Paleo-Inuit, settled the far north about 5,000 years ago. DNA shows an arrival separate from that of the first Americans."
+          },
+          "hominin:spokenText": {
+            "fr": "Bien plus tard, un autre groupe venu de Sibérie, les Paléo-Inuits, émigre vers le grand Nord américain, il y a environ 5 000 ans.",
+            "en": "Much later, another group from Siberia, the Paleo-Inuit, migrates to the American far north, about 5,000 years ago."
+          }
+        },
+        {
+          "from": [
+            8.5,
+            -62
+          ],
+          "to": [
+            18.2,
+            -66.5
+          ],
+          "bend": 0.25,
+          "label": {
+            "fr": "De l’Amérique du Sud aux Caraïbes",
+            "en": "South America to the Caribbean"
+          },
+          "hominin:dateFrom": -2500,
+          "hominin:dateTo": -2300,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Fernandes et al. (2021) 10.1038/s41586-020-03053-2"
+          ],
+          "note": {
+            "fr": "L’ADN relie ces potiers et agriculteurs au nord-est de l’Amérique du Sud. Des humains vivaient déjà dans les îles depuis environ 6 000 ans ; on ne sait pas s’ils venaient d’Amérique centrale ou du Sud, donc aucune flèche ne les montre.",
+            "en": "DNA links these potters and farmers to northeastern South America. People had already lived on the islands since about 6,000 years ago; whether they came from Central or South America is not known, so no arrow shows them."
+          }
+        }
+      ],
+      "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
+      "hominin:taxonomyEvidenceType": "DIRECT_DATA",
+      "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
+      "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "INDIRECT_DATA",
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:references": [
+        {
+          "name": "Carratto et al. (2020) 10.1016/j.fsigen.2020.102335",
+          "identifier": "10.1016/j.fsigen.2020.102335",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Chatters et al. (2014) 10.1126/science.1252619",
+          "identifier": "10.1126/science.1252619",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Castro e Silva et al. (2026) 10.1038/s41586-026-10406-w",
+          "identifier": "10.1038/s41586-026-10406-w",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Waters et al. (2020) 10.1126/sciadv.aaz0455",
+          "identifier": "10.1126/sciadv.aaz0455",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Oviatt et al. (2022) 10.1017/qua.2022.38",
+          "identifier": "10.1017/qua.2022.38",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Surovell et al. (2026) 10.1126/science.adw9217",
+          "identifier": "10.1126/science.adw9217",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Dillehay et al. (2026) 10.1080/20555563.2026.2699017",
+          "identifier": "10.1080/20555563.2026.2699017",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Dillehay et al. (2017) 10.1126/sciadv.1602778",
+          "identifier": "10.1126/sciadv.1602778",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Ardelean et al. (2020) 10.1038/s41586-020-2509-0",
+          "identifier": "10.1038/s41586-020-2509-0",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Pansani et al. (2023) 10.1098/rspb.2023.0316",
+          "identifier": "10.1098/rspb.2023.0316",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "McLaren et al. (2018) 10.1371/journal.pone.0193522",
+          "identifier": "10.1371/journal.pone.0193522",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Becerra-Valdivia et al. (2018) 10.1073/pnas.1803624115",
+          "identifier": "10.1073/pnas.1803624115",
+          "hominin:supports": "behavior"
+        }
+      ],
+      "hominin:plainText": {
+        "fr": "Les ancêtres des peuples autochtones d’Amérique sont venus de Sibérie, pendant la période glaciaire. La mer était plus basse et on pouvait passer à pied jusqu’en Alaska. Ils ont ensuite gagné le sud, peut-être le long de la côte du Pacifique, puis tout le continent jusqu’en Patagonie. D’après l’ADN, ils avaient probablement les cheveux noirs, les yeux bruns et une peau plus ou moins foncée.",
+        "en": "The ancestors of the Indigenous peoples of the Americas came from Siberia, during the ice age. The sea was lower and people could walk to Alaska. They then moved south, perhaps along the Pacific coast, and across the whole continent down to Patagonia. According to DNA, they probably had black hair, brown eyes and skin of a medium to darker tone."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les chercheurs discutent encore de la date d’arrivée : il y a plus de 21 000 ans d’après des empreintes de pas, ou plusieurs milliers d’années plus tard. Une partie des anciennes côtes est aujourd’hui sous la mer, ce qui rend les recherches difficiles.",
+        "en": "Researchers still discuss the date of arrival: more than 21,000 years ago according to footprints, or several thousand years later. Part of the old coastline is now under the sea, which makes the search difficult."
+      },
+      "hominin:storyText": {
+        "fr": "Des humains venus de Sibérie arrivent en Amérique. Les chercheurs cherchent encore à quelle date. Leurs descendants émigrent vers le sud, jusqu’en Patagonie.",
+        "en": "People from Siberia arrive in the Americas. Researchers are still looking for the date. Their descendants migrate south, all the way to Patagonia."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les premiers peuples des Amériques. Ce sont des Homo sapiens, et leurs ancêtres vivaient en Sibérie. Au Nouveau-Mexique, des humains ont laissé des empreintes de pas au bord d’un lac. Elles auraient environ 23 000 ans. Une étude de 2022 a contesté leur âge, puis une étude de 2023 l’a appuyé par deux autres méthodes. Au Mexique, des plongeurs ont retrouvé le squelette d’une adolescente, vieux de 12 000 à 13 000 ans. Elle mesurait environ un mètre quarante-neuf. Une étude d’ADN de 2020 prédit une peau intermédiaire à foncée, des yeux bruns et des cheveux noirs.",
+        "en": "Meet the first peoples of the Americas. They are Homo sapiens, and their ancestors lived in Siberia. In New Mexico, people left footprints beside a lake. They are reported to be about 23,000 years old. A 2022 study contested their age, then a 2023 study supported it with two other methods. In Mexico, divers found the skeleton of a teenage girl, 12,000 to 13,000 years old. She was about 149 centimetres tall. A 2020 DNA study predicts intermediate to darker skin, brown eyes and black hair."
       }
     },
     {
