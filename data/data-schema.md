@@ -156,6 +156,8 @@ These texts live only in the JSON files, not in the Markdown documents.
 - The last movement of the last phase closes the detailed story, as the last `storyText` closes the short one.
 - Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
 - One idea per sentence, short enough to be heard once.
+- An open question is said to be one that researchers are still discussing or studying, not that "it is debated".
+- A study is named by its year and by what it changes or adds ("a 2026 study changes this idea"). The year is that of the article cited by DOI.
 - An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
 - A movement says who, from where to where, when, and what is not settled.
 
