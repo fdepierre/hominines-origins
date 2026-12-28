@@ -17,7 +17,7 @@ catalogue is organised, this page is the entry point.
 | Read this | When you want to know |
 |-----------|-----------------------|
 | [`Hominins-Morphology-Pigmentation.md`](Hominins-Morphology-Pigmentation.md) | What a taxon looked like: biometrics, morphology, skin / eye / hair pigmentation, the confidence attached to each claim, and the debates that are still open. |
-| [`Prehistoric-Chronology-Scientific-Reference.md`](Prehistoric-Chronology-Scientific-Reference.md) | When something happened: tools, fire, art, burials, dispersals, domestication — each with its evidential basis and its disputes. |
+| [`Prehistoric-Chronology-Scientific-Reference.md`](Prehistoric-Chronology-Scientific-Reference.md) | When something happened: tools, fire, art, burials, dispersals, farming, domestication, monuments — each with its evidential basis and its disputes. |
 
 Both files carry a **Last reviewed** date in their header and a reading
 convention for their confidence symbols. Neither is a peer-reviewed publication
