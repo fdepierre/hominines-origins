@@ -3928,15 +3928,15 @@
         },
         {
           "name": {
-            "fr": "Proche-Orient (Anatolie)",
-            "en": "Near East (Anatolia)"
+            "fr": "Proche-Orient (Croissant fertile)",
+            "en": "Near East (Fertile Crescent)"
           },
           "lat": 39,
           "lng": 33,
           "radius": 800000,
           "note": {
-            "fr": "Berceau de l'agriculture — 10 ka",
-            "en": "Cradle of agriculture — 10 ka"
+            "fr": "Un des foyers de l'agriculture, du Levant à l'Iran — céréales cultivées dès ~11 ka",
+            "en": "One of the cradles of agriculture, from the Levant to Iran — cereals grown from ~11 ka"
           }
         }
       ],
@@ -4028,15 +4028,60 @@
           "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Larson et al. (2014) 10.1073/pnas.1323964111",
+          "identifier": "10.1073/pnas.1323964111",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Arranz-Otaegui et al. (2016) 10.1073/pnas.1612797113",
+          "identifier": "10.1073/pnas.1612797113",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Broushaki et al. (2016) 10.1126/science.aaf7943",
+          "identifier": "10.1126/science.aaf7943",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Larsen et al. (2019) 10.1073/pnas.1904345116",
+          "identifier": "10.1073/pnas.1904345116",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Larsen (2023) 10.1073/pnas.2209613120",
+          "identifier": "10.1073/pnas.2209613120",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Ash et al. (2016) 10.1038/srep29458",
+          "identifier": "10.1038/srep29458",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Lipson et al. (2017) 10.1038/nature24476",
+          "identifier": "10.1038/nature24476",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Shinde et al. (2019) 10.1016/j.cell.2019.08.048",
+          "identifier": "10.1016/j.cell.2019.08.048",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Bollongino et al. (2013) 10.1126/science.1245049",
+          "identifier": "10.1126/science.1245049",
+          "hominin:supports": "behavior"
         }
       ],
       "hominin:plainText": {
-        "fr": "Des humains commencent à cultiver des plantes et à élever des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. L’homme des glaces, Ötzi, en est proche. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
-        "en": "People begin to grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey. The Iceman, Ötzi, is close to them. His skin was probably darker than that of Europeans today."
+        "fr": "Les chasseurs-cueilleurs vivaient de chasse, de pêche et de plantes sauvages. Puis des humains se mettent à semer, à récolter et à élever des animaux, au Proche-Orient et, séparément, dans d’autres régions du monde. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. Ils y rencontrent des chasseurs-cueilleurs : les deux groupes se côtoient longtemps et se mêlent peu à peu. Ötzi, l’homme des glaces, est proche de ces paysans. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "Hunter-gatherers lived on hunting, fishing and wild plants. Then people begin to sow, harvest and raise animals, in the Near East and, separately, in other regions of the world. In Europe, the first farmers descend mostly from families who came from what is now Turkey. There they meet hunter-gatherers: the two groups live side by side for a long time and slowly mix. The Iceman, Ötzi, is close to these farmers. His skin was probably darker than that of Europeans today."
       },
       "hominin:plainOpen": {
-        "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
-        "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+        "fr": "La nourriture devient moins variée, et des os de paysans portent des marques de carences ou de maladies. Mais leur santé change d’un village à l’autre. Ils semblent plus petits que les groupes d’avant : on ne sait pas si l’agriculture en est la cause.",
+        "en": "Food becomes less varied, and some farmers’ bones bear marks of deficiencies or illness. But their health differs from one village to another. They seem shorter than earlier groups: whether farming is the cause is not known."
       }
     },
     {
