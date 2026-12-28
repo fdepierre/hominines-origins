@@ -8609,7 +8609,9 @@ function startPlay() {
     const totalLogRange = 1;
     const stepPerTick = (totalLogRange / (tellsShortStory() ? PLAY_TOTAL_TICKS_SIMPLE : PLAY_TOTAL_TICKS)) * speed;
     const currentLinear = timeToLinear(currentTime);
-    const newLinear = currentLinear + stepPerTick;
+    // Simple view: hurry to the next chapter once a text is finished, to avoid long silences.
+    const hurry = tellsShortStory() && !_narration.busy ? 3 : 1;
+    const newLinear = currentLinear + stepPerTick * hurry;
     if (narrationHoldsNeedle(newLinear >= 1 ? Infinity : linearToTime(newLinear))) return;
 
     if (newLinear >= 1) {
@@ -8703,8 +8705,8 @@ function startTimelineFromOrigin() {
 // Detailed view: every species, with its spokenText, or its plainText when it has none; a
 // movement with a spokenText is told on its own, once its arrow is on the map.
 // Without the voice, Play still tells the story: the subtitles stay long enough to be read.
-// Texts are spoken one sentence at a time: Chrome cuts long utterances with
-// online voices, and Pause can then resume at the same sentence.
+// Texts are spoken a few sentences at a time: Chrome cuts long utterances with
+// online voices, and Pause can then resume at the same place.
 // When the browser translates the page, the text goes through #voice-text: the
 // translator changes it there, and the voice reads the result in that language.
 const _narration = {
@@ -8948,6 +8950,9 @@ function speakNextInQueue() {
   }
 }
 
+/** Longest text sent to the voice at once, and shown as one subtitle. */
+const NARRATION_CHUNK = 160;
+
 function speakSentence() {
   const n = _narration;
   if (n.part >= n.parts.length) { speakNextInQueue(); return; }
@@ -8966,7 +8971,13 @@ function speakSentence() {
   }
   const choice = narrationVoice(n.lang || narrationLang());
   if (choice.missing) { giveUpNarration(); return; }
-  const text = n.parts[n.part];
+  // Short sentences go together: real voices leave a long silence at the end of each utterance.
+  let text = n.parts[n.part];
+  let count = 1;
+  while (n.part + count < n.parts.length && text.length + n.parts[n.part + count].length < NARRATION_CHUNK) {
+    text += ' ' + n.parts[n.part + count];
+    count++;
+  }
   const u = new SpeechSynthesisUtterance(text);
   u.lang = choice.lang;
   if (choice.voice) u.voice = choice.voice;
@@ -8979,7 +8990,7 @@ function speakSentence() {
       n.blocked = true;
       return;
     }
-    n.part++;
+    n.part += count;
     speakSentence();
   };
   u.onstart = function () {
