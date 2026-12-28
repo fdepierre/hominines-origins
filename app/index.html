@@ -1894,35 +1894,6 @@ html[data-timeline-view="detailed"]:not(.demo-active) .story-step { display: fle
 .story-step:hover { background: var(--color-primary-highlight); }
 .story-step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .story-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
-#story-end {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 6;
-  width: min(300px, calc(100% - 24px));
-  display: grid;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  border: 2px solid var(--color-primary);
-  background: var(--color-surface);
-  color: var(--color-text);
-}
-#story-end[hidden] { display: none; }
-#story-end-title { margin: 0 32px var(--space-2) 0; font-weight: 700; }
-#story-end button {
-  min-height: 44px;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: 600 14px/1.3 var(--font-body);
-  cursor: pointer;
-}
-#story-end button:hover { background: var(--color-primary-highlight); }
-#story-end button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-#story-end #story-end-detailed { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
-html[data-timeline-view="detailed"] #story-end-detailed { display: none; }
-#story-end #story-end-close { position: absolute; right: 4px; top: 4px; width: 40px; min-height: 40px; border: 0; }
 #burger-btn.is-shown-pressed { animation: burger-shown-pressed 1.5s ease-in-out both; }
 @keyframes burger-shown-pressed {
   0%, 100% { box-shadow: 0 0 0 0 var(--color-primary); }
@@ -3563,13 +3534,6 @@ html.demo-active .event-marker.demo-artifact-spotlight {
         <button type="button" id="story-prev" class="story-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5"/></svg><span data-i18n="ui.storyPrev">Previous</span></button>
         <p id="voice-subtitle" class="notranslate" translate="no" aria-hidden="true"></p>
         <button type="button" id="story-next" class="story-step"><span data-i18n="ui.storyNext">Next</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg></button>
-      </div>
-      <!-- Shown when Play reaches the end -->
-      <div id="story-end" role="region" aria-labelledby="story-end-title" hidden>
-        <button type="button" id="story-end-close"><span class="sr-only" data-i18n="ui.closeButton">Close</span><span aria-hidden="true">✕</span></button>
-        <p id="story-end-title" data-i18n="ui.storyEnd">The story ends here. What next?</p>
-        <button type="button" id="story-end-detailed" data-i18n="ui.storyEndDetailed">Discover in detail</button>
-        <button type="button" id="story-end-replay" data-i18n="ui.storyEndReplay">Watch again</button>
       </div>
       <!-- What the voice reads. On screen for page translators (they may skip hidden text), clipped for everyone else. -->
       <div id="voice-script" translate="yes" aria-hidden="true"><p id="voice-on-text" data-i18n="ui.voiceOn">Voice on.</p><p id="voice-text"></p></div>
@@ -8361,7 +8325,7 @@ function holdPlayOnPickedSpecies() {
 
 /** The person moved the needle: the figures appear and walk, as they do during Play. */
 function moveNeedleTo(time) {
-  hideStoryEnd();
+  cancelStoryEnd();
   setTime(time);
   if (_narration.solo && _narration.id && !speciesOnStage(_narration.id)) { _narration.solo = false; clearNarration(); }
   if (isPlaying) return; // the next Play tick takes care of the figures
@@ -8617,7 +8581,7 @@ function startPlay() {
   icon.innerHTML = '<rect x="3" y="2" width="3" height="10"/><rect x="8" y="2" width="3" height="10"/>';
   syncMobilePlayBarState();
 
-  hideStoryEnd();
+  cancelStoryEnd();
   // At the end, Play tells the story again from the beginning; elsewhere it continues from the current time.
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
   playbackArrivalCues = true;
@@ -9266,8 +9230,7 @@ let _storyEndTimer = null;
 
 /**
  * End of the story: the menu button is pressed on screen and the menu opens on the Tutorial
- * section, so that people learn where to find the stories again. Closing it without a choice
- * shows the end panel: replay or go deeper.
+ * section, so that people learn where to find the stories again.
  */
 function endStory() {
   const burger = document.getElementById('burger-btn');
@@ -9275,16 +9238,13 @@ function endStory() {
   clearTimeout(_storyEndTimer);
   _storyEndTimer = setTimeout(function () {
     burger.classList.remove('is-shown-pressed');
-    window.openBurgerMenu(showStoryEnd);
+    window.openBurgerMenu();
   }, 1500);
 }
-function showStoryEnd() {
-  document.getElementById('story-end').hidden = false;
-}
-function hideStoryEnd() {
+/** Drops the menu opening that `endStory` has planned. */
+function cancelStoryEnd() {
   clearTimeout(_storyEndTimer);
   document.getElementById('burger-btn').classList.remove('is-shown-pressed');
-  document.getElementById('story-end').hidden = true;
 }
 
 /** Tell one of the two stories from its beginning. */
@@ -9302,9 +9262,6 @@ function initStoryControls() {
   });
   on('story-prev', function () { stepSpecies(-1); });
   on('story-next', function () { stepSpecies(1); });
-  on('story-end-close', hideStoryEnd);
-  on('story-end-replay', function () { playStory(timelineViewMode); });
-  on('story-end-detailed', function () { playStory('detailed'); });
   on('burger-story-short', function () { window.closeBurgerMenu(); playStory('simple'); });
   on('burger-story-long', function () { window.closeBurgerMenu(); playStory('detailed'); });
 }
@@ -13794,8 +13751,12 @@ const _EMBEDDED_SPECIES = {
         "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
       },
       "hominin:storyText": {
-        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Mais nous formons une seule espèce.",
-        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. But we are one single species."
+        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
+      },
+      "hominin:spokenText": {
+        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
       }
     }
   ]
@@ -15062,7 +15023,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '6c5ea70cfdda';
+const DATA_VERSION = 'e1cdcbe1ac8b';
 async function loadData() {
   let sj, ej;
   try {
@@ -16846,11 +16807,7 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   if (!btn || !panel) return;
 
   var resumeOnClose = false;
-  var afterDismiss = null;
-  /** `after`: what to do if the menu is closed without choosing anything. */
-  function openBurger(after) {
-    if (typeof after === 'function') afterDismiss = after;
-    else if (!panel.classList.contains('open')) afterDismiss = null;
+  function openBurger() {
     resumeOnClose = isPlaying;
     if (isPlaying) stopPlay();
     panel.classList.add('open');
@@ -16866,16 +16823,13 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   function dismissBurger() {
     closeBurger();
     if (resumeOnClose) startPlay();
-    else if (afterDismiss) afterDismiss();
     resumeOnClose = false;
-    afterDismiss = null;
   }
-  window.closeBurgerMenu = function () { resumeOnClose = false; afterDismiss = null; closeBurger(); };
+  window.closeBurgerMenu = function () { resumeOnClose = false; closeBurger(); };
   window.openBurgerMenu = openBurger;
   btn.addEventListener('click', function () {
-    const ending = btn.classList.contains('is-shown-pressed');
-    hideStoryEnd();
-    openBurger(ending ? showStoryEnd : null);
+    cancelStoryEnd();
+    openBurger();
   });
   if (closeBtn) closeBtn.addEventListener('click', dismissBurger);
   overlay.addEventListener('click', dismissBurger);
@@ -17084,9 +17038,6 @@ const TRANSLATIONS = {
         voiceTitle: 'Read the text of each species aloud as it appears',
         storyPrev: 'Previous',
         storyNext: 'Next',
-        storyEnd: 'The story ends here. What next?',
-        storyEndDetailed: 'Discover in detail',
-        storyEndReplay: 'Watch again',
         knowTitle: 'How do we know?',
         knowBones: 'Bones',
         knowBonesBody: 'Most ancient species are known only from bones and teeth. Their shape tells us about height, brain size and the way of walking.',
@@ -17300,9 +17251,6 @@ const TRANSLATIONS = {
         voiceTitle: 'Lire à voix haute le texte de chaque espèce quand elle apparaît',
         storyPrev: 'Précédent',
         storyNext: 'Suivant',
-        storyEnd: 'L’histoire s’arrête ici. Et maintenant ?',
-        storyEndDetailed: 'Découvrir en détail',
-        storyEndReplay: 'Revoir',
         knowTitle: 'Comment le sait-on ?',
         knowBones: 'Les os',
         knowBonesBody: 'La plupart des espèces anciennes ne sont connues que par des os et des dents. Leur forme renseigne sur la taille, le cerveau et la façon de marcher.',

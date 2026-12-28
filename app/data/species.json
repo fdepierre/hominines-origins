@@ -4324,8 +4324,12 @@
         "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
       },
       "hominin:storyText": {
-        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Mais nous formons une seule espèce.",
-        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. But we are one single species."
+        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
+      },
+      "hominin:spokenText": {
+        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
       }
     }
   ]
