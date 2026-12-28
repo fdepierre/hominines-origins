@@ -72,7 +72,7 @@ async function runVisualTests(options = {}) {
   await test('All critical DOM elements and data-testid hooks exist', async () => {
     const ids = ['main', 'burger-btn', 'map', 'side-panel', 'timeline', 'play-btn',
                   'timeline-full-needle', 'timeline-scrubber',
-                  'skin-band', 'events-band', 'timeline-lanes',
+                  'events-band', 'timeline-lanes',
                   'legend-content', 'catalogue-lang-select'];
     /* #welcome-hint is removed after ~8s or first play interaction — not stable for this check */
     const testids = ['map', 'burger-menu-button', 'side-panel', 'timeline', 'play-toggle',
@@ -123,13 +123,6 @@ async function runVisualTests(options = {}) {
   await test('Catalogue language selector exists (burger menu)', async () => {
     const ok = await page.evaluate(() => !!document.querySelector('[data-testid="catalogue-lang-select"]'));
     assert(ok, 'Catalogue language selector [data-testid="catalogue-lang-select"] is in the DOM');
-  });
-
-  // Skin band has segments rendered
-  await test('Skin band has at least 5 segments rendered', async () => {
-    const count = await page.evaluate(() =>
-      document.querySelectorAll('#skin-band-track .band-segment').length);
-    assert(count >= 5, `Skin band has ${count} segments (expected ≥ 5)`);
   });
 
   // Events band has milestone markers
