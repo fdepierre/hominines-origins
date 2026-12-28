@@ -4620,8 +4620,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Les premiers agriculteurs semblent plus petits que les groupes antérieurs, mais le rôle de l'agriculture (alimentation, maladies) ou de l'ascendance n'est pas tranché. Tri-hybridation WHG + EEF (agriculteurs anatoliens) + début apport Yamna.",
-        "en": "Early farmers appear shorter than earlier groups, but the respective roles of farming (diet, disease) and ancestry are unresolved. Three-way admixture of WHG + EEF (Anatolian farmers) + early Yamnaya input."
+        "fr": "Les premiers agriculteurs semblent plus petits que les groupes antérieurs, mais le rôle de l'agriculture (alimentation, maladies) ou de l'ascendance n'est pas tranché. Tri-hybridation WHG + EEF (agriculteurs anatoliens) + début apport Yamna. Ces mesures et couleurs concernent l’Europe. Ailleurs, la santé n’évolue pas partout de la même façon, et l’éclaircissement de la peau en Asie de l’Est est au moins en partie indépendant.",
+        "en": "Early farmers appear shorter than earlier groups, but the respective roles of farming (diet, disease) and ancestry are unresolved. Three-way admixture of WHG + EEF (Anatolian farmers) + early Yamnaya input. These measurements and colours concern Europe. Elsewhere, health did not change in the same way everywhere, and skin lightening in East Asia was at least partly independent."
       },
       "hominin:regions": [
         {
@@ -4788,6 +4788,106 @@
           "name": "Bollongino et al. (2013) 10.1126/science.1245049",
           "identifier": "10.1126/science.1245049",
           "hominin:supports": "behavior"
+        },
+        {
+          "name": "Lombardo et al. (2020) 10.1038/s41586-020-2162-7",
+          "identifier": "10.1038/s41586-020-2162-7",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Zhang et al. (2024) 10.1126/science.ade4487",
+          "identifier": "10.1126/science.ade4487",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Lu et al. (2009) 10.1073/pnas.0900158106",
+          "identifier": "10.1073/pnas.0900158106",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Denham et al. (2003) 10.1126/science.1085255",
+          "identifier": "10.1126/science.1085255",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Ranere et al. (2009) 10.1073/pnas.0812590106",
+          "identifier": "10.1073/pnas.0812590106",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Smith et al. (2009) 10.1073/pnas.0901846106",
+          "identifier": "10.1073/pnas.0901846106",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Manning et al. (2011) 10.1016/J.JAS.2010.09.007",
+          "identifier": "10.1016/J.JAS.2010.09.007",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Winchell et al. (2017) 10.1086/693898",
+          "identifier": "10.1086/693898",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Mummert et al. (2011) 10.1016/j.ehb.2011.03.004",
+          "identifier": "10.1016/j.ehb.2011.03.004",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Pechenkina et al. (2001) 10.1002/AJPA.10014",
+          "identifier": "10.1002/AJPA.10014",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Okazaki et al. (2024) 10.1537/ase.240428",
+          "identifier": "10.1537/ase.240428",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Clark et al. (2013) 10.1002/ajpa.22449",
+          "identifier": "10.1002/ajpa.22449",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Pezo-Lanfranco et al. (2024) 10.1038/s41598-024-55436-4",
+          "identifier": "10.1038/s41598-024-55436-4",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Yang et al. (2018) 10.1093/molbev/msy136",
+          "identifier": "10.1093/molbev/msy136",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Edwards et al. (2010) 10.1371/journal.pgen.1000867",
+          "identifier": "10.1371/journal.pgen.1000867",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Adhikari et al. (2019) 10.1038/s41467-018-08147-0",
+          "identifier": "10.1038/s41467-018-08147-0",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Crawford et al. (2017) 10.1126/science.aan8433",
+          "identifier": "10.1126/science.aan8433",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Crawford et al. (2020) 10.1126/science.aba7178",
+          "identifier": "10.1126/science.aba7178",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Basu Mallick et al. (2013) 10.1371/journal.pgen.1003912",
+          "identifier": "10.1371/journal.pgen.1003912",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Ning et al. (2020) 10.1038/s41467-020-16557-2",
+          "identifier": "10.1038/s41467-020-16557-2",
+          "hominin:supports": "taxonomy"
         }
       ],
       "hominin:plainText": {
@@ -4795,8 +4895,8 @@
         "en": "Hunter-gatherers lived on hunting, fishing and wild plants. Then people begin to sow, harvest and raise animals, in the Near East and, separately, in other regions of the world. In Europe, the first farmers descend mostly from families who came from what is now Turkey. There they meet hunter-gatherers: the two groups live side by side for a long time and slowly mix. The Iceman, Ötzi, is close to these farmers. His skin was probably darker than that of Europeans today."
       },
       "hominin:plainOpen": {
-        "fr": "La nourriture devient moins variée, et des os de paysans portent des marques de carences ou de maladies. Mais leur santé change d’un village à l’autre. Ils semblent plus petits que les groupes d’avant : on ne sait pas si l’agriculture en est la cause.",
-        "en": "Food becomes less varied, and some farmers’ bones bear marks of deficiencies or illness. But their health differs from one village to another. They seem shorter than earlier groups: whether farming is the cause is not known."
+        "fr": "La nourriture devient moins variée, et des os de paysans portent des marques de carences ou de maladies. Mais leur santé change d’un village à l’autre. Ils semblent plus petits que les groupes d’avant : on ne sait pas si l’agriculture en est la cause. Ce portrait vient surtout d’Europe : en Chine, en Afrique ou en Amérique, l’histoire du corps et de la peau n’est pas la même, et on la connaît moins bien.",
+        "en": "Food becomes less varied, and some farmers’ bones bear marks of deficiencies or illness. But their health differs from one village to another. They seem shorter than earlier groups: whether farming is the cause is not known. This picture comes mostly from Europe: in China, Africa or the Americas, the story of bodies and skin is different, and less well known."
       },
       "hominin:storyText": {
         "fr": "Puis des chasseurs-cueilleurs deviennent paysans : ils cultivent des plantes et élèvent des animaux. En Europe, les premiers paysans viennent surtout de l’actuelle Turquie. Ils y rencontrent d’autres chasseurs-cueilleurs, et les deux groupes se mêlent peu à peu.",
@@ -4805,7 +4905,8 @@
       "hominin:spokenText": {
         "fr": "Jusqu’ici, les humains étaient des chasseurs-cueilleurs : ils vivaient de chasse, de pêche et de plantes sauvages. Puis certains deviennent agriculteurs. Ils sèment, ils récoltent et ils élèvent des animaux. Au Proche-Orient, on cultivait déjà des céréales sauvages il y a environ 11 000 ans. Une étude de 2014 précise que l’agriculture est née séparément dans au moins onze régions du monde. La nourriture devient alors moins variée, avec surtout des céréales. En Europe centrale, une étude de 2016 a trouvé beaucoup de marques sur le crâne des premiers paysans. Elles peuvent venir d’un manque de fer, d’une mauvaise alimentation ou de maladies. Mais la santé changeait d’un village à l’autre. Les hommes mesuraient environ un mètre soixante-cinq, et les femmes un mètre cinquante. Ils semblent plus petits que les groupes d’avant, mais on ne sait pas si l’agriculture en est la cause. Ötzi, l’homme des glaces, est proche de ces paysans. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
         "en": "Until now, humans were hunter-gatherers: they lived on hunting, fishing and wild plants. Then some become farmers. They sow, they harvest and they raise animals. In the Near East, people were already growing wild cereals about 11,000 years ago. A 2014 study adds that farming was born separately in at least eleven regions of the world. Food then becomes less varied, with mostly cereals. In central Europe, a 2016 study found many marks on the skulls of the first farmers. They may come from a lack of iron, a poor diet or illness. But health differed from one village to another. Men were about 165 centimetres tall, and women about 150. They seem shorter than earlier groups, but we do not know whether farming is the cause. Ötzi, the Iceman, is close to these farmers. His skin was probably darker than that of Europeans today."
-      }
+      },
+      "hominin:lastReviewed": "2026-12-28"
     },
     {
       "@type": "Species",

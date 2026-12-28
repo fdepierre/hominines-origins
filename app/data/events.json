@@ -552,6 +552,51 @@
     },
     {
       "@type": "Event",
+      "@id": "gantangqing-wood",
+      "name": {
+        "fr": "Outils en bois de Gantangqing (~361 à 250 ka)",
+        "en": "Gantangqing wooden tools (~361 to 250 ka)"
+      },
+      "hominin:icon": "🪵",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -300000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Liu et al., Science (2025) 10.1126/science.adr8540",
+      "description": {
+        "fr": "Des outils en bois conservés dans d’anciens sédiments du sud-ouest de la Chine, datés d’environ 361 à 250 ka.",
+        "en": "Wooden tools preserved in ancient sediments in south-west China, dated to about 361–250 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Gantangqing, Yunnan, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 24.6,
+          "longitude": 102.9
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Une seule étude principale, lue en résumé ; aucune critique n’a été recherchée de façon systématique. Aucun reste humain ne permet d’attribuer les outils à un groupe.",
+        "en": "One primary study, abstract read only; critiques were not searched for systematically. No human remains assign the tools to a group."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des outils en bois en Chine",
+        "en": "Wooden tools in China"
+      },
+      "hominin:plainText": {
+        "fr": "Le bois pourrit vite, et on en retrouve rarement. En Chine, des chercheurs ont décrit des outils en bois vieux de 250 000 à 360 000 ans environ.",
+        "en": "Wood rots fast and is rarely found. In China, researchers have described wooden tools about 250,000 to 360,000 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quels humains les ont fabriqués.",
+        "en": "We do not know which humans made them."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "naledi-burial",
       "name": {
         "fr": "Revendication de pratiques funéraires — H. naledi",
@@ -877,6 +922,51 @@
     },
     {
       "@type": "Event",
+      "@id": "luzonensis",
+      "name": {
+        "fr": "Homo luzonensis (au moins 50 à 67 ka)",
+        "en": "Homo luzonensis (at least 50 to 67 ka)"
+      },
+      "hominin:icon": "🦶",
+      "hominin:color": "#C04010",
+      "hominin:dateYearsBP": -67000,
+      "hominin:category": "phylo",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Détroit et al., Nature (2019) 10.1038/s41586-019-1067-9",
+      "description": {
+        "fr": "Fossiles de la grotte de Callao présentant une combinaison de traits que leurs auteurs attribuent à une nouvelle espèce.",
+        "en": "Callao Cave fossils with a combination of features that their authors assign to a new species."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Callao Cave, Luzon, Philippines",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 17.7,
+          "longitude": 121.8
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Étude lue en résumé. Le matériel est très réduit ; les liens avec les autres humains restent ouverts.",
+        "en": "Abstract read only. The material is very limited; relationships with other humans remain open."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Un autre humain aux Philippines",
+        "en": "Another human in the Philippines"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte de l’île de Luçon, des os et des dents vieux d’au moins 50 000 ans ne ressemblent tout à fait à aucune espèce connue. Leurs découvreurs l’ont nommée Homo luzonensis.",
+        "en": "In a cave on Luzon island, bones and teeth at least 50,000 years old do not quite match any known species. Their discoverers named it Homo luzonensis."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’où venait-il, et comment a-t-il atteint une île ?",
+        "en": "Where did it come from, and how did it reach an island?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "peuplement-australie",
       "name": {
         "fr": "Peuplement Australie (65 000 ans)",
@@ -997,6 +1087,51 @@
     },
     {
       "@type": "Event",
+      "@id": "shiyu",
+      "name": {
+        "fr": "Shiyu, industrie ancienne du Paléolithique supérieur (~45 ka)",
+        "en": "Shiyu Initial Upper Palaeolithic (~45 ka)"
+      },
+      "hominin:icon": "🏹",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -45000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Yang et al., Nature Ecology & Evolution (2024) 10.1038/s41559-023-02294-4",
+      "description": {
+        "fr": "À Shiyu, un assemblage d’environ 45 ka réunit des traits attribués au début du Paléolithique supérieur.",
+        "en": "At Shiyu, an assemblage of about 45 ka combines features attributed to the Initial Upper Palaeolithic."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Shiyu, Shanxi, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 39.4,
+          "longitude": 112.3
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Étude lue en résumé. L’identité des fabricants repose sur une interprétation, pas sur un ADN de ce niveau.",
+        "en": "Abstract read only. The identity of the makers rests on interpretation, not on DNA from this layer."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des nouveautés en Chine du Nord",
+        "en": "New skills in northern China"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a environ 45 000 ans, à Shiyu, des groupes utilisaient des façons de faire nouvelles pour la région.",
+        "en": "About 45,000 years ago, at Shiyu, people used ways of working that were new in the region."
+      },
+      "hominin:plainOpen": {
+        "fr": "On discute encore de qui ils étaient et d’où venaient ces idées.",
+        "en": "Who they were and where these ideas came from is still discussed."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "aurignacian",
       "name": {
         "fr": "Culture Aurignacienne",
@@ -1038,6 +1173,51 @@
       "hominin:plainOpen": {
         "fr": "Des objets semblables ne veulent pas dire un seul peuple : plusieurs populations ont pu partager cette culture.",
         "en": "Similar objects do not mean a single people: several populations may have shared this culture."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "xiamabei-ochre",
+      "name": {
+        "fr": "Ocre de Xiamabei (~40 ka)",
+        "en": "Xiamabei ochre (~40 ka)"
+      },
+      "hominin:icon": "🔴",
+      "hominin:color": "#D07010",
+      "hominin:dateYearsBP": -40000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Wang et al., Nature (2022) 10.1038/s41586-022-04445-2",
+      "description": {
+        "fr": "Traces de préparation d’ocre et petits outils emmanchés à Xiamabei, il y a environ 40 ka.",
+        "en": "Evidence of ochre processing and small hafted tools at Xiamabei about 40 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Xiamabei, Nihewan Basin, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 40.2,
+          "longitude": 114.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Étude lue en résumé. L’usage de l’ocre ne dit pas à lui seul ce qu’elle signifiait.",
+        "en": "Abstract read only. Ochre use does not by itself show what it meant."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "De l’ocre rouge en Chine",
+        "en": "Red ochre in China"
+      },
+      "hominin:plainText": {
+        "fr": "À Xiamabei, il y a environ 40 000 ans, des humains préparaient de l’ocre, une terre colorante, et utilisaient de petits outils fixés sur un manche.",
+        "en": "At Xiamabei, about 40,000 years ago, people prepared ochre, a coloured earth, and used small tools set in handles."
+      },
+      "hominin:plainOpen": {
+        "fr": "À quoi servait cette ocre : la couleur, le travail des peaux, autre chose ?",
+        "en": "What was the ochre for: colour, working hides, something else?"
       }
     },
     {
@@ -1159,6 +1339,51 @@
       "hominin:plainOpen": {
         "fr": "D’autres chercheurs ne sont pas convaincus que des humains aient vécu là à cette époque.",
         "en": "Other researchers are not convinced that people lived there at that time."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "pedra-furada",
+      "name": {
+        "fr": "Serra da Capivara, Pedra Furada (occupation ancienne proposée)",
+        "en": "Serra da Capivara, Pedra Furada (proposed early occupation)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -24000,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Boëda et al., PLOS ONE (2021) 10.1371/journal.pone.0247965; Meltzer et al., Antiquity (1994) 10.1017/S0003598X00047414; Agnolín & Agnolín, The Holocene (2022) 10.1177/09596836221131707",
+      "description": {
+        "fr": "Des pierres taillées proposées dans la Serra da Capivara indiqueraient une présence humaine d’au moins 20 à 24 ka. D’autres chercheurs contestent l’origine humaine de dépôts anciens du Brésil.",
+        "en": "Stone artefacts proposed in the Serra da Capivara would indicate a human presence of at least 20–24 ka. Other researchers dispute the human origin of early Brazilian deposits."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Pedra Furada, Serra da Capivara, Brazil",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -8.83,
+          "longitude": -42.55
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La critique porte sur l’origine des pierres : chutes naturelles, ou frappes par des singes capucins. La date de 24 ka concerne un artefact d’un site voisin de la même région.",
+        "en": "The critique concerns how the stones were broken: natural falls, or capuchin monkeys. The 24 ka date concerns an artefact from a nearby site in the same area."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des humains au Brésil très tôt ?",
+        "en": "Humans in Brazil very early?"
+      },
+      "hominin:plainText": {
+        "fr": "Au nord-est du Brésil, des archéologues disent avoir trouvé des outils de pierre de plus de 20 000 ans.",
+        "en": "In north-east Brazil, archaeologists report stone tools more than 20,000 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces pierres ont-elles été taillées par des humains ? Les chercheurs ne sont pas d’accord.",
+        "en": "Were these stones shaped by humans? Researchers disagree."
       }
     },
     {
@@ -1539,6 +1764,186 @@
     },
     {
       "@type": "Event",
+      "@id": "cuncaicha",
+      "name": {
+        "fr": "Haute montagne des Andes, Cuncaicha (au moins 11,5 ka)",
+        "en": "High Andes, Cuncaicha (at least 11.5 ka)"
+      },
+      "hominin:icon": "⛰️",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -11500,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Rademaker et al., Science (2014) 10.1126/science.1258260",
+      "description": {
+        "fr": "Sites de chasseurs-cueilleurs à près de 4 500 m d’altitude au Pérou, probablement saisonniers.",
+        "en": "Hunter-gatherer sites at almost 4,500 m in Peru, probably used seasonally."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Cuncaicha, Pucuncho Basin, Peru",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -15.4,
+          "longitude": -72.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Étude lue en résumé. L’usage saisonnier est une interprétation.",
+        "en": "Abstract read only. Seasonal use is an interpretation."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Vivre à 4 500 mètres",
+        "en": "Living at 4,500 metres"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a au moins 11 500 ans, des chasseurs montaient déjà très haut dans les Andes, sans doute une partie de l’année.",
+        "en": "At least 11,500 years ago, hunters were already going very high in the Andes, probably for part of the year."
+      },
+      "hominin:plainOpen": {
+        "fr": "Comment leur corps s’est-il adapté au manque d’oxygène ?",
+        "en": "How did their bodies cope with thin air?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "gobekli-tepe",
+      "name": {
+        "fr": "Göbekli Tepe (~12 à 10 ka)",
+        "en": "Göbekli Tepe (~12 to 10 ka)"
+      },
+      "hominin:icon": "🏛️",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -11000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Dietrich et al., PLOS ONE (2019) 10.1371/journal.pone.0215214",
+      "description": {
+        "fr": "Grands bâtiments à piliers, avec de nombreuses traces de préparation de céréales et de chasse à la gazelle.",
+        "en": "Large pillared buildings, with abundant evidence of cereal processing and gazelle hunting."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Göbekli Tepe, Turkey",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 37.22,
+          "longitude": 38.92
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Étude lue en résumé ; la fonction du site est débattue. Les grands repas collectifs sont l’interprétation des auteurs.",
+        "en": "Abstract read only; the function of the site is debated. Large work feasts are the authors’ interpretation."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Göbekli Tepe",
+        "en": "Göbekli Tepe"
+      },
+      "hominin:plainText": {
+        "fr": "En Turquie, il y a plus de 10 000 ans, des groupes ont dressé de grands piliers de pierre. On y préparait beaucoup de céréales et on y chassait la gazelle.",
+        "en": "In Turkey, more than 10,000 years ago, people raised large stone pillars. They processed a lot of cereal there and hunted gazelle."
+      },
+      "hominin:plainOpen": {
+        "fr": "À quoi servait ce lieu ? Les chercheurs en discutent.",
+        "en": "What was this place for? Researchers discuss it."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "china-rice",
+      "name": {
+        "fr": "Le riz dans le bas Yangtsé (~13 à 11 ka)",
+        "en": "Rice in the lower Yangtze (~13 to 11 ka)"
+      },
+      "hominin:icon": "🍚",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -11000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Zuo et al., PNAS (2017) 10.1073/pnas.1704304114; Zhang et al., Science (2024) 10.1126/science.ade4487",
+      "description": {
+        "fr": "Domestication progressive : usage du riz sauvage vers 24 ka, culture avant domestication vers 13 ka, riz domestiqué vers 11 ka ; riz partiellement domestiqué à Shangshan au début de l’Holocène.",
+        "en": "A protracted process: wild rice used around 24 ka, pre-domestication cultivation around 13 ka, domesticated rice around 11 ka; partly domesticated rice at Shangshan at the start of the Holocene."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Shangshan, Lower Yangtze, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 29.45,
+          "longitude": 119.98
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumés lus. Les étapes reposent sur de petits restes végétaux (phytolithes) ; le rythme de la domestication reste discuté.",
+        "en": "Abstracts read only. The stages rest on tiny plant remains (phytoliths); the pace of domestication is still discussed."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Le riz commence en Chine",
+        "en": "Rice begins in China"
+      },
+      "hominin:plainText": {
+        "fr": "Dans la vallée du bas Yangtsé, le riz sauvage est peu à peu devenu une plante cultivée. Vers 11 000 ans, il porte déjà des signes de domestication.",
+        "en": "In the lower Yangtze valley, wild rice slowly became a crop. By about 11,000 years ago it already shows signs of domestication."
+      },
+      "hominin:plainOpen": {
+        "fr": "À quel moment a-t-il vraiment nourri les gens ?",
+        "en": "When did it really start to feed people?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "amazonia-early-crops",
+      "name": {
+        "fr": "Premières cultures en Amazonie (à partir de ~10,85 ka)",
+        "en": "Early crops in Amazonia (from ~10.85 ka)"
+      },
+      "hominin:icon": "🌱",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -10850,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Lombardo et al., Nature (2020) 10.1038/s41586-020-2162-7",
+      "description": {
+        "fr": "Dans les Llanos de Moxos, des milliers d’îlots forestiers créés par des humains portent des traces de cultures précoces.",
+        "en": "In the Llanos de Moxos, thousands of human-made forest islands hold evidence of early plant cultivation."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Llanos de Moxos, Bolivia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -14.5,
+          "longitude": -65.0
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Étude lue en résumé. Cultiver n’implique pas déjà des plantes entièrement domestiquées.",
+        "en": "Abstract read only. Cultivation does not imply fully domesticated plants yet."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des jardins en Amazonie",
+        "en": "Gardens in Amazonia"
+      },
+      "hominin:plainText": {
+        "fr": "À partir d’environ 10 800 ans, des habitants du sud-ouest de l’Amazonie cultivaient des plantes et créaient des îlots de forêt au milieu de la savane inondable.",
+        "en": "From about 10,800 years ago, people in south-west Amazonia grew plants and created forest islands in a flooded savannah."
+      },
+      "hominin:plainOpen": {
+        "fr": "Quelle place ces cultures avaient-elles dans leur alimentation ?",
+        "en": "How much of their food came from these crops?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "domestication",
       "name": {
         "fr": "Domestication caprins",
@@ -1575,6 +1980,186 @@
       "hominin:plainOpen": {
         "fr": "D’autres régions ont pu apprivoiser ces animaux de leur côté. Les chercheurs discutent encore du rôle de chacune.",
         "en": "Other regions may have domesticated these animals on their own. The role of each is still discussed."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "china-millet",
+      "name": {
+        "fr": "Le millet en Chine du Nord (~10,3 à 8,7 ka)",
+        "en": "Millet in northern China (~10.3 to 8.7 ka)"
+      },
+      "hominin:icon": "🌾",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -10000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Lu et al., PNAS (2009) 10.1073/pnas.0900158106",
+      "description": {
+        "fr": "À Cishan, des restes indiquent l’usage précoce du millet commun entre environ 10,3 et 8,7 ka.",
+        "en": "At Cishan, remains indicate early use of common millet between about 10.3 and 8.7 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Cishan, Hebei, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.57,
+          "longitude": 114.1
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumé lu. Ces dates reposent surtout sur une étude de restes microscopiques.",
+        "en": "Abstract read only. These dates rest mainly on one study of microscopic remains."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Le millet, l’autre céréale de Chine",
+        "en": "Millet, China’s other grain"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le nord de la Chine, plus sec, c’est le millet qui a été cultivé, il y a environ 10 000 ans.",
+        "en": "In the drier north of China, millet was the grain grown, about 10,000 years ago."
+      },
+      "hominin:plainOpen": {
+        "fr": "Comment ces premiers champs étaient-ils cultivés ?",
+        "en": "How were these first fields farmed?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "kuk-new-guinea",
+      "name": {
+        "fr": "Kuk, agriculture en Nouvelle-Guinée (~10,2 à 6,4 ka)",
+        "en": "Kuk, farming in New Guinea (~10.2 to 6.4 ka)"
+      },
+      "hominin:icon": "🍌",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -10000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Denham et al., Science (2003) 10.1126/science.1085255",
+      "description": {
+        "fr": "Traces de culture vers 10 220–9910 cal BP ; agriculture indépendante établie vers 6950–6440 cal BP.",
+        "en": "Traces of cultivation at 10,220–9910 cal BP; independent agriculture established by 6950–6440 cal BP."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Kuk Swamp, Papua New Guinea",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -5.78,
+          "longitude": 144.33
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumé lu.",
+        "en": "Abstract read only."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des champs en Nouvelle-Guinée",
+        "en": "Fields in New Guinea"
+      },
+      "hominin:plainText": {
+        "fr": "Dans un marais des hautes terres, des habitants ont commencé à cultiver il y a environ 10 000 ans, sans rien emprunter au Proche-Orient.",
+        "en": "In a highland swamp, people began cultivating about 10,000 years ago, without borrowing anything from the Near East."
+      },
+      "hominin:plainOpen": {
+        "fr": "Quelles plantes comptaient le plus au début ?",
+        "en": "Which plants mattered most at first?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "balsas-maize",
+      "name": {
+        "fr": "Le maïs au Mexique (~8,7 ka)",
+        "en": "Maize in Mexico (~8.7 ka)"
+      },
+      "hominin:icon": "🌽",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -8700,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Piperno et al., PNAS (2009) 10.1073/pnas.0812525106; Ranere et al., PNAS (2009) 10.1073/pnas.0812590106; Kistler et al., Science (2018) 10.1126/science.aav0207",
+      "description": {
+        "fr": "Restes de maïs et de courge domestiqués vers 8,7 ka dans la vallée du Balsas ; des formes encore partiellement domestiquées ont gagné l’Amérique du Sud, où l’amélioration s’est poursuivie.",
+        "en": "Domesticated maize and squash remains at about 8.7 ka in the Balsas valley; partly domesticated forms reached South America, where improvement continued."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Xihuatoxtla, Central Balsas, Mexico",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 18.3,
+          "longitude": -99.5
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumés lus. Le maïs n’est devenu un aliment de base que bien plus tard.",
+        "en": "Abstracts read only. Maize became a staple food only much later."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Le maïs vient du Mexique",
+        "en": "Maize comes from Mexico"
+      },
+      "hominin:plainText": {
+        "fr": "Le maïs descend d’une herbe sauvage du Mexique. Il y a près de 9 000 ans, on le cultivait déjà. Il a ensuite voyagé vers le sud.",
+        "en": "Maize descends from a wild Mexican grass. Almost 9,000 years ago it was already grown. It then travelled south."
+      },
+      "hominin:plainOpen": {
+        "fr": "Pourquoi a-t-il mis des milliers d’années à devenir une nourriture principale ?",
+        "en": "Why did it take thousands of years to become a main food?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "saharan-dairying",
+      "name": {
+        "fr": "Laiterie au Sahara vert (~7 à 6 ka)",
+        "en": "Dairying in the green Sahara (~7 to 6 ka)"
+      },
+      "hominin:icon": "🥛",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -6500,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Dunne et al., Nature (2012) 10.1038/nature11186",
+      "description": {
+        "fr": "Des graisses de lait dans des poteries montrent une pratique laitière chez des éleveurs d’Afrique du Nord au Ve millénaire av. J.-C.",
+        "en": "Milk fats in pottery show dairying by North African herders in the fifth millennium BC."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Takarkori, Tadrart Acacus, Libya",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 24.5,
+          "longitude": 10.5
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumé lu. Les analyses ne disent pas si les adultes digéraient le lait frais.",
+        "en": "Abstract read only. The analyses do not show whether adults could digest fresh milk."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Du lait au Sahara",
+        "en": "Milk in the Sahara"
+      },
+      "hominin:plainText": {
+        "fr": "Le Sahara était alors bien plus vert. Des éleveurs y utilisaient le lait de leurs animaux, il y a environ 7 000 ans.",
+        "en": "The Sahara was much greener then. Herders there used milk from their animals about 7,000 years ago."
+      },
+      "hominin:plainOpen": {
+        "fr": "Sous quelle forme le consommaient-ils ?",
+        "en": "In what form did they consume it?"
       }
     },
     {
@@ -1624,6 +2209,96 @@
     },
     {
       "@type": "Event",
+      "@id": "liangzhu",
+      "name": {
+        "fr": "Liangzhu, barrages et cité du riz (~5,1 ka)",
+        "en": "Liangzhu dams and rice-growing city (~5.1 ka)"
+      },
+      "hominin:icon": "🏙️",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -5100,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Liu et al., PNAS (2017) 10.1073/pnas.1710516114",
+      "description": {
+        "fr": "Un vaste système de barrages et de gestion de l’eau construit il y a environ 5 100 ans, lié à la société de Liangzhu.",
+        "en": "A large system of dams and water management built about 5,100 years ago, linked to Liangzhu society."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Liangzhu, Zhejiang, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 30.39,
+          "longitude": 119.99
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumé lu. L’article a fait l’objet d’une correction publiée.",
+        "en": "Abstract read only. The article has a published correction."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Les grands barrages de Liangzhu",
+        "en": "The great dams of Liangzhu"
+      },
+      "hominin:plainText": {
+        "fr": "Près de la ville actuelle de Hangzhou, une société qui cultivait le riz a construit de grands barrages il y a environ 5 000 ans.",
+        "en": "Near present-day Hangzhou, a rice-growing society built large dams about 5,000 years ago."
+      },
+      "hominin:plainOpen": {
+        "fr": "Comment le travail était-il organisé ?",
+        "en": "How was the work organised?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "caral",
+      "name": {
+        "fr": "Caral et le Norte Chico (~4,6 à 3,9 ka)",
+        "en": "Caral and the Norte Chico (~4.6 to 3.9 ka)"
+      },
+      "hominin:icon": "🔺",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -4600,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Shady Solís et al., Science (2001) 10.1126/science.1059519; Haas et al., Nature (2004) 10.1038/nature03146",
+      "description": {
+        "fr": "Architecture monumentale précoce sur la côte du Pérou, datée de 2627–1977 cal BC à Caral.",
+        "en": "Early monumental architecture on the coast of Peru, dated to 2627–1977 cal BC at Caral."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Caral, Supe Valley, Peru",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -10.89,
+          "longitude": -77.52
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumés lus. Les parts respectives de la pêche et de l’agriculture ont été débattues.",
+        "en": "Abstracts read only. The relative weight of fishing and farming has been debated."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Caral, des pyramides au Pérou",
+        "en": "Caral, pyramids in Peru"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a environ 4 600 ans, dans une vallée du Pérou, on construisait déjà de grandes plateformes et des places.",
+        "en": "About 4,600 years ago, people in a Peruvian valley were already building large platforms and plazas."
+      },
+      "hominin:plainOpen": {
+        "fr": "La pêche ou les champs : qu’est-ce qui nourrissait ces chantiers ?",
+        "en": "Fishing or fields: what fed these building works?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "stonehenge",
       "name": {
         "fr": "Stonehenge (~5 000 à 3 500 ans)",
@@ -1665,6 +2340,96 @@
       "hominin:plainOpen": {
         "fr": "Leur couleur est déduite de l’ADN d’un seul homme d’Angleterre, qui a vécu un millier d’années avant ces grandes pierres. Leur taille n’a pas été mesurée ; les premiers paysans d’Europe faisaient en moyenne 1,65 m pour les hommes et 1,51 m pour les femmes. Les chercheurs discutent encore de l’ordre des travaux et de la place des céréales.",
         "en": "Their colouring is inferred from the DNA of a single man from England, who lived about a thousand years before these great stones. Their height has not been measured; early farmers in Europe averaged 1.65 m for men and 1.51 m for women. Researchers still discuss the order of the building work and how much cereal was grown."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "chavin",
+      "name": {
+        "fr": "Chavín de Huántar (~3,2 à 2,5 ka)",
+        "en": "Chavín de Huántar (~3.2 to 2.5 ka)"
+      },
+      "hominin:icon": "🗿",
+      "hominin:color": "#D07010",
+      "hominin:dateYearsBP": -3000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Kembel & Haas, Journal of Archaeological Method and Theory (2013) 10.1007/s10816-013-9180-9; Rick et al., PNAS (2025) 10.1073/pnas.2425125122",
+      "description": {
+        "fr": "Grand centre cérémoniel des Andes, construit surtout vers 1200–800 av. J.-C. ; des tubes en os y portent des traces de plantes psychoactives.",
+        "en": "A major Andean ceremonial centre, built mainly around 1200–800 BC; bone tubes there carry traces of psychoactive plants."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Chavín de Huántar, Peru",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -9.59,
+          "longitude": -77.18
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumés lus. La chronologie du site a longtemps été discutée.",
+        "en": "Abstracts read only. The chronology of the site was long debated."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Chavín, un grand lieu de rituels",
+        "en": "Chavín, a great place of ritual"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a environ 3 000 ans, au Pérou, on venait à Chavín de Huántar pour des cérémonies dans des galeries et des places.",
+        "en": "About 3,000 years ago, in Peru, people came to Chavín de Huántar for ceremonies in galleries and plazas."
+      },
+      "hominin:plainOpen": {
+        "fr": "Jusqu’où s’étendait son influence ?",
+        "en": "How far did its influence reach?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "upano",
+      "name": {
+        "fr": "Villes-jardins de l’Upano (~2,5 à 1,4 ka)",
+        "en": "Upano garden cities (~2.5 to 1.4 ka)"
+      },
+      "hominin:icon": "🏘️",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -2500,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Rostain et al., Science (2024) 10.1126/science.adi6317",
+      "description": {
+        "fr": "En Amazonie équatorienne, plateformes, routes et champs drainés forment un réseau ancien d’habitat organisé.",
+        "en": "In Ecuadorian Amazonia, platforms, roads and drained fields form an early network of planned settlement."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Upano Valley, Ecuador",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -2.1,
+          "longitude": -78.1
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Résumé lu. Le nombre d’habitants n’est pas connu avec certitude.",
+        "en": "Abstract read only. The number of inhabitants is not known with certainty."
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des villes dans la forêt",
+        "en": "Towns in the forest"
+      },
+      "hominin:plainText": {
+        "fr": "Il y a environ 2 500 ans, au pied des Andes, en Équateur, des gens ont aménagé des plateformes, des routes et des champs en pleine Amazonie.",
+        "en": "About 2,500 years ago, at the foot of the Andes in Ecuador, people built platforms, roads and fields in Amazonia."
+      },
+      "hominin:plainOpen": {
+        "fr": "Combien de personnes vivaient là ?",
+        "en": "How many people lived there?"
       }
     }
   ]
