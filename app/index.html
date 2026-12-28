@@ -1944,9 +1944,12 @@ html[data-timeline-view="detailed"] #story-end-detailed { display: none; }
 .burger-tile span { color: var(--color-text-muted); }
 #burger-panel .burger-tile:hover { background: var(--color-primary-highlight); border-color: var(--color-primary); }
 .burger-tile:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.side-panel-header:has(.tell-species) { display: flex; align-items: flex-start; gap: var(--space-3); }
+/* Under the figure, in the corner of the pigmentation part: visible without scrolling. */
+.pigmentation-section:has(.tell-species) { position: relative; }
 .tell-species {
-  flex: 0 0 44px;
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-6);
   width: 44px;
   height: 44px;
   display: grid;
@@ -1965,8 +1968,6 @@ html[data-timeline-view="detailed"] #story-end-detailed { display: none; }
 .burger-reading summary { padding: 9px 0; font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--color-text); cursor: pointer; }
 .burger-reading summary:focus-visible { outline: 2px solid var(--color-primary); }
 #burger-panel .burger-reading p { margin: 0 0 var(--space-2); font-size: 14px; line-height: 1.5; color: var(--color-text); }
-#burger-panel .burger-reading .story-when { font-size: 12px; color: var(--color-text-muted); }
-.story-member { padding-bottom: var(--space-4); font-size: 14px; }
 #voice-subtitle {
   max-width: 560px;
   margin: 0;
@@ -3560,7 +3561,6 @@ html.demo-active .event-marker.demo-artifact-spotlight {
         <p id="story-end-title" data-i18n="ui.storyEnd">The story ends here. What next?</p>
         <button type="button" id="story-end-detailed" data-i18n="ui.storyEndDetailed">Discover in detail</button>
         <button type="button" id="story-end-replay" data-i18n="ui.storyEndReplay">Watch again</button>
-        <button type="button" id="story-end-read" data-i18n="ui.storyEndRead">Read the story</button>
       </div>
       <!-- What the voice reads. On screen for page translators (they may skip hidden text), clipped for everyone else. -->
       <div id="voice-script" translate="yes" aria-hidden="true"><p id="voice-on-text" data-i18n="ui.voiceOn">Voice on.</p><p id="voice-text"></p></div>
@@ -4745,7 +4745,6 @@ function mapSpeciesFocusClickIsKeep(target) {
   return !!(
     target.closest('.species-lane') ||
     target.closest('.tell-species') ||
-    target.closest('[data-story-species]') ||
     target.closest('#play-btn') ||
     target.closest('#mobile-play-btn') ||
     target.closest('#play-overlay-btn') ||
@@ -5869,7 +5868,6 @@ function renderPanel(species) {
   const html = `
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
       <div class="side-panel-header">
-        ${tellButtonHtml(species)}
         <div class="side-panel-header-text">
           <div class="period-label">${bandTipEscapeHtml(T('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end)))}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
@@ -5887,6 +5885,7 @@ function renderPanel(species) {
 
       <!-- Pigmentation -->
       <div class="pigmentation-section">
+        ${tellButtonHtml(species)}
         <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}${species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed', '(assumed)') : ''}</div>
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
@@ -9254,7 +9253,7 @@ function stepSpecies(step) {
   narrateSpecies(target, true);
 }
 
-/** End of the story: replay it, go deeper, or read it. */
+/** End of the story: replay it or go deeper. */
 function showStoryEnd() {
   document.getElementById('story-end').hidden = false;
 }
@@ -9280,59 +9279,10 @@ function initStoryControls() {
   on('story-end-close', hideStoryEnd);
   on('story-end-replay', function () { playStory(timelineViewMode); });
   on('story-end-detailed', function () { playStory('detailed'); });
-  on('story-end-read', function () { hideStoryEnd(); window.openBurgerMenu(); });
   on('burger-story-short', function () { window.closeBurgerMenu(); playStory('simple'); });
   on('burger-story-long', function () { window.closeBurgerMenu(); playStory('detailed'); });
 }
 document.addEventListener('DOMContentLoaded', initStoryControls);
-
-/**
- * Chapters of the written story: the species of the short story. The others go with the
- * chapter of the same row of the simple view that comes just before them.
- */
-function storyChapters() {
-  const rows = resolveSimpleTimelineGroups();
-  const byStart = function (a, b) { return a.start - b.start; };
-  const chapters = SPECIES_DATA.filter(function (s) { return s.storyText; }).sort(byStart)
-    .map(function (s) { return { lead: s, members: [s] }; });
-  SPECIES_DATA.filter(function (s) { return !s.storyText; }).forEach(function (s) {
-    const row = rows.find(function (g) { return g.memberIds.indexOf(s.id) >= 0; });
-    const own = chapters.filter(function (c) { return row && row.memberIds.indexOf(c.lead.id) >= 0; });
-    const before = own.filter(function (c) { return c.lead.start <= s.start; });
-    const chapter = before[before.length - 1] || own[0];
-    if (chapter) chapter.members.push(s);
-  });
-  chapters.forEach(function (c) { c.members.sort(byStart); });
-  return chapters;
-}
-
-/** The story to read, in the menu: more than the voice says, with what is still discussed. */
-function renderStoryMenu() {
-  const root = document.getElementById('story-chapters');
-  const E = bandTipEscapeHtml;
-  const opened = Array.from(root.querySelectorAll('details[open]')).map(function (d) { return d.dataset.chapter; });
-  root.innerHTML = storyChapters().map(function (c) {
-    return '<details data-chapter="' + E(c.lead.id) + '"' + (opened.indexOf(c.lead.id) >= 0 ? ' open' : '') + '><summary>' + E(c.lead.common) + '</summary>' +
-      c.members.map(function (s) {
-        return '<div class="story-member">' + (c.members.length > 1 ? '<strong>' + E(s.common) + '</strong>' : '') +
-          '<p class="story-when">' + scientificNameHtml(s.name) + ' · ' + E(spokenPeriod(s.start, s.end)) + '</p>' +
-          '<p>' + E(s.plainText) + '</p>' +
-          (s.plainOpen ? '<p>' + E(s.plainOpen) + '</p>' : '') +
-          '<button type="button" class="layer-btn" data-story-species="' + E(s.id) + '">' + E(uiT('storyOnMap', 'See on the map')) + '</button></div>';
-      }).join('') + '</details>';
-  }).join('');
-  root.querySelectorAll('[data-story-species]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      const s = speciesRecordByCatalogueId(b.dataset.storySpecies);
-      window.closeBurgerMenu();
-      hideStoryEnd();
-      if (isMobileViewport()) document.getElementById('tab-map').click();
-      setMapSpeciesFocus([s.id]);
-      pickSpeciesAtItsPeriod(s);
-      if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true });
-    });
-  });
-}
 
 function showNarrationNotice(text) {
   clearTimeout(_narration.noticeTimer);
@@ -15320,7 +15270,6 @@ function relocaliseData() {
   } else if (typeof updateMap === 'function') {
     updateMap();
   }
-  renderStoryMenu();
   restartNarrationInNewLanguage();
   // The data viewer drawer is refreshed by applyTranslations(), which runs from
   // the same 'languageChanged' handler; `_dv` is not reachable from this scope.
@@ -16874,7 +16823,6 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   function openBurger() {
     resumeOnClose = isPlaying;
     if (isPlaying) stopPlay();
-    renderStoryMenu();
     panel.classList.add('open');
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -17103,9 +17051,6 @@ const TRANSLATIONS = {
         storyEnd: 'The story ends here. What next?',
         storyEndDetailed: 'Discover in detail',
         storyEndReplay: 'Watch again',
-        storyEndRead: 'Read the story',
-        storyRead: 'The story to read',
-        storyOnMap: 'See on the map',
         knowTitle: 'How do we know?',
         knowBones: 'Bones',
         knowBonesBody: 'Most ancient species are known only from bones and teeth. Their shape tells us about height, brain size and the way of walking.',
@@ -17322,9 +17267,6 @@ const TRANSLATIONS = {
         storyEnd: 'L’histoire s’arrête ici. Et maintenant ?',
         storyEndDetailed: 'Découvrir en détail',
         storyEndReplay: 'Revoir',
-        storyEndRead: 'Lire l’histoire',
-        storyRead: 'L’histoire à lire',
-        storyOnMap: 'Voir sur la carte',
         knowTitle: 'Comment le sait-on ?',
         knowBones: 'Les os',
         knowBonesBody: 'La plupart des espèces anciennes ne sont connues que par des os et des dents. Leur forme renseigne sur la taille, le cerveau et la façon de marcher.',
@@ -18168,11 +18110,6 @@ bootWelcome();
         <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
       </div>
 
-      <!-- The story to read, chapter by chapter (renderStoryMenu) -->
-      <div class="burger-reading">
-        <div class="burger-section-title" data-i18n="ui.storyRead">The story to read</div>
-        <div id="story-chapters" translate="yes"></div>
-      </div>
       <div class="burger-reading">
         <div class="burger-section-title" data-i18n="ui.knowTitle">How do we know?</div>
         <details><summary data-i18n="ui.knowBones">Bones</summary><p data-i18n="ui.knowBonesBody">Most ancient species are known only from bones and teeth. Their shape tells us about height, brain size and the way of walking.</p></details>
