@@ -3955,8 +3955,8 @@ function setTimelineViewMode(mode) {
   _lastLaneLayoutKey = '';
   initTimeline();
   if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
-  if (isPlaying && !tellsShortStory()) {
-    // The species on stage has only had its short text, or none: tell it in full.
+  if (storyIsRunning() && !_narration.text) {
+    // The view chooses the story: tell the species on stage again, in short or in full.
     const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
     clearNarration();
     narrateSpecies(onStage, true);
@@ -8659,6 +8659,7 @@ function startPlay() {
   if (isPlaying) return;
   if (_narration.solo) { _narration.solo = false; clearNarration(); }
   isPlaying = true;
+  syncTellButton();
 
   const btn = document.getElementById('play-btn');
   const icon = document.getElementById('play-icon');
@@ -8743,6 +8744,7 @@ function stopPlay() {
   if (playInterval) clearInterval(playInterval);
   playInterval = null;
   pauseNarration();
+  syncTellButton();
   // Cancel rAF loops but leave markers visible (pause — figures stay in place)
   Object.keys(speciesFigures).forEach(function(id) {
     const e = speciesFigures[id];
@@ -8938,7 +8940,7 @@ function spokenMovementsArriving(from, to) {
 function narrationText(item) {
   const s = speciesOnStage(item.id);
   if (!s) return '';
-  if (item.brief) return s.storyText || '';
+  if (item.brief) return s.storyText || s.plainText || '';
   if (item.movement === null) return s.spokenText || s.plainText || '';
   const m = s.migrations[item.movement];
   return movementsAtTime(s).indexOf(m) >= 0 ? m.spokenText || '' : '';
@@ -9151,10 +9153,17 @@ function narrationIsSpeaking() {
   return _narration.on && _narration.busy && !_narration.blocked;
 }
 
-/** Add a species to the texts to read, then its movements already on the map. In simple view, only its short story, unless asked in full. */
-function narrateSpecies(species, inFull) {
+/**
+ * Add a species to the texts to read. The view chooses the story: the short one in simple view; in detailed
+ * view the full one, then its movements already on the map. A species without a short story is skipped by
+ * Play in simple view; when the reader asked for it, its plain text is read.
+ */
+function narrateSpecies(species, asked) {
   if (!narrationActive() || !species) return;
-  if (!inFull && tellsShortStory()) { queueNarration(species, null, true); return; }
+  if (tellsShortStory()) {
+    if (asked || species.storyText) queueNarration(species, null, true);
+    return;
+  }
   queueNarration(species, null);
   movementsAtTime(species).forEach(function (m) {
     if (m.spokenText) queueNarration(species, species.migrations.indexOf(m));
@@ -9163,7 +9172,7 @@ function narrateSpecies(species, inFull) {
 
 function queueNarration(species, movement, brief) {
   const n = _narration;
-  if (!narrationActive() || (brief && !species.storyText)) return;
+  if (!narrationActive()) return;
   if ((brief || !n.brief) && n.id === species.id && n.movement === movement) return;
   if (n.queue.some(function (x) { return x.id === species.id && x.movement === movement; })) return;
   n.queue.push({ id: species.id, movement: movement, brief: !!brief });
@@ -9173,7 +9182,7 @@ function queueNarration(species, movement, brief) {
 /** Read the species on display now, in place of whatever was being read. */
 function narrateDisplayedSpecies() {
   if (!selectedSpecies || _demoLockSelection) return;
-  if (_narration.talking && !_narration.brief && _narration.id === selectedSpecies.id) return;
+  if (_narration.talking && _narration.brief === tellsShortStory() && _narration.id === selectedSpecies.id) return;
   if (!isPlaying) _narration.solo = _narration.on;
   if (!narrationActive()) { clearNarration(); return; }
   clearNarration();
@@ -9272,15 +9281,20 @@ function giveUpNarration() {
   if (isPlaying) resumeNarration();
 }
 
-/** Play button of a species card: its own story, with its arrows on the map. Pressed again, it stops. */
+/** A story is being told, by Play or for one species, whatever started it and whatever the card shows. */
+function storyIsRunning() {
+  return isPlaying || (_narration.solo && _narration.busy);
+}
+
+/** Play button of a species card: its own story, with its arrows on the map. While any story runs, it stops it. */
 function tellSpecies(species) {
   const n = _narration;
-  if (n.solo && n.busy && n.id === species.id) {
+  if (isPlaying) { stopPlay(); return; }
+  if (storyIsRunning()) {
     n.solo = false;
     clearNarration();
     return;
   }
-  if (isPlaying) stopPlay();
   clearNarration();
   if (isMobileViewport()) switchMobileTabToMap(); // the arrows and the subtitles are there
   clearAllWalkingFigures();
@@ -9292,14 +9306,13 @@ function tellSpecies(species) {
   narrateSpecies(species, true);
 }
 
-function tellButtonState(species) {
-  const n = _narration;
-  const on = n.solo && n.busy && n.id === species.id;
+function tellButtonState() {
+  const on = storyIsRunning();
   return { on: on, label: on ? uiT('tellStop', 'Stop the story') : uiT('tellSpecies', 'Tell the story of this species') };
 }
 
 function tellButtonHtml(species) {
-  const s = tellButtonState(species);
+  const s = tellButtonState();
   return '<button type="button" class="tell-species" data-tell-species="' + bandTipEscapeHtml(species.id) + '" data-telling="' + s.on + '"' +
     ' title="' + escapeHtmlAttr(s.label) + '" aria-label="' + escapeHtmlAttr(s.label) + '">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M7 4v16l13-8z"/><path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
@@ -9307,9 +9320,8 @@ function tellButtonHtml(species) {
 
 function syncTellButton() {
   const b = document.querySelector('[data-tell-species]');
-  const species = b && speciesRecordByCatalogueId(b.dataset.tellSpecies);
-  if (!species) return;
-  const s = tellButtonState(species);
+  if (!b) return;
+  const s = tellButtonState();
   b.dataset.telling = String(s.on);
   b.title = s.label;
   b.setAttribute('aria-label', s.label);
