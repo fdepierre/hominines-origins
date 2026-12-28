@@ -1877,7 +1877,7 @@ html[data-map-ready="1"] #map {
   pointer-events: none;
 }
 .story-step {
-  display: none;
+  display: flex;
   align-items: center;
   gap: 6px;
   flex: 0 0 auto;
@@ -1890,7 +1890,12 @@ html[data-map-ready="1"] #map {
   cursor: pointer;
   pointer-events: auto;
 }
-html[data-timeline-view="detailed"]:not(.demo-active) .story-step { display: flex; }
+/* In simple view, they come with the story: the map stays clear until Play. */
+.story-step[hidden],
+html[data-timeline-view="simple"]:not(.story-started) #story-bar .story-step,
+html.demo-active #story-bar .story-step { display: none; }
+.story-step[aria-disabled="true"] { color: var(--color-text-muted); cursor: default; }
+.story-step[aria-disabled="true"] svg { opacity: 0.4; }
 .story-step:hover { background: var(--color-primary-highlight); }
 .story-step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .story-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -2578,7 +2583,8 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   z-index: 2200;
   pointer-events: none;
 }
-#demo-overlay[hidden] { display: none !important; }
+#demo-overlay[hidden],
+html:has(#burger-panel.open) #demo-overlay { display: none !important; } /* the open menu comes first */
 #demo-overlay .demo-chrome,
 #demo-overlay .demo-tooltip,
 #demo-overlay .demo-finale {
@@ -2607,10 +2613,8 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
 }
 .demo-chrome-actions {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--space-2);
 }
-.demo-chrome-actions button,
 .demo-finale-actions button {
   border: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -2622,12 +2626,10 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   cursor: pointer;
   font-family: var(--font-body);
 }
-.demo-chrome-actions button:hover,
 .demo-finale-actions button:hover {
   border-color: var(--color-primary);
   background: var(--color-primary-highlight);
 }
-.demo-chrome-actions .demo-btn-primary,
 .demo-finale-actions .demo-btn-primary {
   background: var(--color-primary);
   color: var(--color-text-inverse);
@@ -8656,6 +8658,7 @@ function setPlayToggleVisualPlaying(on) {
 
 /** Start the time interval, swap the icon to pause, spawn walking figures. */
 function startPlay() {
+  document.documentElement.classList.add('story-started');
   if (isPlaying) return;
   if (_narration.solo) { _narration.solo = false; clearNarration(); }
   isPlaying = true;
@@ -9327,10 +9330,11 @@ function syncTellButton() {
   b.setAttribute('aria-label', s.label);
 }
 
-/** Previous / next buttons of the detailed view. */
+/** Previous / next buttons of both stories. The short one only stops at the species it tells. */
 function stepSpecies(step) {
-  const order = SPECIES_DATA.slice().sort(function (a, b) { return a.start - b.start; });
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
+  const order = SPECIES_DATA.filter(function (s) { return s.id === id || !tellsShortStory() || s.storyText; })
+    .sort(function (a, b) { return a.start - b.start; });
   const at = order.findIndex(function (s) { return s.id === id; });
   const target = at < 0 ? order[0] : order[at + step];
   if (!target) return;
@@ -9380,8 +9384,8 @@ function initStoryControls() {
   });
   on('story-prev', function () { stepSpecies(-1); });
   on('story-next', function () { stepSpecies(1); });
-  on('burger-story-short', function () { window.closeBurgerMenu(); playStory('simple'); });
-  on('burger-story-long', function () { window.closeBurgerMenu(); playStory('detailed'); });
+  on('burger-story-short', function () { window.closeBurgerMenu(); demoController.exit(); playStory('simple'); });
+  on('burger-story-long', function () { window.closeBurgerMenu(); demoController.exit(); playStory('detailed'); });
 }
 document.addEventListener('DOMContentLoaded', initStoryControls);
 
@@ -17152,7 +17156,7 @@ var demoController = (function () {
 
   function setChromeCopy() {
     var title = document.getElementById('demo-title');
-    if (title) title.textContent = demoT('demoTitle', 'Discovering the application');
+    if (title) title.textContent = demoT('demoTitle', 'Introduction');
   }
 
   function setFinaleCopy() {
@@ -17211,7 +17215,7 @@ var demoController = (function () {
     resetFinaleLayout();
     var fin = finaleEl();
     if (fin) fin.hidden = true;
-    hideNext();
+    hideStepButtons();
     var ov = overlay();
     if (ov) {
       ov.hidden = true;
@@ -17315,6 +17319,11 @@ var demoController = (function () {
 
   function stepTravel() {
     var text = say('demoStep2', 'The timeline will take you through time. The arrows on the map will show you the movements.');
+    if (currentTime > firstOutOfAfricaSpecies().start) { // back from the object
+      setTime(firstOutOfAfricaSpecies().start);
+      showOnlyMilestone(null);
+      centreSmallMap(35, 24);
+    }
     spotlight(sapiensFigureEl(), 'demo-figure-spotlight');
     spotlight(sapiensLaneEl(), 'demo-lane-spotlight');
     playUntil(firstOutOfAfricaSpecies().end - 1000, 5000);
@@ -17348,6 +17357,7 @@ var demoController = (function () {
       ? say('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.')
       : say('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.');
     showOnlyMilestone(null);
+    setTimelineViewMode('simple');
     if (isMobileViewport()) {
       // On a phone the panel is behind an icon: show the icon, and stay on the map.
       placeTooltip(
@@ -17365,6 +17375,7 @@ var demoController = (function () {
   }
 
   function stepViews() {
+    setTimelineViewMode('simple');
     document.documentElement.classList.add('demo-all-lanes');
     var text = say('demoStepViews', 'The simple view will tell a short story. The detailed view will tell the story of each species.');
     var simple = document.getElementById('timeline-view-mode-simple');
@@ -17391,7 +17402,7 @@ var demoController = (function () {
   }
 
   function stepMenu() {
-    var text = say('demoStepMenu', 'This button will open the menu. Under “Tutorial”, you will be able to watch this explanation again, or play the short or the detailed story.');
+    var text = say('demoStepMenu', 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play the short or the detailed story.');
     setTimelineViewMode('simple');
     placeTooltip(text, [spotlight(document.getElementById('burger-btn'), 'demo-btn-spotlight')], 'burger');
     // Then the panel slides in, while the first sentence ends. It is shown, not opened
@@ -17403,17 +17414,17 @@ var demoController = (function () {
     }, 2000);
   }
 
-  /** Go to a step; a step that has nothing to show returns false and is passed over. */
-  function runStep(i) {
+  /** Go to a step; a step that has nothing to show returns false and is passed over, in the same direction. */
+  function runStep(i, direction) {
     clearTimers();
     stopDemoPlay();
     clearHighlights();
     hideTooltip();
     state.step = i;
     if (i >= state.steps.length) { showFinale(); return; }
-    if (state.steps[i]() === false) { runStep(i + 1); return; }
+    if (state.steps[i]() === false) { runStep(i + (direction || 1), direction); return; }
     var next = function () { if (state.active && state.step === i) runStep(i + 1); };
-    showNext(next);
+    showStepButtons(next);
     if (!state.reducedMotion) afterBubble(next);
   }
 
@@ -17430,7 +17441,7 @@ var demoController = (function () {
     setFinaleCopy();
     var fin = finaleEl();
     if (fin) fin.hidden = false;
-    hideNext();
+    hideStepButtons();
     narrateIntroduction(bubbleText());
   }
 
@@ -17463,18 +17474,23 @@ var demoController = (function () {
     return state.currentTip;
   }
 
-  function showNext(fn) {
-    var btn = document.getElementById('demo-next-btn');
-    btn.hidden = false;
-    btn.onclick = fn;
+  /** Previous / Next. On the first step, Previous stays in place but does nothing. */
+  function showStepButtons(next) {
+    var i = state.step;
+    var prevBtn = document.getElementById('demo-prev-btn');
+    var nextBtn = document.getElementById('demo-next-btn');
+    prevBtn.hidden = nextBtn.hidden = false;
+    prevBtn.setAttribute('aria-disabled', String(i === 0));
+    prevBtn.onclick = i === 0 ? null : function () { runStep(i - 1, -1); };
+    nextBtn.onclick = next;
   }
 
-  function hideNext() {
-    var btn = document.getElementById('demo-next-btn');
-    if (btn) {
+  function hideStepButtons() {
+    ['demo-prev-btn', 'demo-next-btn'].forEach(function (id) {
+      var btn = document.getElementById(id);
       btn.hidden = true;
       btn.onclick = null;
-    }
+    });
   }
 
   function resetFinaleLayout() {
@@ -18046,12 +18062,11 @@ const TRANSLATIONS = {
         welcomeIconArt: 'Artworks and traces',
         welcomeIconTools: 'Tools and objects',
         welcomeBlurb: 'Discover the application in less than a minute through the story of Homo sapiens.',
-        demoTitle: 'Discovering the application',
+        demoTitle: 'Introduction',
         demoSkip: 'Skip introduction',
         demoExit: 'Exit',
         demoPause: 'Pause',
         demoResume: 'Resume',
-        demoNext: 'Continue',
         demoExplore: 'Explore the application',
         demoReplay: 'Replay introduction',
         demoReplayMenu: 'Watch the introduction again',
@@ -18060,7 +18075,7 @@ const TRANSLATIONS = {
         demoStep4: 'Here is an object found by researchers. You will be able to click on it to learn more.',
         demoStepViews: 'The simple view will tell a short story. The detailed view will tell the story of each species.',
         demoStepVoice: 'This button will turn the voice on or off.',
-        demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this explanation again, or play the short or the detailed story.',
+        demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play the short or the detailed story.',
         demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
         demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
@@ -18232,7 +18247,7 @@ const TRANSLATIONS = {
         knowDebate: '« Débat actif »',
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         tutorial: 'Tutoriel',
-        tutoIntro: 'Explication',
+        tutoIntro: 'Découverte',
         tutoIntroSub: 'Comment ça marche',
         tutoShort: 'Récit court',
         tutoShortSub: 'Vue simple',
@@ -18265,16 +18280,15 @@ const TRANSLATIONS = {
         demoExit: 'Quitter',
         demoPause: 'Pause',
         demoResume: 'Reprendre',
-        demoNext: 'Continuer',
         demoExplore: 'Explorer l’application',
-        demoReplay: 'Rejouer la démo',
+        demoReplay: 'Revoir la découverte',
         demoReplayMenu: 'Revoir la découverte',
         demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
         demoStep2: 'La frise vous fera voyager dans le temps. Sur la carte, les flèches vous montreront les déplacements.',
         demoStep4: 'Voici un objet retrouvé par les chercheurs. Vous pourrez cliquer dessus pour en savoir plus.',
         demoStepViews: 'La vue simple fera un récit court. La vue détaillée racontera chaque espèce.',
         demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
-        demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette explication, ou lancer le récit court ou le récit détaillé.',
+        demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette découverte, ou lancer le récit court ou le récit détaillé.',
         demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
@@ -19019,7 +19033,7 @@ bootWelcome();
   <div id="burger-overlay"></div>
   <div id="burger-panel" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div id="burger-panel-header">
-      <div id="burger-app-title">Hominin<span>es</span></div>
+      <div id="burger-app-title">Hominin<span>es</span> Origins</div>
       <button id="burger-close" type="button" data-testid="burger-close">
         <span class="sr-only" data-i18n="ui.closeButton">Close</span>
         <span aria-hidden="true">✕</span>
@@ -19182,9 +19196,10 @@ bootWelcome();
 
   <div id="demo-overlay" hidden data-testid="demo-overlay" role="region" aria-labelledby="demo-title">
     <div class="demo-chrome">
-      <div class="demo-title" id="demo-title">Discovering the application</div>
+      <div class="demo-title" id="demo-title">Introduction</div>
       <div class="demo-chrome-actions">
-        <button type="button" id="demo-next-btn" hidden data-i18n="ui.demoNext">Continue</button>
+        <button type="button" id="demo-prev-btn" class="story-step" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5"/></svg><span data-i18n="ui.storyPrev">Previous</span></button>
+        <button type="button" id="demo-next-btn" class="story-step" hidden><span data-i18n="ui.storyNext">Next</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg></button>
       </div>
     </div>
     <svg class="demo-svg-arrows" id="demo-svg-arrows" aria-hidden="true">
