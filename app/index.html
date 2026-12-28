@@ -2641,7 +2641,7 @@ html.demo-active .timeline-segmented { overflow: visible; }
 /* One figure at a time: the others would hide what the arrow points at. */
 html.demo-active .maplibre-walking-figure:not(.demo-figure-spotlight) { visibility: hidden; }
 /* The menu is shown, not opened as a dialog (see stepMenu). */
-html.demo-menu-open #burger-panel { transform: translateX(0); pointer-events: none; }
+html.demo-menu-open #burger-panel { transform: translateX(0); pointer-events: none; outline: 2px solid var(--demo-accent); outline-offset: -2px; }
 html.demo-menu-open #demo-title { display: none; }
 html.demo-menu-open .demo-chrome { left: 336px; }
 /* The arrows cross the dates: leave only what they point at. */
@@ -2679,7 +2679,8 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   .welcome-landmark-icon { min-height: 72px; padding: 6px 4px; }
   .welcome-landmark-icon--figure .human-figure-svg { width: 44px; }
   .welcome-glyph { font-size: 18px; }
-  .demo-chrome { left: var(--space-3); top: 52px; justify-content: space-between; }
+  .demo-chrome { left: 58px; justify-content: space-between; flex-wrap: nowrap; }
+  .demo-title { font-size: var(--text-xs); }
   html.demo-menu-open .demo-chrome { left: var(--space-3); top: auto; bottom: var(--space-3); justify-content: flex-end; }
   html.demo-active .maplibregl-ctrl-top-right,
   html.demo-active #mobile-timeline-expand-btn { visibility: hidden; }
@@ -15422,7 +15423,7 @@ var demoController = (function () {
     function nearest(from, start, size) {
       return size <= 120 ? start + size / 2 : Math.max(start + 30, Math.min(from, start + size - 30));
     }
-    c.x = nearest(tr.left + tr.width / 2, c.r.left, c.r.width);
+    c.x = nearest(tr.left + tr.width * (isMobileViewport() ? 0.25 : 0.5), c.r.left, c.r.width);
     c.y = nearest(tr.top + tr.height / 2, c.r.top, c.r.height);
     return c;
   }
@@ -15432,9 +15433,12 @@ var demoController = (function () {
     var tr = tipEl().getBoundingClientRect();
     var level = c.y >= tr.top && c.y <= tr.bottom;
     if (level) return { x: c.x < tr.left ? tr.left : tr.right, y: tr.top + tr.height / 2 };
-    if (c.y < tr.top) return { x: tr.left + tr.width / 2, y: tr.top };
-    // On a phone the date is just under the middle of the bubble: pass beside it.
-    return { x: tr.left + tr.width * (isMobileViewport() ? 0.55 : 0.5), y: tr.bottom };
+    // Straight up to the menu button, and on a phone to the row of the species, away from the other arrow.
+    var straight = c.x < tr.left + 40 || (isMobileViewport() && c.r.width > 120);
+    if (c.y < tr.top && straight) return { x: Math.max(tr.left + 16, c.x), y: tr.top };
+    // On a phone the date is just above the middle of the bubble: pass beside it.
+    if (c.y < tr.top) return { x: tr.left + tr.width * (isMobileViewport() ? 0.56 : 0.5), y: tr.top };
+    return { x: tr.left + tr.width / 2, y: tr.bottom };
   }
 
   /** Stop beside the target, on the side of the bubble. */
@@ -15482,17 +15486,22 @@ var demoController = (function () {
       var panel = document.getElementById('side-panel').getBoundingClientRect();
       return { left: panel.left - box.width - 110, top: panel.top + 88 };
     }
+    if (where === 'burger') return { left: gap, top: 128 };
     if (where === 'menu') {
       var menu = document.getElementById('burger-panel').getBoundingClientRect();
-      var replay = document.getElementById('burger-replay-demo').getBoundingClientRect();
-      if (isMobileViewport()) return { left: gap, top: replay.bottom + 64 };
-      return { left: menu.width + 72, top: replay.top + replay.height / 2 - box.height / 2 };
+      if (isMobileViewport()) return { left: gap, top: window.innerHeight - box.height - 72 };
+      return { left: menu.width + gap, top: 128 };
     }
     if (where === 'tab') return { left: gap, top: timeline.bottom - box.height - 64 };
+    if (isMobileViewport()) {
+      // The map is small: leave it free, and use the empty rows under Homo sapiens.
+      var lane = rectCenter(sapiensLaneEl());
+      if (lane && where === 'object') return { left: gap, top: lane.r.top - box.height - 10 }; // the milestones stay in view
+      if (lane) return { left: gap, top: lane.r.bottom + 40 };
+    }
     // Low on the map, halfway between the map and the timeline: it points at both.
     var key = document.getElementById('map-key');
-    var side = key && !isMobileViewport() ? key.getBoundingClientRect().right + gap : gap;
-    return { left: side, top: timeline.top - box.height - (isMobileViewport() ? 12 : 40) };
+    return { left: key ? key.getBoundingClientRect().right + gap : gap, top: timeline.top - box.height - 40 };
   }
 
   function placeTooltip(text, anchors, where) {
@@ -15511,7 +15520,7 @@ var demoController = (function () {
   function layOutBubble(anchors, where) {
     var el = tipEl();
     var targets = anchors.filter(Boolean);
-    var last = '';
+    var last = null;
     state.arrowTargets = targets;
     el.style.left = '0px';
     el.style.right = 'auto';
@@ -15655,7 +15664,7 @@ var demoController = (function () {
     isPlaying = false;
   }
 
-  /** On a phone or a tablet the bubble covers the bottom of a small map: come closer, with the place in the middle. */
+  /** On a phone or a tablet the map is small: come closer, with the place in the middle. */
   function centreSmallMap(lng, lat) {
     var phone = isMobileViewport();
     if (!phone && document.getElementById('map').clientWidth > 900) return;
@@ -15723,7 +15732,7 @@ var demoController = (function () {
     placeTooltip(
       text,
       [onMap, onBand],
-      'map'
+      'object'
     );
   }
 
@@ -15775,16 +15784,16 @@ var demoController = (function () {
   }
 
   function stepMenu() {
-    var text = say('demoStepMenu', 'This menu, at the top left, will let you watch this introduction again and change the language.');
+    var text = say('demoStepMenu', 'This button will open the menu. There you will be able to watch this introduction again and change the language.');
     setTimelineViewMode('simple');
-    // Shown, not opened as a dialog: the voice button must stay within reach.
-    document.documentElement.classList.add('demo-menu-open');
-    document.getElementById('burger-panel-body').scrollTop = 0;
-    placeTooltip(
-      text,
-      [spotlight(document.getElementById('burger-replay-demo'), 'demo-btn-spotlight')],
-      'menu'
-    );
+    placeTooltip(text, [spotlight(document.getElementById('burger-btn'), 'demo-btn-spotlight')], 'burger');
+    // Then the panel slides in, while the first sentence ends. It is shown, not opened
+    // as a dialog: the voice button must stay within reach.
+    addTimer(function () {
+      document.getElementById('burger-panel-body').scrollTop = 0;
+      document.documentElement.classList.add('demo-menu-open');
+      layOutBubble([], 'menu');
+    }, 2000);
   }
 
   /** Go to a step; a step that has nothing to show returns false and is passed over. */
@@ -16410,7 +16419,7 @@ const TRANSLATIONS = {
         demoStep4: 'Here is an object found by researchers. You will be able to click on it to learn more.',
         demoStepViews: 'The simple view will show the main points. The detailed view will show each species.',
         demoStepVoice: 'This button will turn the voice on or off.',
-        demoStepMenu: 'This menu, at the top left, will let you watch this introduction again and change the language.',
+        demoStepMenu: 'This button will open the menu. There you will be able to watch this introduction again and change the language.',
         demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
         demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
@@ -16602,7 +16611,7 @@ const TRANSLATIONS = {
         demoStep4: 'Voici un objet retrouvé par les chercheurs. Vous pourrez cliquer dessus pour en savoir plus.',
         demoStepViews: 'La vue simple montrera l’essentiel. La vue détaillée montrera chaque espèce.',
         demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
-        demoStepMenu: 'Ce menu, en haut à gauche, vous permettra de revoir cette découverte et de changer la langue.',
+        demoStepMenu: 'Ce bouton ouvrira le menu. Vous pourrez y revoir cette découverte et changer la langue.',
         demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
