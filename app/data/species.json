@@ -142,6 +142,14 @@
       "hominin:plainOpen": {
         "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Notre histoire commence en Afrique, il y a environ 7 millions d’années. Toumaï est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Our story begins in Africa, about 7 million years ago. Toumaï may be the oldest known member of our family."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Toumaï, de son nom scientifique Sahelanthropus tchadensis. Il vivait il y a environ 7 millions d’années, dans l’actuel Tchad. On le connaît par un crâne et quelques os. Il mesurait sans doute entre un mètre dix et un mètre vingt. Ses canines étaient plus petites que celles des grands singes de son époque. Marchait-il debout ? Les chercheurs ne sont pas d’accord. On lui suppose un pelage sombre, car aucun reste ne le montre. C’est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Meet Toumaï, Sahelanthropus tchadensis. He lived about 7 million years ago, in what is now Chad. We know him from a skull and a few bones. He was probably between 110 and 120 centimetres tall. His canine teeth were smaller than those of the great apes of his time. Did he walk upright? Researchers do not agree. His dark fur is an assumption, because no remains show it. He may be the oldest known member of our family."
       }
     },
     {
@@ -282,6 +290,10 @@
       "hominin:plainOpen": {
         "fr": "Marchait-elle vraiment souvent debout ? Appartenait-elle à notre lignée ? Tous les chercheurs ne sont pas d’accord. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Did she really walk upright often? Did she belong to our lineage? Not all researchers agree. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Ardi, de son nom scientifique Ardipithecus ramidus. Elle vivait il y a environ 4,4 millions d’années, dans une forêt de l’actuelle Éthiopie. Elle mesurait environ un mètre vingt. Au sol, elle marchait sans doute debout. Mais son gros orteil écarté lui servait encore à grimper aux arbres. Marchait-elle souvent ainsi ? Et était-elle de notre lignée ? Les chercheurs mènent encore des recherches. On lui suppose un pelage sombre, car aucun reste ne le montre.",
+        "en": "Meet Ardi, Ardipithecus ramidus. She lived about 4.4 million years ago, in a forest in what is now Ethiopia. She was about 120 centimetres tall. On the ground, she probably walked upright. But her wide-set big toe still helped her climb trees. Did she often walk this way? And did she belong to our lineage? Researchers are still working on it. Her dark fur is an assumption, because no remains show it."
       }
     },
     {
@@ -463,8 +475,16 @@
         "en": "This is the species of the famous Lucy, who lived in East Africa. It walked upright but could still climb well. Its brain was about three times smaller than ours. It may be one of our ancestors."
       },
       "hominin:plainOpen": {
-        "fr": "On discute encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "fr": "Les chercheurs discutent encore du temps passé dans les arbres et du lien exact avec nous. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici la célèbre Lucy. Son squelette a été trouvé en Éthiopie, et il a environ 3,2 millions d’années. Son espèce s’appelle Australopithecus afarensis. Elle a vécu en Afrique de l’Est pendant plus d’un million d’années. Lucy marchait debout, mais grimpait encore bien aux arbres. Son cerveau était environ trois fois plus petit que le nôtre. Elle mesurait environ un mètre cinq. Les hommes de son espèce mesuraient un mètre cinquante. Elle avait sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre. Son espèce est peut-être l’un de nos ancêtres. Les chercheurs en discutent encore.",
+        "en": "Meet the famous Lucy. Her skeleton was found in Ethiopia, and it is about 3.2 million years old. Her species is called Australopithecus afarensis. It lived in East Africa for more than a million years. Lucy walked upright, but could still climb trees well. Her brain was about three times smaller than ours. She was about 105 centimetres tall. The men of her species were about 150. She probably had dark fur over light skin. This is an assumption, because no remains show it. Her species may be one of our ancestors. Researchers are still discussing it."
+      },
+      "hominin:storyText": {
+        "fr": "Puis voici Lucy et les siens, en Afrique de l’Est. Ils marchent debout, mais grimpent encore bien aux arbres.",
+        "en": "Then come Lucy and her kind, in East Africa. They walk upright, but still climb trees well."
       }
     },
     {
@@ -590,6 +610,10 @@
       "hominin:plainOpen": {
         "fr": "Son espèce et son âge sont tous deux discutés. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Its species and its age are both disputed. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Little Foot, « petit pied » en anglais. C’est un australopithèque, un groupe de lointains parents qui a vécu en Afrique. Son squelette est complet à plus de 90 %. Il a été trouvé dans une grotte d’Afrique du Sud. Ses bras étaient plus courts que ses jambes, et son cerveau était petit. Il aurait environ 3,7 millions d’années, mais les chercheurs discutent encore de son âge. Et de son espèce. On lui suppose un pelage sombre, car aucun reste ne le montre.",
+        "en": "Meet Little Foot. This is an australopith, one of a group of distant relatives who lived in Africa. The skeleton is more than 90% complete. It was found in a cave in South Africa. The arms were shorter than the legs, and the brain was small. It may be about 3.7 million years old, but researchers are still discussing its age. And its species. Its dark fur is an assumption, because no remains show it."
       }
     },
     {
@@ -705,6 +729,10 @@
       "hominin:plainOpen": {
         "fr": "Elle attend encore un nom et une place dans notre famille. L’image montrée ici est donc supposée.",
         "en": "It still awaits a name and a place in our family. The picture shown here is therefore assumed."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici une espèce qui n’a pas encore de nom. On n’en connaît que des dents, trouvées à Ledi-Geraru, en Éthiopie. Elles ont environ 2,8 à 2,6 millions d’années. Elles ne ressemblent à celles d’aucune espèce déjà nommée. Une étude de 2025 précise qu’au moins trois lignées ont vécu dans la région vers cette époque. L’une d’elles est le genre Homo, le nôtre. De cette espèce sans nom, on ne connaît ni la taille, ni le visage. L’image montrée ici est donc supposée.",
+        "en": "Here is a species that has no name yet. We only know its teeth, found at Ledi-Geraru, in Ethiopia. They are about 2.8 to 2.6 million years old. They do not match those of any species already named. A 2025 study reports that at least three lineages lived in the region around that time. One of them is the genus Homo, our own. We know neither the height nor the face of this unnamed species. The picture shown here is therefore an assumption."
       }
     },
     {
@@ -879,6 +907,14 @@
       "hominin:plainOpen": {
         "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Some think that this name actually covers several species. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Homo habilis est l’un des premiers membres de notre genre, Homo. On l’associe à des outils de pierre simples.",
+        "en": "Homo habilis is one of the first members of our genus, Homo. It is associated with simple stone tools."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici l’homme habile, Homo habilis. C’est l’un des premiers membres du genre Homo, le nôtre. Il vivait en Afrique, il y a environ 2,4 à 1,4 millions d’années. Il avait de longs bras, et un cerveau un peu plus gros que celui des australopithèques. On l’associe à des outils simples, des galets taillés et des éclats de pierre. Les hommes mesuraient environ un mètre trente, et les femmes entre un mètre et un mètre vingt. On lui suppose un reste de pelage, sur une peau claire. Ce nom regroupe peut-être plusieurs espèces.",
+        "en": "Meet Handy Man, Homo habilis. This is one of the first members of the genus Homo, our own. He lived in Africa, about 2.4 to 1.4 million years ago. He had long arms, and a brain a little larger than that of the australopiths. He is linked to simple tools, chipped pebbles and stone flakes. Men were about 130 centimetres tall, and women between 100 and 120. He is assumed to have kept some fur, over light skin. This name may cover several species."
       }
     },
     {
@@ -1006,6 +1042,10 @@
           "note": {
             "fr": "Dmanisi a été occupé entre 1,85 et 1,78 million d’années. Les ancêtres auraient quitté l’Afrique plus tôt ; la route n’est pas connue.",
             "en": "Dmanisi was occupied from 1.85 to 1.78 million years ago. The ancestors are thought to have left Africa earlier; the route is not known."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre un voyage de l’Afrique au Caucase. Des humains occupaient Dmanisi il y a 1,85 à 1,78 million d’années. Leurs ancêtres auraient quitté l’Afrique plus tôt. Mais leur route n’est pas connue.",
+            "en": "The arrow shows a journey from Africa to the Caucasus. People occupied Dmanisi from 1.85 to 1.78 million years ago. Their ancestors are thought to have left Africa earlier. But their route is not known."
           }
         }
       ],
@@ -1032,8 +1072,12 @@
         "en": "These humans lived in what is now Georgia about 1.8 million years ago. They are among the oldest known outside Africa. They stood about 1.5 m tall, had a small brain and used simple stone tools."
       },
       "hominin:plainOpen": {
-        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? On en discute. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "fr": "Forment-ils une espèce à part ou un groupe d’Homo erectus ? Les chercheurs en discutent encore. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Are they a separate species or a group of Homo erectus? This is debated. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les humains de Dmanisi, Homo erectus georgicus. Ils vivaient dans l’actuelle Géorgie, il y a environ 1,8 million d’années. Ils comptent parmi les plus anciens connus hors d’Afrique. Ils mesuraient environ un mètre cinquante. Leur cerveau était petit, et leurs outils de pierre étaient simples. On leur suppose une peau claire, sous un reste de pelage, car on n’a pas leur ADN. Forment-ils une espèce à part, ou un groupe d’Homo erectus ? Les chercheurs en discutent encore.",
+        "en": "Meet the people of Dmanisi, Homo erectus georgicus. They lived in what is now Georgia, in the Caucasus, about 1.8 million years ago. They are among the oldest known outside Africa. They were about 150 centimetres tall. Their brain was small, and their stone tools were simple. They are assumed to have had light skin under some remaining fur, because we do not have their DNA. Are they a separate species, or a group of Homo erectus? Researchers are still discussing it."
       }
     },
     {
@@ -1240,6 +1284,10 @@
           "note": {
             "fr": "Une équipe place l’arrivée à Java il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Le point de départ sur le continent n’est pas connu.",
             "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre son voyage vers l’île de Java. Une étude de 2020 le place il y a environ 1,3 million d’années. Une étude de 2022 propose bien plus tôt, environ 1,8 million. Et personne ne sait d’où il est parti exactement.",
+            "en": "The arrow shows his journey to the island of Java. A 2020 study places it about 1.3 million years ago. A 2022 study suggests much earlier, about 1.8 million. And nobody knows exactly where he set out from."
           }
         }
       ],
@@ -1278,6 +1326,14 @@
       "hominin:plainOpen": {
         "fr": "Ce nom regroupe peut-être plusieurs espèces. Sa peau est devenue foncée, sans doute il y a environ 1,2 million d’années : c’est une estimation tirée des gènes d’humains actuels.",
         "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici l’homme debout, Homo erectus. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que notre espèce, jusqu’ici. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Il taillait des bifaces, des outils de pierre en forme d’amande. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels. Et ce nom regroupe peut-être plusieurs espèces.",
+        "en": "Meet Upright Man, Homo erectus. He lived in Africa and Asia for more than one and a half million years. That is far longer than our own species, so far. His body was close to ours, built for walking long distances. But his brain was smaller, and his forehead sloped back. Heights ranged from 130 to 185 centimetres. He made handaxes, almond-shaped stone tools. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people. And this name may cover several species."
+      },
+      "hominin:storyText": {
+        "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années.",
+        "en": "Meet Homo erectus, Upright Man. He lived in Africa and Asia for more than one and a half million years."
       }
     },
     {
@@ -1426,8 +1482,16 @@
         "en": "These humans lived in Spain, in the Atapuerca area, about one million years ago. Some features of their face looked like ours. Marks on their bones show that some were eaten by other humans."
       },
       "hominin:plainOpen": {
-        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
-        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+        "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 change cette idée : elle précise que ce seraient plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study changes this idea: it suggests that they were cousins instead. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Il y a environ un million d’années, des humains vivent en Espagne. Leur visage ressemble au nôtre par certains traits.",
+        "en": "About one million years ago, humans live in Spain. Some features of their face look like ours."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les humains d’Atapuerca, Homo antecessor. Ils vivaient en Espagne, il y a environ un million d’années. Leur visage ressemblait au nôtre par certains traits, mais leur cerveau était plus petit. Ils mesuraient au moins un mètre soixante-huit. Des marques sur leurs os montrent que certains ont été mangés par d’autres humains. On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 change cette idée : elle précise que ce seraient plutôt des cousins. Leur peau foncée est supposée, car on n’a pas leur ADN.",
+        "en": "Meet the people of Atapuerca, Homo antecessor. They lived in Spain, about a million years ago. Their face was like ours in some ways, but their brain was smaller. They were at least 168 centimetres tall. Marks on their bones show that some were eaten by other humans. They were long thought to be close to the ancestor we share with Neanderthals. A 2026 study changes this idea: it suggests that they were cousins instead. Their dark skin is an assumption, because we do not have their DNA."
       }
     },
     {
@@ -1620,6 +1684,14 @@
       "hominin:plainOpen": {
         "fr": "Combien d’espèces, et sous quel nom ? Rien n’est tranché, faute d’ADN suffisant. Leur couleur de peau est supposée.",
         "en": "How many species, and under what name? Nothing is settled, for lack of enough DNA. Their skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "En Chine, des crânes anciens intriguent encore les chercheurs. Certains semblent être ceux des Dénisoviens, de proches cousins de Néandertal.",
+        "en": "In China, ancient skulls still puzzle researchers. Some seem to be Denisovans, close cousins of the Neanderthals."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici des humains de Chine, parfois appelés Homo longi. Plusieurs crânes anciens n’y ressemblent ni à Homo erectus, ni à nous. L’un des cerveaux compte parmi les plus gros connus. Certains chercheurs les réunissent sous ce nom, d’autres proposent Homo juluensis. D’autres encore jugent qu’il est trop tôt pour choisir. Certains de ces fossiles semblent être des Dénisoviens, de proches cousins de Néandertal. On ne connaît pas leur taille. Leur peau foncée est supposée, car l’ADN manque.",
+        "en": "Meet some humans of China, sometimes called Homo longi. Several ancient skulls there look neither like Homo erectus nor like us. One of the brains is among the largest known. Some researchers group them under this name, others propose Homo juluensis. Others still think it is too early to choose. Some of these fossils seem to be Denisovans, close cousins of Neanderthals. Their height is not known. Their dark skin is an assumption, because DNA is lacking."
       }
     },
     {
@@ -1812,6 +1884,10 @@
           "note": {
             "fr": "Ce déplacement vient d’un modèle des climats et des habitats passés, pas de fossiles qui jalonneraient une route.",
             "en": "This movement comes from a model of past climates and habitats, not from fossils that trace a route."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre un voyage possible, de l’Afrique à l’Europe, il y a environ 700 000 à 600 000 ans. C’est une hypothèse. Elle vient d’une étude de 2022, fondée sur un modèle des climats passés. Aucun fossile ne jalonne cette route.",
+            "en": "The arrow shows a possible journey from Africa to Europe, about 700,000 to 600,000 years ago. This is a hypothesis. It comes from a 2022 study, based on a model of past climates. No fossils mark this route."
           }
         }
       ],
@@ -1840,6 +1916,14 @@
       "hominin:plainOpen": {
         "fr": "Beaucoup de chercheurs se demandent si c’est vraiment une seule espèce. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Many researchers wonder whether this is really a single species. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Homo heidelbergensis est grand et robuste. C’est peut-être l’ancêtre des Néandertaliens, voire le nôtre.",
+        "en": "Homo heidelbergensis is tall and sturdy. It may be the ancestor of the Neanderthals, and possibly ours."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Homo heidelbergensis. On donne ce nom à des humains grands et robustes, qui vivaient en Afrique et en Europe. Les hommes mesuraient environ un mètre soixante-quinze, et les femmes un mètre cinquante-sept. Leur cerveau approchait la taille du nôtre. Ils taillaient de beaux bifaces, des outils de pierre à deux faces. Ce sont peut-être les ancêtres des Néandertaliens, voire les nôtres. Mais est-ce vraiment une seule espèce ? Beaucoup de chercheurs en doutent. Leur peau foncée est supposée, car on n’a pas leur ADN.",
+        "en": "Meet Homo heidelbergensis. This name is given to tall, sturdy humans who lived in Africa and Europe. Men were about 175 centimetres tall, and women about 157. Their brain was close to ours in size. They made fine handaxes, stone tools worked on both sides. They may be the ancestors of the Neanderthals, or even ours. But is this really a single species? Many researchers doubt it. Their dark skin is an assumption, because we do not have their DNA."
       }
     },
     {
@@ -2075,6 +2159,10 @@
           "note": {
             "fr": "Les outils de la grotte de Chagyrskaya ressemblent à ceux d’Europe de l’Est. Un génome de la grotte est aussi plus proche de ceux des Néandertaliens de l’Ouest que d’un génome plus ancien de l’Altaï. Les dates sont celles de l’occupation de la grotte ; l’étude génétique place le déplacement plus tôt, il y a environ 120 000 à 80 000 ans.",
             "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
+          },
+          "hominin:spokenText": {
+            "fr": "Suivez la flèche. Des Néandertaliens sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Ils y vivaient il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
+            "en": "Follow the arrow. Some Neanderthals probably went from eastern Europe to the Altai, in Siberia. They lived there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
           }
         }
       ],
@@ -2123,6 +2211,14 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
         "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les Néandertaliens, Homo neanderthalensis, nos plus proches cousins. Ils vivaient en Europe et en Asie de l’Ouest. Ils étaient trapus et musclés, et leur cerveau était aussi gros que le nôtre. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns étaient peut-être roux, à la peau claire, mais les chercheurs en discutent encore. Ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes portent encore une petite part de leur ADN, surtout hors d’Afrique. Et on ne sait pas bien pourquoi ils ont disparu.",
+        "en": "Meet the Neanderthals, Homo neanderthalensis, our closest cousins. They lived in Europe and western Asia. They were stocky and muscular, and their brain was as large as ours. Men were about 164 centimetres tall, and women about 155. Their DNA suggests rather dark skin and brown eyes. A few may have had red hair and light skin, but researchers are still discussing it. They had children with our ancestors. Many people still carry a small share of their DNA, especially outside Africa. And we do not really know why they disappeared."
+      },
+      "hominin:storyText": {
+        "fr": "Les Néandertaliens vivent en Europe et en Asie de l’Ouest. Ce sont nos plus proches cousins.",
+        "en": "The Neanderthals live in Europe and western Asia. They are our closest cousins."
       }
     },
     {
@@ -2330,6 +2426,10 @@
       "hominin:plainOpen": {
         "fr": "On connaît mal leur mode de vie, et l’on ignore si d’autres crânes chinois leur appartiennent. Leur peau foncée est déduite de l’ADN de très peu d’individus.",
         "en": "Little is known about how they lived, and whether other Chinese skulls belong to them. Their dark skin is deduced from the DNA of very few individuals."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les Dénisoviens, parfois appelés Homo denisova. Ce sont de proches cousins des Néandertaliens. On les a découverts grâce à l’ADN d’un os de doigt, trouvé dans une grotte de Sibérie. En 2025, un crâne chinois surnommé Dragon Man leur a été rattaché. Les hommes mesuraient peut-être plus d’un mètre quatre-vingts. L’ADN fait penser à une peau, des cheveux et des yeux foncés, mais très peu d’individus ont été étudiés. On connaît mal leur mode de vie. Des habitants d’Asie et d’Océanie portent encore une part de leur ADN.",
+        "en": "Meet the Denisovans, sometimes called Homo denisova. They are close cousins of the Neanderthals. They were discovered through the DNA of a finger bone, found in a cave in Siberia. In 2025, a Chinese skull nicknamed Dragon Man was linked to them. Men may have been more than 180 centimetres tall. DNA suggests dark skin, hair and eyes, but very few individuals have been studied. Little is known about how they lived. People in Asia and Oceania still carry a share of their DNA."
       }
     },
     {
@@ -2485,6 +2585,14 @@
       "hominin:plainOpen": {
         "fr": "Enterrait-il ses morts ? Se servait-il du feu ? Une équipe l’affirme, d’autres jugent les preuves insuffisantes. Sa couleur de peau est supposée : on n’a pas son ADN.",
         "en": "Did it bury its dead? Did it use fire? One team says so, others find the evidence insufficient. Its skin colour is assumed: we do not have its DNA."
+      },
+      "hominin:storyText": {
+        "fr": "En Afrique du Sud vit Homo naledi. Son cerveau est petit, mais ses mains sont habiles.",
+        "en": "Homo naledi lives in South Africa. Its brain is small, but its hands are skilful."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Homo naledi, découvert au fond d’une grotte d’Afrique du Sud. Il vivait il y a environ 300 000 ans, alors que notre espèce existait déjà ailleurs en Afrique. Il mesurait environ un mètre quarante-cinq. Son cerveau était petit, mais ses mains étaient habiles. Il marchait bien debout, et savait aussi grimper. Enterrait-il ses morts ? Une étude de 2024 juge les preuves insuffisantes. Une étude de 2025 affirme au contraire que oui. Les chercheurs ne sont pas d’accord non plus sur son usage du feu. Sa peau foncée est supposée, car on n’a pas son ADN.",
+        "en": "Meet Homo naledi, discovered deep in a cave in South Africa. He lived about 300,000 years ago, when our species already existed elsewhere in Africa. He was about 145 centimetres tall. His brain was small, but his hands were skilful. He walked upright well, and could also climb. Did he bury his dead? A 2024 study finds the evidence too weak. A 2025 study claims that he did. Researchers do not agree on his use of fire either. His dark skin is an assumption, because we do not have his DNA."
       }
     },
     {
@@ -2660,8 +2768,16 @@
         "en": "These are the first known members of our species. Their remains were found from Morocco to Ethiopia, not in a single region. They probably had very dark skin."
       },
       "hominin:plainOpen": {
-        "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
+        "fr": "Les chercheurs discutent encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
         "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Et voici notre espèce, Homo sapiens. Ses premiers membres connus vivent en Afrique, et ils ont sans doute la peau très foncée.",
+        "en": "And here is our species, Homo sapiens. Its first known members live in Africa, and they probably have very dark skin."
+      },
+      "hominin:spokenText": {
+        "fr": "Et voici notre espèce, Homo sapiens. Ses premiers membres connus vivaient en Afrique, il y a environ 300 000 ans. Leurs restes ont été trouvés du Maroc à l’Éthiopie, et pas dans une seule région. Notre espèce est-elle née en un seul endroit, ou à l’échelle de tout le continent ? Les chercheurs en discutent encore. Leur cerveau était aussi gros que le nôtre. Avec le temps, ils ont fabriqué des pointes de pierre fines et des perles en coquillage. Ils avaient sans doute la peau très foncée. On le suppose, car on n’a pas leur ADN.",
+        "en": "And here is our species, Homo sapiens. Its first known members lived in Africa, about 300,000 years ago. Their remains were found from Morocco to Ethiopia, not in a single region. Was our species born in one place, or across the whole continent? Researchers are still discussing it. Their brain was as large as ours. Over time, they made fine stone points and shell beads. They probably had very dark skin. This is an assumption, because we do not have their DNA."
       }
     },
     {
@@ -2749,8 +2865,8 @@
           "lng": 35.5,
           "radius": 600000,
           "note": {
-            "fr": "1ère présence hors Afrique",
-            "en": "First presence outside Africa"
+            "fr": "Israël, territoires palestiniens, Liban, Syrie, Jordanie. Fossiles trouvés en Israël",
+            "en": "Israel, Palestinian territories, Lebanon, Syria, Jordan. Fossils found in Israel"
           }
         }
       ],
@@ -2818,6 +2934,10 @@
           "note": {
             "fr": "Plusieurs arrivées en Asie du Sud-Ouest sont possibles pendant cette période. Le tracé est schématique.",
             "en": "Several dispersals into Southwest Asia are possible in this period. The route is schematic."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre leur voyage, du nord-est de l’Afrique au Levant. Plusieurs arrivées sont possibles, il y a environ 130 000 à 75 000 ans. Le tracé ne montre pas leur route exacte.",
+            "en": "The arrow shows their journey from north-east Africa to the Levant. Several arrivals are possible, about 130,000 to 75,000 years ago. The line does not show their exact route."
           }
         }
       ],
@@ -2842,15 +2962,29 @@
           "name": "Neubauer et al. (2018) 10.1126/sciadv.aao5961",
           "identifier": "10.1126/sciadv.aao5961",
           "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Blinkhorn et al. (2021) 10.1038/s41598-021-82257-6",
+          "identifier": "10.1038/s41598-021-82257-6",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Stewart et al. (2020) 10.1126/sciadv.aba8940",
+          "identifier": "10.1126/sciadv.aba8940",
+          "hominin:supports": "chronology"
         }
       ],
       "hominin:plainText": {
-        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, dans l’actuel Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
-        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in what is now Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, au Levant. Cette région couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in the Levant. Today this region covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
       },
       "hominin:plainOpen": {
         "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "They do not seem to be the ancestors of people today: other departures from Africa followed. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:spokenText": {
+        "fr": "Certains Homo sapiens sortent tôt d’Afrique. Il y a environ 130 000 à 90 000 ans, ils vivaient au Levant, une région à l’est de la Méditerranée. Elle couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Une étude de 2020 leur attribue aussi des empreintes de pas en Arabie saoudite, vieilles d’environ 110 000 à 120 000 ans. Ils étaient grands : environ un mètre quatre-vingt-cinq pour les hommes, et un mètre soixante-dix pour les femmes. Ils utilisaient de l’ocre, un colorant rouge, et portaient sans doute des coquillages. Ils enterraient certains de leurs morts. Leur peau, sans doute très foncée, est supposée, car on n’a pas leur ADN. Ils ne semblent pas être les ancêtres des humains d’aujourd’hui. D’autres départs ont suivi.",
+        "en": "Some Homo sapiens left Africa early. About 130,000 to 90,000 years ago, they lived in the Levant, a region east of the Mediterranean. Today it covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. A 2020 study also links them to footprints in Saudi Arabia, about 110,000 to 120,000 years old. They were tall: about 185 centimetres for men, and 170 for women. They used ochre, a red colouring, and probably wore shells. They buried some of their dead. Their skin, probably very dark, is an assumption, because we do not have their DNA. They do not seem to be the ancestors of people today. Other departures followed."
       }
     },
     {
@@ -3027,6 +3161,10 @@
           "note": {
             "fr": "La date est débattue : il y a environ 70 000 à 60 000 ans pour certaines études, environ 50 000 pour d’autres. Le plateau perse est un lieu de séjour proposé.",
             "en": "The date is debated: about 70,000 to 60,000 years ago for some studies, about 50,000 for others. The Persian plateau is one proposed place of stay."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre la grande sortie d’Afrique. Une étude de 2024 la place il y a environ 70 000 à 60 000 ans. Une étude de 2025 propose plutôt environ 50 000 ans. Ces groupes ont peut-être séjourné sur le plateau perse, dans l’actuel Iran.",
+            "en": "The arrow shows the great departure from Africa. A 2024 study places it about 70,000 to 60,000 years ago. A 2025 study suggests about 50,000 years ago instead. These groups may have stayed for a time on the Persian Plateau, in what is now Iran."
           }
         },
         {
@@ -3055,6 +3193,10 @@
           "note": {
             "fr": "La date est débattue : il y a environ 65 000 ans à Madjedbebe, environ 60 000 ans d’après l’ADN, et moins de 50 000 ans pour les critiques. L’ADN suggère au moins deux routes ; une seule est dessinée.",
             "en": "The date is debated: about 65,000 years ago at Madjedbebe, about 60,000 from DNA, and less than 50,000 for critics. DNA suggests at least two routes; only one is drawn."
+          },
+          "hominin:spokenText": {
+            "fr": "Cette autre flèche va de l’Asie du Sud-Est à l’Australie. Une étude de 2017 date l’arrivée d’environ 65 000 ans. Une étude de 2018 en doute, et propose moins de 50 000 ans. Puis une étude d’ADN de 2025 propose environ 60 000 ans, et au moins deux routes. Une seule est dessinée.",
+            "en": "This other arrow goes from Southeast Asia to Australia. A 2017 study dates the arrival to about 65,000 years ago. A 2018 study doubts it, and suggests less than 50,000. Then a 2025 DNA study suggests about 60,000 years ago, and at least two routes. Only one is drawn."
           }
         }
       ],
@@ -3142,12 +3284,20 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Notre espèce vivait dans toute l’Afrique, puis s’est répandue sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
-        "en": "Our species lived across Africa, then spread to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
+        "fr": "Notre espèce vivait dans toute l’Afrique, puis a émigré vers les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
+        "en": "Our species lived across Africa, then migrated to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals."
       },
       "hominin:plainOpen": {
         "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
         "en": "Older remains and tools in Asia and Australia suggest earlier departures. Their age is disputed. Skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Notre espèce vit dans toute l’Afrique, puis se déploie sur les autres continents. En chemin, elle a des enfants avec des Néandertaliens.",
+        "en": "Our species lives across Africa, then migrates to the other continents. Along the way, it has children with Neanderthals."
+      },
+      "hominin:spokenText": {
+        "fr": "Il y a 100 000 ans, Homo sapiens vivait dans toute l’Afrique. Au Kenya, un enfant a été enterré dans une grotte il y a environ 78 000 ans. Puis notre espèce s’est déployée sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens. Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Mais les chercheurs discutent encore de leur âge. On suppose que ces humains avaient la peau très foncée.",
+        "en": "About 100,000 years ago, Homo sapiens lived across Africa. In Kenya, a child was buried in a cave about 78,000 years ago. Then our species migrated to the other continents. People of non-African origin descend mostly from a group that left about 50,000 to 60,000 years ago. Along the way, it had children with Neanderthals. Older remains and tools, in Asia and Australia, suggest earlier departures. But researchers are still discussing their age. These people are assumed to have had very dark skin."
       }
     },
     {
@@ -3311,8 +3461,16 @@
         "en": "These humans from the island of Flores, in Indonesia, stood about one metre tall. They are nicknamed the “Hobbits”. Their brain was roughly three times smaller than ours. Yet stone tools are attributed to them."
       },
       "hominin:plainOpen": {
-        "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
-        "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+        "fr": "Devant des os si petits, certains chercheurs ont d’abord pensé à des humains comme nous, dont une maladie aurait freiné la croissance. Aujourd’hui, la plupart y voient une espèce à part. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
+        "en": "Faced with such small bones, some researchers first thought of people like us whose growth had been slowed by an illness. Today, most see a separate species. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Sur une île d’Indonésie, les « Hobbits » de Flores mesurent environ un mètre.",
+        "en": "On an island in Indonesia, the “Hobbits” of Flores stand about one metre tall."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici le « Hobbit » de Flores, Homo floresiensis. Il vivait sur une île d’Indonésie, il y a environ 100 000 à 60 000 ans. Il mesurait environ un mètre. Son cerveau était à peu près trois fois plus petit que le nôtre. On lui attribue pourtant des outils de pierre. Devant des os si petits, certains chercheurs ont d’abord pensé à un humain comme nous, dont une maladie aurait freiné la croissance. Aujourd’hui, la plupart y voient une espèce à part. Mais on ignore de qui il descendait. Sa peau foncée est supposée, car on n’a pas son ADN.",
+        "en": "Meet the “Hobbit” of Flores, Homo floresiensis. It lived on an island in Indonesia, about 100,000 to 60,000 years ago. It was about one metre tall. Its brain was about three times smaller than ours. Yet stone tools are attributed to it. Faced with such small bones, some researchers first thought of a person like us whose growth had been slowed by an illness. Today, most see a separate species. But nobody knows who its ancestors were. Its dark skin is an assumption, because we do not have its DNA."
       }
     },
     {
@@ -3426,19 +3584,6 @@
             "fr": "Peuplement ~50 ka",
             "en": "Peopling ~50 ka"
           }
-        },
-        {
-          "name": {
-            "fr": "Amériques",
-            "en": "Americas"
-          },
-          "lat": 55,
-          "lng": -120,
-          "radius": 2000000,
-          "note": {
-            "fr": "Via Béringie ~16–20 ka",
-            "en": "Via Beringia ~16–20 ka"
-          }
         }
       ],
       "hominin:fossilSites": [
@@ -3541,6 +3686,10 @@
           "note": {
             "fr": "L’homme d’Ust’-Ishim a vécu il y a environ 45 000 ans : le déplacement a donc eu lieu à ce moment-là ou avant.",
             "en": "The man of Ust’-Ishim lived about 45,000 years ago, so the movement took place at that time or before."
+          },
+          "hominin:spokenText": {
+            "fr": "Une flèche va de l’Asie du Sud-Ouest à la Sibérie. On y a trouvé un homme qui a vécu il y a environ 45 000 ans. Ce voyage a donc eu lieu à ce moment-là, ou avant.",
+            "en": "One arrow goes from Southwest Asia to Siberia. A man who lived about 45,000 years ago was found there. So this journey took place at that time, or earlier."
           }
         },
         {
@@ -3567,33 +3716,10 @@
           "note": {
             "fr": "Au moins deux vagues successives sont proposées d’après l’ADN et les outils de pierre. Le lieu de départ n’est pas situé avec précision.",
             "en": "At least two successive waves are proposed from DNA and stone tools. The place of departure is not located precisely."
-          }
-        },
-        {
-          "from": [
-            60,
-            105
-          ],
-          "to": [
-            55,
-            -120
-          ],
-          "bend": -0.09,
-          "label": {
-            "fr": "De la Sibérie aux Amériques",
-            "en": "Siberia to the Americas"
           },
-          "hominin:dateFrom": -23000,
-          "hominin:dateTo": -13000,
-          "hominin:debateLevel": "ACTIVE_DEBATE",
-          "hominin:evidenceType": "INDIRECT_DATA",
-          "hominin:sources": [
-            "Raghavan et al. (2015) 10.1126/science.aab3884",
-            "Springer et al. (2026) 10.1126/sciadv.aeh0707"
-          ],
-          "note": {
-            "fr": "L’ADN indique une entrée il y a 23 000 ans au plus tôt, après un séjour en Béringie. Des empreintes de pas à White Sands (Nouveau-Mexique), datées de 23 500 à 21 700 ans, s’accordent mal avec une entrée tardive.",
-            "en": "DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry."
+          "hominin:spokenText": {
+            "fr": "Une autre flèche va vers l’Europe, il y a environ 45 000 à 38 000 ans. Une étude de 2022, sur l’ADN et les outils, propose au moins deux vagues. Leur lieu de départ n’est pas connu avec précision.",
+            "en": "Another arrow goes to Europe, about 45,000 to 38,000 years ago. A 2022 study of DNA and tools suggests at least two waves. Their starting point is not known precisely."
           }
         }
       ],
@@ -3627,6 +3753,597 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés, et prédire une couleur de peau à partir d’un ADN aussi ancien reste incertain.",
         "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied, and predicting skin colour from such old DNA remains uncertain."
+      },
+      "hominin:storyText": {
+        "fr": "En Europe et en Asie, des humains peignent des grottes, comme Chauvet et Lascaux, et sculptent des statuettes. D’après l’ADN étudié, presque tous ont la peau foncée.",
+        "en": "In Europe and Asia, people paint caves, such as Chauvet and Lascaux, and carve figurines. According to the DNA studied, almost all of them have dark skin."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les Homo sapiens de la dernière période glaciaire, en Europe et en Asie. Ils vivaient de chasse et de cueillette. Ils ont peint des grottes, comme Chauvet et Lascaux. Ils ont aussi sculpté des statuettes et porté des parures. Les hommes mesuraient environ un mètre soixante-dix à un mètre quatre-vingt-cinq, et les femmes environ un mètre soixante. De quelle couleur étaient les artistes de Chauvet et de Lascaux ? On n’a pas leur ADN. Mais une étude de 2025 porte sur douze personnes de cette longue époque, en Europe et en Asie. Presque toutes avaient la peau, les yeux et les cheveux foncés. Ces artistes avaient donc sans doute la peau foncée, eux aussi. Une étude de 2021 rappelle pourtant que prédire une couleur à partir d’un ADN aussi ancien reste incertain.",
+        "en": "Meet the Homo sapiens of the last ice age, in Europe and Asia. They lived by hunting and gathering. They painted caves, such as Chauvet and Lascaux. They also carved figurines and wore ornaments. Men were about 170 to 185 centimetres tall, and women about 160. What colour were the artists of Chauvet and Lascaux? We do not have their DNA. But a 2025 study looks at twelve people from this long period, in Europe and Asia. Almost all of them had dark skin, eyes and hair. So these artists probably had dark skin too. A 2021 study points out, however, that predicting a colour from such old DNA remains uncertain."
+      }
+    },
+    {
+      "@type": "Species",
+      "@id": "sapiens-americas",
+      "taxon:scientificName": "Homo sapiens",
+      "name": {
+        "fr": "Les premiers peuples des Amériques",
+        "en": "First peoples of the Americas"
+      },
+      "hominin:periodStart": -23500,
+      "hominin:periodEnd": -2000,
+      "hominin:color": "#C0406A",
+      "hominin:lane": 4,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "~149 cm (un seul squelette, Hoyo Negro)",
+        "en": "~149 cm (one skeleton, Hoyo Negro)"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:dimorphism": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:skinDesc": {
+        "fr": "Intermédiaire à foncée (prédite par l’ADN)",
+        "en": "Intermediate to darker (predicted from DNA)"
+      },
+      "hominin:skinColor": "#7a4a2a",
+      "hominin:skinVariant": null,
+      "hominin:eyesDesc": {
+        "fr": "Bruns ou intermédiaires (prédits par l’ADN)",
+        "en": "Brown or intermediate (predicted from DNA)"
+      },
+      "hominin:eyesColor": "#3a2000",
+      "hominin:hairDesc": {
+        "fr": "Noirs (prédits par l’ADN)",
+        "en": "Black (predicted from DNA)"
+      },
+      "hominin:hairColor": "#1a0800",
+      "hominin:pigmentationCertainty": "genetic",
+      "hominin:pigmentationCertLabel": {
+        "fr": "🔬 Prédiction génétique — 29 individus anciens et actuels",
+        "en": "🔬 Genetic prediction — 29 ancient and present-day individuals"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Pointes à pédoncule (Cooper’s Ferry)",
+          "en": "Stemmed points (Cooper’s Ferry)"
+        },
+        {
+          "fr": "Pointes Clovis (~13 050–12 750 ans)",
+          "en": "Clovis points (~13,050–12,750 years)"
+        },
+        {
+          "fr": "Pointes en queue de poisson (Amérique du Sud)",
+          "en": "Fishtail points (South America)"
+        },
+        {
+          "fr": "Outils simples en galet (Huaca Prieta)",
+          "en": "Simple pebble tools (Huaca Prieta)"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "La date d’arrivée n’est pas tranchée. À White Sands, 20 niveaux d’empreintes sont datés de 23,5 à 21,7 ka (Springer et al. 2026) ; Oviatt et al. (2022) contestaient les premières dates du site. L’âge de Monte Verde (~14,5 ka) est contesté par Surovell et al. (2026) et défendu par Dillehay et al. (2026). Chiquihuite et Santa Elina, proposés vers 27–19 ka, ne sont pas acceptés par tous. La route par la côte et celle du couloir intérieur restent discutées. L’ADN de génomes anciens montre au moins trois vagues vers l’Amérique du Sud (Castro e Silva et al. 2026).",
+        "en": "The date of arrival is not settled. At White Sands, 20 footprint levels are dated to 23.5–21.7 ka (Springer et al. 2026); Oviatt et al. (2022) contested the first dates of the site. The age of Monte Verde (~14.5 ka) is contested by Surovell et al. (2026) and defended by Dillehay et al. (2026). Chiquihuite and Santa Elina, proposed at about 27–19 ka, are not accepted by everyone. The coastal route and the interior corridor are both still discussed. Genomes point to at least three dispersals into South America (Castro e Silva et al. 2026)."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Amérique du Nord",
+            "en": "North America"
+          },
+          "lat": 45,
+          "lng": -110,
+          "radius": 2000000,
+          "note": {
+            "fr": "Sites sûrs à partir d’environ 13,5 ka ; plus anciens débattus",
+            "en": "Secure sites from about 13.5 ka; older ones debated"
+          }
+        },
+        {
+          "name": {
+            "fr": "Amérique du Sud",
+            "en": "South America"
+          },
+          "lat": -15,
+          "lng": -60,
+          "radius": 2000000,
+          "note": {
+            "fr": "Presque tout le continent occupé vers 11 ka",
+            "en": "Most of the continent occupied by about 11 ka"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Swan Point (Alaska)",
+            "en": "Swan Point (Alaska)"
+          },
+          "lat": 64.3,
+          "lng": -146.0,
+          "note": {
+            "fr": "Campement, foyers et défense de mammouth — ~14,2 ka",
+            "en": "Camp, hearths and mammoth tusk — ~14.2 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Île Calvert (Canada)",
+            "en": "Calvert Island (Canada)"
+          },
+          "lat": 51.65,
+          "lng": -128.1,
+          "note": {
+            "fr": "29 empreintes de pas — 13,3 à 12,6 ka",
+            "en": "29 human footprints — 13.3 to 12.6 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Cooper’s Ferry (Idaho)",
+            "en": "Cooper’s Ferry (Idaho)"
+          },
+          "lat": 45.9,
+          "lng": -116.4,
+          "note": {
+            "fr": "14 pointes de pierre — ~16 ka, âge discuté",
+            "en": "14 stone points — ~16 ka, age discussed"
+          }
+        },
+        {
+          "name": {
+            "fr": "Anzick (Montana)",
+            "en": "Anzick (Montana)"
+          },
+          "lat": 46.0,
+          "lng": -110.7,
+          "note": {
+            "fr": "Enfant enterré, génome étudié — ~12,8 ka",
+            "en": "Buried child, genome studied — ~12.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "White Sands (Nouveau-Mexique)",
+            "en": "White Sands (New Mexico)"
+          },
+          "lat": 32.8,
+          "lng": -106.3,
+          "note": {
+            "fr": "Empreintes de pas — 23,5 à 21,7 ka, âge débattu ; recherches en cours",
+            "en": "Human footprints — 23.5 to 21.7 ka, age debated; research under way"
+          }
+        },
+        {
+          "name": {
+            "fr": "Grotte de Chiquihuite (Mexique)",
+            "en": "Chiquihuite Cave (Mexico)"
+          },
+          "lat": 24.6,
+          "lng": -101.1,
+          "note": {
+            "fr": "Pierres taillées ? 26,5 à 19 ka — très contesté",
+            "en": "Worked stones? 26.5 to 19 ka — strongly contested"
+          }
+        },
+        {
+          "name": {
+            "fr": "Hoyo Negro (Mexique)",
+            "en": "Hoyo Negro (Mexico)"
+          },
+          "lat": 20.3,
+          "lng": -87.4,
+          "note": {
+            "fr": "Squelette d’une adolescente, grotte noyée — 13 à 12 ka",
+            "en": "Skeleton of a teenage girl, flooded cave — 13 to 12 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Huaca Prieta (Pérou)",
+            "en": "Huaca Prieta (Peru)"
+          },
+          "lat": -7.92,
+          "lng": -79.31,
+          "note": {
+            "fr": "Outils simples et restes de repas — à partir de ~15 ka",
+            "en": "Simple tools and food remains — from ~15 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Santa Elina (Brésil)",
+            "en": "Santa Elina (Brazil)"
+          },
+          "lat": -15.45,
+          "lng": -56.78,
+          "note": {
+            "fr": "Os de paresseux géant travaillés ? ~27 ka — contesté",
+            "en": "Worked giant sloth bones? ~27 ka — contested"
+          }
+        },
+        {
+          "name": {
+            "fr": "Lagoa Santa (Brésil)",
+            "en": "Lagoa Santa (Brazil)"
+          },
+          "lat": -19.6,
+          "lng": -43.9,
+          "note": {
+            "fr": "Génomes anciens — 10,4 à 9,8 ka",
+            "en": "Ancient genomes — 10.4 to 9.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Monte Verde (Chili)",
+            "en": "Monte Verde (Chile)"
+          },
+          "lat": -41.5,
+          "lng": -73.2,
+          "note": {
+            "fr": "Campement — ~14,5 ka ou bien plus récent, débattu",
+            "en": "Camp — ~14.5 ka or much younger, debated"
+          }
+        },
+        {
+          "name": {
+            "fr": "Cueva del Medio (Chili)",
+            "en": "Cueva del Medio (Chile)"
+          },
+          "lat": -51.57,
+          "lng": -72.6,
+          "note": {
+            "fr": "Os de cheval entaillé — ~12,8 ka",
+            "en": "Cut-marked horse bone — ~12.8 ka"
+          }
+        }
+      ],
+      "hominin:migrations": [
+        {
+          "from": [
+            60,
+            105
+          ],
+          "to": [
+            64.3,
+            -146
+          ],
+          "bend": -0.09,
+          "label": {
+            "fr": "De la Sibérie à l’Alaska",
+            "en": "Siberia to Alaska"
+          },
+          "hominin:dateFrom": -23000,
+          "hominin:dateTo": -14200,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Raghavan et al. (2015) 10.1126/science.aab3884",
+            "Springer et al. (2026) 10.1126/sciadv.aeh0707",
+            "Rowe et al. (2024) 10.1126/sciadv.adk0818"
+          ],
+          "note": {
+            "fr": "L’ADN indique une entrée il y a 23 000 ans au plus tôt, après un séjour en Béringie, la terre alors émergée entre la Sibérie et l’Alaska. Le plus ancien campement connu d’Alaska, Swan Point, a environ 14 200 ans. Des empreintes de pas à White Sands (Nouveau-Mexique), datées de 23 500 à 21 700 ans, s’accordent mal avec une entrée tardive.",
+            "en": "DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia, the land then exposed between Siberia and Alaska. The oldest known camp in Alaska, Swan Point, is about 14,200 years old. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche va de la Sibérie à l’Alaska. La mer était plus basse, et on pouvait passer à pied. Une étude d’ADN de 2015 place l’entrée il y a 23 000 ans au plus tôt. Les chercheurs discutent encore de la date.",
+            "en": "The arrow goes from Siberia to Alaska. The sea was lower, and people could walk across. A 2015 DNA study places the entry 23,000 years ago at the earliest. Researchers are still discussing the date."
+          }
+        },
+        {
+          "from": [
+            59,
+            -152
+          ],
+          "to": [
+            45.9,
+            -116.4
+          ],
+          "bend": 0.22,
+          "label": {
+            "fr": "Par la côte du Pacifique",
+            "en": "Along the Pacific coast"
+          },
+          "hominin:dateFrom": -16000,
+          "hominin:dateTo": -13500,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Davis et al. (2022) 10.1126/sciadv.ade1248",
+            "Braje et al. (2020) 10.1017/aaq.2019.80",
+            "Potter et al. (2018) 10.1126/sciadv.aat5473"
+          ],
+          "note": {
+            "fr": "Route proposée, le long de la côte. Des outils de Cooper’s Ferry (Idaho) sont datés d’environ 16 000 ans, quand la glace fermait encore l’intérieur du Canada. Mais aucun site sûr de plus de 13 300 ans environ n’a été trouvé sur la côte nord-ouest, dont une partie est aujourd’hui sous la mer.",
+            "en": "A proposed route along the coast. Tools at Cooper’s Ferry (Idaho) are dated to about 16,000 years ago, when ice still closed the interior of Canada. But no secure site older than about 13,300 years has been found on the northwest coast, part of which is now under the sea."
+          },
+          "hominin:spokenText": {
+            "fr": "Ils ont peut-être émigré vers le sud le long du Pacifique, il y a environ 16 000 ans. Une partie de cette côte est aujourd’hui sous la mer, et les chercheurs y cherchent encore des traces.",
+            "en": "They may have migrated south along the Pacific, about 16,000 years ago. Part of that coast is now under the sea, and researchers are still looking for traces there."
+          }
+        },
+        {
+          "from": [
+            64.3,
+            -146
+          ],
+          "to": [
+            46,
+            -110.7
+          ],
+          "bend": -0.14,
+          "label": {
+            "fr": "Par le couloir entre les glaciers",
+            "en": "Through the corridor between the ice sheets"
+          },
+          "hominin:dateFrom": -13800,
+          "hominin:dateTo": -13000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Clark et al. (2022) 10.1073/pnas.2118558119",
+            "Potter et al. (2018) 10.1126/sciadv.aat5473"
+          ],
+          "note": {
+            "fr": "Un passage s’est ouvert dans l’intérieur du Canada quand les glaciers ont fondu. Une étude de 2022 date son ouverture complète d’environ 13 800 ans, trop tard pour les premiers arrivants. Une étude de 2018 juge que les deux routes, intérieur et côte, restent possibles.",
+            "en": "A passage opened through the interior of Canada as the ice melted. A 2022 study dates its full opening to about 13,800 years ago, too late for the first arrivals. A 2018 study considers that both routes, interior and coast, remain possible."
+          },
+          "hominin:spokenText": {
+            "fr": "Au nord, un passage s’ouvre entre les glaciers. Une étude de 2022 le date d’environ 13 800 ans : trop tard pour les premiers arrivants.",
+            "en": "In the north, a passage opens between the ice sheets. A 2022 study dates it to about 13,800 years ago: too late for the first arrivals."
+          }
+        },
+        {
+          "from": [
+            42,
+            -116
+          ],
+          "to": [
+            -7.92,
+            -79.31
+          ],
+          "bend": -0.1,
+          "label": {
+            "fr": "De l’Amérique du Nord à l’Amérique du Sud",
+            "en": "North America to South America"
+          },
+          "hominin:dateFrom": -15500,
+          "hominin:dateTo": -14000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Prates et al. (2020) 10.1371/journal.pone.0236023",
+            "Moreno-Mayar et al. (2018) 10.1126/science.aav2621"
+          ],
+          "note": {
+            "fr": "Les dates au carbone 14 placent l’arrivée en Amérique du Sud il y a environ 15 500 ans ; l’ADN indique un déplacement très rapide il y a environ 14 000 ans. L’âge de Monte Verde (Chili), l’un des sites utilisés, est contesté depuis 2026.",
+            "en": "Radiocarbon dates place the arrival in South America about 15,500 years ago; DNA points to a very rapid movement about 14,000 years ago. The age of Monte Verde (Chile), one of the sites used, has been contested since 2026."
+          },
+          "hominin:spokenText": {
+            "fr": "Puis ils gagnent l’Amérique du Sud. Une étude de 2020 place leur arrivée il y a environ 15 500 ans. Une étude d’ADN de 2018 indique un déplacement très rapide, il y a environ 14 000 ans.",
+            "en": "Then they reach South America. A 2020 study places their arrival about 15,500 years ago. A 2018 DNA study points to a very rapid movement, about 14,000 years ago."
+          }
+        },
+        {
+          "from": [
+            -7.92,
+            -79.31
+          ],
+          "to": [
+            -19.6,
+            -43.9
+          ],
+          "bend": -0.16,
+          "label": {
+            "fr": "Vers l’est du Brésil",
+            "en": "Towards eastern Brazil"
+          },
+          "hominin:dateFrom": -14000,
+          "hominin:dateTo": -10400,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Moreno-Mayar et al. (2018) 10.1126/science.aav2621",
+            "Posth et al. (2018) 10.1016/j.cell.2018.10.027"
+          ],
+          "note": {
+            "fr": "Deux études d’ADN relient les anciens habitants de Lagoa Santa (Brésil), il y a environ 10 400 à 9 600 ans, à l’enfant d’Anzick, enterré en Amérique du Nord. Le trajet à travers le continent n’est pas connu.",
+            "en": "Two DNA studies link the early inhabitants of Lagoa Santa (Brazil), about 10,400 to 9,600 years ago, to the Anzick child, buried in North America. The route across the continent is not known."
+          },
+          "hominin:spokenText": {
+            "fr": "Une autre flèche va vers l’est du Brésil. L’ADN relie ses anciens habitants à un enfant enterré en Amérique du Nord. Leur trajet n’est pas connu.",
+            "en": "Another arrow goes to eastern Brazil. DNA links its early inhabitants to a child buried in North America. Their route is not known."
+          }
+        },
+        {
+          "from": [
+            -7.92,
+            -79.31
+          ],
+          "to": [
+            -51.57,
+            -72.6
+          ],
+          "bend": -0.12,
+          "label": {
+            "fr": "Vers le sud de la Patagonie",
+            "en": "Towards southern Patagonia"
+          },
+          "hominin:dateFrom": -13200,
+          "hominin:dateTo": -12800,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Metcalf et al. (2016) 10.1126/sciadv.1501682",
+            "McCulloch et al. (2021) 10.1016/j.quaint.2021.07.018",
+            "Prates et al. (2020) 10.1371/journal.pone.0236023"
+          ],
+          "note": {
+            "fr": "Les premières traces sûres du sud de la Patagonie ont environ 13 200 à 12 800 ans, plus tard que dans les Andes et les plaines d’Argentine. Le trajet est schématique.",
+            "en": "The first secure traces in southern Patagonia are about 13,200 to 12,800 years old, later than in the Andes and the plains of Argentina. The route is schematic."
+          },
+          "hominin:spokenText": {
+            "fr": "Des humains atteignent le sud de la Patagonie, il y a environ 13 000 ans. Le tracé ne montre pas leur route exacte.",
+            "en": "People reach southern Patagonia, about 13,000 years ago. The line does not show their exact route."
+          }
+        },
+        {
+          "from": [
+            66,
+            -172
+          ],
+          "to": [
+            72,
+            -85
+          ],
+          "bend": -0.1,
+          "label": {
+            "fr": "Vers l’Arctique américain",
+            "en": "Into the American Arctic"
+          },
+          "hominin:dateFrom": -5000,
+          "hominin:dateTo": -5000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Flegontov et al. (2019) 10.1038/s41586-019-1251-y",
+            "Raghavan et al. (2014) 10.1126/science.1255832"
+          ],
+          "note": {
+            "fr": "Bien plus tard, un autre groupe venu de Sibérie, les Paléo-Inuits, a peuplé le grand Nord il y a environ 5 000 ans. L’ADN montre une arrivée distincte de celle des premiers Américains.",
+            "en": "Much later, another group from Siberia, the Paleo-Inuit, settled the far north about 5,000 years ago. DNA shows an arrival separate from that of the first Americans."
+          },
+          "hominin:spokenText": {
+            "fr": "Bien plus tard, un autre groupe venu de Sibérie, les Paléo-Inuits, émigre vers le grand Nord américain, il y a environ 5 000 ans.",
+            "en": "Much later, another group from Siberia, the Paleo-Inuit, migrates to the American far north, about 5,000 years ago."
+          }
+        },
+        {
+          "from": [
+            8.5,
+            -62
+          ],
+          "to": [
+            18.2,
+            -66.5
+          ],
+          "bend": 0.25,
+          "label": {
+            "fr": "De l’Amérique du Sud aux Caraïbes",
+            "en": "South America to the Caribbean"
+          },
+          "hominin:dateFrom": -2500,
+          "hominin:dateTo": -2300,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "DIRECT_DATA",
+          "hominin:sources": [
+            "Fernandes et al. (2021) 10.1038/s41586-020-03053-2"
+          ],
+          "note": {
+            "fr": "L’ADN relie ces potiers et agriculteurs au nord-est de l’Amérique du Sud. Des humains vivaient déjà dans les îles depuis environ 6 000 ans ; on ne sait pas s’ils venaient d’Amérique centrale ou du Sud, donc aucune flèche ne les montre.",
+            "en": "DNA links these potters and farmers to northeastern South America. People had already lived on the islands since about 6,000 years ago; whether they came from Central or South America is not known, so no arrow shows them."
+          }
+        }
+      ],
+      "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
+      "hominin:taxonomyEvidenceType": "DIRECT_DATA",
+      "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
+      "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "INDIRECT_DATA",
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:references": [
+        {
+          "name": "Carratto et al. (2020) 10.1016/j.fsigen.2020.102335",
+          "identifier": "10.1016/j.fsigen.2020.102335",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Chatters et al. (2014) 10.1126/science.1252619",
+          "identifier": "10.1126/science.1252619",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Castro e Silva et al. (2026) 10.1038/s41586-026-10406-w",
+          "identifier": "10.1038/s41586-026-10406-w",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Waters et al. (2020) 10.1126/sciadv.aaz0455",
+          "identifier": "10.1126/sciadv.aaz0455",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Oviatt et al. (2022) 10.1017/qua.2022.38",
+          "identifier": "10.1017/qua.2022.38",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Surovell et al. (2026) 10.1126/science.adw9217",
+          "identifier": "10.1126/science.adw9217",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Dillehay et al. (2026) 10.1080/20555563.2026.2699017",
+          "identifier": "10.1080/20555563.2026.2699017",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Dillehay et al. (2017) 10.1126/sciadv.1602778",
+          "identifier": "10.1126/sciadv.1602778",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Ardelean et al. (2020) 10.1038/s41586-020-2509-0",
+          "identifier": "10.1038/s41586-020-2509-0",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Pansani et al. (2023) 10.1098/rspb.2023.0316",
+          "identifier": "10.1098/rspb.2023.0316",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "McLaren et al. (2018) 10.1371/journal.pone.0193522",
+          "identifier": "10.1371/journal.pone.0193522",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Becerra-Valdivia et al. (2018) 10.1073/pnas.1803624115",
+          "identifier": "10.1073/pnas.1803624115",
+          "hominin:supports": "behavior"
+        }
+      ],
+      "hominin:plainText": {
+        "fr": "Les ancêtres des peuples autochtones d’Amérique sont venus de Sibérie, pendant la période glaciaire. La mer était plus basse et on pouvait passer à pied jusqu’en Alaska. Ils ont ensuite gagné le sud, peut-être le long de la côte du Pacifique, puis tout le continent jusqu’en Patagonie. D’après l’ADN, ils avaient probablement les cheveux noirs, les yeux bruns et une peau plus ou moins foncée.",
+        "en": "The ancestors of the Indigenous peoples of the Americas came from Siberia, during the ice age. The sea was lower and people could walk to Alaska. They then moved south, perhaps along the Pacific coast, and across the whole continent down to Patagonia. According to DNA, they probably had black hair, brown eyes and skin of a medium to darker tone."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les chercheurs discutent encore de la date d’arrivée : il y a plus de 21 000 ans d’après des empreintes de pas, ou plusieurs milliers d’années plus tard. Une partie des anciennes côtes est aujourd’hui sous la mer, ce qui rend les recherches difficiles.",
+        "en": "Researchers still discuss the date of arrival: more than 21,000 years ago according to footprints, or several thousand years later. Part of the old coastline is now under the sea, which makes the search difficult."
+      },
+      "hominin:storyText": {
+        "fr": "Des humains venus de Sibérie arrivent en Amérique. Les chercheurs cherchent encore à quelle date. Leurs descendants émigrent vers le sud, jusqu’en Patagonie.",
+        "en": "People from Siberia arrive in the Americas. Researchers are still looking for the date. Their descendants migrate south, all the way to Patagonia."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici les premiers peuples des Amériques. Ce sont des Homo sapiens, et leurs ancêtres vivaient en Sibérie. Au Nouveau-Mexique, des humains ont laissé des empreintes de pas au bord d’un lac. Elles auraient environ 23 000 ans. Une étude de 2022 a contesté leur âge, puis une étude de 2023 l’a appuyé par deux autres méthodes. Au Mexique, des plongeurs ont retrouvé le squelette d’une adolescente, vieux de 12 000 à 13 000 ans. Elle mesurait environ un mètre quarante-neuf. Une étude d’ADN de 2020 prédit une peau intermédiaire à foncée, des yeux bruns et des cheveux noirs.",
+        "en": "Meet the first peoples of the Americas. They are Homo sapiens, and their ancestors lived in Siberia. In New Mexico, people left footprints beside a lake. They are reported to be about 23,000 years old. A 2022 study contested their age, then a 2023 study supported it with two other methods. In Mexico, divers found the skeleton of a teenage girl, 12,000 to 13,000 years old. She was about 149 centimetres tall. A 2020 DNA study predicts intermediate to darker skin, brown eyes and black hair."
       }
     },
     {
@@ -3812,6 +4529,10 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas pourquoi les yeux clairs se sont répandus avant la peau claire dans l’ouest de l’Europe.",
         "en": "Why light eyes spread before light skin in western Europe is not known."
+      },
+      "hominin:spokenText": {
+        "fr": "La période glaciaire se termine. Les Homo sapiens d’Europe vivaient encore de chasse, de pêche et de cueillette. Ils avaient des arcs, des flèches et des pirogues. Les hommes mesuraient environ un mètre soixante-quatre. Leur aspect variait. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs. En Scandinavie, d’autres avaient la peau claire. Dans l’ouest de l’Europe, les yeux clairs se sont répandus avant la peau claire. On ne sait pas pourquoi.",
+        "en": "The ice age comes to an end. The Homo sapiens of Europe still lived by hunting, fishing and gathering. They had bows, arrows and dugout canoes. Men were about 164 centimetres tall. Their looks varied. A man found in Spain probably had dark skin and light eyes. In Scandinavia, others had light skin. In western Europe, light eyes spread before light skin. Nobody knows why."
       }
     },
     {
@@ -3918,15 +4639,15 @@
         },
         {
           "name": {
-            "fr": "Proche-Orient (Anatolie)",
-            "en": "Near East (Anatolia)"
+            "fr": "Proche-Orient (Croissant fertile)",
+            "en": "Near East (Fertile Crescent)"
           },
           "lat": 39,
           "lng": 33,
           "radius": 800000,
           "note": {
-            "fr": "Berceau de l'agriculture — 10 ka",
-            "en": "Cradle of agriculture — 10 ka"
+            "fr": "Un des foyers de l'agriculture, du Levant à l'Iran — céréales cultivées dès ~11 ka",
+            "en": "One of the cradles of agriculture, from the Levant to Iran — cereals grown from ~11 ka"
           }
         }
       ],
@@ -3963,8 +4684,8 @@
           "lat": 51.18,
           "lng": -1.83,
           "note": {
-            "fr": "Constructeurs peau intermédiaire — ~4 500 ans",
-            "en": "Builders with intermediate skin — ~4,500 years"
+            "fr": "Bâtisseurs éleveurs, ~4 500 ans ; peau foncée à intermédiaire déduite d’un autre individu, plus ancien",
+            "en": "Built by herders, ~4,500 years ago; dark to intermediate skin inferred from another, older individual"
           }
         }
       ],
@@ -3994,6 +4715,10 @@
           "note": {
             "fr": "L’ADN des premiers agriculteurs d’Europe les relie à l’Égée et à l’Anatolie. Le tracé est schématique.",
             "en": "The DNA of the first farmers of Europe links them to the Aegean and Anatolia. The route is schematic."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre la migration des premiers paysans vers l’Europe centrale, il y a environ 9 000 à 7 000 ans. Leur ADN les relie à l’actuelle Turquie et aux bords de la mer Égée. Le tracé ne montre pas leur route exacte. En Europe, ils rencontrent des chasseurs-cueilleurs, qui vivaient là avant eux. Une étude de 2017 montre que les deux groupes ont eu des enfants ensemble, pendant des siècles. Mais tous n’ont pas changé de vie. Une étude de 2013 précise qu’en Allemagne, des chasseurs-cueilleurs qui mangeaient du poisson ont vécu tout près des paysans pendant environ 2 000 ans.",
+            "en": "The arrow shows the first farmers migrating to central Europe, about 9,000 to 7,000 years ago. Their DNA links them to what is now Turkey and to the shores of the Aegean Sea. The line does not show their exact route. In Europe, they meet hunter-gatherers, who lived there before them. A 2017 study shows that the two groups had children together, over centuries. But not everyone changed their way of life. A 2013 study adds that in Germany, hunter-gatherers who ate fish lived close to farmers for about 2,000 years."
           }
         }
       ],
@@ -4018,15 +4743,68 @@
           "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Larson et al. (2014) 10.1073/pnas.1323964111",
+          "identifier": "10.1073/pnas.1323964111",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Arranz-Otaegui et al. (2016) 10.1073/pnas.1612797113",
+          "identifier": "10.1073/pnas.1612797113",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Broushaki et al. (2016) 10.1126/science.aaf7943",
+          "identifier": "10.1126/science.aaf7943",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Larsen et al. (2019) 10.1073/pnas.1904345116",
+          "identifier": "10.1073/pnas.1904345116",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Larsen (2023) 10.1073/pnas.2209613120",
+          "identifier": "10.1073/pnas.2209613120",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Ash et al. (2016) 10.1038/srep29458",
+          "identifier": "10.1038/srep29458",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Lipson et al. (2017) 10.1038/nature24476",
+          "identifier": "10.1038/nature24476",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Shinde et al. (2019) 10.1016/j.cell.2019.08.048",
+          "identifier": "10.1016/j.cell.2019.08.048",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Bollongino et al. (2013) 10.1126/science.1245049",
+          "identifier": "10.1126/science.1245049",
+          "hominin:supports": "behavior"
         }
       ],
       "hominin:plainText": {
-        "fr": "Des humains commencent à cultiver des plantes et à élever des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. L’homme des glaces, Ötzi, en est proche. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
-        "en": "People begin to grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey. The Iceman, Ötzi, is close to them. His skin was probably darker than that of Europeans today."
+        "fr": "Les chasseurs-cueilleurs vivaient de chasse, de pêche et de plantes sauvages. Puis des humains se mettent à semer, à récolter et à élever des animaux, au Proche-Orient et, séparément, dans d’autres régions du monde. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. Ils y rencontrent des chasseurs-cueilleurs : les deux groupes se côtoient longtemps et se mêlent peu à peu. Ötzi, l’homme des glaces, est proche de ces paysans. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "Hunter-gatherers lived on hunting, fishing and wild plants. Then people begin to sow, harvest and raise animals, in the Near East and, separately, in other regions of the world. In Europe, the first farmers descend mostly from families who came from what is now Turkey. There they meet hunter-gatherers: the two groups live side by side for a long time and slowly mix. The Iceman, Ötzi, is close to these farmers. His skin was probably darker than that of Europeans today."
       },
       "hominin:plainOpen": {
-        "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
-        "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+        "fr": "La nourriture devient moins variée, et des os de paysans portent des marques de carences ou de maladies. Mais leur santé change d’un village à l’autre. Ils semblent plus petits que les groupes d’avant : on ne sait pas si l’agriculture en est la cause.",
+        "en": "Food becomes less varied, and some farmers’ bones bear marks of deficiencies or illness. But their health differs from one village to another. They seem shorter than earlier groups: whether farming is the cause is not known."
+      },
+      "hominin:storyText": {
+        "fr": "Puis des chasseurs-cueilleurs deviennent paysans : ils cultivent des plantes et élèvent des animaux. En Europe, les premiers paysans viennent surtout de l’actuelle Turquie. Ils y rencontrent d’autres chasseurs-cueilleurs, et les deux groupes se mêlent peu à peu.",
+        "en": "Then some hunter-gatherers become farmers: they grow plants and raise animals. In Europe, the first farmers come mostly from what is now Turkey. There they meet other hunter-gatherers, and the two groups slowly mix."
+      },
+      "hominin:spokenText": {
+        "fr": "Jusqu’ici, les humains étaient des chasseurs-cueilleurs : ils vivaient de chasse, de pêche et de plantes sauvages. Puis certains deviennent agriculteurs. Ils sèment, ils récoltent et ils élèvent des animaux. Au Proche-Orient, on cultivait déjà des céréales sauvages il y a environ 11 000 ans. Une étude de 2014 précise que l’agriculture est née séparément dans au moins onze régions du monde. La nourriture devient alors moins variée, avec surtout des céréales. En Europe centrale, une étude de 2016 a trouvé beaucoup de marques sur le crâne des premiers paysans. Elles peuvent venir d’un manque de fer, d’une mauvaise alimentation ou de maladies. Mais la santé changeait d’un village à l’autre. Les hommes mesuraient environ un mètre soixante-cinq, et les femmes un mètre cinquante. Ils semblent plus petits que les groupes d’avant, mais on ne sait pas si l’agriculture en est la cause. Ötzi, l’homme des glaces, est proche de ces paysans. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "Until now, humans were hunter-gatherers: they lived on hunting, fishing and wild plants. Then some become farmers. They sow, they harvest and they raise animals. In the Near East, people were already growing wild cereals about 11,000 years ago. A 2014 study adds that farming was born separately in at least eleven regions of the world. Food then becomes less varied, with mostly cereals. In central Europe, a 2016 study found many marks on the skulls of the first farmers. They may come from a lack of iron, a poor diet or illness. But health differed from one village to another. Men were about 165 centimetres tall, and women about 150. They seem shorter than earlier groups, but we do not know whether farming is the cause. Ötzi, the Iceman, is close to these farmers. His skin was probably darker than that of Europeans today."
       }
     },
     {
@@ -4213,6 +4991,10 @@
           "note": {
             "fr": "L’ADN montre une arrivée importante depuis la steppe. Le lien avec la diffusion des langues est une autre question.",
             "en": "DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche montre une grande arrivée en Europe centrale, il y a environ 4 500 ans. Deux études d’ADN de 2015 relient ces groupes à la steppe, au nord de la mer Noire. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+            "en": "The arrow shows a large arrival in central Europe, about 4,500 years ago. Two DNA studies from 2015 link these groups to the steppe, north of the Black Sea. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
           }
         }
       ],
@@ -4244,8 +5026,16 @@
         "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
       },
       "hominin:plainOpen": {
-        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
+        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun.",
         "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
+      },
+      "hominin:storyText": {
+        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
+      },
+      "hominin:spokenText": {
+        "fr": "Qui a bâti Stonehenge, en Angleterre ? Des agriculteurs, qui élevaient surtout des porcs et des vaches. Leurs plus grandes pierres ont été dressées il y a environ 4 500 ans. Leurs ancêtres venaient en grande partie des bords de la mer Égée. Ils avaient peut-être la peau assez foncée, mais on n’a pas leur ADN. Dans d’autres régions, des humains travaillent déjà le bronze, puis viendra le fer. L’écriture se répand dans certaines régions, et le commerce se fait sur de longues distances. En Europe, à l’âge du bronze, les hommes mesuraient environ un mètre soixante-sept, et les femmes un mètre cinquante-six. La peau claire y devient plus courante. Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun. Ailleurs dans le monde, les couleurs de peau restent très variées, et les yeux bruns sont les plus fréquents.",
+        "en": "Who built Stonehenge, in England? Farmers, who mostly raised pigs and cattle. Their largest stones were raised about 4,500 years ago. Their ancestors came largely from the shores of the Aegean Sea. They may have had fairly dark skin, but we do not have their DNA. In other regions, people already work bronze, and iron will follow. Writing spreads in some regions, and trade covers long distances. In Bronze Age Europe, men were about 167 centimetres tall, and women about 156. Light skin becomes more common there. Migration, chance or an advantage where sunlight is scarce: researchers are still studying the share of each. Elsewhere in the world, skin colours remain very varied, and brown eyes are the most common."
       }
     }
   ]
