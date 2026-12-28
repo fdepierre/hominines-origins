@@ -6498,21 +6498,14 @@ const SKIN_PERIODS = [
     label: { fr: 'Paléo. sup. Eurasie : sombre chez presque tous (12 génomes)', en: 'Upper Palaeolithic Eurasia: dark in almost all (12 genomes)' },
     tip: { fr: 'Chasseurs-cueilleurs eurasiens : peau sombre quasi-unanime jusqu\'à ~11 000 ans (PNAS 2025)', en: 'Eurasian hunter-gatherers: dark skin near-unanimous until ~11,000 years ago (PNAS 2025)' },
   },
+  // From 14 ka, several skin colours coexist. The stripes are stacked (not left to right),
+  // so they do not read as a march from dark to light. Their widths are not proportions.
   {
-    start: -14000, end: -7000, color: '#5a3010',
-    label: { fr: 'Mésolithique : sombre + yeux clairs', en: 'Mesolithic: dark skin + light eyes' },
-    tip: { fr: 'Paradoxe : peau sombre + yeux clairs (ADN direct, ex. Cheddar Man ~9 ka)', en: 'Paradox: dark skin + light eyes (direct DNA, e.g. Cheddar Man ~9 ka)' },
+    start: -14000, end: -2000, color: '#5a2e10',
+    stripeColors: ['#2a1000','#5a2e10','#8a5028','#b87848','#d4a878'],
+    label: { fr: 'H. sapiens : plusieurs couleurs de peau en même temps', en: 'H. sapiens: several skin colours at the same time' },
+    tip: { fr: 'Les couleurs coexistent et varient selon les régions ; les bandes ne sont pas des proportions. La peau sombre, état ancestral, reste la plus répandue dans le monde. Des peaux plus claires sont apparues plusieurs fois (Europe, Asie de l’Est) et les Khoesan d’Afrique australe ont aussi la peau plus claire que leurs voisins. En Eurasie, la moitié des individus étudiés gardent une peau sombre ou intermédiaire jusqu’aux âges du bronze et du fer (PNAS 2025). Beaucoup de régions ont peu ou pas d’ADN ancien sur la peau.', en: 'Colours coexist and vary by region; the stripes are not proportions. Dark skin, the ancestral state, remains the most widespread worldwide. Lighter skin arose more than once (Europe, East Asia), and the Khoesan of southern Africa are also lighter-skinned than their neighbours. In Eurasia, half of the individuals studied kept dark or intermediate skin well into the Bronze and Iron Ages (PNAS 2025). Many regions have little or no ancient DNA on skin.' },
   },
-  {
-    start: -10000, end: -5000, color: '#8a5030',
-    label: { fr: 'Néolithique : transition intermédiaire', en: 'Neolithic: intermediate transition' },
-    tip: { fr: 'SLC24A5 en diffusion ; Ötzi (5 300 ans) : peau probablement plus foncée que celle des Européens actuels (ADN)', en: 'SLC24A5 spreading; Ötzi (5,300 years): skin probably darker than in present-day Europeans (DNA)' },
-  },
-  { start: -5000, end: -2000,
-    color: '#2a1000',
-    gradientColors: ['#2a1000','#5a2e10','#8a5028','#b87848','#d4a878','#f0d0b0'],
-    label: { fr: 'H. sapiens contemporain : spectre mondial (sombre majoritaire)', en: 'Contemporary H. sapiens: global spectrum (dark majority)' },
-    tip: { fr: 'Spectre complet : peau sombre = état ancestral, encore majoritaire mondialement. Peau claire = adaptation récente en Europe du Nord (~3 000 ans, PNAS 2025). La diversité est la norme.', en: 'Full spectrum: dark skin = ancestral state, still the worldwide majority. Light skin = recent adaptation in Northern Europe (~3,000 years, PNAS 2025). Diversity is the norm.' } },
 ];
 
 let _timelineBandSyncTimer = null;
@@ -6611,9 +6604,10 @@ function buildSkinBand() {
     el.style.left = '0px';
     el.style.width = '0px';
     el.style.border = '1px solid rgba(255,255,255,0.12)';
-    if (seg.gradientColors && seg.gradientColors.length) {
-      const stops = seg.gradientColors.join(', ');
-      el.style.background = `linear-gradient(to right, ${stops})`;
+    if (seg.stripeColors && seg.stripeColors.length) {
+      const step = 100 / seg.stripeColors.length;
+      const stops = seg.stripeColors.map(function (c, i) { return c + ' ' + (i * step) + '% ' + ((i + 1) * step) + '%'; }).join(', ');
+      el.style.background = `linear-gradient(to bottom, ${stops})`;
     } else if (seg.cssClass === 'fur' || seg.cssClass === 'partial-fur') {
       // The fur itself is drawn by .band-segment.fur::after / .partial-fur::after
       el.style.backgroundColor = seg.color;
@@ -11775,8 +11769,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "denisovan",
       "taxon:scientificName": "Homo denisova",
       "name": {
-        "fr": "\"Dragon Man\" et ses cousins — mystère résolu en 2025",
-        "en": "\"Dragon Man\" and cousins — mystery solved 2025"
+        "fr": "\"Dragon Man\" et ses cousins",
+        "en": "\"Dragon Man\" and cousins"
       },
       "hominin:periodStart": -400000,
       "hominin:periodEnd": -30000,
@@ -12149,8 +12143,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sapiens-africa",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Les premiers \"vrais\" humains modernes",
-        "en": "The first anatomically modern humans"
+        "fr": "Les plus anciens Homo sapiens connus",
+        "en": "The earliest known Homo sapiens"
       },
       "hominin:periodStart": -315000,
       "hominin:periodEnd": -100000,
@@ -13900,8 +13894,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sapiens-mesolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Le paradoxe pigmentaire européen",
-        "en": "The European pigmentation paradox"
+        "fr": "Europe : peau sombre et yeux clairs",
+        "en": "Europe: dark skin and light eyes"
       },
       "hominin:periodStart": -14000,
       "hominin:periodEnd": -7000,
@@ -13948,8 +13942,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — \"Paradoxe pigmentaire\" documenté",
-        "en": "✅ Direct DNA — \"Pigmentation paradox\" documented"
+        "fr": "✅ ADN direct — peau sombre et yeux clairs documentés",
+        "en": "✅ Direct DNA — dark skin and light eyes documented"
       },
       "hominin:tools": [
         {
@@ -13974,8 +13968,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Paradoxe peau sombre + yeux clairs : combinaison directement attestée par ADN. Le mécanisme de sélection des yeux clairs avant la peau est toujours inexpliqué.",
-        "en": "Dark skin + light eyes paradox: combination directly confirmed by DNA. The mechanism selecting light eyes before light skin remains unexplained."
+        "fr": "Peau sombre + yeux clairs : combinaison directement attestée par ADN. Le mécanisme de sélection des yeux clairs avant la peau est toujours inexpliqué.",
+        "en": "Dark skin + light eyes: combination directly confirmed by DNA. The mechanism selecting light eyes before light skin remains unexplained."
       },
       "hominin:regions": [
         {
@@ -14089,8 +14083,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sapiens-neolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "L'agriculture change tout, y compris la peau",
-        "en": "Agriculture changes everything, including skin"
+        "fr": "Europe et Proche-Orient : agriculture et peau",
+        "en": "Europe and Near East: farming and skin"
       },
       "hominin:periodStart": -10000,
       "hominin:periodEnd": -5000,
@@ -14400,8 +14394,7 @@ const _EMBEDDED_SPECIES = {
         "#5a2e10",
         "#8a5028",
         "#b87848",
-        "#d4a878",
-        "#f0d0b0"
+        "#d4a878"
       ],
       "hominin:eyesDesc": {
         "fr": "Brun reste la couleur la plus fréquente à l'échelle mondiale (~80 % des humains).",
@@ -16273,7 +16266,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'c6d8cbf6078b';
+const DATA_VERSION = '6c224a168ed7';
 async function loadData() {
   let sj, ej;
   try {

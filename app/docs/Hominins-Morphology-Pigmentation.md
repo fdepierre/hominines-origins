@@ -399,6 +399,15 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed.
 
 ***
+## Skin band from 14,000 to 2,000 years: coexistence, not a sequence
+
+The timeline band no longer shows a Europe-based sequence (Mesolithic, then Neolithic "transition") as if it described the whole world. From 14 ka it shows several colours side by side; the stripes are not proportions.
+
+- Eurasia (348 ancient genomes, abstract read): lightening was not linear in time or place, and half of the individuals had dark or intermediate skin well into the Bronze and Iron Ages. Perretti S. et al., *PNAS* 2025. DOI [10.1073/pnas.2502158122](https://doi.org/10.1073/pnas.2502158122)
+- East Asia: an OCA2 variant points to convergent evolution of lighter skin (abstract read). Edwards M. et al., *PLoS Genetics* 2010. DOI [10.1371/journal.pgen.1000867](https://doi.org/10.1371/journal.pgen.1000867)
+- Southern Africa: KhoeSan have lighter skin than other sub-Saharan populations; an SLC24A5 allele arrived about 2,000 years ago (abstract read). Lin M. et al., *PNAS* 2018. DOI [10.1073/pnas.1801948115](https://doi.org/10.1073/pnas.1801948115)
+- Limit: pigmentation genetics has long been biased toward European-derived populations (abstract read). Quillen E.E. et al., *American Journal of Physical Anthropology* 2019. DOI [10.1002/ajpa.23737](https://doi.org/10.1002/ajpa.23737)
+
 ## Movements shown on the map
 
 The map uses three signs, with the same rule for every species. A **point** is a place where remains or traces were found. The **halo** around a point suggests probable presence nearby; it is a drawing convention, not a measured range. An **arrow** is drawn only when a peer-reviewed article with a DOI supports its departure, its arrival and its date. The line is solid for `STRONG_CONSENSUS` and `MODERATE_CONSENSUS`, dashed for `ACTIVE_DEBATE` and `SPECULATIVE_HYPOTHESIS`. A species without a row below has no documented movement in this catalogue.
@@ -455,7 +464,7 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
 | sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** in almost all of 12 individuals | Dark; light-eye peak ~14–4 ka | Dark | ✅ Direct DNA (12 Palaeolithic genomes) |
 | sapiens-americas | *H. sapiens* — first peoples of the Americas | 23.5–2 ka | Not documented / ~149 (one skeleton, Hoyo Negro) | Not documented | Not documented | Intermediate to darker (predicted) | Brown or intermediate (predicted) | Black (predicted) | 🔬 Genetic prediction |
-| sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
+| sapiens-mesolithic | *H. sapiens* Mesolithic — Europe, dark skin and light eyes | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
 | sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~167 / ~156 (Bronze Age) | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
 | — | *H. sapiens* Present (global) | 0 ka | Highly variable (≈155–185 / ≈145–175) | Highly variable (≈50–90 / ≈40–80) | ~1,200–1,500 | Continuous spectrum, very dark to very light; dark skin is the ancestral state and remains the global majority; light skin = recent regional adaptations | Brown dominant globally; light eyes common mainly in Europe and parts of West Asia | Highly diverse (black, brown, blond, red; straight to curly), polygenic architecture | ✅ Modern genomics + multi-regional ancient DNA |
