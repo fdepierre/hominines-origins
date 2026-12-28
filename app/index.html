@@ -8180,7 +8180,7 @@ function scheduleFitMapToVisibleNarrative() {
     if (demoController.isActive()) return; // the introduction frames the map itself
     if (isMobileViewport() && Date.now() < _suppressMobileNarrativeFitUntil) return;
     if (isPlaying && !_mapFocusSpeciesIds) {
-      resetMapToWorldView();
+      showWholeStory();
       return;
     }
     fitMapToVisibleNarrative({ animate: true });
@@ -8238,10 +8238,37 @@ function letMapSettleBeforeWalks() {
   _walksWaitUntil = performance.now() + MAP_MOVE_MS + 500;
 }
 
+/** A phone cannot show the whole world: slide the same view towards a walk that would happen off screen (the Americas). */
+function phoneStoryCamera(camera) {
+  const walks = { fresh: [], running: [] };
+  getVisibleSpecies().forEach(function (s) {
+    const e = speciesFigures[s.id];
+    movementsAtTime(s).forEach(function (m) {
+      if (e && e.walked.has(s.migrations.indexOf(m))) return;
+      // Across the date line, the two halves are at opposite edges: the arrival is the one to see.
+      walks.fresh.push(migrationDisplayLegs(m).pop());
+    });
+    if (e && e.walkState && !e.walkState.mig.hop) walks.running.push(e.walkState.mig);
+    if (e) e.migQueue.forEach(function (leg) { if (!leg.hop) walks.running.push(leg); });
+  });
+  const legs = walks.fresh.length ? walks.fresh : walks.running;
+  if (!legs.length) return camera;
+  const lngs = [];
+  legs.forEach(function (leg) { leg.path.forEach(function (p) { lngs.push(p[1]); }); });
+  const west = Math.min.apply(null, lngs), east = Math.max.apply(null, lngs);
+  const span = mapLibreMap.getContainer().clientWidth / (512 * Math.pow(2, camera.zoom)) * 360;
+  const margin = span * 0.06;
+  const center = new maplibregl.LngLat(camera.center[0], camera.center[1]);
+  if (west >= center.lng - span / 2 + margin && east <= center.lng + span / 2 - margin) return camera;
+  // The world is not repeated: the view stops at its edges.
+  const limit = Math.max(0, 180 - span / 2);
+  return { center: [Math.max(-limit, Math.min(limit, (west + east) / 2)), center.lat], zoom: camera.zoom };
+}
+
 /** The world view, or a wider one when an arrow on the map would be cut (Siberia to America on a tablet). */
 function wholeStoryCamera() {
   const camera = { center: mapWorldCenter(), zoom: mapWorldZoom() };
-  if (isMobileViewport()) return camera; // already as wide as a phone allows
+  if (isMobileViewport()) return phoneStoryCamera(camera); // already as wide as a phone allows
   const bounds = new maplibregl.LngLatBounds();
   getVisibleSpecies().forEach(function (s) {
     movementsAtTime(s).forEach(function (m) {
