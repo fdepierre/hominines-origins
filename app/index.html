@@ -5210,7 +5210,7 @@ function ensureMapLibreEventMarker(ev) {
   el.setAttribute('aria-label', eventSpokenLabel(ev));
   el.style.cssText = 'display:flex;align-items:center;justify-content:center;min-width:26px;min-height:26px;font-size:23px;line-height:1;cursor:pointer;will-change:transform;';
   el.style.setProperty('--glyph-color', ev.color || 'currentColor');
-  el.innerHTML = '<span class="maplibre-event-marker-inner" style="display:flex;align-items:center;justify-content:center;will-change:transform;">' + eventMapMarkerInnerContent(ev) + '</span>';
+  el.innerHTML = '<span class="maplibre-event-marker-inner" style="display:flex;align-items:center;justify-content:center;will-change:transform;">' + eventPictogramHtml(ev) + '</span>';
   el.addEventListener('mouseenter', function () {
     if (mapLibreSitePopup) mapLibreSitePopup.remove();
     mapLibreEventPopup = mapLibreEventPopup || new maplibregl.Popup(mapLibreHoverPopupOptions(14));
@@ -6438,7 +6438,7 @@ function renderMobileMilestones() {
     const title = (typeof i18next !== 'undefined' && i18next.isInitialized) ? i18next.t('ui.mobileMilestonesTitle') : 'Milestones around this date';
     box.innerHTML = '<div class="mobile-milestones-title">' + bandTipEscapeHtml(title) + '</div>' + list.map(function (ev) {
       return '<button type="button" class="mobile-milestone" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
-        '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color) + '">' + eventMapMarkerInnerContent(ev) + '</span>' +
+        '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color) + '">' + eventPictogramHtml(ev) + '</span>' +
         '<span>' + bandTipEscapeHtml(ev.label) + '</span>' +
         '<span class="mobile-milestone-date">' + formatTimeHtml(ev.time) + '</span></button>';
     }).join('');
@@ -6592,16 +6592,7 @@ const _HUMAN_FIGURE_BASE = [
 const _HUMAN_FIGURE_KEYS = new Set();
 _HUMAN_FIGURE_BASE.forEach(function (g) { _HUMAN_FIGURE_KEYS.add(normalizeGlyphKey(g)); });
 
-/** Jalons migration : icône = hominines à cette date (données), pas emoji système — sauf symboles non figuratifs. */
-const _MIGRATION_KEEP_RAW_EMOJI = new Set([
-  normalizeGlyphKey('🏝️'),
-  normalizeGlyphKey('🏝'),
-  normalizeGlyphKey('🌊'),
-  normalizeGlyphKey('⛵'),
-  normalizeGlyphKey('👣'),
-]);
-
-/** True if the milestone icon is a walking/human emoji that we replace with SVG. */
+/** True if the icon is a person: figures are kept for species, so a milestone gets a footprint instead. */
 function isHumanFigureGlyph(icon) {
   const k = normalizeGlyphKey(icon);
   if (!k) return false;
@@ -6613,38 +6604,10 @@ function isHumanFigureGlyph(icon) {
   return false;
 }
 
-/** First catalogue species alive at `time` (used to colour event figures). */
-function getSpeciesAtTime(time) {
-  return SPECIES_DATA
-    .filter(s => s.start <= time && s.end >= time)
-    .sort((a, b) => b.start - a.start); // most recent = first
-}
-
-/** True when this milestone should show a tinted human silhouette instead of an emoji. */
-function eventUsesPigmentedHumanSvg(ev) {
-  if (!ev || typeof ev.icon !== 'string') return false;
-  if (isHumanFigureGlyph(ev.icon)) return true;
-  if (ev.category === 'migration' && !_MIGRATION_KEEP_RAW_EMOJI.has(normalizeGlyphKey(ev.icon))) {
-    return true;
-  }
-  return false;
-}
-
-/** Pigmentation to paint on an event’s human figure (species at that date). */
-function eventFigurePigmentation(ev) {
-  const active = getSpeciesAtTime(ev.time);
-  const pig    = active.length ? (active[0].pigmentation || {}) : {};
-  return {
-    skin: (pig.skin  && pig.skin.color)  || '#8B6347',
-    eye:  (pig.eyes  && pig.eyes.color)  || '#2a1400',
-    hair: (pig.hair  && pig.hair.color)  || '#1a0800',
-    fur:  active.length ? speciesFurVariant(active[0]) : null,
-  };
-}
-
 /**
  * Drawn pictograms, one per milestone (keyed by event id, 48 x 48 grid): each shows
  * what was found there. events.json is untouched and keeps its icon field.
+ * An object, a fossil or a trace, never a standing person: a figure on the map always means a species.
  */
 const EVENT_PICTOGRAMS = {
   // bones of the left foot
@@ -6659,6 +6622,8 @@ const EVENT_PICTOGRAMS = {
   'oldowayen': '<path d="M5 29c0-3 1-5 3-7l12 7 10-5 12-3c5 13-5 22-18 22C12 43 5 37 5 29Z" opacity=".55"/><path d="M8 21 13 13l6 3 4-9 7 6 6-4 2 8 4.5 3L30 23l-10 5Z"/>',
   // stone flake lying in loess layers
   'shangchen': '<path d="M24 3 35 21 29 31H18L12 20Z" opacity=".55"/><path d="M24 3 26 18 29 31H18L21 18Z"/><path d="M4 36c7-2 13 2 20 0s13-2 20 0M4 43.5c7-2 13 2 20 0s13-2 20 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>',
+  // two low skulls with a heavy brow, front view
+  'out-of-africa-1': '<g transform="translate(18 -5) scale(.72)" opacity=".45"><path fill-rule="evenodd" d="M24 8C15 8 10.500 13 10 19L8 20.500 8.500 25l3 1.500L13 34l5 2.500V45H30V36.500L35 34l1.500-7.500 3-1.500.5-4.500L38 19C37.500 13 33 8 24 8ZM13.500 24.500 22 24 22.500 29 19 32.500 14.500 31ZM34.500 24.500 26 24 25.500 29 29 32.500 33.500 31ZM24 31l2.500 5h-5Z"/></g><g transform="translate(-6 9) scale(.86)"><path fill-rule="evenodd" d="M24 8C15 8 10.500 13 10 19L8 20.500 8.500 25l3 1.500L13 34l5 2.500V45H30V36.500L35 34l1.500-7.500 3-1.500.5-4.500L38 19C37.500 13 33 8 24 8ZM13.500 24.500 22 24 22.500 29 19 32.500 14.500 31ZM34.500 24.500 26 24 25.500 29 29 32.500 33.500 31ZM24 31l2.500 5h-5Z"/></g>',
   // handaxe
   'acheulean': '<path d="M24 2C32 11 39 22 39 31c0 9-6.5 15-15 15S9 40 9 31C9 22 16 11 24 2Z" opacity=".5"/><path d="M24 2 25.5 17 16 24 13 17C16 11 20 6 24 2ZM11.5 21 16 26.5 13 35 9.5 32C9 28 10 24 11.5 21ZM27 18l6-3.5c2 3.5 3.5 6.5 4.5 9.5L30 28ZM17.5 28 26 22l3 8-6 7-8-1ZM31.5 30l7-3.5c1 6-1 11-5 15L25.5 38Z"/>',
   // natural flame on embers
@@ -6679,16 +6644,20 @@ const EVENT_PICTOGRAMS = {
   'bruniquel': '<path d="M4.7 22.6 6.4 13.1H8.1L9.7 22.6ZM11.7 17.1 13.2 8.7H14.9L16.3 17.1ZM21.8 15.0 23.2 7.0H24.9L26.2 15.0ZM31.7 17.1 33.2 8.7H34.9L36.3 17.1ZM38.3 22.6 40.0 13.1H41.7L43.3 22.6Z" opacity=".5"/><path d="M39.5 29.9 41.5 19.0H43.2L45.1 29.9ZM35.0 36.5 37.2 24.4H38.9L41.0 36.5ZM26.0 40.5 28.4 27.6H30.1L32.4 40.5ZM15.6 40.5 18.0 27.6H19.7L22.0 40.5ZM7.0 36.5 9.2 24.4H10.9L13.0 36.5ZM2.9 29.9 4.9 19.0H6.6L8.5 29.9Z"/>',
   // pierced Nassarius shell
   'beads-nassarius': '<path d="M24 2c2 4 3.5 6 5 9-3 2.5-7 3.5-11 3 2.5-4 4.5-7 6-12Z"/><path d="M16.5 16.5c5 1 10-.5 14-3.5 1.5 2 3 4 4.5 5.5-6 4-13.5 5.5-21.5 4 .8-2.2 1.8-4.2 3-6Z" opacity=".6"/><path fill-rule="evenodd" d="M12.5 25C21 26.5 29.5 25 36.5 20.5 41 28 40 37 33 43c-3 2.5-8 3.5-12 2-7-2.5-11-11-8.5-20ZM28 28a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>',
-  // small island hominin beside a taller one
-  'floresiensis-endemic': '<g opacity=".4"><circle cx="32" cy="8.9" r="5.1"/><path d="M32 18.2V27.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="8.7"/><path d="M25.2 29.6V18.1H38.8V29.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><path d="M29.5 28.7V41M34.5 28.7V41" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/></g><circle cx="14" cy="21.1" r="3.2"/><path d="M14 27V33" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5.5"/><path d="M9.7 34.2V26.9H18.3V34.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M12.4 33.6V41M15.6 33.6V41" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><path d="M4 45.5h40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/>',
+  // very small skull beside one of our size
+  'floresiensis-endemic': '<g transform="translate(14 1) scale(.74)" opacity=".45"><path fill-rule="evenodd" d="M5 21C5 10 14 3 25 3c10 0 16 6 16.5 14l2 8.5-3 1 .5 5.5-4 1.5-9 1-5-4c-3 1.5-6 1.5-9 0C8 29 5 26 5 21Zm30-1.5a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="M20 34l7 4 13.5-1 .5 7.5-6 1C28 45 22 41 20 34Z"/></g><g transform="translate(0 23.500) scale(.47)"><path fill-rule="evenodd" d="M5 21C5 10 14 3 25 3c10 0 16 6 16.5 14l2 8.5-3 1 .5 5.5-4 1.5-9 1-5-4c-3 1.5-6 1.5-9 0C8 29 5 26 5 21Zm30-1.5a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="M20 34l7 4 13.5-1 .5 7.5-6 1C28 45 22 41 20 34Z"/></g><path d="M2 46.500H46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" opacity=".55"/>',
   // body laid on its side, knees drawn up, in a grave
   'burial-tinshemet': '<path d="M2.5 12H7.5V42.5H40.5V12H45.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/><circle cx="15.500" cy="24" r="4.400"/><path d="M19.5 31C24 27.5 30 28 33.5 32.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.2"/><path d="M34 33.5 28.5 22.5 35.5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M18.5 36.5H36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" opacity=".5" stroke-dasharray=".1 4"/>',
   // string of shell beads
   'blombos-beads': '<path d="M3 6C6 28 14 38 24 38S42 28 45 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" opacity=".5"/><ellipse cx="5.5" cy="16" rx="3.7" ry="5" transform="rotate(-18 5.5 16)"/><ellipse cx="10.5" cy="26.5" rx="3.7" ry="5" transform="rotate(-32 10.5 26.5)"/><ellipse cx="17.5" cy="35" rx="3.7" ry="5" transform="rotate(-50 17.5 35)"/><ellipse cx="26.5" cy="38.5" rx="3.7" ry="5" transform="rotate(85 26.5 38.5)"/><ellipse cx="35" cy="31.5" rx="3.7" ry="5" transform="rotate(40 35 31.5)"/><ellipse cx="40.5" cy="21.5" rx="3.7" ry="5" transform="rotate(24 40.5 21.5)"/><ellipse cx="43.5" cy="11" rx="3.7" ry="5" transform="rotate(12 43.5 11)"/>',
   // hand stencil: the hand is left bare in blown pigment
   'art-sulawesi-old': '<path fill-rule="evenodd" d="M22 1.5C31 .5 40 4 44 13c3.5 8 3 18-2 25-5 7-14 9-23 7.5C10 44 3 37 2 27 1 14 9 3 22 1.5ZM17.5 41 16.5 32 9 25c-2.5-2.5.5-5.5 3-3.5l4.5 3.3L15 12.5c-.4-3.5 4-4 4.6-.7L21 20l.8-11c.2-3.4 4.4-3.4 4.6 0l.4 11L29.5 11c.9-3 5-2 4.4 1.2L32 22l3.5-5c1.8-2.6 5-.6 3.6 2.2L34 30l-1 11Z"/>',
+  // stone axe head with a ground edge, on its grinding slab
+  'peuplement-australie': '<g transform="rotate(38 24 20)"><path d="M18 1C22-1 28-.5 31 3c3 5 5 12 5.500 19-8 3.500-17 3.500-25 0C12 14 14 5 18 1Z"/><path d="M11.300 24.500c8 3.500 17.500 3.500 25.400 0C36.500 31 31 35.500 24 35.500S11.500 31 11.300 24.500Z" opacity=".5"/></g><path d="M3 40C15 43 33 43 45 40L42 47H6Z" opacity=".7"/>',
   // warty pig faced by a small human figure
   'art-sulawesi-fig': '<path d="M2.5 31C3 24 9 21 17 21c6-.5 10 1 13 3.5l2-4 2.5 5C38 27 41 30 42 33l-4 2.5c-3 .8-6 1.2-8.5 1.2L30 45h-3.5l-1.5-7.5H15L13.5 45H10l-.5-8C5 36 2.3 34.5 2.5 31Z"/><circle cx="39" cy="5.5" r="2.8"/><path d="M39 9.5V16l-3 6M39 16l3.5 6M39 11.5 27 14.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
+  // broken bone, and the DNA that identified it
+  'sapiens-europe': '<path d="M3 12C1.500 8.500 4 5 7.500 5.500 8.500 2 13.500 1.500 15 5.500c1 3 .5 5 2.500 7.500L27 25l-3 1.500 1 3.500-4 .5L11 18C9 15.500 4.500 15.500 3 12Z"/><path d="M29 3C29 14 44 13 44 24S29 34 29 45M44 3C44 14 29 13 29 24S44 34 44 45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/><path d="M31.500 7H41.500M31.500 20.500H41.500M31.500 27.500H41.500M31.500 41H41.500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" opacity=".55"/>',
   // bone flute
   'aurignacian': '<g transform="rotate(-42 24 24)"><path fill-rule="evenodd" d="M1 19.5 5 18.5h39l2.5 2v7l-2.5 2H5l-4-1L3.5 24ZM13 21.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm9 0a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm9 0a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Zm8.5 0a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z"/></g>',
   // woolly rhinoceros
@@ -6703,18 +6672,20 @@ const EVENT_PICTOGRAMS = {
   'coopers-ferry': '<path d="M24 2C30 9 34 18 33.5 27L28.5 32 27.5 46H20.5L19.5 32 14.5 27C14 18 18 9 24 2Z" opacity=".55"/><path d="M24 2 25.5 14 22 20 25 27 23 34 24.5 46H20.5L19.5 32 14.5 27C14 18 18 9 24 2Z"/>',
   // a single bare footprint
   'pilauco-footprint': '<g transform="translate(22.5 26.5) rotate(6) scale(1.22 1.22)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g>',
+  // hide tent held by poles, beside a hearth
+  'americas': '<path fill-rule="evenodd" d="M20 9 37 41H3ZM20 23 13.500 41H26.500Z"/><path d="M20 9 16.500 3M20 9 23.500 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M42 27c.5 4-4 5.500-4 10a4 4 0 0 0 8 0c0-4-3.500-5.500-4-10Z" opacity=".6"/><path d="M2 45H46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
   // three pairs of feet, on a beach by the sea
   'calvert-footprints': '<g transform="translate(9.5 18) rotate(-8) scale(0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(24 16) rotate(4) scale(-0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><g transform="translate(38 19) rotate(10) scale(0.62 0.62)"><path d="M-7.6-8C-7.4-12-2-13 2.6-11.6 8-10 9.4-6 7.6-1 6.4 2.6 6 5 6.4 9 7 15-.6 17.4-4 13.6-6.8 10.4-4.6 6-5.4 1-5.8-2-7.8-4-7.6-8Z"/><ellipse cx="-5.2" cy="-15.5" rx="2.9" ry="3.4"/><ellipse cx="-0.2" cy="-16.8" rx="2" ry="2.5"/><ellipse cx="3.6" cy="-15.6" rx="1.8" ry="2.2"/><ellipse cx="6.8" cy="-13.4" rx="1.6" ry="2"/><ellipse cx="9.2" cy="-10.5" rx="1.4" ry="1.7"/></g><path d="M3 36c5-4 9-4 14 0s9 4 14 0 9-4 14 0M3 43c5-4 9-4 14 0s9 4 14 0 9-4 14 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
   // fluted Clovis point beside a small child laid in the ground
   'anzick': '<path d="M10.5 3C15 9.5 17 17 16 26L14.5 31 10.5 28 6.5 31 5 26C4 17 6 9.5 10.5 3Z" opacity=".55"/><path d="M10.5 17 13 27 10.5 26 8 27Z"/><circle cx="25" cy="31.5" r="5"/><path d="M32 35.5C35 31.5 40 31.5 42.5 34.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/><path d="M42 36 36 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M3 45.5H45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
-  // diver above a skull in a flooded cave
-  'hoyo-negro': '<path d="M2.5 3V31C5 41 14 45.5 24 45.5S43 41 45.5 31V3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" opacity=".55"/><path d="M12 13 24 10.5 31 13.5M12 13 5.5 10.5M12 13 6.5 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><circle cx="35.5" cy="14.5" r="3.4"/><path fill-rule="evenodd" d="M24 23C17.5 23 14.5 27 14.5 31.5c0 2.5 1.5 4 3.5 5V41H30V36.5c2-1 3.5-2.5 3.5-5C33.5 27 30.5 23 24 23Zm-4 7.5a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Zm8 0a2.3 2.3 0 1 0 0 4.6 2.3 2.3 0 0 0 0-4.6Z"/>',
+  // skull at the bottom of a flooded cave
+  'hoyo-negro': '<path d="M2.5 3V31C5 41 14 45.5 24 45.5S43 41 45.5 31V3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" opacity=".55"/><path d="M8 7c4-3 7 3 11 0s7 3 11 0 7 3 10 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path fill-rule="evenodd" d="M24 13C15 13 11 18.500 11 25c0 3.500 2 5.500 5 7V38.500H32V32c3-1.500 5-3.500 5-7C37 18.500 33 13 24 13Zm-5.500 10.500a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400Zm11 0a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400Z"/>',
   // aurochs bull
   'art-lascaux': '<path d="M3 24c3-5 10-6 18-5.5 4-3.5 9-4 12.5-1.5l6 2C43 22 45.5 25.5 45 28.5l-4.5 1.2C37.5 29 35.5 29.5 34 32c-.8 2-1.8 3-3 4l1 9h-4l-2-8.5c-5 1-9 .5-12.5-1L12 45H8L7 35C3.5 32 2 28 3 24Z"/><path d="M35 17C32 11 35 6.5 41 3.5M39 18.5C38.5 13 42 11 46 8.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M3.5 23C1.5 27 2 32 1.8 36" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/>',
   // ear of cereal growing from the soil
   'first-farming': '<ellipse cx="17.8" cy="13" rx="2.9" ry="5.2" transform="rotate(-32 17.8 13)"/><ellipse cx="30.2" cy="13" rx="2.9" ry="5.2" transform="rotate(32 30.2 13)"/><ellipse cx="17.8" cy="20.5" rx="2.9" ry="5.2" transform="rotate(-32 17.8 20.5)"/><ellipse cx="30.2" cy="20.5" rx="2.9" ry="5.2" transform="rotate(32 30.2 20.5)"/><ellipse cx="17.8" cy="28" rx="2.9" ry="5.2" transform="rotate(-32 17.8 28)"/><ellipse cx="30.2" cy="28" rx="2.9" ry="5.2" transform="rotate(32 30.2 28)"/><ellipse cx="24" cy="6.5" rx="3" ry="5.3"/><path d="M24 13V43" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><path d="M5 44.5H43" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity=".5"/>',
-  // two people face to face, one with a spear, one with a sickle, in a cave
-  'blatterhohle': '<path d="M3 45V22C3 10 12 3 24 3S45 10 45 22V45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" opacity=".5"/><circle cx="17" cy="18.5" r="3.6"/><circle cx="31" cy="18.5" r="3.6"/><path d="M17 26.5V34M31 26.5V34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.4"/><path d="M15.2 35V44M18.8 35V44M29.2 35V44M32.8 35V44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/><path d="M18 26.5 24 30.5 30 26.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/><path d="M10 15V44M14.5 27 10 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/><path d="M33.5 27 38.5 31M38.5 33V26C38.5 21.5 42 21.5 42 25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>',
+  // two skulls face to face in a cave: a farmer and a hunter-fisher
+  'blatterhohle': '<path d="M3 45V22C3 10 12 3 24 3S45 10 45 22V45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" opacity=".5"/><g transform="translate(5.500 21.500) scale(.4)"><path fill-rule="evenodd" d="M5 21C5 10 14 3 25 3c10 0 16 6 16.5 14l2 8.5-3 1 .5 5.5-4 1.5-9 1-5-4c-3 1.5-6 1.5-9 0C8 29 5 26 5 21Zm30-1.5a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="M20 34l7 4 13.5-1 .5 7.5-6 1C28 45 22 41 20 34Z"/></g><g transform="translate(42.500 21.500) scale(-.4 .4)" opacity=".65"><path fill-rule="evenodd" d="M5 21C5 10 14 3 25 3c10 0 16 6 16.5 14l2 8.5-3 1 .5 5.5-4 1.5-9 1-5-4c-3 1.5-6 1.5-9 0C8 29 5 26 5 21Zm30-1.5a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"/><path d="M20 34l7 4 13.5-1 .5 7.5-6 1C28 45 22 41 20 34Z"/></g><path d="M8 43.500H40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".5"/>',
   // trilithons of a stone circle
   'stonehenge': '<path d="M1.5 21H11.500V16.500H1.500ZM3 22.500H6V37H3ZM36.5 21H46.500V16.500H36.500ZM42 22.500H45V37H42Z" opacity=".5"/><path d="M10 7.5 38 6.5 38.5 13.5 9.5 14ZM12 15.500H19.500L20.5 41H11ZM28.5 15.500H36L37 41H27.500Z"/><path d="M3 44.500H45" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".5"/>',
   // goat
@@ -6743,7 +6714,7 @@ function glyphPictogramHtml(icon) {
   };
   const sign = find(SIGN_PICTOGRAMS);
   if (sign) return pictogramSvg(sign, 24);
-  const drawing = EVENT_PICTOGRAMS[find(GLYPH_PICTOGRAMS)];
+  const drawing = EVENT_PICTOGRAMS[isHumanFigureGlyph(icon) ? 'pilauco-footprint' : find(GLYPH_PICTOGRAMS)];
   return drawing ? pictogramSvg(drawing, 48) : bandTipEscapeHtml(icon || '•');
 }
 
@@ -6758,21 +6729,10 @@ function pictogramSvg(paths, grid) {
   return '<svg class="event-picto" viewBox="0 0 ' + grid + ' ' + grid + '" fill="currentColor" aria-hidden="true">' + paths + '</svg>';
 }
 
-/** Large drawing for a milestone card; empty for migrations, which use a pigmented figure. */
+/** Large drawing for a milestone card. */
 function eventCardPictogramHtml(ev) {
-  if (!ev || eventUsesPigmentedHumanSvg(ev)) return '';
+  if (!ev) return '';
   return '<span class="tip-picto" style="--glyph-color:' + bandTipEscapeHtml(ev.color || 'currentColor') + '">' + eventPictogramHtml(ev) + '</span>';
-}
-
-/** Marqueurs carte : même logique que la bande jalons (SVG + espèce à la date du jalon). */
-function eventMapMarkerInnerContent(ev) {
-  if (!eventUsesPigmentedHumanSvg(ev)) return eventPictogramHtml(ev);
-  const c = eventFigurePigmentation(ev);
-  return (
-    '<svg width="17" height="24" viewBox="0 0 120 160" fill="none" xmlns="http://www.w3.org/2000/svg"' +
-    ' style="display:block;shape-rendering:geometricPrecision;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.55))">' +
-    humanFigureSVG(c.skin, c.eye, c.hair, 60, c.fur, true) + '</svg>'
-  );
 }
 
 /** Pinned #band-tooltip on mobile: 'event:id' | 'species:id' */
@@ -7272,13 +7232,8 @@ function buildEventsBand() {
     el.setAttribute('aria-label', eventSpokenLabel(ev));
     el.style.left = '0px';
 
-    // Human/migration markers use data-driven SVG; other milestones keep their compact pictogram.
-    if (eventUsesPigmentedHumanSvg(ev)) {
-      el.innerHTML = eventMapMarkerInnerContent(ev);
-    } else {
-      el.innerHTML = eventPictogramHtml(ev);
-      el.style.setProperty('--glyph-color', ev.color);
-    }
+    el.innerHTML = eventPictogramHtml(ev);
+    el.style.setProperty('--glyph-color', ev.color);
 
     el.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -7446,12 +7401,6 @@ function eventsPeekSpread(items, pinIdx, gap) {
   return xs;
 }
 
-/** Icon HTML inside one peek button (emoji or tinted human SVG). */
-function eventsPeekInnerHtml(ev) {
-  if (eventUsesPigmentedHumanSvg(ev)) return eventMapMarkerInnerContent(ev);
-  return '';
-}
-
 /** Show the jalon tooltip while the peek strip is open. */
 function showEventsPeekTooltip(ev, cx, cy) {
   const tip = document.getElementById('band-tooltip');
@@ -7527,16 +7476,12 @@ function renderEventsPeekItems(cluster, xs, pinnedId) {
       node.className = 'events-peek-item';
       node.setAttribute('data-event-id', item.ev.id);
       node.setAttribute('aria-label', item.ev.label || item.ev.id);
-      if (eventUsesPigmentedHumanSvg(item.ev)) {
-        node.innerHTML = '<span class="events-peek-pin" hidden></span>' + eventsPeekInnerHtml(item.ev);
-      } else {
-        node.innerHTML = '<span class="events-peek-pin" hidden></span>';
-        const glyph = document.createElement('span');
-        glyph.innerHTML = eventPictogramHtml(item.ev);
-        glyph.style.setProperty('--glyph-color', item.ev.color || 'currentColor');
-        glyph.classList.add('event-glyph');
-        node.appendChild(glyph);
-      }
+      node.innerHTML = '<span class="events-peek-pin" hidden></span>';
+      const glyph = document.createElement('span');
+      glyph.innerHTML = eventPictogramHtml(item.ev);
+      glyph.style.setProperty('--glyph-color', item.ev.color || 'currentColor');
+      glyph.classList.add('event-glyph');
+      node.appendChild(glyph);
       bindEventsPeekItem(node);
       host.appendChild(node);
     });
