@@ -23,6 +23,9 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:regions` | Broad regions → `regions`. Used to frame the map, not drawn |
 | `hominin:fossilSites` | Sites (`lat`/`lng`; note: no `age` in JSON) → `sites` |
 | `hominin:skinDesc`, `hominin:skinColor`, `hominin:skinVariant`, optional `hominin:skinVariantColor`, `hominin:skinSpectrumColors` | Pigmentation → nested `pigmentation.skin` |
+| `hominin:skinLater` | Optional `{hominin:from, hominin:color, hominin:desc}`: skin from a date (years BP, negative) to the end of the period, without fur. The panel, the map figure and its card follow the needle (`pigmentationNow()`). → `pigmentation.skin.later` |
+| `hominin:mapSkin` | Optional `{hominin:color, hominin:desc}`: colour of the map figure and its text, when `skinVariant` is `spectrum` and one figure cannot show the range. Use the most frequent colour in the cited article. → `pigmentation.skin.onMap` |
+| `hominin:meeting` | Optional documented mixing with another species: `{hominin:with, lat, lng, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. Both figures are drawn side by side between the two dates. The note must say whether the place is known. → `meeting` |
 | `hominin:eyesDesc`, … | → `pigmentation.eyes` |
 | `hominin:hairDesc`, … | → `pigmentation.hair` |
 | `hominin:pigmentationCertainty`, `hominin:pigmentationCertLabel` | → `pigmentation.certainty`, `pigmentation.certLabel` |

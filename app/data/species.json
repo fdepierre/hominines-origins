@@ -1118,6 +1118,14 @@
       },
       "hominin:skinColor": "#c8956a",
       "hominin:skinVariant": "partial-fur",
+      "hominin:skinLater": {
+        "hominin:from": -1200000,
+        "hominin:color": "#3a1800",
+        "hominin:desc": {
+          "fr": "Sombre depuis environ 1,2 million d’années, d’après la génétique",
+          "en": "Dark since about 1.2 million years ago, from genetics"
+        }
+      },
       "hominin:eyesDesc": {
         "fr": "Bruns",
         "en": "Brown"
@@ -2166,6 +2174,24 @@
           }
         }
       ],
+      "hominin:meeting": {
+        "hominin:with": "sapiens-dispersal",
+        "lat": 35,
+        "lng": 47,
+        "hominin:dateFrom": -49000,
+        "hominin:dateTo": -45000,
+        "hominin:debateLevel": "MODERATE_CONSENSUS",
+        "hominin:evidenceType": "DIRECT_DATA",
+        "hominin:sources": [
+          "Sümer et al. (2025) 10.1038/s41586-024-08420-x",
+          "Iasi et al. (2024) 10.1126/science.adq3010",
+          "Guran et al. (2024) 10.1038/s41598-024-70206-y"
+        ],
+        "note": {
+          "fr": "Néandertaliens et Homo sapiens ont eu des enfants ensemble il y a environ 49 000 à 45 000 ans, d’après l’ADN. Le lieu exact est inconnu : cette place sur la carte est un choix de dessin.",
+          "en": "Neanderthals and Homo sapiens had children together about 49,000 to 45,000 years ago, according to DNA. The exact place is unknown: this position on the map is a drawing choice."
+        }
+      },
       "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
@@ -4854,6 +4880,13 @@
         "#d4a878",
         "#f0d0b0"
       ],
+      "hominin:mapSkin": {
+        "hominin:color": "#5a2e10",
+        "hominin:desc": {
+          "fr": "Europe et Asie, 54 individus étudiés : sombre chez 28, intermédiaire chez 18, claire chez 8",
+          "en": "Europe and Asia, 54 individuals studied: dark in 28, intermediate in 18, light in 8"
+        }
+      },
       "hominin:eyesDesc": {
         "fr": "Brun reste la couleur la plus fréquente à l'échelle mondiale (~80 % des humains).",
         "en": "Brown remains the most common eye colour globally (~80% of humans)."
@@ -5019,6 +5052,11 @@
           "name": "Marciniak et al. (2022) 10.1073/pnas.2106743119",
           "identifier": "10.1073/pnas.2106743119",
           "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Perretti et al. (2025) 10.1073/pnas.2502158122",
+          "identifier": "10.1073/pnas.2502158122",
+          "hominin:supports": "pigmentation"
         }
       ],
       "hominin:plainText": {

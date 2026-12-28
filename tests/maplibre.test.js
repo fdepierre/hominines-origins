@@ -312,30 +312,52 @@ async function runMapLibreTests() {
     assert(result.switchedOk, 'Figure labels follow the simple or detailed timeline name');
   });
 
-  await test('Map figures use the colour of their card and show its certainty on hover', async () => {
-    const r = await page.evaluate(() => {
+  await test('Map figures use the colour of their card, and a hover shows their data outside Play', async () => {
+    const r = await page.evaluate(async () => {
       const LEVELS = { STRONG_CONSENSUS: 'strong', MODERATE_CONSENSUS: 'moderate', ACTIVE_DEBATE: 'active-debate', SPECULATIVE_HYPOTHESIS: 'speculative' };
       const tip = document.getElementById('band-tooltip');
       const bad = [];
+      stopPlay();
+      const hover = (el, type) => el.querySelector('.maplibre-walking-figure-body').dispatchEvent(new MouseEvent(type));
       SPECIES_DATA.forEach(sp => {
+        setTime(sp.start);
         const skin = sp.pigmentation.skin;
-        const range = skin.variant === 'spectrum' ? skin.spectrumColors : null;
+        const wanted = (skin.onMap || skin).color;
         const el = makeMapLibreFigureElement(sp);
         document.body.appendChild(el);
-        const body = el.querySelector('.maplibre-walking-figure-body');
-        const wanted = range ? range[Math.floor(range.length / 2)] : skin.color;
-        if (mapWalkingSkinColor(sp) !== wanted || !body.innerHTML.includes(wanted)) bad.push(sp.id + ' colour');
-        body.dispatchEvent(new MouseEvent('mouseenter'));
-        const circle = tip.querySelector('.figure-tip .pig-swatch');
+        if (!el.innerHTML.includes(wanted)) bad.push(sp.id + ' colour');
+        const inferred = sp['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE';
+        if (!!el.querySelector('.maplibre-walking-figure-note') !== inferred) bad.push(sp.id + ' inferred');
+        hover(el, 'mouseenter');
         const level = tip.querySelector('.certainty-swatch--' + LEVELS[sp['hominin:pigmentationDebateLevel']]);
-        if (tip.style.display !== 'block' || !circle || !level) bad.push(sp.id + ' card');
-        body.dispatchEvent(new MouseEvent('mouseleave'));
+        if (tip.style.display !== 'block' || !level || tip.querySelectorAll('.figure-tip .pig-swatch').length !== 3
+          || !tip.textContent.includes(sp.biometrics.brain)) bad.push(sp.id + ' card');
+        hover(el, 'mouseleave');
         if (tip.style.display !== 'none') bad.push(sp.id + ' stays open');
         el.remove();
       });
-      return { bad, n: SPECIES_DATA.length };
+      const erectus = SPECIES_DATA.find(s => s.id === 'erectus');
+      setTime(-1300000); const early = mapWalkingSkinColor(erectus);
+      setTime(-1100000); const late = mapWalkingSkinColor(erectus);
+      const el = makeMapLibreFigureElement(erectus);
+      document.body.appendChild(el);
+      startPlay();
+      hover(el, 'mouseenter');
+      const duringPlay = !!tip.querySelector('.figure-tip') && tip.style.display === 'block';
+      stopPlay();
+      el.remove();
+      moveNeedleTo(-47000);
+      const pair = [...document.querySelectorAll('.figure-meeting .maplibre-walking-figure')].map(f => f.dataset.speciesId);
+      moveNeedleTo(-40000);
+      const pairLater = document.querySelectorAll('.figure-meeting').length;
+      stopPlay();
+      clearAllWalkingFigures();
+      return { bad, n: SPECIES_DATA.length, early, late, duringPlay, pair, pairLater, skin: erectus.pigmentation.skin };
     });
     assert(r.n > 0 && r.bad.length === 0, `Every figure matches its card (issues: ${r.bad.join('; ') || 'none'})`);
+    assert(r.early === r.skin.color && r.late === r.skin.later.color, 'H. erectus turns dark at the date given in its card');
+    assert(!r.duringPlay, 'No figure card during Play');
+    assert(r.pair.join() === 'neanderthal,sapiens-dispersal' && r.pairLater === 0, `Neanderthal and H. sapiens stand side by side only at the dates of their mixing (${r.pair.join()})`);
   });
 
   await test('Map hover popup stays in the map and does not scroll the layout', async () => {
