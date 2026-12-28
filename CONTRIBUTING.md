@@ -48,7 +48,7 @@ Chrome / Edge / Firefox can translate the static DOM; **MapLibre DOM markers/pop
 
 1. Set the browser UI to a language you do not maintain (e.g. Spanish).
 2. Open the app over HTTP, keep **Language** on English (the French view is marked `translate="no"`), then run **Translate this page**.
-3. Check: burger labels, timeline play/pause, **map cards** (sites, milestones), **timeline** tooltips (species rows, skin band), milestone cards with their scientific part unfolded, and the whole side panel after selecting a species.
+3. Check: burger labels, timeline play/pause, **map cards** (sites, milestones), **timeline** tooltips (species rows), milestone cards with their scientific part unfolded, and the whole side panel after selecting a species.
 4. Confirm **Latin taxon names** still look correct (they are marked `translate="no"` or escaped where injected).
 5. If a string shows raw HTML entities or a missing key, fix the template (prefer `bandTipEscapeHtml()` / `scientificNameHtml()` in `app/index.html`) rather than loosening `translate="yes"` on `<html>`.
 

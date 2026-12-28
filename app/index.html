@@ -20,7 +20,7 @@
   setTime() is the hub: needle, lanes, map layers, walking figures.
 
   Search these banners to jump: "TIMELINE — LOG", "APPLICATION STATE",
-  "MAP — MAPLIBRE", "SIDE PANEL", "SKIN TONES BAND", "DATA LOADING",
+  "MAP — MAPLIBRE", "SIDE PANEL", "DATA LOADING",
   "MINIMAL i18n ENGINE", "BOOT".
 -->
 <!-- translate=yes: let the browser translate the page to any language (Chrome/Edge/Safari/Firefox page translation). -->
@@ -184,6 +184,7 @@
   --tip-title-min: 0.82;  /* oklch lightness floor / ceiling of coloured titles */
   --tip-title-max: 1;
   --lane-ink:      #ffffff;
+  --lane-tick:     #14202b; /* start of a phase on the Homo sapiens bar */
   --lane-halo:     #04090d;
 
   --shadow-sm: none;
@@ -231,6 +232,7 @@
   --tip-title-min: 0;
   --tip-title-max: 0.46;
   --lane-ink:      #0a1720;
+  --lane-tick:     #ffffff;
   --lane-halo:     #ffffff;
 
   --shadow-sm: none;
@@ -914,15 +916,14 @@ html[data-map-ready="1"] #map {
   z-index: 1;
   box-shadow: 0 1px 4px rgba(0,0,0,0.35);
 }
-/* Fur on species bars and on the skin band: a fringe of locks over the light skin.
+/* Fur on species bars, up to --fur-end when the species loses it on the way: a fringe of locks over the light skin.
    The mask gives the shape and --fur the colour, so each theme keeps its contrast. */
 .species-lane--fur::after,
-.species-lane--partial-fur::after,
-.band-segment.fur::after,
-.band-segment.partial-fur::after {
+.species-lane--partial-fur::after {
   content: '';
   position: absolute;
   inset: 0;
+  right: calc(100% - var(--fur-end, 100%));
   pointer-events: none;
   z-index: 1;
   background: var(--fur);
@@ -930,8 +931,7 @@ html[data-map-ready="1"] #map {
   -webkit-mask: var(--fur-fringe) 0 0 / auto 100% repeat-x;
   mask: var(--fur-fringe) 0 0 / auto 100% repeat-x;
 }
-.species-lane--partial-fur::after,
-.band-segment.partial-fur::after {
+.species-lane--partial-fur::after {
   --fur-fringe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 10' width='23' height='10'%3E%3Cpath d='M0 0H23V1.2H0ZM2.8 0.3Q3.2 1.9 1.3 3.7Q0.5 2.5 0.2 0.9ZM25.8 0.3Q26.2 1.9 24.3 3.7Q23.5 2.5 23.2 0.9ZM6.3 0.3Q7 3.3 5.4 6.3Q4.4 3.9 3.7 0.9ZM10.3 0.3Q10.7 2.1 8.9 4.1Q8.1 2.7 7.7 0.9ZM13.9 0.3Q14.6 3.5 13 6.6Q12 4.1 11.3 0.9ZM17.7 0.3Q18.1 1.9 16.2 3.7Q15.4 2.5 15.1 0.9ZM21.3 0.3Q21.9 3 20.2 5.7Q19.3 3.6 18.7 0.9Z'/%3E%3C/svg%3E");
 }
 /* Lane label — clair sur toutes les barres (lisible comme le bouton Play : clair + halo) */
@@ -998,7 +998,7 @@ html[data-map-ready="1"] #map {
 
 /* === NEEDLE wrapper — spans ALL rows of the footer === */
 /* This is placed in a separate absolute container that covers
-   species-track + ticks + skin-band + events-band */
+   species-track + ticks + events-band */
 /* Needle shaft only (handle is a sibling below; lower z-index so species lane labels paint on top) */
 .timeline-full-needle {
   position: absolute;
@@ -1136,15 +1136,6 @@ html[data-map-ready="1"] #map {
   white-space: nowrap;
 }
 
-/* === SKIN BAND (piste fine) === */
-.timeline-band {
-  position: relative;
-  z-index: 21;
-  height: 18px;
-  margin-bottom: 1px;
-  display: flex;
-  align-items: center;
-}
 .timeline-band-label {
   font-size: 12px;
   font-family: var(--font-body);
@@ -1156,21 +1147,6 @@ html[data-map-ready="1"] #map {
   line-height: 1.1;
   font-weight: 600;
 }
-.timeline-band-track {
-  position: relative;
-  flex: 1;
-  height: 100%;
-}
-.band-segment {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 11px;
-  border-radius: 0;
-  box-shadow: 0 0 0 1px var(--color-border);
-  cursor: pointer;
-}
-
 /* === EVENTS BAND (tools, fire, art, etc.) === */
 .events-band {
   position: relative;
@@ -1372,8 +1348,7 @@ html[data-map-ready="1"] #map {
   border-right: 6px solid transparent;
   border-top: 7px solid var(--tooltip-bg);
 }
-/* Peau + espèces : colonne étroite, texte replié (homogène thème clair/sombre, pas tooltip OS noir) */
-#band-tooltip.band-tooltip--skin,
+/* Espèces : colonne étroite, texte replié (homogène thème clair/sombre, pas tooltip OS noir) */
 #band-tooltip.band-tooltip--species {
   min-width: 0;
   max-width: min(300px, 90vw);
@@ -2720,8 +2695,7 @@ html.demo-active .species-lane:not([data-id="grp-sapiens"]):not([data-id^="sapie
   filter: grayscale(0.6);
   pointer-events: none;
 }
-html.demo-active .timeline-view-switch,
-html.demo-active #skin-band {
+html.demo-active .timeline-view-switch {
   opacity: 0.28;
   pointer-events: none;
 }
@@ -3282,10 +3256,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
     max-width: 40px;
     text-align: center;
   }
-  .timeline-band { height: 16px !important; margin-bottom: 1px; }
   .events-band { height: 17px !important; }
   .timeline-band-label { width: 44px !important; font-size: 8px !important; padding-right: 2px; }
-  .band-segment { height: 9px !important; }
   .species-lane-label { font-size: 11px; left: 4px; max-width: calc(100% - 8px); }
   .events-band-track .event-marker {
     display: flex;
@@ -3304,7 +3276,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
     -webkit-overflow-scrolling: touch;
     pointer-events: auto;
   }
-  #band-tooltip.band-tooltip--skin,
   #band-tooltip.band-tooltip--species {
     max-width: min(240px, calc(100vw - 16px)) !important;
     max-height: min(44vh, 300px) !important;
@@ -3409,7 +3380,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html:not([data-mobile-timeline="expanded"]) .timeline-view-switch,
   html:not([data-mobile-timeline="expanded"]) #timeline-lanes,
   html:not([data-mobile-timeline="expanded"]) #timeline-ticks-row,
-  html:not([data-mobile-timeline="expanded"]) #skin-band,
   html:not([data-mobile-timeline="expanded"]) #events-band,
   html:not([data-mobile-timeline="expanded"]) #timeline-full-needle { display: none !important; }
   html:not([data-mobile-timeline="expanded"]) .timeline-species-track {
@@ -3467,7 +3437,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html[data-mobile-timeline="expanded"] .timeline-needle-handle { pointer-events: none; }
   html[data-mobile-timeline="expanded"] #timeline-species-track,
   html[data-mobile-timeline="expanded"] #timeline-ticks-row,
-  html[data-mobile-timeline="expanded"] #skin-band,
   html[data-mobile-timeline="expanded"] #events-band {
     width: calc(100% * var(--tl-zoom, 1));
     transform: translateX(var(--tl-pan, 0px));
@@ -3481,7 +3450,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html[data-mobile-timeline="expanded"] .species-lane { touch-action: pan-y; }
   html[data-mobile-timeline="expanded"] .species-lane-label { font-size: 13px; }
   html[data-mobile-timeline="expanded"] .tl-tick-text { font-size: 11px !important; max-width: none; }
-  html[data-mobile-timeline="expanded"] #skin-band .timeline-band-label { display: none; }
   html[data-mobile-timeline="expanded"] #events-band { height: 34px !important; }
   html[data-mobile-timeline="expanded"] .event-marker { font-size: 24px; }
   html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
@@ -3641,7 +3609,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
   </main>
 
   <!-- TIMELINE: log-scale footer. JS builds .species-lane rows and the
-       skin / events bands inside #timeline-lanes / #skin-band / #events-band. -->
+       events band inside #timeline-lanes / #events-band. -->
   <footer id="timeline" data-testid="timeline">
 
     <!-- hidden controls kept for JS compat -->
@@ -3704,13 +3672,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <!-- Row 3: date ticks -->
       <div class="timeline-ticks-row" id="timeline-ticks-row"></div>
 
-      <!-- Row 4: skin tones band -->
-      <div class="timeline-band" id="skin-band">
-        <div class="timeline-band-label">Skin</div>
-        <div class="timeline-band-track" id="skin-band-track"></div>
-      </div>
-
-      <!-- Row 5: technology / events band -->
+      <!-- Row 4: technology / events band -->
       <div class="events-band" id="events-band">
         <div class="timeline-band-label" id="events-band-name">Milestones</div>
         <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
@@ -3761,7 +3723,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
 //   MAP — MAPLIBRE …             lazy CDN load, layers, popups, cues
 //   SIDE PANEL                   pigmentation swatches + renderPanel
 //   TIMELINE                     needle, lanes, scrub, setTime
-//   SKIN TONES BAND / EVENTS     lower two rows of the footer
+//   EVENTS BAND                  lower row of the footer
 //   LAYER TOGGLES / THEME / PLAY
 //   ANTIMERIDIAN HELPERS         wrap longitudes so Beringia goes east
 //   EMBEDDED DATA FALLBACK       mirrors of app/data/*.json
@@ -3930,6 +3892,8 @@ const SIMPLE_TIMELINE_GROUPS = [
     id: 'grp-sapiens',
     memberIds: ['sapiens-africa', 'sapiens-levant', 'sapiens-dispersal', 'sapiens-upper-paleo', 'sapiens-americas', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
     laneLabel: { fr: 'Homo sapiens', en: 'Homo sapiens' },
+    /* One species, one colour, not a skin tone. Thin lines mark where the phases begin. */
+    laneColor: '#C0A000',
     /* Same species name for every member: the tooltip names the phase instead. */
     memberLabels: {
       'sapiens-africa': { fr: 'Afrique ancienne', en: 'Early Africa' },
@@ -4047,6 +4011,17 @@ function pigmentationNow(species) {
   return skinHasChanged(species) ? Object.assign({}, pig, { skin: pig.skin.later }) : pig;
 }
 
+/** Coloured stretches of a species on its bar: two when its fur ends on the way (H. erectus), otherwise one. */
+function laneStretches(species) {
+  const fill = speciesSkinVisual(species).laneFill;
+  const later = species.pigmentation && species.pigmentation.skin.later;
+  if (!later) return [{ start: species.start, end: species.end, color: fill }];
+  return [
+    { start: species.start, end: later.from, color: fill },
+    { start: later.from, end: species.end, color: species.color },
+  ];
+}
+
 /** Extra CSS class for a lane bar when the species is drawn with fur. */
 function speciesFurLaneClass(species) {
   const v = speciesSkinVisual(species);
@@ -4093,6 +4068,7 @@ function buildTimelineLaneModels() {
       tooltipExtra: g.tooltipExtra,
       listMembersInPanel: g.listMembersInPanel,
       showGaps: g.showGaps,
+      laneColor: g.laneColor,
       members: members,
       start: Math.min.apply(null, members.map(function (m) { return m.start; })),
       end: Math.max.apply(null, members.map(function (m) { return m.end; })),
@@ -4146,6 +4122,7 @@ function figureMapCaption(species) {
       var model = models[i];
       if (model.kind === 'group' && model.members.some(function (m) { return m.id === species.id; })) {
         if (!model.listMembersInPanel) label = groupLaneTimelineLabel(model);
+        if (model.laneColor) color = model.laneColor;
         break;
       }
     }
@@ -4262,9 +4239,10 @@ function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   }
   var clips = [];
   members.forEach(function (m) {
-    var cs = Math.max(m.start, gs), ce = Math.min(m.end, ge);
-    var col = speciesSkinVisual(m).laneFill;
-    if (cs < ce) clips.push({ start: cs, end: ce, color: col });
+    laneStretches(m).forEach(function (s) {
+      var cs = Math.max(s.start, gs), ce = Math.min(s.end, ge);
+      if (cs < ce) clips.push({ start: cs, end: ce, color: s.color });
+    });
   });
   if (!clips.length) return '#888';
   clips.sort(function (a, b) { return a.start - b.start; });
@@ -4300,6 +4278,15 @@ function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   }
   if (!gradientParts.length) return clips[Math.floor(clips.length / 2)].color;
   return 'linear-gradient(to right, ' + gradientParts.join(', ') + ')';
+}
+
+/** Bar of a group with its own colour: thin lines where its phases begin, except those that run alongside. */
+function singleColourLaneBackground(model) {
+  return model.members.filter(function (m) { return m.start > model.start && PARALLEL_PHASE_IDS.indexOf(m.id) < 0; })
+    .map(function (m) {
+      var x = groupTimelinePositionPercent(m.start, model.start, model.end).toFixed(3) + '%';
+      return 'linear-gradient(var(--lane-tick), var(--lane-tick)) ' + x + ' 0 / 2px 100% no-repeat';
+    }).concat(model.laneColor).join(', ');
 }
 
 /** HTML for the grouped-lane tooltip (name, extra note, member list; phase names when the group has them). */
@@ -6168,7 +6155,7 @@ function initTimeline() {
       x2pct = timeToLinear(species.end) * 100;
       widthPct = Math.abs(x2pct - x1pct);
       laneDomId = species.id;
-      laneBg = speciesSkinVisual(species).laneFill;
+      laneBg = buildGroupedSpeciesLaneBackground(species.start, species.end, [species]);
       dataId = species.id;
       ariaT = species.name + ' (' + spokenPeriod(species.start, species.end) + ')';
       labelTxt = species.name.replace('Homo sapiens — ', 'H.s. ');
@@ -6179,7 +6166,7 @@ function initTimeline() {
       x2pct = timeToLinear(model.end) * 100;
       widthPct = Math.abs(x2pct - x1pct);
       laneDomId = model.id;
-      laneBg = buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
+      laneBg = model.laneColor ? singleColourLaneBackground(model) : buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
       dataId = model.id;
       ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
       labelTxt = groupLaneTimelineLabel(model);
@@ -6198,6 +6185,11 @@ function initTimeline() {
     lane.style.top = '0px';
     lane.style.height = lm.h + (model.kind === 'group' ? 1 : 0) + 'px';
     lane.style.background = laneBg;
+    const furEnds = (model.members || [model.species]).map(function (m) { return m.pigmentation.skin.later; }).find(Boolean);
+    if (furEnds) {
+      const row = model.members ? model : model.species;
+      lane.style.setProperty('--fur-end', groupTimelinePositionPercent(furEnds.from, row.start, row.end) + '%');
+    }
     lane.setAttribute('data-id', dataId);
     if (model.kind === 'group') {
       lane.setAttribute('data-group-ids', model.members.map(function (m) { return m.id; }).join(','));
@@ -6216,7 +6208,7 @@ function initTimeline() {
       if (isMobileViewport() || isCardPinned()) return;
       const tipEl = document.getElementById('band-tooltip');
       if (!tipEl) return;
-      tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
+      tipEl.classList.remove('band-tooltip--peek', 'is-pinned', 'is-reachable');
       tipEl.classList.add('band-tooltip--species');
       tipEl.innerHTML = tipHtml;
       tipEl.style.display = 'block';
@@ -6241,7 +6233,7 @@ function initTimeline() {
       if (isMobileViewport()) {
         const tipEl = document.getElementById('band-tooltip');
         if (tipEl) {
-          tipEl.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
+          tipEl.classList.remove('band-tooltip--peek', 'is-pinned', 'is-reachable');
           tipEl.classList.add('band-tooltip--species');
           tipEl.innerHTML = model.kind === 'group' ? groupLaneTooltipHtml(model) : speciesLaneTooltipHtml(sp);
           tipEl.style.display = 'block';
@@ -6291,9 +6283,6 @@ function initTimeline() {
     tick.addEventListener('click', () => moveNeedleTo(kt.t));
     ticksRow.appendChild(tick);
   });
-
-  // --- Skin band ---
-  buildSkinBand();
 
   // --- Events band ---
   buildEventsBand();
@@ -6528,61 +6517,10 @@ function initMobileTimelineExpand() {
 }
 
 // =====================================================================
-// SKIN TONES BAND
+// ALIGNMENT AND TOOLTIPS OF THE TIMELINE
 // =====================================================================
-// Pedagogical row under the species lanes — not per-species data.
-// Periods are hard-coded here (not in species.json). buildSkinBand()
-// turns each entry into a .band-segment whose width is the log interval.
-const SKIN_PERIODS = [
-  {
-    start: -7500000, end: -2000000, color: '#c8956a', cssClass: 'fur',
-    label: { fr: 'Fourrure dense — peau peu pigmentée (sous couverture)', en: 'Dense fur — lightly pigmented skin (beneath cover)' },
-    tip: { fr: 'Australopithecus : corps couvert de fourrure sombre, peau claire en-dessous (comme les chimpanzés)', en: 'Australopithecus: body covered in dark fur, lighter skin underneath (as in chimpanzees)' },
-  },
-  {
-    start: -2000000, end: -1200000, color: '#c8956a', cssClass: 'partial-fur',
-    label: { fr: 'Transition : perte progressive du pelage, peau claire encore visible', en: 'Transition: progressive fur loss, light skin still visible' },
-    tip: { fr: 'H. habilis / H. erectus précoce : perte partielle du pelage corpo, mélanisation en cours (~MC1R)', en: 'H. habilis / early H. erectus: partial body-fur loss, ongoing melanisation (~MC1R)' },
-  },
-  {
-    start: -1200000, end: -300000, color: '#3a1800',
-    label: { fr: 'Peau noire / très sombre (MC1R ~1,2 Ma)', en: 'Black / very dark skin (MC1R ~1.2 Ma)' },
-    tip: { fr: 'H. erectus, H. heidelbergensis : sweep génétique MC1R → peau noire confirmée ~1,2 Ma', en: 'H. erectus, H. heidelbergensis: MC1R genetic sweep → black skin confirmed ~1.2 Ma' },
-  },
-  {
-    start: -400000, end: -28000, color: '#7a4020',
-    label: { fr: 'Néandertaliens : brun-sombre (majorité)', en: 'Neanderthals: dark brown (majority)' },
-    tip: { fr: 'Néandertal : brun-sombre (majorité) + pâle/rousse ~1% (ADN MC1R R307G)', en: 'Neanderthal: dark brown (majority) + pale/red-haired ~1% (MC1R R307G DNA)' },
-  },
-  {
-    start: -315000, end: -45000, color: '#2a1000',
-    label: { fr: 'H. sapiens Afrique / Levant : très sombre', en: 'H. sapiens Africa / Levant: very dark' },
-    tip: { fr: 'H. sapiens précoce : peau très sombre/noire, déduite (pas d\'ADN de cette période)', en: 'Early H. sapiens: very dark/black skin, inferred (no DNA from this period)' },
-  },
-  {
-    start: -45000, end: -11000, color: '#4a2800',
-    label: { fr: 'Paléo. sup. Eurasie : sombre chez presque tous (12 génomes)', en: 'Upper Palaeolithic Eurasia: dark in almost all (12 genomes)' },
-    tip: { fr: 'Chasseurs-cueilleurs eurasiens : peau sombre quasi-unanime jusqu\'à ~11 000 ans (PNAS 2025)', en: 'Eurasian hunter-gatherers: dark skin near-unanimous until ~11,000 years ago (PNAS 2025)' },
-  },
-  {
-    start: -14000, end: -7000, color: '#5a3010',
-    label: { fr: 'Mésolithique : sombre + yeux clairs', en: 'Mesolithic: dark skin + light eyes' },
-    tip: { fr: 'Paradoxe : peau sombre + yeux clairs (ADN direct, ex. Cheddar Man ~9 ka)', en: 'Paradox: dark skin + light eyes (direct DNA, e.g. Cheddar Man ~9 ka)' },
-  },
-  {
-    start: -10000, end: -5000, color: '#8a5030',
-    label: { fr: 'Néolithique : transition intermédiaire', en: 'Neolithic: intermediate transition' },
-    tip: { fr: 'SLC24A5 en diffusion ; Ötzi (5 300 ans) : peau probablement plus foncée que celle des Européens actuels (ADN)', en: 'SLC24A5 spreading; Ötzi (5,300 years): skin probably darker than in present-day Europeans (DNA)' },
-  },
-  { start: -5000, end: -2000,
-    color: '#2a1000',
-    gradientColors: ['#2a1000','#5a2e10','#8a5028','#b87848','#d4a878','#f0d0b0'],
-    label: { fr: 'H. sapiens contemporain : spectre mondial (sombre majoritaire)', en: 'Contemporary H. sapiens: global spectrum (dark majority)' },
-    tip: { fr: 'Spectre complet : peau sombre = état ancestral, encore majoritaire mondialement. Peau claire = adaptation récente en Europe du Nord (~3 000 ans, PNAS 2025). La diversité est la norme.', en: 'Full spectrum: dark skin = ancestral state, still the worldwide majority. Light skin = recent adaptation in Northern Europe (~3,000 years, PNAS 2025). Diversity is the norm.' } },
-];
-
 let _timelineBandSyncTimer = null;
-/** Aligne bande Peau + jalons sur la même abscisse que #timeline-species-track (getBoundingClientRect). */
+/** Aligne les jalons sur la même abscisse que #timeline-species-track (getBoundingClientRect). */
 function syncTimelineBandsToSpeciesTrack() {
   const speciesTrack = document.getElementById('timeline-species-track');
   if (!speciesTrack) return;
@@ -6600,19 +6538,6 @@ function syncTimelineBandsToSpeciesTrack() {
     });
   }
   if (typeof refreshEventsPeekIfOpen === 'function') refreshEventsPeekIfOpen();
-
-  const skinTrack = document.getElementById('skin-band-track');
-  if (skinTrack) {
-    const br = skinTrack.getBoundingClientRect();
-    skinTrack.querySelectorAll('.band-segment').forEach(function (el) {
-      const x1 = parseFloat(el.getAttribute('data-x1-linear'));
-      const w = parseFloat(el.getAttribute('data-w-linear'));
-      if (isNaN(x1) || isNaN(w)) return;
-      const xAbs = tr.left + x1 * tr.width;
-      el.style.left = (xAbs - br.left) + 'px';
-      el.style.width = Math.max(0, w * tr.width) + 'px';
-    });
-  }
 }
 
 /** Debounce syncTimelineBandsToSpeciesTrack (40 ms). */
@@ -6636,18 +6561,6 @@ function scientificNameHtml(s) {
   return '<span translate="no">' + bandTipEscapeHtml(s) + '</span>';
 }
 
-/** Tooltip HTML for one skin-period segment. */
-function skinBandTooltipHtml(seg) {
-  const label = pickLang(seg.label);
-  const tip = pickLang(seg.tip);
-  return (
-    '<strong style="color:var(--color-primary)">' + bandTipEscapeHtml(label) + '</strong><br>' +
-    '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
-    formatTimeHtml(seg.start) + ' → ' + formatTimeHtml(seg.end) + '</span><br>' +
-    '<span style="color:var(--color-text)">' + bandTipEscapeHtml(tip) + '</span>'
-  );
-}
-
 /** Tooltip HTML for a single-species timeline lane. */
 function speciesLaneTooltipHtml(species) {
   return (
@@ -6655,74 +6568,6 @@ function speciesLaneTooltipHtml(species) {
     '<span style="color:var(--color-text-muted);font-size:11px;font-family:var(--font-body)">' +
     formatTimeHtml(species.start) + ' → ' + formatTimeHtml(species.end) + '</span>'
   );
-}
-
-/** Render SKIN_PERIODS as .band-segment elements on #skin-band. */
-function buildSkinBand() {
-  const band = document.getElementById('skin-band');
-  const track = document.getElementById('skin-band-track');
-  if (!band || !track) return;
-  band.querySelectorAll('.band-segment').forEach(function (n) { n.remove(); });
-
-  const tip = document.getElementById('band-tooltip');
-  SKIN_PERIODS.forEach(function (seg, idx) {
-    const tA = timeToLinear(seg.start);
-    const tB = timeToLinear(seg.end);
-    const x1lin = Math.min(tA, tB);
-    const wlin = Math.abs(tB - tA);
-    const el = document.createElement('div');
-    el.className = 'band-segment' + (seg.cssClass ? ' ' + seg.cssClass : '');
-    el.setAttribute('data-x1-linear', String(x1lin));
-    el.setAttribute('data-w-linear', String(wlin));
-    el.style.left = '0px';
-    el.style.width = '0px';
-    el.style.border = '1px solid rgba(255,255,255,0.12)';
-    if (seg.gradientColors && seg.gradientColors.length) {
-      const stops = seg.gradientColors.join(', ');
-      el.style.background = `linear-gradient(to right, ${stops})`;
-    } else if (seg.cssClass === 'fur' || seg.cssClass === 'partial-fur') {
-      // The fur itself is drawn by .band-segment.fur::after / .partial-fur::after
-      el.style.backgroundColor = seg.color;
-    } else {
-      el.style.background = seg.color;
-    }
-    el.setAttribute('role', 'img');
-    el.setAttribute('aria-label', pickLang(seg.label) + ' — ' + pickLang(seg.tip));
-
-    el.addEventListener('mouseenter', function () {
-      if (isMobileViewport() || !tip || isCardPinned()) return;
-      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
-      tip.classList.add('band-tooltip--skin');
-      tip.innerHTML = skinBandTooltipHtml(seg);
-      tip.style.display = 'block';
-      requestAnimationFrame(function () { positionBandTipNearIcon(el); });
-    });
-    el.addEventListener('mouseleave', function () {
-      if (isMobileViewport() || !tip || isCardPinned()) return;
-      tip.style.display = 'none';
-    });
-    el.addEventListener('click', function (e) {
-      if (!isMobileViewport() || !tip) return;
-      e.stopPropagation();
-      const myKey = 'skin:' + idx;
-      if (_bandTipPinKey === myKey) {
-        closeMobileBandTooltip();
-        return;
-      }
-      tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
-      tip.classList.add('band-tooltip--skin');
-      tip.innerHTML = skinBandTooltipHtml(seg);
-      tip.style.display = 'block';
-      _bandTipPinKey = myKey;
-      requestAnimationFrame(function () {
-        requestAnimationFrame(function () { positionBandTipNearIcon(el); });
-      });
-    });
-
-    track.appendChild(el);
-  });
-  installBandTooltipGlobalCloserIfNeeded();
-  syncTimelineBandsToSpeciesTrack();
 }
 
 // =====================================================================
@@ -6930,7 +6775,7 @@ function eventMapMarkerInnerContent(ev) {
   );
 }
 
-/** Pinned #band-tooltip on mobile: 'event:id' | 'skin:idx' | 'species:id' */
+/** Pinned #band-tooltip on mobile: 'event:id' | 'species:id' */
 let _bandTipPinKey = null;
 
 /** Hide the pinned mobile tooltip and clear _bandTipPinKey. */
@@ -6939,7 +6784,7 @@ function closeMobileBandTooltip() {
   const tip = document.getElementById('band-tooltip');
   if (tip) {
     tip.style.display = 'none';
-    tip.classList.remove('band-tooltip--skin', 'band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
+    tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
   }
   _bandTipPinKey = null;
 }
@@ -7074,7 +6919,6 @@ function installBandTooltipGlobalCloserIfNeeded() {
     if (tip.contains(e.target)) return;
     if (e.target.closest && e.target.closest('.event-marker')) return;
     if (e.target.closest && e.target.closest('.events-peek-item')) return;
-    if (e.target.closest && e.target.closest('.band-segment')) return;
     if (e.target.closest && e.target.closest('.species-lane')) return;
     if (isMobileViewport() && _bandTipPinKey) {
       closeMobileBandTooltip();
@@ -7322,7 +7166,7 @@ function showEventTooltipPinned(ev, markerEl, atRect) {
   if (!tip || !ev) return;
   _eventsPeek.held = null;
   tip._pinId = ev.id;
-  tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
+  tip.classList.remove('band-tooltip--species');
   tip.innerHTML = eventTooltipHtml(ev, true);
   tip.classList.toggle('is-pinned', !!ev.plainText);
   tip.classList.remove('is-reachable');
@@ -7542,7 +7386,7 @@ function hideEventsPeek() {
   if (pinnedCard && pinnedCard.style.display === 'block') { ensureBandTipCaret(pinnedCard); pinnedCard.classList.remove('band-tooltip--peek'); return; }
   if (_eventsPeek.ownsTip) {
     const tip = document.getElementById('band-tooltip');
-    if (tip && !tip.classList.contains('band-tooltip--skin') && !tip.classList.contains('band-tooltip--species')) {
+    if (tip && !tip.classList.contains('band-tooltip--species')) {
       tip.style.display = 'none';
       tip.classList.remove('band-tooltip--peek');
       tip.style.removeProperty('--peek-caret-x');
@@ -7612,7 +7456,7 @@ function eventsPeekInnerHtml(ev) {
 function showEventsPeekTooltip(ev, cx, cy) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || isMobileViewport() || pinnedCardMatches(tip, ev)) return;
-  tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
+  tip.classList.remove('band-tooltip--species');
   tip.innerHTML = eventTooltipHtml(ev);
   tip.classList.toggle('is-reachable', !!ev.plainText);
   tip.style.display = 'block';
@@ -7632,7 +7476,7 @@ function syncEventsPeekTargetTooltip(ev) {
   if (!tip || isMobileViewport() || !ev || pinnedCardMatches(tip, ev)) return;
   if (_eventsPeek.pinnedTipId && _eventsPeek.pinnedTipId !== ev.id) return;
   if (_eventsPeek.tipEvId !== ev.id) {
-    tip.classList.remove('band-tooltip--skin', 'band-tooltip--species');
+    tip.classList.remove('band-tooltip--species');
     tip.innerHTML = eventTooltipHtml(ev);
     tip.classList.toggle('is-reachable', !!ev.plainText);
     _eventsPeek.tipEvId = ev.id;
@@ -8274,7 +8118,7 @@ function updateNeedlePosition() {
   const xpct = timeToLinear(currentTime) * 100;
 
   // Aiguille alignée sur la piste espèces (pleine largeur du wrapper). Les bandes
-  // « Peau » / « Jalons » utilisent la même échelle horizontale via --timeline-band-label-w.
+  // « Jalons » utilisent la même échelle horizontale via --timeline-band-label-w.
   const wrapper = document.getElementById('needle-wrapper');
   if (!wrapper) return;
   const wrapperW = wrapper.getBoundingClientRect().width;
@@ -11904,8 +11748,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "denisovan",
       "taxon:scientificName": "Homo denisova",
       "name": {
-        "fr": "\"Dragon Man\" et ses cousins — mystère résolu en 2025",
-        "en": "\"Dragon Man\" and cousins — mystery solved 2025"
+        "fr": "\"Dragon Man\" et ses cousins",
+        "en": "\"Dragon Man\" and cousins"
       },
       "hominin:periodStart": -400000,
       "hominin:periodEnd": -30000,
@@ -12278,8 +12122,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sapiens-africa",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Les premiers \"vrais\" humains modernes",
-        "en": "The first anatomically modern humans"
+        "fr": "Les plus anciens Homo sapiens connus",
+        "en": "The earliest known Homo sapiens"
       },
       "hominin:periodStart": -315000,
       "hominin:periodEnd": -100000,
@@ -14029,8 +13873,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sapiens-mesolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Le paradoxe pigmentaire européen",
-        "en": "The European pigmentation paradox"
+        "fr": "Europe : peau sombre et yeux clairs",
+        "en": "Europe: dark skin and light eyes"
       },
       "hominin:periodStart": -14000,
       "hominin:periodEnd": -7000,
@@ -14077,8 +13921,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — \"Paradoxe pigmentaire\" documenté",
-        "en": "✅ Direct DNA — \"Pigmentation paradox\" documented"
+        "fr": "✅ ADN direct — peau sombre et yeux clairs documentés",
+        "en": "✅ Direct DNA — dark skin and light eyes documented"
       },
       "hominin:tools": [
         {
@@ -14103,8 +13947,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Paradoxe peau sombre + yeux clairs : combinaison directement attestée par ADN. Le mécanisme de sélection des yeux clairs avant la peau est toujours inexpliqué.",
-        "en": "Dark skin + light eyes paradox: combination directly confirmed by DNA. The mechanism selecting light eyes before light skin remains unexplained."
+        "fr": "Peau sombre + yeux clairs : combinaison directement attestée par ADN. Le mécanisme de sélection des yeux clairs avant la peau est toujours inexpliqué.",
+        "en": "Dark skin + light eyes: combination directly confirmed by DNA. The mechanism selecting light eyes before light skin remains unexplained."
       },
       "hominin:regions": [
         {
@@ -14218,8 +14062,8 @@ const _EMBEDDED_SPECIES = {
       "@id": "sapiens-neolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "L'agriculture change tout, y compris la peau",
-        "en": "Agriculture changes everything, including skin"
+        "fr": "Europe et Proche-Orient : agriculture et peau",
+        "en": "Europe and Near East: farming and skin"
       },
       "hominin:periodStart": -10000,
       "hominin:periodEnd": -5000,
@@ -14529,8 +14373,7 @@ const _EMBEDDED_SPECIES = {
         "#5a2e10",
         "#8a5028",
         "#b87848",
-        "#d4a878",
-        "#f0d0b0"
+        "#d4a878"
       ],
       "hominin:mapSkin": {
         "hominin:color": "#5a2e10",
@@ -16414,7 +16257,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '475f35c9290f';
+const DATA_VERSION = 'f94fb4157c95';
 async function loadData() {
   let sj, ej;
   try {
@@ -16742,7 +16585,7 @@ function wireFigureTip(body, id) {
     const tip = document.getElementById('band-tooltip');
     const species = speciesRecordByCatalogueId(id); // read again: the language may have changed
     if (!tip || !species || isPlaying || isMobileViewport() || isCardPinned()) return;
-    tip.classList.remove('band-tooltip--skin', 'band-tooltip--peek', 'is-pinned', 'is-reachable');
+    tip.classList.remove('band-tooltip--peek', 'is-pinned', 'is-reachable');
     tip.classList.add('band-tooltip--species');
     tip.innerHTML = figureCardHtml(species);
     tip.style.display = 'block';
@@ -18207,7 +18050,7 @@ const TRANSLATIONS = {
         movementMillionYears: '{n} million years ago',
         movementsTitle: 'Its documented movements',
         movementsNone: 'No documented movement in this catalogue: the map shows only the places of discovery.',
-        skinBand: 'Skin', eventsBand: 'Milestones',
+        eventsBand: 'Milestones',
         layerSites: 'Fossil sites', layerMigrations: 'Migrations',
         layerRange: 'Ranges', layerEvents: 'Cultural milestones',
         pigmentation: 'Pigmentation', skin: 'Skin', eyes: 'Eyes', hair: 'Hair',
@@ -18427,7 +18270,7 @@ const TRANSLATIONS = {
         movementMillionYears: 'il y a {n} million d’années',
         movementsTitle: 'Ses déplacements documentés',
         movementsNone: 'Aucun déplacement documenté dans ce catalogue : la carte montre seulement les lieux de découverte.',
-        skinBand: 'Peau', eventsBand: 'Jalons',
+        eventsBand: 'Jalons',
         layerSites: 'Sites fossiles', layerMigrations: 'Migrations',
         layerRange: 'Aires de répartition', layerEvents: 'Jalons culturels',
         pigmentation: 'Pigmentation', skin: 'Peau', eyes: 'Yeux', hair: 'Cheveux',
@@ -18842,10 +18685,6 @@ function applyTranslations() {
   const hint = document.querySelector('.timeline-hint');
   if (hint) hint.textContent = t('ui.slideTimeline');
 
-  // Skin band label
-  const skinLabel = document.querySelector('#skin-band .timeline-band-label');
-  if (skinLabel) skinLabel.textContent = t('ui.skinBand');
-
   // Events band label
   const evtLabel = document.querySelector('#events-band .timeline-band-label');
   if (evtLabel) evtLabel.textContent = t('ui.eventsBand');
@@ -18925,14 +18764,7 @@ function applyTranslations() {
   updateTimelineSliderValue();
   localiseMapControls();
 
-  // Rebuild skin band and events band so data-tip tooltips are translated
-  if (typeof buildSkinBand === 'function') {
-    const skinBand = document.getElementById('skin-band');
-    if (skinBand) {
-      skinBand.querySelectorAll('.band-segment').forEach(function (n) { n.remove(); });
-      buildSkinBand();
-    }
-  }
+  // Rebuild the events band so data-tip tooltips are translated
   if (typeof buildEventsBand === 'function') {
     const eventsBand = document.getElementById('events-band');
     if (eventsBand) {
@@ -19445,7 +19277,7 @@ bootWelcome();
       <div class="welcome-landmarks" id="welcome-landmarks">
         <div class="welcome-landmark">
           <span class="welcome-landmark-icon welcome-landmark-icon--figure" id="welcome-hominin-figure" aria-hidden="true">
-            <!-- Same silhouette as map / panel figures; skin #3a1800 = SKIN_PERIODS dark ancestral state after MC1R ~1.2 Ma -->
+            <!-- Same silhouette as map / panel figures; skin #3a1800 = dark ancestral state after MC1R ~1.2 Ma -->
             <svg class="human-figure-svg" viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg">
               <ellipse cx="60" cy="110" rx="22" ry="34" fill="#3a1800"/>
               <ellipse cx="60" cy="45" rx="22" ry="26" fill="#3a1800"/>

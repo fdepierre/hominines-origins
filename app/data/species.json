@@ -2252,8 +2252,8 @@
       "@id": "denisovan",
       "taxon:scientificName": "Homo denisova",
       "name": {
-        "fr": "\"Dragon Man\" et ses cousins — mystère résolu en 2025",
-        "en": "\"Dragon Man\" and cousins — mystery solved 2025"
+        "fr": "\"Dragon Man\" et ses cousins",
+        "en": "\"Dragon Man\" and cousins"
       },
       "hominin:periodStart": -400000,
       "hominin:periodEnd": -30000,
@@ -2626,8 +2626,8 @@
       "@id": "sapiens-africa",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Les premiers \"vrais\" humains modernes",
-        "en": "The first anatomically modern humans"
+        "fr": "Les plus anciens Homo sapiens connus",
+        "en": "The earliest known Homo sapiens"
       },
       "hominin:periodStart": -315000,
       "hominin:periodEnd": -100000,
@@ -4377,8 +4377,8 @@
       "@id": "sapiens-mesolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Le paradoxe pigmentaire européen",
-        "en": "The European pigmentation paradox"
+        "fr": "Europe : peau sombre et yeux clairs",
+        "en": "Europe: dark skin and light eyes"
       },
       "hominin:periodStart": -14000,
       "hominin:periodEnd": -7000,
@@ -4425,8 +4425,8 @@
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — \"Paradoxe pigmentaire\" documenté",
-        "en": "✅ Direct DNA — \"Pigmentation paradox\" documented"
+        "fr": "✅ ADN direct — peau sombre et yeux clairs documentés",
+        "en": "✅ Direct DNA — dark skin and light eyes documented"
       },
       "hominin:tools": [
         {
@@ -4451,8 +4451,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Paradoxe peau sombre + yeux clairs : combinaison directement attestée par ADN. Le mécanisme de sélection des yeux clairs avant la peau est toujours inexpliqué.",
-        "en": "Dark skin + light eyes paradox: combination directly confirmed by DNA. The mechanism selecting light eyes before light skin remains unexplained."
+        "fr": "Peau sombre + yeux clairs : combinaison directement attestée par ADN. Le mécanisme de sélection des yeux clairs avant la peau est toujours inexpliqué.",
+        "en": "Dark skin + light eyes: combination directly confirmed by DNA. The mechanism selecting light eyes before light skin remains unexplained."
       },
       "hominin:regions": [
         {
@@ -4566,8 +4566,8 @@
       "@id": "sapiens-neolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "L'agriculture change tout, y compris la peau",
-        "en": "Agriculture changes everything, including skin"
+        "fr": "Europe et Proche-Orient : agriculture et peau",
+        "en": "Europe and Near East: farming and skin"
       },
       "hominin:periodStart": -10000,
       "hominin:periodEnd": -5000,
@@ -4877,8 +4877,7 @@
         "#5a2e10",
         "#8a5028",
         "#b87848",
-        "#d4a878",
-        "#f0d0b0"
+        "#d4a878"
       ],
       "hominin:mapSkin": {
         "hominin:color": "#5a2e10",

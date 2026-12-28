@@ -175,7 +175,6 @@ async function runUnitTests() {
           detailed: (document.getElementById('timeline-view-mode-detailed') || {}).textContent || '',
           subtitle: (document.getElementById('tl-app-desc') || {}).textContent || '',
           events: (document.querySelector('#events-band .timeline-band-label') || {}).textContent || '',
-          skinBand: (document.querySelector('#skin-band .timeline-band-label') || {}).textContent || '',
           period: (document.querySelector('.period-label') || {}).textContent || '',
           height: (document.querySelector('.figure-bio-table th') || {}).textContent || '',
           pig: (document.querySelector('.pig-label') || {}).textContent || '',
@@ -190,7 +189,6 @@ async function runUnitTests() {
       assert(/vue détaillée|vue detaillee/i.test(chrome.detailed), `Detailed view is French (got "${chrome.detailed}")`);
       assert(/migrations humaines/i.test(chrome.subtitle), `Header subtitle is French (got "${chrome.subtitle}")`);
       assert(/jalons/i.test(chrome.events), `Milestones band is French (got "${chrome.events}")`);
-      assert(/peau/i.test(chrome.skinBand), `Skin band is French (got "${chrome.skinBand}")`);
       assert(/\sà\s/i.test(chrome.period), `Period separator is « à » (got "${chrome.period}")`);
       assert(/taille/i.test(chrome.height), `Height label is French (got "${chrome.height}")`);
       assert(/peau/i.test(chrome.pig), `Pigmentation label is French (got "${chrome.pig}")`);
@@ -530,33 +528,7 @@ async function runUnitTests() {
   });
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // 5. SKIN_PERIODS
-  // ═══════════════════════════════════════════════════════════════════════════
-  console.log(`\n${BOLD}◆ SKIN PERIODS${RESET}`);
-
-  await test('SKIN_PERIODS has at least 7 segments', async () => {
-    const count = await page.evaluate(() => SKIN_PERIODS?.length);
-    assert(count >= 7, `SKIN_PERIODS.length >= 7 (got ${count})`);
-  });
-
-  await test('Skin periods are chronologically ordered (ascending start)', async () => {
-    const ordered = await page.evaluate(() => {
-      const periods = SKIN_PERIODS || [];
-      return periods.every((p, i) => i === 0 || p.start >= periods[i-1].start);
-    });
-    assert(ordered, 'SKIN_PERIODS are ordered by ascending start time');
-  });
-
-  await test('First two skin periods have "fur" cssClass', async () => {
-    const classes = await page.evaluate(() =>
-      (SKIN_PERIODS || []).slice(0,2).map(p => p.cssClass)
-    );
-    assertSoft(classes.includes('fur') || classes.includes('partial-fur'),
-      `First two periods include fur/partial-fur class (got: ${classes.join(', ')})`);
-  });
-
-  // ═══════════════════════════════════════════════════════════════════════════
-  // 6. TIMELINE LANES (dynamic row order, no LANE_ASSIGNMENTS table)
+  // 5. TIMELINE LANES (dynamic row order, no LANE_ASSIGNMENTS table)
   // ═══════════════════════════════════════════════════════════════════════════
   console.log(`\n${BOLD}◆ TIMELINE LANES${RESET}`);
 

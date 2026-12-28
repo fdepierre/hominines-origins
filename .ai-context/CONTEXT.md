@@ -90,9 +90,8 @@ If `fetch` fails (`file://`, missing files, strict offline), the same **`_EMBEDD
 ```js
 let SPECIES_DATA   // Filled by loadData(); one entry per catalogue species
 let EVENTS_DATA    // Filled by loadData(); one entry per milestone
-SKIN_PERIODS       // const — skin tone segments for the timeline band (see data-schema.md)
 TIMELINE_MIN       // const — -7500000 (years BP, negative)
-TIMELINE_MAX       // const — -2000 (years BP — the "2 ka" tick, where the last catalogue and skin segments end)
+TIMELINE_MAX       // const — -2000 (years BP — the "2 ka" tick, where the last catalogue period ends)
 ```
 
 **Timeline rows:** `buildTimelineLaneModels()` builds the rows. The **simple view** (default) merges some species into the groups of `SIMPLE_TIMELINE_GROUPS`; the **detailed view** shows one row per species. The oldest row is at the bottom. There is **no** `LANE_ASSIGNMENTS` object in code. JSON may still contain **`hominin:lane`** on items; **`adaptSpecies` does not copy it** into the runtime object — treat it as legacy / documentation-only unless you extend the adapter.
@@ -166,7 +165,7 @@ The **application** has no npm dependency at runtime. MapLibre, Prism and Google
 When new research is published:
 
 1. Update the relevant English scientific reference Markdown file in `data/` (see [`data/README.md`](../data/README.md) for the reading order and table conventions).
-2. Update the corresponding JSON-LD in `app/data/` (`species.json` and/or `events.json` as appropriate). For species, keep the six certainty keys and `hominin:references` on the same object as the rest of the catalogue data. For events, set `hominin:debateLevel` and `hominin:evidenceType` (use `UNASSESSED` only when the chronology Markdown has no synthesis yet). Review the plain texts in both languages, and `SKIN_PERIODS` in `app/index.html` if a pigmentation claim changed: no script compares them with the Markdown.
+2. Update the corresponding JSON-LD in `app/data/` (`species.json` and/or `events.json` as appropriate). For species, keep the six certainty keys and `hominin:references` on the same object as the rest of the catalogue data. For events, set `hominin:debateLevel` and `hominin:evidenceType` (use `UNASSESSED` only when the chronology Markdown has no synthesis yet). Review the plain texts in both languages: no script compares them with the Markdown.
 3. Regenerate the embedded mirrors: `python scripts/sync_embedded.py`. Never hand-edit **`_EMBEDDED_SPECIES`** / **`_EMBEDDED_EVENTS`** — the next sync overwrites them.
 4. If `README.md`, `data/README.md` or a reference document changed, copy it into the app: `python scripts/sync_docs.py`. Never hand-edit **`app/docs/`**.
 5. Verify correspondence and citations: `python scripts/check_md_json.py` then `python scripts/check_dois.py`.
