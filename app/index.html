@@ -1923,8 +1923,44 @@ html[data-timeline-view="detailed"]:not(.demo-active) .story-step { display: fle
 #story-end #story-end-detailed { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
 html[data-timeline-view="detailed"] #story-end-detailed { display: none; }
 #story-end #story-end-close { position: absolute; right: 4px; top: 4px; width: 40px; min-height: 40px; border: 0; }
-.burger-story-actions { display: grid; gap: var(--space-2); }
-#burger-panel .burger-story-actions .layer-btn { min-height: 40px; justify-content: center; font-size: 14px; }
+.burger-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+#burger-panel .burger-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  padding: 12px 4px 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 400 12px/1.3 var(--font-body);
+  text-align: center;
+  cursor: pointer;
+}
+.burger-tile svg { width: 48px; height: 48px; margin-bottom: 6px; fill: none; stroke: var(--color-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.burger-tile .tile-fill { fill: var(--color-primary); }
+.burger-tile strong { font-size: 13px; }
+.burger-tile span { color: var(--color-text-muted); }
+#burger-panel .burger-tile:hover { background: var(--color-primary-highlight); border-color: var(--color-primary); }
+.burger-tile:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.side-panel-header:has(.tell-species) { display: flex; align-items: flex-start; gap: var(--space-3); }
+.tell-species {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+.tell-species:hover { background: var(--color-primary-highlight); color: var(--color-primary); }
+.tell-species:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.tell-species svg { width: 24px; height: 24px; fill: currentColor; }
+.tell-species[data-telling="false"] .tell-stop,
+.tell-species[data-telling="true"] .tell-play { display: none; }
 .burger-reading details { border-top: 1px solid var(--color-divider); }
 .burger-reading summary { padding: 9px 0; font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--color-text); cursor: pointer; }
 .burger-reading summary:focus-visible { outline: 2px solid var(--color-primary); }
@@ -4705,8 +4741,11 @@ function clearMapSpeciesFocus() {
 
 function mapSpeciesFocusClickIsKeep(target) {
   if (!target || !target.closest) return false;
+  if (_narration.solo) return true; // that species is being told: its arrows stay until the end
   return !!(
     target.closest('.species-lane') ||
+    target.closest('.tell-species') ||
+    target.closest('[data-story-species]') ||
     target.closest('#play-btn') ||
     target.closest('#mobile-play-btn') ||
     target.closest('#play-overlay-btn') ||
@@ -5830,6 +5869,7 @@ function renderPanel(species) {
   const html = `
     <div class="animate-in" lang="${catLang}" dir="auto" translate="${catTranslate}">
       <div class="side-panel-header">
+        ${tellButtonHtml(species)}
         <div class="side-panel-header-text">
           <div class="period-label">${bandTipEscapeHtml(T('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end)))}</div>
           <div class="species-name" translate="no" style="--species-color:${species.color}">${bandTipEscapeHtml(species.name)}</div>
@@ -8315,6 +8355,7 @@ function holdPlayOnPickedSpecies() {
 function moveNeedleTo(time) {
   hideStoryEnd();
   setTime(time);
+  if (_narration.solo && _narration.id && !speciesOnStage(_narration.id)) { _narration.solo = false; clearNarration(); }
   if (isPlaying) return; // the next Play tick takes care of the figures
   _figuresFollowNeedle = true;
   resumeAllFigureWalks();
@@ -8559,6 +8600,7 @@ function setPlayToggleVisualPlaying(on) {
 /** Start the time interval, swap the icon to pause, spawn walking figures. */
 function startPlay() {
   if (isPlaying) return;
+  if (_narration.solo) { _narration.solo = false; clearNarration(); }
   isPlaying = true;
 
   const btn = document.getElementById('play-btn');
@@ -8713,6 +8755,7 @@ const _narration = {
   on: false,
   queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself
   id: null,          // species being read; null for the introduction and the short "Voice on" message
+  solo: false,       // one species is being told outside Play, from its card or a click on it
   brief: false,      // the short story of the simple view is being told
   movement: null,    // index of the movement being told, null when it is the species itself
   text: null,        // text of the introduction being read
@@ -8731,9 +8774,9 @@ const _narration = {
   utterance: null,   // kept here, or Chrome may drop it before its end event
 };
 
-/** With the voice at any time; without it, only during Play, as subtitles. */
+/** With the voice at any time; without it, as subtitles, during Play or when one species is told. */
 function narrationActive() {
-  return _narration.on || isPlaying;
+  return _narration.on || isPlaying || _narration.solo;
 }
 
 function tellsShortStory() {
@@ -8865,6 +8908,7 @@ function clearNarration() {
   _narration.sayBubble = false;
   _narration.displayedAt = 0;
   showSubtitle('');
+  syncTellButton();
 }
 
 function pauseNarration() {
@@ -8945,9 +8989,14 @@ function speakNextInQueue() {
     n.lastId = s.id;
     // The panel shows what is being read.
     if (!_demoLockSelection && (!selectedSpecies || selectedSpecies.id !== s.id)) selectSpecies(s);
+    // Told on its own: the figure walks again while the voice explains the arrow.
+    if (n.solo && item.movement !== null) { clearAllWalkingFigures(); checkAndSpawnFigures(); }
     beginNarration(s.id, null, item.movement, item.brief);
+    syncTellButton();
     return;
   }
+  n.solo = false;
+  syncTellButton();
 }
 
 /** Longest text sent to the voice at once, and shown as one subtitle. */
@@ -9049,8 +9098,10 @@ function queueNarration(species, movement, brief) {
 
 /** Read the species on display now, in place of whatever was being read. */
 function narrateDisplayedSpecies() {
-  if (!_narration.on || !selectedSpecies || _demoLockSelection) return;
+  if (!selectedSpecies || _demoLockSelection) return;
   if (_narration.talking && !_narration.brief && _narration.id === selectedSpecies.id) return;
+  if (!isPlaying) _narration.solo = _narration.on;
+  if (!narrationActive()) { clearNarration(); return; }
   clearNarration();
   narrateSpecies(selectedSpecies, true);
 }
@@ -9124,19 +9175,67 @@ function toggleNarration() {
     if (n.on) localStorage.removeItem('ho_voice');
     else localStorage.setItem('ho_voice', 'off');
   } catch (e) { /* ignore */ }
-  if (!n.on) { if (isPlaying) resumeNarration(); return; }
+  if (!n.on) {
+    if (isPlaying) resumeNarration();
+    else if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+    return;
+  }
   n.heard = false;
   n.lang = null;
   n.sayBubble = demoController.isActive();
   beginNarration(null); // said at once: it confirms that the sound works
   if (n.sayBubble) return;
-  if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
+  if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+  else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
 function giveUpNarration() {
   setNarration(false);
   showNarrationNotice(_playUiT('voiceNone', 'This device has no voice for this language.'));
   if (isPlaying) resumeNarration();
+}
+
+/** Play button of a species card: its own story, with its arrows on the map. Pressed again, it stops. */
+function tellSpecies(species) {
+  const n = _narration;
+  if (n.solo && n.busy && n.id === species.id) {
+    n.solo = false;
+    clearNarration();
+    return;
+  }
+  if (isPlaying) stopPlay();
+  clearNarration();
+  if (isMobileViewport()) switchMobileTabToMap(); // the arrows and the subtitles are there
+  clearAllWalkingFigures();
+  setMapSpeciesFocus([species.id]);
+  moveNeedleTo((species.start + species.end) / 2);
+  selectSpecies(species);
+  if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true });
+  n.solo = true;
+  narrateSpecies(species, true);
+}
+
+function tellButtonState(species) {
+  const n = _narration;
+  const on = n.solo && n.busy && n.id === species.id;
+  return { on: on, label: on ? uiT('tellStop', 'Stop the story') : uiT('tellSpecies', 'Tell the story of this species') };
+}
+
+function tellButtonHtml(species) {
+  const s = tellButtonState(species);
+  return '<button type="button" class="tell-species" data-tell-species="' + bandTipEscapeHtml(species.id) + '" data-telling="' + s.on + '"' +
+    ' title="' + escapeHtmlAttr(s.label) + '" aria-label="' + escapeHtmlAttr(s.label) + '">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M7 4v16l13-8z"/><path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
+}
+
+function syncTellButton() {
+  const b = document.querySelector('[data-tell-species]');
+  const species = b && speciesRecordByCatalogueId(b.dataset.tellSpecies);
+  if (!species) return;
+  const s = tellButtonState(species);
+  b.dataset.telling = String(s.on);
+  b.title = s.label;
+  b.setAttribute('aria-label', s.label);
 }
 
 /** Previous / next buttons of the detailed view. */
@@ -9150,6 +9249,7 @@ function stepSpecies(step) {
   moveNeedleTo(target.start);
   _introHoldUntil = 0;
   clearNarration();
+  _narration.solo = !isPlaying;
   selectSpecies(target);
   narrateSpecies(target, true);
 }
@@ -9171,6 +9271,10 @@ function playStory(mode) {
 
 function initStoryControls() {
   const on = function (id, action) { document.getElementById(id).addEventListener('click', action); };
+  document.getElementById('side-panel').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-tell-species]');
+    if (b) tellSpecies(speciesRecordByCatalogueId(b.dataset.tellSpecies));
+  });
   on('story-prev', function () { stepSpecies(-1); });
   on('story-next', function () { stepSpecies(1); });
   on('story-end-close', hideStoryEnd);
@@ -17000,9 +17104,6 @@ const TRANSLATIONS = {
         storyEndDetailed: 'Discover in detail',
         storyEndReplay: 'Watch again',
         storyEndRead: 'Read the story',
-        storyWatch: 'Watch and listen',
-        storyShort: 'The story in two minutes',
-        storyLong: 'The story in detail',
         storyRead: 'The story to read',
         storyOnMap: 'See on the map',
         knowTitle: 'How do we know?',
@@ -17016,6 +17117,15 @@ const TRANSLATIONS = {
         knowColoursBody: 'For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.',
         knowDebate: '“Active debate”',
         knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
+        tutorial: 'Tutorial',
+        tutoIntro: 'Introduction',
+        tutoIntroSub: 'How it works',
+        tutoShort: 'Short story',
+        tutoShortSub: 'Simple view',
+        tutoLong: 'Detailed story',
+        tutoLongSub: 'Detailed view',
+        tellSpecies: 'Tell the story of this species',
+        tellStop: 'Stop the story',
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Simple view',
         timelineViewDetailed: 'Detailed view',
@@ -17213,9 +17323,6 @@ const TRANSLATIONS = {
         storyEndDetailed: 'Découvrir en détail',
         storyEndReplay: 'Revoir',
         storyEndRead: 'Lire l’histoire',
-        storyWatch: 'Regarder et écouter',
-        storyShort: 'L’histoire en deux minutes',
-        storyLong: 'L’histoire en détail',
         storyRead: 'L’histoire à lire',
         storyOnMap: 'Voir sur la carte',
         knowTitle: 'Comment le sait-on ?',
@@ -17229,6 +17336,15 @@ const TRANSLATIONS = {
         knowColoursBody: 'Pour les espèces les plus anciennes, aucun reste ne montre la peau, le pelage ou les yeux. Leur couleur est supposée, à partir des espèces actuelles et de la génétique.',
         knowDebate: '« Débat actif »',
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
+        tutorial: 'Tutoriel',
+        tutoIntro: 'Explication',
+        tutoIntroSub: 'Comment ça marche',
+        tutoShort: 'Récit court',
+        tutoShortSub: 'Vue simple',
+        tutoLong: 'Récit détaillé',
+        tutoLongSub: 'Vue détaillée',
+        tellSpecies: 'Raconter l’histoire de cette espèce',
+        tellStop: 'Arrêter le récit',
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Vue simple',
         timelineViewDetailed: 'Vue détaillée',
@@ -18015,6 +18131,25 @@ bootWelcome();
     </div>
     <div id="burger-panel-body">
 
+      <!-- Tutorial: the introduction and the two stories -->
+      <div>
+        <div class="burger-section-title" data-i18n="ui.tutorial">Tutorial</div>
+        <div class="burger-tiles">
+          <button id="burger-replay-demo" type="button" class="burger-tile" data-testid="burger-replay-demo">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h30v20H21l-8 7v-7H5z"/><path d="M12 15h16M12 21h9"/><path class="tile-fill" d="m30 26 13 8-6 1.500-2.500 6z"/></svg>
+            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How it works</span>
+          </button>
+          <button id="burger-story-short" type="button" class="burger-tile">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
+            <strong data-i18n="ui.tutoShort">Short story</strong><span data-i18n="ui.tutoShortSub">Simple view</span>
+          </button>
+          <button id="burger-story-long" type="button" class="burger-tile">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
+            <strong data-i18n="ui.tutoLong">Detailed story</strong><span data-i18n="ui.tutoLongSub">Detailed view</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Language (JSON + chrome en/fr) + browser translate hint -->
       <div>
         <div class="burger-section-title" id="catalogue-lang-title">Language</div>
@@ -18033,17 +18168,7 @@ bootWelcome();
         <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
       </div>
 
-      <!-- The story: watch it, then read it chapter by chapter (renderStoryMenu) -->
-      <div>
-        <div class="burger-section-title" data-i18n="ui.storyWatch">Watch and listen</div>
-        <div class="burger-story-actions">
-          <button id="burger-story-short" type="button" class="layer-btn" data-i18n="ui.storyShort">The story in two minutes</button>
-          <button id="burger-story-long" type="button" class="layer-btn" data-i18n="ui.storyLong">The story in detail</button>
-          <button id="burger-replay-demo" type="button" class="layer-btn" data-testid="burger-replay-demo">
-            <span data-i18n="ui.demoReplayMenu">Watch the introduction again</span>
-          </button>
-        </div>
-      </div>
+      <!-- The story to read, chapter by chapter (renderStoryMenu) -->
       <div class="burger-reading">
         <div class="burger-section-title" data-i18n="ui.storyRead">The story to read</div>
         <div id="story-chapters" translate="yes"></div>
