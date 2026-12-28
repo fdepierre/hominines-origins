@@ -1569,7 +1569,7 @@ html[data-map-ready="1"] #map {
 #burger-panel {
   position: fixed;
   top: 0; left: 0; bottom: 0;
-  width: min(320px, 90vw);
+  width: min(400px, 92vw);
   background: var(--color-surface);
   border-right: 1px solid var(--color-border);
   z-index: 1501;
@@ -1864,15 +1864,76 @@ html[data-map-ready="1"] #map {
 }
 #voice-notice:empty { display: none; }
 /* The sentence being read. Always light on black, over any part of the map. */
-#voice-subtitle {
+#story-bar {
   position: absolute;
   left: 250px; /* right of the unfolded map key */
   right: var(--space-2);
   bottom: var(--space-2);
   z-index: 4;
-  width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+.story-step {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 13px/1.2 var(--font-body);
+  cursor: pointer;
+  pointer-events: auto;
+}
+html[data-timeline-view="detailed"]:not(.demo-active) .story-step { display: flex; }
+.story-step:hover { background: var(--color-primary-highlight); }
+.story-step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.story-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+#story-end {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  width: min(300px, calc(100% - 24px));
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+#story-end[hidden] { display: none; }
+#story-end-title { margin: 0 32px var(--space-2) 0; font-weight: 700; }
+#story-end button {
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: 600 14px/1.3 var(--font-body);
+  cursor: pointer;
+}
+#story-end button:hover { background: var(--color-primary-highlight); }
+#story-end button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+#story-end #story-end-detailed { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+html[data-timeline-view="detailed"] #story-end-detailed { display: none; }
+#story-end #story-end-close { position: absolute; right: 4px; top: 4px; width: 40px; min-height: 40px; border: 0; }
+.burger-story-actions { display: grid; gap: var(--space-2); }
+#burger-panel .burger-story-actions .layer-btn { min-height: 40px; justify-content: center; font-size: 14px; }
+.burger-reading details { border-top: 1px solid var(--color-divider); }
+.burger-reading summary { padding: 9px 0; font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--color-text); cursor: pointer; }
+.burger-reading summary:focus-visible { outline: 2px solid var(--color-primary); }
+#burger-panel .burger-reading p { margin: 0 0 var(--space-2); font-size: 14px; line-height: 1.5; color: var(--color-text); }
+#burger-panel .burger-reading .story-when { font-size: 12px; color: var(--color-text-muted); }
+.story-member { padding-bottom: var(--space-4); font-size: 14px; }
+#voice-subtitle {
   max-width: 560px;
-  margin: 0 auto;
+  margin: 0;
   padding: 8px 14px;
   background: #000;
   color: #fff;
@@ -1882,7 +1943,10 @@ html[data-map-ready="1"] #map {
 }
 #voice-subtitle:empty { display: none; }
 @media (max-width: 768px) {
-  #voice-subtitle { left: var(--space-2); bottom: 44px; font-size: 14px; padding: 6px 10px; }
+  #story-bar { left: var(--space-2); bottom: 44px; }
+  #voice-subtitle { font-size: 14px; padding: 6px 10px; }
+  .story-step { min-width: 44px; min-height: 44px; justify-content: center; }
+  .story-step span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 #voice-script {
   position: fixed;
@@ -3449,7 +3513,19 @@ html.demo-active .event-marker.demo-artifact-spotlight {
       <!-- Why the voice could not be turned on (see NARRATION) -->
       <p id="voice-notice" role="status"></p>
       <!-- Already in the reader's language, and already on the page: neither translated nor announced. -->
-      <p id="voice-subtitle" class="notranslate" translate="no" aria-hidden="true"></p>
+      <div id="story-bar">
+        <button type="button" id="story-prev" class="story-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5"/></svg><span data-i18n="ui.storyPrev">Previous</span></button>
+        <p id="voice-subtitle" class="notranslate" translate="no" aria-hidden="true"></p>
+        <button type="button" id="story-next" class="story-step"><span data-i18n="ui.storyNext">Next</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg></button>
+      </div>
+      <!-- Shown when Play reaches the end -->
+      <div id="story-end" role="region" aria-labelledby="story-end-title" hidden>
+        <button type="button" id="story-end-close"><span class="sr-only" data-i18n="ui.closeButton">Close</span><span aria-hidden="true">✕</span></button>
+        <p id="story-end-title" data-i18n="ui.storyEnd">The story ends here. What next?</p>
+        <button type="button" id="story-end-detailed" data-i18n="ui.storyEndDetailed">Discover in detail</button>
+        <button type="button" id="story-end-replay" data-i18n="ui.storyEndReplay">Watch again</button>
+        <button type="button" id="story-end-read" data-i18n="ui.storyEndRead">Read the story</button>
+      </div>
       <!-- What the voice reads. On screen for page translators (they may skip hidden text), clipped for everyone else. -->
       <div id="voice-script" translate="yes" aria-hidden="true"><p id="voice-on-text" data-i18n="ui.voiceOn">Voice on.</p><p id="voice-text"></p></div>
 
@@ -8237,6 +8313,7 @@ function holdPlayOnPickedSpecies() {
 
 /** The person moved the needle: the figures appear and walk, as they do during Play. */
 function moveNeedleTo(time) {
+  hideStoryEnd();
   setTime(time);
   if (isPlaying) return; // the next Play tick takes care of the figures
   _figuresFollowNeedle = true;
@@ -8439,7 +8516,8 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const PLAY_TOTAL_TICKS = 7200; // full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
+const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about two minutes
+const PLAY_TOTAL_TICKS = 7200; // detailed view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
 function _playUiT(k, d) {
@@ -8489,8 +8567,8 @@ function startPlay() {
   icon.innerHTML = '<rect x="3" y="2" width="3" height="10"/><rect x="8" y="2" width="3" height="10"/>';
   syncMobilePlayBarState();
 
-  // Near end of timeline: clear figures + event markers so they can respawn cleanly,
-  // but keep the needle where it is — Play always continues from the current time.
+  hideStoryEnd();
+  // At the end, Play tells the story again from the beginning; elsewhere it continues from the current time.
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
   playbackArrivalCues = true;
   if (freshStart) {
@@ -8499,6 +8577,8 @@ function startPlay() {
     _introHoldUntil = 0;
     clearMapLibreEventMarkers();
     _lastVisibleIds = '';
+    clearNarration();
+    setTime(TIMELINE_MIN);
   }
 
   // Play tells the story of every species, seen from the world view, even when one had been picked before.
@@ -8527,21 +8607,23 @@ function startPlay() {
     if (playbackArrivalCues && performance.now() < _introHoldUntil) return;
     const speed = parseFloat(speedEl ? speedEl.value : '1');
     const totalLogRange = 1;
-    const stepPerTick = (totalLogRange / PLAY_TOTAL_TICKS) * speed;
+    const stepPerTick = (totalLogRange / (tellsShortStory() ? PLAY_TOTAL_TICKS_SIMPLE : PLAY_TOTAL_TICKS)) * speed;
     const currentLinear = timeToLinear(currentTime);
     const newLinear = currentLinear + stepPerTick;
     if (narrationHoldsNeedle(newLinear >= 1 ? Infinity : linearToTime(newLinear))) return;
 
     if (newLinear >= 1) {
       _introHoldUntil = 0;
-      setTime(TIMELINE_MIN);
+      setTime(TIMELINE_MAX);
+      stopPlay();
+      showStoryEnd();
       return;
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
     const movements = spokenMovementsArriving(currentTime, linearToTime(newLinear));
     setTime(linearToTime(newLinear));
     checkAndSpawnFigures(); // spawn figures for newly visible species
-    arrivals.forEach(narrateSpecies);
+    arrivals.forEach(function (s) { narrateSpecies(s); });
     movements.forEach(function (x) { queueNarration(x.species, x.index); });
   };
 
@@ -8617,16 +8699,19 @@ function startTimelineFromOrigin() {
 // On by default; only a choice to turn it off is remembered (ho_voice). Uses the
 // voices of the browser (Web Speech API): no file, no key. Play moves on while a text is read, and only waits when the next
 // species is about to appear or when the one being read is about to leave.
-// A species is told with its spokenText, or its plainText when it has none. A movement
-// with a spokenText is told on its own, once its arrow is on the map.
+// Two stories. Simple view: the storyText of a few species, one or two sentences each, told fast.
+// Detailed view: every species, with its spokenText, or its plainText when it has none; a
+// movement with a spokenText is told on its own, once its arrow is on the map.
+// Without the voice, Play still tells the story: the subtitles stay long enough to be read.
 // Texts are spoken one sentence at a time: Chrome cuts long utterances with
 // online voices, and Pause can then resume at the same sentence.
 // When the browser translates the page, the text goes through #voice-text: the
 // translator changes it there, and the voice reads the result in that language.
 const _narration = {
   on: false,
-  queue: [],         // { id, movement } waiting for their turn; movement is null for the species itself
+  queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself
   id: null,          // species being read; null for the introduction and the short "Voice on" message
+  brief: false,      // the short story of the simple view is being told
   movement: null,    // index of the movement being told, null when it is the species itself
   text: null,        // text of the introduction being read
   parts: [], part: 0,
@@ -8643,6 +8728,15 @@ const _narration = {
   timer: null, noticeTimer: null,
   utterance: null,   // kept here, or Chrome may drop it before its end event
 };
+
+/** With the voice at any time; without it, only during Play, as subtitles. */
+function narrationActive() {
+  return _narration.on || isPlaying;
+}
+
+function tellsShortStory() {
+  return timelineViewMode === 'simple';
+}
 
 function narrationSupported() {
   return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
@@ -8727,6 +8821,7 @@ function speciesArriving(from, to) {
 /** Movements with a text to read whose arrow appears between two dates: { species, index }. */
 function spokenMovementsArriving(from, to) {
   const out = [];
+  if (tellsShortStory()) return out;
   SPECIES_DATA.forEach(function (s) {
     s.migrations.forEach(function (m, index) {
       if (m.spokenText && m.dateFrom > from && m.dateFrom <= to) out.push({ species: s, index: index });
@@ -8739,6 +8834,7 @@ function spokenMovementsArriving(from, to) {
 function narrationText(item) {
   const s = speciesOnStage(item.id);
   if (!s) return '';
+  if (item.brief) return s.storyText || '';
   if (item.movement === null) return s.spokenText || s.plainText || '';
   const m = s.migrations[item.movement];
   return movementsAtTime(s).indexOf(m) >= 0 ? m.spokenText || '' : '';
@@ -8760,6 +8856,7 @@ function clearNarration() {
   _narration.busy = false;
   _narration.id = null;
   _narration.movement = null;
+  _narration.brief = false;
   _narration.text = null;
   _narration.parts = [];
   _narration.blocked = false;
@@ -8781,12 +8878,13 @@ function showSubtitle(text, lang) {
 }
 
 /** Read a species or one of its movements, a text of the introduction, or "Voice on" without either. */
-function beginNarration(id, text, movement) {
+function beginNarration(id, text, movement, brief) {
   const n = _narration;
   hushBrowser();
   const run = n.run;
   n.id = id;
   n.movement = movement === undefined ? null : movement;
+  n.brief = !!brief;
   n.text = text || null;
   n.parts = [];
   n.part = 0;
@@ -8799,7 +8897,7 @@ function beginNarration(id, text, movement) {
     speakSentence();
     return;
   }
-  const source = (n.text || narrationText({ id: id, movement: n.movement })).replace(/\s+/g, ' ').trim();
+  const source = (n.text || narrationText({ id: id, movement: n.movement, brief: n.brief })).replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
     n.parts = sentencesOf(text);
@@ -8845,7 +8943,7 @@ function speakNextInQueue() {
     n.lastId = s.id;
     // The panel shows what is being read.
     if (!_demoLockSelection && (!selectedSpecies || selectedSpecies.id !== s.id)) selectSpecies(s);
-    beginNarration(s.id, null, item.movement);
+    beginNarration(s.id, null, item.movement, item.brief);
     return;
   }
 }
@@ -8855,6 +8953,17 @@ function speakSentence() {
   if (n.part >= n.parts.length) { speakNextInQueue(); return; }
   const wasTalking = hushBrowser();
   const run = n.run;
+  if (!n.on) {
+    const words = n.parts[n.part];
+    showSubtitle(words, n.lang || narrationLang());
+    n.talking = true;
+    n.timer = setTimeout(function () {
+      if (run !== n.run) return;
+      n.part++;
+      speakSentence();
+    }, 900 + words.length * 60);
+    return;
+  }
   const choice = narrationVoice(n.lang || narrationLang());
   if (choice.missing) { giveUpNarration(); return; }
   const text = n.parts[n.part];
@@ -8908,34 +9017,36 @@ function narrationIsSpeaking() {
   return _narration.on && _narration.busy && !_narration.blocked;
 }
 
-/** Add a species to the texts to read, then its movements already on the map. */
-function narrateSpecies(species) {
-  if (!_narration.on || !species) return;
+/** Add a species to the texts to read, then its movements already on the map. In simple view, only its short story, unless asked in full. */
+function narrateSpecies(species, inFull) {
+  if (!narrationActive() || !species) return;
+  if (!inFull && tellsShortStory()) { queueNarration(species, null, true); return; }
   queueNarration(species, null);
   movementsAtTime(species).forEach(function (m) {
     if (m.spokenText) queueNarration(species, species.migrations.indexOf(m));
   });
 }
 
-function queueNarration(species, movement) {
+function queueNarration(species, movement, brief) {
   const n = _narration;
-  if (!n.on || (n.id === species.id && n.movement === movement)) return;
+  if (!narrationActive() || (brief && !species.storyText)) return;
+  if ((brief || !n.brief) && n.id === species.id && n.movement === movement) return;
   if (n.queue.some(function (x) { return x.id === species.id && x.movement === movement; })) return;
-  n.queue.push({ id: species.id, movement: movement });
+  n.queue.push({ id: species.id, movement: movement, brief: !!brief });
   if (!n.busy) speakNextInQueue();
 }
 
 /** Read the species on display now, in place of whatever was being read. */
 function narrateDisplayedSpecies() {
   if (!_narration.on || !selectedSpecies || _demoLockSelection) return;
-  if (_narration.talking && _narration.id === selectedSpecies.id) return;
+  if (_narration.talking && !_narration.brief && _narration.id === selectedSpecies.id) return;
   clearNarration();
-  narrateSpecies(selectedSpecies);
+  narrateSpecies(selectedSpecies, true);
 }
 
 /** The needle was moved far during Play: wait until it settles, then read the species on display. */
 function narrateAfterJump() {
-  if (!_narration.on) return;
+  if (!narrationActive()) return;
   clearNarration();
   _narration.displayedAt = performance.now() + 600;
 }
@@ -8952,7 +9063,7 @@ function updateNarration() {
 
 function resumeNarration() {
   const n = _narration;
-  if (!n.on) return;
+  if (!narrationActive()) return;
   if (n.id && !speciesOnStage(n.id)) { clearNarration(); }
   if (n.busy && !n.talking) retryNarration();
   if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
@@ -8964,23 +9075,23 @@ function resumeNarration() {
 function retryNarration() {
   _narration.blocked = false;
   if (_narration.parts.length) speakSentence();
-  else beginNarration(_narration.id, _narration.text, _narration.movement);
+  else beginNarration(_narration.id, _narration.text, _narration.movement, _narration.brief);
 }
 
 function narrationHoldsNeedle(nextTime) {
   const n = _narration;
-  if (!n.on || !n.busy || n.blocked) return false;
+  if (!narrationActive() || !n.busy || n.blocked) return false;
   if (n.queue.length || nextTime === Infinity) return true;
   const s = n.id && speciesOnStage(n.id);
-  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0
+  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).some(function (x) { return !tellsShortStory() || x.storyText; })
     || spokenMovementsArriving(currentTime, nextTime).length > 0;
 }
 
 /** The menu or the browser's translator changed the language. */
 function restartNarrationInNewLanguage() {
   const n = _narration;
-  if (!n.on || !n.busy) return;
-  if (n.talking) beginNarration(n.id, n.text, n.movement);
+  if (!n.busy) return;
+  if (n.talking) beginNarration(n.id, n.text, n.movement, n.brief);
   else n.parts = [];
 }
 
@@ -9002,7 +9113,7 @@ function toggleNarration() {
     if (n.on) localStorage.removeItem('ho_voice');
     else localStorage.setItem('ho_voice', 'off');
   } catch (e) { /* ignore */ }
-  if (!n.on) return;
+  if (!n.on) { if (isPlaying) resumeNarration(); return; }
   n.heard = false;
   n.lang = null;
   n.sayBubble = demoController.isActive();
@@ -9014,6 +9125,98 @@ function toggleNarration() {
 function giveUpNarration() {
   setNarration(false);
   showNarrationNotice(_playUiT('voiceNone', 'This device has no voice for this language.'));
+  if (isPlaying) resumeNarration();
+}
+
+/** Previous / next buttons of the detailed view. */
+function stepSpecies(step) {
+  const order = SPECIES_DATA.slice().sort(function (a, b) { return a.start - b.start; });
+  const id = _narration.id || (selectedSpecies && selectedSpecies.id);
+  const at = order.findIndex(function (s) { return s.id === id; });
+  const target = at < 0 ? order[0] : order[at + step];
+  if (!target) return;
+  clearMapSpeciesFocus();
+  moveNeedleTo(target.start);
+  _introHoldUntil = 0;
+  clearNarration();
+  selectSpecies(target);
+  narrateSpecies(target, true);
+}
+
+/** End of the story: replay it, go deeper, or read it. */
+function showStoryEnd() {
+  document.getElementById('story-end').hidden = false;
+}
+function hideStoryEnd() {
+  document.getElementById('story-end').hidden = true;
+}
+
+/** Tell one of the two stories from its beginning. */
+function playStory(mode) {
+  setTimelineViewMode(mode);
+  startTimelineFromOrigin();
+  unlockNarration();
+}
+
+function initStoryControls() {
+  const on = function (id, action) { document.getElementById(id).addEventListener('click', action); };
+  on('story-prev', function () { stepSpecies(-1); });
+  on('story-next', function () { stepSpecies(1); });
+  on('story-end-close', hideStoryEnd);
+  on('story-end-replay', function () { playStory(timelineViewMode); });
+  on('story-end-detailed', function () { playStory('detailed'); });
+  on('story-end-read', function () { hideStoryEnd(); window.openBurgerMenu(); });
+  on('burger-story-short', function () { window.closeBurgerMenu(); playStory('simple'); });
+  on('burger-story-long', function () { window.closeBurgerMenu(); playStory('detailed'); });
+}
+document.addEventListener('DOMContentLoaded', initStoryControls);
+
+/**
+ * Chapters of the written story: the species of the short story. The others go with the
+ * chapter of the same row of the simple view that comes just before them.
+ */
+function storyChapters() {
+  const rows = resolveSimpleTimelineGroups();
+  const byStart = function (a, b) { return a.start - b.start; };
+  const chapters = SPECIES_DATA.filter(function (s) { return s.storyText; }).sort(byStart)
+    .map(function (s) { return { lead: s, members: [s] }; });
+  SPECIES_DATA.filter(function (s) { return !s.storyText; }).forEach(function (s) {
+    const row = rows.find(function (g) { return g.memberIds.indexOf(s.id) >= 0; });
+    const own = chapters.filter(function (c) { return row && row.memberIds.indexOf(c.lead.id) >= 0; });
+    const before = own.filter(function (c) { return c.lead.start <= s.start; });
+    const chapter = before[before.length - 1] || own[0];
+    if (chapter) chapter.members.push(s);
+  });
+  chapters.forEach(function (c) { c.members.sort(byStart); });
+  return chapters;
+}
+
+/** The story to read, in the menu: more than the voice says, with what is still discussed. */
+function renderStoryMenu() {
+  const root = document.getElementById('story-chapters');
+  const E = bandTipEscapeHtml;
+  const opened = Array.from(root.querySelectorAll('details[open]')).map(function (d) { return d.dataset.chapter; });
+  root.innerHTML = storyChapters().map(function (c) {
+    return '<details data-chapter="' + E(c.lead.id) + '"' + (opened.indexOf(c.lead.id) >= 0 ? ' open' : '') + '><summary>' + E(c.lead.common) + '</summary>' +
+      c.members.map(function (s) {
+        return '<div class="story-member">' + (c.members.length > 1 ? '<strong>' + E(s.common) + '</strong>' : '') +
+          '<p class="story-when">' + scientificNameHtml(s.name) + ' · ' + E(spokenPeriod(s.start, s.end)) + '</p>' +
+          '<p>' + E(s.plainText) + '</p>' +
+          (s.plainOpen ? '<p>' + E(s.plainOpen) + '</p>' : '') +
+          '<button type="button" class="layer-btn" data-story-species="' + E(s.id) + '">' + E(uiT('storyOnMap', 'See on the map')) + '</button></div>';
+      }).join('') + '</details>';
+  }).join('');
+  root.querySelectorAll('[data-story-species]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const s = speciesRecordByCatalogueId(b.dataset.storySpecies);
+      window.closeBurgerMenu();
+      hideStoryEnd();
+      if (isMobileViewport()) document.getElementById('tab-map').click();
+      setMapSpeciesFocus([s.id]);
+      pickSpeciesAtItsPeriod(s);
+      if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true });
+    });
+  });
 }
 
 function showNarrationNotice(text) {
@@ -9318,6 +9521,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Notre histoire commence en Afrique, il y a environ 7 millions d’années. Toumaï est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Our story begins in Africa, about 7 million years ago. Toumaï may be the oldest known member of our family."
       }
     },
     {
@@ -9643,8 +9850,12 @@ const _EMBEDDED_SPECIES = {
         "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
       },
       "hominin:spokenText": {
-        "fr": "Voici Lucy et les siens. Leur nom scientifique est Australopithecus afarensis. Ils vivaient en Afrique de l’Est. Ils marchaient debout, mais savaient encore bien grimper aux arbres. Leur cerveau était environ trois fois plus petit que le nôtre. Les femmes mesuraient environ un mètre cinq, et les hommes un mètre cinquante. Ils avaient sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre. Ce sont peut-être nos ancêtres.",
-        "en": "Meet Lucy and her kind. Their scientific name is Australopithecus afarensis. They lived in East Africa. They walked upright, but could still climb trees well. Their brain was about three times smaller than ours. Women were about 105 centimetres tall, and men about 150. They probably had dark fur over light skin. This is an assumption, because no remains show it. They may be our ancestors."
+        "fr": "Voici Lucy et les siens, des Australopithecus afarensis. Ils vivaient en Afrique de l’Est. Ils marchaient debout, mais grimpaient encore bien aux arbres. Les femmes mesuraient environ un mètre cinq, et les hommes un mètre cinquante. Ils avaient sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre.",
+        "en": "Meet Lucy and her kind, Australopithecus afarensis. They lived in East Africa. They walked upright, but could still climb trees well. Women were about 105 centimetres tall, and men about 150. They probably had dark fur over light skin. This is an assumption, because no remains show it."
+      },
+      "hominin:storyText": {
+        "fr": "Puis voici Lucy et les siens, en Afrique de l’Est. Ils marchent debout, mais grimpent encore bien aux arbres.",
+        "en": "Then come Lucy and her kind, in East Africa. They walk upright, but still climb trees well."
       }
     },
     {
@@ -10059,6 +10270,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Some think that this name actually covers several species. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Homo habilis est l’un des premiers membres de notre genre, Homo. On l’associe à des outils de pierre simples.",
+        "en": "Homo habilis is one of the first members of our genus, Homo. It is associated with simple stone tools."
       }
     },
     {
@@ -10422,8 +10637,8 @@ const _EMBEDDED_SPECIES = {
             "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
           },
           "hominin:spokenText": {
-            "fr": "La flèche montre un voyage d’Homo erectus. Il a gagné l’île de Java, en Asie du Sud-Est. Une équipe place son arrivée il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Et personne ne sait d’où il est parti exactement.",
-            "en": "The arrow shows a journey of Homo erectus. He reached the island of Java, in Southeast Asia. One team places his arrival about 1.8 million years ago, another about 1.3 million. And nobody knows exactly where he set out from."
+            "fr": "La flèche montre son voyage vers l’île de Java. Une équipe le place il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Et personne ne sait d’où il est parti exactement.",
+            "en": "The arrow shows his journey to the island of Java. One team places it about 1.8 million years ago, another about 1.3 million. And nobody knows exactly where he set out from."
           }
         }
       ],
@@ -10464,8 +10679,12 @@ const _EMBEDDED_SPECIES = {
         "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
       },
       "hominin:spokenText": {
-        "fr": "Voici l’homme debout. Son nom scientifique est Homo erectus. Son corps ressemblait au nôtre, et il était fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Selon les individus, il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que nous, jusqu’ici.",
-        "en": "Meet Upright Man. His scientific name is Homo erectus. His body was close to ours, and built for walking long distances. But his brain was smaller, and his forehead sloped back. Heights ranged from 130 to 185 centimetres. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people. He lived in Africa and Asia for more than one and a half million years. That is far longer than us, so far."
+        "fr": "Voici l’homme debout, Homo erectus. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels.",
+        "en": "Meet Upright Man, Homo erectus. His body was close to ours, built for walking long distances. But his brain was smaller. Heights ranged from 130 to 185 centimetres. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people."
+      },
+      "hominin:storyText": {
+        "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années.",
+        "en": "Meet Homo erectus, Upright Man. He lived in Africa and Asia for more than one and a half million years."
       }
     },
     {
@@ -10616,6 +10835,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Il y a environ un million d’années, des humains vivent en Espagne. Leur visage ressemble au nôtre par certains traits.",
+        "en": "About one million years ago, humans live in Spain. Some features of their face look like ours."
       }
     },
     {
@@ -10808,6 +11031,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Combien d’espèces, et sous quel nom ? Rien n’est tranché, faute d’ADN suffisant. Leur couleur de peau est supposée.",
         "en": "How many species, and under what name? Nothing is settled, for lack of enough DNA. Their skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "En Chine, des crânes anciens intriguent encore les chercheurs. Certains semblent être ceux des Dénisoviens, de proches cousins de Néandertal.",
+        "en": "In China, ancient skulls still puzzle researchers. Some seem to be Denisovans, close cousins of the Neanderthals."
       }
     },
     {
@@ -11028,6 +11255,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Beaucoup de chercheurs se demandent si c’est vraiment une seule espèce. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Many researchers wonder whether this is really a single species. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Homo heidelbergensis est grand et robuste. C’est peut-être l’ancêtre des Néandertaliens, voire le nôtre.",
+        "en": "Homo heidelbergensis is tall and sturdy. It may be the ancestor of the Neanderthals, and possibly ours."
       }
     },
     {
@@ -11265,8 +11496,8 @@ const _EMBEDDED_SPECIES = {
             "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
           },
           "hominin:spokenText": {
-            "fr": "La flèche montre un voyage des Néandertaliens. Certains sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Leurs outils et leur ADN en gardent la trace. Ils ont occupé une grotte là-bas il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
-            "en": "The arrow shows a journey of the Neanderthals. Some probably went from eastern Europe to the Altai, in Siberia. Their tools and their DNA keep the trace of it. They lived in a cave there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
+            "fr": "Suivez la flèche. Des Néandertaliens sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Ils y vivaient il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
+            "en": "Follow the arrow. Some Neanderthals probably went from eastern Europe to the Altai, in Siberia. They lived there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
           }
         }
       ],
@@ -11317,8 +11548,12 @@ const _EMBEDDED_SPECIES = {
         "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
       },
       "hominin:spokenText": {
-        "fr": "Voici les Néandertaliens, nos plus proches cousins. Leur nom scientifique est Homo neanderthalensis. Ils vivaient en Europe et en Asie de l’Ouest. Ils étaient trapus et musclés, avec un gros bourrelet au-dessus des yeux. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns avaient peut-être la peau claire et les cheveux roux, mais on en discute encore. Ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes portent encore une petite part de leur ADN, surtout hors d’Afrique.",
-        "en": "Meet the Neanderthals, our closest cousins. Their scientific name is Homo neanderthalensis. They lived in Europe and western Asia. They were stocky and muscular, with a heavy ridge above the eyes. Men were about 164 centimetres tall, and women about 155. Their DNA points to rather dark skin and brown eyes. A few may have had pale skin and red hair, but this is still discussed. They had children with our ancestors. Many people still carry a small part of their DNA, mostly outside Africa."
+        "fr": "Voici les Néandertaliens, Homo neanderthalensis, nos plus proches cousins. Ils étaient trapus et musclés. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns étaient peut-être roux, à la peau claire, mais on en discute encore. Ils ont eu des enfants avec nos ancêtres.",
+        "en": "Meet the Neanderthals, Homo neanderthalensis, our closest cousins. They were stocky and muscular. Men were about 164 centimetres tall, and women about 155. Their DNA points to rather dark skin and brown eyes. A few may have had red hair and pale skin, but this is still discussed. They had children with our ancestors."
+      },
+      "hominin:storyText": {
+        "fr": "Les Néandertaliens vivent en Europe et en Asie de l’Ouest. Ce sont nos plus proches cousins.",
+        "en": "The Neanderthals live in Europe and western Asia. They are our closest cousins."
       }
     },
     {
@@ -11681,6 +11916,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Enterrait-il ses morts ? Se servait-il du feu ? Une équipe l’affirme, d’autres jugent les preuves insuffisantes. Sa couleur de peau est supposée : on n’a pas son ADN.",
         "en": "Did it bury its dead? Did it use fire? One team says so, others find the evidence insufficient. Its skin colour is assumed: we do not have its DNA."
+      },
+      "hominin:storyText": {
+        "fr": "En Afrique du Sud vit Homo naledi. Son cerveau est petit, mais ses mains sont habiles.",
+        "en": "Homo naledi lives in South Africa. Its brain is small, but its hands are skilful."
       }
     },
     {
@@ -11858,6 +12097,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
         "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Et voici notre espèce, Homo sapiens. Ses premiers membres connus vivent en Afrique, et ils ont sans doute la peau très foncée.",
+        "en": "And here is our species, Homo sapiens. Its first known members live in Africa, and they probably have very dark skin."
       }
     },
     {
@@ -12344,6 +12587,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
         "en": "Older remains and tools in Asia and Australia suggest earlier departures. Their age is disputed. Skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Notre espèce vit dans toute l’Afrique, puis se répand sur les autres continents. En chemin, elle a des enfants avec des Néandertaliens.",
+        "en": "Our species lives across Africa, then spreads to the other continents. Along the way, it has children with Neanderthals."
       }
     },
     {
@@ -12509,6 +12756,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Sur une île d’Indonésie, les « Hobbits » de Flores mesurent environ un mètre.",
+        "en": "On an island in Indonesia, the “Hobbits” of Flores stand about one metre tall."
       }
     },
     {
@@ -12823,6 +13074,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés, et prédire une couleur de peau à partir d’un ADN aussi ancien reste incertain.",
         "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied, and predicting skin colour from such old DNA remains uncertain."
+      },
+      "hominin:storyText": {
+        "fr": "En Europe et en Asie, des humains peignent des grottes et sculptent des statuettes. D’après l’ADN étudié, presque tous ont la peau foncée.",
+        "en": "In Europe and Asia, people paint caves and carve figurines. According to the DNA studied, almost all of them have dark skin."
       }
     },
     {
@@ -13223,6 +13478,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
         "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+      },
+      "hominin:storyText": {
+        "fr": "Puis des humains cultivent des plantes et élèvent des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie.",
+        "en": "Then people grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey."
       }
     },
     {
@@ -13442,6 +13701,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:plainOpen": {
         "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
         "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
+      },
+      "hominin:storyText": {
+        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Mais nous formons une seule espèce.",
+        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. But we are one single species."
       }
     }
   ]
@@ -14708,7 +14971,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '9d234316740e';
+const DATA_VERSION = '6c5ea70cfdda';
 async function loadData() {
   let sj, ej;
   try {
@@ -14828,6 +15091,7 @@ function adaptSpecies(item) {
     plainText: pickLang(item['hominin:plainText']),
     plainOpen: pickLang(item['hominin:plainOpen']),
     spokenText: pickLang(item['hominin:spokenText']),
+    storyText: pickLang(item['hominin:storyText']),
     start:  item['hominin:periodStart'],
     end:    item['hominin:periodEnd'],
     color:  item['hominin:color'],
@@ -14941,6 +15205,7 @@ function relocaliseData() {
   } else if (typeof updateMap === 'function') {
     updateMap();
   }
+  renderStoryMenu();
   restartNarrationInNewLanguage();
   // The data viewer drawer is refreshed by applyTranslations(), which runs from
   // the same 'languageChanged' handler; `_dv` is not reachable from this scope.
@@ -15092,6 +15357,8 @@ function takeNewMovementLegs(species, walked) {
 }
 
 function arrivalHoldMs(queue) {
+  // Simple view: the needle hardly waits, the figures finish their walk while it moves on.
+  if (tellsShortStory()) return 900;
   try {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 700;
   } catch (e) { /* ignore */ }
@@ -16488,7 +16755,11 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
   var closeBtn= document.getElementById('burger-close');
   if (!btn || !panel) return;
 
+  var resumeOnClose = false;
   function openBurger() {
+    resumeOnClose = isPlaying;
+    if (isPlaying) stopPlay();
+    renderStoryMenu();
     panel.classList.add('open');
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -16498,16 +16769,22 @@ document.addEventListener('DOMContentLoaded', function initBurger() {
     overlay.classList.remove('open');
     document.body.style.overflow = '';
   }
-  window.closeBurgerMenu = closeBurger;
+  /** Closed without choosing anything: go back to what was playing. */
+  function dismissBurger() {
+    closeBurger();
+    if (resumeOnClose) startPlay();
+    resumeOnClose = false;
+  }
+  window.closeBurgerMenu = function () { resumeOnClose = false; closeBurger(); };
   window.openBurgerMenu = openBurger;
   btn.addEventListener('click', openBurger);
-  if (closeBtn) closeBtn.addEventListener('click', closeBurger);
-  overlay.addEventListener('click', closeBurger);
+  if (closeBtn) closeBtn.addEventListener('click', dismissBurger);
+  overlay.addEventListener('click', dismissBurger);
   document.addEventListener('keydown', function(e) {
     if (e.key !== 'Escape') return;
     // The JSON drawer opens above the menu and closes first
     if (document.getElementById('data-viewer-drawer').classList.contains('open')) return;
-    closeBurger();
+    if (panel.classList.contains('open')) dismissBurger();
   });
   var replayBtn = document.getElementById('burger-replay-demo');
   if (replayBtn) {
@@ -16706,6 +16983,28 @@ const TRANSLATIONS = {
         timelineViewGroupAria: 'Control how timeline rows are grouped (merged view or full catalogue rows).',
         voice: 'Voice', voiceAria: 'Voice: read the texts aloud',
         voiceTitle: 'Read the text of each species aloud as it appears',
+        storyPrev: 'Previous',
+        storyNext: 'Next',
+        storyEnd: 'The story ends here. What next?',
+        storyEndDetailed: 'Discover in detail',
+        storyEndReplay: 'Watch again',
+        storyEndRead: 'Read the story',
+        storyWatch: 'Watch and listen',
+        storyShort: 'The story in two minutes',
+        storyLong: 'The story in detail',
+        storyRead: 'The story to read',
+        storyOnMap: 'See on the map',
+        knowTitle: 'How do we know?',
+        knowBones: 'Bones',
+        knowBonesBody: 'Most ancient species are known only from bones and teeth. Their shape tells us about height, brain size and the way of walking.',
+        knowDna: 'DNA',
+        knowDnaBody: 'Ancient DNA survives only in some remains, mostly recent ones. It tells us about family ties, and sometimes about the colour of skin, eyes and hair.',
+        knowTraces: 'Tools and traces',
+        knowTracesBody: 'Tools, hearths, paintings and graves show skills. But we do not always know who left them.',
+        knowColours: 'Colours',
+        knowColoursBody: 'For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.',
+        knowDebate: '“Active debate”',
+        knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Simple view',
         timelineViewDetailed: 'Detailed view',
@@ -16897,6 +17196,28 @@ const TRANSLATIONS = {
         timelineViewGroupAria: 'Regroupement des lignes de la frise (vue fusionnée ou catalogue complet).',
         voice: 'Voix', voiceAria: 'Voix : lire les textes à voix haute',
         voiceTitle: 'Lire à voix haute le texte de chaque espèce quand elle apparaît',
+        storyPrev: 'Précédent',
+        storyNext: 'Suivant',
+        storyEnd: 'L’histoire s’arrête ici. Et maintenant ?',
+        storyEndDetailed: 'Découvrir en détail',
+        storyEndReplay: 'Revoir',
+        storyEndRead: 'Lire l’histoire',
+        storyWatch: 'Regarder et écouter',
+        storyShort: 'L’histoire en deux minutes',
+        storyLong: 'L’histoire en détail',
+        storyRead: 'L’histoire à lire',
+        storyOnMap: 'Voir sur la carte',
+        knowTitle: 'Comment le sait-on ?',
+        knowBones: 'Les os',
+        knowBonesBody: 'La plupart des espèces anciennes ne sont connues que par des os et des dents. Leur forme renseigne sur la taille, le cerveau et la façon de marcher.',
+        knowDna: 'L’ADN',
+        knowDnaBody: 'L’ADN ancien ne se conserve que dans certains restes, surtout récents. Il renseigne sur les liens de famille, et parfois sur la couleur de la peau, des yeux et des cheveux.',
+        knowTraces: 'Les outils et les traces',
+        knowTracesBody: 'Les outils, les foyers, les peintures et les tombes montrent des savoir-faire. Mais on ne sait pas toujours qui les a laissés.',
+        knowColours: 'Les couleurs',
+        knowColoursBody: 'Pour les espèces les plus anciennes, aucun reste ne montre la peau, le pelage ou les yeux. Leur couleur est supposée, à partir des espèces actuelles et de la génétique.',
+        knowDebate: '« Débat actif »',
+        knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Vue simple',
         timelineViewDetailed: 'Vue détaillée',
@@ -17699,12 +18020,30 @@ bootWelcome();
           </button>
         </div>
         <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
-        <div class="burger-btn-row" style="margin-top:var(--space-3)">
+      </div>
+
+      <!-- The story: watch it, then read it chapter by chapter (renderStoryMenu) -->
+      <div>
+        <div class="burger-section-title" data-i18n="ui.storyWatch">Watch and listen</div>
+        <div class="burger-story-actions">
+          <button id="burger-story-short" type="button" class="layer-btn" data-i18n="ui.storyShort">The story in two minutes</button>
+          <button id="burger-story-long" type="button" class="layer-btn" data-i18n="ui.storyLong">The story in detail</button>
           <button id="burger-replay-demo" type="button" class="layer-btn" data-testid="burger-replay-demo">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
             <span data-i18n="ui.demoReplayMenu">Watch the introduction again</span>
           </button>
         </div>
+      </div>
+      <div class="burger-reading">
+        <div class="burger-section-title" data-i18n="ui.storyRead">The story to read</div>
+        <div id="story-chapters" translate="yes"></div>
+      </div>
+      <div class="burger-reading">
+        <div class="burger-section-title" data-i18n="ui.knowTitle">How do we know?</div>
+        <details><summary data-i18n="ui.knowBones">Bones</summary><p data-i18n="ui.knowBonesBody">Most ancient species are known only from bones and teeth. Their shape tells us about height, brain size and the way of walking.</p></details>
+        <details><summary data-i18n="ui.knowDna">DNA</summary><p data-i18n="ui.knowDnaBody">Ancient DNA survives only in some remains, mostly recent ones. It tells us about family ties, and sometimes about the colour of skin, eyes and hair.</p></details>
+        <details><summary data-i18n="ui.knowTraces">Tools and traces</summary><p data-i18n="ui.knowTracesBody">Tools, hearths, paintings and graves show skills. But we do not always know who left them.</p></details>
+        <details><summary data-i18n="ui.knowColours">Colours</summary><p data-i18n="ui.knowColoursBody">For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.</p></details>
+        <details><summary data-i18n="ui.knowDebate">“Active debate”</summary><p data-i18n="ui.knowDebateBody">Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.</p></details>
       </div>
 
       <!-- Le projet + données JSON -->

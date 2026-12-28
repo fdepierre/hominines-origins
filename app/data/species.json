@@ -142,6 +142,10 @@
       "hominin:plainOpen": {
         "fr": "Marchait-il debout ? Était-il de notre lignée, ou un grand singe disparu ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Did it walk upright? Did it belong to our lineage, or was it an extinct great ape? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Notre histoire commence en Afrique, il y a environ 7 millions d’années. Toumaï est peut-être le plus ancien membre connu de notre famille.",
+        "en": "Our story begins in Africa, about 7 million years ago. Toumaï may be the oldest known member of our family."
       }
     },
     {
@@ -467,8 +471,12 @@
         "en": "Time spent in the trees, and the exact link with us, are still discussed. No remains show its skin or fur: their colour is assumed."
       },
       "hominin:spokenText": {
-        "fr": "Voici Lucy et les siens. Leur nom scientifique est Australopithecus afarensis. Ils vivaient en Afrique de l’Est. Ils marchaient debout, mais savaient encore bien grimper aux arbres. Leur cerveau était environ trois fois plus petit que le nôtre. Les femmes mesuraient environ un mètre cinq, et les hommes un mètre cinquante. Ils avaient sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre. Ce sont peut-être nos ancêtres.",
-        "en": "Meet Lucy and her kind. Their scientific name is Australopithecus afarensis. They lived in East Africa. They walked upright, but could still climb trees well. Their brain was about three times smaller than ours. Women were about 105 centimetres tall, and men about 150. They probably had dark fur over light skin. This is an assumption, because no remains show it. They may be our ancestors."
+        "fr": "Voici Lucy et les siens, des Australopithecus afarensis. Ils vivaient en Afrique de l’Est. Ils marchaient debout, mais grimpaient encore bien aux arbres. Les femmes mesuraient environ un mètre cinq, et les hommes un mètre cinquante. Ils avaient sans doute un pelage sombre, sur une peau claire. On le suppose, car aucun reste ne le montre.",
+        "en": "Meet Lucy and her kind, Australopithecus afarensis. They lived in East Africa. They walked upright, but could still climb trees well. Women were about 105 centimetres tall, and men about 150. They probably had dark fur over light skin. This is an assumption, because no remains show it."
+      },
+      "hominin:storyText": {
+        "fr": "Puis voici Lucy et les siens, en Afrique de l’Est. Ils marchent debout, mais grimpent encore bien aux arbres.",
+        "en": "Then come Lucy and her kind, in East Africa. They walk upright, but still climb trees well."
       }
     },
     {
@@ -883,6 +891,10 @@
       "hominin:plainOpen": {
         "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
         "en": "Some think that this name actually covers several species. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Homo habilis est l’un des premiers membres de notre genre, Homo. On l’associe à des outils de pierre simples.",
+        "en": "Homo habilis is one of the first members of our genus, Homo. It is associated with simple stone tools."
       }
     },
     {
@@ -1246,8 +1258,8 @@
             "en": "One team places the arrival in Java about 1.8 million years ago, another about 1.3 million. The point of departure on the mainland is not known."
           },
           "hominin:spokenText": {
-            "fr": "La flèche montre un voyage d’Homo erectus. Il a gagné l’île de Java, en Asie du Sud-Est. Une équipe place son arrivée il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Et personne ne sait d’où il est parti exactement.",
-            "en": "The arrow shows a journey of Homo erectus. He reached the island of Java, in Southeast Asia. One team places his arrival about 1.8 million years ago, another about 1.3 million. And nobody knows exactly where he set out from."
+            "fr": "La flèche montre son voyage vers l’île de Java. Une équipe le place il y a environ 1,8 million d’années, une autre il y a environ 1,3 million. Et personne ne sait d’où il est parti exactement.",
+            "en": "The arrow shows his journey to the island of Java. One team places it about 1.8 million years ago, another about 1.3 million. And nobody knows exactly where he set out from."
           }
         }
       ],
@@ -1288,8 +1300,12 @@
         "en": "This name may cover several species. Its skin became dark, probably about 1.2 million years ago: this is an estimate drawn from the genes of living people."
       },
       "hominin:spokenText": {
-        "fr": "Voici l’homme debout. Son nom scientifique est Homo erectus. Son corps ressemblait au nôtre, et il était fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Selon les individus, il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que nous, jusqu’ici.",
-        "en": "Meet Upright Man. His scientific name is Homo erectus. His body was close to ours, and built for walking long distances. But his brain was smaller, and his forehead sloped back. Heights ranged from 130 to 185 centimetres. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people. He lived in Africa and Asia for more than one and a half million years. That is far longer than us, so far."
+        "fr": "Voici l’homme debout, Homo erectus. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes d’humains actuels.",
+        "en": "Meet Upright Man, Homo erectus. His body was close to ours, built for walking long distances. But his brain was smaller. Heights ranged from 130 to 185 centimetres. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people."
+      },
+      "hominin:storyText": {
+        "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années.",
+        "en": "Meet Homo erectus, Upright Man. He lived in Africa and Asia for more than one and a half million years."
       }
     },
     {
@@ -1440,6 +1456,10 @@
       "hominin:plainOpen": {
         "fr": "On les a longtemps crus proches de notre ancêtre commun avec Néandertal. Une étude de 2026 en fait plutôt des cousins. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "They were long thought to be close to our common ancestor with Neanderthals. A 2026 study sees them more as cousins. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Il y a environ un million d’années, des humains vivent en Espagne. Leur visage ressemble au nôtre par certains traits.",
+        "en": "About one million years ago, humans live in Spain. Some features of their face look like ours."
       }
     },
     {
@@ -1632,6 +1652,10 @@
       "hominin:plainOpen": {
         "fr": "Combien d’espèces, et sous quel nom ? Rien n’est tranché, faute d’ADN suffisant. Leur couleur de peau est supposée.",
         "en": "How many species, and under what name? Nothing is settled, for lack of enough DNA. Their skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "En Chine, des crânes anciens intriguent encore les chercheurs. Certains semblent être ceux des Dénisoviens, de proches cousins de Néandertal.",
+        "en": "In China, ancient skulls still puzzle researchers. Some seem to be Denisovans, close cousins of the Neanderthals."
       }
     },
     {
@@ -1852,6 +1876,10 @@
       "hominin:plainOpen": {
         "fr": "Beaucoup de chercheurs se demandent si c’est vraiment une seule espèce. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Many researchers wonder whether this is really a single species. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Homo heidelbergensis est grand et robuste. C’est peut-être l’ancêtre des Néandertaliens, voire le nôtre.",
+        "en": "Homo heidelbergensis is tall and sturdy. It may be the ancestor of the Neanderthals, and possibly ours."
       }
     },
     {
@@ -2089,8 +2117,8 @@
             "en": "The stone tools of Chagyrskaya Cave resemble those of eastern Europe. A genome from the cave is also closer to those of western Neanderthals than to an older one from the Altai. The dates are those of the occupation of the cave; the genetic study places the move earlier, about 120,000 to 80,000 years ago."
           },
           "hominin:spokenText": {
-            "fr": "La flèche montre un voyage des Néandertaliens. Certains sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Leurs outils et leur ADN en gardent la trace. Ils ont occupé une grotte là-bas il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
-            "en": "The arrow shows a journey of the Neanderthals. Some probably went from eastern Europe to the Altai, in Siberia. Their tools and their DNA keep the trace of it. They lived in a cave there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
+            "fr": "Suivez la flèche. Des Néandertaliens sont sans doute partis d’Europe de l’Est vers l’Altaï, en Sibérie. Ils y vivaient il y a environ 59 000 à 49 000 ans. Mais le voyage a pu avoir lieu bien plus tôt.",
+            "en": "Follow the arrow. Some Neanderthals probably went from eastern Europe to the Altai, in Siberia. They lived there about 59,000 to 49,000 years ago. But the journey may have taken place much earlier."
           }
         }
       ],
@@ -2141,8 +2169,12 @@
         "en": "Why they disappeared is not well understood: competition with our species, or mixing with it."
       },
       "hominin:spokenText": {
-        "fr": "Voici les Néandertaliens, nos plus proches cousins. Leur nom scientifique est Homo neanderthalensis. Ils vivaient en Europe et en Asie de l’Ouest. Ils étaient trapus et musclés, avec un gros bourrelet au-dessus des yeux. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns avaient peut-être la peau claire et les cheveux roux, mais on en discute encore. Ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes portent encore une petite part de leur ADN, surtout hors d’Afrique.",
-        "en": "Meet the Neanderthals, our closest cousins. Their scientific name is Homo neanderthalensis. They lived in Europe and western Asia. They were stocky and muscular, with a heavy ridge above the eyes. Men were about 164 centimetres tall, and women about 155. Their DNA points to rather dark skin and brown eyes. A few may have had pale skin and red hair, but this is still discussed. They had children with our ancestors. Many people still carry a small part of their DNA, mostly outside Africa."
+        "fr": "Voici les Néandertaliens, Homo neanderthalensis, nos plus proches cousins. Ils étaient trapus et musclés. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns étaient peut-être roux, à la peau claire, mais on en discute encore. Ils ont eu des enfants avec nos ancêtres.",
+        "en": "Meet the Neanderthals, Homo neanderthalensis, our closest cousins. They were stocky and muscular. Men were about 164 centimetres tall, and women about 155. Their DNA points to rather dark skin and brown eyes. A few may have had red hair and pale skin, but this is still discussed. They had children with our ancestors."
+      },
+      "hominin:storyText": {
+        "fr": "Les Néandertaliens vivent en Europe et en Asie de l’Ouest. Ce sont nos plus proches cousins.",
+        "en": "The Neanderthals live in Europe and western Asia. They are our closest cousins."
       }
     },
     {
@@ -2505,6 +2537,10 @@
       "hominin:plainOpen": {
         "fr": "Enterrait-il ses morts ? Se servait-il du feu ? Une équipe l’affirme, d’autres jugent les preuves insuffisantes. Sa couleur de peau est supposée : on n’a pas son ADN.",
         "en": "Did it bury its dead? Did it use fire? One team says so, others find the evidence insufficient. Its skin colour is assumed: we do not have its DNA."
+      },
+      "hominin:storyText": {
+        "fr": "En Afrique du Sud vit Homo naledi. Son cerveau est petit, mais ses mains sont habiles.",
+        "en": "Homo naledi lives in South Africa. Its brain is small, but its hands are skilful."
       }
     },
     {
@@ -2682,6 +2718,10 @@
       "hominin:plainOpen": {
         "fr": "On discute encore de la façon dont notre espèce est née : dans une seule région d’Afrique, ou à l’échelle de tout le continent. Leur couleur de peau est déduite : on n’a pas leur ADN.",
         "en": "How our species was born is still discussed: in a single region of Africa, or across the whole continent. Their skin colour is inferred: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Et voici notre espèce, Homo sapiens. Ses premiers membres connus vivent en Afrique, et ils ont sans doute la peau très foncée.",
+        "en": "And here is our species, Homo sapiens. Its first known members live in Africa, and they probably have very dark skin."
       }
     },
     {
@@ -3168,6 +3208,10 @@
       "hominin:plainOpen": {
         "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
         "en": "Older remains and tools in Asia and Australia suggest earlier departures. Their age is disputed. Skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Notre espèce vit dans toute l’Afrique, puis se répand sur les autres continents. En chemin, elle a des enfants avec des Néandertaliens.",
+        "en": "Our species lives across Africa, then spreads to the other continents. Along the way, it has children with Neanderthals."
       }
     },
     {
@@ -3333,6 +3377,10 @@
       "hominin:plainOpen": {
         "fr": "La plupart des chercheurs y voient une espèce à part, et non des Homo sapiens malades. On ignore de qui ils descendaient. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "Most researchers see them as a separate species, not as Homo sapiens with a disease. Who they descended from is unknown. Their skin colour is assumed: we do not have their DNA."
+      },
+      "hominin:storyText": {
+        "fr": "Sur une île d’Indonésie, les « Hobbits » de Flores mesurent environ un mètre.",
+        "en": "On an island in Indonesia, the “Hobbits” of Flores stand about one metre tall."
       }
     },
     {
@@ -3647,6 +3695,10 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas pourquoi les yeux clairs sont devenus fréquents avant la peau claire. Peu d’individus de cette époque ont été étudiés, et prédire une couleur de peau à partir d’un ADN aussi ancien reste incertain.",
         "en": "Why light eyes became common before light skin is not known. Few individuals from this period have been studied, and predicting skin colour from such old DNA remains uncertain."
+      },
+      "hominin:storyText": {
+        "fr": "En Europe et en Asie, des humains peignent des grottes et sculptent des statuettes. D’après l’ADN étudié, presque tous ont la peau foncée.",
+        "en": "In Europe and Asia, people paint caves and carve figurines. According to the DNA studied, almost all of them have dark skin."
       }
     },
     {
@@ -4047,6 +4099,10 @@
       "hominin:plainOpen": {
         "fr": "Les premiers paysans semblent plus petits que les groupes d’avant. On ne sait pas si l’agriculture en est la cause.",
         "en": "The first farmers seem shorter than earlier groups. Whether farming is the cause is not known."
+      },
+      "hominin:storyText": {
+        "fr": "Puis des humains cultivent des plantes et élèvent des animaux. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie.",
+        "en": "Then people grow plants and raise animals. In Europe, the first farmers descend mostly from families who came from what is now Turkey."
       }
     },
     {
@@ -4266,6 +4322,10 @@
       "hominin:plainOpen": {
         "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : la part de chacun est discutée.",
         "en": "Why did skin become lighter in Europe? Migration, chance or an advantage where sunlight is scarce: the share of each is debated."
+      },
+      "hominin:storyText": {
+        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Mais nous formons une seule espèce.",
+        "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. But we are one single species."
       }
     }
   ]

@@ -34,6 +34,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
 | `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
 | `hominin:spokenText` | Optional `{en,fr}` text written to be heard: what the voice says for the species instead of `plainText`. A movement of `hominin:migrations` may have its own, told once its arrow is on the map. See *Spoken texts* below. Copied by `adaptSpecies()` as `spokenText`. |
+| `hominin:storyText` | Optional `{en,fr}` text of the short story told in simple view: one to three short sentences. A species without it is not told there, and joins the chapter before it in the menu (`storyChapters()`). Copied by `adaptSpecies()` as `storyText`. |
 | `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The panel lists the first three under their own topic, and all the others after the open debates. Copied by `adaptSpecies()`. |
 | `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline rows come from `buildTimelineLaneModels()` (see *Timeline layout*) |
 
@@ -148,8 +149,9 @@ These texts live only in the JSON files, not in the Markdown documents.
 
 ### Spoken texts
 
-`hominin:spokenText` is read aloud during Play, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
+`hominin:spokenText` is read aloud during Play in detailed view, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
 
+- About 25 seconds for a species and 15 for a movement (350 and 200 characters).
 - Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
 - One idea per sentence, short enough to be heard once.
 - An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
