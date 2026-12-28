@@ -1122,6 +1122,88 @@
     },
     {
       "@type": "Event",
+      "@id": "chiquihuite",
+      "name": {
+        "fr": "Grotte de Chiquihuite (très débattu)",
+        "en": "Chiquihuite Cave (highly debated)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:color": "#8B6914",
+      "hominin:dateYearsBP": -26500,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Ardelean et al., Nature 584:87 (2020) 10.1038/s41586-020-2509-0; Chatters et al., PaleoAmerica 8:1 (2021) 10.1080/20555563.2021.1940441",
+      "description": {
+        "fr": "Environ 1 900 pierres présentées comme des outils, dans des couches datées de 26,5 à 19 ka — Zacatecas, Mexique. Chatters et al. (2021) contestent cette occupation humaine.",
+        "en": "About 1,900 stones reported as tools, in layers dated to 26.5–19 ka — Zacatecas, Mexico. Chatters et al. (2021) contest this human occupation."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Chiquihuite Cave, Zacatecas, Mexico",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 24.6,
+          "longitude": -101.1
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Une grotte du Mexique : outils ou pierres cassées ?",
+        "en": "A cave in Mexico: tools or broken stones?"
+      },
+      "hominin:plainText": {
+        "fr": "Dans une grotte de montagne, des chercheurs ont décrit environ 1 900 pierres taillées, dans des couches vieilles de 19 000 à 26 500 ans. Si ce sont bien des outils, des humains vivaient en Amérique bien plus tôt qu’on ne le pensait.",
+        "en": "In a mountain cave, researchers described about 1,900 worked stones, in layers 19,000 to 26,500 years old. If they really are tools, people lived in the Americas much earlier than was thought."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres chercheurs ne sont pas convaincus que des humains aient vécu là à cette époque.",
+        "en": "Other researchers are not convinced that people lived there at that time."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "white-sands",
+      "name": {
+        "fr": "Empreintes de White Sands (~23 000 ans, débattu)",
+        "en": "White Sands footprints (~23,000 years, debated)"
+      },
+      "hominin:icon": "👣",
+      "hominin:color": "#C0406A",
+      "hominin:dateYearsBP": -23000,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Bennett et al., Science 373:1528 (2021) 10.1126/science.abg7586; Springer et al., Science Advances (2026) 10.1126/sciadv.aeh0707; Pigati et al., Science 382:73 (2023) 10.1126/science.adh5007; Oviatt et al., Quaternary Research 111:138 (2022) 10.1017/qua.2022.38",
+      "description": {
+        "fr": "20 niveaux d’empreintes humaines au bord d’un ancien lac, datés de 23,5 à 21,7 ka (pollen et graines) — Nouveau-Mexique, États-Unis. Oviatt et al. (2022) contestaient les premières dates, obtenues sur des graines aquatiques ; Pigati et al. (2023) les ont confirmées par deux autres méthodes.",
+        "en": "20 levels of human footprints on the shore of an ancient lake, dated to 23.5–21.7 ka (pollen and seeds) — New Mexico, USA. Oviatt et al. (2022) contested the first dates, obtained on aquatic seeds; Pigati et al. (2023) supported them with two other methods."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "White Sands National Park, New Mexico, USA",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.8,
+          "longitude": -106.3
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des pas d’enfants et d’adolescents au bord d’un lac",
+        "en": "Footprints of children and teenagers by a lake"
+      },
+      "hominin:plainText": {
+        "fr": "Au Nouveau-Mexique, des humains ont marché pieds nus dans la boue, au bord d’un lac aujourd’hui disparu. Beaucoup de traces semblent être celles d’enfants et d’adolescents. Elles sont datées de 21 700 à 23 500 ans : elles compteraient parmi les plus anciennes traces humaines d’Amérique.",
+        "en": "In New Mexico, people walked barefoot in the mud beside a lake that has since disappeared. Many of the tracks seem to be those of children and teenagers. They are dated to 21,700 to 23,500 years ago, which would place them among the oldest human traces in the Americas."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des chercheurs ont contesté ces dates en 2022, puis d’autres mesures les ont appuyées. Les recherches continuent : des milliers de traces n’ont pas encore été étudiées.",
+        "en": "Researchers contested these dates in 2022, then other measurements supported them. Research continues: thousands of tracks have not been studied yet."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "art-lascaux",
       "name": {
         "fr": "Lascaux (~21 000 ans)",
@@ -1162,21 +1244,103 @@
     },
     {
       "@type": "Event",
-      "@id": "americas",
+      "@id": "coopers-ferry",
       "name": {
-        "fr": "Peuplement des Amériques (très débattu)",
-        "en": "Peopling of the Americas (highly debated)"
+        "fr": "Outils de Cooper’s Ferry (~16 000 ans)",
+        "en": "Cooper’s Ferry tools (~16,000 years)"
       },
-      "hominin:icon": "●",
-      "hominin:color": "#E04040",
+      "hominin:icon": "⚒",
+      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -16000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Davis et al., Science Advances 8:eade1248 (2022) 10.1126/sciadv.ade1248; Fiedel et al., PaleoAmerica 7:28 (2020) 10.1080/20555563.2020.1778416",
+      "description": {
+        "fr": "14 pointes de pierre à pédoncule, dans des fosses datées d’environ 16 ka — Idaho, États-Unis. Les glaciers fermaient encore la route de l’intérieur. Les auteurs les rapprochent de pointes du nord du Japon ; Fiedel et al. (2020) critiquent les premiers résultats du site.",
+        "en": "14 stemmed stone points, in pits dated to about 16 ka — Idaho, USA. Ice sheets still closed the interior route. The authors compare them with points from northern Japan; Fiedel et al. (2020) criticise the first results from the site."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Cooper’s Ferry, Idaho, USA",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 45.9,
+          "longitude": -116.4
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des pointes de pierre au sud des glaciers",
+        "en": "Stone points south of the ice sheets"
+      },
+      "hominin:plainText": {
+        "fr": "Près d’une rivière de l’Idaho, des humains ont laissé des pointes de pierre dans des fosses, il y a environ 16 000 ans. À cette époque, d’immenses glaciers barraient encore l’intérieur du Canada. Ces humains sont peut-être arrivés par la côte du Pacifique.",
+        "en": "Near a river in Idaho, people left stone points in pits about 16,000 years ago. At that time, huge ice sheets still blocked the interior of Canada. These people may have come along the Pacific coast."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge du site a été critiqué, et le lien proposé avec le Japon est discuté.",
+        "en": "The age of the site has been criticised, and the proposed link with Japan is discussed."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "pilauco-footprint",
+      "name": {
+        "fr": "Empreinte de Pilauco (~15 600 ans, débattu)",
+        "en": "Pilauco footprint (~15,600 years, debated)"
+      },
+      "hominin:icon": "👣",
+      "hominin:color": "#A05080",
+      "hominin:dateYearsBP": -15600,
       "hominin:category": "migration",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
-      "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217; Springer et al., Science Advances (2026) 10.1126/sciadv.aeh0707",
+      "hominin:dateReference": "Moreno et al., PLOS ONE 14:e0213572 (2019) 10.1371/journal.pone.0213572; Prates et al., PLOS ONE 15:e0236023 (2020) 10.1371/journal.pone.0236023",
       "description": {
-        "fr": "Monte Verde II reclassé Holocène moyen par Surovell et al. (Science 2026). Débat pré-Clovis non résolu — l'un des débats les plus actifs en 2026.",
-        "en": "Monte Verde II reclassified mid-Holocene by Surovell et al. (Science 2026). Pre-Clovis debate unresolved — one of the most active debates in 2026."
+        "fr": "Une seule empreinte, attribuée à un adulte pieds nus — Osorno, Chili. L’âge (~15,6 ka) vient de bois, de graines et d’os de la même couche, pas de l’empreinte. Prates et al. (2020) écartent le site pour des problèmes de couches.",
+        "en": "A single print, attributed to a barefoot adult — Osorno, Chile. The age (~15.6 ka) comes from wood, seeds and bone in the same layer, not from the print. Prates et al. (2020) leave the site out because of problems with its layers."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Pilauco, Osorno, Chile",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -40.57,
+          "longitude": -73.12
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Un seul pas, au Chili",
+        "en": "A single step, in Chile"
+      },
+      "hominin:plainText": {
+        "fr": "Au Chili, des chercheurs ont trouvé une trace qui ressemble à celle d’un pied nu d’adulte. Le bois, les graines et les os de la même couche ont environ 15 600 ans. Si elle est humaine, des humains avaient alors déjà atteint le sud du continent.",
+        "en": "In Chile, researchers found a mark that looks like the bare foot of an adult. The wood, seeds and bones in the same layer are about 15,600 years old. If it is human, people had already reached the south of the continent by then."
+      },
+      "hominin:plainOpen": {
+        "fr": "Il n’y a qu’une seule trace, et d’autres chercheurs jugent l’âge du site trop incertain.",
+        "en": "There is only one print, and other researchers consider the age of the site too uncertain."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "americas",
+      "name": {
+        "fr": "Monte Verde (âge très débattu)",
+        "en": "Monte Verde (age highly debated)"
+      },
+      "hominin:icon": "●",
+      "hominin:color": "#E04040",
+      "hominin:dateYearsBP": -14500,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217; Dillehay et al., PaleoAmerica 12:132 (2026) 10.1080/20555563.2026.2699017",
+      "description": {
+        "fr": "Campement de Monte Verde II, sud du Chili, daté d’environ 14,5 ka par ses fouilleurs. Surovell et al. (Science 2026) le jugent bien plus récent (Holocène moyen) ; Dillehay et al. (PaleoAmerica 2026) maintiennent ~14,5 ka.",
+        "en": "Monte Verde II camp, southern Chile, dated to about 14.5 ka by its excavators. Surovell et al. (Science 2026) judge it much younger (mid-Holocene); Dillehay et al. (PaleoAmerica 2026) uphold ~14.5 ka."
       },
       "location": {
         "@type": "Place",
@@ -1184,25 +1348,148 @@
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": -41.5,
-          "longitude": -73.0
+          "longitude": -73.2
         }
       },
       "hominin:uncertaintyNote": {
-        "fr": "À White Sands, les empreintes sont datées de 23,5 à 21,7 ka ; ce site ne tranche pas à lui seul le débat.",
-        "en": "At White Sands, footprints are dated to 23.5–21.7 ka; this one site does not settle the debate."
+        "fr": "Les deux équipes lisent autrement les mêmes couches de terrain. Le débat n’est pas clos.",
+        "en": "The two teams read the same layers differently. The debate is not closed."
       },
-      "hominin:lastReviewed": "2026-12-25",
+      "hominin:lastReviewed": "2026-12-28",
       "hominin:plainTitle": {
-        "fr": "Quand les humains sont-ils arrivés en Amérique ?",
-        "en": "When did humans reach the Americas?"
+        "fr": "Monte Verde : un campement dont l’âge divise",
+        "en": "Monte Verde: a camp whose age divides researchers"
       },
       "hominin:plainText": {
-        "fr": "Des humains vivaient en Amérique il y a environ 13 000 ans. Étaient-ils là bien avant ? Aux États-Unis, des empreintes de pas sont datées de plus de 21 000 ans. Au Chili, au contraire, une étude de 2026 juge beaucoup plus récent un site longtemps considéré comme très ancien.",
-        "en": "Humans were living in the Americas about 13,000 years ago. Were they there long before? In the United States, footprints are dated to more than 21,000 years ago. In Chile, on the other hand, a 2026 study finds that a site long thought to be very old is much younger."
+        "fr": "Au sud du Chili, des chercheurs ont fouillé un campement qu’ils datent d’environ 14 500 ans. Il a longtemps servi de preuve d’une arrivée ancienne en Amérique du Sud. En 2026, une étude l’a jugé beaucoup plus récent. La même année, l’équipe des fouilles a répondu et maintient son âge.",
+        "en": "In southern Chile, researchers excavated a camp that they date to about 14,500 years ago. It long served as evidence of an early arrival in South America. In 2026, a study judged it much younger. The same year, the excavation team replied and upholds its age."
       },
       "hominin:plainOpen": {
-        "fr": "L’âge de plusieurs sites est contesté, et aucun ne suffit à lui seul pour donner la date d’arrivée.",
-        "en": "The age of several sites is contested, and no single one is enough to give the date of arrival."
+        "fr": "Les deux équipes ne lisent pas les couches de terre de la même façon. Les chercheurs en discutent encore.",
+        "en": "The two teams do not read the layers of earth in the same way. Researchers still discuss it."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "calvert-footprints",
+      "name": {
+        "fr": "Empreintes de l’île Calvert (~13 000 ans)",
+        "en": "Calvert Island footprints (~13,000 years)"
+      },
+      "hominin:icon": "👣",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -13000,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "McLaren et al., PLOS ONE 13:e0193522 (2018) 10.1371/journal.pone.0193522",
+      "description": {
+        "fr": "29 empreintes d’au moins trois personnes, dont un enfant ou un jeune, sur une plage — Colombie-Britannique, Canada. Bois associé daté de 13,3 à 12,6 ka.",
+        "en": "29 footprints of at least three people, one of them a juvenile, on a beach — British Columbia, Canada. Associated wood dated to 13.3–12.6 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Calvert Island, British Columbia, Canada",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 51.65,
+          "longitude": -128.1
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Des pas sur une plage du Pacifique",
+        "en": "Footprints on a Pacific beach"
+      },
+      "hominin:plainText": {
+        "fr": "Sur une île de la côte ouest du Canada, au moins trois personnes ont marché pieds nus sur une plage, il y a environ 13 000 ans. Elles venaient peut-être de débarquer d’un bateau. Leurs traces montrent que des humains vivaient sur cette côte.",
+        "en": "On an island off the west coast of Canada, at least three people walked barefoot on a beach about 13,000 years ago. They may just have landed from a boat. Their tracks show that people were living on this coast."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces pas sont trop récents pour dire si les tout premiers arrivants sont passés par la côte.",
+        "en": "These tracks are too recent to tell whether the very first arrivals came along the coast."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "anzick",
+      "name": {
+        "fr": "L’enfant d’Anzick (~12 800 ans)",
+        "en": "The Anzick child (~12,800 years)"
+      },
+      "hominin:icon": "⚰",
+      "hominin:color": "#D07010",
+      "hominin:dateYearsBP": -12800,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Rasmussen et al., Nature 506:225 (2014) 10.1038/nature13025; Becerra-Valdivia et al., PNAS 115:7000 (2018) 10.1073/pnas.1803624115; Waters et al., Science Advances 6:eaaz0455 (2020) 10.1126/sciadv.aaz0455",
+      "description": {
+        "fr": "Jeune enfant enterré avec des outils Clovis, daté de 12,9 à 12,7 ka — Montana, États-Unis. Son génome est plus proche de tous les peuples autochtones d’Amérique que de tout autre groupe.",
+        "en": "Infant buried with Clovis tools, dated to 12.9–12.7 ka — Montana, USA. His genome is closer to all Indigenous American peoples than to any other group."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Anzick site, Montana, USA",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 46.0,
+          "longitude": -110.7
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Un petit garçon, parent des peuples d’Amérique",
+        "en": "A little boy related to the peoples of the Americas"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Montana, un très jeune garçon a été enterré avec des outils de pierre et de bois de cervidé, il y a environ 12 800 ans. Son ADN montre qu’il était proche parent des peuples autochtones d’Amérique d’aujourd’hui.",
+        "en": "In Montana, a very young boy was buried with stone and antler tools about 12,800 years ago. His DNA shows that he was closely related to the Indigenous peoples of the Americas today."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge de l’enfant a longtemps varié selon les mesures ; une étude de 2018 le fait correspondre à celui des outils.",
+        "en": "The age of the child long varied from one measurement to another; a 2018 study brings it into line with that of the tools."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "hoyo-negro",
+      "name": {
+        "fr": "Hoyo Negro (~13 000–12 000 ans)",
+        "en": "Hoyo Negro (~13,000–12,000 years)"
+      },
+      "hominin:icon": "🦴",
+      "hominin:color": "#C04010",
+      "hominin:dateYearsBP": -12500,
+      "hominin:category": "phylo",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Chatters et al., Science 344:750 (2014) 10.1126/science.1252619",
+      "description": {
+        "fr": "Squelette presque complet d’une adolescente de 15 à 16 ans, au fond d’une grotte aujourd’hui noyée — Yucatán, Mexique. Âge de 13 à 12 ka. ADN mitochondrial D1, une lignée connue chez les peuples autochtones d’Amérique.",
+        "en": "Nearly complete skeleton of a girl aged 15 to 16, at the bottom of a cave that is now flooded — Yucatán, Mexico. Age 13–12 ka. Mitochondrial DNA D1, a lineage known in Indigenous American peoples."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Hoyo Negro, Quintana Roo, Mexico",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 20.3,
+          "longitude": -87.4
+        }
+      },
+      "hominin:lastReviewed": "2026-12-28",
+      "hominin:plainTitle": {
+        "fr": "Une adolescente au fond d’une grotte noyée",
+        "en": "A teenage girl at the bottom of a flooded cave"
+      },
+      "hominin:plainText": {
+        "fr": "Au Mexique, une adolescente est tombée dans un puits, au fond d’une grotte, il y a 12 000 à 13 000 ans. La mer est montée et a noyé la grotte : des plongeurs ont retrouvé son squelette. Une partie de son ADN la relie aux peuples autochtones d’Amérique.",
+        "en": "In Mexico, a teenage girl fell into a pit deep in a cave, 12,000 to 13,000 years ago. The sea rose and flooded the cave: divers found her skeleton. Part of her DNA links her to the Indigenous peoples of the Americas."
+      },
+      "hominin:plainOpen": {
+        "fr": "Son âge est encadré par deux méthodes, car ses os étaient trop abîmés pour être datés directement.",
+        "en": "Her age is bracketed by two methods, because her bones were too degraded to be dated directly."
       }
     },
     {

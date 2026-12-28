@@ -174,6 +174,36 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Gandini et al. (2025) — Genomic evidence supports the “long chronology” for the peopling of Sahul | 10.1126/sciadv.ady9493 | Sahul settled ~60 ka, at least two routes |
 | Vallini et al. (2022) — Genetics and Material Culture Support Repeated Expansions into Paleolithic Eurasia from a Population Hub Out of Africa | 10.1093/gbe/evac045 | Expansions to Siberia and Europe |
 | Raghavan et al. (2015) — Genomic evidence for the Pleistocene and recent population history of Native Americans | 10.1126/science.aab3884 | Entry into the Americas, 23 ka at the earliest |
+| Carratto et al. (2020) — Insights on hair, skin and eye color of ancient and contemporary Native Americans | 10.1016/j.fsigen.2020.102335 | Predicted pigmentation of Native Americans |
+| Chatters et al. (2014) — Late Pleistocene human skeleton and mtDNA link Paleoamericans and modern Native Americans | 10.1126/science.1252619 | Hoyo Negro skeleton, 13–12 ka |
+| Castro e Silva et al. (2026) — The evolutionary history and unique genetic diversity of Indigenous Americans | 10.1038/s41586-026-10406-w | At least three dispersals into South America |
+| Waters et al. (2020) — The age of Clovis: 13,050 to 12,750 cal yr B.P. | 10.1126/sciadv.aaz0455 | Age of Clovis |
+| Oviatt et al. (2022) — A critical assessment of claims that human footprints in the Lake Otero basin, New Mexico date to the Last Glacial Maximum | 10.1017/qua.2022.38 | Critique of the first White Sands dates |
+| Dillehay et al. (2026) — Archaeological and Geological Evidence at Monte Verde II, Chile, Supports a Human Occupation at ∼14,500 Years Ago | 10.1080/20555563.2026.2699017 | Reply upholding ~14.5 ka at Monte Verde |
+| Dillehay et al. (2017) — Simple technologies and diverse food strategies of the Late Pleistocene and Early Holocene at Huaca Prieta, Coastal Peru | 10.1126/sciadv.1602778 | Coastal Peru from ~15 ka |
+| Ardelean et al. (2020) — Evidence of human occupation in Mexico around the Last Glacial Maximum | 10.1038/s41586-020-2509-0 | Chiquihuite Cave, contested |
+| Pansani et al. (2023) — Evidence of artefacts made of giant sloth bones in central Brazil around the last glacial maximum | 10.1098/rspb.2023.0316 | Santa Elina, contested |
+| McLaren et al. (2018) — Terminal Pleistocene epoch human footprints from the Pacific coast of Canada | 10.1371/journal.pone.0193522 | Calvert Island footprints |
+| Becerra-Valdivia et al. (2018) — Reassessing the chronology of the archaeological site of Anzick | 10.1073/pnas.1803624115 | Anzick child, 12.9–12.7 ka |
+| Rowe et al. (2024) — A female woolly mammoth’s lifetime movements end in an ancient Alaskan hunter-gatherer camp | 10.1126/sciadv.adk0818 | Swan Point, Alaska |
+| Davis et al. (2022) — Dating of a large tool assemblage at the Cooper’s Ferry site (Idaho, USA) to ~15,785 cal yr B.P. extends the age of stemmed points in the Americas | 10.1126/sciadv.ade1248 | Cooper’s Ferry, ~16 ka |
+| Braje et al. (2020) — Fladmark + 40: What Have We Learned about a Potential Pacific Coast Peopling of the Americas? | 10.1017/aaq.2019.80 | Coastal route |
+| Potter et al. (2018) — Current evidence allows multiple models for the peopling of the Americas | 10.1126/sciadv.aat5473 | Both routes viable |
+| Clark et al. (2022) — The age of the opening of the Ice-Free Corridor and implications for the peopling of the Americas | 10.1073/pnas.2118558119 | Ice-free corridor, ~13.8 ka |
+| Prates et al. (2020) — Rapid radiation of humans in South America after the last glacial maximum: A radiocarbon-based study | 10.1371/journal.pone.0236023 | Arrival in South America, ~15.5 ka |
+| Moreno-Mayar et al. (2018) — Early human dispersals within the Americas | 10.1126/science.aav2621 | Ancient genomes, Alaska to Patagonia |
+| Posth et al. (2018) — Reconstructing the Deep Population History of Central and South America | 10.1016/j.cell.2018.10.027 | Ancient genomes, Central and South America |
+| Metcalf et al. (2016) — Synergistic roles of climate warming and human occupation in Patagonian megafaunal extinctions during the Last Deglaciation | 10.1126/sciadv.1501682 | Southern Patagonia, 13.2–12.9 ka |
+| McCulloch et al. (2021) — The nature and timing of landscape change at Cerro Benítez, Última Esperanza, southern Patagonia (52°S) | 10.1016/j.quaint.2021.07.018 | Southern Patagonia, ~12.8 ka |
+| Flegontov et al. (2019) — Palaeo-Eskimo genetic ancestry and the peopling of Chukotka and North America | 10.1038/s41586-019-1251-y | Paleo-Inuit, ~5 ka |
+| Raghavan et al. (2014) — The genetic prehistory of the New World Arctic | 10.1126/science.1255832 | Paleo-Inuit, a separate migration |
+| Fernandes et al. (2021) — A genetic history of the pre-contact Caribbean | 10.1038/s41586-020-03053-2 | Caribbean, ~6 ka and 2.5–2.3 ka |
+| Bennett et al. (2021) — Evidence of humans in North America during the Last Glacial Maximum | 10.1126/science.abg7586 | White Sands footprints, first dates |
+| Pigati et al. (2023) — Independent age estimates resolve the controversy of ancient human footprints at White Sands | 10.1126/science.adh5007 | White Sands, two other dating methods |
+| Fiedel et al. (2020) — Pioneers from Northern Japan in Idaho 16,000 Years Ago? A Critical Evaluation of the Evidence from Cooper’s Ferry | 10.1080/20555563.2020.1778416 | Critique of Cooper’s Ferry |
+| Chatters et al. (2021) — Evaluating Claims of Early Human Occupation at Chiquihuite Cave, Mexico | 10.1080/20555563.2021.1940441 | Critique of Chiquihuite |
+| Moreno et al. (2019) — A late Pleistocene human footprint from the Pilauco archaeological site, northern Patagonia, Chile | 10.1371/journal.pone.0213572 | Pilauco footprint, ~15.6 ka |
+| Rasmussen et al. (2014) — The genome of a Late Pleistocene human from a Clovis burial site in western Montana | 10.1038/nature13025 | Genome of the Anzick child |
 | Hofmanová et al. (2016) — Early farmers from across Europe directly descended from Neolithic Aegeans | 10.1073/pnas.1523951113 | Early European farmers from the Aegean |
 
 ---
