@@ -207,32 +207,13 @@ One object per milestone in `app/data/events.json`. Shape:
 
 ---
 
-## SKIN_PERIODS — const array in `app/index.html`
-
-Skin tone band segments for the timeline strip (not loaded from JSON):
-
-```js
-{
-  start:    Number,   // years BP (negative)
-  end:      Number,   // must be > start
-  color:    String,   // CSS hex or rgb
-  cssClass: String,   // optional: "fur" | "partial-fur"
-  gradientColors: Array[String],  // optional: replaces the flat colour
-  label:    { fr, en },
-  tip:      { fr, en },   // tooltip + source
-}
-```
-
-Sorted ascending by `start` (oldest / most negative first). The labels and tips repeat claims
-from the catalogue: when a pigmentation claim changes in `data/`, update them by hand, in both languages.
-
----
-
 ## Timeline layout — simple and detailed views
 
 `buildTimelineLaneModels()` returns the rows for the current view:
 
 - **Simple view** (default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
+- The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone; thin lines mark where its phases begin, except `PARALLEL_PHASE_IDS`. Skin colour is shown by the figures and the species card, not by the timeline.
+- A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
 - **Detailed view**: one row per species.
 
 - **`buildRowOrder(speciesList)`** returns a copy of `speciesList` sorted by **`start` descending** (oldest species gets the **bottom** row in the track).
