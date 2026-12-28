@@ -122,6 +122,8 @@ async function launch({ width = 1440, height = 900, mobile = false, locale = 'en
     headless: !headed,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   };
+  // On Windows, headless Chromium's default renderer leaves black rectangles on the map.
+  if (process.platform === 'win32' && !headed) launchOpts.args.push('--use-angle=swiftshader');
   if (slowMo) launchOpts.slowMo = slowMo;
   if (process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH) {
     launchOpts.executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH;
