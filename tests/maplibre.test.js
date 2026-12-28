@@ -327,11 +327,12 @@ async function runMapLibreTests() {
         document.body.appendChild(el);
         if (!el.innerHTML.includes(wanted)) bad.push(sp.id + ' colour');
         const inferred = sp['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE';
-        if (!!el.querySelector('.maplibre-walking-figure-note') !== inferred) bad.push(sp.id + ' inferred');
         hover(el, 'mouseenter');
         const level = tip.querySelector('.certainty-swatch--' + LEVELS[sp['hominin:pigmentationDebateLevel']]);
         if (tip.style.display !== 'block' || !level || tip.querySelectorAll('.figure-tip .pig-swatch').length !== 3
           || !tip.textContent.includes(sp.biometrics.brain)) bad.push(sp.id + ' card');
+        const label = uiT(inferred ? 'figureSkinInferred' : 'skinLabel');
+        if (tip.querySelector('.figure-tip .pig-label').textContent !== label) bad.push(sp.id + ' inferred');
         hover(el, 'mouseleave');
         if (tip.style.display !== 'none') bad.push(sp.id + ' stays open');
         el.remove();

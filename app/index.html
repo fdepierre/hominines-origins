@@ -2884,30 +2884,10 @@ html.demo-active .event-marker.demo-artifact-spotlight {
 .figure-tip .event-picto { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
 .figure-tip .certainty-swatch { border-radius: 50%; vertical-align: -0.08em; }
 .figure-tip-meeting { border-top: 1px solid var(--color-border); padding-top: 5px; }
-/* "Skin colour inferred", under the name: seen without hovering */
-.maplibre-walking-figure-note {
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  transform: translateX(-50%);
-  margin-bottom: 2px;
-  padding: 0 4px;
-  white-space: nowrap;
-  pointer-events: none;
-  font-family: var(--font-body);
-  font-size: 11px;
-  line-height: 1.25;
-  color: #1a1208;
-  background: rgba(255, 255, 255, 0.88);
-}
-.maplibre-walking-figure.has-note .maplibre-walking-figure-label { margin-bottom: 17px; }
-.maplibre-walking-figure.is-beside.has-note .maplibre-walking-figure-label { margin-bottom: 39px; }
-.maplibre-walking-figure.is-beside .maplibre-walking-figure-note { margin-bottom: 24px; }
 /* Two species side by side at the time of their mixing */
 .figure-meeting { display: flex; align-items: flex-end; gap: 6px; pointer-events: none; z-index: 2; }
 .figure-meeting .maplibre-walking-figure { position: relative; }
-.figure-meeting .maplibre-walking-figure-label,
-.figure-meeting .maplibre-walking-figure-note { display: none; }
+.figure-meeting .maplibre-walking-figure-label { display: none; }
 .figure-meeting-label {
   position: absolute;
   left: 50%;
@@ -4175,8 +4155,6 @@ function applyFigureMapCaption(root, species) {
   root.setAttribute('aria-label', cap.label);
   var body = root.querySelector('.maplibre-walking-figure-body');
   if (body) body.setAttribute('aria-label', cap.label);
-  var note = root.querySelector('.maplibre-walking-figure-note');
-  if (note) note.textContent = uiT('figureSkinInferred', 'skin colour inferred');
   labelEl.style.color = '#1a1208';
   labelEl.style.borderColor = cap.color;
 }
@@ -16692,12 +16670,14 @@ function figureCardHtml(species) {
     return '<div class="pig-card">' + swatch + '<div class="pig-label">' + E(label) + '</div>' +
       '<div class="pig-desc">' + E(plainPigment(desc)) + '</div></div>';
   };
+  const skinLabel = species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE'
+    ? uiT('figureSkinInferred', 'Skin colour (inferred)') : uiT('skinLabel', 'Skin colour');
   const meeting = meetingNow(species);
   return '<div class="figure-tip" data-species-id="' + E(species.id) + '">' +
     '<strong class="tip-title" style="--tip-color:' + E(species.color) + '">' + scientificNameHtml(species.name) + '</strong>' +
     '<div class="pig-desc">' + E(uiT('plainFromTo', 'From {a} to {b} ago').replace('{a}', plainYears(species.start)).replace('{b}', plainYears(species.end))) + '</div>' +
     bioTableHtml(species.biometrics, uiT) +
-    trait(figureSkinCircleHtml(skin), uiT('skinLabel', 'Skin colour'), (skin.onMap || skin).desc) +
+    trait(figureSkinCircleHtml(skin), skinLabel, (skin.onMap || skin).desc) +
     trait(getEyeSwatch(pig.eyes), uiT('eyesLabel', 'Eyes'), pig.eyes.desc) +
     trait(getHairSwatch(pig.hair), uiT('hairLabel', 'Hair / fur'), pig.hair.desc) +
     '<p>' + E(uiT('evidenceType', 'Type of evidence') + colon + pigmentationEvidenceLabel(species, uiT)) + '</p>' +
@@ -16775,12 +16755,6 @@ function makeMapLibreFigureElement(species) {
   label.className = 'maplibre-walking-figure-label';
   label.setAttribute('translate', 'no');
   el.appendChild(label);
-  if (species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE') {
-    const note = document.createElement('div');
-    note.className = 'maplibre-walking-figure-note';
-    el.appendChild(note);
-    el.classList.add('has-note');
-  }
   const body = document.createElement('div');
   body.className = 'maplibre-walking-figure-body';
   body.style.cssText = 'width:' + w + 'px;height:' + h + 'px;display:flex;align-items:flex-end;justify-content:center;filter:drop-shadow(0 2px 5px rgba(0,0,0,0.72));';
@@ -18284,7 +18258,7 @@ const TRANSLATIONS = {
         certaintyEvidShort_DIRECT_DATA: 'direct data',
         certaintyEvidShort_INDIRECT_DATA: 'fossils / archaeology',
         certaintyEvidShort_GENETIC: 'indirect data (genetics)',
-        figureSkinInferred: 'skin colour inferred',
+        figureSkinInferred: 'Skin colour (inferred)',
         figureSkinDebate: 'Debate on skin colour',
         figureMeeting: 'Mixing · exact place unknown',
         certaintyEvidShort_EVOLUTIONARY_INFERENCE: 'evolutionary inference',
@@ -18501,7 +18475,7 @@ const TRANSLATIONS = {
         certaintyEvidShort_DIRECT_DATA: 'donnée directe',
         certaintyEvidShort_INDIRECT_DATA: 'fossiles / archéologie',
         certaintyEvidShort_GENETIC: 'données indirectes (génétique)',
-        figureSkinInferred: 'peau déduite',
+        figureSkinInferred: 'Peau (déduite)',
         figureSkinDebate: 'Débat sur la couleur de peau',
         figureMeeting: 'Mélange · lieu exact inconnu',
         certaintyEvidShort_EVOLUTIONARY_INFERENCE: 'inférence évolutive',
