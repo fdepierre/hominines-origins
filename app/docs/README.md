@@ -61,6 +61,7 @@ Start at [`data/README.md`](data/README.md): it explains which document to read 
 |------|----------|
 | [`Hominins-Morphology-Pigmentation.md`](data/Hominins-Morphology-Pigmentation.md) | Morphology, biometrics, pigmentation, confidence framework, active debates — with DOI |
 | [`Prehistoric-Chronology-Scientific-Reference.md`](data/Prehistoric-Chronology-Scientific-Reference.md) | Chronological milestones (tools, fire, art, burials, migrations, farming, domestication, monuments — with DOI, evidence type, and debate notes). Keep in sync with [`app/data/events.json`](app/data/events.json). |
+| [`Country-Coverage.md`](data/Country-Coverage.md) | Index of the search made for each country: where to read about it, or why nothing is shown yet |
 
 ### `app/data/` — Machine-readable data (JSON-LD)
 
