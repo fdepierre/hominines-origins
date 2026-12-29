@@ -29,8 +29,10 @@ hominines-origins/
 │   ├── data-schema.md          ← Field-by-field dictionary: JSON-LD keys vs runtime objects
 │   ├── Hominins-Morphology-Pigmentation.md
 │   │   └── English scientific reference (morphology, pigmentation, debates, DOI; filename has no year — update in place)
-│   └── Prehistoric-Chronology-Scientific-Reference.md
-│       └── English scientific reference (milestones, evidence, debate, DOI; JSON is what the app loads)
+│   ├── Prehistoric-Chronology-Scientific-Reference.md
+│   │   └── English scientific reference (milestones, evidence, debate, DOI; JSON is what the app loads)
+│   └── Country-Coverage.md
+│       └── Per-country search index: pointers to the two references, never a second copy of their dates or debate levels
 ├── docs/
 │   ├── README.md               ← Documentation index
 │   ├── DATA_LINEAGE.md         ← LIVING policy: the three data layers, flow direction, safeguards
