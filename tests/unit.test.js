@@ -1076,7 +1076,7 @@ async function runUnitTests() {
     assert(st.gone, 'these figures stay in the Homo sapiens view');
   });
 
-  await test('The story of the Homo sapiens view tells the shared periods, then every region', async () => {
+  await test('The story of the Homo sapiens view opens each period with the shared text, then tells its scenes', async () => {
     const st = await page.evaluate(() => {
       setNarration(false);
       setTimelineViewMode('sapiens');
@@ -1089,11 +1089,14 @@ async function runUnitTests() {
         silent,
         moved: currentTime === farming.at,
         common: _narration.period && _narration.period.period === 'farming' && _narration.period.region === null,
-        regions: _narration.queue.map((x) => x.region).join() === REGIONAL_LANES.map((l) => l.id).join(),
         spoken: periodSpokenText({ period: 'farming', region: 'reg-west-asia' }),
         shown: farming.regions['reg-west-asia'].en,
       };
-      speakNextInQueue();
+      const scenes = SAPIENS_SCENES.filter((x) => x.period === 'farming');
+      out.first = SAPIENS_SCENES[_sceneIndex] === scenes[0];
+      out.regions = REGIONAL_LANES.every((l) => scenes.some((x) => x.region === l.id));
+      clearNarration();
+      beginScene(_sceneIndex + 1);
       out.marked = [...document.querySelectorAll('.period-regions .is-told')].map((el) => el.dataset.regionText).join();
       stopPlay();
       clearNarration();
@@ -1102,9 +1105,9 @@ async function runUnitTests() {
       return out;
     });
     assert(st.silent, 'outside Play, Next shows the period without reading it');
-    assert(st.moved && st.common && st.regions, 'Next goes to the next period: the common text, then the regions in the order of the rows');
+    assert(st.moved && st.common && st.first && st.regions, 'Next goes to the next period: the common text, then scenes for every region');
     assert(st.shown.includes('(Israel,') && !st.spoken.includes('(Israel,') && st.spoken.includes('Syria'), 'the list of countries is shown, not spoken');
-    assert(st.marked === 'reg-africa' && st.cleared, `the region being told is marked (${st.marked})`);
+    assert(st.marked === 'reg-west-asia' && st.cleared, `the region being told is marked (${st.marked})`);
   });
 
   await test('In the Homo sapiens story, each arrow appears with the sentence that names it', async () => {
