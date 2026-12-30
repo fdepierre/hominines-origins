@@ -5809,8 +5809,8 @@
       "@id": "sapiens-bronze",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "L'arrivée des steppes change l'Europe génétiquement",
-        "en": "Steppe migrants genetically reshape Europe"
+        "fr": "Voyages, métaux et écriture",
+        "en": "Journeys, metals and writing"
       },
       "hominin:periodStart": -5000,
       "hominin:periodEnd": -2000,
