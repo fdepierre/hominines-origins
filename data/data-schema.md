@@ -215,7 +215,7 @@ Each milestone has one category, and each category one colour (`CATEGORY_COLORS`
 
 `buildTimelineLaneModels()` returns the rows for the current view:
 
-- **Discovery** (`simple`, default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
+- **Discovery** (`simple`, default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Denisovans and *H. longi*) each take one row; every other species keeps its own, except those of `NOT_IN_DISCOVERY_IDS` (*H. antecessor*), shown in the Hominins view only. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
 - The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone, and its tooltip does not list the catalogue entries. Skin colour is shown by the figures and the species card, not by the timeline.
 - A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
 - **Hominins** (`detailed`): one row per species. The *H. sapiens* entries are periods and regions of one species, so they share the same single row as in Discovery.
