@@ -2029,6 +2029,11 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
 .period-band-btn[aria-pressed="false"] { --period-fill: color-mix(in srgb, var(--color-border) 35%, var(--color-surface)); }
 @media (min-width: 769px) { .period-steps { display: none; } }
 @media (max-width: 768px) { #period-band { display: none; } }
+.region-figure { padding: 0; background: none; border: 0; cursor: pointer; z-index: 1; }
+.region-figure svg { display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.72)); }
+[data-theme="dark"] .region-figure svg { filter: drop-shadow(0 0 0.8px #fff) drop-shadow(0 0 0.8px #fff); }
+.region-figure:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+html.demo-active .region-figure { visibility: hidden; }
 .region-label-marker { padding: 6px; background: none; border: 0; cursor: pointer; }
 .region-label-marker .continent-label-marker { letter-spacing: 0.02em; text-transform: none; }
 .region-label-marker:hover .continent-label-marker,
@@ -3994,7 +3999,9 @@ const SIMPLE_TIMELINE_GROUPS = [
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
-    memberIds: ['sapiens-africa', 'sapiens-africa-later'],
+    memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
+    // The figure of this card walks out of Africa, where people still live: another one stays there, in the same colours.
+    figureLeaves: 'sapiens-dispersal',
     laneLabel: { fr: 'Afrique', en: 'Africa' },
     label: [5, 20],
     bounds: [[-19, -35], [52, 37]],
@@ -4091,6 +4098,7 @@ const REGIONAL_LANES = [
     id: 'reg-oceania',
     laneLabel: { fr: 'Océanie', en: 'Oceania' },
     label: [-24, 134],
+    figureAt: [-32, 123], // beside the milestone of northern Australia
     bounds: [[112, -47], [179, 0]],
     presence: [{ start: -65000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
     note: {
@@ -4456,11 +4464,14 @@ function showRegionPanel(lane) {
   if (card) { selectSpecies(card); return; }
   selectedSpecies = null;
   updateMap();
+  const period = sapiensPeriodAt(currentTime);
+  const told = period.regions[lane.id];
   const line = function (text) { return '<p class="region-panel-text">' + bandTipEscapeHtml(text) + '</p>'; };
   document.getElementById('panel-content').innerHTML = '<div class="side-panel-header"><div class="side-panel-header-text">' +
     '<div class="species-name-common">' + bandTipEscapeHtml(groupLaneTimelineLabel(lane)) + '</div>' +
-    '<div class="period-label">' + bandTipEscapeHtml(uiT('regionFirstPresence', 'First known presence')) + '</div></div></div>' +
-    line(pickLang(lane.note, '')) + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
+    '<div class="period-label">' + bandTipEscapeHtml(told ? pickLang(period.name, '') : uiT('regionFirstPresence', 'First known presence')) + '</div></div></div>' +
+    (told ? line(pickLang(told, '')) + '<h3 class="period-label region-panel-text">' + bandTipEscapeHtml(uiT('regionFirstPresence', 'First known presence')) + '</h3>' : '') +
+    line(pickLang(lane.note, '')) + (regionNeedsFigure(lane) ? line(uiT('regionFigureNote', 'The blue figure stands for the region: we have no skin colour to show here.')) : '') + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
 }
 
 /** Mark the framed region on the timeline and the map, and show the way back. */
@@ -17724,6 +17735,7 @@ const meetingMarkers = new Map(); // id of the species that carries the meeting 
 
 /** Show the two species of a documented mixing side by side, while the needle is in its dates. */
 function syncMeetings() {
+  syncRegionFigures();
   const shown = new Set(getVisibleSpecies().map(function (s) { return s.id; }));
   (SPECIES_DATA || []).forEach(function (species) {
     const m = species.meeting;
@@ -17744,6 +17756,46 @@ function syncMeetings() {
       '<br>' + bandTipEscapeHtml(uiT('figureMeeting', 'Mixing · exact place unknown'));
     el.appendChild(label);
     meetingMarkers.set(species.id, new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([m.lng, m.lat]).addTo(mapLibreMap));
+  });
+}
+
+const regionFigures = new Map(); // region id → marker
+/** Neither a known nor an inferred skin colour: a colour that nobody can take for one. */
+const REGION_FIGURE_COLOR = '#005F80';
+
+/** People live in this region at the date of the needle, and no card puts a figure there. */
+function regionNeedsFigure(lane) {
+  const now = function (span) { return span && span.start <= currentTime && span.end >= currentTime; };
+  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId).find(now);
+  return timelineViewMode === 'sapiens' && lane.presence.some(now) &&
+    (!card || (card.id === lane.figureLeaves && movementsAtTime(card).length > 0));
+}
+
+/** Homo sapiens view: one figure above the name of each inhabited region without a card. A click does the same as its name. */
+function syncRegionFigures() {
+  if (!mapLibreMap) return;
+  REGIONAL_LANES.forEach(function (lane) {
+    const shown = regionFigures.get(lane.id);
+    const card = lane.figureLeaves && speciesRecordByCatalogueId(lane.figureLeaves);
+    const at = lane.figureAt || lane.label;
+    if (!regionNeedsFigure(lane)) {
+      if (shown) { shown.remove(); regionFigures.delete(lane.id); }
+      return;
+    }
+    const name = groupLaneTimelineLabel(lane) + (card ? '' : ' (' + uiT('figureSkinUnknown', 'skin colour unknown') + ')');
+    if (shown) { shown.getElement().title = name; shown.getElement().setAttribute('aria-label', name); return; }
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'region-figure';
+    el.dataset.regionId = lane.id;
+    el.title = name;
+    el.innerHTML = '<svg width="22" height="35" viewBox="0 0 120 160" fill="none" aria-hidden="true">' +
+      (card ? humanFigureSVG(mapWalkingSkinColor(card), card.pigmentation.eyes.color, card.pigmentation.hair.color, 60, null, true)
+        : humanFigureSVG(REGION_FIGURE_COLOR, '#ffffff', '#003C52', 60, null, true)) + '</svg>';
+    el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
+    regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
+      .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
+    el.setAttribute('aria-label', name);
   });
 }
 
@@ -19260,6 +19312,8 @@ const TRANSLATIONS = {
         periodChoose: 'Periods shared by all regions',
         periodOverlap: 'Periods overlap: they do not begin everywhere at the same time.',
         regionFirstPresence: 'First known presence',
+        figureSkinUnknown: 'skin colour unknown',
+        regionFigureNote: 'The blue figure stands for the region: we have no skin colour to show here.',
         regionNoCard: 'There is no card yet for this region at this date.',
         regionZoomHint: 'Click to bring the map closer.',
         timelineViewDetailed: 'Hominins',
@@ -19485,6 +19539,8 @@ const TRANSLATIONS = {
         periodChoose: 'Périodes communes à toutes les régions',
         periodOverlap: 'Les périodes se chevauchent : elles ne commencent pas partout en même temps.',
         regionFirstPresence: 'Première présence connue',
+        figureSkinUnknown: 'couleur de peau inconnue',
+        regionFigureNote: 'Le bonhomme bleu représente la région : nous n’avons pas de couleur de peau à montrer ici.',
         regionNoCard: 'Pas encore de fiche pour cette région à cette date.',
         regionZoomHint: 'Cliquer pour rapprocher la carte.',
         timelineViewDetailed: 'Hominines',
