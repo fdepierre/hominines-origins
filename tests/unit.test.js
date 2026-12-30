@@ -993,7 +993,8 @@ async function runUnitTests() {
     const st = await page.evaluate(async () => {
       const before = timelineViewMode;
       setTimelineViewMode('sapiens');
-      await new Promise((r) => setTimeout(r, 700)); // the scale is animated
+      await new Promise((r) => setTimeout(r, 100));
+      await Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))); // the scale is animated
       const look = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.is-grouped)')].map((el) => {
         const r = el.getBoundingClientRect();
         const ids = (el.dataset.ids || el.dataset.eventId).split(',');
