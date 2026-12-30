@@ -9083,7 +9083,7 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about two minutes
+const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about three minutes with the voice
 const PLAY_TOTAL_TICKS = 7200; // Hominins view, and in proportion for the Homo sapiens view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
@@ -19245,13 +19245,13 @@ const TRANSLATIONS = {
         knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
         tutorial: 'Tutorial',
         tutoIntro: 'Introduction',
-        tutoIntroSub: 'How it works',
+        tutoIntroSub: 'How does it work?',
         tutoShort: 'Discovery',
-        tutoShortSub: 'The short story',
+        tutoShortSub: 'The whole story in about 3 minutes',
         tutoLong: 'Hominins',
-        tutoLongSub: 'The story of each species',
+        tutoLongSub: 'The detailed story, species by species',
         tutoSapiens: 'Homo sapiens',
-        tutoSapiensSub: 'The story of all regions',
+        tutoSapiensSub: 'How we peopled the Earth, region by region',
         listen: 'Listen', listenStop: 'Stop',
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Discovery',
@@ -19470,13 +19470,13 @@ const TRANSLATIONS = {
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         tutorial: 'Tutoriel',
         tutoIntro: 'Introduction',
-        tutoIntroSub: 'Comment ça marche',
+        tutoIntroSub: 'Comment ça marche ?',
         tutoShort: 'Découverte',
-        tutoShortSub: 'Le récit court',
+        tutoShortSub: 'Toute l’histoire en 3 minutes environ',
         tutoLong: 'Hominines',
-        tutoLongSub: 'Le récit de chaque espèce',
+        tutoLongSub: 'L’histoire détaillée, espèce par espèce',
         tutoSapiens: 'Homo sapiens',
-        tutoSapiensSub: 'Le récit de toutes les régions',
+        tutoSapiensSub: 'Comment nous avons peuplé la Terre, région par région',
         listen: 'Écouter', listenStop: 'Arrêter',
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Découverte',
@@ -20271,19 +20271,19 @@ bootWelcome();
         <div class="burger-tiles">
           <button id="burger-replay-demo" type="button" class="burger-tile" data-testid="burger-replay-demo">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h30v20H21l-8 7v-7H5z"/><path d="M12 15h16M12 21h9"/><path class="tile-fill" d="m30 26 13 8-6 1.500-2.500 6z"/></svg>
-            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How it works</span>
+            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How does it work?</span>
           </button>
           <button id="burger-story-short" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
-            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The short story</span>
+            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in about 3 minutes</span>
           </button>
           <button id="burger-story-long" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
-            <strong data-i18n="ui.tutoLong">Hominins</strong><span data-i18n="ui.tutoLongSub">The story of each species</span>
+            <strong data-i18n="ui.tutoLong">Hominins</strong><span data-i18n="ui.tutoLongSub">The detailed story, species by species</span>
           </button>
           <button id="burger-story-sapiens" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-7 5-7 31 0 36M24 6c7 5 7 31 0 36"/><circle class="tile-fill" cx="24" cy="24" r="4"/></svg>
-            <strong data-i18n="ui.tutoSapiens">Homo sapiens</strong><span data-i18n="ui.tutoSapiensSub">The story of all regions</span>
+            <strong data-i18n="ui.tutoSapiens">Homo sapiens</strong><span data-i18n="ui.tutoSapiensSub">How we peopled the Earth, region by region</span>
           </button>
         </div>
       </div>
