@@ -111,7 +111,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: orrorin-tugenensis -->
 **Phylogeny:** Known from the Lukeino Formation, Tugen Hills, Kenya: three incomplete femora, a curved finger bone, other limb remains, teeth and jaw fragments. Richmond & Jungers read it as a basal hominin, no closer to *Homo* than *Australopithecus*.[^OR1]
 
-**Chronology:** the formation is dated to ~6.0–5.7 Ma (potassium-argon and magnetostratigraphy).[^OR3]
+**Chronology:** the formation is dated to ~6.0–5.7 Ma.[^OR1]
 
 **Biometrics:** weight ~36 kg (30–42.5) from two specimens, with a human (bipedal) reference sample; an ape reference would give more.[^T3b] Height and brain volume are not documented here.
 
@@ -660,7 +660,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | id | Footnotes | TaxonomyDebateLevel | TaxonomyEvidenceType | BehaviorDebateLevel | BehaviorEvidenceType | PigmentationDebateLevel | PigmentationEvidenceType |
 |---|---|---|---|---|---|---|---|
 | sahelanthropus | T1, T2, T2b, T2c | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| orrorin-tugenensis | OR1, OR2, OR3, T3b | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
+| orrorin-tugenensis | OR1, OR2, T3b | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | ardipithecus | T3, T3b | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | afarensis | 1, 2, 3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | stw573 | LF1, LF2, LF3, LF4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
@@ -776,7 +776,6 @@ that verification over the whole repository.
 [^FL6]: Montgomery S.H., "Primate brains, the 'island rule' and the evolution of *Homo floresiensis*", *Journal of Human Evolution* (2013). DOI [10.1016/j.jhevol.2013.08.006](https://doi.org/10.1016/j.jhevol.2013.08.006)
 [^OR1]: Richmond B.G. & Jungers W.L., "*Orrorin tugenensis* femoral morphology and the evolution of hominin bipedalism", *Science* 319 (2008). DOI [10.1126/science.1154197](https://doi.org/10.1126/science.1154197)
 [^OR2]: Almécija S. et al., "The femur of *Orrorin tugenensis* exhibits morphometric affinities with both Miocene apes and later hominins", *Nature Communications* 4 (2013). DOI [10.1038/ncomms3888](https://doi.org/10.1038/ncomms3888)
-[^OR3]: Sawada Y. et al., "The age of *Orrorin tugenensis*, an early hominid from the Tugen Hills, Kenya", *Comptes Rendus Palevol* 1 (2002). DOI [10.1016/s1631-0683(02)00036-2](https://doi.org/10.1016/s1631-0683%2802%2900036-2)
 [^RU1]: Leakey M.G. et al., "New fossils from Koobi Fora in northern Kenya confirm taxonomic diversity in early *Homo*", *Nature* 488:201–204 (2012). DOI [10.1038/nature11322](https://doi.org/10.1038/nature11322)
 [^RU2]: Antón S.C., "Early *Homo*: Who, When, and Where", *Current Anthropology* 53 (2012). DOI [10.1086/667695](https://doi.org/10.1086/667695)
 [^RU3]: Lüdecke T. et al., *PNAS* 115 (2018). DOI [10.1073/pnas.1809439115](https://doi.org/10.1073/pnas.1809439115)
