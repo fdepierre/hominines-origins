@@ -1062,6 +1062,24 @@ async function runUnitTests() {
     assert(st.freed === null, 'opening a milestone of another kind removes the filter');
   });
 
+  await test('On a phone, the folded timeline shows no milestone in the Homo sapiens view', async () => {
+    const { browser: phone, page: p } = await launch({ width: 390, height: 844 });
+    try {
+      await loadApp(p);
+      const shown = await p.evaluate(() => {
+        const count = () => [...document.querySelectorAll('#events-band-track .event-marker')].filter((el) => el.getClientRects().length).length;
+        setMobileSheet('medium');
+        setTimelineViewMode('sapiens');
+        const open = count();
+        setMobileSheet('folded');
+        return { open, folded: count() };
+      });
+      assert(shown.open > 0 && shown.folded === 0, `milestones only when the sheet is open (${shown.open}, ${shown.folded})`);
+    } finally {
+      await phone.close();
+    }
+  });
+
   await test('Guided demo is wired to real Homo sapiens catalogue data', async () => {
     const st = await page.evaluate(() => {
       const sapiens = (SPECIES_DATA || []).filter((s) => /^sapiens-/i.test(String(s.id)));
