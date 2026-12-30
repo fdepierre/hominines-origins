@@ -1027,6 +1027,38 @@ async function runUnitTests() {
     assert(st.left, 'the other views get their band back');
   });
 
+  await test('Homo sapiens view: the peek spreads the milestones of one region', async () => {
+    await page.evaluate(() => { window._viewBefore = timelineViewMode; setTimelineViewMode('sapiens'); });
+    await page.waitForTimeout(900); // the scale is animated
+    const at = await page.evaluate(() => {
+      const r = document.querySelector('.event-marker[data-event-id="anzick"]').getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    await page.mouse.move(at.x, at.y, { steps: 3 });
+    await page.waitForTimeout(400);
+    const st = await page.evaluate(() => {
+      const icons = [...document.querySelectorAll('#events-peek.is-open .events-peek-item')];
+      const xs = icons.map((el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; });
+      return {
+        regions: [...new Set(icons.map((el) => EVENTS_DATA.find((ev) => ev.id === el.dataset.eventId).region))].join(),
+        gap: Math.min(...xs.slice(1).map((x, i) => x - xs[i])),
+        count: icons.length,
+        aboveRow: document.getElementById('events-peek').getBoundingClientRect().bottom,
+        card: document.getElementById('band-tooltip').style.display,
+      };
+    });
+    await page.mouse.move(5, 5);
+    await page.waitForTimeout(200);
+    const closed = await page.evaluate(() => {
+      setTimelineViewMode(window._viewBefore);
+      return !document.querySelector('#events-peek.is-open');
+    });
+    assert(st.count > 2 && st.regions === 'reg-americas', `only the row under the pointer (${st.count}, ${st.regions})`);
+    assert(st.gap >= 40, `its drawings no longer overlap (${st.gap})`);
+    assert(st.aboveRow <= at.y, 'the peek stands above the row');
+    assert(st.card === 'block' && closed, 'the card shows, and the peek closes when the pointer leaves');
+  });
+
   await test('Milestones filter: one kind at a time, in the three views', async () => {
     const st = await page.evaluate(async () => {
       const before = timelineViewMode;
