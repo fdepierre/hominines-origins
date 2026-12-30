@@ -3,8 +3,9 @@
 What each of the three timelines shows, and the order in which its story is told.
 Read this before changing a story text, an arrow or Play.
 
-**Status: proposal, 30 December 2026.** The "Today" sections describe the application with pull requests
-86, 88 and 91. The sequences are not coded yet: Franck has to agree with them first.
+**Status, 30 December 2026.** Franck agreed with the sequences. The Discovery story is coded
+(`DISCOVERY_SCENES` in `app/index.html`). The Hominins and *Homo sapiens* stories are not: they still work as
+described in "Why the stories are hard to follow".
 
 The scientific reference for every date and route stays `data/Hominins-Morphology-Pigmentation.md`
 (tables "Movements shown on the map" and the regional tables). This file only orders what is already there.
@@ -20,15 +21,15 @@ The scientific reference for every date and route stays `data/Hominins-Morpholog
 The scale is logarithmic in all three. The four shared periods may overlap; they are a choice of the application,
 not a scientific division.
 
-## Why the stories are hard to follow today
+## Why the stories are hard to follow without scenes
 
 | View | What Play tells | What the arrows do |
 |---|---|---|
-| Discovery | one or two sentences per species | they appear at their start date; no sentence mentions them |
+| Discovery, before the scenes | one or two sentences per species | they appeared at their start date; no sentence mentioned them |
 | Hominins | the species, then each of its movements | the arrow is often drawn before the voice reaches it |
 | *Homo sapiens* | a shared text, then up to ten regions | the date moves on during the texts, so arrows appear while another region is being told |
 
-The arrows follow the **date**. The voice follows a **queue of texts**. Nothing ties the two together.
+The arrows follow the **date**. The voice follows a **queue of texts**. Only scenes tie the two together.
 
 ## The rule
 
@@ -50,27 +51,39 @@ Consequences:
 - A click still shows silently, and stops the story.
 
 Arrows are written below as `species id / index` in `hominin:migrations`.
-**(90)** marks an arrow of pull request 90, not merged yet. "To write" marks a missing sentence.
+"To write" marks a missing sentence.
 
-## Discovery: 15 scenes
+## Discovery: 20 scenes
 
-| # | Years ago | Told | Arrow |
-|---|---|---|---|
-| 1 | 7,000,000 | Sahelanthropus, the start in Africa | none |
-| 2 | 4,100,000 | Lucy and her kind | none |
-| 3 | 2,400,000 | *Homo habilis* | none |
-| 4 | 1,800,000 | *Homo erectus*, in Africa and Asia | `georgicus / 0`, Africa to the Caucasus; sentence to write |
-| 5 | 1,000,000 | Ancient skulls in China | none |
-| 6 | 700,000 | *Homo heidelbergensis* | none: the route is only a model |
-| 7 | 400,000 | Neanderthals | none |
-| 8 | 335,000 | *Homo naledi* | none |
-| 9 | 315,000 | *Homo sapiens*, in Africa | none |
-| 10 | 100,000 | *Homo floresiensis* | none |
-| 11 | 70,000 | We leave Africa for the other continents | `sapiens-dispersal / 0` |
-| 12 | 45,000 | Europe and Asia; Africa at the same time | `sapiens-upper-paleo / 1` |
-| 13 | 23,000 | From Siberia to America | `sapiens-americas / 0` |
-| 14 | 15,500 | Then south, to South America | `sapiens-americas / 3` |
-| 15 | 9,000 | Hunter-gatherers become farmers, then the closing sentence | `sapiens-neolithic / 0` |
+Coded. "Own" means the `hominin:storyText` of the species; the other texts are in `DISCOVERY_SCENES`.
+
+| # | Years ago | Told | Text | Arrow |
+|---|---|---|---|---|
+| 1 | 7,000,000 | Sahelanthropus, the start in Africa | own | none |
+| 2 | 4,100,000 | Lucy and her kind | own | none |
+| 3 | 2,400,000 | *Homo habilis* | own | none |
+| 4 | 1,800,000 | *Homo erectus*, in Africa and Asia, as far as Java | own | `erectus / 0` |
+| 5 | 1,780,000 | People in the Caucasus | scene | `georgicus / 0` |
+| 6 | 1,000,000 | Ancient skulls in China | own | none |
+| 7 | 700,000 | *Homo heidelbergensis* | own | none: the route is only a model |
+| 8 | 400,000 | Neanderthals | own | none |
+| 9 | 335,000 | *Homo naledi* | own | none |
+| 10 | 315,000 | *Homo sapiens*, in Africa | own | none |
+| 11 | 100,000 | *Homo floresiensis* | own | none |
+| 12 | 70,000 | We leave Africa for the other continents | own | `sapiens-dispersal / 0` |
+| 13 | 50,000 | South Asia, and Australia | scene | `sapiens-dispersal / 1`, `/ 2` |
+| 14 | 45,000 | Africa at the same time | own | none |
+| 15 | 44,000 | Siberia, and Europe | scene | `sapiens-upper-paleo / 0`, `/ 1` |
+| 16 | 36,000 | Painted caves and figurines | own | none |
+| 17 | 23,000 | From Siberia to America | own | `sapiens-americas / 0` |
+| 18 | 13,000 | Then south, to Patagonia | scene | `sapiens-americas / 3`, `/ 5` |
+| 19 | 9,000 | Hunter-gatherers become farmers | own | `sapiens-neolithic / 0` |
+| 20 | 4,500 | One single species, all over the Earth | own | none |
+
+Two scenes never share a date: the arrows drawn are those of the scenes already reached.
+The arrows of a scene appear together, with its first words. Those of *Homo sapiens* stay to the end as thin lines;
+those of other species leave with their species. A pause keeps them; moving the needle by hand shows every arrow of
+the date again. If the needle is moved during the story, the story goes on from the scene at that date.
 
 ## Hominins
 
@@ -107,7 +120,7 @@ Each period opens with its shared text, without an arrow.
 | 3 | 75,000 | Africa: Blombos | none |
 | 4 | 70,000 | Out of Africa, for all other regions | `sapiens-dispersal / 0` |
 | 5 | 55,000 | West Asia: Manot | none |
-| 6 | 50,000 | South Asia: Fa-Hien, Dhaba | `sapiens-dispersal / 2` **(90)**, to write |
+| 6 | 50,000 | South Asia: Fa-Hien, Dhaba | `sapiens-dispersal / 2`, to write |
 | 7 | 50,000 | Southeast Asia | none: no sourced arrow |
 | 8 | 50,000 | Oceania: Madjedbebe | `sapiens-dispersal / 1` |
 | 9 | 45,000 | Europe: Ranis | `sapiens-upper-paleo / 1` |
@@ -132,7 +145,7 @@ Each period opens with its shared text, without an arrow.
 | 8 | 7,000 | Africa: Takarkori | none |
 | 9 | 7,000 | South Asia: Mehrgarh | none |
 | 10 | 7,000 | Oceania: Kuk | none |
-| 11 | 6,700 | Africa: farmers and herders reach Morocco | `sapiens-africa-later / 2`, then `/ 3` **(90)**, to write |
+| 11 | 6,700 | Africa: farmers and herders reach Morocco | `sapiens-africa-later / 2`, then `/ 3`, to write |
 | 12 | 5,500 | Central Asia: Botai | none |
 | 13 | 5,000 | Africa: sorghum in eastern Sudan | none |
 
@@ -143,14 +156,14 @@ Each period opens with its shared text, without an arrow.
 | 1 | 5,000 | shared text | none |
 | 2 | 5,000 | Africa: Lothagam, northern Mali | `sapiens-africa-later / 0`, then `/ 1` |
 | 3 | 5,000 | Americas: Caral, and the American Arctic | `sapiens-americas / 6` |
-| 4 | 4,900 | East Asia: Liangzhu | `sapiens-neolithic / 1` **(90)**, to write |
-| 5 | 4,500 | South Asia: the Indus cities | `sapiens-bronze / 7` **(90)**, to write |
+| 4 | 4,900 | East Asia: Liangzhu | `sapiens-neolithic / 1`, to write |
+| 5 | 4,500 | South Asia: the Indus cities | `sapiens-bronze / 7`, to write |
 | 6 | 4,500 | Europe: Stonehenge | `sapiens-bronze / 0` |
 | 7 | 4,000 | West Asia: Ur | none |
-| 8 | 4,000 | Central Asia: Tasbas and Begash | `sapiens-bronze / 3` **(90)**, to write |
-| 9 | 4,000 | Southeast Asia: Man Bac | `sapiens-bronze / 6` **(90)**, to write |
+| 8 | 4,000 | Central Asia: Tasbas and Begash | `sapiens-bronze / 3`, to write |
+| 9 | 4,000 | Southeast Asia: Man Bac | `sapiens-bronze / 6`, to write |
 | 10 | 3,400 | Siberia: herders at Lake Baikal | none |
-| 11 | 3,000 | Oceania: Teouma | `sapiens-bronze / 9` **(90)**, to write |
+| 11 | 3,000 | Oceania: Teouma | `sapiens-bronze / 9`, to write |
 | 12 | 2,000 | closing sentence, for all regions | none |
 
 ## Gaps to settle
