@@ -454,7 +454,7 @@ A date shows that humans were there. It does not show that they are the ancestor
 
 The Homo sapiens view tells one story in four periods, for all regions together (`SAPIENS_PERIODS` in `app/index.html`, copied by hand from these tables). The periods are a reading aid chosen for this application, not an established scientific division. Only a beginning is given: the earliest date kept here, in any region. They overlap, and farming began at very different dates. No region or way of life is "ahead" of another, and the names of European periods are not used.
 
-A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger groups" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
+Each text names a subregion with some of today's countries, then the site and its country. These subregions are plain landmarks, without strict limits: Ranis and Blätterhöhle are placed in Western Europe, though Ranis is often said to be in Central Europe. "Etc." means that the list is not complete. A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger groups" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
 
 **1. Born in Africa (from 315 ka).** Jebel Irhoud, then Omo Kibish and Herto (section 7). No trace is kept here for the other regions; Misliya and Fuyan are contested (see above).
 

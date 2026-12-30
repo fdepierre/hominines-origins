@@ -4112,7 +4112,7 @@ const REGIONAL_LANES = [
 /**
  * Homo sapiens view: four periods shared by every region, so that the story is told once, for all of them together.
  * Only a beginning is given, because periods overlap and do not begin everywhere at the same time. `start`: earliest
- * known date; `at`: date shown by a click. A region without a text is covered by `elsewhere`. Never rank the regions.
+ * known date; `at`: date shown by a click. A region's text names the subregion with some of today's countries, then the site and its country. A region without a text is covered by `elsewhere`. Never rank the regions.
  * Sources of every sentence: section "Periods shared by all regions" of data/Hominins-Morphology-Pigmentation.md,
  * to be updated together with this list.
  */
@@ -4128,8 +4128,8 @@ const SAPIENS_PERIODS = [
     },
     regions: {
       'reg-africa': {
-        fr: 'Les plus anciens Homo sapiens connus vivent à Jebel Irhoud, au Maroc. D’autres vivent plus tard en Éthiopie.',
-        en: 'The oldest known Homo sapiens live at Jebel Irhoud, Morocco. Others live later in Ethiopia.',
+        fr: 'En Afrique du Nord (Maroc, Algérie, Égypte, etc.), les plus anciens Homo sapiens connus vivent à Jebel Irhoud, au Maroc. Plus tard, en Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), d’autres vivent à Omo Kibish, en Éthiopie.',
+        en: 'In North Africa (Morocco, Algeria, Egypt, etc.), the oldest known Homo sapiens live at Jebel Irhoud, Morocco. Later, in East Africa (Ethiopia, Kenya, Tanzania, etc.), others live at Omo Kibish, Ethiopia.',
       },
     },
     elsewhere: {
@@ -4148,44 +4148,44 @@ const SAPIENS_PERIODS = [
     },
     regions: {
       'reg-africa': {
-        fr: 'À Blombos, en Afrique du Sud, des humains percent des coquillages il y a environ 75 000 ans.',
-        en: 'At Blombos, South Africa, humans pierce shells about 75,000 years ago.',
+        fr: 'En Afrique australe (Afrique du Sud, Namibie, Botswana, etc.), des humains percent des coquillages à Blombos, en Afrique du Sud, il y a environ 75 000 ans.',
+        en: 'In southern Africa (South Africa, Namibia, Botswana, etc.), humans pierce shells at Blombos, South Africa, about 75,000 years ago.',
       },
       'reg-west-asia': {
-        fr: 'Des humains vivent au Levant dès 130 000 ans. Une autre présence est connue vers 55 000 ans, d’après un seul crâne.',
-        en: 'Humans live in the Levant from 130,000 years ago. Another presence is known about 55,000 years ago, from a single skull.',
+        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des humains vivent à Skhul et à Qafzeh, en Israël, à partir d’environ 130 000 ans. Une autre présence est connue à Manot, aussi en Israël, vers 55 000 ans, d’après un seul crâne.',
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), humans live at Skhul and Qafzeh, Israel, from about 130,000 years ago. Another presence is known at Manot, also in Israel, about 55,000 years ago, from a single skull.',
       },
       'reg-europe': {
-        fr: 'Des humains vivent à Ranis, en Allemagne, il y a environ 47 500 ans.',
-        en: 'Humans live at Ranis, Germany, about 47,500 years ago.',
+        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des humains vivent à Ranis, en Allemagne, il y a environ 47 500 ans.',
+        en: 'In Western Europe (Germany, France, Belgium, etc.), humans live at Ranis, Germany, about 47,500 years ago.',
       },
       'reg-central-asia': {
-        fr: 'Des outils ont environ 45 000 ans au Kazakhstan. On ne sait pas avec certitude qui les a faits.',
-        en: 'Tools are about 45,000 years old in Kazakhstan. Who made them is not known for certain.',
+        fr: 'Dans l’est du Kazakhstan, des outils trouvés à Ushbulak ont environ 45 000 ans. On ne sait pas avec certitude qui les a faits.',
+        en: 'In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years old. Who made them is not known for certain.',
       },
       'reg-north-asia': {
-        fr: 'Un homme vit à Ust’-Ishim, en Sibérie, il y a environ 45 000 ans. Son ADN a été lu.',
-        en: 'A man lives at Ust’-Ishim, Siberia, about 45,000 years ago. His DNA was read.',
+        fr: 'Dans l’ouest de la Sibérie, en Russie, un homme vit à Ust’-Ishim il y a environ 45 000 ans. Son ADN a été lu.',
+        en: 'In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000 years ago. His DNA was read.',
       },
       'reg-south-asia': {
-        fr: 'Des humains vivent au Sri Lanka il y a environ 48 000 ans. En Inde, des outils sont plus anciens, sans restes humains.',
-        en: 'Humans live in Sri Lanka about 48,000 years ago. In India, tools are older, without human remains.',
+        fr: 'Au Sri Lanka, des humains vivent dans la grotte de Fa-Hien il y a environ 48 000 ans. Dans le nord de l’Inde, des outils trouvés à Dhaba sont plus anciens, sans restes humains.',
+        en: 'In Sri Lanka, humans live in Fa-Hien cave about 48,000 years ago. In northern India, tools found at Dhaba are older, without human remains.',
       },
       'reg-east-asia': {
-        fr: 'Une personne vit à Tianyuan, en Chine, il y a environ 40 000 ans.',
-        en: 'A person lives at Tianyuan, China, about 40,000 years ago.',
+        fr: 'Dans le nord de la Chine, une personne vit à Tianyuan, près de Pékin, il y a environ 40 000 ans.',
+        en: 'In northern China, a person lives at Tianyuan, near Beijing, about 40,000 years ago.',
       },
       'reg-southeast-asia': {
-        fr: 'Des humains y vivent il y a 50 000 ans. Des fossiles du Laos et de Sumatra seraient plus vieux ; leur âge est discuté.',
-        en: 'Humans live there 50,000 years ago. Fossils from Laos and Sumatra may be older; their age is debated.',
+        fr: 'Des humains vivent en Asie du Sud-Est il y a 50 000 ans. Des fossiles seraient plus vieux, sur le continent à Tam Pà Ling, au Laos, et dans les îles à Lida Ajer, à Sumatra, en Indonésie ; leur âge est discuté.',
+        en: 'Humans live in Southeast Asia 50,000 years ago. Some fossils may be older, on the mainland at Tam Pà Ling, Laos, and in the islands at Lida Ajer, on Sumatra, Indonesia; their age is debated.',
       },
       'reg-oceania': {
-        fr: 'Des humains vivent en Australie. Leur arrivée est débattue, entre 65 000 et 50 000 ans.',
-        en: 'Humans live in Australia. Their arrival is debated, between 65,000 and 50,000 years ago.',
+        fr: 'En Australie, l’arrivée des humains est débattue : il y a environ 65 000 ans à Madjedbebe, dans le nord, ou plus tard, vers 50 000 ans.',
+        en: 'In Australia, the arrival of humans is debated: about 65,000 years ago at Madjedbebe, in the north, or later, about 50,000.',
       },
       'reg-americas': {
-        fr: 'Des humains y vivent il y a au moins 13 500 ans. Des traces plus anciennes existent, mais leur âge est débattu.',
-        en: 'Humans live there at least 13,500 years ago. Older traces exist, but their age is debated.',
+        fr: 'En Amérique du Nord (Canada, États-Unis, Mexique), des humains vivent il y a au moins 13 500 ans. Des traces de pas plus anciennes sont connues à White Sands, aux États-Unis, mais leur âge est débattu.',
+        en: 'In North America (Canada, United States, Mexico), humans live at least 13,500 years ago. Older footprints are known at White Sands, United States, but their age is debated.',
       },
     },
   },
@@ -4200,44 +4200,44 @@ const SAPIENS_PERIODS = [
     },
     regions: {
       'reg-africa': {
-        fr: 'Au Sahara, alors plus vert, des éleveurs utilisent du lait il y a environ 7 000 ans. Au Soudan, du sorgho est cultivé il y a plus de 5 000 ans.',
-        en: 'In the Sahara, greener then, herders use milk about 7,000 years ago. In Sudan, sorghum is grown more than 5,000 years ago.',
+        fr: 'Au Sahara (Algérie, Libye, Tchad, etc.), alors plus vert, des éleveurs utilisent du lait à Takarkori, en Libye, il y a environ 7 000 ans. Dans l’est du Soudan, du sorgho est cultivé il y a plus de 5 000 ans.',
+        en: 'In the Sahara (Algeria, Libya, Chad, etc.), greener then, herders use milk at Takarkori, Libya, about 7,000 years ago. In eastern Sudan, sorghum is grown more than 5,000 years ago.',
       },
       'reg-west-asia': {
-        fr: 'Des céréales encore sauvages sont cultivées près de l’Euphrate. Puis des chèvres et des moutons sont élevés en Turquie.',
-        en: 'Still-wild cereals are grown near the Euphrates. Goats and sheep are then raised in Turkey.',
+        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des céréales encore sauvages sont cultivées, par exemple à Jerf el Ahmar, en Syrie. Puis, en Anatolie (Turquie), des chèvres et des moutons sont élevés à Aşıklı Höyük.',
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), still-wild cereals are grown, for example at Jerf el Ahmar, Syria. Then, in Anatolia (Turkey), goats and sheep are raised at Aşıklı Höyük.',
       },
       'reg-europe': {
-        fr: 'Des agriculteurs arrivent de l’est de la Méditerranée. En Allemagne, des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard.',
-        en: 'Farmers arrive from the eastern Mediterranean. In Germany, hunter-gatherers still live near them thousands of years later.',
+        fr: 'Des agriculteurs arrivent d’Anatolie (Turquie). En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard, à Blätterhöhle, en Allemagne.',
+        en: 'Farmers arrive from Anatolia (Turkey). In Western Europe (Germany, France, Belgium, etc.), hunter-gatherers still live near them thousands of years later, at Blätterhöhle, Germany.',
       },
       'reg-central-asia': {
-        fr: 'À Botai, au Kazakhstan, des humains vivent surtout du cheval il y a environ 5 500 ans. Élevage ou chasse : c’est débattu.',
-        en: 'At Botai, Kazakhstan, humans live mostly from horses about 5,500 years ago. Herding or hunting: it is debated.',
+        fr: 'Dans les steppes du nord du Kazakhstan, à Botai, des humains vivent surtout du cheval il y a environ 5 500 ans. Élevage ou chasse : c’est débattu.',
+        en: 'In the steppes of northern Kazakhstan, at Botai, humans live mostly from horses about 5,500 years ago. Herding or hunting: it is debated.',
       },
       'reg-north-asia': {
-        fr: 'Près du lac Baïkal, des humains chassent le cerf et pêchent, sans agriculture.',
-        en: 'Near Lake Baikal, humans hunt deer and fish, without farming.',
+        fr: 'Dans le sud de la Sibérie, en Russie, des humains chassent le cerf et pêchent près du lac Baïkal, sans agriculture.',
+        en: 'In southern Siberia, Russia, humans hunt deer and fish near Lake Baikal, without farming.',
       },
       'reg-south-asia': {
-        fr: 'À Mehrgarh, au Pakistan, des humains vivent de l’agriculture. Une étude récente place ce début il y a environ 7 000 ans, et non 10 000 ; c’est débattu.',
-        en: 'At Mehrgarh, Pakistan, humans live by farming. A recent study places its beginning about 7,000 years ago, not 10,000; it is debated.',
+        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), des humains vivent de l’agriculture à Mehrgarh, au Pakistan. Une étude récente place ce début il y a environ 7 000 ans, et non 10 000 ; c’est débattu.',
+        en: 'In the Indus region (Pakistan, north-western India), humans live by farming at Mehrgarh, Pakistan. A recent study places its beginning about 7,000 years ago, not 10,000; it is debated.',
       },
       'reg-east-asia': {
-        fr: 'En Chine, du millet est cultivé au nord et du riz près du Yangzi. Les dates des débuts sont débattues.',
-        en: 'In China, millet is grown in the north and rice near the Yangtze. The dates of the beginnings are debated.',
+        fr: 'Dans le nord de la Chine, du millet est cultivé. Dans l’est de la Chine, près du bas Yangzi, c’est du riz. Les dates des débuts sont débattues.',
+        en: 'In northern China, millet is grown. In eastern China, near the lower Yangtze, it is rice. The dates of the beginnings are debated.',
       },
       'reg-southeast-asia': {
-        fr: 'Sur les îles de Timor et d’Alor, des chasseurs-cueilleurs se nourrissent moins sur la côte et davantage dans la forêt.',
-        en: 'On the islands of Timor and Alor, hunter-gatherers feed less on the coast and more in the forest.',
+        fr: 'Dans les îles d’Asie du Sud-Est (Indonésie, Timor oriental, Philippines, etc.), des chasseurs-cueilleurs de Timor et d’Alor se nourrissent moins sur la côte et davantage dans la forêt.',
+        en: 'In the islands of Southeast Asia (Indonesia, Timor-Leste, Philippines, etc.), hunter-gatherers of Timor and Alor feed less on the coast and more in the forest.',
       },
       'reg-oceania': {
-        fr: 'En Nouvelle-Guinée, des humains cultivent des bananiers et des ignames il y a environ 7 000 ans. Cette agriculture est née sur place.',
-        en: 'In New Guinea, humans grow bananas and yams about 7,000 years ago. This farming began there.',
+        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains cultivent des bananiers et des ignames à Kuk, en Papouasie-Nouvelle-Guinée, il y a environ 7 000 ans. Cette agriculture est née sur place.',
+        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans grow bananas and yams at Kuk, Papua New Guinea, about 7,000 years ago. This farming began there.',
       },
       'reg-americas': {
-        fr: 'En Bolivie, du manioc et des courges sont cultivés il y a environ 10 000 ans. Au Mexique, les plus anciennes traces de maïs ont environ 8 700 ans.',
-        en: 'In Bolivia, manioc and squash are grown about 10,000 years ago. In Mexico, the oldest traces of maize are about 8,700 years old.',
+        fr: 'En Amazonie (Brésil, Pérou, Bolivie, etc.), du manioc et des courges sont cultivés dans les Llanos de Moxos, en Bolivie, il y a environ 10 000 ans. En Mésoamérique (Mexique, Guatemala, Belize, etc.), les plus anciennes traces de maïs ont environ 8 700 ans, dans la vallée du Balsas, au Mexique.',
+        en: 'In Amazonia (Brazil, Peru, Bolivia, etc.), manioc and squash are grown in the Llanos de Moxos, Bolivia, about 10,000 years ago. In Mesoamerica (Mexico, Guatemala, Belize, etc.), the oldest traces of maize are about 8,700 years old, in the Balsas valley, Mexico.',
       },
     },
   },
@@ -4252,44 +4252,44 @@ const SAPIENS_PERIODS = [
     },
     regions: {
       'reg-africa': {
-        fr: 'Au Kenya, des éleveurs construisent ensemble un grand cimetière il y a environ 5 000 ans. Au Mali, le mil devient peu à peu une plante domestique.',
-        en: 'In Kenya, herders build a large cemetery together about 5,000 years ago. In Mali, pearl millet gradually becomes a domestic plant.',
+        fr: 'En Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), des éleveurs construisent ensemble un grand cimetière à Lothagam, au Kenya, il y a environ 5 000 ans. Au Sahara, dans le nord du Mali, le mil devient peu à peu une plante domestique.',
+        en: 'In East Africa (Ethiopia, Kenya, Tanzania, etc.), herders build a large cemetery together at Lothagam, Kenya, about 5,000 years ago. In the Sahara, in northern Mali, pearl millet gradually becomes a domestic plant.',
       },
       'reg-west-asia': {
-        fr: 'Our, en Irak, est une ville étendue, avec des faubourgs.',
-        en: 'Ur, in Iraq, is a wide city with suburbs.',
+        fr: 'En Mésopotamie (Irak, Syrie, etc.), Our, dans le sud de l’Irak, est une ville étendue, avec des faubourgs.',
+        en: 'In Mesopotamia (Iraq, Syria, etc.), Ur, in southern Iraq, is a wide city with suburbs.',
       },
       'reg-europe': {
-        fr: 'En Angleterre, des humains bâtissent Stonehenge, en plusieurs étapes.',
-        en: 'In England, humans build Stonehenge, in several stages.',
+        fr: 'Dans le nord-ouest de l’Europe (Royaume-Uni, Irlande), des humains bâtissent Stonehenge, en Angleterre, en plusieurs étapes.',
+        en: 'In north-western Europe (United Kingdom, Ireland), humans build Stonehenge, England, in several stages.',
       },
       'reg-central-asia': {
-        fr: 'Au Kazakhstan, des éleveurs utilisent du blé et du millet il y a plus de 4 000 ans.',
-        en: 'In Kazakhstan, herders use wheat and millet more than 4,000 years ago.',
+        fr: 'Dans les montagnes de l’est du Kazakhstan, à Tasbas et à Begash, des éleveurs utilisent du blé et du millet il y a plus de 4 000 ans.',
+        en: 'In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders use wheat and millet more than 4,000 years ago.',
       },
       'reg-north-asia': {
-        fr: 'Près du lac Baïkal, des humains vivent de chasse et de pêche. Des éleveurs y arrivent il y a environ 3 400 ans.',
-        en: 'Near Lake Baikal, humans live by hunting and fishing. Herders arrive there about 3,400 years ago.',
+        fr: 'Dans le sud de la Sibérie, en Russie, des humains vivent de chasse et de pêche près du lac Baïkal. Des éleveurs y arrivent il y a environ 3 400 ans.',
+        en: 'In southern Siberia, Russia, humans live by hunting and fishing near Lake Baikal. Herders arrive there about 3,400 years ago.',
       },
       'reg-south-asia': {
-        fr: 'De grandes villes se développent dans la région de l’Indus, sans palais ni tombe royale connus.',
-        en: 'Large cities grow in the Indus region, with no known palace or royal tomb.',
+        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), de grandes villes se développent, comme Mohenjo-daro, au Pakistan, et Rakhigarhi, en Inde. On n’y connaît ni palais ni tombe royale.',
+        en: 'In the Indus region (Pakistan, north-western India), large cities grow, such as Mohenjo-daro, Pakistan, and Rakhigarhi, India. No palace or royal tomb is known there.',
       },
       'reg-east-asia': {
-        fr: 'En Chine, Liangzhu, une ville du riz, s’entoure de barrages et de digues.',
-        en: 'In China, Liangzhu, a city of rice, surrounds itself with dams and levees.',
+        fr: 'Dans l’est de la Chine, près du bas Yangzi, Liangzhu, une ville du riz, s’entoure de barrages et de digues.',
+        en: 'In eastern China, near the lower Yangtze, Liangzhu, a city of rice, surrounds itself with dams and levees.',
       },
       'reg-southeast-asia': {
-        fr: 'Au Vietnam, il y a environ 4 000 ans, des agriculteurs venus du nord se mêlent aux chasseurs-cueilleurs.',
-        en: 'In Vietnam, about 4,000 years ago, farmers from the north mix with hunter-gatherers.',
+        fr: 'En Asie du Sud-Est continentale (Vietnam, Laos, Thaïlande, etc.), des agriculteurs venus du nord se mêlent aux chasseurs-cueilleurs à Man Bac, au Vietnam, il y a environ 4 000 ans.',
+        en: 'In mainland Southeast Asia (Vietnam, Laos, Thailand, etc.), farmers from the north mix with hunter-gatherers at Man Bac, Vietnam, about 4,000 years ago.',
       },
       'reg-oceania': {
-        fr: 'Des humains s’installent au Vanuatu il y a environ 3 000 ans. Ils pêchent, chassent et élèvent quelques animaux.',
-        en: 'Humans settle in Vanuatu about 3,000 years ago. They fish, hunt and raise a few animals.',
+        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains s’installent à Teouma, au Vanuatu, il y a environ 3 000 ans. Ils pêchent, chassent et élèvent quelques animaux.',
+        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans settle at Teouma, Vanuatu, about 3,000 years ago. They fish, hunt and raise a few animals.',
       },
       'reg-americas': {
-        fr: 'Sur la côte du Pérou, à Caral, des humains bâtissent de grands monuments.',
-        en: 'On the coast of Peru, at Caral, humans build large monuments.',
+        fr: 'Dans les Andes et sur leur côte (Pérou, Équateur, Bolivie, etc.), des humains bâtissent de grands monuments à Caral, au Pérou.',
+        en: 'In the Andes and along their coast (Peru, Ecuador, Bolivia, etc.), humans build large monuments at Caral, Peru.',
       },
     },
   },
