@@ -1098,7 +1098,7 @@
       "hominin:category": "symbolic",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
-      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383; Thorne et al., Journal of Human Evolution 36:591 (1999) 10.1006/jhev.1999.0305",
+      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
       "description": {
         "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Des humains sont présents au lac Mungo dès 50 à 46 ka.",
         "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Humans were present at Lake Mungo by 50 to 46 ka."
@@ -1113,8 +1113,8 @@
         }
       },
       "hominin:uncertaintyNote": {
-        "fr": "Une étude de 1999 proposait 62 ± 6 ka pour Mungo III ; les datations de 2003 la contredisent. L’âge est celui des sédiments. Aucune synthèse récente n’a été lue pour ce niveau de débat.",
-        "en": "A 1999 study proposed 62 ± 6 ka for Mungo III; the 2003 dates contradict it. The age is that of the sediments. No recent synthesis was read for this debate level."
+        "fr": "Une estimation antérieure de 62 ± 6 ka pour Mungo III est corrigée par les datations de 2003. L’âge est celui des sédiments. Aucune synthèse récente n’a été lue pour ce niveau de débat.",
+        "en": "An earlier estimate of 62 ± 6 ka for Mungo III is corrected by the 2003 dates. The age is that of the sediments. No recent synthesis was read for this debate level."
       },
       "hominin:lastReviewed": "2026-12-30",
       "hominin:plainTitle": {
