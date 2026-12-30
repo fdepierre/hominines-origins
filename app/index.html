@@ -7715,6 +7715,7 @@ const EVENT_PICTOGRAMS = {
   // mountains and waisted stone axe
   'ivane-valley': '<path d="M0 46 11 27 17 35 34 18 48 46Z" opacity=".4"/><path d="M12 2H34C38 9 36 14 30 18 36 23 38 33 32 42H14C8 33 10 23 16 18 10 14 8 9 12 2Z"/>',
   // long stone blades
+  'attirampakkam': '<path d="M15 3C22 9 27 19 27 29c0 9-5 15-12 15S3 38 3 29C3 19 8 9 15 3Z" opacity=".6"/><path d="M15 9 20 20 15 27 10 20ZM9 24 14 31 11 39 7 34ZM21 24 17 32 20 40 24 33Z"/><path d="M31 8 45 11 43 34C42 41 34 41 33 34Z"/>',
   'ushbulak': '<path d="M12 2 20 8 21 38 15 46 9 38 8 10Z"/><path d="M32 6 40 12 39 36 33 44 28 36 27 13Z" opacity=".6"/>',
   // fish hook and shell
   'banwari-trace': '<path d="M13 5V29C13 43 33 43 33 29L28 33M33 28 36 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M8 3H18V9H8Z"/><path d="M36 22C29 18 29 9 36 4 43 9 43 18 36 22Z" opacity=".5"/>',
@@ -17167,6 +17168,50 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "attirampakkam",
+      "name": {
+        "fr": "Bifaces d’Attirampakkam, Inde (~1,5 million d’années)",
+        "en": "Handaxes at Attirampakkam, India (~1.5 million years)"
+      },
+      "hominin:icon": "🗿",
+      "hominin:dateYearsBP": -1500000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Pappu et al., Science 331 (2011) 10.1126/science.1200183",
+      "description": {
+        "fr": "Plus de 3 500 pierres taillées dans trois couches d’une même fouille, dont des bifaces et de grands éclats. Six pierres taillées du site donnent un âge minimum moyen d’environ 1,5 million d’années.",
+        "en": "More than 3,500 worked stones in three layers of a single trench, including handaxes and large flakes. Six worked stones from the site give a mean minimum age of about 1.5 million years."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Attirampakkam, Tamil Nadu, India",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 13.231,
+          "longitude": 79.889
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge vient d’une seule équipe. Il est calculé d’après la durée d’enfouissement des pierres ; selon les échantillons, l’âge maximum va de 1,5 à 2,2 millions d’années environ.",
+        "en": "The age comes from a single team. It is calculated from how long the stones were buried; depending on the sample, the maximum age ranges from about 1.5 to 2.2 million years."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des bifaces dans le sud de l’Inde",
+        "en": "Handaxes in southern India"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud, au Tamil Nadu, en Inde, des hominines façonnaient de grands outils de pierre à Attirampakkam il y a environ 1,5 million d’années. Ils y apportaient de gros éclats déjà détachés ailleurs, puis les terminaient sur place.",
+        "en": "In South Asia, in Tamil Nadu, India, hominins shaped large stone tools at Attirampakkam about 1.5 million years ago. They brought large flakes already struck elsewhere, then finished them on the spot."
+      },
+      "hominin:plainOpen": {
+        "fr": "Quelle espèce a fait ces outils ? L’étude ne le dit pas.",
+        "en": "Which species made these tools? The study does not say."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "fire-use",
       "name": {
         "fr": "Usage du feu (>1 Ma)",
@@ -20702,7 +20747,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '7a0636db8dd0';
+const DATA_VERSION = '1f7aeffb54b4';
 async function loadData() {
   let sj, ej;
   try {

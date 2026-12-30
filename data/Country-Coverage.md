@@ -155,7 +155,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Afghanistan | Found, not yet added | Candidate articles to be read in full. |
 | Bangladesh | Found, not yet added | Candidate articles to be read in full. |
 | Bhutan | Nothing found yet | No verified source found yet. |
-| India | In the references | Chronology: `lahuradewa`, `indus-cities`, `masudpur`. Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
+| India | In the references | Chronology: `attirampakkam`, `lahuradewa`, `indus-cities`, `masudpur`. Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
 | Maldives | Found, not yet added | The two dates found disagree, one before and one after 2 ka. Candidate articles to be read in full. |
 | Nepal | Found, not yet added | Candidate articles to be read in full. |
 | Pakistan | In the references | Chronology: `mehrgarh`, `indus-cities`. |
