@@ -39,7 +39,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
 | Algeria | In the references | Chronology: `ain-boucherit`. |
-| Egypt | In the references | Chronology: `hierakonpolis`. |
+| Egypt | In the references | Chronology: `hierakonpolis`, `giza`. |
 | Libya | In the references | Chronology: `takarkori-milk`. Species reference: section 7b3 (Takarkori). |
 | Morocco | In the references | Chronology: `thomas-quarry`, `jebel-irhoud`, `beads-nassarius` (Taforalt). Species reference: section 7b3 (Taforalt, Kaf Taht el-Ghar). |
 | Tunisia | Found, not yet added | Candidate articles to be read in full. |
@@ -124,7 +124,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Cyprus | Found, not yet added | Candidate articles to be read in full. |
 | Georgia | In the references | Chronology: `out-of-africa-1`. |
 | Iran | In the references | Species reference: section 7e (Zagros). |
-| Iraq | In the references | Species reference: section 5 (Shanidar). |
+| Iraq | In the references | Chronology: `ur`. Species reference: section 5 (Shanidar). |
 | Israel | In the references | Chronology: `burial-tinshemet`. Species reference: section 7b (Skhul, Qafzeh); section 7b2 (Manot). |
 | Jordan | Found, not yet added | Candidate articles to be read in full. |
 | Kuwait | Found, not yet added | Candidate articles to be read in full. |
@@ -133,8 +133,8 @@ When a milestone or a site is added to a reference document, change the status o
 | Palestine | Found, not yet added | Candidate articles to be read in full. |
 | Qatar | Found, not yet added | Candidate articles to be read in full. |
 | Saudi Arabia | In the references | Species reference: section 7b (Alathar); section 7b2 (Al Wusta). |
-| Syria | In the references | Chronology: `first-farming`. |
-| Turkey | In the references | Chronology: `domestication`. Species reference: section 7e (Çatalhöyük). |
+| Syria | In the references | Chronology: `first-farming`, `tell-brak`. |
+| Turkey | In the references | Chronology: `gobekli-tepe`, `domestication`. Species reference: section 7e (Çatalhöyük). |
 | United Arab Emirates | Found, not yet added | Candidate articles to be read in full. |
 | Yemen | Found, not yet added | Candidate articles to be read in full. |
 
@@ -155,7 +155,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Afghanistan | Found, not yet added | Candidate articles to be read in full. |
 | Bangladesh | Found, not yet added | Candidate articles to be read in full. |
 | Bhutan | Nothing found yet | No verified source found yet. |
-| India | In the references | Chronology: `lahuradewa`, `indus-cities`. Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
+| India | In the references | Chronology: `lahuradewa`, `indus-cities`, `masudpur`. Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
 | Maldives | Found, not yet added | The two dates found disagree, one before and one after 2 ka. Candidate articles to be read in full. |
 | Nepal | Found, not yet added | Candidate articles to be read in full. |
 | Pakistan | In the references | Chronology: `mehrgarh`, `indus-cities`. |
@@ -254,7 +254,7 @@ When a milestone or a site is added to a reference document, change the status o
 | North Macedonia | Found, not yet added | Candidate articles to be read in full. |
 | Poland | Found, not yet added | Candidate articles to be read in full. |
 | Portugal | Found, not yet added | Candidate articles to be read in full. |
-| Romania | Found, not yet added | Candidate articles to be read in full. |
+| Romania | In the references | Chronology: `graunceanu`. |
 | Russia | In the references | Chronology: `ust-ishim`, `yana`, `malta`, `amur-pottery`, `zhokhov`, `baikal-seals`, `altai-herders`, `amnya`, `ust-polui`. Species reference: section 6 (Denisova); section 7c (Ust'-Ishim, Kostenki 14). |
 | San Marino | Nothing found yet | No verified source found yet. |
 | Serbia | Found, not yet added | Candidate articles to be read in full. |
@@ -270,7 +270,7 @@ When a milestone or a site is added to a reference document, change the status o
 |---|---|---|
 | Canada | In the references | Chronology: `calvert-footprints`. |
 | United States | In the references | Chronology: `white-sands`, `coopers-ferry`, `anzick`. |
-| Mexico | In the references | Chronology: `chiquihuite`, `hoyo-negro`. |
+| Mexico | In the references | Chronology: `chiquihuite`, `hoyo-negro`, `balsas-maize`. |
 | Greenland (territory) | Found, not yet added | Candidate articles to be read in full. |
 
 ### Central America
@@ -281,7 +281,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Costa Rica | Found, not yet added | Candidate articles to be read in full. |
 | El Salvador | Found, not yet added | Candidate articles to be read in full. |
 | Guatemala | Found, not yet added | Candidate articles to be read in full. |
-| Honduras | Found, not yet added | Candidate articles to be read in full. |
+| Honduras | In the references | Chronology: `el-gigante`. |
 | Nicaragua | Found, not yet added | Candidate articles to be read in full. |
 | Panama | Found, not yet added | Candidate articles to be read in full. |
 
@@ -310,13 +310,13 @@ When a milestone or a site is added to a reference document, change the status o
 |---|---|---|
 | Argentina | Found, not yet added | Candidate articles to be read in full. |
 | Bolivia | Found, not yet added | Candidate articles to be read in full. |
-| Brazil | In the references | Species reference: section 7c2 (Santa Elina); “Movements shown on the map” (Lagoa Santa). |
+| Brazil | In the references | Chronology: `pedra-furada`. Species reference: section 7c2 (Santa Elina); “Movements shown on the map” (Lagoa Santa). |
 | Chile | In the references | Chronology: `pilauco-footprint`, `americas`. Species reference: “Movements shown on the map” (Cueva del Medio). |
 | Colombia | Found, not yet added | Candidate articles to be read in full. |
 | Ecuador | Found, not yet added | Candidate articles to be read in full. |
 | Guyana | Found, not yet added | Candidate articles to be read in full. |
 | Paraguay | Found, not yet added | Candidate articles to be read in full. |
-| Peru | In the references | Species reference: section 7c2 (Huaca Prieta). |
+| Peru | In the references | Chronology: `norte-chico`. Species reference: section 7c2 (Huaca Prieta). |
 | Suriname | Found, not yet added | Candidate articles to be read in full. |
 | Uruguay | Found, not yet added | Candidate articles to be read in full. |
 | Venezuela | Found, not yet added | Candidate articles to be read in full. |
