@@ -316,7 +316,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Ecuador | Found, not yet added | Candidate articles to be read in full. |
 | Guyana | Found, not yet added | Candidate articles to be read in full. |
 | Paraguay | Found, not yet added | Candidate articles to be read in full. |
-| Peru | In the references | Chronology: `norte-chico`. Species reference: section 7c2 (Huaca Prieta). |
+| Peru | In the references | Chronology: `norte-chico`, `chavin`. Species reference: section 7c2 (Huaca Prieta). |
 | Suriname | Found, not yet added | Candidate articles to be read in full. |
 | Uruguay | Found, not yet added | Candidate articles to be read in full. |
 | Venezuela | Found, not yet added | Candidate articles to be read in full. |

@@ -3676,6 +3676,51 @@
     },
     {
       "@type": "Event",
+      "@id": "chavin",
+      "name": {
+        "fr": "Chavín de Huántar, Pérou (~2 750 à 2 300 ans)",
+        "en": "Chavín de Huántar, Peru (~2,750 to 2,300 years)"
+      },
+      "hominin:icon": "🐚",
+      "hominin:dateYearsBP": -2600,
+      "hominin:category": "building",
+      "hominin:region": "reg-americas",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Rick et al., PNAS 122 (2025) 10.1073/pnas.2425125122",
+      "description": {
+        "fr": "Un grand centre de cérémonies, avec des places et des galeries souterraines. Dans l’une d’elles, six objets en os portent des traces de vilca ou d’une plante de la famille du tabac, deux plantes qui modifient les perceptions.",
+        "en": "A large ceremonial centre, with plazas and underground galleries. In one of them, six bone objects bear traces of vilca or of a relative of tobacco, two plants that alter perception."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Chavín de Huántar, Ancash, Peru",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -9.593,
+          "longitude": -77.177
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les dates sont celles de la galerie étudiée ; le centre lui-même est plus ancien. Le rôle de ces cérémonies dans la société est une interprétation des auteurs.",
+        "en": "The dates are those of the gallery studied; the centre itself is older. The role of these ceremonies in society is the authors’ interpretation."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des cérémonies dans des galeries souterraines",
+        "en": "Ceremonies in underground galleries"
+      },
+      "hominin:plainText": {
+        "fr": "En Amérique du Sud, dans les Andes de l’actuel Pérou, nous, les Homo sapiens, avons bâti un grand centre de cérémonies. À Chavín de Huántar, certaines se déroulaient dans des galeries souterraines étroites, il y a environ 2 750 à 2 300 ans. On y a trouvé des trompes faites de grands coquillages.",
+        "en": "In South America, in the Andes of present-day Peru, we, Homo sapiens, built a large ceremonial centre. At Chavín de Huántar, some ceremonies took place in narrow underground galleries, about 2,750 to 2,300 years ago. Trumpets made from large seashells were found there."
+      },
+      "hominin:plainOpen": {
+        "fr": "Qui avait le droit d’entrer dans ces galeries, et pourquoi si peu de monde ?",
+        "en": "Who was allowed into these galleries, and why so few people?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "co-loa",
       "name": {
         "fr": "Remparts de Co Loa (~2 200 ans)",
