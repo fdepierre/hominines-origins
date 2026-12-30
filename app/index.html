@@ -1765,7 +1765,7 @@ html[data-map-ready="1"] #map {
   border-radius: 0 !important;
   min-height: 0;
   min-width: 0;
-  flex: 1 1 0;
+  flex: 1 0 auto;
   box-sizing: border-box;
   transition:
     background 0.12s ease,
@@ -1987,13 +1987,35 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+#whole-earth-btn {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1800;
+  min-height: 40px;
+  padding: 0 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  font: 700 14px/1 var(--font-body);
+  cursor: pointer;
+}
+#whole-earth-btn[hidden] { display: none; }
+.region-panel-text { padding: 0 var(--space-6); margin: var(--space-4) 0 0; line-height: 1.5; }
+.region-label-marker { padding: 6px; background: none; border: 0; cursor: pointer; }
+.region-label-marker .continent-label-marker { letter-spacing: 0.02em; text-transform: none; }
+.region-label-marker:hover .continent-label-marker,
+.region-label-marker:focus-visible .continent-label-marker { text-decoration: underline; text-underline-offset: 3px; }
 /* Regions: ten bars of one colour, kept apart by a line. */
 .species-lane.species-lane--region,
 .species-lane.species-lane--region.active { box-shadow: inset 0 1px 0 var(--color-surface), inset 0 -1px 0 var(--color-surface); }
 /* The name and first date of a region stand before the bar, on the free side of the row. */
 @media (min-width: 769px) {
-  .species-lane.species-lane--region .species-lane-label { left: auto; right: calc(100% + 6px); font-size: 11px; line-height: 1; }
+  .species-lane.species-lane--region .species-lane-label { font-size: 12px; line-height: 1; }
+  .species-lane.species-lane--region:not(.is-label-inside) .species-lane-label { left: auto; right: calc(100% + 6px); }
 }
+.species-lane.species-lane--region.is-zoomed { outline: 2px solid var(--color-text); outline-offset: 0; z-index: 3; }
 .species-lane--group:not(.active):not(.species-lane--region) {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
 }
@@ -2697,7 +2719,7 @@ html.demo-active #side-panel,
 html.demo-active #burger-btn {
   pointer-events: none;
 }
-html.demo-active .species-lane:not([data-id="grp-sapiens"]):not([data-id^="reg-"]) {
+html.demo-active .species-lane:not([data-id="grp-sapiens"]):not([data-id^="sapiens-"]) {
   opacity: 0.08 !important;
   filter: grayscale(0.6);
   pointer-events: none;
@@ -3236,9 +3258,11 @@ html.demo-active .figure-meeting { visibility: hidden; }
     margin-bottom: 0;
   }
   .timeline-segmented__button {
-    padding: 4px 8px;
+    padding: 4px 5px;
     font-size: 10px;
   }
+  /* On two lines, to leave room for the date */
+  #timeline-view-mode-sapiens { width: 52px; padding: 0 5px; white-space: normal; line-height: 1.05; }
   /* Play/Pause: même logique que PC (#play-btn à côté du rond) */
   #mobile-play-btn { display: none !important; }
   #play-btn {
@@ -3554,6 +3578,9 @@ html.demo-active .figure-meeting { visibility: hidden; }
         <button type="button" id="page-translate-banner-dismiss" aria-label="Dismiss">×</button>
       </aside>
 
+      <!-- Homo sapiens view: way back from a region (zoomToRegion) -->
+      <button id="whole-earth-btn" type="button" data-testid="whole-earth" data-i18n="ui.wholeEarth" hidden>Whole Earth</button>
+
       <!-- Welcome hint -->
       <div id="welcome-hint">
         ▶ Press <strong style="color:var(--color-primary)">Play</strong> to watch evolution unfold
@@ -3632,9 +3659,10 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <div class="timeline-view-switch" id="timeline-view-mode-group" role="group">
         <div class="timeline-segmented" role="presentation"><button type="button" id="timeline-view-mode-simple" class="timeline-segmented__button is-active"
             data-testid="timeline-view-simple" data-timeline-mode="simple" aria-pressed="true" tabindex="0"
-            data-i18n="ui.timelineViewSimple">Simple view</button><button type="button" id="timeline-view-mode-detailed" class="timeline-segmented__button"
+            data-i18n="ui.timelineViewSimple">Discovery</button><button type="button" id="timeline-view-mode-detailed" class="timeline-segmented__button"
             data-testid="timeline-view-detailed" data-timeline-mode="detailed" aria-pressed="false" tabindex="-1"
-            data-i18n="ui.timelineViewDetailed">Detailed view</button></div>
+            data-i18n="ui.timelineViewDetailed">Hominins</button><button type="button" id="timeline-view-mode-sapiens" class="timeline-segmented__button"
+            data-testid="timeline-view-sapiens" data-timeline-mode="sapiens" aria-pressed="false" tabindex="-1" translate="no">Homo sapiens</button></div>
       </div>
       <!-- Read aloud (see NARRATION). Hidden when the browser has no speech synthesis. -->
       <button type="button" id="voice-btn" data-testid="voice-toggle" aria-pressed="true"
@@ -3769,17 +3797,21 @@ const EVENT_CERTAINTY_KEYS = ['hominin:debateLevel', 'hominin:evidenceType'];
 // Do not change these two functions without updating the unit tests.
 const TIMELINE_MIN = -7500000;
 const TIMELINE_MAX = -2000;
+/** First date of the Homo sapiens view: Jebel Irhoud, the start of the Africa row. */
+const SAPIENS_VIEW_START = -315000;
+/** Left end of the timeline on screen: TIMELINE_MIN, or SAPIENS_VIEW_START in the Homo sapiens view. */
+let timelineStart = TIMELINE_MIN;
 
-/** Map 0 (oldest, left) … 1 (youngest, right) → year BP on the log timeline. */
+/** Map 0 (left end of the current view) … 1 (youngest, right) → year BP on the log timeline. */
 function linearToTime(t) {
-  const logMin = Math.log10(Math.abs(TIMELINE_MIN));
+  const logMin = Math.log10(Math.abs(timelineStart));
   const logMax = Math.log10(Math.abs(TIMELINE_MAX));
   const logVal = logMin + (logMax - logMin) * t;
   return -Math.pow(10, logVal);
 }
 /** Inverse of linearToTime: year BP → 0–1 position on the log timeline. */
 function timeToLinear(time) {
-  const logMin = Math.log10(Math.abs(TIMELINE_MIN));
+  const logMin = Math.log10(Math.abs(timelineStart));
   const logMax = Math.log10(Math.abs(TIMELINE_MAX));
   const logVal = Math.log10(Math.abs(time));
   return (logVal - logMin) / (logMax - logMin);
@@ -3861,7 +3893,7 @@ function formatPeriodSeparator() {
 // =====================================================================
 const TIMELINE_VIEW_MODE_STORAGE_KEY = 'ho_timeline_view_mode';
 
-/** `'simple'` | `'detailed'` — default simple; sessionStorage restores last choice when set via loadTimelineViewModeFromStorage(). */
+/** `'simple'` (Discovery) | `'detailed'` (Hominins) | `'sapiens'` (Homo sapiens by region) — default simple; sessionStorage restores last choice when set via loadTimelineViewModeFromStorage(). */
 let timelineViewMode = 'simple';
 
 /**
@@ -3881,7 +3913,7 @@ const SIMPLE_TIMELINE_GROUPS = [
     listMembersInPanel: true,
     showGaps: true,
     tooltipExtra: {
-      fr: 'Regroupement de lecture, pas une lignée établie. Débattus ou sans nom d’espèce : Sahelanthropus, StW 573, Ledi-Geraru. L’Australopithecus de Ledi-Geraru coexiste avec les premiers Homo (~2,78 Ma). Vue détaillée : une ligne par espèce.',
+      fr: 'Regroupement de lecture, pas une lignée établie. Débattus ou sans nom d’espèce : Sahelanthropus, StW 573, Ledi-Geraru. L’Australopithecus de Ledi-Geraru coexiste avec les premiers Homo (~2,78 Ma). Vue Hominines : une ligne par espèce.',
       en: 'Reading aid, not an established lineage. Debated or without a species name: Sahelanthropus, StW 573, Ledi-Geraru. The Ledi-Geraru Australopithecus coexists with early Homo (~2.78 Ma). Detailed view: one row per species.'
     },
   },
@@ -3914,7 +3946,7 @@ const SIMPLE_TIMELINE_GROUPS = [
       'sapiens-bronze': { fr: 'Âges du bronze et du fer', en: 'Bronze and Iron Age' },
     },
     tooltipExtra: {
-      fr: 'Lecture simplifiée : phases chronologiques du même taxon sur une ligne (vue détaillée = segments du catalogue).',
+      fr: 'Lecture simplifiée : phases chronologiques du même taxon sur une ligne (vue Hominines = segments du catalogue).',
       en: 'Simplified: chronological phases of the same species on one row (detailed = catalogue segments).'
     },
   },
@@ -3924,26 +3956,28 @@ const SIMPLE_TIMELINE_GROUPS = [
     laneLabel: { fr: 'Clade asiatique', en: 'Asian clade' },
     translateLabel: true,
     tooltipExtra: {
-      fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue détaillée pour les distinguer.',
-      en: 'Simplified: H. longi / H. juluensis (morphometry, active debate) and Denisovans (DNA / proteomics). Two readings of the same Asian material — detailed view to separate them.'
+      fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue Hominines pour les distinguer.',
+      en: 'Simplified: H. longi / H. juluensis (morphometry, active debate) and Denisovans (DNA / proteomics). Two readings of the same Asian material — Hominins view to separate them.'
     },
   },
 ];
 
 /**
- * Detailed view: one H. sapiens row per region, listed top to bottom by first known presence, not by importance.
- * Regions are geographic zones, not countries.
+ * Homo sapiens view: one row per region. The rows follow a geographic path that starts in Africa, not a
+ * ranking of dates: the story is common to all of them. Regions are geographic zones, not countries.
  * `presence`: stretches of the bar. `uncertain` ones are paler: the date is still discussed, or
  * the makers of the tools are not known for certain. No stretch means no trace kept for that period. Sources of every date: section "First known presence
  * of Homo sapiens by region" of data/Hominins-Morphology-Pigmentation.md, to be updated together with this list.
- * `memberIds`: cards that describe the region, opened by a click; a card can serve several regions.
- * `toWrite`: the region has no card of its own yet.
+ * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
+ * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
-    memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
+    memberIds: ['sapiens-africa', 'sapiens-africa-later'],
     laneLabel: { fr: 'Afrique', en: 'Africa' },
+    label: [5, 20],
+    bounds: [[-19, -35], [52, 37]],
     presence: [{ start: -315000, end: -2000 }],
     note: {
       fr: 'Les plus anciens Homo sapiens connus sont à Jebel Irhoud, au Maroc.',
@@ -3952,9 +3986,10 @@ const REGIONAL_LANES = [
   },
   {
     id: 'reg-west-asia',
-    toWrite: true,
-    memberIds: ['sapiens-levant', 'sapiens-dispersal', 'sapiens-neolithic'],
+    memberIds: ['sapiens-levant'],
     laneLabel: { fr: 'Asie de l’Ouest', en: 'West Asia' },
+    label: [31, 46],
+    bounds: [[26, 12], [63, 43]],
     presence: [
       { start: -130000, end: -90000 },
       { start: -55000, end: -43000, uncertain: true },
@@ -3966,42 +4001,11 @@ const REGIONAL_LANES = [
     },
   },
   {
-    id: 'reg-southeast-asia',
-    toWrite: true,
-    memberIds: ['sapiens-dispersal'],
-    laneLabel: { fr: 'Asie du Sud-Est', en: 'Southeast Asia' },
-    presence: [{ start: -86000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
-    note: {
-      fr: 'Des fossiles du Laos et de Sumatra seraient plus vieux que 50 000 ans. Leur âge est discuté.',
-      en: 'Fossils from Laos and Sumatra may be older than 50,000 years. Their age is debated.',
-    },
-  },
-  {
-    id: 'reg-south-asia',
-    toWrite: true,
-    memberIds: [],
-    laneLabel: { fr: 'Asie du Sud', en: 'South Asia' },
-    presence: [{ start: -80000, end: -48000, uncertain: true }, { start: -48000, end: -2000 }],
-    note: {
-      fr: 'Vers 80 000 ans : des outils à Dhaba, en Inde, sans restes humains. Vers 48 000 ans : la grotte de Fa-Hien, au Sri Lanka, où les restes humains sont plus récents.',
-      en: 'About 80,000 years ago: tools at Dhaba, India, without human remains. About 48,000 years ago: Fa-Hien cave, Sri Lanka, where the human remains are more recent.',
-    },
-  },
-  {
-    id: 'reg-oceania',
-    toWrite: true,
-    memberIds: ['sapiens-dispersal'],
-    laneLabel: { fr: 'Océanie', en: 'Oceania' },
-    presence: [{ start: -65000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
-    note: {
-      fr: 'L’arrivée en Australie est débattue : vers 65 000 ans, vers 60 000 ans ou après 50 000 ans.',
-      en: 'The arrival in Australia is debated: about 65,000 years ago, about 60,000, or after 50,000.',
-    },
-  },
-  {
     id: 'reg-europe',
-    memberIds: ['sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
+    memberIds: ['sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-bronze'],
     laneLabel: { fr: 'Europe', en: 'Europe' },
+    label: [49, 14],
+    bounds: [[-11, 35], [42, 66]],
     presence: [{ start: -47500, end: -2000 }],
     note: {
       fr: 'Des os de la grotte de Ranis, en Allemagne, identifiés par leur ADN.',
@@ -4010,9 +4014,9 @@ const REGIONAL_LANES = [
   },
   {
     id: 'reg-central-asia',
-    toWrite: true,
-    memberIds: [],
     laneLabel: { fr: 'Asie centrale', en: 'Central Asia' },
+    label: [45, 68],
+    bounds: [[46, 35], [88, 55]],
     presence: [{ start: -45000, end: -11000, uncertain: true }, { start: -11000, end: -2000 }],
     note: {
       fr: 'Vers 45 000 ans : des outils à Ushbulak, au Kazakhstan, sans restes humains. Vers 11 000 ans, date approximative : une dent d’enfant à Obishir, au Kirghizistan.',
@@ -4020,21 +4024,10 @@ const REGIONAL_LANES = [
     },
   },
   {
-    id: 'reg-east-asia',
-    toWrite: true,
-    memberIds: [],
-    laneLabel: { fr: 'Asie de l’Est', en: 'East Asia' },
-    presence: [{ start: -45000, end: -40000, uncertain: true }, { start: -40000, end: -2000 }],
-    note: {
-      fr: 'Vers 45 000 ans : des outils à Tolbor, en Mongolie, sans restes humains. Vers 40 000 ans : un squelette à Tianyuan, en Chine.',
-      en: 'About 45,000 years ago: tools at Tolbor, Mongolia, without human remains. About 40,000 years ago: a skeleton at Tianyuan, China.',
-    },
-  },
-  {
     id: 'reg-north-asia',
-    toWrite: true,
-    memberIds: ['sapiens-upper-paleo'],
     laneLabel: { fr: 'Asie du Nord (Sibérie)', en: 'North Asia (Siberia)' },
+    label: [63, 105],
+    bounds: [[60, 48], [180, 74]],
     presence: [{ start: -45000, end: -2000 }],
     note: {
       fr: 'Un os d’Ust’-Ishim, daté directement, dont l’ADN a été lu.',
@@ -4042,9 +4035,55 @@ const REGIONAL_LANES = [
     },
   },
   {
+    id: 'reg-south-asia',
+    laneLabel: { fr: 'Asie du Sud', en: 'South Asia' },
+    label: [21, 79],
+    bounds: [[61, 5], [97, 36]],
+    presence: [{ start: -80000, end: -48000, uncertain: true }, { start: -48000, end: -2000 }],
+    note: {
+      fr: 'Vers 80 000 ans : des outils à Dhaba, en Inde, sans restes humains. Vers 48 000 ans : la grotte de Fa-Hien, au Sri Lanka, où les restes humains sont plus récents.',
+      en: 'About 80,000 years ago: tools at Dhaba, India, without human remains. About 48,000 years ago: Fa-Hien cave, Sri Lanka, where the human remains are more recent.',
+    },
+  },
+  {
+    id: 'reg-east-asia',
+    laneLabel: { fr: 'Asie de l’Est', en: 'East Asia' },
+    label: [35, 108],
+    bounds: [[73, 18], [146, 52]],
+    presence: [{ start: -45000, end: -40000, uncertain: true }, { start: -40000, end: -2000 }],
+    note: {
+      fr: 'Vers 45 000 ans : des outils à Tolbor, en Mongolie, sans restes humains. Vers 40 000 ans : un squelette à Tianyuan, en Chine.',
+      en: 'About 45,000 years ago: tools at Tolbor, Mongolia, without human remains. About 40,000 years ago: a skeleton at Tianyuan, China.',
+    },
+  },
+  {
+    id: 'reg-southeast-asia',
+    laneLabel: { fr: 'Asie du Sud-Est', en: 'Southeast Asia' },
+    label: [12, 106],
+    bounds: [[92, -11], [130, 24]],
+    presence: [{ start: -86000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    note: {
+      fr: 'Des fossiles du Laos et de Sumatra seraient plus vieux que 50 000 ans. Leur âge est discuté.',
+      en: 'Fossils from Laos and Sumatra may be older than 50,000 years. Their age is debated.',
+    },
+  },
+  {
+    id: 'reg-oceania',
+    laneLabel: { fr: 'Océanie', en: 'Oceania' },
+    label: [-24, 134],
+    bounds: [[112, -47], [179, 0]],
+    presence: [{ start: -65000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    note: {
+      fr: 'L’arrivée en Australie est débattue : vers 65 000 ans, vers 60 000 ans ou après 50 000 ans.',
+      en: 'The arrival in Australia is debated: about 65,000 years ago, about 60,000, or after 50,000.',
+    },
+  },
+  {
     id: 'reg-americas',
     memberIds: ['sapiens-americas'],
     laneLabel: { fr: 'Amériques', en: 'Americas' },
+    label: [8, -88],
+    bounds: [[-140, -52], [-34, 64]],
     presence: [{ start: -23500, end: -13500, uncertain: true }, { start: -13500, end: -2000 }],
     note: {
       fr: 'Des sites plus anciens que 13 500 ans existent, mais leur âge est débattu.',
@@ -4063,18 +4102,93 @@ function buildRegionalLaneModels() {
       isRegion: true,
       laneLabel: lane.laneLabel,
       laneColor: sapiens.laneColor,
-      memberLabels: sapiens.memberLabels,
       translateLabel: true,
       presence: lane.presence,
-      tooltipExtra: lane.toWrite
-        ? { fr: lane.note.fr + ' La fiche de cette région reste à écrire.', en: lane.note.en + ' The card for this region is still to be written.' }
-        : lane.note,
-      members: lane.memberIds.map(speciesRecordByCatalogueId).filter(Boolean)
-        .sort(function (a, b) { return a.start - b.start; }),
+      tooltipExtra: lane.note,
+      members: [],
       start: lane.presence[0].start,
       end: lane.presence[lane.presence.length - 1].end,
     };
   }).reverse();
+}
+
+/** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
+const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic'];
+
+/** Milestones the current view can show. */
+function eventsInView() {
+  return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
+    return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
+  });
+}
+
+/** The Homo sapiens view leaves the other species out of the map, the timeline and the story. */
+function speciesInView(species) {
+  return timelineViewMode !== 'sapiens' || /^sapiens-/.test(species.id);
+}
+
+/** Region framed on the map, or null for the whole Earth. */
+let _zoomedRegionId = null;
+
+/** Frame a region on the map; a second click on it, or null, shows the whole Earth again. The date does not move. */
+function zoomToRegion(id) {
+  const lane = REGIONAL_LANES.find(function (r) { return r.id === id; });
+  const back = !lane || id === _zoomedRegionId;
+  if (back && !_zoomedRegionId) return;
+  _zoomedRegionId = back ? null : id;
+  syncZoomedRegion();
+  if (back) { selectSpecies(selectedSpecies || getVisibleSpecies().pop()); showWholeStory(); return; }
+  showRegionPanel(lane);
+  switchMobileTabToMap();
+  if (!mapLibreMap) return;
+  letMapSettleBeforeWalks();
+  try {
+    mapLibreMap.fitBounds(lane.bounds, { padding: 16, maxZoom: 5, duration: prefersReducedMotion() ? 0 : 600 });
+  } catch (e) { /* ignore */ }
+}
+
+/** Card of the region at the current date; otherwise what is known of its first inhabitants, never the card of another region. */
+function showRegionPanel(lane) {
+  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId)
+    .find(function (s) { return s && s.start <= currentTime && s.end >= currentTime; });
+  if (card) { selectSpecies(card); return; }
+  selectedSpecies = null;
+  updateMap();
+  const line = function (text) { return '<p class="region-panel-text">' + bandTipEscapeHtml(text) + '</p>'; };
+  document.getElementById('panel-content').innerHTML = '<div class="side-panel-header"><div class="side-panel-header-text">' +
+    '<div class="species-name-common">' + bandTipEscapeHtml(groupLaneTimelineLabel(lane)) + '</div>' +
+    '<div class="period-label">' + bandTipEscapeHtml(uiT('regionFirstPresence', 'First known presence')) + '</div></div></div>' +
+    line(pickLang(lane.note, '')) + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
+}
+
+/** Mark the framed region on the timeline and the map, and show the way back. */
+function syncZoomedRegion() {
+  document.getElementById('whole-earth-btn').hidden = !_zoomedRegionId;
+  document.querySelectorAll('.species-lane--region, .region-label-marker').forEach(function (el) {
+    const on = (el.dataset.id || el.dataset.regionId) === _zoomedRegionId;
+    el.classList.toggle('is-zoomed', on);
+    el.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+/**
+ * The log scale of the Homo sapiens view is the right-hand part of the full one, stretched. So the rows, the
+ * dates and the milestones, already drawn at their new place, only have to grow (or shrink) from the right.
+ */
+function animateTimelineScale(from) {
+  const ratio = Math.log10(timelineStart / TIMELINE_MAX) / Math.log10(from / TIMELINE_MAX);
+  if (ratio === 1 || prefersReducedMotion()) return;
+  ['timeline-lanes', 'timeline-ticks-row', 'events-band-track'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el && el.animate) {
+      el.animate([{ transform: 'scaleX(' + ratio + ')', transformOrigin: 'right' }, { transform: 'none', transformOrigin: 'right' }],
+        { duration: 500, easing: 'ease-in-out' });
+    }
+  });
 }
 
 /** True when a timeline row has something to show at date t. */
@@ -4106,28 +4220,40 @@ function resolveSimpleTimelineGroups() {
   });
 }
 
-/** Restore simple/detailed mode from sessionStorage (default: simple). */
+/** Restore the view from sessionStorage (default: simple). */
 function loadTimelineViewModeFromStorage() {
   try {
     var v = sessionStorage.getItem(TIMELINE_VIEW_MODE_STORAGE_KEY);
-    if (v === 'simple' || v === 'detailed') timelineViewMode = v;
+    if (TIMELINE_VIEW_MODES.indexOf(v) >= 0) timelineViewMode = v;
   } catch (e) { /* ignore */ }
+  timelineStart = timelineViewMode === 'sapiens' ? SAPIENS_VIEW_START : TIMELINE_MIN;
+  currentTime = Math.max(timelineStart, currentTime);
   document.documentElement.setAttribute('data-timeline-view', timelineViewMode);
 }
 
-/** Switch simple/detailed lanes, persist the choice, rebuild the timeline. */
+const TIMELINE_VIEW_MODES = ['simple', 'detailed', 'sapiens'];
+/** Date left when entering the Homo sapiens view from before its start; given back on the way out. */
+let _timeBeforeSapiensView = null;
+
+/** Switch view, persist the choice, rebuild the timeline. */
 function setTimelineViewMode(mode) {
-  if (mode !== 'simple' && mode !== 'detailed') return;
+  if (TIMELINE_VIEW_MODES.indexOf(mode) < 0) return;
   if (mode === timelineViewMode) {
     syncTimelineViewToggleUI();
     return;
   }
+  const scaleBefore = timelineStart;
   timelineViewMode = mode;
+  timelineStart = mode === 'sapiens' ? SAPIENS_VIEW_START : TIMELINE_MIN;
   try { sessionStorage.setItem(TIMELINE_VIEW_MODE_STORAGE_KEY, mode); } catch (e2) { /* ignore */ }
   document.documentElement.setAttribute('data-timeline-view', timelineViewMode);
   syncTimelineViewToggleUI();
   _lastLaneLayoutKey = '';
   initTimeline();
+  if (timelineStart !== scaleBefore) {
+    enterOrLeaveSapiensView();
+    animateTimelineScale(scaleBefore);
+  }
   if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
   if (storyIsRunning() && !_narration.text) {
     // The view chooses the story: tell the species on stage again, in short or in full.
@@ -4135,6 +4261,24 @@ function setTimelineViewMode(mode) {
     clearNarration();
     narrateSpecies(onStage, true);
   }
+}
+
+/** The scale has changed: bring the date into the view, or back to where it was, and redraw the map. */
+function enterOrLeaveSapiensView() {
+  let time = currentTime;
+  if (timelineViewMode === 'sapiens') {
+    _timeBeforeSapiensView = time < SAPIENS_VIEW_START ? time : null;
+  } else {
+    if (_timeBeforeSapiensView !== null && time === SAPIENS_VIEW_START) time = _timeBeforeSapiensView;
+    _timeBeforeSapiensView = null;
+    zoomToRegion(null);
+  }
+  _mapFocusSpeciesIds = null;
+  _lastVisibleIds = '';
+  setTime(time);
+  updateMapLibreLabels();
+  updateTimelineSliderValue();
+  if (_figuresFollowNeedle) checkAndSpawnFigures();
 }
 
 /** Look up a SPECIES_DATA row by catalogue id, or undefined. */
@@ -4213,13 +4357,11 @@ function groupFurLaneClass(members) {
 function buildTimelineLaneModels() {
   if (!SPECIES_DATA || !SPECIES_DATA.length) return [];
   if (timelineViewMode === 'detailed') {
-    var inRegion = Object.create(null);
-    REGIONAL_LANES.forEach(function (lane) { lane.memberIds.forEach(function (id) { inRegion[id] = true; }); });
-    return buildRegionalLaneModels().concat(
-      buildRowOrder(SPECIES_DATA.filter(function (sp) { return !inRegion[sp.id]; })).map(function (sp) {
-        return { kind: 'species', species: sp };
-      }));
+    return buildRowOrder(SPECIES_DATA).map(function (sp) {
+      return { kind: 'species', species: sp };
+    });
   }
+  if (timelineViewMode === 'sapiens') return buildRegionalLaneModels();
   var configs = resolveSimpleTimelineGroups();
   var inGrouped = Object.create(null);
   configs.forEach(function (cfg) {
@@ -4287,7 +4429,7 @@ function speciesForGroupedLaneClick(model, t) {
 function figureMapCaption(species) {
   var label = ((species && species.name) || '').replace('Homo sapiens — ', 'H.s. ');
   var color = speciesSkinVisual(species).laneFill;
-  if (timelineViewMode !== 'detailed' && species) {
+  if (timelineViewMode === 'simple' && species) {
     var models = buildTimelineLaneModels();
     for (var i = 0; i < models.length; i++) {
       var model = models[i];
@@ -4329,7 +4471,7 @@ function refreshWalkingFigureCaptions() {
 
 /** Simple-view group whose members the side panel must list for this species, or null. */
 function panelMemberGroup(species) {
-  if (timelineViewMode === 'detailed' || !species) return null;
+  if (timelineViewMode !== 'simple' || !species) return null;
   return buildTimelineLaneModels().find(function (model) {
     return model.kind === 'group' && model.listMembersInPanel &&
       model.members.some(function (m) { return m.id === species.id; });
@@ -4484,6 +4626,7 @@ function groupLaneTooltipHtml(model) {
     (extra ? '<br><span style="color:var(--color-text-muted);font-size:11px">' + bandTipEscapeHtml(extra) + '</span>' : '') +
     '<br><span style="color:var(--color-text-muted);font-size:10px;font-family:var(--font-body)">' +
     formatTimeHtml(model.start) + ' → ' + formatTimeHtml(model.end) + '</span>' +
+    (model.isRegion ? '<br><span style="color:var(--color-text);font-size:11px">' + uiT('regionZoomHint', 'Click to bring the map closer.') + '</span>' : '') +
     (!membersLines ? '' : '<br><span style="color:var(--color-text);font-size:11px">' +
     (currentDataLang() === 'fr' ? 'Comprend :' : '<span translate="yes">Includes:</span>') + '<br>' + membersLines + '</span>')
   );
@@ -4491,53 +4634,37 @@ function groupLaneTooltipHtml(model) {
 
 /** Timeline view segmented control — active state + group aria-label (labels via data-i18n). */
 function syncTimelineViewToggleUI() {
-  var simpleBtn = document.getElementById('timeline-view-mode-simple');
-  var detailedBtn = document.getElementById('timeline-view-mode-detailed');
   var grp = document.getElementById('timeline-view-mode-group');
-  if (grp) {
-    grp.setAttribute('aria-label',
-      (typeof i18next !== 'undefined' && i18next.isInitialized)
-        ? i18next.t('ui.timelineViewGroupAria')
-        : 'How timeline rows are grouped: merged catalogue view or every lineage.');
-  }
-  if (!simpleBtn || !detailedBtn) return;
-  var isSimple = timelineViewMode === 'simple';
-  simpleBtn.classList.toggle('is-active', isSimple);
-  detailedBtn.classList.toggle('is-active', !isSimple);
-  simpleBtn.setAttribute('aria-pressed', isSimple ? 'true' : 'false');
-  detailedBtn.setAttribute('aria-pressed', (!isSimple) ? 'true' : 'false');
-  simpleBtn.tabIndex = isSimple ? 0 : -1;
-  detailedBtn.tabIndex = !isSimple ? 0 : -1;
+  if (!grp) return;
+  grp.setAttribute('aria-label',
+    (typeof i18next !== 'undefined' && i18next.isInitialized)
+      ? i18next.t('ui.timelineViewGroupAria')
+      : 'Choose a view of the timeline.');
+  grp.querySelectorAll('[data-timeline-mode]').forEach(function (btn) {
+    var on = btn.dataset.timelineMode === timelineViewMode;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.tabIndex = on ? 0 : -1;
+  });
 }
 
-/** Bind click + arrow keys on the simple/detailed segmented control (once). */
+/** Bind click + arrow keys on the segmented control of the views (once). */
 function initTimelineViewControls() {
-  var simpleBtn = document.getElementById('timeline-view-mode-simple');
-  var detailedBtn = document.getElementById('timeline-view-mode-detailed');
-  if (simpleBtn && detailedBtn && !simpleBtn.dataset.boundHo) {
-    simpleBtn.dataset.boundHo = '1';
-    detailedBtn.dataset.boundHo = '1';
-    simpleBtn.addEventListener('click', function () {
-      setTimelineViewMode('simple');
-    });
-    detailedBtn.addEventListener('click', function () {
-      setTimelineViewMode('detailed');
-    });
-    function onSegKeydown(e) {
-      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      var t = e.currentTarget;
-      if (t === simpleBtn && e.key === 'ArrowRight') {
+  var grp = document.getElementById('timeline-view-mode-group');
+  if (grp && !grp.dataset.boundHo) {
+    grp.dataset.boundHo = '1';
+    var buttons = Array.from(grp.querySelectorAll('[data-timeline-mode]'));
+    buttons.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { setTimelineViewMode(btn.dataset.timelineMode); });
+      btn.addEventListener('keydown', function (e) {
+        var to = buttons[i + ({ ArrowLeft: -1, ArrowRight: 1 }[e.key] || NaN)];
+        if (!to) return;
         e.preventDefault();
-        setTimelineViewMode('detailed');
-        detailedBtn.focus();
-      } else if (t === detailedBtn && e.key === 'ArrowLeft') {
-        e.preventDefault();
-        setTimelineViewMode('simple');
-        simpleBtn.focus();
-      }
-    }
-    simpleBtn.addEventListener('keydown', onSegKeydown);
-    detailedBtn.addEventListener('keydown', onSegKeydown);
+        setTimelineViewMode(to.dataset.timelineMode);
+        to.focus();
+      });
+    });
+    document.getElementById('whole-earth-btn').addEventListener('click', function () { zoomToRegion(null); });
   }
   syncTimelineViewToggleUI();
 }
@@ -4946,7 +5073,7 @@ function initMap() {
 // updateMapLibre() rebuilds GeoJSON sources from this list; Play calls setTime
 // often, so updateMap() is skipped when the id-set has not changed.
 function getVisibleSpecies() {
-  var list = SPECIES_DATA.filter(s => s.start <= currentTime && s.end >= currentTime);
+  var list = SPECIES_DATA.filter(s => s.start <= currentTime && s.end >= currentTime && speciesInView(s));
   if (_demoSpeciesOnly) {
     list = list.filter(function (s) { return /^sapiens-/i.test(String(s.id)); });
   }
@@ -5450,8 +5577,8 @@ function pulseMapLibreEventMarker(eventId, durationMs) {
 function updateMapLibreEvents() {
   if (!mapLibreMap || !mapLibreMap.getSource('hominine-events')) return;
   const visibleEvents = showEvents
-    ? EVENTS_DATA.filter(function (ev) {
-      if (ev.time < TIMELINE_MIN || ev.time > eventCumulativeTimeMax()) return false;
+    ? eventsInView().filter(function (ev) {
+      if (ev.time > eventCumulativeTimeMax()) return false;
       if (_demoEventAllow && !_demoEventAllow.has(ev.id)) return false;
       if (!eventFitsMapSpeciesFocus(ev)) return false;
       return true;
@@ -5476,12 +5603,19 @@ function updateMapLibreEvents() {
   syncMapLibreEventMarkers(visibleEvents);
 }
 
+/** Homo sapiens view: the names of the regions replace those of the continents, and can be clicked. */
+function regionLabelPoints() {
+  return REGIONAL_LANES.map(function (lane) {
+    return { id: lane.id, kind: 'region', code: lane.id, label: groupLaneTimelineLabel(lane), lngLat: [lane.label[1], lane.label[0]] };
+  });
+}
+
 /** Place continent/country DOM labels according to zoom and locale. */
 function updateMapLibreLabels() {
   if (!mapLibreMap) return;
   const labelLocale = countryLabelLocale();
   const zoom = mapLibreMap.getZoom();
-  const points = zoom <= 2
+  const points = zoom <= 2 && timelineViewMode === 'sapiens' ? regionLabelPoints() : zoom <= 2
     ? CONTINENT_LABEL_POINTS.map(function (p) {
       return {
         id: 'continent-' + p.code,
@@ -5510,8 +5644,8 @@ function updateMapLibreLabels() {
     }
   });
   points.forEach(function (p) {
-    const className = p.kind === 'continent' ? 'continent-label-marker' : 'country-label-marker';
-    const dataAttr = p.kind === 'continent'
+    const className = p.kind !== 'country' ? 'continent-label-marker' : 'country-label-marker';
+    const dataAttr = p.kind === 'region' ? '' : p.kind === 'continent'
       ? 'data-continent-code="' + bandTipEscapeHtml(p.code) + '"'
       : 'data-country-code="' + bandTipEscapeHtml(p.code) + '"';
     // data-source: canonical i18n string. If it still matches, do not replace innerHTML so browser
@@ -5534,9 +5668,16 @@ function updateMapLibreLabels() {
       }
       return;
     }
-    const el = document.createElement('div');
-    el.className = 'maplibre-label-marker';
-    el.style.cssText = 'pointer-events:none;';
+    const isRegion = p.kind === 'region';
+    const el = document.createElement(isRegion ? 'button' : 'div');
+    el.className = 'maplibre-label-marker' + (isRegion ? ' region-label-marker' : '');
+    if (isRegion) {
+      el.type = 'button';
+      el.dataset.regionId = p.code;
+      el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(p.code); });
+    } else {
+      el.style.cssText = 'pointer-events:none;';
+    }
     el.innerHTML = html;
     const marker = new maplibregl.Marker({ element: el })
       .setLngLat(p.lngLat)
@@ -5546,6 +5687,7 @@ function updateMapLibreLabels() {
     el.removeAttribute('aria-label');
     mapLibreLabelMarkers.set(p.id, marker);
   });
+  if (timelineViewMode === 'sapiens') syncZoomedRegion();
 }
 
 /** Arrowhead (rotated by bearing), departure dot or date of a movement. */
@@ -6189,7 +6331,7 @@ function isMobileViewport() {
 function getLaneMetrics() {
   return isMobileViewport()
     ? (isMobileTimelineExpanded() ? { h: 13, gap: 3 } : { h: 8, gap: 1 })
-    : { h: 10, gap: 1 };
+    : timelineViewMode === 'sapiens' ? { h: 14, gap: 2 } : { h: 10, gap: 1 }; // ten rows only: room for larger names
 }
 
 /** Sort species oldest-first so row 0 is the bottom lane. */
@@ -6344,14 +6486,14 @@ function initTimeline() {
       ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
       labelTxt = groupLaneTimelineLabel(model) + (model.isRegion ? ' · ' + regionArrivalText(model) : '');
       tipHtml = groupLaneTooltipHtml(model);
-      onClickSpecies = speciesForGroupedLaneClick(model, currentTime);
+      onClickSpecies = model.isRegion ? null : speciesForGroupedLaneClick(model, currentTime);
     }
 
     const lane = document.createElement('div');
     const furClass = model.kind === 'species'
       ? speciesFurLaneClass(model.species)
       : groupFurLaneClass(model.members);
-    lane.className = 'species-lane' + (model.kind === 'group' ? ' species-lane--group' : '') + (model.isRegion ? ' species-lane--region' : '') + furClass;
+    lane.className = 'species-lane' + (model.kind === 'group' ? ' species-lane--group' : '') + (model.isRegion ? ' species-lane--region' : '') + (model.isRegion && x1pct < 15 ? ' is-label-inside' : '') + furClass;
     lane.id = 'lane-' + laneDomId;
     lane.style.left = x1pct + '%';
     lane.style.width = widthPct + '%';
@@ -6398,14 +6540,11 @@ function initTimeline() {
     lane.addEventListener('blur', hideLaneTip);
 
     lane.addEventListener('click', function (e) {
-      // A region without a card for the clicked date: its tooltip says so. Opening the card of another region would mislead.
-      if (model.isRegion && !isMobileViewport()) {
-        const box = lane.getBoundingClientRect();
-        const at = e.detail && e.clientX >= box.left
-          ? linearToTime(timeToLinear(model.start) + (e.clientX - box.left) / box.width * (timeToLinear(model.end) - timeToLinear(model.start)))
-          : null;
-        const described = at === null ? model.members.length : model.members.some(function (m) { return m.start <= at && m.end >= at; });
-        if (!described) { e.stopPropagation(); return; }
+      if (model.isRegion) {
+        e.stopPropagation(); // the track would move the date
+        hideLaneTip();
+        zoomToRegion(model.id);
+        return;
       }
       const sp = model.kind === 'group' ? speciesForGroupedLaneClick(model, currentTime) : onClickSpecies;
       var focusIds = model.kind === 'group'
@@ -6425,7 +6564,6 @@ function initTimeline() {
           });
         }
       }
-      if (!sp) return; // region without a card yet
       pickSpeciesAtItsPeriod(sp);
       if (!isMobileViewport()) fitMapToVisibleNarrative({ animate: true }); // on a phone, setTime() already does it
       if (isPlaying) holdPlayOnPickedSpecies();
@@ -6434,6 +6572,7 @@ function initTimeline() {
   });
   wireRovingFocus(lanesEl, '.species-lane');
   syncRovingFocus(lanesEl);
+  syncZoomedRegion();
 
   layoutSpeciesLanesForCurrentTime();
 
@@ -6453,7 +6592,11 @@ function initTimeline() {
     { t: -10000,   label: '10 ka', minor: true },
     { t: -5000,    label: '5 ka' },
     { t: -2000,    label: '2 ka', dx: -14 },
-  ];
+  ].filter(function (kt) { return kt.t >= timelineStart; });
+  if (timelineViewMode === 'sapiens') { // more room: more dates, and the first one stays inside
+    keyTimes[0].dx = 18;
+    keyTimes.push({ t: -200000, label: '200 ka' }, { t: -70000, label: '70 ka' }, { t: -30000, label: '30 ka' }, { t: -20000, label: '20 ka', minor: true });
+  }
   keyTimes.forEach(kt => {
     const xpct = timeToLinear(kt.t) * 100;
     const tick = document.createElement('div');
@@ -6521,7 +6664,7 @@ function buildTimelineAppearMarks() {
   if (!box) return;
   box.innerHTML = '';
   (SPECIES_DATA || []).forEach(function (sp) {
-    if (typeof sp.start !== 'number' || sp.start < TIMELINE_MIN) return;
+    if (typeof sp.start !== 'number' || sp.start < timelineStart || !speciesInView(sp)) return;
     var dot = document.createElement('span');
     dot.className = 'timeline-appear-mark';
     dot.setAttribute('data-start', String(sp.start));
@@ -6613,7 +6756,7 @@ function renderMobileMilestones() {
   if (!box || mobileSheetDetent() !== 'large') return;
   const now = timeToLinear(currentTime);
   const dist = function (ev) { return Math.abs(timeToLinear(ev.time) - now); };
-  const list = EVENTS_DATA.filter(function (ev) { return dist(ev) <= 0.5 / MOBILE_TIMELINE_ZOOM; })
+  const list = eventsInView().filter(function (ev) { return dist(ev) <= 0.5 / MOBILE_TIMELINE_ZOOM; })
     .sort(function (a, b) { return a.time - b.time; });
   const key = currentDataLang() + list.map(function (ev) { return ev.id; }).join();
   if (box._key !== key) {
@@ -6717,7 +6860,7 @@ function syncTimelineBandsToSpeciesTrack() {
       const tLin = parseFloat(el.getAttribute('data-t-linear'));
       if (isNaN(tLin)) return;
       const xAbs = tr.left + tLin * tr.width;
-      el.style.left = (xAbs - br.left) + 'px';
+      el.style.left = (xAbs - (br.right - evTrack.offsetWidth)) + 'px'; // br.left would be off while the scale is animated
     });
   }
   if (typeof refreshEventsPeekIfOpen === 'function') refreshEventsPeekIfOpen();
@@ -7405,7 +7548,7 @@ function buildEventsBand() {
   band.querySelectorAll('.event-marker').forEach(function (n) { n.remove(); });
   if (typeof hideEventsPeek === 'function') hideEventsPeek();
 
-  EVENTS_DATA.forEach(ev => {
+  eventsInView().forEach(ev => {
     const tLin = timeToLinear(ev.time);
     const el = document.createElement('div');
     el.className = 'event-marker';
@@ -8169,7 +8312,7 @@ function panMobileTimeline() {
 function updateTimelineSliderValue() {
   const scrub = document.getElementById('timeline-scrubber');
   if (!scrub) return;
-  scrub.setAttribute('aria-valuemin', TIMELINE_MIN);
+  scrub.setAttribute('aria-valuemin', timelineStart);
   scrub.setAttribute('aria-valuemax', TIMELINE_MAX);
   scrub.setAttribute('aria-valuenow', Math.round(currentTime));
   // Page translators skip aria-valuetext: read the visible label, which they do translate.
@@ -8329,7 +8472,7 @@ function scheduleFitMapToVisibleNarrative() {
 
 /** Fit the map to living species’ sites / ranges / migrations. */
 function fitMapToVisibleNarrative(opts) {
-  if (!mapLibreMap) return;
+  if (!mapLibreMap || _zoomedRegionId) return;
   const visible = getVisibleSpecies();
   if (!visible.length) {
     resetMapToWorldView();
@@ -8424,7 +8567,7 @@ function wholeStoryCamera() {
 
 /** Zoom out so that every arrow on the map is in view. Does nothing when the map is already there. */
 function showWholeStory() {
-  if (!mapLibreMap || demoController.isActive()) return;
+  if (!mapLibreMap || demoController.isActive() || _zoomedRegionId) return;
   try {
     const camera = wholeStoryCamera();
     const to = mapLibreMap.project(camera.center);
@@ -8466,7 +8609,7 @@ function moveNeedleTo(time) {
 // during Play with the same set, only refresh migration cues + events.
 function setTime(time) {
   const prevTime = currentTime;
-  currentTime = Math.max(TIMELINE_MIN, Math.min(TIMELINE_MAX, time));
+  currentTime = Math.max(timelineStart, Math.min(TIMELINE_MAX, time));
   // A species picked earlier filters the map. Once the needle has left its period, that would leave the map empty.
   if (_mapFocusSpeciesIds && !getVisibleSpecies().length) {
     _mapFocusSpeciesIds = null;
@@ -8640,7 +8783,7 @@ let showEvents = true;
 // =====================================================================
 // Advances currentTime on an interval (~30 fps). startPlay / stopPlay also
 // swap the play/pause SVG and spawn or freeze walking figures.
-// Wrapping at TIMELINE_MAX jumps back to TIMELINE_MIN (loop).
+// Wrapping at TIMELINE_MAX jumps back to timelineStart (loop).
 let playInterval = null;
 let isPlaying = false;
 /** True after the person moved the needle by hand; Pause sets it back to false and freezes the figures. */
@@ -8654,7 +8797,7 @@ const _seenArrivalIds = new Set();
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
 const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about two minutes
-const PLAY_TOTAL_TICKS = 7200; // detailed view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
+const PLAY_TOTAL_TICKS = 7200; // Hominins view, and in proportion for the Homo sapiens view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
 function _playUiT(k, d) {
@@ -8711,7 +8854,7 @@ function startPlay() {
   cancelStoryEnd();
   // At the end, Play tells the story again from the beginning; elsewhere it continues from the current time.
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
-  const fromTheBeginning = freshStart || currentTime <= TIMELINE_MIN;
+  const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
   if (freshStart) {
     clearAllWalkingFigures();
@@ -8720,11 +8863,12 @@ function startPlay() {
     clearMapLibreEventMarkers();
     _lastVisibleIds = '';
     clearNarration();
-    setTime(TIMELINE_MIN);
+    setTime(timelineStart);
   }
 
   // Play tells the story of every species, seen from the world view, even when one had been picked before.
   _keepMapViewUntil = 0;
+  if (_zoomedRegionId) { _zoomedRegionId = null; syncZoomedRegion(); }
   clearMapSpeciesFocus();
   showWholeStory();
 
@@ -8732,7 +8876,11 @@ function startPlay() {
   if (typeof syncFigureVisibility === 'function') syncFigureVisibility();
   resumeAllFigureWalks();
   checkAndSpawnFigures();
-  if (fromTheBeginning) { _narration.moved = false; tellStoryWarning(); }
+  if (fromTheBeginning) {
+    _narration.moved = false;
+    tellStoryWarning();
+    if (timelineViewMode === 'sapiens') narrateSpecies(selectedSpecies); // already there at the first date: it will not “arrive”
+  }
   else resumeNarration();
 
   const speedEl = document.getElementById('play-speed');
@@ -8750,7 +8898,8 @@ function startPlay() {
     // popped in and its first walk is far enough along to be seen.
     if (playbackArrivalCues && performance.now() < _introHoldUntil) return;
     const speed = parseFloat(speedEl ? speedEl.value : '1');
-    const totalLogRange = 1;
+    // Same pace in years when the view starts later (Homo sapiens).
+    const totalLogRange = Math.log10(TIMELINE_MIN / TIMELINE_MAX) / Math.log10(timelineStart / TIMELINE_MAX);
     const stepPerTick = (totalLogRange / (tellsShortStory() ? PLAY_TOTAL_TICKS_SIMPLE : PLAY_TOTAL_TICKS)) * speed;
     const currentLinear = timeToLinear(currentTime);
     // Simple view: hurry to the next chapter once a text is finished, to avoid long silences.
@@ -8835,7 +8984,7 @@ function startTimelineFromOrigin() {
   clearNarration();
   if (typeof clearAllWalkingFigures === 'function') clearAllWalkingFigures();
   _lastVisibleIds = '';
-  setTime(TIMELINE_MIN);
+  setTime(timelineStart);
   if (typeof resetMapToWorldView === 'function') resetMapToWorldView();
   startPlay();
 }
@@ -8963,7 +9112,7 @@ function speciesOnStage(id) {
 
 /** Species whose period begins between two dates, oldest first. */
 function speciesArriving(from, to) {
-  return SPECIES_DATA.filter(function (s) { return s.start > from && s.start <= to; })
+  return SPECIES_DATA.filter(function (s) { return s.start > from && s.start <= to && speciesInView(s); })
     .sort(function (a, b) { return a.start - b.start; });
 }
 
@@ -8971,7 +9120,7 @@ function speciesArriving(from, to) {
 function spokenMovementsArriving(from, to) {
   const out = [];
   if (tellsShortStory()) return out;
-  SPECIES_DATA.forEach(function (s) {
+  SPECIES_DATA.filter(speciesInView).forEach(function (s) {
     s.migrations.forEach(function (m, index) {
       if (m.spokenText && m.dateFrom > from && m.dateFrom <= to) out.push({ species: s, index: index });
     });
@@ -9408,7 +9557,7 @@ function syncTellButton() {
 /** Previous / next buttons of both stories. The short one only stops at the species it tells. */
 function stepSpecies(step) {
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
-  const order = SPECIES_DATA.filter(function (s) { return s.id === id || !tellsShortStory() || s.storyText; })
+  const order = SPECIES_DATA.filter(speciesInView).filter(function (s) { return s.id === id || !tellsShortStory() || s.storyText; })
     .sort(function (a, b) { return a.start - b.start; });
   const at = order.findIndex(function (s) { return s.id === id; });
   const target = at < 0 ? order[0] : order[at + step];
@@ -17669,7 +17818,7 @@ var demoController = (function () {
   function sapiensLaneEl() {
     return document.getElementById('lane-grp-sapiens')
       || document.querySelector('[data-id="grp-sapiens"]')
-      || document.getElementById('lane-reg-africa');
+      || document.querySelector('[id^="lane-sapiens-"]');
   }
 
   function sapiensFigureEl() {
@@ -18050,7 +18199,7 @@ var demoController = (function () {
   function stepViews() {
     setTimelineViewMode('simple');
     document.documentElement.classList.add('demo-all-lanes');
-    var text = say('demoStepViews', 'The simple view will tell a short story. The detailed view will tell the story of each species.');
+    var text = say('demoStepViews', 'The Discovery view will tell a short story. The Hominins view will tell the story of each species. The Homo sapiens view will follow our own species, region by region.');
     var simple = document.getElementById('timeline-view-mode-simple');
     var detailed = document.getElementById('timeline-view-mode-detailed');
     placeTooltip(text, [spotlight(simple, 'demo-btn-spotlight')], 'header');
@@ -18059,7 +18208,11 @@ var demoController = (function () {
       setTimelineViewMode('detailed');
       simple.classList.remove('demo-btn-spotlight');
       layOutBubble([spotlight(detailed, 'demo-btn-spotlight')], 'header');
-    }, readingTime(text) / 2);
+    }, readingTime(text) / 3);
+    addTimer(function () {
+      detailed.classList.remove('demo-btn-spotlight');
+      layOutBubble([spotlight(document.getElementById('timeline-view-mode-sapiens'), 'demo-btn-spotlight')], 'header');
+    }, readingTime(text) * 2 / 3);
   }
 
   function stepVoice() {
@@ -18307,7 +18460,7 @@ window.startGuidedDemo = function () { demoController.start(); };
 // BOOT
 // =====================================================================
 // Called once data is in memory. Wires timeline, theme, play, map load,
-// then setTime(TIMELINE_MIN) so the first paint matches the needle.
+// then setTime(timelineStart) so the first paint matches the needle.
 function bootApp() {
   loadTimelineViewModeFromStorage();
   initTimeline();
@@ -18329,7 +18482,7 @@ function bootApp() {
     if (window.demoController && window.demoController.isActive()) return;
     if (typeof isPlaying !== 'undefined' && isPlaying) return;
     // Map created after the timeout: keep the date the visitor has reached.
-    if (!mapHasFailed()) setTime(TIMELINE_MIN);
+    if (!mapHasFailed()) setTime(timelineStart);
     updateMap();
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
@@ -18710,7 +18863,7 @@ const TRANSLATIONS = {
         uncertaintyEvid_EVOLUTIONARY_INFERENCE: 'Inferred via evolutionary comparison or modelling.',
         uncertaintyEvid_MEDIA_NARRATIVE: 'Mostly media relay, weakly anchored in primary sources.',
         uncertaintyEvid_UNASSESSED: 'Evidence type not yet assessed.',
-        timelineViewGroupAria: 'Control how timeline rows are grouped (merged view or full catalogue rows).',
+        timelineViewGroupAria: 'Choose a view: Discovery (related species share a row), Hominins (one row per species) or Homo sapiens (one row per region).',
         voice: 'Voice', voiceAria: 'Voice: read the texts aloud',
         voiceTitle: 'Read the text of each species aloud as it appears',
         storyPrev: 'Previous',
@@ -18730,14 +18883,18 @@ const TRANSLATIONS = {
         tutoIntro: 'Introduction',
         tutoIntroSub: 'How it works',
         tutoShort: 'Short story',
-        tutoShortSub: 'Simple view',
+        tutoShortSub: '“Discovery” view',
         tutoLong: 'Detailed story',
-        tutoLongSub: 'Detailed view',
+        tutoLongSub: '“Hominins” view',
         tellShort: 'Play the short story', tellDetailed: 'Play the detailed story',
         tellStop: 'Stop the story',
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
-        timelineViewSimple: 'Simple view',
-        timelineViewDetailed: 'Detailed view',
+        timelineViewSimple: 'Discovery',
+        wholeEarth: 'Whole Earth',
+        regionFirstPresence: 'First known presence',
+        regionNoCard: 'There is no card yet for this region at this date.',
+        regionZoomHint: 'Click to bring the map closer.',
+        timelineViewDetailed: 'Hominins',
         mobileTimelineExpand: 'Show full timeline',
         mobileTimelineEnlarge: 'Show the list of milestones',
         mobileMilestonesTitle: 'Milestones around this date',
@@ -18766,7 +18923,7 @@ const TRANSLATIONS = {
         demoStep1: 'This is Homo sapiens, our own species. Its story begins in Africa.',
         demoStep2: 'The timeline will take you through time. The arrows on the map will show you the movements.',
         demoStep4: 'Here is an object found by researchers. You will be able to click on it to learn more.',
-        demoStepViews: 'The simple view will tell a short story. The detailed view will tell the story of each species.',
+        demoStepViews: 'The Discovery view will tell a short story. The Hominins view will tell the story of each species. The Homo sapiens view will follow our own species, region by region.',
         demoStepVoice: 'This button will turn the voice on or off.',
         demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play the short or the detailed story.',
         demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
@@ -18927,7 +19084,7 @@ const TRANSLATIONS = {
         uncertaintyEvid_EVOLUTIONARY_INFERENCE: 'Inféré par comparaison évolutive ou modélisation.',
         uncertaintyEvid_MEDIA_NARRATIVE: 'Surtout un relais médiatique, faiblement ancré dans les sources primaires.',
         uncertaintyEvid_UNASSESSED: 'Type de preuve pas encore évalué.',
-        timelineViewGroupAria: 'Regroupement des lignes de la frise (vue fusionnée ou catalogue complet).',
+        timelineViewGroupAria: 'Choisir une vue : Découverte (espèces regroupées), Hominines (une ligne par espèce) ou Homo sapiens (une ligne par région).',
         voice: 'Voix', voiceAria: 'Voix : lire les textes à voix haute',
         voiceTitle: 'Lire à voix haute le texte de chaque espèce quand elle apparaît',
         storyPrev: 'Précédent',
@@ -18947,14 +19104,18 @@ const TRANSLATIONS = {
         tutoIntro: 'Découverte',
         tutoIntroSub: 'Comment ça marche',
         tutoShort: 'Récit court',
-        tutoShortSub: 'Vue simple',
+        tutoShortSub: 'Vue « Découverte »',
         tutoLong: 'Récit détaillé',
-        tutoLongSub: 'Vue détaillée',
+        tutoLongSub: 'Vue « Hominines »',
         tellShort: 'Lancer le récit court', tellDetailed: 'Lancer le récit détaillé',
         tellStop: 'Arrêter le récit',
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
-        timelineViewSimple: 'Vue simple',
-        timelineViewDetailed: 'Vue détaillée',
+        timelineViewSimple: 'Découverte',
+        wholeEarth: 'Toute la Terre',
+        regionFirstPresence: 'Première présence connue',
+        regionNoCard: 'Pas encore de fiche pour cette région à cette date.',
+        regionZoomHint: 'Cliquer pour rapprocher la carte.',
+        timelineViewDetailed: 'Hominines',
         mobileTimelineExpand: 'Afficher la frise complète',
         mobileTimelineEnlarge: 'Afficher la liste des jalons',
         mobileMilestonesTitle: 'Jalons autour de cette date',
@@ -18983,7 +19144,7 @@ const TRANSLATIONS = {
         demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
         demoStep2: 'La frise vous fera voyager dans le temps. Sur la carte, les flèches vous montreront les déplacements.',
         demoStep4: 'Voici un objet retrouvé par les chercheurs. Vous pourrez cliquer dessus pour en savoir plus.',
-        demoStepViews: 'La vue simple fera un récit court. La vue détaillée racontera chaque espèce.',
+        demoStepViews: 'La vue Découverte fera un récit court. La vue Hominines racontera chaque espèce. La vue Homo sapiens suivra notre espèce, région par région.',
         demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
         demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette découverte, ou lancer le récit court ou le récit détaillé.',
         demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
@@ -19742,11 +19903,11 @@ bootWelcome();
           </button>
           <button id="burger-story-short" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
-            <strong data-i18n="ui.tutoShort">Short story</strong><span data-i18n="ui.tutoShortSub">Simple view</span>
+            <strong data-i18n="ui.tutoShort">Short story</strong><span data-i18n="ui.tutoShortSub">“Discovery” view</span>
           </button>
           <button id="burger-story-long" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
-            <strong data-i18n="ui.tutoLong">Detailed story</strong><span data-i18n="ui.tutoLongSub">Detailed view</span>
+            <strong data-i18n="ui.tutoLong">Detailed story</strong><span data-i18n="ui.tutoLongSub">“Hominins” view</span>
           </button>
         </div>
       </div>
