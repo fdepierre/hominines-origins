@@ -825,12 +825,12 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bouzouggar et al., PNAS 104:9964 (2007) 10.1073/pnas.0703877104",
       "description": {
-        "fr": "Nassarius perforés — Skhul (Israël) 140–100 ka ; Taforalt (Maroc) 82 ka. Premières parures symboliques.",
-        "en": "Perforated Nassarius — Skhul (Israel) 140–100 ka; Taforalt (Morocco) 82 ka. First symbolic ornaments."
+        "fr": "Nassarius perforés — Skhul (Levant) 140–100 ka ; Taforalt (Maroc) 82 ka. Premières parures symboliques.",
+        "en": "Perforated Nassarius — Skhul (Levant) 140–100 ka; Taforalt (Morocco) 82 ka. First symbolic ornaments."
       },
       "location": {
         "@type": "Place",
-        "name": "Skhul, Israel",
+        "name": "Skhul, Levant",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.67,
@@ -842,8 +842,8 @@
         "en": "Shells worn as ornaments?"
       },
       "hominin:plainText": {
-        "fr": "En Israël et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
-        "en": "In Israel and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
+        "fr": "Dans le Levant et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
+        "en": "In the Levant and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
       },
       "hominin:plainOpen": {
         "fr": "Un coquillage peut aussi se percer naturellement : il faut examiner chaque trou et ses traces d’usure.",
@@ -905,12 +905,12 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
       "description": {
-        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, Israël. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
-        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, Israel. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
+        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, dans le Levant. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
+        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, in the Levant. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
       },
       "location": {
         "@type": "Place",
-        "name": "Tinshemet Cave, Israel",
+        "name": "Tinshemet Cave, Levant",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.6,
@@ -922,8 +922,8 @@
         "en": "The dead, carefully buried"
       },
       "hominin:plainText": {
-        "fr": "Dans une grotte d’Israël, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
-        "en": "In a cave in Israel, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
+        "fr": "Dans une grotte du Levant, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
+        "en": "In a cave in the Levant, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas avec certitude à quel groupe humain appartenaient ces morts. Plusieurs groupes de la région semblent avoir partagé les mêmes gestes.",

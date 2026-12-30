@@ -1048,6 +1048,101 @@ async function runUnitTests() {
     assert(st.gone, 'the periods stay in the Homo sapiens view');
   });
 
+  await test('Every inhabited region has a figure in the Homo sapiens view, from a card or of its own', async () => {
+    const st = await page.evaluate(() => {
+      const at = (t) => { moveNeedleTo(t); return REGIONAL_LANES.filter(regionNeedsFigure).map((l) => l.id); };
+      setTimelineViewMode('sapiens');
+      const out = { birth: at(-300000), leaving: at(-60000), farming: at(-8000) };
+      const carded = REGIONAL_LANES.filter((l) => (l.memberIds || []).map(speciesRecordByCatalogueId).some((s) => s.start <= -8000 && s.end >= -8000)).map((l) => l.id);
+      out.all = REGIONAL_LANES.every((l) => carded.includes(l.id) !== out.farming.includes(l.id));
+      out.skins = REGIONAL_LANES.every((l) => l.presence.every((x) => [x.start, x.end].every((t) => {
+        moveNeedleTo(t);
+        return !regionNeedsFigure(l) || l.figureLeaves || (regionSkinNow(l) && regionSkinNow(l).source[1]);
+      })));
+      moveNeedleTo(-8000);
+      zoomToRegion('reg-east-asia');
+      out.basis = !!document.querySelector('#panel-content a[href*="doi.org/10.1093/molbev/msw003"]');
+      out.panel = document.getElementById('panel-content').textContent.includes(pickLang(SAPIENS_PERIODS[2].regions['reg-east-asia'], ''));
+      zoomToRegion(null);
+      setTimelineViewMode('simple');
+      out.gone = !REGIONAL_LANES.some(regionNeedsFigure);
+      return out;
+    });
+    assert(!st.birth.length, `no figure outside Africa at the beginning (${st.birth})`);
+    assert(st.leaving.includes('reg-africa'), 'someone stays in Africa when others leave');
+    assert(st.all && st.farming.includes('reg-oceania'), `a card or a figure for each region (${st.farming})`);
+    assert(st.skins && st.basis, 'the skin colour of each figure rests on an article, named in the panel');
+    assert(st.panel, 'a region without a card shows its text of the period');
+    assert(st.gone, 'these figures stay in the Homo sapiens view');
+  });
+
+  await test('The story of the Homo sapiens view tells the shared periods, then every region', async () => {
+    const st = await page.evaluate(() => {
+      setNarration(false);
+      setTimelineViewMode('sapiens');
+      showSapiensPeriod(SAPIENS_PERIODS[1]);
+      stepSpecies(1);
+      const farming = SAPIENS_PERIODS[2];
+      const silent = !_narration.busy;
+      startPlay();
+      const out = {
+        silent,
+        moved: currentTime === farming.at,
+        common: _narration.period && _narration.period.period === 'farming' && _narration.period.region === null,
+        regions: _narration.queue.map((x) => x.region).join() === REGIONAL_LANES.map((l) => l.id).join(),
+        spoken: periodSpokenText({ period: 'farming', region: 'reg-west-asia' }),
+        shown: farming.regions['reg-west-asia'].en,
+      };
+      speakNextInQueue();
+      out.marked = [...document.querySelectorAll('.period-regions .is-told')].map((el) => el.dataset.regionText).join();
+      stopPlay();
+      clearNarration();
+      out.cleared = !document.querySelector('.is-told');
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.silent, 'outside Play, Next shows the period without reading it');
+    assert(st.moved && st.common && st.regions, 'Next goes to the next period: the common text, then the regions in the order of the rows');
+    assert(st.shown.includes('(Israel,') && !st.spoken.includes('(Israel,') && st.spoken.includes('Syria'), 'the list of countries is shown, not spoken');
+    assert(st.marked === 'reg-africa' && st.cleared, `the region being told is marked (${st.marked})`);
+  });
+
+  await test('A click on a species shows it in silence, and the card button reads that card only', async () => {
+    const st = await page.evaluate(() => {
+      stopStory();
+      setTimelineViewMode('detailed');
+      const sp = SPECIES_DATA.find((s) => s.id === 'neanderthal');
+      document.querySelector('.species-lane[data-id="neanderthal"]').click();
+      const out = { shown: selectedSpecies === sp, silent: !_narration.busy };
+      const time = currentTime;
+      const button = () => document.querySelector('[data-tell-story]');
+      button().click();
+      out.reads = _narration.busy && _narration.id === sp.id && !_narration.queue.length && !isPlaying;
+      out.still = currentTime === time && button().dataset.telling === 'true';
+      button().click();
+      out.stopped = !_narration.busy && button().dataset.telling === 'false';
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.shown && st.silent, 'the click shows the card and reads nothing');
+    assert(st.reads && st.still && st.stopped, `the button reads the card, the date does not move, a second press stops it (${JSON.stringify(st)})`);
+  });
+
+  await test('Homo antecessor is shown in the Hominins view only', async () => {
+    const st = await page.evaluate(() => {
+      const row = () => !!document.querySelector('.species-lane[data-id="antecessor"]');
+      const onMap = () => getVisibleSpecies().some((s) => s.id === 'antecessor');
+      setTimelineViewMode('detailed');
+      setTime(-900000);
+      selectSpecies(SPECIES_DATA.find((s) => s.id === 'antecessor'));
+      const out = { detailed: row() && onMap() };
+      setTimelineViewMode('simple');
+      out.simple = row() || onMap() || selectedSpecies.id === 'antecessor';
+      return out;
+    });
+    assert(st.detailed && !st.simple, `row, map and card (${JSON.stringify(st)})`);
+  });
+
   // ─── close ────────────────────────────────────────────────────────────────
   await browser.close();
   return errors;
