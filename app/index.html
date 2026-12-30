@@ -2001,6 +2001,34 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
 }
 #whole-earth-btn[hidden] { display: none; }
 .region-panel-text { padding: 0 var(--space-6); margin: var(--space-4) 0 0; line-height: 1.5; }
+/* Homo sapiens view: periods shared by all regions. */
+.period-panel { padding: var(--space-6); line-height: 1.5; }
+.period-panel p { margin: 0; }
+.period-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: var(--space-6); }
+.period-step, .period-band-btn {
+  --period-fill: var(--color-surface);
+  background: var(--period-fill);
+  color: var(--color-text);
+  border: 1px solid var(--color-text);
+  font: 700 14px/1.2 var(--font-body);
+  cursor: pointer;
+}
+.period-step { min-height: 44px; padding: 4px 8px; }
+.period-step[aria-pressed="true"], .period-band-btn[aria-pressed="true"] { --period-fill: var(--color-text); color: var(--color-surface); }
+.period-panel .period-panel-title { margin: 0; font-size: 1.25rem; line-height: 1.2; }
+.period-panel .period-panel-date { margin: 4px 0 var(--space-4); color: var(--color-primary); font-weight: 700; }
+.period-regions { margin: var(--space-4) 0; padding: 0; list-style: none; }
+.period-regions li { padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+.period-regions button { min-height: 28px; padding: 0; background: none; border: 0; color: var(--color-text); font: 700 1rem/1.4 var(--font-body); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.period-panel .period-panel-note { margin-top: var(--space-3); font-size: 14px; }
+#period-band { position: relative; z-index: 21; height: 26px; margin-bottom: 4px; }
+#period-band[hidden] { display: none; }
+.period-band-btn { position: absolute; top: 0; height: 26px; padding: 0 6px; overflow: hidden; font-size: 13px; text-overflow: ellipsis; white-space: nowrap; border-width: 0 0 1px; }
+/* No sharp limit: a period fades in, since it does not begin everywhere at once. */
+.period-band-btn + .period-band-btn { background: linear-gradient(to right, transparent, var(--period-fill) 28px); }
+.period-band-btn[aria-pressed="false"] { --period-fill: color-mix(in srgb, var(--color-border) 35%, var(--color-surface)); }
+@media (min-width: 769px) { .period-steps { display: none; } }
+@media (max-width: 768px) { #period-band { display: none; } }
 .region-label-marker { padding: 6px; background: none; border: 0; cursor: pointer; }
 .region-label-marker .continent-label-marker { letter-spacing: 0.02em; text-transform: none; }
 .region-label-marker:hover .continent-label-marker,
@@ -3692,6 +3720,9 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <!-- Vertical needle shaft UNDER species lanes so lane labels aren't covered; handle is sibling below -->
       <div class="timeline-full-needle" id="timeline-full-needle" aria-hidden="true"></div>
 
+      <!-- Homo sapiens view: periods shared by all regions (buildPeriodBand) -->
+      <div id="period-band" data-testid="period-band" role="group" data-i18n-aria="ui.periodChoose" aria-label="Periods shared by all regions" hidden></div>
+
       <!-- Row 2: species lanes track -->
       <div class="timeline-species-track" id="timeline-species-track">
         <div class="timeline-rail"></div>
@@ -4078,6 +4109,282 @@ const REGIONAL_LANES = [
   },
 ];
 
+/**
+ * Homo sapiens view: four periods shared by every region, so that the story is told once, for all of them together.
+ * Only a beginning is given, because periods overlap and do not begin everywhere at the same time. `start`: earliest
+ * known date; `at`: date shown by a click. A region's text names the subregion with some of today's countries, then the site and its country. A region without a text is covered by `elsewhere`. Never rank the regions.
+ * Sources of every sentence: section "Periods shared by all regions" of data/Hominins-Morphology-Pigmentation.md,
+ * to be updated together with this list.
+ */
+const SAPIENS_PERIODS = [
+  {
+    id: 'birth',
+    start: -315000,
+    at: -300000,
+    name: { fr: 'Naître en Afrique', en: 'Born in Africa' },
+    story: {
+      fr: 'Notre histoire commence en Afrique, pour tout le monde. D’autres humains vivent alors en Europe et en Asie.',
+      en: 'Our story begins in Africa, for everyone. Other humans then live in Europe and Asia.',
+    },
+    regions: {
+      'reg-africa': {
+        fr: 'En Afrique du Nord (Maroc, Algérie, Égypte, etc.), les plus anciens Homo sapiens connus vivent à Jebel Irhoud, au Maroc. Plus tard, en Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), d’autres vivent à Omo Kibish, en Éthiopie.',
+        en: 'In North Africa (Morocco, Algeria, Egypt, etc.), the oldest known Homo sapiens live at Jebel Irhoud, Morocco. Later, in East Africa (Ethiopia, Kenya, Tanzania, etc.), others live at Omo Kibish, Ethiopia.',
+      },
+    },
+    elsewhere: {
+      fr: 'Dans les autres régions, aucune trace n’est retenue ici. Des fossiles y sont proposés, mais leur âge est contesté.',
+      en: 'In the other regions, no trace is kept here. Fossils have been proposed, but their age is contested.',
+    },
+  },
+  {
+    id: 'peopling',
+    start: -130000,
+    at: -45000,
+    name: { fr: 'Peupler la Terre', en: 'Peopling the Earth' },
+    story: {
+      fr: 'Des humains atteignent peu à peu toutes les régions. Ils vivent de chasse, de pêche et de cueillette. En Europe et en Asie, d’autres humains étaient déjà là.',
+      en: 'Humans gradually reach every region. They live by hunting, fishing and gathering. In Europe and Asia, other humans were already there.',
+    },
+    regions: {
+      'reg-africa': {
+        fr: 'En Afrique australe (Afrique du Sud, Namibie, Botswana, etc.), des humains percent des coquillages à Blombos, en Afrique du Sud, il y a environ 75 000 ans.',
+        en: 'In southern Africa (South Africa, Namibia, Botswana, etc.), humans pierce shells at Blombos, South Africa, about 75,000 years ago.',
+      },
+      'reg-west-asia': {
+        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des humains vivent à Skhul et à Qafzeh, en Israël, à partir d’environ 130 000 ans. Une autre présence est connue à Manot, aussi en Israël, vers 55 000 ans, d’après un seul crâne.',
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), humans live at Skhul and Qafzeh, Israel, from about 130,000 years ago. Another presence is known at Manot, also in Israel, about 55,000 years ago, from a single skull.',
+      },
+      'reg-europe': {
+        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des humains vivent à Ranis, en Allemagne, il y a environ 47 500 ans.',
+        en: 'In Western Europe (Germany, France, Belgium, etc.), humans live at Ranis, Germany, about 47,500 years ago.',
+      },
+      'reg-central-asia': {
+        fr: 'Dans l’est du Kazakhstan, des outils trouvés à Ushbulak ont environ 45 000 ans. On ne sait pas avec certitude qui les a faits.',
+        en: 'In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years old. Who made them is not known for certain.',
+      },
+      'reg-north-asia': {
+        fr: 'Dans l’ouest de la Sibérie, en Russie, un homme vit à Ust’-Ishim il y a environ 45 000 ans. Son ADN a été lu.',
+        en: 'In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000 years ago. His DNA was read.',
+      },
+      'reg-south-asia': {
+        fr: 'Au Sri Lanka, des humains vivent dans la grotte de Fa-Hien il y a environ 48 000 ans. Dans le nord de l’Inde, des outils trouvés à Dhaba sont plus anciens, sans restes humains.',
+        en: 'In Sri Lanka, humans live in Fa-Hien cave about 48,000 years ago. In northern India, tools found at Dhaba are older, without human remains.',
+      },
+      'reg-east-asia': {
+        fr: 'Dans le nord de la Chine, une personne vit à Tianyuan, près de Pékin, il y a environ 40 000 ans.',
+        en: 'In northern China, a person lives at Tianyuan, near Beijing, about 40,000 years ago.',
+      },
+      'reg-southeast-asia': {
+        fr: 'Des humains vivent en Asie du Sud-Est il y a 50 000 ans. Des fossiles seraient plus vieux, sur le continent à Tam Pà Ling, au Laos, et dans les îles à Lida Ajer, à Sumatra, en Indonésie ; leur âge est discuté.',
+        en: 'Humans live in Southeast Asia 50,000 years ago. Some fossils may be older, on the mainland at Tam Pà Ling, Laos, and in the islands at Lida Ajer, on Sumatra, Indonesia; their age is debated.',
+      },
+      'reg-oceania': {
+        fr: 'En Australie, l’arrivée des humains est débattue : il y a environ 65 000 ans à Madjedbebe, dans le nord, ou plus tard, vers 50 000 ans.',
+        en: 'In Australia, the arrival of humans is debated: about 65,000 years ago at Madjedbebe, in the north, or later, about 50,000.',
+      },
+      'reg-americas': {
+        fr: 'En Amérique du Nord (Canada, États-Unis, Mexique), des humains vivent il y a au moins 13 500 ans. Des traces de pas plus anciennes sont connues à White Sands, aux États-Unis, mais leur âge est débattu.',
+        en: 'In North America (Canada, United States, Mexico), humans live at least 13,500 years ago. Older footprints are known at White Sands, United States, but their age is debated.',
+      },
+    },
+  },
+  {
+    id: 'farming',
+    start: -11700,
+    at: -7000,
+    name: { fr: 'Cultiver et élever', en: 'Growing and herding' },
+    story: {
+      fr: 'Dans plusieurs régions, des humains commencent à cultiver des plantes ou à élever des animaux, chacun avec les espèces de chez lui ou venues d’ailleurs. Beaucoup continuent à chasser, à pêcher et à cueillir : aucun mode de vie n’est en avance sur un autre.',
+      en: 'In several regions, humans begin to grow plants or herd animals, with local species or species from elsewhere. Many go on hunting, fishing and gathering: no way of life is ahead of another.',
+    },
+    regions: {
+      'reg-africa': {
+        fr: 'Au Sahara (Algérie, Libye, Tchad, etc.), alors plus vert, des éleveurs utilisent du lait à Takarkori, en Libye, il y a environ 7 000 ans. Dans l’est du Soudan, du sorgho est cultivé il y a plus de 5 000 ans.',
+        en: 'In the Sahara (Algeria, Libya, Chad, etc.), greener then, herders use milk at Takarkori, Libya, about 7,000 years ago. In eastern Sudan, sorghum is grown more than 5,000 years ago.',
+      },
+      'reg-west-asia': {
+        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des céréales encore sauvages sont cultivées, par exemple à Jerf el Ahmar, en Syrie. Puis, en Anatolie (Turquie), des chèvres et des moutons sont élevés à Aşıklı Höyük.',
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), still-wild cereals are grown, for example at Jerf el Ahmar, Syria. Then, in Anatolia (Turkey), goats and sheep are raised at Aşıklı Höyük.',
+      },
+      'reg-europe': {
+        fr: 'Des agriculteurs arrivent d’Anatolie (Turquie). En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard, à Blätterhöhle, en Allemagne.',
+        en: 'Farmers arrive from Anatolia (Turkey). In Western Europe (Germany, France, Belgium, etc.), hunter-gatherers still live near them thousands of years later, at Blätterhöhle, Germany.',
+      },
+      'reg-central-asia': {
+        fr: 'Dans les steppes du nord du Kazakhstan, à Botai, des humains vivent surtout du cheval il y a environ 5 500 ans. Élevage ou chasse : c’est débattu.',
+        en: 'In the steppes of northern Kazakhstan, at Botai, humans live mostly from horses about 5,500 years ago. Herding or hunting: it is debated.',
+      },
+      'reg-north-asia': {
+        fr: 'Dans le sud de la Sibérie, en Russie, des humains chassent le cerf et pêchent près du lac Baïkal, sans agriculture.',
+        en: 'In southern Siberia, Russia, humans hunt deer and fish near Lake Baikal, without farming.',
+      },
+      'reg-south-asia': {
+        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), des humains vivent de l’agriculture à Mehrgarh, au Pakistan. Une étude récente place ce début il y a environ 7 000 ans, et non 10 000 ; c’est débattu.',
+        en: 'In the Indus region (Pakistan, north-western India), humans live by farming at Mehrgarh, Pakistan. A recent study places its beginning about 7,000 years ago, not 10,000; it is debated.',
+      },
+      'reg-east-asia': {
+        fr: 'Dans le nord de la Chine, du millet est cultivé. Dans l’est de la Chine, près du bas Yangzi, c’est du riz. Les dates des débuts sont débattues.',
+        en: 'In northern China, millet is grown. In eastern China, near the lower Yangtze, it is rice. The dates of the beginnings are debated.',
+      },
+      'reg-southeast-asia': {
+        fr: 'Dans les îles d’Asie du Sud-Est (Indonésie, Timor oriental, Philippines, etc.), des chasseurs-cueilleurs de Timor et d’Alor se nourrissent moins sur la côte et davantage dans la forêt.',
+        en: 'In the islands of Southeast Asia (Indonesia, Timor-Leste, Philippines, etc.), hunter-gatherers of Timor and Alor feed less on the coast and more in the forest.',
+      },
+      'reg-oceania': {
+        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains cultivent des bananiers et des ignames à Kuk, en Papouasie-Nouvelle-Guinée, il y a environ 7 000 ans. Cette agriculture est née sur place.',
+        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans grow bananas and yams at Kuk, Papua New Guinea, about 7,000 years ago. This farming began there.',
+      },
+      'reg-americas': {
+        fr: 'En Amazonie (Brésil, Pérou, Bolivie, etc.), du manioc et des courges sont cultivés dans les Llanos de Moxos, en Bolivie, il y a environ 10 000 ans. En Mésoamérique (Mexique, Guatemala, Belize, etc.), les plus anciennes traces de maïs ont environ 8 700 ans, dans la vallée du Balsas, au Mexique.',
+        en: 'In Amazonia (Brazil, Peru, Bolivia, etc.), manioc and squash are grown in the Llanos de Moxos, Bolivia, about 10,000 years ago. In Mesoamerica (Mexico, Guatemala, Belize, etc.), the oldest traces of maize are about 8,700 years old, in the Balsas valley, Mexico.',
+      },
+    },
+  },
+  {
+    id: 'villages',
+    start: -5000,
+    at: -4000,
+    name: { fr: 'Vivre plus nombreux', en: 'Living in larger groups' },
+    story: {
+      fr: 'Des villages grandissent et des villes apparaissent dans plusieurs régions. Ailleurs, des humains vivent toujours de chasse, de pêche et de cueillette.',
+      en: 'Villages grow and cities appear in several regions. Elsewhere, humans still live by hunting, fishing and gathering.',
+    },
+    regions: {
+      'reg-africa': {
+        fr: 'En Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), des éleveurs construisent ensemble un grand cimetière à Lothagam, au Kenya, il y a environ 5 000 ans. Au Sahara, dans le nord du Mali, le mil devient peu à peu une plante domestique.',
+        en: 'In East Africa (Ethiopia, Kenya, Tanzania, etc.), herders build a large cemetery together at Lothagam, Kenya, about 5,000 years ago. In the Sahara, in northern Mali, pearl millet gradually becomes a domestic plant.',
+      },
+      'reg-west-asia': {
+        fr: 'En Mésopotamie (Irak, Syrie, etc.), Our, dans le sud de l’Irak, est une ville étendue, avec des faubourgs.',
+        en: 'In Mesopotamia (Iraq, Syria, etc.), Ur, in southern Iraq, is a wide city with suburbs.',
+      },
+      'reg-europe': {
+        fr: 'Dans le nord-ouest de l’Europe (Royaume-Uni, Irlande), des humains bâtissent Stonehenge, en Angleterre, en plusieurs étapes.',
+        en: 'In north-western Europe (United Kingdom, Ireland), humans build Stonehenge, England, in several stages.',
+      },
+      'reg-central-asia': {
+        fr: 'Dans les montagnes de l’est du Kazakhstan, à Tasbas et à Begash, des éleveurs utilisent du blé et du millet il y a plus de 4 000 ans.',
+        en: 'In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders use wheat and millet more than 4,000 years ago.',
+      },
+      'reg-north-asia': {
+        fr: 'Dans le sud de la Sibérie, en Russie, des humains vivent de chasse et de pêche près du lac Baïkal. Des éleveurs y arrivent il y a environ 3 400 ans.',
+        en: 'In southern Siberia, Russia, humans live by hunting and fishing near Lake Baikal. Herders arrive there about 3,400 years ago.',
+      },
+      'reg-south-asia': {
+        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), de grandes villes se développent, comme Mohenjo-daro, au Pakistan, et Rakhigarhi, en Inde. On n’y connaît ni palais ni tombe royale.',
+        en: 'In the Indus region (Pakistan, north-western India), large cities grow, such as Mohenjo-daro, Pakistan, and Rakhigarhi, India. No palace or royal tomb is known there.',
+      },
+      'reg-east-asia': {
+        fr: 'Dans l’est de la Chine, près du bas Yangzi, Liangzhu, une ville du riz, s’entoure de barrages et de digues.',
+        en: 'In eastern China, near the lower Yangtze, Liangzhu, a city of rice, surrounds itself with dams and levees.',
+      },
+      'reg-southeast-asia': {
+        fr: 'En Asie du Sud-Est continentale (Vietnam, Laos, Thaïlande, etc.), des agriculteurs venus du nord se mêlent aux chasseurs-cueilleurs à Man Bac, au Vietnam, il y a environ 4 000 ans.',
+        en: 'In mainland Southeast Asia (Vietnam, Laos, Thailand, etc.), farmers from the north mix with hunter-gatherers at Man Bac, Vietnam, about 4,000 years ago.',
+      },
+      'reg-oceania': {
+        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains s’installent à Teouma, au Vanuatu, il y a environ 3 000 ans. Ils pêchent, chassent et élèvent quelques animaux.',
+        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans settle at Teouma, Vanuatu, about 3,000 years ago. They fish, hunt and raise a few animals.',
+      },
+      'reg-americas': {
+        fr: 'Dans les Andes et sur leur côte (Pérou, Équateur, Bolivie, etc.), des humains bâtissent de grands monuments à Caral, au Pérou.',
+        en: 'In the Andes and along their coast (Peru, Ecuador, Bolivia, etc.), humans build large monuments at Caral, Peru.',
+      },
+    },
+  },
+];
+
+/** Period begun last at date t. */
+function sapiensPeriodAt(t) {
+  return SAPIENS_PERIODS.filter(function (p) { return p.start <= t; }).pop() || SAPIENS_PERIODS[0];
+}
+
+/** The panel tells the period of all regions, until a card is asked for (map, Play, story buttons). */
+let _periodPanelWanted = true;
+
+function periodPanelIsOn() {
+  return timelineViewMode === 'sapiens' && _periodPanelWanted && !_zoomedRegionId;
+}
+
+/** Go to a period, seen from the whole Earth. */
+function showSapiensPeriod(period) {
+  _periodPanelWanted = true;
+  if (_zoomedRegionId) zoomToRegion(null);
+  moveNeedleTo(period.at);
+  if (periodPanelIsOn()) renderPeriodPanel();
+}
+
+/** "Begins about 11,700 years ago": no end, periods overlap. */
+function periodStartText(period) {
+  return uiT('periodFrom', 'Begins about {a} ago').replace('{a}', plainYears(period.start));
+}
+
+/** One button per period, in the panel or above the rows. */
+function periodButtons(className) {
+  return SAPIENS_PERIODS.map(function (period) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = className;
+    btn.dataset.period = period.id;
+    btn.textContent = pickLang(period.name, '');
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation(); // the track would move the date
+      const inPanel = !!btn.closest('#panel-content');
+      showSapiensPeriod(period);
+      const again = inPanel && document.querySelector('#panel-content [data-period="' + period.id + '"]');
+      if (again) again.focus({ preventScroll: true });
+    });
+    return btn;
+  });
+}
+
+function renderPeriodPanel() {
+  const period = sapiensPeriodAt(currentTime);
+  const esc = bandTipEscapeHtml;
+  const lang = currentDataLang();
+  const panel = document.getElementById('panel-content');
+  panel.innerHTML = '<div class="period-panel" data-testid="period-panel" lang="' + lang + '" translate="' + (lang === 'fr' ? 'no' : 'yes') + '">' +
+    '<div class="period-steps" role="group" aria-label="' + escapeHtmlAttr(uiT('periodChoose', 'Periods shared by all regions')) + '"></div>' +
+    '<h2 class="period-panel-title">' + esc(pickLang(period.name, '')) + '</h2>' +
+    '<p class="period-panel-date">' + esc(periodStartText(period)) + '</p>' +
+    '<p class="period-panel-story">' + esc(pickLang(period.story, '')) + '</p>' +
+    '<ul class="period-regions">' + REGIONAL_LANES.filter(function (lane) { return period.regions[lane.id]; }).map(function (lane) {
+      return '<li><button type="button" data-region="' + lane.id + '">' + esc(groupLaneTimelineLabel(lane)) + '</button><p>' +
+        esc(pickLang(period.regions[lane.id], '')) + '</p></li>';
+    }).join('') + '</ul>' +
+    (period.elsewhere ? '<p class="period-panel-note">' + esc(pickLang(period.elsewhere, '')) + '</p>' : '') +
+    '<p class="period-panel-note">' + esc(uiT('periodOverlap', 'Periods overlap: they do not begin everywhere at the same time.')) + '</p></div>';
+  periodButtons('period-step').forEach(function (btn) { panel.querySelector('.period-steps').appendChild(btn); });
+  panel.querySelectorAll('[data-region]').forEach(function (btn) {
+    btn.addEventListener('click', function () { zoomToRegion(btn.dataset.region); });
+  });
+  syncSapiensPeriod();
+}
+
+/** Period names above the rows of the Homo sapiens view, each from its beginning. */
+function buildPeriodBand() {
+  const band = document.getElementById('period-band');
+  band.innerHTML = '';
+  band.hidden = timelineViewMode !== 'sapiens';
+  if (band.hidden) return;
+  periodButtons('period-band-btn').forEach(function (btn, i) {
+    const from = timeToLinear(SAPIENS_PERIODS[i].start) * 100;
+    const next = SAPIENS_PERIODS[i + 1];
+    btn.style.left = from + '%';
+    btn.style.width = (next ? timeToLinear(next.start) * 100 : 100) - from + '%';
+    btn.title = periodStartText(SAPIENS_PERIODS[i]);
+    band.appendChild(btn);
+  });
+  syncSapiensPeriod();
+}
+
+/** Mark the period of the current date. */
+function syncSapiensPeriod() {
+  const id = sapiensPeriodAt(currentTime).id;
+  document.querySelectorAll('[data-period]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.period === id)); });
+}
+
 /** Row models of REGIONAL_LANES, bottom row first like the other rows. */
 function buildRegionalLaneModels() {
   var sapiens = SIMPLE_TIMELINE_GROUPS.find(function (g) { return g.id === 'grp-sapiens'; });
@@ -4122,6 +4429,7 @@ function zoomToRegion(id) {
   const back = !lane || id === _zoomedRegionId;
   if (back && !_zoomedRegionId) return;
   _zoomedRegionId = back ? null : id;
+  if (back) _periodPanelWanted = true;
   syncZoomedRegion();
   if (back) { selectSpecies(selectedSpecies || getVisibleSpecies().pop()); showWholeStory(); return; }
   showRegionPanel(lane);
@@ -4259,6 +4567,7 @@ function enterOrLeaveSapiensView() {
     _timeBeforeSapiensView = null;
     zoomToRegion(null);
   }
+  _periodPanelWanted = !storyIsRunning();
   _mapFocusSpeciesIds = null;
   _lastVisibleIds = '';
   setTime(time);
@@ -5292,6 +5601,7 @@ function ensureMapLibreSitesLayer() {
       const species = SPECIES_DATA.find(s => s.id === e.features[0].properties.speciesId);
       if (!species) return;
       window._userPickedSpecies = true;
+      _periodPanelWanted = false;
       selectSpecies(species);
       window._userPickedSpecies = false;
     });
@@ -5300,6 +5610,7 @@ function ensureMapLibreSitesLayer() {
       const species = f ? SPECIES_DATA.find(s => s.id === f.properties.speciesId) : null;
       if (!species) return;
       window._userPickedSpecies = true;
+      _periodPanelWanted = false;
       selectSpecies(species);
       window._userPickedSpecies = false;
     });
@@ -6202,6 +6513,7 @@ function escapeHtmlAttr(s) {
 
 /** Build the side-panel HTML for one species (biometrics, pigmentation, tools). */
 function renderPanel(species) {
+  if (periodPanelIsOn()) { renderPeriodPanel(); return; }
   const pig = pigmentationNow(species);
   const bio = species.biometrics;
   const T = (key, fb) => (typeof i18next !== 'undefined' && i18next.isInitialized)
@@ -6525,6 +6837,7 @@ function initTimeline() {
   wireRovingFocus(lanesEl, '.species-lane');
   syncRovingFocus(lanesEl);
   syncZoomedRegion();
+  buildPeriodBand();
 
   layoutSpeciesLanesForCurrentTime();
 
@@ -8546,6 +8859,10 @@ function holdPlayOnPickedSpecies() {
 /** The person moved the needle: the figures appear and walk, as they do during Play. */
 function moveNeedleTo(time) {
   cancelStoryEnd();
+  if (!isPlaying && !_periodPanelWanted) {
+    _periodPanelWanted = true;
+    if (periodPanelIsOn()) renderPeriodPanel();
+  }
   setTime(time);
   if (_narration.solo && _narration.id && !speciesOnStage(_narration.id)) { _narration.solo = false; clearNarration(); }
   if (isPlaying) { _introHoldUntil = 0; narrateAfterJump(); return; } // the next Play tick takes care of the figures
@@ -8596,6 +8913,10 @@ function setTime(time) {
   _lastMovementsKey = movementsKey;
 
   // Panel update logic
+  if (timelineViewMode === 'sapiens') {
+    syncSapiensPeriod();
+    if (periodPanelIsOn() && sapiensPeriodAt(prevTime) !== sapiensPeriodAt(currentTime)) renderPeriodPanel();
+  }
   if (_demoLockSelection) return;
   const visible = getVisibleSpecies();
 
@@ -8808,6 +9129,8 @@ function startPlay() {
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
   const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
+  _periodPanelWanted = false; // the panel shows what is told
+  if (timelineViewMode === 'sapiens' && selectedSpecies) renderPanel(selectedSpecies);
   if (freshStart) {
     clearAllWalkingFigures();
     _seenArrivalIds.clear();
@@ -9516,6 +9839,7 @@ function stepSpecies(step) {
   if (!target) return;
   clearMapSpeciesFocus();
   moveNeedleTo(target.start);
+  _periodPanelWanted = false; // the card of what is told
   _introHoldUntil = 0;
   clearNarration();
   _narration.solo = !isPlaying;
@@ -17220,6 +17544,7 @@ function wireFigureTip(body, id) {
     hide();
     const species = speciesRecordByCatalogueId(id);
     if (!species) return;
+    _periodPanelWanted = false;
     selectSpecies(species);
     if (isMobileViewport()) document.getElementById('tab-detail').click();
   }
@@ -18827,6 +19152,9 @@ const TRANSLATIONS = {
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Discovery',
         wholeEarth: 'Whole Earth',
+        periodFrom: 'Begins about {a} ago',
+        periodChoose: 'Periods shared by all regions',
+        periodOverlap: 'Periods overlap: they do not begin everywhere at the same time.',
         regionFirstPresence: 'First known presence',
         regionNoCard: 'There is no card yet for this region at this date.',
         regionZoomHint: 'Click to bring the map closer.',
@@ -19048,6 +19376,9 @@ const TRANSLATIONS = {
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Découverte',
         wholeEarth: 'Toute la Terre',
+        periodFrom: 'Commence il y a environ {a}',
+        periodChoose: 'Périodes communes à toutes les régions',
+        periodOverlap: 'Les périodes se chevauchent : elles ne commencent pas partout en même temps.',
         regionFirstPresence: 'Première présence connue',
         regionNoCard: 'Pas encore de fiche pour cette région à cette date.',
         regionZoomHint: 'Cliquer pour rapprocher la carte.',

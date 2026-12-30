@@ -450,6 +450,47 @@ A date shows that humans were there. It does not show that they are the ancestor
 **Older claims not drawn:** fossils from Misliya (West Asia) and Fuyan (East Asia) have been presented as older and their age is contested. They are not evaluated here.
 
 ***
+## Periods shared by all regions
+
+The Homo sapiens view tells one story in four periods, for all regions together (`SAPIENS_PERIODS` in `app/index.html`, copied by hand from these tables). The periods are a reading aid chosen for this application, not an established scientific division. Only a beginning is given: the earliest date kept here, in any region. They overlap, and farming began at very different dates. No region or way of life is "ahead" of another, and the names of European periods are not used.
+
+Each text names a subregion with some of today's countries, then the site and its country. These subregions are plain landmarks, without strict limits: Ranis and Blätterhöhle are placed in Western Europe, though Ranis is often said to be in Central Europe. "Etc." means that the list is not complete. A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger groups" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
+
+**1. Born in Africa (from 315 ka).** Jebel Irhoud, then Omo Kibish and Herto (section 7). No trace is kept here for the other regions; Misliya and Fuyan are contested (see above).
+
+**2. Peopling the Earth (from 130 ka).** Dates, limits and levels are those of the table above. Africa: Blombos beads (chronology, `blombos-beads`).
+
+**3. Growing and herding (from 11.7 ka).** At least 11 independent centres of domestication are recognised; the number varies with authors.[^NL3]
+
+| Region | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Africa | Takarkori, Libya: milk used by herders in the fifth millennium BC, processed in pots; not proof that it was drunk. KG23, Sudan, ~5.7–4.9 ka: domestic and wild sorghum together; not proof of a place of origin. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF13][^AF14][^AF15] |
+| West Asia | Still-wild cereals grown at 11.7–10.7 ka; goats and sheep managed at Aşıklı Höyük from ~10.4 ka. | See chronology | See chronology | Chronology, `first-farming`, `domestication` |
+| Europe | Farmers related to those of Anatolia arrive from ~9 ka; hunter-gatherers and farmers share Blätterhöhle ~6–5 ka. | See chronology | See chronology | Chronology, `blatterhohle`; section "Movements shown on the map" |
+| Central Asia | Botai, Kazakhstan, ~5.5 ka: an economy based on horses. Whether they were herded or hunted is debated. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE1][^PE2] |
+| North Asia (Siberia) | Lake Baikal, ~8–4 ka: foragers live on deer, fish and seal; no agriculture. Dates on humans and dogs may be too old, because of old carbon in the fish. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE3] |
+| South Asia | Mehrgarh, Pakistan: the cemetery begins at 5200–4900 BC, not ~8000 BC. The date is that of a cemetery, not of all South Asia; a local invention is not excluded. | ACTIVE_DEBATE | DIRECT_DATA | [^PE4] |
+| East Asia | Millet grown in northern China from at least 8300 BC, before full domestication. Rice in the lower Yangtze: ~9.4 ka for this team; other teams give ~11 ka or ~6 ka. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE5][^PE6] |
+| Southeast Asia | Timor and Alor: diets move from the coast to the forest after ~20 ka. 26 individuals, only one for the earliest date. A correction to this article concerns a supplementary figure. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE7] |
+| Oceania | Kuk, New Guinea: growing on mounds is unequivocal from ~7–6.4 ka;[^PE8] yams and bananas are grown there from ~6.8 ka.[^PE9] An older phase, ~10 ka, is debated and not used. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE8][^PE9] |
+| Americas | Llanos de Moxos, Bolivia: phytoliths of manioc (~10.35 ka) and squash (~10.25 ka); local domestication is not shown. Balsas valley, Mexico: maize ~8.7 ka, from starch and phytoliths, not cobs. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE10][^PE11] |
+
+**4. Living in larger groups (from 5 ka).** Cities may begin earlier in Mesopotamia (6–5 ka, debated); 5 ka is a rounded reading aid.
+
+| Region | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Africa | Lothagam North, Kenya, ~5 ka: a large cemetery built by herders, without signs of hierarchy (one main study). Northern Mali, ~4.5 ka, approximate: pearl millet becomes domestic. | Not evaluated (Lothagam); MODERATE_CONSENSUS (millet) | DIRECT_DATA | [^PE12][^AF16] |
+| West Asia | Ur, Iraq: suburbs from ~5 ka, widest at ~4–3.8 ka. Areas come mostly from sherds collected on the surface (read in full). | Not evaluated: one main study | INDIRECT_DATA | [^PE13] |
+| Europe | Stonehenge. | See chronology | See chronology | Chronology, `stonehenge` |
+| Central Asia | Tasbas and Begash, Kazakhstan, 2840–2100 BC: wheat and millet used by mobile herders. Few grains; use is shown, local growing is not certain. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE14] |
+| North Asia (Siberia) | Lake Baikal: foragers until ~4 ka or later; pastoralists arrive ~3.4 ka. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE3] |
+| South Asia | Indus cities, ~4.6–3.9 ka: no palace or royal tomb is known. Absence of discovery is not proof of absence. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE15] |
+| East Asia | Liangzhu, ~5.3–4.3 ka: dams and levees near a rice-growing city. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE16] |
+| Southeast Asia | Man Bac, Vietnam, ~4.1–3.6 ka: farmers related to southern China, mixed with local hunter-gatherers. Mixing is inferred from ancient DNA; where it took place is not settled. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE17] |
+| Oceania | Teouma, Vanuatu, ~3–2.9 ka: marine foods, wild animals and some husbandry. One cemetery, 49 adults; grown plants are hard to see with this method. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE18] |
+| Americas | Caral and the Norte Chico, Peru, ~4.6–3.9 ka: large monuments. The role of maize is debated. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE19] |
+
+***
 ## Movements shown on the map
 
 The map uses three signs, with the same rule for every species. A **point** is a place where remains or traces were found. The **halo** around a point suggests probable presence nearby; it is a drawing convention, not a measured range. An **arrow** is drawn only when a peer-reviewed article with a DOI supports its departure, its arrival and its date. The line is solid for `STRONG_CONSENSUS` and `MODERATE_CONSENSUS`, dashed for `ACTIVE_DEBATE` and `SPECULATIVE_HYPOTHESIS`. A species without a row below has no documented movement in this catalogue.
@@ -749,3 +790,22 @@ that verification over the whole repository.
 [^RP7]: Shang H. et al., "An early modern human from Tianyuan Cave, Zhoukoudian, China", *PNAS* 104 (2007). DOI [10.1073/pnas.0702169104](https://doi.org/10.1073/pnas.0702169104) (relevant passages read through an extraction tool)
 [^RP8]: Groucutt H.S. et al., "Rethinking the dispersal of *Homo sapiens* out of Africa", *Evolutionary Anthropology* 24:149–164 (2015). DOI [10.1002/evan.21455](https://doi.org/10.1002/evan.21455) (accepted manuscript, relevant passages read through an extraction tool)
 [^RP9]: Alex B. et al., "Radiocarbon chronology of Manot Cave, Israel and Upper Paleolithic dispersals", *Science Advances* 3:e1701450 (2017). DOI [10.1126/sciadv.1701450](https://doi.org/10.1126/sciadv.1701450) (relevant passages read through an extraction tool)
+[^PE1]: Gaunitz C. et al., "Ancient genomes revisit the ancestry of domestic and Przewalski's horses", *Science* 360:111–114 (2018). DOI [10.1126/science.aao3297](https://doi.org/10.1126/science.aao3297)
+[^PE2]: Taylor W.T.T. & Barrón-Ortiz C.I., "Rethinking the evidence for early horse domestication at Botai", *Scientific Reports* 11:7440 (2021). DOI [10.1038/s41598-021-86832-9](https://doi.org/10.1038/s41598-021-86832-9)
+[^PE3]: Losey R.J. et al., "Burying dogs in ancient Cis-Baikal, Siberia: temporal trends and relationships with human diet and subsistence practices", *PLoS ONE* 8(5):e63740 (2013). DOI [10.1371/journal.pone.0063740](https://doi.org/10.1371/journal.pone.0063740)
+[^PE4]: Mutin B. et al., "New radiocarbon dates of human tooth enamel reveal a late appearance of farming life in the Indus Valley", *Scientific Reports* 15:11345 (2025). DOI [10.1038/s41598-025-92621-5](https://doi.org/10.1038/s41598-025-92621-5)
+[^PE5]: Stevens C.J. et al., "Millets, dogs, pigs and permanent settlement: productivity transitions in Neolithic northern China", *Evolutionary Human Sciences* (2024). DOI [10.1017/ehs.2024.31](https://doi.org/10.1017/ehs.2024.31)
+[^PE6]: Zuo X. et al., "Dating rice remains through phytolith carbon-14 study reveals domestication at the beginning of the Holocene", *PNAS* 114(25):6486–6491 (2017). DOI [10.1073/pnas.1704304114](https://doi.org/10.1073/pnas.1704304114)
+[^PE7]: Roberts P. et al., "Isotopic evidence for initial coastal colonization and subsequent diversification in the human occupation of Wallacea", *Nature Communications* 11:2068 (2020). DOI [10.1038/s41467-020-15969-4](https://doi.org/10.1038/s41467-020-15969-4)
+[^PE8]: Denham T. et al., "Clarifying ambiguity: a reassessment of the multi-disciplinary evidence for a 10,000 year-old palaeosurface at Kuk Swamp, highlands of Papua New Guinea", *Frontiers in Environmental Archaeology* 5:1818722 (2026). DOI [10.3389/fearc.2026.1818722](https://doi.org/10.3389/fearc.2026.1818722)
+[^PE9]: Shaw B. et al., "Emergence of a Neolithic in highland New Guinea by 5000 to 4000 years ago", *Science Advances* 6(13):eaay4573 (2020). DOI [10.1126/sciadv.aay4573](https://doi.org/10.1126/sciadv.aay4573)
+[^PE10]: Lombardo U. et al., "Early Holocene crop cultivation and landscape modification in Amazonia", *Nature* 581 (2020). DOI [10.1038/s41586-020-2162-7](https://doi.org/10.1038/s41586-020-2162-7)
+[^PE11]: Piperno D.R. et al., "Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley, Mexico", *PNAS* 106(13):5019–5024 (2009). DOI [10.1073/pnas.0812525106](https://doi.org/10.1073/pnas.0812525106)
+[^PE12]: Hildebrand E.A. et al., "A monumental cemetery built by eastern Africa's first herders near Lake Turkana, Kenya", *PNAS* 115(36):8942–8947 (2018). DOI [10.1073/pnas.1721975115](https://doi.org/10.1073/pnas.1721975115)
+[^PE13]: Hammer E. & Di Michele A., "The suburbs of the early Mesopotamian city of Ur (Tell al-Muqayyar, Iraq)", *American Journal of Archaeology* 127(4):449–479 (2023). DOI [10.1086/725907](https://doi.org/10.1086/725907)
+[^PE14]: Spengler R. et al., "Early agriculture and crop transmission among Bronze Age mobile pastoralists of Central Eurasia", *Proceedings of the Royal Society B* 281 (2014). DOI [10.1098/rspb.2013.3382](https://doi.org/10.1098/rspb.2013.3382)
+[^PE15]: Green A.S., "Killing the Priest-King: addressing egalitarianism in the Indus civilization", *Journal of Archaeological Research* 29(2):153–202 (2021). DOI [10.1007/s10814-020-09147-9](https://doi.org/10.1007/s10814-020-09147-9)
+[^PE16]: Liu B. et al., "Earliest hydraulic enterprise in China, 5,100 years ago", *PNAS* 114(52):13637–13642 (2017). DOI [10.1073/pnas.1710516114](https://doi.org/10.1073/pnas.1710516114)
+[^PE17]: Lipson M. et al., "Ancient genomes document multiple waves of migration in Southeast Asian prehistory", *Science* 361:92 (2018). DOI [10.1126/science.aat3188](https://doi.org/10.1126/science.aat3188)
+[^PE18]: Kinaston R. et al., "Lapita diet in Remote Oceania: new stable isotope evidence from the 3000-year-old Teouma site, Efate Island, Vanuatu", *PLoS ONE* 9(3):e90376 (2014). DOI [10.1371/journal.pone.0090376](https://doi.org/10.1371/journal.pone.0090376)
+[^PE19]: Haas J. et al., "Evidence for maize (*Zea mays*) in the Late Archaic (3000–1800 B.C.) in the Norte Chico region of Peru", *PNAS* 110(13):4945–4949 (2013). DOI [10.1073/pnas.1219425110](https://doi.org/10.1073/pnas.1219425110)
