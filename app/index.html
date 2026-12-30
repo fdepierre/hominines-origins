@@ -4655,6 +4655,7 @@ function setTimelineViewMode(mode) {
   timelineStart = mode === 'sapiens' ? SAPIENS_VIEW_START : TIMELINE_MIN;
   try { sessionStorage.setItem(TIMELINE_VIEW_MODE_STORAGE_KEY, mode); } catch (e2) { /* ignore */ }
   document.documentElement.setAttribute('data-timeline-view', timelineViewMode);
+  _storyArrowsOnly = isPlaying;
   syncTimelineViewToggleUI();
   _lastLaneLayoutKey = '';
   initTimeline();
@@ -4669,8 +4670,8 @@ function setTimelineViewMode(mode) {
     // The view chooses the story: tell the species on stage again, in short or in full.
     const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
     clearNarration();
-    if (tellsPeriods()) narratePeriod();
-    else narrateSpecies(onStage || speciesToTell(), true);
+    if (tellsPeriods() || tellsShortStory()) narrateFromNeedle();
+    else narrateSpecies(onStage || speciesToTell());
   }
 }
 
@@ -5541,10 +5542,35 @@ function setMapSourceFeatures(id, features) {
 }
 
 /** Movements already begun at the needle. They then stay on the map, with their date, until the species leaves it. */
+/** During the short story, and until the needle is moved by hand: only the arrows it has already told. */
+let _storyArrowsOnly = false;
+
+function shortStoryArrowsOnly() {
+  return _storyArrowsOnly && tellsShortStory();
+}
+
+/** Species whose arrows are drawn. During the short story, those of Homo sapiens stay: together they make one shared path. */
+function speciesWithArrows(visible) {
+  if (!shortStoryArrowsOnly()) return visible;
+  return SPECIES_DATA.filter(function (s) { return visible.indexOf(s) >= 0 || isSapiensCard(s); });
+}
+
+/** An arrow of an earlier scene of the short story: a thin line, without its dates. */
+function isArrowOfPastScene(species, index) {
+  if (!shortStoryArrowsOnly()) return false;
+  const now = DISCOVERY_SCENES[sceneIndexAtNeedle()];
+  return !(now && now.id === species.id && (now.arrows || []).indexOf(index) >= 0);
+}
+
 function movementsAtTime(species) {
   const all = species.migrations || [];
   // Picked on the timeline: the map tells the whole story of that species, whatever the date.
   if (_mapFocusSpeciesIds && _mapFocusSpeciesIds.has(species.id)) return all;
+  if (shortStoryArrowsOnly()) {
+    return all.filter(function (m, index) {
+      return DISCOVERY_SCENES.some(function (x) { return x.id === species.id && x.at <= currentTime && (x.arrows || []).indexOf(index) >= 0; });
+    });
+  }
   return all.filter(function (m) { return !(m.dateFrom > currentTime); });
 }
 
@@ -5570,7 +5596,7 @@ function movementDateText(mig, short) {
 function paintMigrationLines() {
   const width = isPlaying ? 4 : 2.5;
   [['hominine-migrations', width], ['hominine-migrations-debated', width], ['hominine-migrations-casing', width + 3]].forEach(function (pair) {
-    if (mapLibreMap.getLayer(pair[0])) mapLibreMap.setPaintProperty(pair[0], 'line-width', pair[1]);
+    if (mapLibreMap.getLayer(pair[0])) mapLibreMap.setPaintProperty(pair[0], 'line-width', ['case', ['==', ['get', 'past'], true], pair[1] - 2, pair[1]]);
   });
 }
 
@@ -6094,8 +6120,9 @@ function syncMapLibreMigrationCues(visible) {
   if (!mapLibreMap) return;
   const cueItems = [];
   if (layerStates.migrations) {
-    visible.forEach(function (species) {
+    speciesWithArrows(visible).forEach(function (species) {
       movementsAtTime(species).forEach(function (mig) {
+        const past = isArrowOfPastScene(species, species.migrations.indexOf(mig));
         const idBase = species.id + '-migration-' + species.migrations.indexOf(mig) + '-';
         migrationDisplayLegs(mig).forEach(function (leg, legIdx) {
           const add = function (kind, t) {
@@ -6114,7 +6141,7 @@ function syncMapLibreMigrationCues(visible) {
           add('arrow', 0.92);
           if (legIdx > 0) return; // same path, back from the other edge of the map
           add('dot', 0);
-          add('date', 0.52);
+          if (!past) add('date', 0.52);
         });
       });
     });
@@ -6172,7 +6199,7 @@ function updateMapLibre() {
       properties: { id: species.id + '-range-' + idx, speciesId: species.id, color: mapPointColor(species) },
     }))
   ) : [];
-  const migrationFeatures = layerStates.migrations ? visible.flatMap(species =>
+  const migrationFeatures = layerStates.migrations ? speciesWithArrows(visible).flatMap(species =>
     movementsAtTime(species).flatMap(mig => migrationDisplayLegs(mig).map((leg, legIdx) => ({
       type: 'Feature',
       geometry: { type: 'LineString', coordinates: leg.path.map(p => [p[1], p[0]]) },
@@ -6180,6 +6207,7 @@ function updateMapLibre() {
         id: species.id + '-migration-' + species.migrations.indexOf(mig) + '-' + legIdx,
         speciesId: species.id,
         index: species.migrations.indexOf(mig),
+        past: isArrowOfPastScene(species, species.migrations.indexOf(mig)),
         debated: isMovementDebated(mig),
         color: mapArrowColor(species),
         darkEdge: isSapiensCard(species),
@@ -9016,6 +9044,7 @@ function moveNeedleTo(time) {
 function setTime(time) {
   const prevTime = currentTime;
   currentTime = Math.max(timelineStart, Math.min(TIMELINE_MAX, time));
+  if (!isPlaying && currentTime !== prevTime) _storyArrowsOnly = false;
   // A species picked earlier filters the map. Once the needle has left its period, that would leave the map empty.
   if (_mapFocusSpeciesIds && !getVisibleSpecies().length) {
     _mapFocusSpeciesIds = null;
@@ -9206,7 +9235,46 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about three minutes with the voice
+const DISCOVERY_TRAVEL_MS = 18000; // Discovery view: travel of the needle at speed ×1, shared between the scenes
+/**
+ * The short story of the Discovery view, scene by scene, in the order of the dates: see docs/STORY_SEQUENCE.md.
+ * `arrows`: movements of the species, by index, drawn when the scene begins. `text`: said instead of its storyText.
+ * Two scenes never share a date, and none comes before the first date of its arrows.
+ */
+const DISCOVERY_SCENES = [
+  { id: 'sahelanthropus', at: -7000000 },
+  { id: 'afarensis', at: -4100000 },
+  { id: 'habilis', at: -2400000 },
+  { id: 'erectus', at: -1800000, arrows: [0] },
+  { id: 'georgicus', at: -1780000, arrows: [0], text: {
+    fr: 'Des humains proches d’eux vivent déjà au Caucase, dans l’actuelle Géorgie. Leurs ancêtres auraient quitté l’Afrique plus tôt.',
+    en: 'People close to them already live in the Caucasus, in present-day Georgia. Their ancestors are thought to have left Africa earlier.',
+  } },
+  { id: 'longi', at: -1000000 },
+  { id: 'heidelbergensis', at: -700000 },
+  { id: 'neanderthal', at: -400000 },
+  { id: 'naledi', at: -335000 },
+  { id: 'sapiens-africa', at: -315000 },
+  { id: 'floresiensis', at: -100000 },
+  { id: 'sapiens-dispersal', at: -70000, arrows: [0] },
+  { id: 'sapiens-dispersal', at: -50000, arrows: [1, 2], text: {
+    fr: 'Des groupes gagnent l’Asie du Sud, et d’autres l’Australie. Les dates de ces voyages sont encore débattues.',
+    en: 'Some groups reach South Asia, and others Australia. The dates of these journeys are still debated.',
+  } },
+  { id: 'sapiens-africa-later', at: -45000 },
+  { id: 'sapiens-upper-paleo', at: -44000, arrows: [0, 1], text: {
+    fr: 'Depuis l’Asie du Sud-Ouest, des groupes gagnent la Sibérie, et d’autres l’Europe.',
+    en: 'From Southwest Asia, some groups reach Siberia, and others Europe.',
+  } },
+  { id: 'sapiens-upper-paleo', at: -36000 },
+  { id: 'sapiens-americas', at: -23000, arrows: [0] },
+  { id: 'sapiens-americas', at: -13000, arrows: [3, 5], text: {
+    fr: 'Leurs descendants émigrent vers le sud, jusqu’en Patagonie.',
+    en: 'Their descendants migrate south, all the way to Patagonia.',
+  } },
+  { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
+  { id: 'sapiens-bronze', at: -4500 },
+];
 const PLAY_TOTAL_TICKS = 7200; // Hominins view, and in proportion for the Homo sapiens view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
@@ -9266,6 +9334,8 @@ function startPlay() {
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
   const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
+  _storyArrowsOnly = true;
+  if (tellsShortStory()) updateMap();
   _periodPanelWanted = true; // the panel shows what is told
   if (freshStart) {
     clearAllWalkingFigures();
@@ -9311,19 +9381,15 @@ function startPlay() {
     if (playbackArrivalCues && performance.now() < _introHoldUntil) return;
     const speed = parseFloat(speedEl ? speedEl.value : '1');
     // Same pace in years when the view starts later (Homo sapiens).
+    if (tellsShortStory()) { playDiscovery(speed); return; }
     const totalLogRange = Math.log10(TIMELINE_MIN / TIMELINE_MAX) / Math.log10(timelineStart / TIMELINE_MAX);
-    const stepPerTick = (totalLogRange / (tellsShortStory() ? PLAY_TOTAL_TICKS_SIMPLE : PLAY_TOTAL_TICKS)) * speed;
+    const stepPerTick = (totalLogRange / PLAY_TOTAL_TICKS) * speed;
     const currentLinear = timeToLinear(currentTime);
-    // Simple view: hurry to the next chapter once a text is finished, to avoid long silences.
-    const hurry = tellsShortStory() && !_narration.busy ? 3 : 1;
-    const newLinear = currentLinear + stepPerTick * hurry;
+    const newLinear = currentLinear + stepPerTick;
     if (narrationHoldsNeedle(newLinear >= 1 ? Infinity : linearToTime(newLinear))) return;
 
     if (newLinear >= 1) {
-      _introHoldUntil = 0;
-      setTime(TIMELINE_MAX);
-      stopPlay();
-      endStory();
+      finishStory();
       return;
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
@@ -9340,6 +9406,38 @@ function startPlay() {
   };
 
   playInterval = setInterval(tick, 1000 / PLAY_FPS);
+}
+
+function finishStory() {
+  _introHoldUntil = 0;
+  setTime(TIMELINE_MAX);
+  stopPlay();
+  endStory();
+}
+
+let _discoveryTickAt = 0;
+
+/** One tick of the Discovery story: the needle waits while a scene is told, then goes to the date of the next one. */
+function playDiscovery(speed) {
+  const n = _narration;
+  if ((n.busy || n.queue.length) && !n.blocked) { _discoveryTickAt = performance.now(); return; }
+  const next = DISCOVERY_SCENES.find(function (x) { return x.at > currentTime; });
+  const target = timeToLinear(next ? next.at : TIMELINE_MAX);
+  // By the clock, not by tick: a slow device must not leave long silences between two scenes.
+  const now = performance.now();
+  const linear = timeToLinear(currentTime) + speed * Math.min(250, now - _discoveryTickAt) / DISCOVERY_TRAVEL_MS;
+  _discoveryTickAt = now;
+  if (linear < target) {
+    setTime(linearToTime(linear));
+    checkAndSpawnFigures();
+    return;
+  }
+  if (!next) { finishStory(); return; }
+  if (n.blocked) clearNarration();
+  setTime(next.at); // its arrows appear now, with its first words
+  updateMap(); // the arrows of the scene before become thin
+  checkAndSpawnFigures();
+  narrateScene(next);
 }
 
 /** Stop the interval and freeze walking figures in place. */
@@ -9412,7 +9510,7 @@ function startTimelineFromOrigin() {
 // On by default; only a choice to turn it off is remembered (ho_voice). Uses the
 // voices of the browser (Web Speech API): no file, no key. Play moves on while a text is read, and only waits when the next
 // species is about to appear or when the one being read is about to leave.
-// Two stories. Simple view: the storyText of a few species, one or two sentences each, told fast.
+// Simple view: DISCOVERY_SCENES, one or two sentences each; the needle stops at each scene, and its arrow appears with its words.
 // Detailed view: every species, with its spokenText, or its plainText when it has none; a
 // movement with a spokenText is told on its own, once its arrow is on the map.
 // Homo sapiens view: the periods shared by all regions, the common text first, then each region in turn. A card
@@ -9427,10 +9525,11 @@ const _narration = {
   queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself. { text } for the warning
   id: null,          // species being read; null for the introduction and the short "Voice on" message
   solo: false,       // one card is being read outside Play, by its “Listen” button
-  brief: false,      // the short story of the simple view is being told
+  brief: null,       // scene of the short story being told, one of DISCOVERY_SCENES
   movement: null,    // index of the movement being told, null when it is the species itself
   period: null,      // { period, region } being told in the Homo sapiens view; region is null for the text shared by all
   lastPeriod: null,  // id of the last period told to its end
+  lastScene: null,   // last scene of the short story that was begun
   text: null,        // text of the introduction, or warning of the story, being read
   parts: [], part: 0,
   busy: false,       // a text has begun and is not finished, even if paused
@@ -9544,7 +9643,6 @@ function speciesArriving(from, to) {
 /** Movements with a text to read whose arrow appears between two dates: { species, index }. */
 function spokenMovementsArriving(from, to) {
   const out = [];
-  if (tellsShortStory()) return out;
   SPECIES_DATA.filter(speciesInView).forEach(function (s) {
     s.migrations.forEach(function (m, index) {
       if (m.spokenText && m.dateFrom > from && m.dateFrom <= to) out.push({ species: s, index: index });
@@ -9574,7 +9672,7 @@ function narrationText(item) {
   if (item.period) return periodSpokenText(item);
   const s = speciesOnStage(item.id);
   if (!s) return '';
-  if (item.brief) return s.storyText || s.plainText || '';
+  if (item.brief) return (item.brief.text ? pickLang(item.brief.text, '') : s.storyText) || '';
   if (item.movement === null) return s.spokenText || s.plainText || '';
   const m = s.migrations[item.movement];
   return movementsAtTime(s).indexOf(m) >= 0 ? m.spokenText || '' : '';
@@ -9597,7 +9695,7 @@ function clearNarration() {
   _narration.busy = false;
   _narration.id = null;
   _narration.movement = null;
-  _narration.brief = false;
+  _narration.brief = null;
   _narration.text = null;
   _narration.parts = [];
   _narration.blocked = false;
@@ -9643,7 +9741,7 @@ function beginNarration(id, text, movement, brief, period) {
   const run = n.run;
   n.id = id;
   n.movement = movement === undefined ? null : movement;
-  n.brief = !!brief;
+  n.brief = brief || null;
   n.text = text || null;
   n.period = period || null;
   n.parts = [];
@@ -9706,7 +9804,7 @@ function speakNextInQueue() {
     if (!narrationText(item)) continue;
     if (item.period) {
       if (!n.queue.length) n.lastPeriod = item.period;
-      beginNarration(null, null, null, false, item);
+      beginNarration(null, null, null, null, item);
       syncTellButton();
       return;
     }
@@ -9815,17 +9913,29 @@ function narrationIsSpeaking() {
   return _narration.on && _narration.busy && !_narration.blocked;
 }
 
-/**
- * Add a species to the texts to read. The view chooses the story: the short one in simple view; in detailed
- * view the full one, then its movements already on the map. A species without a short story is skipped by
- * Play in simple view; when the reader asked for it, its plain text is read.
- */
-function narrateSpecies(species, asked) {
+/** Index of the scene of the short story at the current date, -1 before the first one. */
+function sceneIndexAtNeedle() {
+  return DISCOVERY_SCENES.filter(function (x) { return x.at <= currentTime; }).length - 1;
+}
+
+/** Tell one scene of the short story. A scene whose species has left the map is skipped. */
+function narrateScene(scene) {
+  if (!narrationActive() || !scene || !speciesOnStage(scene.id)) return;
+  _narration.lastScene = scene;
+  _narration.queue.push({ id: scene.id, movement: null, brief: scene });
+  if (!_narration.busy) speakNextInQueue();
+}
+
+/** Tell what the story of this view says at the date of the needle. */
+function narrateFromNeedle() {
+  if (tellsPeriods()) narratePeriod();
+  else if (tellsShortStory()) narrateScene(DISCOVERY_SCENES[sceneIndexAtNeedle()]);
+  else narrateSpecies(speciesToTell());
+}
+
+/** Add a species of the Hominins view to the texts to read: its own, then its movements already on the map. */
+function narrateSpecies(species) {
   if (!narrationActive() || !species) return;
-  if (tellsShortStory()) {
-    if (asked || species.storyText) queueNarration(species, null, true);
-    return;
-  }
   queueNarration(species, null);
   movementsAtTime(species).forEach(function (m) {
     if (m.spokenText) queueNarration(species, species.migrations.indexOf(m));
@@ -9845,12 +9955,12 @@ function narratePeriod() {
   if (!n.busy) speakNextInQueue();
 }
 
-function queueNarration(species, movement, brief) {
+function queueNarration(species, movement) {
   const n = _narration;
   if (!narrationActive()) return;
-  if ((brief || !n.brief) && n.id === species.id && n.movement === movement) return;
+  if (!n.brief && n.id === species.id && n.movement === movement) return;
   if (n.queue.some(function (x) { return x.id === species.id && x.movement === movement; })) return;
-  n.queue.push({ id: species.id, movement: movement, brief: !!brief });
+  n.queue.push({ id: species.id, movement: movement });
   if (!n.busy) speakNextInQueue();
 }
 
@@ -9875,14 +9985,13 @@ function updateNarration() {
   if (!narrationIsOnStage()) { hushBrowser(); speakNextInQueue(); }
   if (n.displayedAt && performance.now() >= n.displayedAt) {
     n.displayedAt = 0;
-    if (tellsPeriods()) narratePeriod();
-    else narrateSpecies(speciesToTell());
+    narrateFromNeedle();
   }
 }
 
-/** The species on display if the story of this view tells it, otherwise the most recent one it tells at this date. */
+/** The species on display, otherwise the most recent one at this date. */
 function speciesToTell() {
-  const told = getVisibleSpecies().filter(function (s) { return !tellsShortStory() || s.storyText; });
+  const told = getVisibleSpecies();
   return told.find(function (s) { return selectedSpecies && s.id === selectedSpecies.id; }) || told[told.length - 1] || null;
 }
 
@@ -9892,8 +10001,7 @@ function resumeNarration() {
   if (n.moved) {
     n.moved = false;
     clearNarration();
-    if (tellsPeriods()) narratePeriod();
-    else narrateSpecies(speciesToTell());
+    narrateFromNeedle();
     return;
   }
   if (!narrationIsOnStage()) { clearNarration(); }
@@ -9902,6 +10010,10 @@ function resumeNarration() {
   if (n.busy && !n.talking) retryNarration();
   if (tellsPeriods()) {
     if (!n.busy && n.lastPeriod !== sapiensPeriodAt(currentTime).id) narratePeriod();
+    return;
+  }
+  if (tellsShortStory()) {
+    if (!n.busy && n.lastScene !== DISCOVERY_SCENES[sceneIndexAtNeedle()]) narrateFromNeedle();
     return;
   }
   if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
@@ -9922,7 +10034,7 @@ function narrationHoldsNeedle(nextTime) {
   if (tellsPeriods()) return !!n.text || nextTime === Infinity || sapiensPeriodAt(nextTime) !== sapiensPeriodAt(currentTime);
   if (n.queue.length || nextTime === Infinity) return true;
   const s = n.id && speciesOnStage(n.id);
-  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).some(function (x) { return !tellsShortStory() || x.storyText; })
+  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0
     || spokenMovementsArriving(currentTime, nextTime).length > 0;
 }
 
@@ -9966,7 +10078,7 @@ function toggleNarration() {
   if (n.sayBubble) return;
   if (warning) n.queue.push({ text: storyWarning() });
   if (n.solo && selectedSpecies) queueNarration(selectedSpecies, null);
-  else if (tellsPeriods()) { if (isPlaying) narratePeriod(); }
+  else if (tellsPeriods() || tellsShortStory()) { if (isPlaying) narrateFromNeedle(); }
   else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
@@ -10054,11 +10166,25 @@ function stepPeriod(step) {
   if (isPlaying) narratePeriod();
 }
 
-/** Previous / next buttons of the stories: read aloud during Play only. The short one only stops at the species it tells. */
+/** Previous / next in the Discovery view: from one scene to the next. */
+function stepScene(step) {
+  const target = DISCOVERY_SCENES[sceneIndexAtNeedle() + step];
+  if (!target) return;
+  clearMapSpeciesFocus();
+  moveNeedleTo(target.at);
+  _introHoldUntil = 0;
+  clearNarration();
+  _narration.solo = false;
+  selectSpecies(speciesRecordByCatalogueId(target.id));
+  if (isPlaying) narrateScene(target);
+}
+
+/** Previous / next buttons of the stories: read aloud during Play only. */
 function stepSpecies(step) {
   if (timelineViewMode === 'sapiens') { stepPeriod(step); return; }
+  if (tellsShortStory()) { stepScene(step); return; }
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
-  const order = SPECIES_DATA.filter(speciesInView).filter(function (s) { return s.id === id || !tellsShortStory() || s.storyText; })
+  const order = SPECIES_DATA.filter(speciesInView)
     .sort(function (a, b) { return a.start - b.start; });
   const at = order.findIndex(function (s) { return s.id === id; });
   const target = at < 0 ? order[0] : order[at + step];
@@ -10069,7 +10195,7 @@ function stepSpecies(step) {
   clearNarration();
   _narration.solo = false;
   selectSpecies(target);
-  if (isPlaying) narrateSpecies(target, true);
+  if (isPlaying) narrateSpecies(target);
 }
 
 let _storyEndTimer = null;
@@ -11607,8 +11733,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Meet Upright Man, Homo erectus. He lived in Africa and Asia for more than one and a half million years. That is far longer than our own species, so far. His body was close to ours, built for walking long distances. But his brain was smaller, and his forehead sloped back. Heights ranged from 130 to 185 centimetres. He made handaxes, almond-shaped stone tools. His skin probably became dark more than a million years ago. This is an estimate, drawn from the genes of living people. And this name may cover several species."
       },
       "hominin:storyText": {
-        "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années.",
-        "en": "Meet Homo erectus, Upright Man. He lived in Africa and Asia for more than one and a half million years."
+        "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. Il atteint même l’île de Java, à une date débattue.",
+        "en": "Meet Homo erectus, Upright Man. He lived in Africa and Asia for more than one and a half million years. He even reached the island of Java, at a debated date."
       }
     },
     {
@@ -15118,8 +15244,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Researchers still discuss the date of arrival: more than 21,000 years ago according to footprints, or several thousand years later. Part of the old coastline is now under the sea, which makes the search difficult."
       },
       "hominin:storyText": {
-        "fr": "Des humains venus de Sibérie arrivent en Amérique. Les chercheurs cherchent encore à quelle date. Leurs descendants émigrent vers le sud, jusqu’en Patagonie.",
-        "en": "People from Siberia arrive in the Americas. Researchers are still looking for the date. Their descendants migrate south, all the way to Patagonia."
+        "fr": "Des humains venus de Sibérie arrivent en Amérique. Les chercheurs cherchent encore à quelle date.",
+        "en": "People from Siberia arrive in the Americas. Researchers are still looking for the date."
       },
       "hominin:spokenText": {
         "fr": "Voici les premiers peuples des Amériques. Ce sont des Homo sapiens, et leurs ancêtres vivaient en Sibérie. Au Nouveau-Mexique, des humains ont laissé des empreintes de pas au bord d’un lac. Elles auraient environ 23 000 ans. Une étude de 2022 a contesté leur âge, puis une étude de 2023 l’a appuyé par deux autres méthodes. Au Mexique, des plongeurs ont retrouvé le squelette d’une adolescente, vieux de 12 000 à 13 000 ans. Elle mesurait environ un mètre quarante-neuf. Une étude d’ADN de 2020 prédit une peau intermédiaire à foncée, des yeux bruns et des cheveux noirs.",
@@ -18181,7 +18307,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '1653f9028f91';
+const DATA_VERSION = 'f5dc703becca';
 async function loadData() {
   let sj, ej;
   try {
@@ -20172,7 +20298,7 @@ const TRANSLATIONS = {
         tutoIntro: 'Introduction',
         tutoIntroSub: 'How does it work?',
         tutoShort: 'Discovery',
-        tutoShortSub: 'The whole story in about 3 minutes',
+        tutoShortSub: 'The whole story in 3 to 4 minutes',
         tutoLong: 'Hominins',
         tutoLongSub: 'The detailed story, species by species',
         tutoSapiens: 'Homo sapiens',
@@ -20398,7 +20524,7 @@ const TRANSLATIONS = {
         tutoIntro: 'Introduction',
         tutoIntroSub: 'Comment ça marche ?',
         tutoShort: 'Découverte',
-        tutoShortSub: 'Toute l’histoire en 3 minutes environ',
+        tutoShortSub: 'Toute l’histoire en 3 à 4 minutes',
         tutoLong: 'Hominines',
         tutoLongSub: 'L’histoire détaillée, espèce par espèce',
         tutoSapiens: 'Homo sapiens',
@@ -21202,7 +21328,7 @@ bootWelcome();
           </button>
           <button id="burger-story-short" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
-            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in about 3 minutes</span>
+            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in 3 to 4 minutes</span>
           </button>
           <button id="burger-story-long" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
