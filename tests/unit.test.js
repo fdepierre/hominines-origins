@@ -1192,6 +1192,43 @@ async function runUnitTests() {
     assert(st.detailed && !st.simple, `row, map and card (${JSON.stringify(st)})`);
   });
 
+  await test('The Discovery story draws an arrow with the scene that tells it, and not before', async () => {
+    const st = await page.evaluate(() => {
+      const scenes = DISCOVERY_SCENES;
+      const out = {
+        bad: scenes.filter((x, i) => {
+          const s = speciesRecordByCatalogueId(x.id);
+          return !s || s.start > x.at || s.end < x.at || (i && scenes[i - 1].at >= x.at) || !(x.text || s.storyText)
+            || (x.arrows || []).some((a) => !s.migrations[a] || s.migrations[a].dateFrom > x.at);
+        }).map((x) => x.id + ' ' + x.at),
+      };
+      const dispersal = speciesRecordByCatalogueId('sapiens-dispersal');
+      const drawn = () => movementsAtTime(dispersal).map((m) => dispersal.migrations.indexOf(m)).join();
+      stopStory();
+      setNarration(false);
+      setTimelineViewMode('simple');
+      setTime(-60000);
+      out.exploring = drawn();
+      startPlay();
+      out.first = drawn();
+      out.told = _narration.brief && _narration.brief.at === -70000;
+      stepSpecies(1);
+      out.second = drawn();
+      out.at = currentTime === -50000 && _narration.brief.at === -50000;
+      out.thin = isArrowOfPastScene(dispersal, 0) && !isArrowOfPastScene(dispersal, 1);
+      stopPlay();
+      out.paused = drawn();
+      moveNeedleTo(-60000);
+      out.after = drawn();
+      clearNarration();
+      return out;
+    });
+    assert(!st.bad.length, `each scene has its species on stage, its text and dated arrows (${st.bad})`);
+    assert(st.first === '0' && st.told, `Play tells the scene at the needle and draws only its arrow (${JSON.stringify(st)})`);
+    assert(st.at && st.second === '0,1,2' && st.thin, 'the next scene adds its arrows, the earlier one becomes thin');
+    assert(st.paused === st.second && st.exploring === '0,1,2' && st.after === st.exploring, 'a pause keeps them, moving the needle shows every arrow of the date');
+  });
+
   // ─── close ────────────────────────────────────────────────────────────────
   await browser.close();
   return errors;
