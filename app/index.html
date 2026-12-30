@@ -7019,6 +7019,10 @@ const EVENT_PICTOGRAMS = {
   'baikal-seals': '<path d="M6 14C9 8 18 8 21 14 24 22 34 27 42 30L47 25 46 35 47 41 40 37C28 42 12 41 8 33 6 28 5 21 6 14Z"/><path d="M17 32 24 42 13 40Z" opacity=".6"/><circle cx="12" cy="15" r="1.7" fill="var(--color-surface, #fff)"/>',
   // head of a ram in front of mountains
   'altai-herders': '<path d="M1 24 13 5 21 16 30 2 47 24Z" opacity=".45"/><path d="M18 22H30L32 34 27 46H21L16 34Z"/><path d="M18 24C6 18 2 32 10 36 15 37 16 31 12 30M30 24C42 18 46 32 38 36 33 37 32 31 36 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>',
+  // pit houses behind a palisade
+  'amnya': '<path d="M4 25 14 12 24 25ZM24 25 34 12 44 25Z"/><path d="M4 45V32L7 28 10 32V45ZM12.500 45V32L15.500 28 18.500 32V45ZM21 45V32L24 28 27 32V45ZM29.500 45V32L32.500 28 35.500 32V45ZM38 45V32L41 28 44 32V45Z" opacity=".65"/>',
+  // head of a reindeer with antlers
+  'ust-polui': '<path d="M19 24H29L31 34 27 46H21L17 34Z"/><path d="M20 25C10 20 7 12 9 3M9.500 12 3 8M12 18 5 18M28 25C38 20 41 12 39 3M38.500 12 45 8M36 18 43 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2"/><path d="M15 36H33" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" opacity=".55"/>',
   // goat
   'domestication': '<path d="M5 25c4-3.5 14-3 21-3l5.5-10 7 1.5 5 5-1 2.5-6 .3C36 26 34 31 31 33l.5 12H28l-2-11.5H14L12.5 45H9L8.5 33C5.5 31 4 28 5 25Z"/><path d="M33.5 12C31 3.5 22.5 2.5 19.5 9.5M36.5 12.5C36 6 30 1.5 25 2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M38.5 21.5 37.5 27M5.5 25 2.5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
 };
@@ -17417,6 +17421,51 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "amnya",
+      "name": {
+        "fr": "Village fortifié d’Amnia (~8 000 ans)",
+        "en": "Fortified village of Amnya (~8,000 years)"
+      },
+      "hominin:icon": "🛖",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -8000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Piezonka et al., Antiquity 97 (2023) 10.15184/aqy.2023.164",
+      "description": {
+        "fr": "Une vingtaine de maisons semi-enterrées, des fossés et des palissades, bâtis par des chasseurs-cueilleurs qui fabriquaient aussi des poteries.",
+        "en": "About twenty pit houses, ditches and palisades, built by hunter-gatherers who also made pottery."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Amnya, Lower Ob, Khanty-Mansi Autonomous Okrug, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 63.7,
+          "longitude": 67.3
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La raison des fossés et des palissades est discutée : conflits, défense d’un territoire riche ou changements sociaux. Une étude principale lue. Le point de la carte est approximatif.",
+        "en": "The reason for the ditches and palisades is debated: conflict, defence of a rich territory or social change. One main study read. The map point is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un village fortifié sans agriculture",
+        "en": "A fortified village without farming"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’ouest de la Sibérie, dans l’actuelle Russie, des chasseurs-cueilleurs ont bâti un village entouré de fossés et de palissades il y a environ 8 000 ans. À Amnia, ils vivaient dans des maisons en partie creusées dans le sol, sans pratiquer l’agriculture.",
+        "en": "In North Asia, in western Siberia, in present-day Russia, hunter-gatherers built a village surrounded by ditches and palisades about 8,000 years ago. At Amnya, they lived in houses partly dug into the ground, without farming."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi ils ont entouré leur village : se protéger, garder un lieu riche en poisson et en gibier, ou autre chose ?",
+        "en": "It is not known why they surrounded their village: for protection, to keep a place rich in fish and game, or for another reason?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "mehrgarh",
       "name": {
         "fr": "Mehrgarh, Pakistan (~7 200 à 6 900 ans)",
@@ -18044,6 +18093,51 @@ const _EMBEDDED_EVENTS = {
         "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs apportés par les humains. Cela n’est pas démontré.",
         "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs people brought. This is not demonstrated."
       }
+    },
+    {
+      "@type": "Event",
+      "@id": "ust-polui",
+      "name": {
+        "fr": "Rennes d’Oust-Polouï (~2 200 à 2 000 ans)",
+        "en": "Reindeer of Ust’-Polui (~2,200 to 2,000 years)"
+      },
+      "hominin:icon": "🦌",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -2100,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Losey et al., Journal of Archaeological Method and Theory (2021) 10.1007/s10816-020-09455-w",
+      "description": {
+        "fr": "Des objets en bois de renne, datés d’environ 260 avant notre ère à 140 de notre ère, ressemblent à des pièces de harnais. Des éleveurs nenets ont aidé à les étudier.",
+        "en": "Antler objects, dated to about 260 BCE to 140 CE, look like harness parts. Nenets herders helped to study them."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ust’-Polui, Salekhard, Yamal, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 66.55,
+          "longitude": 66.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Aucune pièce n’a été trouvée assemblée, et certaines ne convenaient pas à un usage quotidien selon les éleveurs consultés. L’interprétation vient surtout d’une même équipe.",
+        "en": "No part was found assembled, and some were not suited to daily use according to the herders consulted. The interpretation comes mainly from one team."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des rennes pour se déplacer ?",
+        "en": "Reindeer for getting around?"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le nord-ouest de la Sibérie, dans l’actuelle Russie, des humains dressaient peut-être des rennes il y a un peu plus de 2 000 ans. À Oust-Polouï, des objets en bois de renne ressemblent à des pièces de harnais.",
+        "en": "In North Asia, in north-western Siberia, in present-day Russia, people may have been training reindeer a little over 2,000 years ago. At Ust’-Polui, antler objects look like harness parts."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore quand ni où le renne a été dressé pour la première fois. Il s’agissait sans doute de quelques animaux, pas de grands troupeaux.",
+        "en": "It is not yet known when or where reindeer were first trained. It probably involved a few animals, not large herds."
+      }
     }
   ]
 };
@@ -18058,7 +18152,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '992a866eb7a0';
+const DATA_VERSION = '0df9cb18d29c';
 async function loadData() {
   let sj, ej;
   try {

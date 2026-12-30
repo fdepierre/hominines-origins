@@ -2164,6 +2164,51 @@
     },
     {
       "@type": "Event",
+      "@id": "amnya",
+      "name": {
+        "fr": "Village fortifié d’Amnia (~8 000 ans)",
+        "en": "Fortified village of Amnya (~8,000 years)"
+      },
+      "hominin:icon": "🛖",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -8000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Piezonka et al., Antiquity 97 (2023) 10.15184/aqy.2023.164",
+      "description": {
+        "fr": "Une vingtaine de maisons semi-enterrées, des fossés et des palissades, bâtis par des chasseurs-cueilleurs qui fabriquaient aussi des poteries.",
+        "en": "About twenty pit houses, ditches and palisades, built by hunter-gatherers who also made pottery."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Amnya, Lower Ob, Khanty-Mansi Autonomous Okrug, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 63.7,
+          "longitude": 67.3
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La raison des fossés et des palissades est discutée : conflits, défense d’un territoire riche ou changements sociaux. Une étude principale lue. Le point de la carte est approximatif.",
+        "en": "The reason for the ditches and palisades is debated: conflict, defence of a rich territory or social change. One main study read. The map point is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un village fortifié sans agriculture",
+        "en": "A fortified village without farming"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’ouest de la Sibérie, dans l’actuelle Russie, des chasseurs-cueilleurs ont bâti un village entouré de fossés et de palissades il y a environ 8 000 ans. À Amnia, ils vivaient dans des maisons en partie creusées dans le sol, sans pratiquer l’agriculture.",
+        "en": "In North Asia, in western Siberia, in present-day Russia, hunter-gatherers built a village surrounded by ditches and palisades about 8,000 years ago. At Amnya, they lived in houses partly dug into the ground, without farming."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi ils ont entouré leur village : se protéger, garder un lieu riche en poisson et en gibier, ou autre chose ?",
+        "en": "It is not known why they surrounded their village: for protection, to keep a place rich in fish and game, or for another reason?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "mehrgarh",
       "name": {
         "fr": "Mehrgarh, Pakistan (~7 200 à 6 900 ans)",
@@ -2790,6 +2835,51 @@
       "hominin:plainOpen": {
         "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs apportés par les humains. Cela n’est pas démontré.",
         "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs people brought. This is not demonstrated."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ust-polui",
+      "name": {
+        "fr": "Rennes d’Oust-Polouï (~2 200 à 2 000 ans)",
+        "en": "Reindeer of Ust’-Polui (~2,200 to 2,000 years)"
+      },
+      "hominin:icon": "🦌",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -2100,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Losey et al., Journal of Archaeological Method and Theory (2021) 10.1007/s10816-020-09455-w",
+      "description": {
+        "fr": "Des objets en bois de renne, datés d’environ 260 avant notre ère à 140 de notre ère, ressemblent à des pièces de harnais. Des éleveurs nenets ont aidé à les étudier.",
+        "en": "Antler objects, dated to about 260 BCE to 140 CE, look like harness parts. Nenets herders helped to study them."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ust’-Polui, Salekhard, Yamal, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 66.55,
+          "longitude": 66.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Aucune pièce n’a été trouvée assemblée, et certaines ne convenaient pas à un usage quotidien selon les éleveurs consultés. L’interprétation vient surtout d’une même équipe.",
+        "en": "No part was found assembled, and some were not suited to daily use according to the herders consulted. The interpretation comes mainly from one team."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des rennes pour se déplacer ?",
+        "en": "Reindeer for getting around?"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le nord-ouest de la Sibérie, dans l’actuelle Russie, des humains dressaient peut-être des rennes il y a un peu plus de 2 000 ans. À Oust-Polouï, des objets en bois de renne ressemblent à des pièces de harnais.",
+        "en": "In North Asia, in north-western Siberia, in present-day Russia, people may have been training reindeer a little over 2,000 years ago. At Ust’-Polui, antler objects look like harness parts."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore quand ni où le renne a été dressé pour la première fois. Il s’agissait sans doute de quelques animaux, pas de grands troupeaux.",
+        "en": "It is not yet known when or where reindeer were first trained. It probably involved a few animals, not large herds."
       }
     }
   ]
