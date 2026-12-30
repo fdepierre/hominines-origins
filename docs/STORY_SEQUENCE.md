@@ -3,9 +3,8 @@
 What each of the three timelines shows, and the order in which its story is told.
 Read this before changing a story text, an arrow or Play.
 
-**Status, 30 December 2026.** Franck agreed with the sequences. The Discovery and *Homo sapiens* stories are
-coded (`DISCOVERY_SCENES` and `SAPIENS_PERIODS` in `app/index.html`). The Hominins story is not: it still works as
-described in "Why the stories are hard to follow".
+**Status, 30 December 2026.** Franck agreed with the sequences. The three stories are coded in `app/index.html`:
+`DISCOVERY_SCENES`, `homininScenes()` and `SAPIENS_PERIODS`, all played by `playScenes()`.
 
 The scientific reference for every date and route stays `data/Hominins-Morphology-Pigmentation.md`
 (tables "Movements shown on the map" and the regional tables). This file only orders what is already there.
@@ -26,7 +25,7 @@ not a scientific division.
 | View | What Play tells | What the arrows do |
 |---|---|---|
 | Discovery, before the scenes | one or two sentences per species | they appeared at their start date; no sentence mentioned them |
-| Hominins | the species, then each of its movements | the arrow is often drawn before the voice reaches it |
+| Hominins, before the scenes | the species, then each of its movements | the arrow was often drawn before the voice reached it |
 | *Homo sapiens*, before the scenes | a shared text, then up to ten regions | the date moved on during the texts, so arrows appeared while another region was being told |
 
 The arrows follow the **date**. The voice follows a **queue of texts**. Only scenes tie the two together.
@@ -84,18 +83,22 @@ The arrows of a scene appear together, with its first words. Those of *Homo sapi
 those of other species leave with their species. A pause keeps them; moving the needle by hand shows every arrow of
 the date again. If the needle is moved during the story, the story goes on from the scene at that date.
 
-## Hominins
+## Hominins: 33 scenes
 
-One scene per species, in order of appearance, then one scene for each of its movements.
-The movement scene begins only after the species scene has ended, and draws its arrow then.
+Coded: `homininScenes()` builds them from `species.json`. One scene per species or phase of *Homo sapiens*, at the date it
+appears, with its `hominin:spokenText`; then one scene per movement, at its `hominin:dateFrom`, with the text and the arrow
+of that movement. At the same date, the species comes first. A movement much later than its species comes at its own date.
 
-| Species | Movement scenes |
+| Species | Movement scenes, and years ago |
 |---|---|
-| *Homo georgicus* | `georgicus / 0` |
-| *Homo erectus* | `erectus / 0` |
-| *Homo heidelbergensis* | `heidelbergensis / 0`, told as a hypothesis |
-| Neanderthals | `neanderthal / 0` |
-| *Homo sapiens* | five only: `sapiens-levant / 0`, `sapiens-dispersal / 0` and `/ 1`, `sapiens-upper-paleo / 1`, `sapiens-americas / 0` |
+| *Homo georgicus* | `georgicus / 0`, 1,850,000 |
+| *Homo erectus* | `erectus / 0`, 1,800,000 |
+| *Homo heidelbergensis* | `heidelbergensis / 0`, 700,000, told as a hypothesis |
+| *Homo sapiens* | five only (`HOMININS_SAPIENS_MOVEMENTS`): `sapiens-levant / 0`, 130,000; `sapiens-dispersal / 0`, 70,000, and `/ 1`, 65,000; `sapiens-upper-paleo / 1`, 45,000; `sapiens-americas / 0`, 23,000 |
+| Neanderthals | `neanderthal / 0`, 59,000 |
+
+About 20 minutes in French, estimated from the length of the texts, not measured.
+During Play, Previous and Next go from one scene to the next; outside Play, from one species to the next.
 
 The other *Homo sapiens* movements are told in the *Homo sapiens* view, region by region.
 
