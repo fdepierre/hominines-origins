@@ -214,10 +214,10 @@ One object per milestone in `app/data/events.json`. Shape:
 - **Simple view** (default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
 - The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone; thin lines mark where its phases begin, except `PARALLEL_PHASE_IDS`. Skin colour is shown by the figures and the species card, not by the timeline.
 - A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
-- **Detailed view**: one row per species.
+- **Detailed view**: one row per species, then, from 45,000 years ago, one *H. sapiens* row per region (`REGIONAL_LANES`: Africa, South Asia, East and Southeast Asia, Oceania, Europe and West Asia, Americas). A region without a card keeps an empty dashed row marked "to be written". A new regional card must be added to `memberIds` of its region.
 
 - **`buildRowOrder(speciesList)`** returns a copy of `speciesList` sorted by **`start` descending** (oldest species gets the **bottom** row in the track).
-- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, and `SPECIES_DATA.length` in the detailed view (see unit tests).
+- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, in both views (see unit tests).
 - The view is kept for the browser session (`sessionStorage` `ho_timeline_view_mode`).
 
 ---
