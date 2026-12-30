@@ -13720,19 +13720,6 @@ const _EMBEDDED_SPECIES = {
             "fr": "Peuplement après la sortie d’Afrique",
             "en": "Peopling after Out of Africa"
           }
-        },
-        {
-          "name": {
-            "fr": "Australie",
-            "en": "Australia"
-          },
-          "lat": -25,
-          "lng": 133,
-          "radius": 1500000,
-          "note": {
-            "fr": "Peuplement ~50 ka",
-            "en": "Peopling ~50 ka"
-          }
         }
       ],
       "hominin:fossilSites": [
@@ -13794,18 +13781,6 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Sépulture parée de perles — ~34 ka",
             "en": "Bead-adorned burial — ~34 ka"
-          }
-        },
-        {
-          "name": {
-            "fr": "Mungo (Australie)",
-            "en": "Mungo (Australia)"
-          },
-          "lat": -33.73,
-          "lng": 143.05,
-          "note": {
-            "fr": "Peuplement australien — ~42 ka",
-            "en": "Peopling of Australia — ~42 ka"
           }
         }
       ],
@@ -14817,8 +14792,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 37.67,
           "lng": 32.83,
           "note": {
-            "fr": "Grande ville d’agriculteurs — ~7 500 ans",
-            "en": "Large farming town — ~7,500 years"
+            "fr": "Grand village d’agriculteurs — ~9 000 à 7 900 ans",
+            "en": "Large farming village — ~9,000–7,900 years"
           }
         },
         {
@@ -14985,8 +14960,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Spectre continu : très sombre (Afrique sub-saharienne, Mélanésie) à claire (Europe du Nord). Peau sombre = état ancestral majoritaire mondialement.",
-        "en": "Continuous spectrum: very dark (sub-Saharan Africa, Melanesia) to light (N. Europe). Dark skin = ancestral state, worldwide majority."
+        "fr": "Europe et Asie, 54 individus étudiés : sombre chez 28, intermédiaire chez 18, claire chez 8. Ces chiffres ne décrivent pas les autres régions du monde.",
+        "en": "Europe and Asia, 54 individuals studied: dark in 28, intermediate in 18, light in 8. These figures do not describe other regions of the world."
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariantColor": "#d4a878",
@@ -15006,23 +14981,23 @@ const _EMBEDDED_SPECIES = {
         }
       },
       "hominin:eyesDesc": {
-        "fr": "Brun reste la couleur la plus fréquente à l'échelle mondiale (~80 % des humains).",
-        "en": "Brown remains the most common eye colour globally (~80% of humans)."
+        "fr": "Europe et Asie : foncés chez la plupart des individus étudiés, clairs chez d’autres.",
+        "en": "Europe and Asia: dark in most individuals studied, light in others."
       },
       "hominin:eyesColor": "#3a1800",
       "hominin:eyesVariantColor": "#6ea0c8",
       "hominin:eyesVariant": "split",
       "hominin:hairDesc": {
-        "fr": "Forte variabilité mondiale : noirs et bruns sombres sont majoritaires ; blonds et roux concentrés en Europe du Nord.",
-        "en": "High global variability: black and dark brown dominant; blond and red concentrated in N. Europe."
+        "fr": "Europe et Asie : foncés chez la plupart des individus étudiés, clairs chez d’autres.",
+        "en": "Europe and Asia: dark in most individuals studied, light in others."
       },
       "hominin:hairColor": "#0a0500",
       "hominin:hairVariantColor": "#d4b050",
       "hominin:hairVariant": "split",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN ancien + génomique moderne (PNAS 2025)",
-        "en": "✅ Ancient DNA + modern genomics (PNAS 2025)"
+        "fr": "✅ ADN direct — Europe et Asie (PNAS 2025)",
+        "en": "✅ Direct DNA — Europe and Asia (PNAS 2025)"
       },
       "hominin:tools": [
         {
@@ -15047,8 +15022,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Ghirotto et al. (PNAS 2025) et Ju & Kelleher (PNAS 2021) s'accordent sur le caractère récent (~3 000 ans) de la peau claire mais divergent sur les rythmes de sélection vs dérive.",
-        "en": "Ghirotto et al. (PNAS 2025) and Ju & Kelleher (PNAS 2021) agree that light skin is recent (~3,000 years) but differ on the relative roles of selection vs drift."
+        "fr": "Deux études de l’ADN ancien donnent des images différentes, qui ne sont pas conciliées ici. Pour Allentoft et al. (2015), une variante génétique de peau claire est déjà presque générale en Europe au début de cette période. Avec une autre méthode, Perretti et al. (2025) prédisent encore une peau sombre chez 28 des 54 individus étudiés en Europe et en Asie. La part des migrations, de la sélection et du hasard dans cet éclaircissement est toujours discutée.",
+        "en": "Two ancient DNA studies give different pictures, which are not reconciled here. For Allentoft et al. (2015), one genetic variant for light skin is already almost general in Europe early in this period. With another method, Perretti et al. (2025) still predict dark skin in 28 of the 54 individuals studied in Europe and Asia. The share of migration, selection and chance in this lightening is still discussed."
       },
       "hominin:regions": [
         {
@@ -16880,7 +16855,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'ea88eb5c10bb';
+const DATA_VERSION = '265e61497c29';
 async function loadData() {
   let sj, ej;
   try {
