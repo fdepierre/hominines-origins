@@ -1107,6 +1107,42 @@ async function runUnitTests() {
     assert(st.marked === 'reg-africa' && st.cleared, `the region being told is marked (${st.marked})`);
   });
 
+  await test('In the Homo sapiens story, each arrow appears with the sentence that names it', async () => {
+    const st = await page.evaluate(() => {
+      setNarration(false);
+      setTimelineViewMode('sapiens');
+      stopPlay();
+      const drawn = () => SPECIES_DATA.filter(isSapiensCard).flatMap((s) => movementsAtTime(s).map((m) => s.id + '/' + s.migrations.indexOf(m)));
+      const out = {
+        sorted: SAPIENS_SCENES.every((x, i, l) => !i || l[i - 1].at <= x.at),
+        early: SAPIENS_SCENES.flatMap((x) => (x.arrows || []).filter((a) => !(speciesRecordByCatalogueId(a[0]).migrations[a[1]].dateFrom <= x.at))),
+        regions: SAPIENS_PERIODS.slice(1).every((p) => REGIONAL_LANES.every((l) => p.regions[l.id])),
+      };
+      setTime(TIMELINE_MAX);
+      startPlay();
+      const go = (id, index) => { clearNarration(); beginScene(SAPIENS_SCENES.findIndex((x) => (x.arrows || []).some((a) => a[0] === id && a[1] === index))); };
+      go('sapiens-upper-paleo', 1);
+      out.europe = drawn();
+      out.told = _narration.period && _narration.period.region;
+      go('sapiens-upper-paleo', 0);
+      out.siberia = drawn();
+      out.past = isArrowOfPastScene(speciesRecordByCatalogueId('sapiens-upper-paleo'), 1);
+      out.now = !isArrowOfPastScene(speciesRecordByCatalogueId('sapiens-upper-paleo'), 0);
+      const at = _sceneIndex;
+      stepSpecies(1);
+      out.next = _sceneIndex === at + 1;
+      stopPlay();
+      clearNarration();
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.sorted && !st.early.length, `scenes follow the dates, no arrow before its own date (${st.early})`);
+    assert(st.regions, 'after Africa, every region has its text in every period');
+    assert(st.told === 'reg-europe' && st.europe.includes('sapiens-upper-paleo/1') && !st.europe.includes('sapiens-upper-paleo/0'), `Europe: its arrow only, not the one of Siberia told next (${st.europe})`);
+    assert(st.siberia.includes('sapiens-upper-paleo/0') && st.past && st.now, 'Siberia: its arrow appears, the one before becomes thin');
+    assert(st.next, 'during Play, Next goes to the next scene');
+  });
+
   await test('A click on a species shows it in silence, and the card button reads that card only', async () => {
     const st = await page.evaluate(() => {
       stopStory();

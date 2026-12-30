@@ -479,6 +479,8 @@ Each text names a subregion with some of today's countries, then the site and it
 
 The common text says "we, *Homo sapiens*" and recalls the hominin species born before us. "We" means the species as a whole: it does not make the people of a site the ancestors of a reader. The species named and their dates are those of their own sections: *H. habilis* and *H. erectus* appear long before us, *H. naledi* (335–241 ka) and the Neanderthals (from 400 ka) live when the story begins, and the last other species known here disappear before the third period. "Children are born of these encounters" rests on ancient DNA (Neanderthal and Denisovan sections, and "Movements shown on the map").
 
+Sentences that go with an arrow rest on the row of that movement in "Movements shown on the map": its date, level and reservation apply. The order of the scenes is in `docs/STORY_SEQUENCE.md`.
+
 **1. Born in Africa (from 315 ka).** Jebel Irhoud, then Omo Kibish and Herto (section 7). No trace is kept here for the other regions; Misliya and Fuyan are contested (see above).
 
 **2. Peopling the Earth (from 130 ka).** Dates, limits and levels are those of the table above. Africa: Blombos beads (chronology, `blombos-beads`).

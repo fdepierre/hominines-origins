@@ -4205,7 +4205,9 @@ const REGIONAL_LANES = [
 /**
  * Homo sapiens view: four periods shared by every region, so that the story is told once, for all of them together.
  * Only a beginning is given, because periods overlap and do not begin everywhere at the same time. `start`: earliest
- * known date; `at`: date shown by a click. A region's text names the subregion with some of today's countries, then the site and its country. A region without a text is covered by `elsewhere`. Never rank the regions.
+ * known date; `at`: date shown by a click. `scenes`: what the story tells after the shared text, in the order of the dates, then on
+ * the way from Africa, with the movements drawn while each scene is told (see docs/STORY_SEQUENCE.md). The panel shows the
+ * scenes of a region together. A region's text names the subregion with some of today's countries, then the site and its country. A region without a text is covered by `elsewhere`. Never rank the regions.
  * Sources of every sentence: section "Periods shared by all regions" of data/Hominins-Morphology-Pigmentation.md,
  * to be updated together with this list.
  */
@@ -4219,16 +4221,14 @@ const SAPIENS_PERIODS = [
       fr: 'Nous, les Homo sapiens, ne sommes pas les premiers hominines. D’autres espèces sont nées bien avant nous, comme Homo habilis et Homo erectus. Notre histoire commence en Afrique, pour nous tous. À cette époque, nous ne sommes pas seuls : Homo naledi vit en Afrique australe, et les Néandertaliens en Europe.',
       en: 'We, Homo sapiens, are not the first hominins. Other species were born long before us, such as Homo habilis and Homo erectus. Our story begins in Africa, for all of us. At that time we are not alone: Homo naledi lives in southern Africa, and the Neanderthals in Europe.',
     },
-    regions: {
-      'reg-africa': {
+    scenes: [
+      { region: 'reg-africa', at: -300000,
         fr: 'En Afrique du Nord (Maroc, Algérie, Égypte, etc.), les plus anciens Homo sapiens connus vivent à Jebel Irhoud, au Maroc. Plus tard, en Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), d’autres vivent à Omo Kibish, en Éthiopie.',
-        en: 'In North Africa (Morocco, Algeria, Egypt, etc.), the oldest known Homo sapiens live at Jebel Irhoud, Morocco. Later, in East Africa (Ethiopia, Kenya, Tanzania, etc.), others live at Omo Kibish, Ethiopia.',
-      },
-    },
-    elsewhere: {
-      fr: 'Dans les autres régions, aucune trace n’est retenue ici. Des fossiles y sont proposés, mais leur âge est contesté.',
-      en: 'In the other regions, no trace is kept here. Fossils have been proposed, but their age is contested.',
-    },
+        en: 'In North Africa (Morocco, Algeria, Egypt, etc.), the oldest known Homo sapiens live at Jebel Irhoud, Morocco. Later, in East Africa (Ethiopia, Kenya, Tanzania, etc.), others live at Omo Kibish, Ethiopia.' },
+      { region: 'elsewhere', at: -300000,
+        fr: 'Dans les autres régions, aucune trace n’est retenue ici. Des fossiles y sont proposés, mais leur âge est contesté.',
+        en: 'In the other regions, no trace is kept here. Fossils have been proposed, but their age is contested.' },
+    ],
   },
   {
     id: 'peopling',
@@ -4239,48 +4239,62 @@ const SAPIENS_PERIODS = [
       fr: 'Nous, les Homo sapiens, atteignons peu à peu toutes les régions. Nous vivons de chasse, de pêche et de cueillette. En Europe et en Asie, d’autres espèces, nées avant nous, sont déjà là, comme les Néandertaliens et les Dénisoviens. Nous en rencontrons certaines, et des enfants naissent de ces rencontres.',
       en: 'We, Homo sapiens, gradually reach every region. We live by hunting, fishing and gathering. In Europe and Asia, other species, born before us, are already there, such as the Neanderthals and the Denisovans. We meet some of them, and children are born of these encounters.',
     },
-    regions: {
-      'reg-africa': {
+    scenes: [
+      { region: 'reg-west-asia', at: -130000, arrows: [['sapiens-levant', 0]],
+        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des humains vivent à Skhul et à Qafzeh à partir d’environ 130 000 ans. Ils viennent du nord-est de l’Afrique, peut-être en plusieurs fois.',
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), humans live at Skhul and Qafzeh from about 130,000 years ago. They come from northeastern Africa, perhaps in several arrivals.' },
+      { region: 'reg-africa', at: -75000,
         fr: 'En Afrique australe (Afrique du Sud, Namibie, Botswana, etc.), des humains percent des coquillages à Blombos, en Afrique du Sud, il y a environ 75 000 ans.',
-        en: 'In southern Africa (South Africa, Namibia, Botswana, etc.), humans pierce shells at Blombos, South Africa, about 75,000 years ago.',
-      },
-      'reg-west-asia': {
-        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des humains vivent à Skhul et à Qafzeh à partir d’environ 130 000 ans. Une autre présence est connue à Manot, aussi dans le Levant, vers 55 000 ans, d’après un seul crâne.',
-        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), humans live at Skhul and Qafzeh from about 130,000 years ago. Another presence is known at Manot, also in the Levant, about 55,000 years ago, from a single skull.',
-      },
-      'reg-europe': {
-        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des humains vivent à Ranis, en Allemagne, il y a environ 47 500 ans.',
-        en: 'In Western Europe (Germany, France, Belgium, etc.), humans live at Ranis, Germany, about 47,500 years ago.',
-      },
-      'reg-central-asia': {
-        fr: 'Dans l’est du Kazakhstan, des outils trouvés à Ushbulak ont environ 45 000 ans. On ne sait pas avec certitude qui les a faits.',
-        en: 'In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years old. Who made them is not known for certain.',
-      },
-      'reg-north-asia': {
-        fr: 'Dans l’ouest de la Sibérie, en Russie, un homme vit à Ust’-Ishim il y a environ 45 000 ans. Son ADN a été lu.',
-        en: 'In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000 years ago. His DNA was read.',
-      },
-      'reg-south-asia': {
+        en: 'In southern Africa (South Africa, Namibia, Botswana, etc.), humans pierce shells at Blombos, South Africa, about 75,000 years ago.' },
+      { region: 'reg-africa', at: -70000, arrows: [['sapiens-dispersal', 0]],
+        fr: 'Puis des groupes quittent l’Afrique pour les autres continents. Les études placent ce départ il y a environ 70 000 à 50 000 ans.',
+        en: 'Then groups leave Africa for the other continents. Studies date this departure to about 70,000 to 50,000 years ago.' },
+      { region: 'reg-west-asia', at: -55000,
+        fr: 'Une autre présence est connue à Manot, aussi dans le Levant, vers 55 000 ans, d’après un seul crâne.',
+        en: 'Another presence is known at Manot, also in the Levant, about 55,000 years ago, from a single skull.' },
+      { region: 'reg-south-asia', at: -50000, arrows: [['sapiens-dispersal', 2]],
+        fr: 'Selon une équipe, des groupes venus d’Afrique de l’Est longent les côtes jusqu’en Asie du Sud (Inde, Pakistan, Sri Lanka, etc.).',
+        en: 'One team argues that groups from East Africa follow the coasts to South Asia (India, Pakistan, Sri Lanka, etc.).' },
+      { region: 'reg-south-asia', at: -50000,
         fr: 'Au Sri Lanka, des humains vivent dans la grotte de Fa-Hien il y a environ 48 000 ans. Dans le nord de l’Inde, des outils trouvés à Dhaba sont plus anciens, sans restes humains.',
-        en: 'In Sri Lanka, humans live in Fa-Hien cave about 48,000 years ago. In northern India, tools found at Dhaba are older, without human remains.',
-      },
-      'reg-east-asia': {
-        fr: 'Dans le nord de la Chine, une personne vit à Tianyuan, près de Pékin, il y a environ 40 000 ans.',
-        en: 'In northern China, a person lives at Tianyuan, near Beijing, about 40,000 years ago.',
-      },
-      'reg-southeast-asia': {
+        en: 'In Sri Lanka, humans live in Fa-Hien cave about 48,000 years ago. In northern India, tools found at Dhaba are older, without human remains.' },
+      { region: 'reg-southeast-asia', at: -50000,
         fr: 'Des humains vivent en Asie du Sud-Est il y a 50 000 ans. Des fossiles seraient plus vieux, sur le continent à Tam Pà Ling, au Laos, et dans les îles à Lida Ajer, à Sumatra, en Indonésie ; leur âge est discuté.',
-        en: 'Humans live in Southeast Asia 50,000 years ago. Some fossils may be older, on the mainland at Tam Pà Ling, Laos, and in the islands at Lida Ajer, on Sumatra, Indonesia; their age is debated.',
-      },
-      'reg-oceania': {
-        fr: 'En Australie, l’arrivée des humains est débattue : il y a environ 65 000 ans à Madjedbebe, dans le nord, ou plus tard, vers 50 000 ans.',
-        en: 'In Australia, the arrival of humans is debated: about 65,000 years ago at Madjedbebe, in the north, or later, about 50,000.',
-      },
-      'reg-americas': {
+        en: 'Humans live in Southeast Asia 50,000 years ago. Some fossils may be older, on the mainland at Tam Pà Ling, Laos, and in the islands at Lida Ajer, on Sumatra, Indonesia; their age is debated.' },
+      { region: 'reg-oceania', at: -50000, arrows: [['sapiens-dispersal', 1]],
+        fr: 'Des groupes venus d’Asie du Sud-Est gagnent l’Australie. La date est débattue : il y a environ 65 000 ans à Madjedbebe, dans le nord, ou plus tard, vers 50 000 ans.',
+        en: 'Groups from Southeast Asia reach Australia. The date is debated: about 65,000 years ago at Madjedbebe, in the north, or later, about 50,000.' },
+      { region: 'reg-europe', at: -45000,
+        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des humains vivent à Ranis, en Allemagne, il y a environ 47 500 ans.',
+        en: 'In Western Europe (Germany, France, Belgium, etc.), humans live at Ranis, Germany, about 47,500 years ago.' },
+      { region: 'reg-europe', at: -45000, arrows: [['sapiens-upper-paleo', 1]],
+        fr: 'D’autres groupes arrivent d’Asie du Sud-Ouest, il y a environ 45 000 à 38 000 ans.',
+        en: 'Other groups arrive from Southwest Asia, about 45,000 to 38,000 years ago.' },
+      { region: 'reg-central-asia', at: -45000,
+        fr: 'Dans l’est du Kazakhstan, des outils trouvés à Ushbulak ont environ 45 000 ans. On ne sait pas avec certitude qui les a faits.',
+        en: 'In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years old. Who made them is not known for certain.' },
+      { region: 'reg-north-asia', at: -45000, arrows: [['sapiens-upper-paleo', 0]],
+        fr: 'Dans l’ouest de la Sibérie, en Russie, un homme vit à Ust’-Ishim il y a environ 45 000 ans. Son ADN a été lu. Son groupe est venu d’Asie du Sud-Ouest à ce moment-là, ou avant.',
+        en: 'In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000 years ago. His DNA was read. His group came from Southwest Asia at that time, or earlier.' },
+      { region: 'reg-east-asia', at: -40000,
+        fr: 'Dans le nord de la Chine, une personne vit à Tianyuan, près de Pékin, il y a environ 40 000 ans.',
+        en: 'In northern China, a person lives at Tianyuan, near Beijing, about 40,000 years ago.' },
+      { region: 'reg-americas', at: -23000, arrows: [['sapiens-americas', 0]],
+        fr: 'Des groupes passent de la Sibérie à l’Alaska, quand la mer est plus basse. La date est encore discutée.',
+        en: 'Groups go from Siberia to Alaska, when the sea is lower. The date is still discussed.' },
+      { region: 'reg-americas', at: -16000, arrows: [['sapiens-americas', 1]],
+        fr: 'Ils gagnent peut-être le sud en longeant la côte du Pacifique.',
+        en: 'They may go south along the Pacific coast.' },
+      { region: 'reg-americas', at: -15000, arrows: [['sapiens-americas', 3]],
+        fr: 'Puis des groupes atteignent l’Amérique du Sud, il y a environ 15 500 à 14 000 ans.',
+        en: 'Then groups reach South America, about 15,500 to 14,000 years ago.' },
+      { region: 'reg-americas', at: -13500,
         fr: 'En Amérique du Nord (Canada, États-Unis, Mexique), des humains vivent il y a au moins 13 500 ans. Des traces de pas plus anciennes sont connues à White Sands, aux États-Unis, mais leur âge est débattu.',
-        en: 'In North America (Canada, United States, Mexico), humans live at least 13,500 years ago. Older footprints are known at White Sands, United States, but their age is debated.',
-      },
-    },
+        en: 'In North America (Canada, United States, Mexico), humans live at least 13,500 years ago. Older footprints are known at White Sands, United States, but their age is debated.' },
+      { region: 'reg-americas', at: -13000, arrows: [['sapiens-americas', 4], ['sapiens-americas', 5]],
+        fr: 'D’autres groupes gagnent l’est du Brésil et le sud de la Patagonie (Argentine, Chili).',
+        en: 'Other groups reach eastern Brazil and southern Patagonia (Argentina, Chile).' },
+    ],
   },
   {
     id: 'farming',
@@ -4291,48 +4305,50 @@ const SAPIENS_PERIODS = [
       fr: 'Les autres espèces d’hominines connues ont disparu : nous, les Homo sapiens, sommes les seuls encore en vie. Dans plusieurs régions, nous commençons à cultiver des plantes ou à élever des animaux, avec les espèces de chez nous ou venues d’ailleurs. Beaucoup d’entre nous continuent à chasser, à pêcher et à cueillir : aucun mode de vie n’est en avance sur un autre.',
       en: 'The other known hominin species have died out: we, Homo sapiens, are the only ones still living. In several regions, we begin to grow plants or herd animals, with local species or species from elsewhere. Many of us go on hunting, fishing and gathering: no way of life is ahead of another.',
     },
-    regions: {
-      'reg-africa': {
-        fr: 'Au Sahara (Algérie, Libye, Tchad, etc.), alors plus vert, des éleveurs utilisent du lait à Takarkori, en Libye, il y a environ 7 000 ans. Dans l’est du Soudan, du sorgho est cultivé il y a plus de 5 000 ans.',
-        en: 'In the Sahara (Algeria, Libya, Chad, etc.), greener then, herders use milk at Takarkori, Libya, about 7,000 years ago. In eastern Sudan, sorghum is grown more than 5,000 years ago.',
-      },
-      'reg-west-asia': {
+    scenes: [
+      { region: 'reg-west-asia', at: -11000,
         fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des céréales encore sauvages sont cultivées, par exemple à Jerf el Ahmar, en Syrie. Puis, en Anatolie (Turquie), des chèvres et des moutons sont élevés à Aşıklı Höyük.',
-        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), still-wild cereals are grown, for example at Jerf el Ahmar, Syria. Then, in Anatolia (Turkey), goats and sheep are raised at Aşıklı Höyük.',
-      },
-      'reg-europe': {
-        fr: 'Des agriculteurs arrivent d’Anatolie (Turquie). En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard, à Blätterhöhle, en Allemagne.',
-        en: 'Farmers arrive from Anatolia (Turkey). In Western Europe (Germany, France, Belgium, etc.), hunter-gatherers still live near them thousands of years later, at Blätterhöhle, Germany.',
-      },
-      'reg-central-asia': {
-        fr: 'Dans les steppes du nord du Kazakhstan, à Botai, des humains vivent surtout du cheval il y a environ 5 500 ans. Élevage ou chasse : c’est débattu.',
-        en: 'In the steppes of northern Kazakhstan, at Botai, humans live mostly from horses about 5,500 years ago. Herding or hunting: it is debated.',
-      },
-      'reg-north-asia': {
-        fr: 'Dans le sud de la Sibérie, en Russie, des humains chassent le cerf et pêchent près du lac Baïkal, sans agriculture.',
-        en: 'In southern Siberia, Russia, humans hunt deer and fish near Lake Baikal, without farming.',
-      },
-      'reg-south-asia': {
-        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), des humains vivent de l’agriculture à Mehrgarh, au Pakistan. Une étude récente place ce début il y a environ 7 000 ans, et non 10 000 ; c’est débattu.',
-        en: 'In the Indus region (Pakistan, north-western India), humans live by farming at Mehrgarh, Pakistan. A recent study places its beginning about 7,000 years ago, not 10,000; it is debated.',
-      },
-      'reg-east-asia': {
-        fr: 'Dans le nord de la Chine, du millet est cultivé. Dans l’est de la Chine, près du bas Yangzi, c’est du riz. Les dates des débuts sont débattues.',
-        en: 'In northern China, millet is grown. In eastern China, near the lower Yangtze, it is rice. The dates of the beginnings are debated.',
-      },
-      'reg-southeast-asia': {
-        fr: 'Dans les îles d’Asie du Sud-Est (Indonésie, Timor oriental, Philippines, etc.), des chasseurs-cueilleurs de Timor et d’Alor se nourrissent moins sur la côte et davantage dans la forêt.',
-        en: 'In the islands of Southeast Asia (Indonesia, Timor-Leste, Philippines, etc.), hunter-gatherers of Timor and Alor feed less on the coast and more in the forest.',
-      },
-      'reg-oceania': {
-        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains cultivent des bananiers et des ignames à Kuk, en Papouasie-Nouvelle-Guinée, il y a environ 7 000 ans. Cette agriculture est née sur place.',
-        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans grow bananas and yams at Kuk, Papua New Guinea, about 7,000 years ago. This farming began there.',
-      },
-      'reg-americas': {
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), still-wild cereals are grown, for example at Jerf el Ahmar, Syria. Then, in Anatolia (Turkey), goats and sheep are raised at Aşıklı Höyük.' },
+      { region: 'reg-americas', at: -10000,
         fr: 'En Amazonie (Brésil, Pérou, Bolivie, etc.), du manioc et des courges sont cultivés dans les Llanos de Moxos, en Bolivie, il y a environ 10 000 ans. En Mésoamérique (Mexique, Guatemala, Belize, etc.), les plus anciennes traces de maïs ont environ 8 700 ans, dans la vallée du Balsas, au Mexique.',
-        en: 'In Amazonia (Brazil, Peru, Bolivia, etc.), manioc and squash are grown in the Llanos de Moxos, Bolivia, about 10,000 years ago. In Mesoamerica (Mexico, Guatemala, Belize, etc.), the oldest traces of maize are about 8,700 years old, in the Balsas valley, Mexico.',
-      },
-    },
+        en: 'In Amazonia (Brazil, Peru, Bolivia, etc.), manioc and squash are grown in the Llanos de Moxos, Bolivia, about 10,000 years ago. In Mesoamerica (Mexico, Guatemala, Belize, etc.), the oldest traces of maize are about 8,700 years old, in the Balsas valley, Mexico.' },
+      { region: 'reg-europe', at: -9000, arrows: [['sapiens-neolithic', 0]],
+        fr: 'Des agriculteurs arrivent en Europe depuis l’Anatolie (Turquie).',
+        en: 'Farmers arrive in Europe from Anatolia (Turkey).' },
+      { region: 'reg-europe', at: -9000,
+        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard, à Blätterhöhle, en Allemagne.',
+        en: 'In Western Europe (Germany, France, Belgium, etc.), hunter-gatherers still live near them thousands of years later, at Blätterhöhle, Germany.' },
+      { region: 'reg-north-asia', at: -8000,
+        fr: 'Dans le sud de la Sibérie, en Russie, des humains chassent le cerf et pêchent près du lac Baïkal, sans agriculture.',
+        en: 'In southern Siberia, Russia, humans hunt deer and fish near Lake Baikal, without farming.' },
+      { region: 'reg-east-asia', at: -8000,
+        fr: 'Dans le nord de la Chine, du millet est cultivé. Dans l’est de la Chine, près du bas Yangzi, c’est du riz. Les dates des débuts sont débattues.',
+        en: 'In northern China, millet is grown. In eastern China, near the lower Yangtze, it is rice. The dates of the beginnings are debated.' },
+      { region: 'reg-southeast-asia', at: -8000,
+        fr: 'Dans les îles d’Asie du Sud-Est (Indonésie, Timor oriental, Philippines, etc.), des chasseurs-cueilleurs de Timor et d’Alor se nourrissent moins sur la côte et davantage dans la forêt.',
+        en: 'In the islands of Southeast Asia (Indonesia, Timor-Leste, Philippines, etc.), hunter-gatherers of Timor and Alor feed less on the coast and more in the forest.' },
+      { region: 'reg-africa', at: -7000,
+        fr: 'Au Sahara (Algérie, Libye, Tchad, etc.), alors plus vert, des éleveurs utilisent du lait à Takarkori, en Libye, il y a environ 7 000 ans. Dans l’est du Soudan, du sorgho est cultivé il y a plus de 5 000 ans.',
+        en: 'In the Sahara (Algeria, Libya, Chad, etc.), greener then, herders use milk at Takarkori, Libya, about 7,000 years ago. In eastern Sudan, sorghum is grown more than 5,000 years ago.' },
+      { region: 'reg-africa', at: -7000, arrows: [['sapiens-africa-later', 2]],
+        fr: 'Dans le nord du Maroc, des agriculteurs venus de la péninsule Ibérique (Espagne, Portugal) se mêlent aux habitants.',
+        en: 'In northern Morocco, farmers from the Iberian Peninsula (Spain, Portugal) mix with the inhabitants.' },
+      { region: 'reg-south-asia', at: -7000,
+        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), des humains vivent de l’agriculture à Mehrgarh, au Pakistan. Une étude récente place ce début il y a environ 7 000 ans, et non 10 000 ; c’est débattu.',
+        en: 'In the Indus region (Pakistan, north-western India), humans live by farming at Mehrgarh, Pakistan. A recent study places its beginning about 7,000 years ago, not 10,000; it is debated.' },
+      { region: 'reg-oceania', at: -7000,
+        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains cultivent des bananiers et des ignames à Kuk, en Papouasie-Nouvelle-Guinée, il y a environ 7 000 ans. Cette agriculture est née sur place.',
+        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans grow bananas and yams at Kuk, Papua New Guinea, about 7,000 years ago. This farming began there.' },
+      { region: 'reg-africa', at: -6700, arrows: [['sapiens-africa-later', 3]],
+        fr: 'Sur la côte du Maroc, des personnes ont surtout des ancêtres du Levant, et aussi du Maroc.',
+        en: 'On the coast of Morocco, some people have mostly ancestors from the Levant, and also from Morocco.' },
+      { region: 'reg-east-asia', at: -6000, arrows: [['sapiens-neolithic', 1]],
+        fr: 'Des agriculteurs venus de la région du fleuve Jaune s’installent dans les hautes vallées du Sichuan, en Chine.',
+        en: 'Farmers from the Yellow River region settle in the high valleys of Sichuan, China.' },
+      { region: 'reg-central-asia', at: -5500,
+        fr: 'Dans les steppes du nord du Kazakhstan, à Botai, des humains vivent surtout du cheval il y a environ 5 500 ans. Élevage ou chasse : c’est débattu.',
+        en: 'In the steppes of northern Kazakhstan, at Botai, humans live mostly from horses about 5,500 years ago. Herding or hunting: it is debated.' },
+    ],
   },
   {
     id: 'villages',
@@ -4343,50 +4359,85 @@ const SAPIENS_PERIODS = [
       fr: 'Nos villages grandissent et des villes apparaissent dans plusieurs régions. Ailleurs, beaucoup d’entre nous vivent toujours de chasse, de pêche et de cueillette.',
       en: 'Our villages grow and cities appear in several regions. Elsewhere, many of us still live by hunting, fishing and gathering.',
     },
-    regions: {
-      'reg-africa': {
-        fr: 'En Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), des éleveurs construisent ensemble un grand cimetière à Lothagam, au Kenya, il y a environ 5 000 ans. Au Sahara, dans le nord du Mali, le mil devient peu à peu une plante domestique.',
-        en: 'In East Africa (Ethiopia, Kenya, Tanzania, etc.), herders build a large cemetery together at Lothagam, Kenya, about 5,000 years ago. In the Sahara, in northern Mali, pearl millet gradually becomes a domestic plant.',
-      },
-      'reg-west-asia': {
-        fr: 'En Mésopotamie (Irak, Syrie, etc.), Our, dans le sud de l’Irak, est une ville étendue, avec des faubourgs.',
-        en: 'In Mesopotamia (Iraq, Syria, etc.), Ur, in southern Iraq, is a wide city with suburbs.',
-      },
-      'reg-europe': {
-        fr: 'Dans le nord-ouest de l’Europe (Royaume-Uni, Irlande), des humains bâtissent Stonehenge, en Angleterre, en plusieurs étapes.',
-        en: 'In north-western Europe (United Kingdom, Ireland), humans build Stonehenge, England, in several stages.',
-      },
-      'reg-central-asia': {
-        fr: 'Dans les montagnes de l’est du Kazakhstan, à Tasbas et à Begash, des éleveurs utilisent du blé et du millet il y a plus de 4 000 ans.',
-        en: 'In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders use wheat and millet more than 4,000 years ago.',
-      },
-      'reg-north-asia': {
-        fr: 'Dans le sud de la Sibérie, en Russie, des humains vivent de chasse et de pêche près du lac Baïkal. Des éleveurs y arrivent il y a environ 3 400 ans.',
-        en: 'In southern Siberia, Russia, humans live by hunting and fishing near Lake Baikal. Herders arrive there about 3,400 years ago.',
-      },
-      'reg-south-asia': {
-        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), de grandes villes se développent, comme Mohenjo-daro, au Pakistan, et Rakhigarhi, en Inde. On n’y connaît ni palais ni tombe royale.',
-        en: 'In the Indus region (Pakistan, north-western India), large cities grow, such as Mohenjo-daro, Pakistan, and Rakhigarhi, India. No palace or royal tomb is known there.',
-      },
-      'reg-east-asia': {
+    scenes: [
+      { region: 'reg-africa', at: -5000, arrows: [['sapiens-africa-later', 0]],
+        fr: 'En Afrique de l’Est (Éthiopie, Kenya, Tanzanie, etc.), des éleveurs construisent ensemble un grand cimetière à Lothagam, au Kenya, il y a environ 5 000 ans. Leur élevage vient du nord-est du continent.',
+        en: 'In East Africa (Ethiopia, Kenya, Tanzania, etc.), herders build a large cemetery together at Lothagam, Kenya, about 5,000 years ago. Their herding comes from the northeast of the continent.' },
+      { region: 'reg-africa', at: -5000, arrows: [['sapiens-africa-later', 1]],
+        fr: 'Depuis l’ouest de l’Afrique centrale, des groupes de langues bantoues se déploient peu à peu vers le sud. Leur route exacte est débattue.',
+        en: 'From western Central Africa, groups speaking Bantu languages gradually spread south. Their exact route is debated.' },
+      { region: 'reg-north-asia', at: -5000,
+        fr: 'Dans le sud de la Sibérie, en Russie, des humains vivent de chasse et de pêche près du lac Baïkal.',
+        en: 'In southern Siberia, Russia, humans live by hunting and fishing near Lake Baikal.' },
+      { region: 'reg-north-asia', at: -5000, arrows: [['sapiens-bronze', 1]],
+        fr: 'Plus à l’ouest, dans l’Altaï, des éleveurs arrivent de la steppe située au nord de la mer Noire.',
+        en: 'Further west, in the Altai, herders arrive from the steppe north of the Black Sea.' },
+      { region: 'reg-americas', at: -5000, arrows: [['sapiens-americas', 6]],
+        fr: 'Dans le grand Nord, un autre groupe venu de Sibérie, les Paléo-Inuits, gagne l’Arctique américain.',
+        en: 'In the far north, another group from Siberia, the Paleo-Inuit, reaches the American Arctic.' },
+      { region: 'reg-east-asia', at: -4900,
         fr: 'Dans l’est de la Chine, près du bas Yangzi, Liangzhu, une ville du riz, s’entoure de barrages et de digues.',
-        en: 'In eastern China, near the lower Yangtze, Liangzhu, a city of rice, surrounds itself with dams and levees.',
-      },
-      'reg-southeast-asia': {
-        fr: 'En Asie du Sud-Est continentale (Vietnam, Laos, Thaïlande, etc.), des agriculteurs venus du nord se mêlent aux chasseurs-cueilleurs à Man Bac, au Vietnam, il y a environ 4 000 ans.',
-        en: 'In mainland Southeast Asia (Vietnam, Laos, Thailand, etc.), farmers from the north mix with hunter-gatherers at Man Bac, Vietnam, about 4,000 years ago.',
-      },
-      'reg-oceania': {
-        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des humains s’installent à Teouma, au Vanuatu, il y a environ 3 000 ans. Ils pêchent, chassent et élèvent quelques animaux.',
-        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), humans settle at Teouma, Vanuatu, about 3,000 years ago. They fish, hunt and raise a few animals.',
-      },
-      'reg-americas': {
+        en: 'In eastern China, near the lower Yangtze, Liangzhu, a city of rice, surrounds itself with dams and levees.' },
+      { region: 'reg-africa', at: -4500,
+        fr: 'Au Sahara, dans le nord du Mali, le mil devient peu à peu une plante domestique.',
+        en: 'In the Sahara, in northern Mali, pearl millet gradually becomes a domestic plant.' },
+      { region: 'reg-americas', at: -4500,
         fr: 'Dans les Andes et sur leur côte (Pérou, Équateur, Bolivie, etc.), des humains bâtissent de grands monuments à Caral, au Pérou.',
-        en: 'In the Andes and along their coast (Peru, Ecuador, Bolivia, etc.), humans build large monuments at Caral, Peru.',
-      },
-    },
+        en: 'In the Andes and along their coast (Peru, Ecuador, Bolivia, etc.), humans build large monuments at Caral, Peru.' },
+      { region: 'reg-europe', at: -4500,
+        fr: 'Dans le nord-ouest de l’Europe (Royaume-Uni, Irlande), des humains bâtissent Stonehenge, en Angleterre, en plusieurs étapes.',
+        en: 'In north-western Europe (United Kingdom, Ireland), humans build Stonehenge, England, in several stages.' },
+      { region: 'reg-europe', at: -4500, arrows: [['sapiens-bronze', 0]],
+        fr: 'En Europe centrale, des groupes arrivent de la steppe située au nord de la mer Noire.',
+        en: 'In central Europe, groups arrive from the steppe north of the Black Sea.' },
+      { region: 'reg-south-asia', at: -4500,
+        fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), de grandes villes se développent, comme Mohenjo-daro, au Pakistan, et Rakhigarhi, en Inde. On n’y connaît ni palais ni tombe royale.',
+        en: 'In the Indus region (Pakistan, north-western India), large cities grow, such as Mohenjo-daro, Pakistan, and Rakhigarhi, India. No palace or royal tomb is known there.' },
+      { region: 'reg-west-asia', at: -4000,
+        fr: 'En Mésopotamie (Irak, Syrie, etc.), Our, dans le sud de l’Irak, est une ville étendue, avec des faubourgs.',
+        en: 'In Mesopotamia (Iraq, Syria, etc.), Ur, in southern Iraq, is a wide city with suburbs.' },
+      { region: 'reg-central-asia', at: -4000,
+        fr: 'Dans les montagnes de l’est du Kazakhstan, à Tasbas et à Begash, des éleveurs utilisent du blé et du millet il y a plus de 4 000 ans.',
+        en: 'In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders use wheat and millet more than 4,000 years ago.' },
+      { region: 'reg-central-asia', at: -4000, arrows: [['sapiens-bronze', 3]],
+        fr: 'Plus au sud, quelques personnes liées aux éleveurs de la steppe vivent près des villes des oasis, au Turkménistan et en Ouzbékistan.',
+        en: 'Further south, a few people linked to the herders of the steppe live near the towns of the oases, in Turkmenistan and Uzbekistan.' },
+      { region: 'reg-southeast-asia', at: -4000, arrows: [['sapiens-bronze', 6]],
+        fr: 'En Asie du Sud-Est continentale (Vietnam, Laos, Thaïlande, etc.), des agriculteurs venus du nord se mêlent aux chasseurs-cueilleurs à Man Bac, au Vietnam, il y a environ 4 000 ans.',
+        en: 'In mainland Southeast Asia (Vietnam, Laos, Thailand, etc.), farmers from the north mix with hunter-gatherers at Man Bac, Vietnam, about 4,000 years ago.' },
+      { region: 'reg-south-asia', at: -3800, arrows: [['sapiens-bronze', 7]],
+        fr: 'Dans l’est de l’Inde, des personnes ont aussi des ancêtres venus d’Asie du Sud-Est. La date et le scénario sont débattus.',
+        en: 'In eastern India, some people also have ancestors from Southeast Asia. The date and the scenario are debated.' },
+      { region: 'reg-north-asia', at: -3400,
+        fr: 'Près du lac Baïkal, des éleveurs arrivent il y a environ 3 400 ans.',
+        en: 'Near Lake Baikal, herders arrive about 3,400 years ago.' },
+      { region: 'reg-oceania', at: -3000, arrows: [['sapiens-bronze', 9]],
+        fr: 'En Mélanésie (Papouasie-Nouvelle-Guinée, Îles Salomon, Vanuatu, etc.), des navigateurs s’installent à Teouma, au Vanuatu, il y a environ 3 000 ans. Leur ADN les relie à l’Asie de l’Est. Ils pêchent, chassent et élèvent quelques animaux.',
+        en: 'In Melanesia (Papua New Guinea, Solomon Islands, Vanuatu, etc.), seafarers settle at Teouma, Vanuatu, about 3,000 years ago. Their DNA links them to East Asia. They fish, hunt and raise a few animals.' },
+      { region: null, at: -2200,
+        fr: 'Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.',
+        en: 'We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth.' },
+    ],
   },
 ];
+/** The panel tells a region as one text: its scenes, one after the other. */
+SAPIENS_PERIODS.forEach(function (period) {
+  period.regions = {};
+  period.scenes.forEach(function (x) {
+    if (!x.region) return;
+    const told = period.regions[x.region];
+    period.regions[x.region] = { fr: (told ? told.fr + ' ' : '') + x.fr, en: (told ? told.en + ' ' : '') + x.en };
+  });
+  period.elsewhere = period.regions.elsewhere || null;
+  delete period.regions.elsewhere;
+});
+/** Every scene of the Homo sapiens story: each period opens with the text shared by all. */
+const SAPIENS_SCENES = SAPIENS_PERIODS.flatMap(function (period) {
+  return [{ period: period.id, region: null, at: period.start, shared: true }].concat(period.scenes.map(function (x) {
+    return Object.assign({ period: period.id }, x);
+  }));
+});
+
 
 /** Period begun last at date t. */
 function sapiensPeriodAt(t) {
@@ -4656,6 +4707,7 @@ function setTimelineViewMode(mode) {
   try { sessionStorage.setItem(TIMELINE_VIEW_MODE_STORAGE_KEY, mode); } catch (e2) { /* ignore */ }
   document.documentElement.setAttribute('data-timeline-view', timelineViewMode);
   _storyArrowsOnly = isPlaying;
+  _sceneIndex = sceneIndexAtNeedle();
   syncTimelineViewToggleUI();
   _lastLaneLayoutKey = '';
   initTimeline();
@@ -4670,7 +4722,7 @@ function setTimelineViewMode(mode) {
     // The view chooses the story: tell the species on stage again, in short or in full.
     const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
     clearNarration();
-    if (tellsPeriods() || tellsShortStory()) narrateFromNeedle();
+    if (storyScenes()) narrateFromNeedle();
     else narrateSpecies(onStage || speciesToTell());
   }
 }
@@ -5542,33 +5594,46 @@ function setMapSourceFeatures(id, features) {
 }
 
 /** Movements already begun at the needle. They then stay on the map, with their date, until the species leaves it. */
-/** During the short story, and until the needle is moved by hand: only the arrows it has already told. */
+/** During a story told in scenes, and until the needle is moved by hand: only the arrows it has already told. */
 let _storyArrowsOnly = false;
+/** Last scene begun by the story, -1 before the first one. Two scenes may share a date. */
+let _sceneIndex = -1;
 
-function shortStoryArrowsOnly() {
-  return _storyArrowsOnly && tellsShortStory();
+/** Scenes of the story of this view, null in the Hominins view. */
+function storyScenes() {
+  return timelineViewMode === 'simple' ? DISCOVERY_SCENES : timelineViewMode === 'sapiens' ? SAPIENS_SCENES : null;
 }
 
-/** Species whose arrows are drawn. During the short story, those of Homo sapiens stay: together they make one shared path. */
+function sceneArrowsOnly() {
+  return _storyArrowsOnly && !!storyScenes();
+}
+
+/** Does this scene draw that movement? An arrow is an index in the species of the scene, or a pair [species, index]. */
+function sceneDraws(scene, speciesId, index) {
+  return !!scene && (scene.arrows || []).some(function (a) {
+    return Array.isArray(a) ? a[0] === speciesId && a[1] === index : scene.id === speciesId && a === index;
+  });
+}
+
+/** Species whose arrows are drawn. During a story told in scenes, those of Homo sapiens stay: together they make one shared path. */
 function speciesWithArrows(visible) {
-  if (!shortStoryArrowsOnly()) return visible;
+  if (!sceneArrowsOnly()) return visible;
   return SPECIES_DATA.filter(function (s) { return visible.indexOf(s) >= 0 || isSapiensCard(s); });
 }
 
-/** An arrow of an earlier scene of the short story: a thin line, without its dates. */
+/** An arrow of an earlier scene: a thin line, without its dates. */
 function isArrowOfPastScene(species, index) {
-  if (!shortStoryArrowsOnly()) return false;
-  const now = DISCOVERY_SCENES[sceneIndexAtNeedle()];
-  return !(now && now.id === species.id && (now.arrows || []).indexOf(index) >= 0);
+  return sceneArrowsOnly() && !sceneDraws(storyScenes()[_sceneIndex], species.id, index);
 }
 
 function movementsAtTime(species) {
   const all = species.migrations || [];
   // Picked on the timeline: the map tells the whole story of that species, whatever the date.
   if (_mapFocusSpeciesIds && _mapFocusSpeciesIds.has(species.id)) return all;
-  if (shortStoryArrowsOnly()) {
+  if (sceneArrowsOnly()) {
+    const told = storyScenes().slice(0, _sceneIndex + 1);
     return all.filter(function (m, index) {
-      return DISCOVERY_SCENES.some(function (x) { return x.id === species.id && x.at <= currentTime && (x.arrows || []).indexOf(index) >= 0; });
+      return told.some(function (x) { return sceneDraws(x, species.id, index); });
     });
   }
   return all.filter(function (m) { return !(m.dateFrom > currentTime); });
@@ -8964,9 +9029,16 @@ function phoneStoryCamera(camera) {
     if (e && e.walkState && !e.walkState.mig.hop) walks.running.push(e.walkState.mig);
     if (e) e.migQueue.forEach(function (leg) { if (!leg.hop) walks.running.push(leg); });
   });
-  const legs = walks.fresh.length ? walks.fresh : walks.running;
-  if (!legs.length) return camera;
+  let legs = walks.fresh.length ? walks.fresh : walks.running;
   const lngs = [];
+  const scene = timelineViewMode === 'sapiens' && _storyArrowsOnly ? SAPIENS_SCENES[_sceneIndex] : null;
+  if (scene) {
+    // The voice names a region: show its arrows, or the region itself when nobody moves.
+    legs = (scene.arrows || []).map(function (a) { return migrationDisplayLegs(speciesRecordByCatalogueId(a[0]).migrations[a[1]]).pop(); });
+    const lane = REGIONAL_LANES.find(function (l) { return l.id === scene.region; });
+    if (!legs.length && !lane) return camera;
+    if (!legs.length) lngs.push(lane.bounds[0][0], lane.bounds[1][0]);
+  } else if (!legs.length) return camera;
   legs.forEach(function (leg) { leg.path.forEach(function (p) { lngs.push(p[1]); }); });
   const west = Math.min.apply(null, lngs), east = Math.max.apply(null, lngs);
   const span = mapLibreMap.getContainer().clientWidth / (512 * Math.pow(2, camera.zoom)) * 360;
@@ -9045,6 +9117,7 @@ function setTime(time) {
   const prevTime = currentTime;
   currentTime = Math.max(timelineStart, Math.min(TIMELINE_MAX, time));
   if (!isPlaying && currentTime !== prevTime) _storyArrowsOnly = false;
+  if (isPlaying && !_storyMovesNeedle && currentTime !== prevTime) _sceneIndex = sceneIndexAtNeedle(); // moved by hand: the story goes on from there
   // A species picked earlier filters the map. Once the needle has left its period, that would leave the map empty.
   if (_mapFocusSpeciesIds && !getVisibleSpecies().length) {
     _mapFocusSpeciesIds = null;
@@ -9235,7 +9308,7 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const DISCOVERY_TRAVEL_MS = 18000; // Discovery view: travel of the needle at speed ×1, shared between the scenes
+const SCENES_TRAVEL_MS = 18000; // Discovery and Homo sapiens views: travel of the needle at speed ×1, shared between the scenes
 /**
  * The short story of the Discovery view, scene by scene, in the order of the dates: see docs/STORY_SEQUENCE.md.
  * `arrows`: movements of the species, by index, drawn when the scene begins. `text`: said instead of its storyText.
@@ -9275,7 +9348,7 @@ const DISCOVERY_SCENES = [
   { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
   { id: 'sapiens-bronze', at: -4500 },
 ];
-const PLAY_TOTAL_TICKS = 7200; // Hominins view, and in proportion for the Homo sapiens view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
+const PLAY_TOTAL_TICKS = 7200; // Hominins view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
 function _playUiT(k, d) {
@@ -9331,11 +9404,13 @@ function startPlay() {
 
   cancelStoryEnd();
   // At the end, Play tells the story again from the beginning; elsewhere it continues from the current time.
-  const freshStart = currentTime >= TIMELINE_MAX - 1000;
+  const freshStart = currentTime >= TIMELINE_MAX - 100;
   const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
+  if (fromTheBeginning) _sceneIndex = -1;
+  else if (!_storyArrowsOnly) _sceneIndex = sceneIndexAtNeedle();
   _storyArrowsOnly = true;
-  if (tellsShortStory()) updateMap();
+  if (storyScenes()) updateMap();
   _periodPanelWanted = true; // the panel shows what is told
   if (freshStart) {
     clearAllWalkingFigures();
@@ -9361,7 +9436,6 @@ function startPlay() {
   if (fromTheBeginning) {
     _narration.moved = false;
     tellStoryWarning();
-    if (tellsPeriods()) narratePeriod(); // already begun at the first date
   }
   else resumeNarration();
 
@@ -9380,10 +9454,8 @@ function startPlay() {
     // popped in and its first walk is far enough along to be seen.
     if (playbackArrivalCues && performance.now() < _introHoldUntil) return;
     const speed = parseFloat(speedEl ? speedEl.value : '1');
-    // Same pace in years when the view starts later (Homo sapiens).
-    if (tellsShortStory()) { playDiscovery(speed); return; }
-    const totalLogRange = Math.log10(TIMELINE_MIN / TIMELINE_MAX) / Math.log10(timelineStart / TIMELINE_MAX);
-    const stepPerTick = (totalLogRange / PLAY_TOTAL_TICKS) * speed;
+    if (storyScenes()) { playScenes(speed); return; }
+    const stepPerTick = speed / PLAY_TOTAL_TICKS;
     const currentLinear = timeToLinear(currentTime);
     const newLinear = currentLinear + stepPerTick;
     if (narrationHoldsNeedle(newLinear >= 1 ? Infinity : linearToTime(newLinear))) return;
@@ -9394,13 +9466,8 @@ function startPlay() {
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
     const movements = spokenMovementsArriving(currentTime, linearToTime(newLinear));
-    const periodBefore = sapiensPeriodAt(currentTime);
     setTime(linearToTime(newLinear));
     checkAndSpawnFigures(); // spawn figures for newly visible species
-    if (tellsPeriods()) {
-      if (sapiensPeriodAt(currentTime) !== periodBefore) narratePeriod();
-      return;
-    }
     arrivals.forEach(function (s) { narrateSpecies(s); });
     movements.forEach(function (x) { queueNarration(x.species, x.index); });
   };
@@ -9415,29 +9482,40 @@ function finishStory() {
   endStory();
 }
 
-let _discoveryTickAt = 0;
+let _sceneTickAt = 0;
+let _storyMovesNeedle = false;
 
-/** One tick of the Discovery story: the needle waits while a scene is told, then goes to the date of the next one. */
-function playDiscovery(speed) {
+function moveNeedleForStory(time) {
+  _storyMovesNeedle = true;
+  setTime(time);
+  _storyMovesNeedle = false;
+  checkAndSpawnFigures();
+}
+
+/** One tick of a story told in scenes: the needle waits while a scene is told, then goes to the date of the next one. */
+function playScenes(speed) {
   const n = _narration;
-  if ((n.busy || n.queue.length) && !n.blocked) { _discoveryTickAt = performance.now(); return; }
-  const next = DISCOVERY_SCENES.find(function (x) { return x.at > currentTime; });
+  if ((n.busy || n.queue.length) && !n.blocked) { _sceneTickAt = performance.now(); return; }
+  const next = storyScenes()[_sceneIndex + 1];
   const target = timeToLinear(next ? next.at : TIMELINE_MAX);
   // By the clock, not by tick: a slow device must not leave long silences between two scenes.
   const now = performance.now();
-  const linear = timeToLinear(currentTime) + speed * Math.min(250, now - _discoveryTickAt) / DISCOVERY_TRAVEL_MS;
-  _discoveryTickAt = now;
-  if (linear < target) {
-    setTime(linearToTime(linear));
-    checkAndSpawnFigures();
-    return;
-  }
+  const linear = timeToLinear(currentTime) + speed * Math.min(250, now - _sceneTickAt) / SCENES_TRAVEL_MS;
+  _sceneTickAt = now;
+  if (linear < target) { moveNeedleForStory(linearToTime(linear)); return; }
   if (!next) { finishStory(); return; }
   if (n.blocked) clearNarration();
-  setTime(next.at); // its arrows appear now, with its first words
-  updateMap(); // the arrows of the scene before become thin
-  checkAndSpawnFigures();
-  narrateScene(next);
+  beginScene(_sceneIndex + 1);
+}
+
+/** Go to a scene and tell it: its arrows appear now, with its first words, and those of the scene before become thin. */
+function beginScene(index) {
+  _sceneIndex = index;
+  const scene = storyScenes()[index];
+  moveNeedleForStory(scene.at);
+  updateMap();
+  scheduleFitMapToVisibleNarrative(); // phone only
+  narrateScene(scene);
 }
 
 /** Stop the interval and freeze walking figures in place. */
@@ -9513,7 +9591,7 @@ function startTimelineFromOrigin() {
 // Simple view: DISCOVERY_SCENES, one or two sentences each; the needle stops at each scene, and its arrow appears with its words.
 // Detailed view: every species, with its spokenText, or its plainText when it has none; a
 // movement with a spokenText is told on its own, once its arrow is on the map.
-// Homo sapiens view: the periods shared by all regions, the common text first, then each region in turn. A card
+// Homo sapiens view: SAPIENS_SCENES, told in the same way; each period opens with the text shared by all regions. A card
 // opened from the map is still told on its own.
 // Without the voice, Play still tells the story: the subtitles stay long enough to be read.
 // Texts are spoken a few sentences at a time: Chrome cuts long utterances with
@@ -9525,11 +9603,10 @@ const _narration = {
   queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself. { text } for the warning
   id: null,          // species being read; null for the introduction and the short "Voice on" message
   solo: false,       // one card is being read outside Play, by its “Listen” button
-  brief: null,       // scene of the short story being told, one of DISCOVERY_SCENES
+  brief: null,       // scene of the Discovery story being told, one of DISCOVERY_SCENES
   movement: null,    // index of the movement being told, null when it is the species itself
-  period: null,      // { period, region } being told in the Homo sapiens view; region is null for the text shared by all
-  lastPeriod: null,  // id of the last period told to its end
-  lastScene: null,   // last scene of the short story that was begun
+  period: null,      // scene of the Homo sapiens story being told, one of SAPIENS_SCENES
+  lastScene: null,   // last scene that was begun
   text: null,        // text of the introduction, or warning of the story, being read
   parts: [], part: 0,
   busy: false,       // a text has begun and is not finished, even if paused
@@ -9550,14 +9627,6 @@ const _narration = {
 /** With the voice at any time; without it, as subtitles, during Play or when one species is told. */
 function narrationActive() {
   return _narration.on || isPlaying || _narration.solo;
-}
-
-function tellsPeriods() {
-  return timelineViewMode === 'sapiens' && !_narration.solo;
-}
-
-function tellsShortStory() {
-  return timelineViewMode === 'simple';
 }
 
 function narrationSupported() {
@@ -9662,8 +9731,8 @@ function narrationIsOnStage() {
 function periodSpokenText(item) {
   const period = sapiensPeriodAt(currentTime);
   if (period.id !== item.period) return '';
-  if (!item.region) return pickLang(period.name, '') + '. ' + pickLang(period.story, '');
-  const text = item.region === 'elsewhere' ? period.elsewhere : period.regions[item.region];
+  if (item.shared) return pickLang(period.name, '') + '. ' + pickLang(period.story, '');
+  const text = item.fr ? item : period.regions[item.region];
   return text ? pickLang(text, '').replace(/ \([^()]*,[^()]*\)/g, '') : '';
 }
 
@@ -9701,6 +9770,7 @@ function clearNarration() {
   _narration.blocked = false;
   _narration.sayBubble = false;
   _narration.displayedAt = 0;
+  _narration.lastScene = null;
   showSubtitle('');
   markToldRegion();
   syncTellButton();
@@ -9803,7 +9873,6 @@ function speakNextInQueue() {
     if (item.text) { beginNarration(null, item.text); return; }
     if (!narrationText(item)) continue;
     if (item.period) {
-      if (!n.queue.length) n.lastPeriod = item.period;
       beginNarration(null, null, null, null, item);
       syncTellButton();
       return;
@@ -9913,23 +9982,27 @@ function narrationIsSpeaking() {
   return _narration.on && _narration.busy && !_narration.blocked;
 }
 
-/** Index of the scene of the short story at the current date, -1 before the first one. */
+/** Index of the scene to tell at the current date: the first of those that share the last date reached, -1 before all of them. */
 function sceneIndexAtNeedle() {
-  return DISCOVERY_SCENES.filter(function (x) { return x.at <= currentTime; }).length - 1;
+  const scenes = storyScenes() || [];
+  // A period chosen in the band puts the needle inside it: its story still opens with the text shared by all.
+  const chosen = scenes.findIndex(function (x) { return x.shared && sapiensPeriodAt(currentTime).id === x.period && sapiensPeriodAt(currentTime).at === currentTime; });
+  if (chosen >= 0) return chosen;
+  const last = scenes.filter(function (x) { return x.at <= currentTime; }).pop();
+  return last ? scenes.findIndex(function (x) { return x.at === last.at; }) : -1;
 }
 
-/** Tell one scene of the short story. A scene whose species has left the map is skipped. */
+/** Tell one scene. In the Discovery view, a scene whose species has left the map is skipped. */
 function narrateScene(scene) {
-  if (!narrationActive() || !scene || !speciesOnStage(scene.id)) return;
+  if (!narrationActive() || !scene || (scene.id && !speciesOnStage(scene.id))) return;
   _narration.lastScene = scene;
-  _narration.queue.push({ id: scene.id, movement: null, brief: scene });
+  _narration.queue.push(scene.period ? scene : { id: scene.id, movement: null, brief: scene });
   if (!_narration.busy) speakNextInQueue();
 }
 
 /** Tell what the story of this view says at the date of the needle. */
 function narrateFromNeedle() {
-  if (tellsPeriods()) narratePeriod();
-  else if (tellsShortStory()) narrateScene(DISCOVERY_SCENES[sceneIndexAtNeedle()]);
+  if (storyScenes()) narrateScene(storyScenes()[_sceneIndex]);
   else narrateSpecies(speciesToTell());
 }
 
@@ -9940,19 +10013,6 @@ function narrateSpecies(species) {
   movementsAtTime(species).forEach(function (m) {
     if (m.spokenText) queueNarration(species, species.migrations.indexOf(m));
   });
-}
-
-/** Tell the period of the current date: what all regions share, then each region on the way from Africa. */
-function narratePeriod() {
-  const n = _narration;
-  if (!narrationActive()) return;
-  const period = sapiensPeriodAt(currentTime);
-  n.lastPeriod = null;
-  const regions = REGIONAL_LANES.map(function (lane) { return lane.id; }).filter(function (id) { return period.regions[id]; });
-  [null].concat(regions, period.elsewhere ? ['elsewhere'] : []).forEach(function (region) {
-    n.queue.push({ period: period.id, region: region });
-  });
-  if (!n.busy) speakNextInQueue();
 }
 
 function queueNarration(species, movement) {
@@ -10008,12 +10068,8 @@ function resumeNarration() {
   const told = n.id && speciesOnStage(n.id); // the panel shows what is being read, even if another species was looked at meanwhile
   if (told && (!selectedSpecies || selectedSpecies.id !== told.id)) selectSpecies(told);
   if (n.busy && !n.talking) retryNarration();
-  if (tellsPeriods()) {
-    if (!n.busy && n.lastPeriod !== sapiensPeriodAt(currentTime).id) narratePeriod();
-    return;
-  }
-  if (tellsShortStory()) {
-    if (!n.busy && n.lastScene !== DISCOVERY_SCENES[sceneIndexAtNeedle()]) narrateFromNeedle();
+  if (storyScenes()) {
+    if (!n.busy && n.lastScene !== storyScenes()[_sceneIndex]) narrateFromNeedle();
     return;
   }
   if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
@@ -10031,7 +10087,6 @@ function retryNarration() {
 function narrationHoldsNeedle(nextTime) {
   const n = _narration;
   if (!narrationActive() || !n.busy || n.blocked) return false;
-  if (tellsPeriods()) return !!n.text || nextTime === Infinity || sapiensPeriodAt(nextTime) !== sapiensPeriodAt(currentTime);
   if (n.queue.length || nextTime === Infinity) return true;
   const s = n.id && speciesOnStage(n.id);
   return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0
@@ -10078,7 +10133,7 @@ function toggleNarration() {
   if (n.sayBubble) return;
   if (warning) n.queue.push({ text: storyWarning() });
   if (n.solo && selectedSpecies) queueNarration(selectedSpecies, null);
-  else if (tellsPeriods() || tellsShortStory()) { if (isPlaying) narrateFromNeedle(); }
+  else if (storyScenes()) { if (isPlaying) narrateFromNeedle(); }
   else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
@@ -10153,36 +10208,35 @@ function syncTellButton() {
   b.setAttribute('aria-label', s.label);
 }
 
-/** Previous / next in the Homo sapiens view: from one shared period to the next. */
+/** Previous / next in a view told in scenes: from one scene to the next. */
+function stepScene(step) {
+  const index = (_storyArrowsOnly ? _sceneIndex : sceneIndexAtNeedle()) + step;
+  const target = storyScenes()[index];
+  if (!target) return;
+  clearMapSpeciesFocus();
+  _introHoldUntil = 0;
+  clearNarration();
+  _narration.solo = false;
+  if (isPlaying) beginScene(index);
+  else moveNeedleTo(target.at);
+  if (target.id) selectSpecies(speciesRecordByCatalogueId(target.id));
+}
+
+/** Previous / next in the Homo sapiens view outside Play, where the panel shows a whole period: from one period to the next. */
 function stepPeriod(step) {
   const target = SAPIENS_PERIODS[SAPIENS_PERIODS.indexOf(sapiensPeriodAt(currentTime)) + step];
   if (!target) return;
   clearMapSpeciesFocus();
   _introHoldUntil = 0;
-  if (isPlaying) moveNeedleTo(target.start); // from its beginning: the regions fill up while it is told
-  else showSapiensPeriod(target);
+  showSapiensPeriod(target);
   clearNarration();
   _narration.solo = false;
-  if (isPlaying) narratePeriod();
-}
-
-/** Previous / next in the Discovery view: from one scene to the next. */
-function stepScene(step) {
-  const target = DISCOVERY_SCENES[sceneIndexAtNeedle() + step];
-  if (!target) return;
-  clearMapSpeciesFocus();
-  moveNeedleTo(target.at);
-  _introHoldUntil = 0;
-  clearNarration();
-  _narration.solo = false;
-  selectSpecies(speciesRecordByCatalogueId(target.id));
-  if (isPlaying) narrateScene(target);
 }
 
 /** Previous / next buttons of the stories: read aloud during Play only. */
 function stepSpecies(step) {
-  if (timelineViewMode === 'sapiens') { stepPeriod(step); return; }
-  if (tellsShortStory()) { stepScene(step); return; }
+  if (timelineViewMode === 'sapiens' && !isPlaying) { stepPeriod(step); return; }
+  if (storyScenes()) { stepScene(step); return; }
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
   const order = SPECIES_DATA.filter(speciesInView)
     .sort(function (a, b) { return a.start - b.start; });
@@ -18894,8 +18948,8 @@ function takeNewMovementLegs(species, walked) {
 }
 
 function arrivalHoldMs(queue) {
-  // Simple view: the needle hardly waits, the figures finish their walk while it moves on.
-  if (tellsShortStory()) return 900;
+  // Told in scenes: the needle already waits for the voice, and the figures finish their walk meanwhile.
+  if (storyScenes()) return 900;
   try {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 700;
   } catch (e) { /* ignore */ }

@@ -3,8 +3,8 @@
 What each of the three timelines shows, and the order in which its story is told.
 Read this before changing a story text, an arrow or Play.
 
-**Status, 30 December 2026.** Franck agreed with the sequences. The Discovery story is coded
-(`DISCOVERY_SCENES` in `app/index.html`). The Hominins and *Homo sapiens* stories are not: they still work as
+**Status, 30 December 2026.** Franck agreed with the sequences. The Discovery and *Homo sapiens* stories are
+coded (`DISCOVERY_SCENES` and `SAPIENS_PERIODS` in `app/index.html`). The Hominins story is not: it still works as
 described in "Why the stories are hard to follow".
 
 The scientific reference for every date and route stays `data/Hominins-Morphology-Pigmentation.md`
@@ -27,7 +27,7 @@ not a scientific division.
 |---|---|---|
 | Discovery, before the scenes | one or two sentences per species | they appeared at their start date; no sentence mentioned them |
 | Hominins | the species, then each of its movements | the arrow is often drawn before the voice reaches it |
-| *Homo sapiens* | a shared text, then up to ten regions | the date moves on during the texts, so arrows appear while another region is being told |
+| *Homo sapiens*, before the scenes | a shared text, then up to ten regions | the date moved on during the texts, so arrows appeared while another region was being told |
 
 The arrows follow the **date**. The voice follows a **queue of texts**. Only scenes tie the two together.
 
@@ -51,7 +51,6 @@ Consequences:
 - A click still shows silently, and stops the story.
 
 Arrows are written below as `species id / index` in `hominin:migrations`.
-"To write" marks a missing sentence.
 
 ## Discovery: 20 scenes
 
@@ -80,7 +79,7 @@ Coded. "Own" means the `hominin:storyText` of the species; the other texts are i
 | 19 | 9,000 | Hunter-gatherers become farmers | own | `sapiens-neolithic / 0` |
 | 20 | 4,500 | One single species, all over the Earth | own | none |
 
-Two scenes never share a date: the arrows drawn are those of the scenes already reached.
+The arrows drawn are those of the scenes already told.
 The arrows of a scene appear together, with its first words. Those of *Homo sapiens* stay to the end as thin lines;
 those of other species leave with their species. A pause keeps them; moving the needle by hand shows every arrow of
 the date again. If the needle is moved during the story, the story goes on from the scene at that date.
@@ -100,82 +99,103 @@ The movement scene begins only after the species scene has ended, and draws its 
 
 The other *Homo sapiens* movements are told in the *Homo sapiens* view, region by region.
 
-## *Homo sapiens*
+## *Homo sapiens*: 57 scenes
 
-Each period opens with its shared text, without an arrow.
+Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period opens with its shared text, without an arrow.
 
 ### Born in Africa
 
-| # | Years ago | Region | Arrow |
-|---|---|---|---|
-| 1 | 315,000 | shared text | none |
-| 2 | 300,000 | Africa: Jebel Irhoud, then Omo Kibish | none |
+| # | Years ago | Region | Sentence begins | Arrow |
+|---|---|---|---|---|
+| 1 | 315,000 | all | shared text | none |
+| 2 | 300,000 | Africa | In North Africa, the oldest known Homo sapiens live at Jebel… | none |
+| 3 | 300,000 | other regions | In the other regions, no trace is kept here. Fossils have… | none |
 
 ### Peopling the Earth
 
-| # | Years ago | Region | Arrow |
-|---|---|---|---|
-| 1 | 130,000 | shared text | none |
-| 2 | 130,000 | West Asia: Skhul and Qafzeh | `sapiens-levant / 0` |
-| 3 | 75,000 | Africa: Blombos | none |
-| 4 | 70,000 | Out of Africa, for all other regions | `sapiens-dispersal / 0` |
-| 5 | 55,000 | West Asia: Manot | none |
-| 6 | 50,000 | South Asia: Fa-Hien, Dhaba | `sapiens-dispersal / 2`, to write |
-| 7 | 50,000 | Southeast Asia | none: no sourced arrow |
-| 8 | 50,000 | Oceania: Madjedbebe | `sapiens-dispersal / 1` |
-| 9 | 45,000 | Europe: Ranis | `sapiens-upper-paleo / 1` |
-| 10 | 45,000 | Central Asia: Ushbulak | none: no sourced arrow |
-| 11 | 45,000 | Siberia: Ust'-Ishim | `sapiens-upper-paleo / 0` |
-| 12 | 40,000 | East Asia: Tianyuan | none: no sourced arrow |
-| 13 | 23,000 | Americas: from Siberia to Alaska | `sapiens-americas / 0` |
-| 14 | 15,500 | Americas: along the Pacific, then to South America | `sapiens-americas / 1`, then `/ 3` |
-| 15 | 13,000 | Americas: the ice-free corridor, eastern Brazil, southern Patagonia | `sapiens-americas / 2`, `/ 4`, `/ 5` |
+| # | Years ago | Region | Sentence begins | Arrow |
+|---|---|---|---|---|
+| 1 | 130,000 | all | shared text | none |
+| 2 | 130,000 | West Asia | In the Levant, humans live at Skhul and Qafzeh from about… | `sapiens-levant / 0` |
+| 3 | 75,000 | Africa | In southern Africa, humans pierce shells at Blombos, South Africa, about… | none |
+| 4 | 70,000 | Africa | Then groups leave Africa for the other continents. Studies date this… | `sapiens-dispersal / 0` |
+| 5 | 55,000 | West Asia | Another presence is known at Manot, also in the Levant, about… | none |
+| 6 | 50,000 | South Asia | One team argues that groups from East Africa follow the coasts… | `sapiens-dispersal / 2` |
+| 7 | 50,000 | South Asia | In Sri Lanka, humans live in Fa-Hien cave about 48,000 years… | none |
+| 8 | 50,000 | Southeast Asia | Humans live in Southeast Asia 50,000 years ago. Some fossils may… | none |
+| 9 | 50,000 | Oceania | Groups from Southeast Asia reach Australia. The date is debated: about… | `sapiens-dispersal / 1` |
+| 10 | 45,000 | Europe | In Western Europe, humans live at Ranis, Germany, about 47,500 years… | none |
+| 11 | 45,000 | Europe | Other groups arrive from Southwest Asia, about 45,000 to 38,000 years… | `sapiens-upper-paleo / 1` |
+| 12 | 45,000 | Central Asia | In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years… | none |
+| 13 | 45,000 | Siberia | In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000… | `sapiens-upper-paleo / 0` |
+| 14 | 40,000 | East Asia | In northern China, a person lives at Tianyuan, near Beijing, about… | none |
+| 15 | 23,000 | Americas | Groups go from Siberia to Alaska, when the sea is lower.… | `sapiens-americas / 0` |
+| 16 | 16,000 | Americas | They may go south along the Pacific coast.… | `sapiens-americas / 1` |
+| 17 | 15,000 | Americas | Then groups reach South America, about 15,500 to 14,000 years ago.… | `sapiens-americas / 3` |
+| 18 | 13,500 | Americas | In North America, humans live at least 13,500 years ago. Older… | none |
+| 19 | 13,000 | Americas | Other groups reach eastern Brazil and southern Patagonia.… | `sapiens-americas / 4`, `sapiens-americas / 5` |
 
-### Farming and herding
+### Growing and herding
 
-| # | Years ago | Region | Arrow |
-|---|---|---|---|
-| 1 | 11,700 | shared text | none |
-| 2 | 11,000 | West Asia: Jerf el Ahmar, Aşıklı Höyük | none |
-| 3 | 10,000 | Americas: Llanos de Moxos, Balsas | none |
-| 4 | 9,000 | Europe: farmers from Anatolia | `sapiens-neolithic / 0` |
-| 5 | 8,000 | East Asia: millet and rice | none |
-| 6 | 8,000 | Siberia: Lake Baikal | none |
-| 7 | 8,000 | Southeast Asia: Timor and Alor | none |
-| 8 | 7,000 | Africa: Takarkori | none |
-| 9 | 7,000 | South Asia: Mehrgarh | none |
-| 10 | 7,000 | Oceania: Kuk | none |
-| 11 | 6,700 | Africa: farmers and herders reach Morocco | `sapiens-africa-later / 2`, then `/ 3`, to write |
-| 12 | 5,500 | Central Asia: Botai | none |
-| 13 | 5,000 | Africa: sorghum in eastern Sudan | none |
+| # | Years ago | Region | Sentence begins | Arrow |
+|---|---|---|---|---|
+| 1 | 11,700 | all | shared text | none |
+| 2 | 11,000 | West Asia | In the Levant, still-wild cereals are grown, for example at Jerf… | none |
+| 3 | 10,000 | Americas | In Amazonia, manioc and squash are grown in the Llanos de… | none |
+| 4 | 9,000 | Europe | Farmers arrive in Europe from Anatolia.… | `sapiens-neolithic / 0` |
+| 5 | 9,000 | Europe | In Western Europe, hunter-gatherers still live near them thousands of years… | none |
+| 6 | 8,000 | Siberia | In southern Siberia, Russia, humans hunt deer and fish near Lake… | none |
+| 7 | 8,000 | East Asia | In northern China, millet is grown. In eastern China, near the… | none |
+| 8 | 8,000 | Southeast Asia | In the islands of Southeast Asia, hunter-gatherers of Timor and Alor… | none |
+| 9 | 7,000 | Africa | In the Sahara, greener then, herders use milk at Takarkori, Libya,… | none |
+| 10 | 7,000 | Africa | In northern Morocco, farmers from the Iberian Peninsula mix with the… | `sapiens-africa-later / 2` |
+| 11 | 7,000 | South Asia | In the Indus region, humans live by farming at Mehrgarh, Pakistan.… | none |
+| 12 | 7,000 | Oceania | In Melanesia, humans grow bananas and yams at Kuk, Papua New… | none |
+| 13 | 6,700 | Africa | On the coast of Morocco, some people have mostly ancestors from… | `sapiens-africa-later / 3` |
+| 14 | 6,000 | East Asia | Farmers from the Yellow River region settle in the high valleys… | `sapiens-neolithic / 1` |
+| 15 | 5,500 | Central Asia | In the steppes of northern Kazakhstan, at Botai, humans live mostly… | none |
 
-### Living in greater numbers
+### Living in larger groups
 
-| # | Years ago | Region | Arrow |
-|---|---|---|---|
-| 1 | 5,000 | shared text | none |
-| 2 | 5,000 | Africa: Lothagam, northern Mali | `sapiens-africa-later / 0`, then `/ 1` |
-| 3 | 5,000 | Americas: Caral, and the American Arctic | `sapiens-americas / 6` |
-| 4 | 4,900 | East Asia: Liangzhu | `sapiens-neolithic / 1`, to write |
-| 5 | 4,500 | South Asia: the Indus cities | `sapiens-bronze / 7`, to write |
-| 6 | 4,500 | Europe: Stonehenge | `sapiens-bronze / 0` |
-| 7 | 4,000 | West Asia: Ur | none |
-| 8 | 4,000 | Central Asia: Tasbas and Begash | `sapiens-bronze / 3`, to write |
-| 9 | 4,000 | Southeast Asia: Man Bac | `sapiens-bronze / 6`, to write |
-| 10 | 3,400 | Siberia: herders at Lake Baikal | none |
-| 11 | 3,000 | Oceania: Teouma | `sapiens-bronze / 9`, to write |
-| 12 | 2,000 | closing sentence, for all regions | none |
+| # | Years ago | Region | Sentence begins | Arrow |
+|---|---|---|---|---|
+| 1 | 5,000 | all | shared text | none |
+| 2 | 5,000 | Africa | In East Africa, herders build a large cemetery together at Lothagam,… | `sapiens-africa-later / 0` |
+| 3 | 5,000 | Africa | From western Central Africa, groups speaking Bantu languages gradually spread south.… | `sapiens-africa-later / 1` |
+| 4 | 5,000 | Siberia | In southern Siberia, Russia, humans live by hunting and fishing near… | none |
+| 5 | 5,000 | Siberia | Further west, in the Altai, herders arrive from the steppe north… | `sapiens-bronze / 1` |
+| 6 | 5,000 | Americas | In the far north, another group from Siberia, the Paleo-Inuit, reaches… | `sapiens-americas / 6` |
+| 7 | 4,900 | East Asia | In eastern China, near the lower Yangtze, Liangzhu, a city of… | none |
+| 8 | 4,500 | Africa | In the Sahara, in northern Mali, pearl millet gradually becomes a… | none |
+| 9 | 4,500 | Americas | In the Andes and along their coast, humans build large monuments… | none |
+| 10 | 4,500 | Europe | In north-western Europe, humans build Stonehenge, England, in several stages.… | none |
+| 11 | 4,500 | Europe | In central Europe, groups arrive from the steppe north of the… | `sapiens-bronze / 0` |
+| 12 | 4,500 | South Asia | In the Indus region, large cities grow, such as Mohenjo-daro, Pakistan,… | none |
+| 13 | 4,000 | West Asia | In Mesopotamia, Ur, in southern Iraq, is a wide city with… | none |
+| 14 | 4,000 | Central Asia | In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders… | none |
+| 15 | 4,000 | Central Asia | Further south, a few people linked to the herders of the… | `sapiens-bronze / 3` |
+| 16 | 4,000 | Southeast Asia | In mainland Southeast Asia, farmers from the north mix with hunter-gatherers… | `sapiens-bronze / 6` |
+| 17 | 3,800 | South Asia | In eastern India, some people also have ancestors from Southeast Asia.… | `sapiens-bronze / 7` |
+| 18 | 3,400 | Siberia | Near Lake Baikal, herders arrive about 3,400 years ago.… | none |
+| 19 | 3,000 | Oceania | In Melanesia, seafarers settle at Teouma, Vanuatu, about 3,000 years ago.… | `sapiens-bronze / 9` |
+| 20 | 2,200 | closing sentence | We are all Homo sapiens, one single species. We come from… | none |
+
+Several scenes share a date: the needle waits, and the arrows come one sentence at a time. The arrows already told stay
+as thin lines without their dates, so the map stays readable near 3,000 years ago. The panel shows the scenes of a region
+as one text. During Play, Previous and Next go from one scene to the next; outside Play, from one period to the next.
+On a phone the map slides to the arrow, or to the region, being told.
 
 ## Gaps to settle
 
 - **No sourced arrow** reaches Southeast, East or Central Asia during "Peopling the Earth". Do not draw one without
   a peer-reviewed article.
-- **Arrows left out of the stories**, visible when exploring: `sapiens-americas / 7`, `sapiens-africa-later / 4`,
-  `sapiens-bronze / 1`, `/ 2`, `/ 4`, `/ 5`, `/ 8` and `/ 10`.
+- **Arrows left out of the stories**, visible when exploring: `sapiens-americas / 2` and `/ 7`,
+  `sapiens-africa-later / 4`, `sapiens-bronze / 2`, `/ 4`, `/ 5`, `/ 8` and `/ 10`.
 - **Ranis is about 47,500 years old**, but the arrow to Europe starts at 45,000. The scene uses 45,000 so that the
   arrow is not told too early; the text keeps the date of the site.
 - Some scene dates (Lake Baikal, Timor and Alor, East Asia) only place the scene inside a longer, sourced interval.
-- The *Homo sapiens* story takes a little over six minutes today. The new length has to be measured.
+- The *Homo sapiens* story is longer than before: about 9 min 50 s in French and 8 min 30 s in English, measured
+  with a simulated voice (a little over six minutes before the scenes).
 
 ## Keeping this file up to date
 
