@@ -1950,13 +1950,16 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 }
 /* In simple view, they come with the story: the map stays clear until Play. */
 .story-step[hidden],
-html[data-timeline-view="simple"]:not(.story-started) #story-bar .story-step,
-html.demo-active #story-bar .story-step { display: none; }
+#story-steps { display: flex; gap: 4px; flex: 0 0 auto; }
+html[data-timeline-view="simple"]:not(.story-started) #story-steps,
+html.demo-active #story-steps { display: none; }
 .story-step[aria-disabled="true"] { color: var(--color-text-muted); cursor: default; }
 .story-step[aria-disabled="true"] svg { opacity: 0.4; }
 .story-step:hover { background: var(--color-primary-highlight); }
 .story-step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .story-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+/* In the bar of the views, at the size of its other buttons. */
+#story-steps .story-step { min-height: 24px; padding: 2px 9px; font-size: 11px; }
 #burger-btn.is-shown-pressed { animation: burger-shown-pressed 1.5s ease-in-out both; }
 @keyframes burger-shown-pressed {
   0%, 100% { box-shadow: 0 0 0 0 var(--color-primary); }
@@ -3568,11 +3571,21 @@ html.demo-active .figure-meeting { visibility: hidden; }
   #tl-title-strip.timeline-header {
     position: absolute;
     top: 28px;
+    left: var(--space-3);
     right: var(--space-3);
+    justify-content: flex-end;
     padding: 0;
     border: 0;
+    background: none;
+    pointer-events: none; /* as wide as the sheet, over Play and the date */
     z-index: 56;
   }
+  html:not(.demo-active) #tl-title-strip.timeline-header > * { pointer-events: auto; }
+  /* Left end of the handle row, across from the voice button. Only the arrows. */
+  #story-steps { position: absolute; top: -27px; left: 0; gap: 8px; }
+  #story-steps .story-step { position: relative; width: 48px; height: 24px; min-height: 0; padding: 0; }
+  html:not([data-mobile-timeline="expanded"]) #story-steps .story-step { height: 36px; }
+  #story-steps .story-step::after { content: ''; position: absolute; width: 48px; height: 40px; }
   html[data-mobile-timeline="expanded"] #needle-wrapper {
     padding-top: 74px;
     touch-action: pan-y;
@@ -3716,9 +3729,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <p id="voice-notice" role="status"></p>
       <!-- Already in the reader's language, and already on the page: neither translated nor announced. -->
       <div id="story-bar">
-        <button type="button" id="story-prev" class="story-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5"/></svg><span data-i18n="ui.storyPrev">Previous</span></button>
         <p id="voice-subtitle" class="notranslate" translate="no" aria-hidden="true"></p>
-        <button type="button" id="story-next" class="story-step"><span data-i18n="ui.storyNext">Next</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg></button>
       </div>
       <!-- What the voice reads. On screen for page translators (they may skip hidden text), clipped for everyone else. -->
       <div id="voice-script" translate="yes" aria-hidden="true"><p id="voice-on-text" data-i18n="ui.voiceOn">Voice on.</p><p id="voice-text"></p></div>
@@ -3782,6 +3793,11 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <div class="timeline-header__title tl-title-brand">
         <span id="tl-app-name">Hominin<em>es</em> Origins</span>
         <span id="tl-app-desc" data-i18n="ui.appSubtitle">Explore nearly seven and a half million years of human migrations</span>
+      </div>
+      <!-- Previous / next of the story: here they keep their place, whatever the length of the sentence on the map. -->
+      <div id="story-steps">
+        <button type="button" id="story-prev" class="story-step"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M8 1 3 6l5 5"/></svg><span data-i18n="ui.storyPrev">Previous</span></button>
+        <button type="button" id="story-next" class="story-step"><span data-i18n="ui.storyNext">Next</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg></button>
       </div>
       <!-- Filter of the milestones, in every view (initCategoryFilter) -->
       <button type="button" id="category-filter" data-testid="category-filter" aria-haspopup="menu" aria-expanded="false" aria-controls="category-menu"></button>
@@ -10362,6 +10378,9 @@ function speakSentence() {
   const u = new SpeechSynthesisUtterance(text);
   u.lang = choice.lang;
   if (choice.voice) u.voice = choice.voice;
+  const showWords = function () { // the bubbles of the introduction are already on display
+    if (n.id || n.period || (n.text && !demoController.isActive())) showSubtitle(text, choice.lang);
+  };
   const next = function () {
     if (run !== n.run) return;
     clearTimeout(n.timer);
@@ -10377,8 +10396,7 @@ function speakSentence() {
   u.onstart = function () {
     if (run !== n.run) return;
     n.heard = true;
-    // The bubbles of the introduction are already on display.
-    if (n.id || n.period || (n.text && !demoController.isActive())) showSubtitle(text, choice.lang);
+    showWords();
     clearTimeout(n.timer);
     n.timer = setTimeout(next, 8000 + text.length * 300);
   };
@@ -10386,6 +10404,9 @@ function speakSentence() {
   u.onerror = next;
   n.utterance = u;
   n.talking = true;
+  // The voice has already worked: show the words now. An online voice may take a second to start, and
+  // someone who presses Next several times would see no text at all.
+  if (n.heard) showWords();
   const speak = function () {
     if (run !== n.run) return;
     window.speechSynthesis.speak(u);
