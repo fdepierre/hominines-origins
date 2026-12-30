@@ -1310,6 +1310,53 @@ async function runUnitTests() {
     assert(st.before === 0 && st.after === 1 && st.told, `the arrow appears with its own text (${JSON.stringify(st)})`);
   });
 
+  await test('Previous and Next keep their place, and the text stays when Next is pressed several times', async () => {
+    const st = await page.evaluate(() => {
+      const real = Object.getOwnPropertyDescriptor(window, 'speechSynthesis');
+      const realUtterance = window.SpeechSynthesisUtterance;
+      // A voice that has not started yet, like an online voice during its first second.
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+        speaking: false, pending: false, speak() { this.pending = true; }, cancel() { this.pending = false; },
+        resume() {}, pause() {}, addEventListener() {}, getVoices: () => [{ name: 'Test', lang: 'en-US', default: true }],
+      } });
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
+      const heard = _narration.heard;
+      setNarration(false);
+      setTimelineViewMode('detailed');
+      setTime(timelineStart);
+      startPlay();
+      clearNarration();
+      beginScene(4);
+      _narration.on = true;
+      _narration.heard = true;
+      const next = document.getElementById('story-next');
+      const place = () => { const b = next.getBoundingClientRect(); return b.left + ' ' + b.top; };
+      const start = place();
+      placeStorySteps();
+      const middle = (...els) => { const b = els.map((e) => e.getBoundingClientRect()); return (b[0].left + b[b.length - 1].right) / 2; };
+      const offCentre = () => Math.abs(middle(document.getElementById('story-prev'), next) - middle(document.getElementById('voice-subtitle')));
+      const out = { offCentre: 0, visible: next.getBoundingClientRect().width > 0, inBar: !!next.closest('#tl-title-strip'), moved: 0, texts: [] };
+      for (let i = 0; i < 4; i++) {
+        next.click();
+        if (place() !== start) out.moved++;
+        out.texts.push(document.getElementById('voice-subtitle').textContent);
+        out.offCentre = Math.max(out.offCentre, offCentre());
+      }
+      out.playing = isPlaying;
+      stopPlay();
+      clearNarration();
+      _narration.on = false;
+      _narration.heard = heard;
+      window.SpeechSynthesisUtterance = realUtterance;
+      if (real) Object.defineProperty(window, 'speechSynthesis', real); else delete window.speechSynthesis;
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.visible && st.inBar && !st.moved, `the buttons stay in the bar of the views (${JSON.stringify(st)})`);
+    assert(st.offCentre <= 1, `the buttons are centred under the text (${JSON.stringify(st)})`);
+    assert(st.playing && new Set(st.texts.filter(Boolean)).size === 4, `each press shows its own text at once (${JSON.stringify(st)})`);
+  });
+
   await test('A click on a species shows it in silence, and the card button reads that card only', async () => {
     const st = await page.evaluate(() => {
       stopStory();

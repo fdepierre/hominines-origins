@@ -865,8 +865,9 @@ async function runA11yTests(options = {}) {
         assert(await message.isVisible(), 'a visible message says the map could not load');
         assert(/timeline/i.test(await message.innerText()), 'the message says the timeline still works');
         // A real click fails if anything still covers the button.
-        await p4.click('#play-btn', { timeout: 5000 });
+        // Read the date first: the story moves the needle at once, then waits there while the first scene is told.
         const before = await p4.evaluate(() => currentTime);
+        await p4.click('#play-btn', { timeout: 5000 });
         await p4.waitForFunction((t) => currentTime > t, before, { timeout: 5000 });
         assert(true, 'Play moves the timeline without a map');
       } finally {
