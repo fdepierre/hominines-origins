@@ -3973,7 +3973,7 @@ const SIMPLE_TIMELINE_GROUPS = [
   {
     id: 'grp-asian-clade',
     memberIds: ['longi', 'denisovan'],
-    laneLabel: { fr: 'Clade asiatique', en: 'Asian clade' },
+    laneLabel: { fr: 'Dénisoviens et Homo longi', en: 'Denisovans and Homo longi' },
     translateLabel: true,
     tooltipExtra: {
       fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue Hominines pour les distinguer.',
@@ -4419,8 +4419,12 @@ function eventsInView() {
   });
 }
 
-/** The Homo sapiens view leaves the other species out of the map, the timeline and the story. */
+/** Species told in the Hominins view only, to keep the Discovery view short. */
+const NOT_IN_DISCOVERY_IDS = ['antecessor'];
+
+/** Species the current view shows on the map, on the timeline and in the story. The Homo sapiens view leaves the others out. */
 function speciesInView(species) {
+  if (timelineViewMode === 'simple') return NOT_IN_DISCOVERY_IDS.indexOf(species.id) < 0;
   return timelineViewMode !== 'sapiens' || /^sapiens-/.test(species.id);
 }
 
@@ -4552,6 +4556,8 @@ function setTimelineViewMode(mode) {
   if (timelineStart !== scaleBefore) {
     enterOrLeaveSapiensView();
     animateTimelineScale(scaleBefore);
+  } else {
+    setTime(currentTime); // a species may have entered or left the map and the card
   }
   if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
   if (isPlaying && !_narration.text) {
@@ -4686,7 +4692,7 @@ function buildTimelineLaneModels() {
     });
   });
   SPECIES_DATA.forEach(function (sp) {
-    if (!inGrouped[sp.id]) {
+    if (!inGrouped[sp.id] && speciesInView(sp)) {
       merged.push({ kind: 'species', species: sp });
     }
   });
@@ -4719,7 +4725,7 @@ function speciesForGroupedLaneClick(model, t) {
  * Map caption for a walking figure: the same name as its timeline row.
  * Text stays black on a light chip; the chip border uses that row’s fill
  * (per species, including each stripe of a grouped bar).
- * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Asian clade),
+ * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Denisovans and Homo longi),
  * except for groups that list their members (early hominins), which keep each
  * catalogue name; detailed view uses each catalogue name, and Homo sapiens for all its phases.
  */

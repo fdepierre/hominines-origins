@@ -1100,6 +1100,21 @@ async function runUnitTests() {
     assert(st.reads && st.still && st.stopped, `the button reads the card, the date does not move, a second press stops it (${JSON.stringify(st)})`);
   });
 
+  await test('Homo antecessor is shown in the Hominins view only', async () => {
+    const st = await page.evaluate(() => {
+      const row = () => !!document.querySelector('.species-lane[data-id="antecessor"]');
+      const onMap = () => getVisibleSpecies().some((s) => s.id === 'antecessor');
+      setTimelineViewMode('detailed');
+      setTime(-900000);
+      selectSpecies(SPECIES_DATA.find((s) => s.id === 'antecessor'));
+      const out = { detailed: row() && onMap() };
+      setTimelineViewMode('simple');
+      out.simple = row() || onMap() || selectedSpecies.id === 'antecessor';
+      return out;
+    });
+    assert(st.detailed && !st.simple, `row, map and card (${JSON.stringify(st)})`);
+  });
+
   // ─── close ────────────────────────────────────────────────────────────────
   await browser.close();
   return errors;
