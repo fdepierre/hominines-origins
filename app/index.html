@@ -7703,6 +7703,8 @@ const EVENT_PICTOGRAMS = {
   'el-gigante': '<path d="M24 2C32 5 33 14 33 24S30 40 24 42 15 34 15 24 16 5 24 2Z" opacity=".35"/><circle cx="18.4" cy="9.0" r="2.6"/><circle cx="24.0" cy="9.0" r="2.6"/><circle cx="29.6" cy="9.0" r="2.6"/><circle cx="18.4" cy="15.2" r="2.6"/><circle cx="24.0" cy="15.2" r="2.6"/><circle cx="29.6" cy="15.2" r="2.6"/><circle cx="18.4" cy="21.4" r="2.6"/><circle cx="24.0" cy="21.4" r="2.6"/><circle cx="29.6" cy="21.4" r="2.6"/><circle cx="18.4" cy="27.6" r="2.6"/><circle cx="24.0" cy="27.6" r="2.6"/><circle cx="29.6" cy="27.6" r="2.6"/><circle cx="18.4" cy="33.8" r="2.6"/><circle cx="24.0" cy="33.8" r="2.6"/><circle cx="29.6" cy="33.8" r="2.6"/><path d="M9 20C9 36 15 45 24 46 33 45 39 36 39 20 34 28 31 38 24 40 17 38 14 28 9 20Z"/>',
   // walled city with houses outside
   'ur': '<path d="M10 12H15V8H20V12H28V8H33V12H38V32H27V24H21V32H10Z"/><path d="M1 36H10V44H1ZM14 38H22V45H14ZM27 38H35V45H27ZM39 35H47V44H39Z" opacity=".55"/>',
+  // shell trumpet
+  'chavin': '<path d="M24 1 28 8H20Z"/><path d="M18 9.5H30L34 15H14Z" opacity=".75"/><path fill-rule="evenodd" d="M12 16.5H36L44 23C42 34 33 41 27 47H22C19 39 9 33 6 23ZM31 21C24 25 22 34 24 43 30 38 36 31 36 23Z"/>',
   // goat
   'domestication': '<path d="M5 25c4-3.5 14-3 21-3l5.5-10 7 1.5 5 5-1 2.5-6 .3C36 26 34 31 31 33l.5 12H28l-2-11.5H14L12.5 45H9L8.5 33C5.5 31 4 28 5 25Z"/><path d="M33.5 12C31 3.5 22.5 2.5 19.5 9.5M36.5 12.5C36 6 30 1.5 25 2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M38.5 21.5 37.5 27M5.5 25 2.5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
 };
@@ -20274,6 +20276,51 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "chavin",
+      "name": {
+        "fr": "Chavín de Huántar, Pérou (~2 750 à 2 300 ans)",
+        "en": "Chavín de Huántar, Peru (~2,750 to 2,300 years)"
+      },
+      "hominin:icon": "🐚",
+      "hominin:dateYearsBP": -2600,
+      "hominin:category": "building",
+      "hominin:region": "reg-americas",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Rick et al., PNAS 122 (2025) 10.1073/pnas.2425125122",
+      "description": {
+        "fr": "Un grand centre de cérémonies, avec des places et des galeries souterraines. Dans l’une d’elles, six objets en os portent des traces de vilca ou d’une plante de la famille du tabac, deux plantes qui modifient les perceptions.",
+        "en": "A large ceremonial centre, with plazas and underground galleries. In one of them, six bone objects bear traces of vilca or of a relative of tobacco, two plants that alter perception."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Chavín de Huántar, Ancash, Peru",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -9.593,
+          "longitude": -77.177
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les dates sont celles de la galerie étudiée ; le centre lui-même est plus ancien. Le rôle de ces cérémonies dans la société est une interprétation des auteurs.",
+        "en": "The dates are those of the gallery studied; the centre itself is older. The role of these ceremonies in society is the authors’ interpretation."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des cérémonies dans des galeries souterraines",
+        "en": "Ceremonies in underground galleries"
+      },
+      "hominin:plainText": {
+        "fr": "En Amérique du Sud, dans les Andes de l’actuel Pérou, nous, les Homo sapiens, avons bâti un grand centre de cérémonies. À Chavín de Huántar, certaines se déroulaient dans des galeries souterraines étroites, il y a environ 2 750 à 2 300 ans. On y a trouvé des trompes faites de grands coquillages.",
+        "en": "In South America, in the Andes of present-day Peru, we, Homo sapiens, built a large ceremonial centre. At Chavín de Huántar, some ceremonies took place in narrow underground galleries, about 2,750 to 2,300 years ago. Trumpets made from large seashells were found there."
+      },
+      "hominin:plainOpen": {
+        "fr": "Qui avait le droit d’entrer dans ces galeries, et pourquoi si peu de monde ?",
+        "en": "Who was allowed into these galleries, and why so few people?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "co-loa",
       "name": {
         "fr": "Remparts de Co Loa (~2 200 ans)",
@@ -20375,7 +20422,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'c2bd0a83fdf8';
+const DATA_VERSION = 'e7a9f1b74b2e';
 async function loadData() {
   let sj, ej;
   try {
