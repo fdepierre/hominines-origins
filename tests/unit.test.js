@@ -1066,6 +1066,36 @@ async function runUnitTests() {
     assert(st.firstArtifacts.length >= 1, 'at least one sapiens artefact exists for the demo');
   });
 
+  await test('Homo sapiens view tells the same period for all regions', async () => {
+    const st = await page.evaluate(() => {
+      const ids = REGIONAL_LANES.map((l) => l.id);
+      const title = () => (document.querySelector('.period-panel-title') || {}).textContent;
+      const out = {
+        ordered: SAPIENS_PERIODS.every((p, i, all) => p.at >= p.start && (!all[i + 1] || p.at < all[i + 1].start)),
+        missing: SAPIENS_PERIODS.filter((p) => !p.elsewhere && ids.some((id) => !p.regions[id])).map((p) => p.id),
+        unknown: SAPIENS_PERIODS.flatMap((p) => Object.keys(p.regions)).filter((id) => !ids.includes(id)),
+      };
+      setTimelineViewMode('sapiens');
+      const farming = SAPIENS_PERIODS[2];
+      document.querySelector('#period-band [data-period="' + farming.id + '"]').click();
+      out.time = currentTime === farming.at;
+      out.told = title() === pickLang(farming.name, '');
+      out.regions = document.querySelectorAll('.period-regions li').length;
+      zoomToRegion('reg-oceania');
+      out.closedByRegion = !title();
+      zoomToRegion(null);
+      out.back = title() === pickLang(farming.name, '');
+      setTimelineViewMode('simple');
+      out.gone = !title() && document.getElementById('period-band').hidden;
+      return out;
+    });
+    assert(st.ordered, 'each period is shown at a date before the next one begins');
+    assert(!st.missing.length && !st.unknown.length, `every region has its text (${st.missing.concat(st.unknown)})`);
+    assert(st.time && st.told && st.regions === 10, 'a click on a period moves the date and tells it for the ten regions');
+    assert(st.closedByRegion && st.back, 'a region replaces the period, and the whole Earth brings it back');
+    assert(st.gone, 'the periods stay in the Homo sapiens view');
+  });
+
   // ─── close ────────────────────────────────────────────────────────────────
   await browser.close();
   return errors;
