@@ -1048,6 +1048,34 @@ async function runUnitTests() {
     assert(st.gone, 'the periods stay in the Homo sapiens view');
   });
 
+  await test('Every inhabited region has a figure in the Homo sapiens view, from a card or of its own', async () => {
+    const st = await page.evaluate(() => {
+      const at = (t) => { moveNeedleTo(t); return REGIONAL_LANES.filter(regionNeedsFigure).map((l) => l.id); };
+      setTimelineViewMode('sapiens');
+      const out = { birth: at(-300000), leaving: at(-60000), farming: at(-8000) };
+      const carded = REGIONAL_LANES.filter((l) => (l.memberIds || []).map(speciesRecordByCatalogueId).some((s) => s.start <= -8000 && s.end >= -8000)).map((l) => l.id);
+      out.all = REGIONAL_LANES.every((l) => carded.includes(l.id) !== out.farming.includes(l.id));
+      out.skins = REGIONAL_LANES.every((l) => l.presence.every((x) => [x.start, x.end].every((t) => {
+        moveNeedleTo(t);
+        return !regionNeedsFigure(l) || l.figureLeaves || (regionSkinNow(l) && regionSkinNow(l).source[1]);
+      })));
+      moveNeedleTo(-8000);
+      zoomToRegion('reg-east-asia');
+      out.basis = !!document.querySelector('#panel-content a[href*="doi.org/10.1093/molbev/msw003"]');
+      out.panel = document.getElementById('panel-content').textContent.includes(pickLang(SAPIENS_PERIODS[2].regions['reg-east-asia'], ''));
+      zoomToRegion(null);
+      setTimelineViewMode('simple');
+      out.gone = !REGIONAL_LANES.some(regionNeedsFigure);
+      return out;
+    });
+    assert(!st.birth.length, `no figure outside Africa at the beginning (${st.birth})`);
+    assert(st.leaving.includes('reg-africa'), 'someone stays in Africa when others leave');
+    assert(st.all && st.farming.includes('reg-oceania'), `a card or a figure for each region (${st.farming})`);
+    assert(st.skins && st.basis, 'the skin colour of each figure rests on an article, named in the panel');
+    assert(st.panel, 'a region without a card shows its text of the period');
+    assert(st.gone, 'these figures stay in the Homo sapiens view');
+  });
+
   await test('The story of the Homo sapiens view tells the shared periods, then every region', async () => {
     const st = await page.evaluate(() => {
       setNarration(false);

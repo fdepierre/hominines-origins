@@ -451,6 +451,23 @@ A date shows that humans were there. It does not show that they are the ancestor
 | North Asia (Siberia) | — | 45 ka | Ust'-Ishim: femur dated directly, genome read. | MODERATE_CONSENSUS | DIRECT_DATA | [^UP2] |
 | Americas | 23.5–13.5 ka | 13.5 ka | Section 7c2. | See section 7c2 | See section 7c2 | Section 7c2 |
 
+### Skin colour of the region figures
+
+A figure stands for each inhabited region of the Homo sapiens view. Where no species card gives its colours, it takes the colour below (`skin` in `REGIONAL_LANES`). There are only two tones: dark, and intermediate. A tone is a drawing choice, not a measurement, and one figure cannot show the diversity of a region. The colour describes past people; it says nothing about the ancestry of the people who live there now. No debate level is given: these inferences are ours, and no synthesis evaluates them region by region.
+
+| Region | Dates | Tone | Basis | Known or inferred | Sources |
+|---|---|---|---|---|---|
+| West Asia | from 55 ka | Dark | Neolithic individuals of Iran and Türkiye: only dark phenotypes predicted. | Predicted from DNA for these; inferred for other places and dates | [^17] |
+| Europe | 47.5–45 ka | Dark | Before the first card of the region. Almost all the 12 Palaeolithic individuals with a skin estimate (about 45–13 ka) are predicted dark. | Inferred | [^17] |
+| Central Asia | 45–6 ka | Dark | No ancient genome used. Almost all the 12 Palaeolithic individuals with a skin estimate, from Europe and Siberia, are predicted dark. | Inferred | [^17] |
+| Central Asia | from 6 ka | Intermediate | Kazakhstan: intermediate skin in the Copper Age, dark and intermediate in the Iron Age, in a few individuals. | Predicted from DNA for these; inferred elsewhere | [^17] |
+| North Asia (Siberia) | from 45 ka | Dark | Ust'-Ishim, one individual: dark to black. | Predicted from DNA for him; inferred afterwards | [^17] |
+| South Asia | from 80 ka | Dark | Alleles associated with dark skin in South Asians today lie on haplotypes closely related or identical to those of Africa. The authors also consider that selection kept them. | Inferred | [^SK1] |
+| East Asia | 45–15 ka | Dark | The start of selection for the *OCA2* His615Arg variant, which lightens skin, is estimated at 15.2 ka (95% CI 12.8–18.8 ka). Another method gives 10.7 ka (8.1–15.8 ka). Both use the DNA of living people. | Inferred | [^SK2] |
+| East Asia | from 15 ka | Intermediate | The same variant then becomes more frequent. The change was gradual and its pace is not known. | Inferred | [^SK2] |
+| Southeast Asia | from 86 ka | Dark | The same variant is much rarer in Austro-Asiatic groups (21.3% in a sample from Cambodia). The authors suggest that their skin type may be that of the first modern humans of eastern Asia. Among the least certain rows. | Inferred | [^SK2] |
+| Oceania | from 65 ka | Dark | Same finding as for South Asia, in Australo-Melanesian populations. Another study finds high frequencies of ancestral alleles in Island Melanesians, but draws no strong conclusion about dark pigmentation. | Inferred | [^SK1][^SK3] |
+
 **Older claims not drawn:** fossils from Misliya (West Asia) and Fuyan (East Asia) have been presented as older and their age is contested. They are not evaluated here.
 
 ***
@@ -823,6 +840,9 @@ that verification over the whole repository.
 [^RP4]: Shunkov M. et al., "Ushbulak-1: new Initial Upper Palaeolithic evidence from Central Asia", *Antiquity* 91(360):e1 (2017). DOI [10.15184/aqy.2017.208](https://doi.org/10.15184/aqy.2017.208) (short field report, read through an extraction tool)
 [^RP5]: Shnaider S.V. et al., "New investigations of the Epipalaeolithic in western Central Asia: Obishir-5", *Antiquity* 91(360) (2017). DOI [10.15184/aqy.2017.213](https://doi.org/10.15184/aqy.2017.213) (short field report, read through an extraction tool)
 [^RP6]: Zwyns N. et al., "The Northern Route for Human dispersal in Central and Northeast Asia: New evidence from the site of Tolbor-16, Mongolia", *Scientific Reports* 9 (2019). DOI [10.1038/s41598-019-47972-1](https://doi.org/10.1038/s41598-019-47972-1) (relevant passages read through an extraction tool)
+[^SK1]: Crawford N.G. et al., "Loci associated with skin pigmentation identified in African populations", *Science* 358: eaan8433 (2017). DOI [10.1126/science.aan8433](https://doi.org/10.1126/science.aan8433) (relevant passages read through an extraction tool)
+[^SK2]: Yang Z. et al., "A Genetic Mechanism for Convergent Skin Lightening during Recent Human Evolution", *Molecular Biology and Evolution* 33(5): 1177–1187 (2016). DOI [10.1093/molbev/msw003](https://doi.org/10.1093/molbev/msw003) (relevant passages read through an extraction tool)
+[^SK3]: Norton H.L. et al., "Genetic Evidence for the Convergent Evolution of Light Skin in Europeans and East Asians", *Molecular Biology and Evolution* 24(3): 710–722 (2007). DOI [10.1093/molbev/msl203](https://doi.org/10.1093/molbev/msl203) (relevant passages read through an extraction tool)
 [^RP7]: Shang H. et al., "An early modern human from Tianyuan Cave, Zhoukoudian, China", *PNAS* 104 (2007). DOI [10.1073/pnas.0702169104](https://doi.org/10.1073/pnas.0702169104) (relevant passages read through an extraction tool)
 [^RP8]: Groucutt H.S. et al., "Rethinking the dispersal of *Homo sapiens* out of Africa", *Evolutionary Anthropology* 24:149–164 (2015). DOI [10.1002/evan.21455](https://doi.org/10.1002/evan.21455) (accepted manuscript, relevant passages read through an extraction tool)
 [^RP9]: Alex B. et al., "Radiocarbon chronology of Manot Cave, Israel and Upper Paleolithic dispersals", *Science Advances* 3:e1701450 (2017). DOI [10.1126/sciadv.1701450](https://doi.org/10.1126/sciadv.1701450) (relevant passages read through an extraction tool)
