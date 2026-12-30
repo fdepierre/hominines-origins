@@ -1055,7 +1055,10 @@ async function runUnitTests() {
       showSapiensPeriod(SAPIENS_PERIODS[1]);
       stepSpecies(1);
       const farming = SAPIENS_PERIODS[2];
+      const silent = !_narration.busy;
+      startPlay();
       const out = {
+        silent,
         moved: currentTime === farming.at,
         common: _narration.period && _narration.period.period === 'farming' && _narration.period.region === null,
         regions: _narration.queue.map((x) => x.region).join() === REGIONAL_LANES.map((l) => l.id).join(),
@@ -1064,14 +1067,52 @@ async function runUnitTests() {
       };
       speakNextInQueue();
       out.marked = [...document.querySelectorAll('.period-regions .is-told')].map((el) => el.dataset.regionText).join();
-      stopStory();
+      stopPlay();
+      clearNarration();
       out.cleared = !document.querySelector('.is-told');
       setTimelineViewMode('simple');
       return out;
     });
+    assert(st.silent, 'outside Play, Next shows the period without reading it');
     assert(st.moved && st.common && st.regions, 'Next goes to the next period: the common text, then the regions in the order of the rows');
     assert(st.shown.includes('(Israel,') && !st.spoken.includes('(Israel,') && st.spoken.includes('Syria'), 'the list of countries is shown, not spoken');
     assert(st.marked === 'reg-africa' && st.cleared, `the region being told is marked (${st.marked})`);
+  });
+
+  await test('A click on a species shows it in silence, and the card button reads that card only', async () => {
+    const st = await page.evaluate(() => {
+      stopStory();
+      setTimelineViewMode('detailed');
+      const sp = SPECIES_DATA.find((s) => s.id === 'neanderthal');
+      document.querySelector('.species-lane[data-id="neanderthal"]').click();
+      const out = { shown: selectedSpecies === sp, silent: !_narration.busy };
+      const time = currentTime;
+      const button = () => document.querySelector('[data-tell-story]');
+      button().click();
+      out.reads = _narration.busy && _narration.id === sp.id && !_narration.queue.length && !isPlaying;
+      out.still = currentTime === time && button().dataset.telling === 'true';
+      button().click();
+      out.stopped = !_narration.busy && button().dataset.telling === 'false';
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.shown && st.silent, 'the click shows the card and reads nothing');
+    assert(st.reads && st.still && st.stopped, `the button reads the card, the date does not move, a second press stops it (${JSON.stringify(st)})`);
+  });
+
+  await test('Homo antecessor is shown in the Hominins view only', async () => {
+    const st = await page.evaluate(() => {
+      const row = () => !!document.querySelector('.species-lane[data-id="antecessor"]');
+      const onMap = () => getVisibleSpecies().some((s) => s.id === 'antecessor');
+      setTimelineViewMode('detailed');
+      setTime(-900000);
+      selectSpecies(SPECIES_DATA.find((s) => s.id === 'antecessor'));
+      const out = { detailed: row() && onMap() };
+      setTimelineViewMode('simple');
+      out.simple = row() || onMap() || selectedSpecies.id === 'antecessor';
+      return out;
+    });
+    assert(st.detailed && !st.simple, `row, map and card (${JSON.stringify(st)})`);
   });
 
   // ─── close ────────────────────────────────────────────────────────────────

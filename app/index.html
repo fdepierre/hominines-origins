@@ -1888,7 +1888,7 @@ html.demo-active #story-bar .story-step { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #burger-btn.is-shown-pressed { animation: none; box-shadow: 0 0 0 4px var(--color-primary); }
 }
-.burger-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.burger-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 #burger-panel .burger-tile {
   display: flex;
   flex-direction: column;
@@ -3973,7 +3973,7 @@ const SIMPLE_TIMELINE_GROUPS = [
   {
     id: 'grp-asian-clade',
     memberIds: ['longi', 'denisovan'],
-    laneLabel: { fr: 'Clade asiatique', en: 'Asian clade' },
+    laneLabel: { fr: 'Dénisoviens et Homo longi', en: 'Denisovans and Homo longi' },
     translateLabel: true,
     tooltipExtra: {
       fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue Hominines pour les distinguer.',
@@ -4422,8 +4422,12 @@ function eventsInView() {
   });
 }
 
-/** The Homo sapiens view leaves the other species out of the map, the timeline and the story. */
+/** Species told in the Hominins view only, to keep the Discovery view short. */
+const NOT_IN_DISCOVERY_IDS = ['antecessor'];
+
+/** Species the current view shows on the map, on the timeline and in the story. The Homo sapiens view leaves the others out. */
 function speciesInView(species) {
+  if (timelineViewMode === 'simple') return NOT_IN_DISCOVERY_IDS.indexOf(species.id) < 0;
   return timelineViewMode !== 'sapiens' || /^sapiens-/.test(species.id);
 }
 
@@ -4543,6 +4547,7 @@ function setTimelineViewMode(mode) {
     syncTimelineViewToggleUI();
     return;
   }
+  if (_narration.solo) stopStory();
   const scaleBefore = timelineStart;
   timelineViewMode = mode;
   timelineStart = mode === 'sapiens' ? SAPIENS_VIEW_START : TIMELINE_MIN;
@@ -4554,9 +4559,11 @@ function setTimelineViewMode(mode) {
   if (timelineStart !== scaleBefore) {
     enterOrLeaveSapiensView();
     animateTimelineScale(scaleBefore);
+  } else {
+    setTime(currentTime); // a species may have entered or left the map and the card
   }
   if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
-  if (storyIsRunning() && !_narration.text) {
+  if (isPlaying && !_narration.text) {
     // The view chooses the story: tell the species on stage again, in short or in full.
     const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
     clearNarration();
@@ -4688,7 +4695,7 @@ function buildTimelineLaneModels() {
     });
   });
   SPECIES_DATA.forEach(function (sp) {
-    if (!inGrouped[sp.id]) {
+    if (!inGrouped[sp.id] && speciesInView(sp)) {
       merged.push({ kind: 'species', species: sp });
     }
   });
@@ -4721,7 +4728,7 @@ function speciesForGroupedLaneClick(model, t) {
  * Map caption for a walking figure: the same name as its timeline row.
  * Text stays black on a light chip; the chip border uses that row’s fill
  * (per species, including each stripe of a grouped bar).
- * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Asian clade),
+ * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Denisovans and Homo longi),
  * except for groups that list their members (early hominins), which keep each
  * catalogue name; detailed view uses each catalogue name, and Homo sapiens for all its phases.
  */
@@ -4806,9 +4813,7 @@ function bindPanelGroupMembers(root) {
 /** User choice of a species: go to the middle of its period, then show its card. */
 function pickSpeciesAtItsPeriod(sp) {
   moveNeedleTo((sp.start + sp.end) / 2);
-  window._userPickedSpecies = true;
   selectSpecies(sp);
-  window._userPickedSpecies = false;
 }
 
 /** Display name of a grouped lane in the active UI language. */
@@ -5223,7 +5228,8 @@ function applyMapDataContrast() {
     ? ['interpolate', ['linear'], 0.35, 0, ['to-color', ['get', 'color']], 1, '#ffffff']
     : ['get', 'color'];
   if (mapLibreMap.getLayer('hominine-migrations-casing')) {
-    mapLibreMap.setPaintProperty('hominine-migrations-casing', 'line-color', dark ? '#0b1a26' : '#ffffff');
+    mapLibreMap.setPaintProperty('hominine-migrations-casing', 'line-color',
+      dark ? '#0b1a26' : ['case', ['==', ['get', 'darkEdge'], true], '#0a1720', '#ffffff']);
   }
   [['hominine-migrations', 'line-color'],
     ['hominine-migrations-debated', 'line-color'],
@@ -5410,11 +5416,18 @@ function updateMapLegend(visible) {
     ? '<div style="font-size:var(--text-xs);color:var(--color-text-faint)">' + uiT('noSpecies', 'No species at this period') + '</div>'
     : visible.map(s => `
       <div class="map-legend-item">
-        <div class="legend-dot" style="background:${s.color}"></div>
-        <span translate="no" style="color:${s.color};font-style:italic">${bandTipEscapeHtml(s.name.replace('Homo sapiens — ', 'H.s. '))}</span>
+        <div class="legend-dot" style="background:${mapPointColor(s)}"></div>
+        <span translate="no" style="color:${mapPointColor(s)};font-style:italic">${bandTipEscapeHtml(s.name.replace('Homo sapiens — ', 'H.s. '))}</span>
       </div>
     `).join('');
 }
+
+/** On the map a species has one colour. Homo sapiens, told by several cards, keeps the yellow of its row in every view. */
+const SAPIENS_ARROW_COLOR = '#FFD000'; // always with a dark edge
+const SAPIENS_POINT_COLOR = '#8A7200'; // same hue, dark enough for a thin ring
+function isSapiensCard(species) { return /^sapiens-/.test(species.id); }
+function mapPointColor(species) { return isSapiensCard(species) ? SAPIENS_POINT_COLOR : species.color || '#d2a45f'; }
+function mapArrowColor(species) { return isSapiensCard(species) ? SAPIENS_ARROW_COLOR : species.color || '#d2a45f'; }
 
 /** Send features to a map source, only when they differ from what it already shows. */
 function setMapSourceFeatures(id, features) {
@@ -5463,7 +5476,7 @@ function paintMigrationLines() {
 function movementPopupHtml(species, mig) {
   const E = bandTipEscapeHtml;
   return '<div style="font-size:13px;line-height:1.5">' +
-    '<strong class="tip-title" style="--tip-color:' + E(species.color || '#d2a45f') + '">' + E(mig.label) + '</strong>' +
+    '<strong class="tip-title" style="--tip-color:' + E(mapPointColor(species)) + '">' + E(mig.label) + '</strong>' +
     '<em class="tip-sub">' + scientificNameHtml(species.name) + '</em>' +
     E(movementDateText(mig)) + '<br>' + E(mig.note || '') +
     '<span class="tip-meta">' + E([certaintyDebateLevelLabel(mig.debateLevel, uiT), certaintyEvidShortLabel(mig.evidenceType, uiT)].join(' · ')) + '</span>' +
@@ -5608,19 +5621,15 @@ function ensureMapLibreSitesLayer() {
       if (onSite(e)) return; // the site under the pointer answers
       const species = SPECIES_DATA.find(s => s.id === e.features[0].properties.speciesId);
       if (!species) return;
-      window._userPickedSpecies = true;
       _periodPanelWanted = false;
       selectSpecies(species);
-      window._userPickedSpecies = false;
     });
     mapLibreMap.on('click', 'hominine-sites', function (e) {
       const f = e.features && e.features[0];
       const species = f ? SPECIES_DATA.find(s => s.id === f.properties.speciesId) : null;
       if (!species) return;
-      window._userPickedSpecies = true;
       _periodPanelWanted = false;
       selectSpecies(species);
-      window._userPickedSpecies = false;
     });
     mapLibreSiteHandlersReady = true;
   }
@@ -5969,12 +5978,12 @@ function updateMapLibreLabels() {
 
 /** Arrowhead (rotated by bearing), departure dot or date of a movement. */
 function mapLibreMigrationCueHtml(item) {
-  const color = bandTipEscapeHtml(item.species.color || '#d2a45f');
+  const color = item.kind === 'date' || item.kind === 'dot' ? mapPointColor(item.species) : mapArrowColor(item.species);
   if (item.kind === 'date') return '<span class="maplibre-migration-cue-date" style="--cue-color:' + color + '">' + bandTipEscapeHtml(item.text) + '</span>';
   if (item.kind === 'dot') return '<span class="maplibre-migration-cue-dot" style="--cue-color:' + color + '"></span>';
   const size = isPlaying ? 22 : 18;
   return '<svg class="maplibre-migration-cue-arrow" width="' + size + '" height="' + size + '" viewBox="0 0 12 12" aria-hidden="true" style="' +
-    '--cue-color:' + color + ';transform:rotate(' + Number(item.bearing || 0) + 'deg)">' +
+    '--cue-color:' + color + (isSapiensCard(item.species) ? ';--cue-edge:#0a1720' : '') + ';transform:rotate(' + Number(item.bearing || 0) + 'deg)">' +
     '<path d="M6 1.2 10.3 10.2 6 8.1 1.7 10.2Z"/></svg>';
 }
 
@@ -6058,7 +6067,7 @@ function updateMapLibre() {
     distinctLatLngs(species.sites).map((at, idx) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [at[1], at[0]] },
-      properties: { id: species.id + '-range-' + idx, speciesId: species.id, color: species.color },
+      properties: { id: species.id + '-range-' + idx, speciesId: species.id, color: mapPointColor(species) },
     }))
   ) : [];
   const migrationFeatures = layerStates.migrations ? visible.flatMap(species =>
@@ -6070,7 +6079,8 @@ function updateMapLibre() {
         speciesId: species.id,
         index: species.migrations.indexOf(mig),
         debated: isMovementDebated(mig),
-        color: species.color,
+        color: mapArrowColor(species),
+        darkEdge: isSapiensCard(species),
       },
     })))
   ) : [];
@@ -6084,7 +6094,7 @@ function updateMapLibre() {
         speciesName: species.name,
         siteName: site.name,
         siteNote: site.note,
-        color: species.color,
+        color: mapPointColor(species),
         selected: !!(selectedSpecies && selectedSpecies.id === species.id),
       },
     }))
@@ -6457,7 +6467,6 @@ function selectSpecies(species) {
   selectedSpecies = species;
   renderPanel(species);
   updateMap();
-  if (window._userPickedSpecies) narrateDisplayedSpecies();
   document.dispatchEvent(new CustomEvent('speciesSelected', { detail: species }));
 }
 
@@ -9095,7 +9104,7 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about two minutes
+const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about three minutes with the voice
 const PLAY_TOTAL_TICKS = 7200; // Hominins view, and in proportion for the Homo sapiens view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
@@ -9315,7 +9324,7 @@ const _narration = {
   on: false,
   queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself. { text } for the warning
   id: null,          // species being read; null for the introduction and the short "Voice on" message
-  solo: false,       // one species is being told outside Play, by a click on it or Previous / Next
+  solo: false,       // one card is being read outside Play, by its “Listen” button
   brief: false,      // the short story of the simple view is being told
   movement: null,    // index of the movement being told, null when it is the species itself
   period: null,      // { period, region } being told in the Homo sapiens view; region is null for the text shared by all
@@ -9343,7 +9352,7 @@ function narrationActive() {
 }
 
 function tellsPeriods() {
-  return timelineViewMode === 'sapiens' && _periodPanelWanted;
+  return timelineViewMode === 'sapiens' && !_narration.solo;
 }
 
 function tellsShortStory() {
@@ -9743,14 +9752,12 @@ function queueNarration(species, movement, brief) {
   if (!n.busy) speakNextInQueue();
 }
 
-/** Read the species on display now, in place of whatever was being read. */
-function narrateDisplayedSpecies() {
-  if (!selectedSpecies || _demoLockSelection || _clickStoppedStory || tellsPeriods()) return;
-  if (_narration.talking && _narration.brief === tellsShortStory() && _narration.id === selectedSpecies.id) return;
-  if (!isPlaying) _narration.solo = _narration.on;
-  if (!narrationActive()) { clearNarration(); return; }
+/** Read the card on display, and nothing else. */
+function narrateCard() {
+  const n = _narration;
   clearNarration();
-  narrateSpecies(selectedSpecies, true);
+  n.solo = true;
+  queueNarration(selectedSpecies, null);
 }
 
 /** The needle was moved during Play: wait until it settles, then tell the species there from its beginning. */
@@ -9847,8 +9854,7 @@ function toggleNarration() {
   if (!n.on) {
     if (warning) tellStoryWarning();
     else if (isPlaying) resumeNarration();
-    else if (n.solo && tellsPeriods()) narratePeriod();
-    else if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+    else if (n.solo && selectedSpecies) narrateCard();
     return;
   }
   n.heard = false;
@@ -9857,8 +9863,8 @@ function toggleNarration() {
   beginNarration(null); // said at once: it confirms that the sound works
   if (n.sayBubble) return;
   if (warning) n.queue.push({ text: storyWarning() });
-  if (tellsPeriods()) { if (n.solo || isPlaying) narratePeriod(); }
-  else if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+  if (n.solo && selectedSpecies) queueNarration(selectedSpecies, null);
+  else if (tellsPeriods()) { if (isPlaying) narratePeriod(); }
   else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
@@ -9879,15 +9885,16 @@ function stopStory() {
   clearNarration();
 }
 
-/** Play button of the card: the whole story of the current view, from the date of the needle. While any story runs, it stops it. */
-function toggleStoryFromCard() {
-  if (storyIsRunning()) { stopStory(); return; }
-  if (isMobileViewport()) switchMobileTabToMap(); // the arrows and the subtitles are there
-  startPlay();
+/** “Listen” button of the card: reads that card, the date does not move. A second press stops it. During Play, the story gives way to the card. */
+function toggleCardReading() {
+  if (_narration.solo && _narration.busy) { stopStory(); return; }
+  if (!selectedSpecies) return;
+  stopPlay();
+  if (!_narration.on && isMobileViewport()) switchMobileTabToMap(); // without the voice, the subtitles are there
+  narrateCard();
 }
 
 let _pressAt = null;            // where the pointer went down
-let _clickStoppedStory = false; // during the click that has just stopped the story
 
 /** A click, not the end of a drag (map or needle moved). */
 function isPlainClick(e) {
@@ -9905,25 +9912,22 @@ function initStoryStopOnClick() {
     if (!e.target.closest('.map-container, #needle-wrapper, #events-peek, #mobile-milestones')) return;
     if (e.target.closest('#burger-btn, #story-bar, #map-key, #page-translate-banner, .maplibregl-ctrl, ' +
       '#play-btn, #timeline-scrubber, #mobile-timeline-expand-btn')) return;
-    if (isPlaying) {
-      _clickStoppedStory = true;
-      setTimeout(function () { _clickStoppedStory = false; }, 0);
-    }
     stopStory();
   }, true);
 }
 
 function tellButtonState() {
-  const on = storyIsRunning();
-  return { on: on, label: on ? uiT('tellStop', 'Stop the story')
-    : tellsShortStory() ? uiT('tellShort', 'Play the short story') : uiT('tellDetailed', 'Play the detailed story') };
+  const on = _narration.solo && _narration.busy;
+  return { on: on, label: on ? uiT('listenStop', 'Stop') : uiT('listen', 'Listen') };
 }
 
+/** Headphones: the Play triangle tells the story of the view, and the loudspeaker turns the voice on or off. */
 function tellButtonHtml() {
   const s = tellButtonState();
   return '<button type="button" class="tell-species" data-tell-story data-telling="' + s.on + '"' +
     ' title="' + escapeHtmlAttr(s.label) + '" aria-label="' + escapeHtmlAttr(s.label) + '">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M7 4v16l13-8z"/><path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/>' +
+    '<path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
 }
 
 function syncTellButton() {
@@ -9944,11 +9948,11 @@ function stepPeriod(step) {
   if (isPlaying) moveNeedleTo(target.start); // from its beginning: the regions fill up while it is told
   else showSapiensPeriod(target);
   clearNarration();
-  _narration.solo = !isPlaying;
-  narratePeriod();
+  _narration.solo = false;
+  if (isPlaying) narratePeriod();
 }
 
-/** Previous / next buttons of the stories. The short one only stops at the species it tells. */
+/** Previous / next buttons of the stories: read aloud during Play only. The short one only stops at the species it tells. */
 function stepSpecies(step) {
   if (timelineViewMode === 'sapiens') { stepPeriod(step); return; }
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
@@ -9961,9 +9965,9 @@ function stepSpecies(step) {
   moveNeedleTo(target.start);
   _introHoldUntil = 0;
   clearNarration();
-  _narration.solo = !isPlaying;
+  _narration.solo = false;
   selectSpecies(target);
-  narrateSpecies(target, true);
+  if (isPlaying) narrateSpecies(target, true);
 }
 
 let _storyEndTimer = null;
@@ -9987,7 +9991,7 @@ function cancelStoryEnd() {
   document.getElementById('burger-btn').classList.remove('is-shown-pressed');
 }
 
-/** Tell one of the two stories from its beginning. */
+/** Tell the story of a view from its beginning. */
 function playStory(mode) {
   stopPlay();
   setTimelineViewMode(mode);
@@ -9998,13 +10002,14 @@ function playStory(mode) {
 function initStoryControls() {
   const on = function (id, action) { document.getElementById(id).addEventListener('click', action); };
   document.getElementById('side-panel').addEventListener('click', function (e) {
-    if (e.target.closest('[data-tell-story]')) toggleStoryFromCard();
+    if (e.target.closest('[data-tell-story]')) toggleCardReading();
   });
   initStoryStopOnClick();
   on('story-prev', function () { stepSpecies(-1); });
   on('story-next', function () { stepSpecies(1); });
   on('burger-story-short', function () { window.closeBurgerMenu(); demoController.exit(); playStory('simple'); });
   on('burger-story-long', function () { window.closeBurgerMenu(); demoController.exit(); playStory('detailed'); });
+  on('burger-story-sapiens', function () { window.closeBurgerMenu(); demoController.exit(); playStory('sapiens'); });
 }
 document.addEventListener('DOMContentLoaded', initStoryControls);
 
@@ -20012,13 +20017,14 @@ const TRANSLATIONS = {
         knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
         tutorial: 'Tutorial',
         tutoIntro: 'Introduction',
-        tutoIntroSub: 'How it works',
-        tutoShort: 'Short story',
-        tutoShortSub: '“Discovery” view',
-        tutoLong: 'Detailed story',
-        tutoLongSub: '“Hominins” view',
-        tellShort: 'Play the short story', tellDetailed: 'Play the detailed story',
-        tellStop: 'Stop the story',
+        tutoIntroSub: 'How does it work?',
+        tutoShort: 'Discovery',
+        tutoShortSub: 'The whole story in about 3 minutes',
+        tutoLong: 'Hominins',
+        tutoLongSub: 'The detailed story, species by species',
+        tutoSapiens: 'Homo sapiens',
+        tutoSapiensSub: 'How we peopled the Earth, region by region',
+        listen: 'Listen', listenStop: 'Stop',
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Discovery',
         wholeEarth: 'Whole Earth',
@@ -20235,14 +20241,15 @@ const TRANSLATIONS = {
         knowDebate: '« Débat actif »',
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         tutorial: 'Tutoriel',
-        tutoIntro: 'Découverte',
-        tutoIntroSub: 'Comment ça marche',
-        tutoShort: 'Récit court',
-        tutoShortSub: 'Vue « Découverte »',
-        tutoLong: 'Récit détaillé',
-        tutoLongSub: 'Vue « Hominines »',
-        tellShort: 'Lancer le récit court', tellDetailed: 'Lancer le récit détaillé',
-        tellStop: 'Arrêter le récit',
+        tutoIntro: 'Introduction',
+        tutoIntroSub: 'Comment ça marche ?',
+        tutoShort: 'Découverte',
+        tutoShortSub: 'Toute l’histoire en 3 minutes environ',
+        tutoLong: 'Hominines',
+        tutoLongSub: 'L’histoire détaillée, espèce par espèce',
+        tutoSapiens: 'Homo sapiens',
+        tutoSapiensSub: 'Comment nous avons peuplé la Terre, région par région',
+        listen: 'Écouter', listenStop: 'Arrêter',
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Découverte',
         wholeEarth: 'Toute la Terre',
@@ -21030,21 +21037,25 @@ bootWelcome();
     </div>
     <div id="burger-panel-body">
 
-      <!-- Tutorial: the introduction and the two stories -->
+      <!-- Tutorial: the introduction and the three stories -->
       <div>
         <div class="burger-section-title" data-i18n="ui.tutorial">Tutorial</div>
         <div class="burger-tiles">
           <button id="burger-replay-demo" type="button" class="burger-tile" data-testid="burger-replay-demo">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h30v20H21l-8 7v-7H5z"/><path d="M12 15h16M12 21h9"/><path class="tile-fill" d="m30 26 13 8-6 1.500-2.500 6z"/></svg>
-            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How it works</span>
+            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How does it work?</span>
           </button>
           <button id="burger-story-short" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
-            <strong data-i18n="ui.tutoShort">Short story</strong><span data-i18n="ui.tutoShortSub">“Discovery” view</span>
+            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in about 3 minutes</span>
           </button>
           <button id="burger-story-long" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
-            <strong data-i18n="ui.tutoLong">Detailed story</strong><span data-i18n="ui.tutoLongSub">“Hominins” view</span>
+            <strong data-i18n="ui.tutoLong">Hominins</strong><span data-i18n="ui.tutoLongSub">The detailed story, species by species</span>
+          </button>
+          <button id="burger-story-sapiens" type="button" class="burger-tile">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-7 5-7 31 0 36M24 6c7 5 7 31 0 36"/><circle class="tile-fill" cx="24" cy="24" r="4"/></svg>
+            <strong data-i18n="ui.tutoSapiens">Homo sapiens</strong><span data-i18n="ui.tutoSapiensSub">How we peopled the Earth, region by region</span>
           </button>
         </div>
       </div>
