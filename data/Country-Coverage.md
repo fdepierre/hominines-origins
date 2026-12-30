@@ -90,7 +90,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Djibouti | Found, not yet added | Candidate articles to be read in full. |
 | Eritrea | Found, not yet added | Candidate articles to be read in full. |
 | Ethiopia | In the references | Chronology: “*Ardipithecus ramidus*”, `lucy` (Hadar), `ledi-geraru`, `omo-kibish`. |
-| Kenya | In the references | Chronology: `orrorin`, `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`. Species reference: section 7b2 (Panga ya Saidi). |
+| Kenya | In the references | Chronology: `orrorin`, `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`. Species reference: sections 0a2, 2b and 7b2 (Panga ya Saidi). |
 | Madagascar | Found, not yet added | Candidate articles to be read in full. |
 | Malawi | In the references | Chronology: `uraha-jaw`. Species reference: section 7b3 (Hora 1). |
 | Mauritius | After 2 ka only | Gosling et al., *Biotropica* (2017). [10.1111/btp.12490](https://doi.org/10.1111/btp.12490). |
@@ -182,7 +182,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Laos | In the references | Chronology: `plain-of-jars`. Species reference: section 7b2 (Tam Pà Ling). |
 | Malaysia | Found, not yet added | Candidate articles to be read in full. |
 | Myanmar | Found, not yet added | Candidate articles to be read in full. |
-| Philippines | In the references | Chronology: `luzonensis`. |
+| Philippines | In the references | Chronology: `luzonensis`. Species reference: section 5e. |
 | Singapore | Nothing found yet | No verified source found yet. |
 | Thailand | In the references | Chronology: `ban-non-wat`, `ban-chiang`. |
 | Timor-Leste | Found, not yet added | Candidate articles to be read in full. |
