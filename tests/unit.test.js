@@ -1225,6 +1225,41 @@ async function runUnitTests() {
     assert(st.next, 'during Play, Next goes to the next scene');
   });
 
+  await test('In the Hominins story, a species comes first, then its movement with its arrow', async () => {
+    const st = await page.evaluate(() => {
+      setNarration(false);
+      setTimelineViewMode('detailed');
+      stopPlay();
+      const scenes = homininScenes();
+      const species = scenes.filter((x) => x.movement === undefined);
+      const moves = scenes.filter((x) => x.movement !== undefined);
+      const out = {
+        sorted: scenes.every((x, i, l) => !i || l[i - 1].at <= x.at),
+        all: SPECIES_DATA.every((s) => species.filter((x) => x.id === s.id).length === 1),
+        early: moves.filter((x) => speciesRecordByCatalogueId(x.id).migrations[x.movement].dateFrom > x.at
+          || scenes.findIndex((y) => y.id === x.id) > scenes.indexOf(x)).length,
+        silent: moves.filter((x) => !speciesRecordByCatalogueId(x.id).migrations[x.movement].spokenText).length,
+        sapiens: moves.filter((x) => /^sapiens-/.test(x.id)).length,
+      };
+      const erectus = speciesRecordByCatalogueId('erectus');
+      setTime(TIMELINE_MAX);
+      startPlay();
+      clearNarration();
+      beginScene(scenes.findIndex((x) => x.id === 'erectus'));
+      out.before = movementsAtTime(erectus).length;
+      stepSpecies(1);
+      out.after = movementsAtTime(erectus).length;
+      out.told = _narration.id === 'erectus' && _narration.movement === 0;
+      stopPlay();
+      clearNarration();
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.sorted && st.all && !st.early, `every species once, by date, before its movements (${JSON.stringify(st)})`);
+    assert(!st.silent && st.sapiens === 5, `every movement scene has a text, five for Homo sapiens (${JSON.stringify(st)})`);
+    assert(st.before === 0 && st.after === 1 && st.told, `the arrow appears with its own text (${JSON.stringify(st)})`);
+  });
+
   await test('A click on a species shows it in silence, and the card button reads that card only', async () => {
     const st = await page.evaluate(() => {
       stopStory();

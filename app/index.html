@@ -4825,11 +4825,9 @@ function setTimelineViewMode(mode) {
   }
   if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
   if (isPlaying && !_narration.text) {
-    // The view chooses the story: tell the species on stage again, in short or in full.
-    const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
+    // The view chooses the story: go on with its scene at this date.
     clearNarration();
-    if (storyScenes()) narrateFromNeedle();
-    else narrateSpecies(onStage || speciesToTell());
+    narrateFromNeedle();
   }
 }
 
@@ -5705,13 +5703,33 @@ let _storyArrowsOnly = false;
 /** Last scene begun by the story, -1 before the first one. Two scenes may share a date. */
 let _sceneIndex = -1;
 
-/** Scenes of the story of this view, null in the Hominins view. */
+/** Homo sapiens movements told in the Hominins view; the others are told region by region in the Homo sapiens view. */
+const HOMININS_SAPIENS_MOVEMENTS = { 'sapiens-levant': [0], 'sapiens-dispersal': [0, 1], 'sapiens-upper-paleo': [1], 'sapiens-americas': [0] };
+let _homininScenes = null;
+
+/** Hominins story: each species as it appears, then each of its movements at the date of its arrow. */
+function homininScenes() {
+  if (_homininScenes && _homininScenes.data === SPECIES_DATA) return _homininScenes.list;
+  const list = [];
+  SPECIES_DATA.forEach(function (s) {
+    list.push({ id: s.id, at: s.start });
+    (s.migrations || []).forEach(function (m, index) {
+      if (isSapiensCard(s) && (HOMININS_SAPIENS_MOVEMENTS[s.id] || []).indexOf(index) < 0) return;
+      list.push({ id: s.id, at: Math.max(m.dateFrom, s.start), movement: index, arrows: [index] });
+    });
+  });
+  list.sort(function (a, b) { return a.at - b.at; }); // stable: at the same date, a species comes before its movements
+  _homininScenes = { data: SPECIES_DATA, list: list };
+  return list;
+}
+
+/** Scenes of the story of this view. */
 function storyScenes() {
-  return timelineViewMode === 'simple' ? DISCOVERY_SCENES : timelineViewMode === 'sapiens' ? SAPIENS_SCENES : null;
+  return timelineViewMode === 'simple' ? DISCOVERY_SCENES : timelineViewMode === 'sapiens' ? SAPIENS_SCENES : homininScenes();
 }
 
 function sceneArrowsOnly() {
-  return _storyArrowsOnly && !!storyScenes();
+  return _storyArrowsOnly;
 }
 
 /** Does this scene draw that movement? An arrow is an index in the species of the scene, or a pair [species, index]. */
@@ -9765,7 +9783,7 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const SCENES_TRAVEL_MS = 18000; // Discovery and Homo sapiens views: travel of the needle at speed ×1, shared between the scenes
+const SCENES_TRAVEL_MS = 18000; // Travel of the needle at speed ×1, shared between the scenes
 /**
  * The short story of the Discovery view, scene by scene, in the order of the dates: see docs/STORY_SEQUENCE.md.
  * `arrows`: movements of the species, by index, drawn when the scene begins. `text`: said instead of its storyText.
@@ -9805,7 +9823,6 @@ const DISCOVERY_SCENES = [
   { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
   { id: 'sapiens-bronze', at: -4500 },
 ];
-const PLAY_TOTAL_TICKS = 7200; // Hominins view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
 function _playUiT(k, d) {
@@ -9867,7 +9884,7 @@ function startPlay() {
   if (fromTheBeginning) _sceneIndex = -1;
   else if (!_storyArrowsOnly) _sceneIndex = sceneIndexAtNeedle();
   _storyArrowsOnly = true;
-  if (storyScenes()) updateMap();
+  updateMap();
   _periodPanelWanted = true; // the panel shows what is told
   if (freshStart) {
     clearAllWalkingFigures();
@@ -9911,22 +9928,7 @@ function startPlay() {
     // popped in and its first walk is far enough along to be seen.
     if (playbackArrivalCues && performance.now() < _introHoldUntil) return;
     const speed = parseFloat(speedEl ? speedEl.value : '1');
-    if (storyScenes()) { playScenes(speed); return; }
-    const stepPerTick = speed / PLAY_TOTAL_TICKS;
-    const currentLinear = timeToLinear(currentTime);
-    const newLinear = currentLinear + stepPerTick;
-    if (narrationHoldsNeedle(newLinear >= 1 ? Infinity : linearToTime(newLinear))) return;
-
-    if (newLinear >= 1) {
-      finishStory();
-      return;
-    }
-    const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
-    const movements = spokenMovementsArriving(currentTime, linearToTime(newLinear));
-    setTime(linearToTime(newLinear));
-    checkAndSpawnFigures(); // spawn figures for newly visible species
-    arrivals.forEach(function (s) { narrateSpecies(s); });
-    movements.forEach(function (x) { queueNarration(x.species, x.index); });
+    playScenes(speed);
   };
 
   playInterval = setInterval(tick, 1000 / PLAY_FPS);
@@ -10073,7 +10075,6 @@ const _narration = {
   run: 0,            // events of a cancelled utterance carry an older number
   heard: false,      // the browser has spoken at least once
   lang: null,        // language of the text being read; null: that of the page
-  lastId: null,
   sayBubble: false,  // turned on during the introduction: after "Voice on", read the bubble on display
   displayedAt: 0,    // after a move of the needle during Play: when to read the species on display
   moved: false,      // the needle was moved while the story was stopped: Play starts there, not where the voice stopped
@@ -10158,23 +10159,6 @@ function narrationVoice(wantedLang) {
 function speciesOnStage(id) {
   const s = SPECIES_DATA.find(function (x) { return x.id === id; });
   return s && s.start <= currentTime && s.end >= currentTime ? s : null;
-}
-
-/** Species whose period begins between two dates, oldest first. */
-function speciesArriving(from, to) {
-  return SPECIES_DATA.filter(function (s) { return s.start > from && s.start <= to && speciesInView(s); })
-    .sort(function (a, b) { return a.start - b.start; });
-}
-
-/** Movements with a text to read whose arrow appears between two dates: { species, index }. */
-function spokenMovementsArriving(from, to) {
-  const out = [];
-  SPECIES_DATA.filter(speciesInView).forEach(function (s) {
-    s.migrations.forEach(function (m, index) {
-      if (m.spokenText && m.dateFrom > from && m.dateFrom <= to) out.push({ species: s, index: index });
-    });
-  });
-  return out;
 }
 
 /** False once the date has left the species or the period being told. */
@@ -10335,7 +10319,6 @@ function speakNextInQueue() {
       return;
     }
     const s = speciesOnStage(item.id);
-    n.lastId = s.id;
     // The panel shows what is being read.
     if (!_demoLockSelection && (!selectedSpecies || selectedSpecies.id !== s.id)) selectSpecies(s);
     // Told on its own: the figure walks again while the voice explains the arrow.
@@ -10441,7 +10424,7 @@ function narrationIsSpeaking() {
 
 /** Index of the scene to tell at the current date: the first of those that share the last date reached, -1 before all of them. */
 function sceneIndexAtNeedle() {
-  const scenes = storyScenes() || [];
+  const scenes = storyScenes();
   // A period chosen in the band puts the needle inside it: its story still opens with the text shared by all.
   const chosen = scenes.findIndex(function (x) { return x.shared && sapiensPeriodAt(currentTime).id === x.period && sapiensPeriodAt(currentTime).at === currentTime; });
   if (chosen >= 0) return chosen;
@@ -10449,27 +10432,18 @@ function sceneIndexAtNeedle() {
   return last ? scenes.findIndex(function (x) { return x.at === last.at; }) : -1;
 }
 
-/** Tell one scene. In the Discovery view, a scene whose species has left the map is skipped. */
+/** Tell one scene. A scene whose species has left the map is skipped. */
 function narrateScene(scene) {
   if (!narrationActive() || !scene || (scene.id && !speciesOnStage(scene.id))) return;
   _narration.lastScene = scene;
-  _narration.queue.push(scene.period ? scene : { id: scene.id, movement: null, brief: scene });
+  _narration.queue.push(scene.period ? scene : timelineViewMode === 'simple' ? { id: scene.id, movement: null, brief: scene }
+    : { id: scene.id, movement: scene.movement === undefined ? null : scene.movement });
   if (!_narration.busy) speakNextInQueue();
 }
 
 /** Tell what the story of this view says at the date of the needle. */
 function narrateFromNeedle() {
-  if (storyScenes()) narrateScene(storyScenes()[_sceneIndex]);
-  else narrateSpecies(speciesToTell());
-}
-
-/** Add a species of the Hominins view to the texts to read: its own, then its movements already on the map. */
-function narrateSpecies(species) {
-  if (!narrationActive() || !species) return;
-  queueNarration(species, null);
-  movementsAtTime(species).forEach(function (m) {
-    if (m.spokenText) queueNarration(species, species.migrations.indexOf(m));
-  });
+  narrateScene(storyScenes()[_sceneIndex]);
 }
 
 function queueNarration(species, movement) {
@@ -10506,12 +10480,6 @@ function updateNarration() {
   }
 }
 
-/** The species on display, otherwise the most recent one at this date. */
-function speciesToTell() {
-  const told = getVisibleSpecies();
-  return told.find(function (s) { return selectedSpecies && s.id === selectedSpecies.id; }) || told[told.length - 1] || null;
-}
-
 function resumeNarration() {
   const n = _narration;
   if (!narrationActive()) return;
@@ -10525,13 +10493,7 @@ function resumeNarration() {
   const told = n.id && speciesOnStage(n.id); // the panel shows what is being read, even if another species was looked at meanwhile
   if (told && (!selectedSpecies || selectedSpecies.id !== told.id)) selectSpecies(told);
   if (n.busy && !n.talking) retryNarration();
-  if (storyScenes()) {
-    if (!n.busy && n.lastScene !== storyScenes()[_sceneIndex]) narrateFromNeedle();
-    return;
-  }
-  if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
-    narrateSpecies(selectedSpecies);
-  }
+  if (!n.busy && n.lastScene !== storyScenes()[_sceneIndex]) narrateFromNeedle();
 }
 
 /** Go on after a pause or a refusal: same sentence, or the whole text if it was still being translated. */
@@ -10539,15 +10501,6 @@ function retryNarration() {
   _narration.blocked = false;
   if (_narration.parts.length) speakSentence();
   else beginNarration(_narration.id, _narration.text, _narration.movement, _narration.brief, _narration.period);
-}
-
-function narrationHoldsNeedle(nextTime) {
-  const n = _narration;
-  if (!narrationActive() || !n.busy || n.blocked) return false;
-  if (n.queue.length || nextTime === Infinity) return true;
-  const s = n.id && speciesOnStage(n.id);
-  return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).length > 0
-    || spokenMovementsArriving(currentTime, nextTime).length > 0;
 }
 
 /** The menu or the browser's translator changed the language. */
@@ -10562,7 +10515,6 @@ function setNarration(on) {
   const n = _narration;
   clearNarration();
   n.on = on;
-  n.lastId = null;
   document.getElementById('voice-btn').setAttribute('aria-pressed', String(on));
   document.getElementById('welcome-voice-btn').setAttribute('aria-checked', String(on));
   showNarrationNotice('');
@@ -10590,8 +10542,7 @@ function toggleNarration() {
   if (n.sayBubble) return;
   if (warning) n.queue.push({ text: storyWarning() });
   if (n.solo && selectedSpecies) queueNarration(selectedSpecies, null);
-  else if (storyScenes()) { if (isPlaying) narrateFromNeedle(); }
-  else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
+  else if (isPlaying) narrateFromNeedle();
 }
 
 function giveUpNarration() {
@@ -10693,7 +10644,7 @@ function stepPeriod(step) {
 /** Previous / next buttons of the stories: read aloud during Play only. */
 function stepSpecies(step) {
   if (timelineViewMode === 'sapiens' && !isPlaying) { stepPeriod(step); return; }
-  if (storyScenes()) { stepScene(step); return; }
+  if (timelineViewMode === 'simple' || isPlaying) { stepScene(step); return; }
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
   const order = SPECIES_DATA.filter(speciesInView)
     .sort(function (a, b) { return a.start - b.start; });
@@ -10706,7 +10657,6 @@ function stepSpecies(step) {
   clearNarration();
   _narration.solo = false;
   selectSpecies(target);
-  if (isPlaying) narrateSpecies(target);
 }
 
 let _storyEndTimer = null;
@@ -20648,20 +20598,13 @@ function takeNewMovementLegs(species, walked) {
   return legs;
 }
 
-function arrivalHoldMs(queue) {
-  // Told in scenes: the needle already waits for the voice, and the figures finish their walk meanwhile.
-  if (storyScenes()) return 900;
-  try {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 700;
-  } catch (e) { /* ignore */ }
-  if (!queue || !queue.length) return 1800;
-  return Math.min(6400, Math.max(2400, migrationWalkDuration(queue[0]) * 0.85));
-}
+/** Pause of the needle when a figure appears or walks. It already waits for the voice, and the figures finish their walk meanwhile. */
+const ARRIVAL_HOLD_MS = 900;
 
 function armArrivalHold(species, queue) {
   if (!playbackArrivalCues || _seenArrivalIds.has(species.id)) return;
   _seenArrivalIds.add(species.id);
-  _introHoldUntil = Math.max(_introHoldUntil, walksStartAt() + arrivalHoldMs(queue));
+  _introHoldUntil = Math.max(_introHoldUntil, walksStartAt() + ARRIVAL_HOLD_MS);
 }
 
 /** Now, or once the map has finished moving. */
@@ -20820,7 +20763,7 @@ function checkAndSpawnFigures() {
     const legs = e ? takeNewMovementLegs(species, e.walked) : [];
     if (!legs.length) return;
     // Play waits for this walk too, as it does for an arrival.
-    if (playbackArrivalCues) _introHoldUntil = Math.max(_introHoldUntil, walksStartAt() + arrivalHoldMs(legs));
+    if (playbackArrivalCues) _introHoldUntil = Math.max(_introHoldUntil, walksStartAt() + ARRIVAL_HOLD_MS);
     const idle = !e.walkState && !e.raf && !e.walkTimer && !e.migQueue.length;
     e.migQueue.push.apply(e.migQueue, legs);
     if (idle) advanceFigure(species.id);
