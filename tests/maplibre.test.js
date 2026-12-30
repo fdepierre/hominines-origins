@@ -145,14 +145,15 @@ async function runMapLibreTests() {
     }
   });
 
-  await test('A click stops the story, moving the needle or the map does not, and the card plays the whole story', async () => {
+  await test('A click stops the story, moving the needle or the map does not, and the card reads itself only', async () => {
     const { browser: storyBrowser, page: p } = await launch({ width: 1440, height: 900 });
     try {
       await loadMapLibreApp(p);
       const state = () => p.evaluate(() => ({ playing: isPlaying, told: _narration.id, time: currentTime }));
+      const goTo = (time) => p.evaluate((t) => { stopPlay(); setNarration(false); setTimelineViewMode('simple'); moveNeedleTo(t); }, time);
       const play = async (time) => {
-        await p.evaluate((t) => { stopPlay(); setNarration(false); setTimelineViewMode('simple'); moveNeedleTo(t); }, time);
-        await p.click('[data-tell-story]');
+        await goTo(time);
+        await p.click('#play-btn');
       };
       const drag = async (x, y, dx) => {
         await p.mouse.move(x, y);
@@ -162,9 +163,14 @@ async function runMapLibreTests() {
         await p.mouse.up();
       };
 
-      await play(-1500000);
+      await goTo(-1500000);
+      await p.click('[data-tell-story]');
       let s = await state();
-      assert(s.playing && s.time > -1600000, `The card plays the whole story from the needle (${JSON.stringify(s)})`);
+      assert(!s.playing && s.time === -1500000 && s.told === 'erectus', `The card reads itself, without the story or the needle moving (${JSON.stringify(s)})`);
+
+      await play(-1500000);
+      s = await state();
+      assert(s.playing && s.time >= -1500000, `Play tells the whole story from the needle (${JSON.stringify(s)})`);
       await drag(300, 480, 60);
       assert((await state()).playing, 'Moving the map does not stop the story');
       const knob = await p.locator('#timeline-scrubber').boundingBox();
