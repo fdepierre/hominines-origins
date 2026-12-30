@@ -790,10 +790,6 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie Oldowayen",
-          "en": "Oldowan industry"
-        },
-        {
           "fr": "Galets taillés (choppers)",
           "en": "Knapped pebbles (choppers)"
         },
@@ -830,8 +826,8 @@
           "lat": -2.99,
           "lng": 35.35,
           "note": {
-            "fr": "Site type — Industrie Oldowayen",
-            "en": "Type site — Oldowan industry"
+            "fr": "Site de référence pour ces premiers outils taillés",
+            "en": "Reference site for these early flaked tools"
           }
         },
         {
@@ -972,16 +968,16 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie oldowayenne (galets aménagés)",
-          "en": "Oldowan industry (modified pebbles)"
+          "fr": "Galets taillés simples",
+          "en": "Simple flaked pebbles"
         },
         {
           "fr": "Pas de bifaces",
           "en": "No handaxes"
         },
         {
-          "fr": "Première dispersion eurasienne documentée",
-          "en": "Earliest documented Eurasian dispersal"
+          "fr": "Premier peuplement documenté de l’Eurasie",
+          "en": "Earliest documented peopling of Eurasia"
         }
       ],
       "hominin:debate": {
@@ -1143,10 +1139,6 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie Acheuléenne",
-          "en": "Acheulean industry"
-        },
-        {
           "fr": "Bifaces en amande",
           "en": "Almond-shaped handaxes"
         },
@@ -1155,8 +1147,8 @@
           "en": "Fire use (probable)"
         },
         {
-          "fr": "Outils sur éclats Levallois (tardif)",
-          "en": "Levallois flake tools (late)"
+          "fr": "Éclats de pierre à la forme prévue d’avance (tardif)",
+          "en": "Stone flakes with a shape planned in advance (late)"
         }
       ],
       "hominin:debate": {
@@ -1399,16 +1391,16 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie sur éclats (Mode 1 tardif)",
-          "en": "Flake industry (late Mode 1)"
+          "fr": "Éclats de pierre simples",
+          "en": "Simple stone flakes"
         },
         {
           "fr": "Cannibalisme documenté à Gran Dolina (TD6)",
           "en": "Cannibalism documented at Gran Dolina (TD6)"
         },
         {
-          "fr": "Dispersion européenne ancienne",
-          "en": "Early European dispersal"
+          "fr": "Peuplement ancien de l’Europe",
+          "en": "Early peopling of Europe"
         }
       ],
       "hominin:debate": {
@@ -1557,8 +1549,8 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie lithique associée à Xujiayao",
-          "en": "Lithic industry associated with Xujiayao"
+          "fr": "Outils de pierre associés à Xujiayao",
+          "en": "Stone tools associated with Xujiayao"
         },
         {
           "fr": "Attribution des outils incertaine sur les autres sites",
@@ -1757,10 +1749,6 @@
       },
       "hominin:tools": [
         {
-          "fr": "Acheuléen avancé",
-          "en": "Advanced Acheulean"
-        },
-        {
           "fr": "Bifaces façonnés",
           "en": "Shaped handaxes"
         },
@@ -1769,8 +1757,8 @@
           "en": "Earliest burials (Sima de los Huesos)"
         },
         {
-          "fr": "Débitage discoïde",
-          "en": "Discoidal core reduction"
+          "fr": "Éclats détachés tout autour d’un bloc de pierre",
+          "en": "Flakes struck all around a block of stone"
         }
       ],
       "hominin:debate": {
@@ -1994,16 +1982,16 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie Moustérienne",
-          "en": "Mousterian industry"
+          "fr": "Outils façonnés sur des éclats de pierre",
+          "en": "Tools made on stone flakes"
         },
         {
-          "fr": "Débitage Levallois",
-          "en": "Levallois reduction"
+          "fr": "Éclats de pierre à la forme prévue d’avance",
+          "en": "Stone flakes with a shape planned in advance"
         },
         {
-          "fr": "Industrie Châtelperronienne (tardif)",
-          "en": "Châtelperronian industry (late)"
+          "fr": "Outils sur lames de pierre (tardif)",
+          "en": "Stone blade tools (late)"
         },
         {
           "fr": "Bijoux, ocre, sépultures rituelles",
@@ -2024,8 +2012,8 @@
           "lng": 10,
           "radius": 1800000,
           "note": {
-            "fr": "Centre principal de dispersion",
-            "en": "Main dispersal centre"
+            "fr": "Centre principal de peuplement",
+            "en": "Main centre of settlement"
           }
         },
         {
@@ -2302,8 +2290,8 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie intermédiaire (Altaï)",
-          "en": "Intermediate industry (Altai)"
+          "fr": "Outils de pierre (Altaï)",
+          "en": "Stone tools (Altai)"
         },
         {
           "fr": "Bracelet en chloritolite (Denisova)",
@@ -2373,8 +2361,8 @@
         },
         {
           "name": {
-            "fr": "Xiahe (Tibet)",
-            "en": "Xiahe (Tibet)"
+            "fr": "Xiahe (plateau tibétain)",
+            "en": "Xiahe (Tibetan Plateau)"
           },
           "lat": 35.2,
           "lng": 102.5,
@@ -2676,12 +2664,12 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie MSA (Middle Stone Age)",
-          "en": "MSA industry (Middle Stone Age)"
+          "fr": "Pointes et éclats de pierre",
+          "en": "Stone points and flakes"
         },
         {
-          "fr": "Pointes foliacées",
-          "en": "Foliate points"
+          "fr": "Pointes en forme de feuille",
+          "en": "Leaf-shaped points"
         },
         {
           "fr": "Perles en coquillage",
@@ -2861,8 +2849,8 @@
       },
       "hominin:tools": [
         {
-          "fr": "MSA / Early IUP",
-          "en": "MSA / Early IUP"
+          "fr": "Pointes et éclats de pierre",
+          "en": "Stone points and flakes"
         },
         {
           "fr": "Ocre utilisée",
@@ -2878,8 +2866,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. La grande dispersion vient d'une vague ultérieure (~70 à 50 ka, date débattue).",
-        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main dispersal came with a later wave (~70 to 50 ka, date debated)."
+        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. Celui-ci vient surtout d'une vague ultérieure (~70 à 50 ka, date débattue).",
+        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main peopling of the Earth came with a later wave (~70 to 50 ka, date debated)."
       },
       "hominin:regions": [
         {
@@ -2959,7 +2947,7 @@
           ],
           "note": {
             "fr": "Plusieurs arrivées en Asie du Sud-Ouest sont possibles pendant cette période. Le tracé est schématique.",
-            "en": "Several dispersals into Southwest Asia are possible in this period. The route is schematic."
+            "en": "Several arrivals in Southwest Asia are possible in this period. The route is schematic."
           },
           "hominin:spokenText": {
             "fr": "La flèche montre leur voyage, du nord-est de l’Afrique au Levant. Plusieurs arrivées sont possibles, il y a environ 130 000 à 75 000 ans. Le tracé ne montre pas leur route exacte.",
@@ -3068,12 +3056,12 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie MSA (Middle Stone Age)",
-          "en": "MSA industry (Middle Stone Age)"
+          "fr": "Pointes et éclats de pierre",
+          "en": "Stone points and flakes"
         },
         {
-          "fr": "Later Stone Age dès ~44 ka en Afrique du Sud",
-          "en": "Later Stone Age from ~44 ka in South Africa"
+          "fr": "Nouveaux outils, dont des pointes en os, dès ~44 ka en Afrique du Sud",
+          "en": "New tools, including bone points, from ~44 ka in South Africa"
         },
         {
           "fr": "Sépulture d'enfant (Panga ya Saidi)",
@@ -3108,8 +3096,8 @@
           "lat": -27.02,
           "lng": 31.99,
           "note": {
-            "fr": "Début du Later Stone Age — ~44 ka",
-            "en": "Start of the Later Stone Age — ~44 ka"
+            "fr": "Nouveaux outils, dont des pointes en os — ~44 ka",
+            "en": "New tools, including bone points — ~44 ka"
           }
         },
         {
@@ -3174,7 +3162,7 @@
           "bend": 0.16,
           "label": {
             "fr": "Grande sortie d’Afrique",
-            "en": "Main dispersal out of Africa"
+            "en": "Main journey out of Africa"
           },
           "hominin:dateFrom": -70000,
           "hominin:dateTo": -50000,
@@ -3554,8 +3542,8 @@
       },
       "hominin:tools": [
         {
-          "fr": "Petits outils de pierre emmanchés (Later Stone Age)",
-          "en": "Small hafted stone tools (Later Stone Age)"
+          "fr": "Petits outils de pierre emmanchés",
+          "en": "Small hafted stone tools"
         },
         {
           "fr": "Perles en œuf d’autruche",
@@ -3622,8 +3610,8 @@
           "lat": -31.65,
           "lng": 25.8,
           "note": {
-            "fr": "Crâne — ~36 ka",
-            "en": "Skull — ~36 ka"
+            "fr": "Crâne — ~36 ka, âge du sédiment trouvé à l’intérieur",
+            "en": "Skull — ~36 ka, age of the sediment found inside"
           }
         },
         {
@@ -3694,8 +3682,8 @@
           "lat": 5.86,
           "lng": 10.08,
           "note": {
-            "fr": "ADN de quatre enfants — ~8 et ~3 ka",
-            "en": "DNA of four children — ~8 and ~3 ka"
+            "fr": "ADN de quatre jeunes, de 4 à 15 ans environ — ~8 et ~3 ka",
+            "en": "DNA of four young people, about 4 to 15 years old — ~8 and ~3 ka"
           }
         },
         {
@@ -3942,8 +3930,8 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Sombre chez presque tous les individus étudiés (12 génomes du Paléolithique)",
-        "en": "Dark in almost all individuals studied (12 Palaeolithic genomes)"
+        "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
+        "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
       "hominin:skinColor": "#4a2800",
       "hominin:skinVariant": null,
@@ -3961,17 +3949,17 @@
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — 12 génomes du Paléolithique (PNAS 2025)",
-        "en": "✅ Direct DNA — 12 Palaeolithic genomes (PNAS 2025)"
+        "fr": "✅ ADN direct — 12 génomes anciens (PNAS 2025)",
+        "en": "✅ Direct DNA — 12 ancient genomes (PNAS 2025)"
       },
       "hominin:tools": [
         {
-          "fr": "Industrie Aurignacienne",
-          "en": "Aurignacian industry"
+          "fr": "Lames et lamelles de pierre",
+          "en": "Stone blades and bladelets"
         },
         {
-          "fr": "Industrie Gravettienne",
-          "en": "Gravettian industry"
+          "fr": "Petites pointes de pierre",
+          "en": "Small stone points"
         },
         {
           "fr": "Sagaies en os",
@@ -4004,8 +3992,8 @@
           "lng": 40,
           "radius": 3000000,
           "note": {
-            "fr": "Dispersion post-sortie d'Afrique",
-            "en": "Post Out-of-Africa dispersal"
+            "fr": "Peuplement après la sortie d’Afrique",
+            "en": "Peopling after Out of Africa"
           }
         },
         {
@@ -4067,8 +4055,8 @@
           "lat": 48.88,
           "lng": 16.65,
           "note": {
-            "fr": "Vénus paléolithique — ~26 ka",
-            "en": "Palaeolithic Venus — ~26 ka"
+            "fr": "Statuette « Vénus » — ~26 ka",
+            "en": "“Venus” figurine — ~26 ka"
           }
         },
         {
@@ -4258,8 +4246,8 @@
           "en": "Stemmed points (Cooper’s Ferry)"
         },
         {
-          "fr": "Pointes Clovis (~13 050–12 750 ans)",
-          "en": "Clovis points (~13,050–12,750 years)"
+          "fr": "Pointes de pierre à base creusée (~13 050–12 750 ans)",
+          "en": "Stone points with a hollowed base (~13,050–12,750 years)"
         },
         {
           "fr": "Pointes en queue de poisson (Amérique du Sud)",
@@ -4272,7 +4260,7 @@
       ],
       "hominin:debate": {
         "fr": "La date d’arrivée n’est pas tranchée. À White Sands, 20 niveaux d’empreintes sont datés de 23,5 à 21,7 ka (Springer et al. 2026) ; Oviatt et al. (2022) contestaient les premières dates du site. L’âge de Monte Verde (~14,5 ka) est contesté par Surovell et al. (2026) et défendu par Dillehay et al. (2026). Chiquihuite et Santa Elina, proposés vers 27–19 ka, ne sont pas acceptés par tous. La route par la côte et celle du couloir intérieur restent discutées. L’ADN de génomes anciens montre au moins trois vagues vers l’Amérique du Sud (Castro e Silva et al. 2026).",
-        "en": "The date of arrival is not settled. At White Sands, 20 footprint levels are dated to 23.5–21.7 ka (Springer et al. 2026); Oviatt et al. (2022) contested the first dates of the site. The age of Monte Verde (~14.5 ka) is contested by Surovell et al. (2026) and defended by Dillehay et al. (2026). Chiquihuite and Santa Elina, proposed at about 27–19 ka, are not accepted by everyone. The coastal route and the interior corridor are both still discussed. Genomes point to at least three dispersals into South America (Castro e Silva et al. 2026)."
+        "en": "The date of arrival is not settled. At White Sands, 20 footprint levels are dated to 23.5–21.7 ka (Springer et al. 2026); Oviatt et al. (2022) contested the first dates of the site. The age of Monte Verde (~14.5 ka) is contested by Surovell et al. (2026) and defended by Dillehay et al. (2026). Chiquihuite and Santa Elina, proposed at about 27–19 ka, are not accepted by everyone. The coastal route and the interior corridor are both still discussed. Genomes point to at least three waves into South America (Castro e Silva et al. 2026)."
       },
       "hominin:regions": [
         {
@@ -4799,8 +4787,8 @@
         "en": "~164 cm"
       },
       "hominin:heightF": {
-        "fr": "~157 cm (moyenne avec le Paléolithique supérieur)",
-        "en": "~157 cm (mean including the Upper Palaeolithic)"
+        "fr": "~157 cm (moyenne incluant des chasseurs-cueilleurs plus anciens)",
+        "en": "~157 cm (mean including earlier hunter-gatherers)"
       },
       "hominin:weightM": {
         "fr": "~65 kg",
@@ -4840,12 +4828,8 @@
       },
       "hominin:tools": [
         {
-          "fr": "Industrie Mésolithique",
-          "en": "Mesolithic industry"
-        },
-        {
-          "fr": "Microlithes géométriques",
-          "en": "Geometric microliths"
+          "fr": "Très petits outils de pierre taillée",
+          "en": "Very small flaked stone tools"
         },
         {
           "fr": "Arc et flèches perfectionnés",
@@ -5108,8 +5092,8 @@
           "lat": 37.67,
           "lng": 32.83,
           "note": {
-            "fr": "Grande ville néolithique — ~7 500 ans",
-            "en": "Large Neolithic town — ~7,500 years"
+            "fr": "Grande ville d’agriculteurs — ~7 500 ans",
+            "en": "Large farming town — ~7,500 years"
           }
         },
         {
@@ -5256,12 +5240,12 @@
       "hominin:color": "#A06020",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~167 cm (âge du bronze)",
-        "en": "~167 cm (Bronze Age)"
+        "fr": "~167 cm (Europe)",
+        "en": "~167 cm (Europe)"
       },
       "hominin:heightF": {
-        "fr": "~156 cm (âge du bronze)",
-        "en": "~156 cm (Bronze Age)"
+        "fr": "~156 cm (Europe)",
+        "en": "~156 cm (Europe)"
       },
       "hominin:weightM": {
         "fr": "~65–70 kg",
@@ -5317,8 +5301,8 @@
       },
       "hominin:tools": [
         {
-          "fr": "Métallurgie bronze puis fer",
-          "en": "Bronze then iron metallurgy"
+          "fr": "Travail des métaux",
+          "en": "Metalworking"
         },
         {
           "fr": "Chars de combat",
@@ -5390,8 +5374,8 @@
           "lat": 54.77,
           "lng": 11.5,
           "note": {
-            "fr": "Bronze Age — peau claire attestée, ~3 200 ans",
-            "en": "Bronze Age — light skin confirmed, ~3,200 years"
+            "fr": "Peau claire attestée, ~3 200 ans",
+            "en": "Light skin confirmed, ~3,200 years"
           }
         },
         {
@@ -5402,8 +5386,8 @@
           "lat": 47.56,
           "lng": 13.65,
           "note": {
-            "fr": "Civilisation du Fer — ~2 800 ans",
-            "en": "Iron Age civilisation — ~2,800 years"
+            "fr": "Usage du fer — ~2 800 ans",
+            "en": "Use of iron — ~2,800 years"
           }
         }
       ],
@@ -5469,8 +5453,8 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
-        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
+        "fr": "Dans certaines régions, des humains travaillent les métaux et l’écriture se répand. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
+        "en": "In some regions, people work metals and writing spreads. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
       },
       "hominin:plainOpen": {
         "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun.",
@@ -5481,8 +5465,8 @@
         "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
       },
       "hominin:spokenText": {
-        "fr": "Qui a bâti Stonehenge, en Angleterre ? Des agriculteurs, qui élevaient surtout des porcs et des vaches. Leurs plus grandes pierres ont été dressées il y a environ 4 500 ans. Leurs ancêtres venaient en grande partie des bords de la mer Égée. Ils avaient peut-être la peau assez foncée, mais on n’a pas leur ADN. Dans d’autres régions, des humains travaillent déjà le bronze, puis viendra le fer. L’écriture se répand dans certaines régions, et le commerce se fait sur de longues distances. En Europe, à l’âge du bronze, les hommes mesuraient environ un mètre soixante-sept, et les femmes un mètre cinquante-six. La peau claire y devient plus courante. Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun. Ailleurs dans le monde, les couleurs de peau restent très variées, et les yeux bruns sont les plus fréquents.",
-        "en": "Who built Stonehenge, in England? Farmers, who mostly raised pigs and cattle. Their largest stones were raised about 4,500 years ago. Their ancestors came largely from the shores of the Aegean Sea. They may have had fairly dark skin, but we do not have their DNA. In other regions, people already work bronze, and iron will follow. Writing spreads in some regions, and trade covers long distances. In Bronze Age Europe, men were about 167 centimetres tall, and women about 156. Light skin becomes more common there. Migration, chance or an advantage where sunlight is scarce: researchers are still studying the share of each. Elsewhere in the world, skin colours remain very varied, and brown eyes are the most common."
+        "fr": "Qui a bâti Stonehenge, en Angleterre ? Des agriculteurs, qui élevaient surtout des porcs et des vaches. Leurs plus grandes pierres ont été dressées il y a environ 4 500 ans. Leurs ancêtres venaient en grande partie des bords de la mer Égée. Ils avaient peut-être la peau assez foncée, mais on n’a pas leur ADN. Dans d’autres régions, des humains travaillent déjà les métaux. L’écriture se répand dans certaines régions, et le commerce se fait sur de longues distances. En Europe, au début de cette période, les hommes mesuraient environ un mètre soixante-sept, et les femmes un mètre cinquante-six. La peau claire y devient plus courante. Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun. Ailleurs dans le monde, les couleurs de peau restent très variées, et les yeux bruns sont les plus fréquents.",
+        "en": "Who built Stonehenge, in England? Farmers, who mostly raised pigs and cattle. Their largest stones were raised about 4,500 years ago. Their ancestors came largely from the shores of the Aegean Sea. They may have had fairly dark skin, but we do not have their DNA. In other regions, people already work metals. Writing spreads in some regions, and trade covers long distances. In Europe, at the start of this period, men were about 167 centimetres tall, and women about 156. Light skin becomes more common there. Migration, chance or an advantage where sunlight is scarce: researchers are still studying the share of each. Elsewhere in the world, skin colours remain very varied, and brown eyes are the most common."
       }
     }
   ]

@@ -574,7 +574,7 @@ async function runA11yTests(options = {}) {
         assert(st.selectorValue === 'en', `Selector stays English (got "${st.selectorValue}")`);
         assert(st.i18n === 'en', `i18n stays English (got "${st.i18n}")`);
         assert(/african origins/i.test(st.tagline), `Welcome stays English (got "${st.tagline}")`);
-        assert(/simple view/i.test(st.simple), `Chrome stays English (got "${st.simple}")`);
+        assert(/discovery/i.test(st.simple), `Chrome stays English (got "${st.simple}")`);
       } finally {
         await bStale.close();
       }

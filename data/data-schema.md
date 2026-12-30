@@ -37,7 +37,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
 | `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
 | `hominin:spokenText` | Optional `{en,fr}` text written to be heard: what the voice says for the species instead of `plainText`. A movement of `hominin:migrations` may have its own, told once its arrow is on the map. See *Spoken texts* below. Copied by `adaptSpecies()` as `spokenText`. |
-| `hominin:storyText` | Optional `{en,fr}` text of the short story told in simple view: one to three short sentences, a little more for the last one, which closes the story. A species without it is not told there. Copied by `adaptSpecies()` as `storyText`. |
+| `hominin:storyText` | Optional `{en,fr}` text of the short story told in the Discovery view: one to three short sentences, a little more for the last one, which closes the story. A species without it is not told there. Copied by `adaptSpecies()` as `storyText`. |
 | `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The panel lists the first three under their own topic, and all the others after the open debates. Copied by `adaptSpecies()`. |
 | `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline rows come from `buildTimelineLaneModels()` (see *Timeline layout*) |
 
@@ -152,7 +152,7 @@ These texts live only in the JSON files, not in the Markdown documents.
 
 ### Spoken texts
 
-`hominin:spokenText` is read aloud during Play in detailed view, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
+`hominin:spokenText` is read aloud during Play in the Hominins and Homo sapiens views, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
 
 - Every species, every phase of *Homo sapiens* and every movement has one, with one exception below. It tells more than `storyText`.
 - About 35 seconds for a species and 15 for a movement (500 and 220 characters). The arrival of farming and its movement are longer: they also tell how farmers and hunter-gatherers met.
@@ -203,21 +203,22 @@ One object per milestone in `app/data/events.json`. Shape:
 | `symbolic` | #C0A000 | Ochre, beads, burial |
 | `art` | #8050C0 | Cave art, Sulawesi stencils |
 | `migration` | #208060 | Out of Africa, peopling |
-| `neolithic` | #60A040 | Domestication, agriculture |
+| `neolithic` | #60A040 | Domestication, agriculture (shown as "Farmers and herders") |
 
 ---
 
-## Timeline layout — simple and detailed views
+## Timeline layout — Discovery, Hominins and Homo sapiens views
 
 `buildTimelineLaneModels()` returns the rows for the current view:
 
-- **Simple view** (default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
-- The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone; thin lines mark where its phases begin, except `PARALLEL_PHASE_IDS`. Skin colour is shown by the figures and the species card, not by the timeline.
+- **Discovery** (`simple`, default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
+- The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone, and its tooltip does not list the catalogue entries. Skin colour is shown by the figures and the species card, not by the timeline.
 - A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
-- **Detailed view**: one row per species, then, from 45,000 years ago, one *H. sapiens* row per region (`REGIONAL_LANES`: Africa, South Asia, East and Southeast Asia, Oceania, Europe and West Asia, Americas). A region without a card keeps an empty dashed row marked "to be written". A new regional card must be added to `memberIds` of its region.
+- **Hominins** (`detailed`): one row per species. The *H. sapiens* entries are periods and regions of one species, so they share the same single row as in Discovery.
+- **Homo sapiens** (`sapiens`): ten rows, one per region (`REGIONAL_LANES`), in a geographic order that starts in Africa. The timeline then runs from `SAPIENS_VIEW_START` (315 ka) to 2 ka, and the other species and their milestones (`OTHER_SPECIES_EVENT_IDS`) are left out. `presence` gives the stretches of the bar; an `uncertain` stretch is paler. The dates and their sources are in *First known presence of Homo sapiens by region* (`data/Hominins-Morphology-Pigmentation.md`): change both together. A click on a region, on its row or its name on the map, frames it on the map (`zoomToRegion`) without moving the date; the panel then shows a card of `memberIds`, or says that there is none. A new regional card must be added to `memberIds`.
 
-- **`buildRowOrder(speciesList)`** returns a copy of `speciesList` sorted by **`start` descending** (oldest species gets the **bottom** row in the track).
-- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, in both views (see unit tests).
+- Rows are sorted by **`start` descending**: the oldest species gets the **bottom** row in the track.
+- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, in every view (see unit tests).
 - The view is kept for the browser session (`sessionStorage` `ho_timeline_view_mode`).
 
 ---

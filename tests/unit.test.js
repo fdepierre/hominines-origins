@@ -185,8 +185,8 @@ async function runUnitTests() {
         };
       });
       assert(chrome.i18n === 'fr', `i18n language is fr (got "${chrome.i18n}")`);
-      assert(/vue simple/i.test(chrome.simple), `Simple view is French (got "${chrome.simple}")`);
-      assert(/vue détaillée|vue detaillee/i.test(chrome.detailed), `Detailed view is French (got "${chrome.detailed}")`);
+      assert(/découverte/i.test(chrome.simple), `Discovery view is French (got "${chrome.simple}")`);
+      assert(/hominines/i.test(chrome.detailed), `Hominins view is French (got "${chrome.detailed}")`);
       assert(/migrations humaines/i.test(chrome.subtitle), `Header subtitle is French (got "${chrome.subtitle}")`);
       assert(/jalons/i.test(chrome.events), `Milestones band is French (got "${chrome.events}")`);
       assert(/\sà\s/i.test(chrome.period), `Period separator is « à » (got "${chrome.period}")`);
@@ -540,15 +540,17 @@ async function runUnitTests() {
     assert(nLanes === nExpected, `Lane count ${nLanes} === buildTimelineLaneModels().length ${nExpected}`);
   });
 
-  await test('Detailed timeline restores one lane per catalogue species', async () => {
+  await test('Hominins view gives one lane per species, with a single one for Homo sapiens', async () => {
     await page.evaluate(() => {
       if (typeof setTimelineViewMode === 'function') setTimelineViewMode('detailed');
     });
-    const { nLanes, nSpecies } = await page.evaluate(() => ({
+    const { nLanes, nOthers, sapiens } = await page.evaluate(() => ({
       nLanes: document.querySelectorAll('#timeline-lanes .species-lane').length,
-      nSpecies: (SPECIES_DATA || []).length,
+      nOthers: SPECIES_DATA.filter((s) => !/^sapiens-/.test(s.id)).length,
+      sapiens: [...document.querySelectorAll('#timeline-lanes .species-lane')].map((l) => l.id).filter((id) => /sapiens/.test(id)),
     }));
-    assert(nLanes === nSpecies, `Detailed: lane count ${nLanes} === SPECIES_DATA.length ${nSpecies}`);
+    assert(sapiens.join() === 'lane-grp-sapiens', `One Homo sapiens lane (got ${sapiens.join(', ')})`);
+    assert(nLanes === nOthers + 1, `Hominins view: lane count ${nLanes} === ${nOthers} other species + 1`);
   });
 
   await test('Simple mode exposes merged erectus and Asian-clade group lanes', async () => {
