@@ -107,6 +107,21 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **2026 update — two competing analyses of the same femur (TM 266-01-063):** Williams et al. (*Science Advances*, 2026)[^T2b] applied morphometric analysis to the femur and identified three features — a femoral tubercle at the iliofemoral ligament attachment, strong femoral antetorsion, and a derived gluteal complex morphology — which the authors argue are found exclusively in bipedal hominins. They interpret TM 266-01-063 as consistent with non-obligatory terrestrial bipedalism. An earlier peer-reviewed analysis by Cazenave and co-workers, including Macchiarelli and Wood (*Journal of Human Evolution*, 2025),[^T2c] replying to Daver et al. (2022), concluded that the postcranial evidence does not support habitual bipedalism. It predates Williams et al. and therefore does not answer that study. The two studies examine the same specimen and reach opposing conclusions; no consensus has emerged. Status: ACTIVE_DEBATE / INDIRECT_DATA (tokens unchanged).
 
 ***
+## 0a2. *Orrorin tugenensis* — ~6 to 5.7 million years
+<!-- catalogue-id: orrorin-tugenensis -->
+**Phylogeny:** Known from the Lukeino Formation, Tugen Hills, Kenya: three incomplete femora, a curved finger bone, other limb remains, teeth and jaw fragments. Richmond & Jungers read it as a basal hominin, no closer to *Homo* than *Australopithecus*.[^OR1]
+
+**Chronology:** the formation is dated to ~6.0–5.7 Ma (potassium-argon and magnetostratigraphy).[^OR3]
+
+**Biometrics:** weight ~36 kg (30–42.5) from two specimens, with a human (bipedal) reference sample; an ape reference would give more.[^T3b] Height and brain volume are not documented here.
+
+**Morphology:** the shape of femur BAR 1002'00 resembles *Australopithecus* and *Paranthropus* and supports bipedalism.[^OR1] A later shape analysis places it between Miocene apes and australopiths.[^OR2]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Same assumption as for Toumaï: fur over lightly pigmented skin.
+
+**Debate:** how often it walked upright, and how it is related to later hominins.
+
+***
 ## 0b. *Ardipithecus ramidus* — ~4.4 million years
 <!-- catalogue-id: ardipithecus -->
 **Phylogeny:** Forest-dwelling hominin described in 2009 by Tim White et al. "Ardi" skeleton (ARA-VP-6/500) from Aramis (Middle Awash, Ethiopia). Preceded by *Ardipithecus kadabba* (5.8–5.2 Ma).[^T3]
@@ -228,6 +243,21 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **2026 behaviour updates:** iron-oxide residues on three bone smoothers from Salzgitter-Lebenstedt (Germany, >51 ka) are interpreted as ochre-assisted hide processing.[^NE1] A new individual from Shanidar Cave (~75 ka) is interpreted as supporting complex mortuary behaviour; the wooden-spear origin of its scapula injury is indirect evidence only.[^NE2]
 
 ***
+## 2b. *Homo rudolfensis* — ~2.03 to 1.78 million years
+<!-- catalogue-id: rudolfensis -->
+**Phylogeny:** Built around skull KNM-ER 1470 (Koobi Fora, Kenya). Leakey et al. link KNM-ER 62000, 62003 and 60000 to it, but urge caution on the name until OH 7, the type of *H. habilis*, is better understood.[^RU1] Spoor et al. (2015) find the OH 7 jaw incompatible with *H. rudolfensis* (abstract only read).[^HB2] Antón prefers "1470 group".[^RU2]
+
+**Chronology:** KNM-ER 1470 is ~2.03 Ma; KNM-ER 62000 and 62003 are 1.95–1.90 Ma; KNM-ER 60000 is 1.87–1.78 Ma.[^RU1] The Uraha jaw (UR 501, Malawi), attributed to the species by some,[^RU3] would extend it to ~2.5–2.3 Ma; its species is disputed[^RU4] and it may be as young as 1.9 Ma.[^RU2] The timeline bar keeps the Koobi Fora fossils only.
+
+**Biometrics:** brain volume ~750 cm³, from one skull.[^RU2] Height and weight are not documented: no limb bone is definitively associated.[^T3b]
+
+**Morphology:** flat face, cheekbones set forward.[^RU1][^RU2]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Same assumption as for *H. habilis*, its contemporary.
+
+**Debate:** separate species, or variation within one species of early *Homo*.
+
+***
 ## 5b. *Homo antecessor* — ~1.2 million to 770,000 years
 <!-- catalogue-id: antecessor -->
 **Phylogeny:** Discovered 1994–1997 at Atapuerca (Spain; Sima del Elefante and Gran Dolina TD6). Long considered a candidate for the common ancestor of Neanderthals and *Sapiens*. This interpretation is **revised in 2026** by Hublin et al. in light of the Thomas Quarry I fossils (Morocco, 773 ka), which now occupy this basal position.[^T5][^T6]
@@ -265,6 +295,21 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Pigmentation ⚠️ Evolutionary inference:** No DNA. Dark skin and brown eyes are inferred for a tropical island hominin.
 
 **Debate:** the distinct-species reading now dominates over a pathology of *H. sapiens*.[^FL1] The exact ancestor, an insular *H. erectus* or an older lineage, is still discussed.
+
+***
+## 5e. *Homo luzonensis* — minimum ages ~134,000 to ~50,000 years
+<!-- catalogue-id: homo-luzonensis -->
+**Phylogeny:** Named in 2019 from thirteen remains of at least three individuals, Callao Cave, Luzon, Philippines.[^LZ1] Dental and cladistic studies favour descent from Asian *H. erectus*;[^LZ3][^LZ4] a link with *Australopithecus* or early *Homo* is not excluded, as the fossils are too few to conclude.[^LZ4]
+
+**Chronology:** minimum uranium-series ages of 134 ± 14 ka (tooth CCH9), 66.7 ± 1 ka (CCH1) and 49.2 ± 1.8 ka (CCH6a). Grün & Stringer consider that all the remains are probably of similar age.[^LZ2] The timeline bar covers these minimum ages, not the lifespan of the species.
+
+**Biometrics:** height, weight and brain volume are not documented.
+
+**Morphology:** very small molars with simplified crowns; hand and foot bones recall *Australopithecus*.[^LZ4]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Dark skin and brown eyes are inferred for a tropical island hominin.
+
+**Debate:** its ancestry and its real age.
 
 ***
 ## 6. Denisovans — ~400,000 to ~30,000 years
@@ -578,17 +623,20 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
 | sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~110–120, sexes not separated | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
+| orrorin-tugenensis | *Orrorin tugenensis* | 6–5.7 Ma | Not documented | ~36 (30–42.5), sexes not separated | Not documented | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | Not documented / ~120 | Not documented / ~50 (~32 in a 2016 study) | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | afarensis | *A. afarensis* | 4.1–2.7 Ma | 150 / 105 | 42 / 29 | 385–550 | Fur + lightly pigmented skin | Brown | Fur | ⚠️ |
 | stw573 | *Australopithecus* sp., StW 573 ("Little Foot") | 3.83–3.51 Ma | Not documented | Not documented | ≥ 408 (minimum; endocast crushed) | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxonomy and chronology both disputed |
 | australopithecus-ledi-geraru | *Australopithecus* sp., Ledi-Geraru (unnamed) | 2.8–2.6 Ma | Not documented (13 teeth only) | Not documented | Not documented — no associated cranium | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxon not formally named |
 | habilis | *H. habilis* | 2.4–1.4 Ma | 130–135 / 100–120 | 37 / 32 | 500–900 | Pelage → dark transition | Brown | Transitional | ⚠️ |
+| rudolfensis | *H. rudolfensis* | 2.03–1.78 Ma | Not documented | Not documented | ~750 (one skull) | Pelage → dark transition | Brown | Transitional | ⚠️ |
 | erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Black/very dark** since ~1.2 Ma | Brown | Black, curly | 🔬 MC1R |
 | georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50 / n/a | 546–775 | Dark | Brown | Dark, curly | ⚠️ |
 | antecessor | *H. antecessor* | 1.2 Ma–770 ka | ~173 / ~168 (minimum; two formulas, same bone) | Not documented | ~1,000 | Dark | Brown | Dark | ⚠️ |
 | heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / 51 | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
 | naledi | *H. naledi* | 335–241 ka | ~144 (139–156), sexes not separated | ~37 (34–44), sexes not separated | 465–610 | Dark | Brown | Dark | ⚠️ |
 | floresiensis | *H. floresiensis* | 100–60 ka (attributed stone tools: 190–50 ka) | Not documented / ~106 | ~28 (16–41 depending on method), sexes not separated | ~426 | Dark | Brown | Dark | ⚠️ |
+| homo-luzonensis | *H. luzonensis* | 134–50 ka (minimum ages of the fossils) | Not documented | Not documented | Not documented | Dark | Brown | Dark | ⚠️ |
 | neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / ~54 | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
@@ -612,11 +660,13 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | id | Footnotes | TaxonomyDebateLevel | TaxonomyEvidenceType | BehaviorDebateLevel | BehaviorEvidenceType | PigmentationDebateLevel | PigmentationEvidenceType |
 |---|---|---|---|---|---|---|---|
 | sahelanthropus | T1, T2, T2b, T2c | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| orrorin-tugenensis | OR1, OR2, OR3, T3b | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | ardipithecus | T3, T3b | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | afarensis | 1, 2, 3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | stw573 | LF1, LF2, LF3, LF4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | habilis | 4, 2, 3, HB1, HB2, LG1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| rudolfensis | RU1, RU2, RU3, RU4, HB2, T3b | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | erectus | 5, 3, E1, E2, MV2, MV3 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | georgicus | T4, T4b, T3b, MV1 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
@@ -626,6 +676,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| homo-luzonensis | LZ1, LZ2, LZ3, LZ4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-levant | 2, SL1, SL2, SL3, SL4, SL5, MV6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8, MV40, RP2 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
@@ -723,6 +774,17 @@ that verification over the whole repository.
 [^FL4]: Brown P. et al., "A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia", *Nature* (2004). DOI [10.1038/nature02999](https://doi.org/10.1038/nature02999)
 [^FL5]: Kubo D. et al., "Brain size of *Homo floresiensis* and its evolutionary implications", *Proceedings of the Royal Society B* (2013). DOI [10.1098/rspb.2013.0338](https://doi.org/10.1098/rspb.2013.0338)
 [^FL6]: Montgomery S.H., "Primate brains, the 'island rule' and the evolution of *Homo floresiensis*", *Journal of Human Evolution* (2013). DOI [10.1016/j.jhevol.2013.08.006](https://doi.org/10.1016/j.jhevol.2013.08.006)
+[^OR1]: Richmond B.G. & Jungers W.L., "*Orrorin tugenensis* femoral morphology and the evolution of hominin bipedalism", *Science* 319 (2008). DOI [10.1126/science.1154197](https://doi.org/10.1126/science.1154197)
+[^OR2]: Almécija S. et al., "The femur of *Orrorin tugenensis* exhibits morphometric affinities with both Miocene apes and later hominins", *Nature Communications* 4 (2013). DOI [10.1038/ncomms3888](https://doi.org/10.1038/ncomms3888)
+[^OR3]: Sawada Y. et al., "The age of *Orrorin tugenensis*, an early hominid from the Tugen Hills, Kenya", *Comptes Rendus Palevol* 1 (2002). DOI [10.1016/s1631-0683(02)00036-2](https://doi.org/10.1016/s1631-0683%2802%2900036-2)
+[^RU1]: Leakey M.G. et al., "New fossils from Koobi Fora in northern Kenya confirm taxonomic diversity in early *Homo*", *Nature* 488:201–204 (2012). DOI [10.1038/nature11322](https://doi.org/10.1038/nature11322)
+[^RU2]: Antón S.C., "Early *Homo*: Who, When, and Where", *Current Anthropology* 53 (2012). DOI [10.1086/667695](https://doi.org/10.1086/667695)
+[^RU3]: Lüdecke T. et al., *PNAS* 115 (2018). DOI [10.1073/pnas.1809439115](https://doi.org/10.1073/pnas.1809439115)
+[^RU4]: Zanolli C. et al., *Frontiers in Ecology and Evolution* 8 (2020). DOI [10.3389/fevo.2020.00042](https://doi.org/10.3389/fevo.2020.00042)
+[^LZ1]: Détroit F. et al., "A new species of *Homo* from the Late Pleistocene of the Philippines", *Nature* 568 (2019). DOI [10.1038/s41586-019-1067-9](https://doi.org/10.1038/s41586-019-1067-9)
+[^LZ2]: Grün R. & Stringer C., *Quaternary Science Reviews* 322 (2023). DOI [10.1016/j.quascirev.2023.108379](https://doi.org/10.1016/j.quascirev.2023.108379)
+[^LZ3]: Zanolli C. et al., *Journal of Human Evolution* (2022). DOI [10.1016/j.jhevol.2021.103124](https://doi.org/10.1016/j.jhevol.2021.103124)
+[^LZ4]: Gousset et al., *Cladistics* (2026). DOI [10.1111/cla.70027](https://doi.org/10.1111/cla.70027)
 [^UP1]: DeSilva J. et al., "Human brains have shrunk: the questions are when and why", *Frontiers in Ecology and Evolution* (2023). DOI [10.3389/fevo.2023.1191274](https://doi.org/10.3389/fevo.2023.1191274)
 [^ME1]: Günther T. et al., "Population genomics of Mesolithic Scandinavia: Investigating early postglacial migration routes and high-latitude adaptation", *PLOS Biology* (2018). DOI [10.1371/journal.pbio.2003703](https://doi.org/10.1371/journal.pbio.2003703)
 [^LF3]: Beaudet A. et al., "The endocast of StW 573 ('Little Foot') and hominin brain evolution", *Journal of Human Evolution* 126 (2019). DOI [10.1016/j.jhevol.2018.11.009](https://doi.org/10.1016/j.jhevol.2018.11.009)

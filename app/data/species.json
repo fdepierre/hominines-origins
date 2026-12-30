@@ -154,6 +154,157 @@
     },
     {
       "@type": "Species",
+      "@id": "orrorin-tugenensis",
+      "taxon:scientificName": "Orrorin tugenensis",
+      "name": {
+        "fr": "Orrorin — peut-être l’un des premiers à marcher debout",
+        "en": "Orrorin — possibly one of the first to walk upright"
+      },
+      "hominin:periodStart": -6000000,
+      "hominin:periodEnd": -5700000,
+      "hominin:color": "#7D4E2D",
+      "hominin:lane": 0,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightM": {
+        "fr": "~36 kg (30–42,5), sexes non séparés",
+        "en": "~36 kg (30–42.5), sexes not separated"
+      },
+      "hominin:brain": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:dimorphism": {
+        "fr": "Inconnu",
+        "en": "Unknown"
+      },
+      "hominin:skinDesc": {
+        "fr": "Sous fourrure : peu pigmentée",
+        "en": "Under fur: lightly pigmented"
+      },
+      "hominin:skinColor": "#c8956a",
+      "hominin:skinVariant": "fur",
+      "hominin:eyesDesc": {
+        "fr": "Bruns",
+        "en": "Brown"
+      },
+      "hominin:eyesColor": "#5c3317",
+      "hominin:hairDesc": {
+        "fr": "Fourrure sombre",
+        "en": "Dark fur"
+      },
+      "hominin:hairColor": "#1a0a00",
+      "hominin:pigmentationCertainty": "inference",
+      "hominin:pigmentationCertLabel": {
+        "fr": "⚠️ Inférence évolutive (pas d'ADN)",
+        "en": "⚠️ Evolutionary inference (no DNA)"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Outils : non documentés dans les articles cités",
+          "en": "Tools: not documented in the articles cited"
+        },
+        {
+          "fr": "Fémur dont la forme évoque la marche debout",
+          "en": "Thigh bone whose shape suggests upright walking"
+        },
+        {
+          "fr": "Os de doigt courbe : grimpait sans doute aux arbres",
+          "en": "Curved finger bone: probably climbed trees"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "Richmond et Jungers (2008) jugent le fémur BAR 1002'00 adapté à la bipédie et proche de ceux des australopithèques et des paranthropes. Almécija et al. (2013) le placent entre les grands singes du Miocène et les australopithèques. La parenté est disputée : Richmond et Jungers y voient une branche de base des hominines, pas plus proche d'Homo que les australopithèques. Le poids suppose un bipède ; un modèle de grand singe quadrupède donnerait une valeur plus élevée (Jungers et al. 2016).",
+        "en": "Richmond & Jungers (2008) read femur BAR 1002'00 as adapted to bipedalism and close to those of Australopithecus and Paranthropus. Almécija et al. (2013) place it between Miocene apes and australopiths. Its relationships are disputed: Richmond & Jungers see a basal hominin, no closer to Homo than the australopiths. The weight assumes a biped; a quadrupedal ape model would give a higher value (Jungers et al. 2016)."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Collines Tugen (Kenya)",
+            "en": "Tugen Hills (Kenya)"
+          },
+          "lat": 0.753,
+          "lng": 35.875,
+          "radius": 200000,
+          "note": {
+            "fr": "Seule zone connue",
+            "en": "Only known area"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Kapsomin, collines Tugen (Kenya)",
+            "en": "Kapsomin, Tugen Hills (Kenya)"
+          },
+          "lat": 0.753,
+          "lng": 35.875,
+          "note": {
+            "fr": "Fémur BAR 1002'00 et autres restes — couches de 6 à 5,7 Ma",
+            "en": "Femur BAR 1002'00 and other remains — layers 6 to 5.7 Ma"
+          }
+        }
+      ],
+      "hominin:migrations": [],
+      "hominin:taxonomyDebateLevel": "ACTIVE_DEBATE",
+      "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
+      "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
+      "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "SPECULATIVE_HYPOTHESIS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:taxonomyUncertaintyNote": {
+        "fr": "Sa place parmi les hominines est disputée. L’étude citée ne la juge pas plus proche d’Homo que les australopithèques.",
+        "en": "Its place among the hominins is disputed. The study cited does not find it closer to Homo than the australopiths."
+      },
+      "hominin:references": [
+        {
+          "name": "Richmond & Jungers (2008) 10.1126/science.1154197",
+          "identifier": "10.1126/science.1154197",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Almécija et al. (2013) 10.1038/ncomms3888",
+          "identifier": "10.1038/ncomms3888",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Sawada et al. (2002) 10.1016/s1631-0683(02)00036-2",
+          "identifier": "10.1016/s1631-0683(02)00036-2",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Jungers et al. (2016) 10.1098/rstb.2015.0247",
+          "identifier": "10.1098/rstb.2015.0247",
+          "hominin:supports": "biometrics"
+        }
+      ],
+      "hominin:plainText": {
+        "fr": "Orrorin vivait en Afrique de l’Est, dans les collines Tugen, au Kenya, il y a environ 6 millions d’années. On le connaît par quelques os et des dents. La forme de l’os de sa cuisse laisse penser qu’il pouvait marcher debout. Il grimpait sans doute aussi aux arbres.",
+        "en": "Orrorin lived in East Africa, in the Tugen Hills of Kenya, about 6 million years ago. It is known from a few bones and teeth. The shape of its thigh bone suggests that it could walk upright. It probably climbed trees too."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-il souvent debout, et quel est son lien avec nous ? Les deux questions restent ouvertes. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
+        "en": "Did it often walk upright, and how is it related to us? Both questions are still open. No remains show its skin or fur: their colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Au Kenya, il y a environ 6 millions d’années, Orrorin pouvait peut-être marcher debout.",
+        "en": "In Kenya, about 6 million years ago, Orrorin could perhaps walk upright."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Orrorin, de son nom scientifique Orrorin tugenensis. Il vivait il y a environ 6 millions d’années, dans les collines Tugen, au Kenya. On le connaît par quelques os et des dents. La forme de l’os de sa cuisse laisse penser qu’il pouvait marcher debout. Un os de doigt courbe indique qu’il grimpait sans doute aussi aux arbres. Il pesait peut-être autour de 36 kilos. Son lien avec nous est encore discuté. On lui suppose un pelage sombre, car aucun reste ne le montre.",
+        "en": "Meet Orrorin, Orrorin tugenensis. It lived about 6 million years ago, in the Tugen Hills of Kenya. It is known from a few bones and teeth. The shape of its thigh bone suggests that it could walk upright. A curved finger bone indicates that it probably climbed trees too. It may have weighed around 36 kilograms. How it is related to us is still debated. Its dark fur is an assumption, because no remains show it."
+      }
+    },
+    {
+      "@type": "Species",
       "@id": "ardipithecus",
       "taxon:scientificName": "Ardipithecus ramidus",
       "name": {
@@ -911,6 +1062,179 @@
       "hominin:spokenText": {
         "fr": "Voici l’homme habile, Homo habilis. C’est l’un des premiers membres du genre Homo, le nôtre. Il vivait en Afrique, il y a environ 2,4 à 1,4 millions d’années. Il avait de longs bras, et un cerveau un peu plus gros que celui des australopithèques. On l’associe à des outils simples, des galets taillés et des éclats de pierre. Les hommes mesuraient environ un mètre trente, et les femmes entre un mètre et un mètre vingt. On lui suppose un reste de pelage, sur une peau claire. Ce nom regroupe peut-être plusieurs espèces.",
         "en": "Meet Handy Man, Homo habilis. This is one of the first members of the genus Homo, our own. He lived in Africa, about 2.4 to 1.4 million years ago. He had long arms, and a brain a little larger than that of the australopiths. He is linked to simple tools, chipped pebbles and stone flakes. Men were about 130 centimetres tall, and women between 100 and 120. He is assumed to have kept some fur, over light skin. This name may cover several species."
+      }
+    },
+    {
+      "@type": "Species",
+      "@id": "rudolfensis",
+      "taxon:scientificName": "Homo rudolfensis",
+      "name": {
+        "fr": "Un Homo ancien au visage plat",
+        "en": "An early Homo with a flat face"
+      },
+      "hominin:periodStart": -2030000,
+      "hominin:periodEnd": -1780000,
+      "hominin:color": "#94602A",
+      "hominin:lane": 1,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "~750 cm³ (un seul crâne)",
+        "en": "~750 cm³ (a single skull)"
+      },
+      "hominin:dimorphism": {
+        "fr": "Inconnu",
+        "en": "Unknown"
+      },
+      "hominin:skinDesc": {
+        "fr": "Peau claire sous pelage encore présent (début de mélanisation)",
+        "en": "Light skin under residual fur (onset of melanisation)"
+      },
+      "hominin:skinColor": "#c8956a",
+      "hominin:skinVariant": "partial-fur",
+      "hominin:eyesDesc": {
+        "fr": "Bruns",
+        "en": "Brown"
+      },
+      "hominin:eyesColor": "#5c3317",
+      "hominin:hairDesc": {
+        "fr": "Transition vers cheveux crépus sombres",
+        "en": "Transition to dark coiled hair"
+      },
+      "hominin:hairColor": "#2a1200",
+      "hominin:pigmentationCertainty": "inference",
+      "hominin:pigmentationCertLabel": {
+        "fr": "⚠️ Inférence évolutive (pas d'ADN)",
+        "en": "⚠️ Evolutionary inference (no DNA)"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Outils : aucun ne lui est attribué dans les articles cités",
+          "en": "Tools: none is attributed to it in the articles cited"
+        },
+        {
+          "fr": "Face plate, pommettes placées en avant",
+          "en": "Flat face, cheekbones set forward"
+        },
+        {
+          "fr": "Aucun os du corps ne lui est rattaché avec certitude",
+          "en": "No body bone is linked to it with certainty"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "Leakey et al. (2012) rattachent trois fossiles de Koobi Fora au crâne KNM-ER 1470 et y voient au moins deux espèces d'Homo anciens côte à côte. Ils restent prudents sur le nom, qui dépend du fossile de référence d'H. habilis (OH 7). Spoor et al. (2015) jugent la mâchoire d'OH 7 incompatible avec H. rudolfensis. Antón (2012) préfère parler de « groupe 1470 ». La mâchoire d'Uraha (Malawi) lui est parfois attribuée ; elle reculerait son début vers 2,5 à 2,3 Ma, mais son âge et son espèce sont discutés.",
+        "en": "Leakey et al. (2012) link three fossils from Koobi Fora to skull KNM-ER 1470 and see at least two species of early Homo side by side. They remain cautious about the name, which depends on the reference fossil of H. habilis (OH 7). Spoor et al. (2015) find the OH 7 jaw incompatible with H. rudolfensis. Antón (2012) prefers to speak of a \"1470 group\". The Uraha jaw (Malawi) is sometimes attributed to it; it would push its start back to about 2.5 to 2.3 Ma, but its age and species are debated."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Est du lac Turkana (Kenya)",
+            "en": "East of Lake Turkana (Kenya)"
+          },
+          "lat": 3.94,
+          "lng": 36.17,
+          "radius": 250000,
+          "note": {
+            "fr": "Fossiles les mieux rattachés à l’espèce",
+            "en": "Fossils most securely linked to the species"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Koobi Fora (Kenya)",
+            "en": "Koobi Fora (Kenya)"
+          },
+          "lat": 3.94,
+          "lng": 36.17,
+          "note": {
+            "fr": "Crâne KNM-ER 1470 (~2,03 Ma) ; face et mâchoires KNM-ER 62000, 62003 et 60000 (~1,95 à 1,78 Ma)",
+            "en": "Skull KNM-ER 1470 (~2.03 Ma); face and jaws KNM-ER 62000, 62003 and 60000 (~1.95 to 1.78 Ma)"
+          }
+        },
+        {
+          "name": {
+            "fr": "Uraha (Malawi)",
+            "en": "Uraha (Malawi)"
+          },
+          "lat": -10.35,
+          "lng": 34.15,
+          "note": {
+            "fr": "Mâchoire UR 501 — attribution et âge discutés",
+            "en": "Jaw UR 501 — attribution and age debated"
+          }
+        }
+      ],
+      "hominin:migrations": [],
+      "hominin:taxonomyDebateLevel": "ACTIVE_DEBATE",
+      "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
+      "hominin:behaviorDebateLevel": "SPECULATIVE_HYPOTHESIS",
+      "hominin:behaviorEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:pigmentationDebateLevel": "SPECULATIVE_HYPOTHESIS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:taxonomyUncertaintyNote": {
+        "fr": "Le nom dépend du fossile de référence d’Homo habilis. Certains chercheurs préfèrent parler du « groupe 1470 ».",
+        "en": "The name depends on the reference fossil of Homo habilis. Some researchers prefer to speak of the “1470 group”."
+      },
+      "hominin:references": [
+        {
+          "name": "Leakey et al. (2012) 10.1038/nature11322",
+          "identifier": "10.1038/nature11322",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Antón (2012) 10.1086/667695",
+          "identifier": "10.1086/667695",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Spoor et al. (2015) 10.1038/nature14224",
+          "identifier": "10.1038/nature14224",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Lüdecke et al. (2018) 10.1073/pnas.1809439115",
+          "identifier": "10.1073/pnas.1809439115",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Zanolli et al. (2020) 10.3389/fevo.2020.00042",
+          "identifier": "10.3389/fevo.2020.00042",
+          "hominin:supports": "debate"
+        },
+        {
+          "name": "Jungers et al. (2016) 10.1098/rstb.2015.0247",
+          "identifier": "10.1098/rstb.2015.0247",
+          "hominin:supports": "biometrics"
+        }
+      ],
+      "hominin:plainText": {
+        "fr": "Homo rudolfensis vivait en Afrique de l’Est, près du lac Turkana, au Kenya, il y a environ 2 millions d’années. Il avait un visage plat, avec les pommettes placées en avant. Son cerveau était à peu près deux fois plus petit que le nôtre. On le connaît surtout par un crâne et quelques mâchoires.",
+        "en": "Homo rudolfensis lived in East Africa, near Lake Turkana in Kenya, about 2 million years ago. It had a flat face, with cheekbones set forward. Its brain was about half the size of ours. It is known mainly from one skull and a few jaws."
+      },
+      "hominin:plainOpen": {
+        "fr": "Est-ce une espèce à part, ou une variante d’Homo habilis ? Les chercheurs en discutent encore. On ne connaît ni sa taille ni son poids, et la couleur de sa peau est supposée.",
+        "en": "Is it a separate species, or a variant of Homo habilis? Researchers still debate it. Its height and weight are unknown, and its skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Près du lac Turkana, au Kenya, vit un autre Homo ancien, au visage plat.",
+        "en": "Near Lake Turkana, in Kenya, lives another early Homo, with a flat face."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Homo rudolfensis. Il vivait près du lac Turkana, au Kenya, il y a environ 2 millions d’années. Il avait un visage plat, avec les pommettes placées en avant. Son cerveau était à peu près deux fois plus petit que le nôtre. On le connaît surtout par un crâne et quelques mâchoires : on ignore donc sa taille et son poids. Est-ce une espèce à part, ou une variante d’Homo habilis ? Les chercheurs en discutent encore. On lui suppose un reste de pelage, sur une peau claire.",
+        "en": "Meet Homo rudolfensis. It lived near Lake Turkana, in Kenya, about 2 million years ago. It had a flat face, with cheekbones set forward. Its brain was about half the size of ours. It is known mainly from one skull and a few jaws, so its height and weight are unknown. Is it a separate species, or a variant of Homo habilis? Researchers still debate it. It is assumed to have kept some fur, over light skin."
       }
     },
     {
@@ -3512,6 +3836,157 @@
       "hominin:spokenText": {
         "fr": "Voici le « Hobbit » de Flores, Homo floresiensis. Il vivait sur une île d’Indonésie, il y a environ 100 000 à 60 000 ans. Il mesurait environ un mètre. Son cerveau était à peu près trois fois plus petit que le nôtre. On lui attribue pourtant des outils de pierre. Devant des os si petits, certains chercheurs ont d’abord pensé à un Homo sapiens comme nous, dont une maladie aurait freiné la croissance. Aujourd’hui, la plupart y voient une espèce à part. Mais on ignore de qui il descendait. Sa peau foncée est supposée, car on n’a pas son ADN.",
         "en": "Meet the “Hobbit” of Flores, Homo floresiensis. It lived on an island in Indonesia, about 100,000 to 60,000 years ago. It was about one metre tall. Its brain was about three times smaller than ours. Yet stone tools are attributed to it. Faced with such small bones, some researchers first thought of a Homo sapiens like us whose growth had been slowed by an illness. Today, most see a separate species. But nobody knows who its ancestors were. Its dark skin is an assumption, because we do not have its DNA."
+      }
+    },
+    {
+      "@type": "Species",
+      "@id": "homo-luzonensis",
+      "taxon:scientificName": "Homo luzonensis",
+      "name": {
+        "fr": "Une espèce de l’île de Luçon",
+        "en": "A species from the island of Luzon"
+      },
+      "hominin:periodStart": -134000,
+      "hominin:periodEnd": -50000,
+      "hominin:color": "#7A6FA0",
+      "hominin:lane": 2,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:dimorphism": {
+        "fr": "Inconnu",
+        "en": "Unknown"
+      },
+      "hominin:skinDesc": {
+        "fr": "Sombre, inférée pour un hominine tropical insulaire",
+        "en": "Dark, inferred for a tropical island hominin"
+      },
+      "hominin:skinColor": "#5a3010",
+      "hominin:skinVariant": null,
+      "hominin:eyesDesc": {
+        "fr": "Bruns",
+        "en": "Brown"
+      },
+      "hominin:eyesColor": "#4b2a18",
+      "hominin:hairDesc": {
+        "fr": "Sombres",
+        "en": "Dark"
+      },
+      "hominin:hairColor": "#140a00",
+      "hominin:pigmentationCertainty": "inference",
+      "hominin:pigmentationCertLabel": {
+        "fr": "⚠️ Inférence évolutive (pas d'ADN)",
+        "en": "⚠️ Evolutionary inference (no DNA)"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Outils : non documentés dans les articles cités",
+          "en": "Tools: not documented in the articles cited"
+        },
+        {
+          "fr": "Très petites molaires, proches de celles d’Homo plus récents",
+          "en": "Very small molars, close to those of later Homo"
+        },
+        {
+          "fr": "Os des mains et des pieds rappelant les australopithèques",
+          "en": "Hand and foot bones recalling the australopiths"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "Espèce nommée en 2019 d'après 13 restes d'au moins trois individus (Détroit et al.). Deux hypothèses : une descendance d'Homo erectus d'Asie, avec un retour de traits anciens sur une île, ou une parenté avec les australopithèques et les premiers Homo. Gousset et al. (2026) soutiennent la première, sans conclusion définitive faute de fossiles ; Zanolli et al. (2022) vont dans le même sens. Les âges sont des minimums : ~67 000 et ~50 000 ans pour deux fossiles, 134 000 ± 14 000 ans pour une dent (Grün et Stringer 2023).",
+        "en": "Species named in 2019 from 13 remains of at least three individuals (Détroit et al.). Two hypotheses: descent from Asian Homo erectus, with a return of older traits on an island, or a link with the australopiths and early Homo. Gousset et al. (2026) support the first, without a definitive conclusion for lack of fossils; Zanolli et al. (2022) point the same way. The ages are minimums: ~67,000 and ~50,000 years for two fossils, 134,000 ± 14,000 years for one tooth (Grün & Stringer 2023)."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Île de Luçon (Philippines)",
+            "en": "Luzon Island (Philippines)"
+          },
+          "lat": 17.703,
+          "lng": 121.824,
+          "radius": 180000,
+          "note": {
+            "fr": "Seule île connue",
+            "en": "Only known island"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Grotte de Callao (Luçon, Philippines)",
+            "en": "Callao Cave (Luzon, Philippines)"
+          },
+          "lat": 17.703,
+          "lng": 121.824,
+          "note": {
+            "fr": "13 restes d’au moins trois individus — âges minimums de ~134 à ~50 ka",
+            "en": "13 remains of at least three individuals — minimum ages ~134 to ~50 ka"
+          }
+        }
+      ],
+      "hominin:migrations": [],
+      "hominin:taxonomyDebateLevel": "ACTIVE_DEBATE",
+      "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
+      "hominin:behaviorDebateLevel": "SPECULATIVE_HYPOTHESIS",
+      "hominin:behaviorEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:pigmentationDebateLevel": "SPECULATIVE_HYPOTHESIS",
+      "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:taxonomyUncertaintyNote": {
+        "fr": "Les fossiles sont trop peu nombreux pour établir sa parenté. Les dates affichées sont des âges minimums, pas la durée de vie de l’espèce.",
+        "en": "There are too few fossils to settle its relationships. The dates shown are minimum ages, not the lifespan of the species."
+      },
+      "hominin:references": [
+        {
+          "name": "Détroit et al. (2019) 10.1038/s41586-019-1067-9",
+          "identifier": "10.1038/s41586-019-1067-9",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Grün & Stringer (2023) 10.1016/j.quascirev.2023.108379",
+          "identifier": "10.1016/j.quascirev.2023.108379",
+          "hominin:supports": "chronology"
+        },
+        {
+          "name": "Zanolli et al. (2022) 10.1016/j.jhevol.2021.103124",
+          "identifier": "10.1016/j.jhevol.2021.103124",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Gousset et al. (2026) 10.1111/cla.70027",
+          "identifier": "10.1111/cla.70027",
+          "hominin:supports": "debate"
+        }
+      ],
+      "hominin:plainText": {
+        "fr": "Homo luzonensis vivait en Asie du Sud-Est, sur l’île de Luçon, aux Philippines. On le connaît par treize dents et os trouvés dans la grotte de Callao. Ses molaires étaient très petites. Les os de ses mains et de ses pieds rappellent des hominines bien plus anciens.",
+        "en": "Homo luzonensis lived in Southeast Asia, on the island of Luzon, in the Philippines. It is known from thirteen teeth and bones found in Callao Cave. Its molars were very small. The bones of its hands and feet recall much older hominins."
+      },
+      "hominin:plainOpen": {
+        "fr": "Descend-il d’Homo erectus d’Asie ? C’est l’idée la mieux soutenue, mais les fossiles sont trop peu nombreux pour en être sûr. Ses dates sont des âges minimums : il a pu vivre plus tôt. Sa taille est inconnue, et la couleur de sa peau est supposée.",
+        "en": "Did it descend from Homo erectus in Asia? This is the best supported idea, but there are too few fossils to be sure. Its dates are minimum ages: it may have lived earlier. Its height is unknown, and its skin colour is assumed."
+      },
+      "hominin:storyText": {
+        "fr": "Sur l’île de Luçon, aux Philippines, vit une autre espèce : Homo luzonensis.",
+        "en": "On the island of Luzon, in the Philippines, lives another species: Homo luzonensis."
+      },
+      "hominin:spokenText": {
+        "fr": "Voici Homo luzonensis. Il vivait sur l’île de Luçon, aux Philippines. On le connaît par treize dents et os, trouvés dans la grotte de Callao. Ils ont au moins 50 000 ans, et peut-être plus de 130 000 ans pour l’une des dents. Ses molaires étaient très petites. Les os de ses mains et de ses pieds rappellent des hominines bien plus anciens. Il descend peut-être d’Homo erectus d’Asie, mais les fossiles sont trop peu nombreux pour en être sûr. Sa peau foncée est supposée, car on n’a pas son ADN.",
+        "en": "Meet Homo luzonensis. It lived on the island of Luzon, in the Philippines. It is known from thirteen teeth and bones, found in Callao Cave. They are at least 50,000 years old, and perhaps more than 130,000 for one of the teeth. Its molars were very small. The bones of its hands and feet recall much older hominins. It may descend from Homo erectus in Asia, but there are too few fossils to be sure. Its dark skin is an assumption, because we do not have its DNA."
       }
     },
     {
