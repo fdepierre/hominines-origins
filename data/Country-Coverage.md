@@ -165,7 +165,7 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| China | In the references | Chronology: `shangchen`, `yunxian-longi`. Species reference: section 6 (Harbin, Xiahe); section 6b (Xujiayao); “First known presence of *Homo sapiens* by region” (Tianyuan). |
+| China | In the references | Chronology: `shangchen`, `yunxian-longi`, `shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`. Species reference: section 6 (Harbin, Xiahe); section 6b (Xujiayao); “First known presence of *Homo sapiens* by region” (Tianyuan). |
 | Japan | Found, not yet added | Candidate articles to be read in full. |
 | Mongolia | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Tolbor-16). |
 | North Korea | Found, not yet added | Candidate articles to be read in full. |
@@ -179,14 +179,14 @@ When a milestone or a site is added to a reference document, change the status o
 | Brunei | Nothing found yet | No verified source found yet. |
 | Cambodia | Found, not yet added | Candidate articles to be read in full. |
 | Indonesia | In the references | Chronology: `floresiensis-endemic`, `art-sulawesi-old`, `art-sulawesi-fig`. Species reference: “Movements shown on the map” (Sangiran); section 7b2 (Lida Ajer). |
-| Laos | In the references | Species reference: section 7b2 (Tam Pà Ling). |
+| Laos | In the references | Chronology: `plain-of-jars`. Species reference: section 7b2 (Tam Pà Ling). |
 | Malaysia | Found, not yet added | Candidate articles to be read in full. |
 | Myanmar | Found, not yet added | Candidate articles to be read in full. |
 | Philippines | Found, not yet added | Candidate articles to be read in full. |
 | Singapore | Nothing found yet | No verified source found yet. |
-| Thailand | Found, not yet added | Candidate articles to be read in full. |
+| Thailand | In the references | Chronology: `ban-non-wat`, `ban-chiang`. |
 | Timor-Leste | Found, not yet added | Candidate articles to be read in full. |
-| Vietnam | Found, not yet added | Candidate articles to be read in full. |
+| Vietnam | In the references | Chronology: `man-bac`, `co-loa`. |
 
 ### Oceania
 
