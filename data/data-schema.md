@@ -148,6 +148,7 @@ These texts live only in the JSON files, not in the Markdown documents.
 - Two to four short sentences, in both languages: no acronym, no unexplained technical term, dates in years.
 - They say nothing more certain than the scientific description. When that description changes, review them too.
 - `plainOpen` keeps the main reservation or debate. An inferred skin, eye or hair colour is said to be inferred.
+- For our own species, write "we, *Homo sapiens*" (« nous, les Homo sapiens »), not "humans" or "people". Keep "humans" for other species, or when the species is not established. "We" means the species: never the ancestors of the reader.
 - The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
 
 ### Spoken texts

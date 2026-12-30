@@ -116,15 +116,15 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
 | 1 | 130,000 | all | shared text | none |
-| 2 | 130,000 | West Asia | In the Levant, humans live at Skhul and Qafzeh from about… | `sapiens-levant / 0` |
-| 3 | 75,000 | Africa | In southern Africa, humans pierce shells at Blombos, South Africa, about… | none |
+| 2 | 130,000 | West Asia | In the Levant, we, Homo sapiens, live at Skhul and Qafzeh… | `sapiens-levant / 0` |
+| 3 | 75,000 | Africa | In southern Africa, we, Homo sapiens, pierce shells at Blombos, South… | none |
 | 4 | 70,000 | Africa | Then groups leave Africa for the other continents. Studies date this… | `sapiens-dispersal / 0` |
 | 5 | 55,000 | West Asia | Another presence is known at Manot, also in the Levant, about… | none |
 | 6 | 50,000 | South Asia | One team argues that groups from East Africa follow the coasts… | `sapiens-dispersal / 2` |
-| 7 | 50,000 | South Asia | In Sri Lanka, humans live in Fa-Hien cave about 48,000 years… | none |
-| 8 | 50,000 | Southeast Asia | Humans live in Southeast Asia 50,000 years ago. Some fossils may… | none |
+| 7 | 50,000 | South Asia | In Sri Lanka, we, Homo sapiens, live in Fa-Hien cave about… | none |
+| 8 | 50,000 | Southeast Asia | We, Homo sapiens, live in Southeast Asia 50,000 years ago. Some… | none |
 | 9 | 50,000 | Oceania | Groups from Southeast Asia reach Australia. The date is debated: about… | `sapiens-dispersal / 1` |
-| 10 | 45,000 | Europe | In Western Europe, humans live at Ranis, Germany, about 47,500 years… | none |
+| 10 | 45,000 | Europe | In Western Europe, we, Homo sapiens, live at Ranis, Germany, about… | none |
 | 11 | 45,000 | Europe | Other groups arrive from Southwest Asia, about 45,000 to 38,000 years… | `sapiens-upper-paleo / 1` |
 | 12 | 45,000 | Central Asia | In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years… | none |
 | 13 | 45,000 | Siberia | In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000… | `sapiens-upper-paleo / 0` |
@@ -132,7 +132,7 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 15 | 23,000 | Americas | Groups go from Siberia to Alaska, when the sea is lower.… | `sapiens-americas / 0` |
 | 16 | 16,000 | Americas | They may go south along the Pacific coast.… | `sapiens-americas / 1` |
 | 17 | 15,000 | Americas | Then groups reach South America, about 15,500 to 14,000 years ago.… | `sapiens-americas / 3` |
-| 18 | 13,500 | Americas | In North America, humans live at least 13,500 years ago. Older… | none |
+| 18 | 13,500 | Americas | In North America, we, Homo sapiens, live at least 13,500 years… | none |
 | 19 | 13,000 | Americas | Other groups reach eastern Brazil and southern Patagonia.… | `sapiens-americas / 4`, `sapiens-americas / 5` |
 
 ### Growing and herding
@@ -144,16 +144,16 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 3 | 10,000 | Americas | In Amazonia, manioc and squash are grown in the Llanos de… | none |
 | 4 | 9,000 | Europe | Farmers arrive in Europe from Anatolia.… | `sapiens-neolithic / 0` |
 | 5 | 9,000 | Europe | In Western Europe, hunter-gatherers still live near them thousands of years… | none |
-| 6 | 8,000 | Siberia | In southern Siberia, Russia, humans hunt deer and fish near Lake… | none |
+| 6 | 8,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, hunt deer and fish… | none |
 | 7 | 8,000 | East Asia | In northern China, millet is grown. In eastern China, near the… | none |
 | 8 | 8,000 | Southeast Asia | In the islands of Southeast Asia, hunter-gatherers of Timor and Alor… | none |
 | 9 | 7,000 | Africa | In the Sahara, greener then, herders use milk at Takarkori, Libya,… | none |
 | 10 | 7,000 | Africa | In northern Morocco, farmers from the Iberian Peninsula mix with the… | `sapiens-africa-later / 2` |
-| 11 | 7,000 | South Asia | In the Indus region, humans live by farming at Mehrgarh, Pakistan.… | none |
-| 12 | 7,000 | Oceania | In Melanesia, humans grow bananas and yams at Kuk, Papua New… | none |
+| 11 | 7,000 | South Asia | In the Indus region, we, Homo sapiens, live by farming at… | none |
+| 12 | 7,000 | Oceania | In Melanesia, we, Homo sapiens, grow bananas and yams at Kuk,… | none |
 | 13 | 6,700 | Africa | On the coast of Morocco, some people have mostly ancestors from… | `sapiens-africa-later / 3` |
 | 14 | 6,000 | East Asia | Farmers from the Yellow River region settle in the high valleys… | `sapiens-neolithic / 1` |
-| 15 | 5,500 | Central Asia | In the steppes of northern Kazakhstan, at Botai, humans live mostly… | none |
+| 15 | 5,500 | Central Asia | In the steppes of northern Kazakhstan, at Botai, we, Homo sapiens,… | none |
 
 ### Living in larger groups
 
@@ -162,13 +162,13 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 1 | 5,000 | all | shared text | none |
 | 2 | 5,000 | Africa | In East Africa, herders build a large cemetery together at Lothagam,… | `sapiens-africa-later / 0` |
 | 3 | 5,000 | Africa | From western Central Africa, groups speaking Bantu languages gradually spread south.… | `sapiens-africa-later / 1` |
-| 4 | 5,000 | Siberia | In southern Siberia, Russia, humans live by hunting and fishing near… | none |
+| 4 | 5,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, live by hunting and… | none |
 | 5 | 5,000 | Siberia | Further west, in the Altai, herders arrive from the steppe north… | `sapiens-bronze / 1` |
 | 6 | 5,000 | Americas | In the far north, another group from Siberia, the Paleo-Inuit, reaches… | `sapiens-americas / 6` |
 | 7 | 4,900 | East Asia | In eastern China, near the lower Yangtze, Liangzhu, a city of… | none |
 | 8 | 4,500 | Africa | In the Sahara, in northern Mali, pearl millet gradually becomes a… | none |
-| 9 | 4,500 | Americas | In the Andes and along their coast, humans build large monuments… | none |
-| 10 | 4,500 | Europe | In north-western Europe, humans build Stonehenge, England, in several stages.… | none |
+| 9 | 4,500 | Americas | In the Andes and along their coast, we, Homo sapiens, build… | none |
+| 10 | 4,500 | Europe | In north-western Europe, we, Homo sapiens, build Stonehenge, England, in several… | none |
 | 11 | 4,500 | Europe | In central Europe, groups arrive from the steppe north of the… | `sapiens-bronze / 0` |
 | 12 | 4,500 | South Asia | In the Indus region, large cities grow, such as Mohenjo-daro, Pakistan,… | none |
 | 13 | 4,000 | West Asia | In Mesopotamia, Ur, in southern Iraq, is a wide city with… | none |
