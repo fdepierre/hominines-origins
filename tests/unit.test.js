@@ -983,6 +983,54 @@ async function runUnitTests() {
     assert(!st.hasLongDebate, 'map popup uses the short certainty labels');
   });
 
+  await test('Every milestone has a known category, and its colour', async () => {
+    const st = await page.evaluate(() => EVENTS_DATA.filter((ev) => !CATEGORY_COLORS[ev.category] || ev.color !== CATEGORY_COLORS[ev.category] ||
+      getCategoryLabel(ev.category) === ev.category).map((ev) => ev.id));
+    assert(st.length === 0, `Milestones without a known category: ${st.join() || 'none'}`);
+  });
+
+  await test('Homo sapiens view: milestones stand on the row of their region', async () => {
+    const st = await page.evaluate(async () => {
+      const before = timelineViewMode;
+      setTimelineViewMode('sapiens');
+      await new Promise((r) => setTimeout(r, 700)); // the scale is animated
+      const look = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.is-grouped)')].map((el) => {
+        const r = el.getBoundingClientRect();
+        const ids = (el.dataset.ids || el.dataset.eventId).split(',');
+        return { ids, x: r.left + r.width / 2, y: r.top + r.height / 2, group: ids.length > 1 };
+      });
+      const items = look();
+      const wrongRow = [], close = [];
+      items.forEach((a, i) => {
+        const region = [...new Set(a.ids.map((id) => EVENTS_DATA.find((ev) => ev.id === id).region))];
+        const lane = document.getElementById('lane-' + region[0]).getBoundingClientRect();
+        if (region.length > 1 || lane.top - a.y < 0 || lane.top - a.y > 20) wrongRow.push(a.ids.join('+'));
+        items.slice(i + 1).forEach((b) => { if (Math.abs(a.y - b.y) < 5 && Math.abs(a.x - b.x) < 25) close.push(a.ids[0] + '/' + b.ids[0]); });
+      });
+      const shown = items.flatMap((a) => a.ids).sort().join();
+      const wanted = eventsInView().map((ev) => ev.id).sort().join();
+      const group = document.querySelector('.event-group');
+      const groupSize = group.dataset.ids.split(',').length;
+      group.click();
+      const listed = document.querySelectorAll('#band-tooltip .event-group-item').length;
+      closePinnedTip();
+      const button = document.querySelector('#category-legend [data-category="building"]');
+      button.click();
+      const picked = [button.getAttribute('aria-pressed'), document.documentElement.dataset.pickedCategory].join();
+      setTimelineViewMode('simple');
+      const left = [document.documentElement.dataset.pickedCategory, document.getElementById('category-legend').hidden,
+        !!document.querySelector('#events-band > #events-band-track')].join();
+      setTimelineViewMode(before);
+      return { wrongRow, close, all: shown === wanted, groupSize, listed, picked, left };
+    });
+    assert(st.all, 'every milestone of the view is on a row, alone or in a group');
+    assert(!st.wrongRow.length, `each one is just above the bar of its region (${st.wrongRow.join() || 'ok'})`);
+    assert(!st.close.length, `no two overlap (${st.close.join() || 'ok'})`);
+    assert(st.groupSize > 1 && st.listed === st.groupSize, `a group opens the list of its milestones (${st.listed} of ${st.groupSize})`);
+    assert(st.picked === 'true,building', `the legend highlights one category (${st.picked})`);
+    assert(st.left === ',true,true', `the other views get their band back (${st.left})`);
+  });
+
   await test('Guided demo is wired to real Homo sapiens catalogue data', async () => {
     const st = await page.evaluate(() => {
       const sapiens = (SPECIES_DATA || []).filter((s) => /^sapiens-/i.test(String(s.id)));

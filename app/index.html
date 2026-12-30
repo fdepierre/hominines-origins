@@ -1169,6 +1169,52 @@ html[data-map-ready="1"] #map {
   transition: filter 0.15s;
 }
 
+/* Homo sapiens view: milestones on the row of their region, legend in the band */
+.timeline-species-track > .events-band-track { position: absolute; inset: 0; pointer-events: none; }
+.timeline-species-track > .events-band-track .event-marker { pointer-events: auto; font-size: 19px; }
+.event-marker.is-grouped { visibility: hidden; pointer-events: none !important; }
+.event-group {
+  width: 24px;
+  height: 21px;
+  background: var(--color-text);
+  text-align: center;
+}
+.event-group .event-group-count { display: block; font: 700 13px/17px var(--font-body); color: var(--color-surface); }
+.event-group-cats { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; display: flex; }
+.event-group-cats i { flex: 1; }
+.event-group-item .event-category { margin: 0; font-size: 13px; }
+#category-legend { display: flex; flex: 1; gap: 6px; min-width: 0; }
+#category-legend[hidden] { display: none; }
+@media (min-width: 769px) {
+  html[data-timeline-view="sapiens"] .events-band { height: auto; min-height: 36px; }
+  #category-legend { flex-wrap: wrap; padding: 4px 0; }
+}
+#category-legend button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 9px 0 5px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font: 600 12px/1.1 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+#category-legend .event-glyph { font-size: 19px; }
+#category-legend button:hover { border-color: var(--color-text); }
+#category-legend button:focus-visible { outline: 3px solid var(--color-text); outline-offset: 1px; }
+#category-legend button[aria-pressed="true"],
+#category-legend button[aria-pressed="true"] .event-glyph { background: var(--cat); color: #fff; }
+html[data-picked-category="neolithic"] [data-cats]:not([data-cats~="neolithic"]),
+html[data-picked-category="building"] [data-cats]:not([data-cats~="building"]),
+html[data-picked-category="tools"] [data-cats]:not([data-cats~="tools"]),
+html[data-picked-category="art"] [data-cats]:not([data-cats~="art"]),
+html[data-picked-category="burial"] [data-cats]:not([data-cats~="burial"]),
+html[data-picked-category="migration"] [data-cats]:not([data-cats~="migration"]),
+html[data-picked-category="phylo"] [data-cats]:not([data-cats~="phylo"]) { opacity: 0.15; }
+
 /* Desktop local peek — unpacks nearby jalons without a per-icon zoom */
 #events-peek {
   display: none;
@@ -1288,9 +1334,11 @@ html[data-map-ready="1"] #map {
 }
 
 /* Shared content of hover cards (timeline and map) */
-.tip-title { display: block; font-size: 1.1em; line-height: 1.25; color: var(--tip-color, var(--tooltip-color)); }
+.tip-title { display: block; font-size: 1.1em; line-height: 1.25; }
+.tip-title, .event-category { color: var(--tip-color, var(--tooltip-color)); }
+.event-category { display: block; margin-bottom: 6px; font-weight: 700; }
 @supports (color: oklch(from red l c h)) {
-  .tip-title { color: oklch(from var(--tip-color, var(--tooltip-color)) clamp(var(--tip-title-min), l, var(--tip-title-max)) c h); }
+  .tip-title, .event-category { color: oklch(from var(--tip-color, var(--tooltip-color)) clamp(var(--tip-title-min), l, var(--tip-title-max)) c h); }
 }
 .tip-sub { display: block; margin-bottom: 6px; color: var(--color-text-muted); font-size: 0.93em; }
 .tip-meta { display: block; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--color-border); color: var(--color-text-muted); font-size: 0.93em; }
@@ -3484,6 +3532,23 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
   #events-band .timeline-band-label { display: none; }
 
+  /* Homo sapiens view: the legend scrolls sideways under the rows */
+  .timeline-species-track > .events-band-track .event-marker { font-size: 22px !important; }
+  .events-band-track .event-marker.event-group { display: block; width: 28px; height: 25px; min-width: 0; min-height: 0; }
+  .event-marker.event-group .event-group-count { font-size: 15px; line-height: 20px; }
+  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #events-band {
+    width: 100%;
+    height: 46px !important;
+    transform: none;
+    overflow-x: auto;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-species-track { height: calc(min(35dvh, 290px) - 12px) !important; }
+  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-lanes,
+  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #events-band-track { height: max(100%, var(--region-rows-h, 0px)); bottom: auto; }
+  #category-legend button { flex: none; min-height: 44px; font-size: 14px; white-space: nowrap; }
+
   /* Large: the milestones of the visible window, by name */
   #mobile-milestones {
     flex: 1 1 0;
@@ -3709,6 +3774,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <div class="events-band" id="events-band">
         <div class="timeline-band-label" id="events-band-name">Milestones</div>
         <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
+        <!-- Homo sapiens view: the milestones stand on the rows, and the band holds their legend (placeMilestonesOnRows) -->
+        <div id="category-legend" role="group" hidden></div>
       </div>
 
       <!-- Draggable scrubber knob — sibling after bands, paints above lanes + shaft -->
@@ -4239,6 +4306,7 @@ function setTimelineViewMode(mode) {
   syncTimelineViewToggleUI();
   _lastLaneLayoutKey = '';
   initTimeline();
+  setMobileSheet(mobileSheetDetent()); // its height depends on the view
   if (timelineStart !== scaleBefore) {
     enterOrLeaveSapiensView();
     animateTimelineScale(scaleBefore);
@@ -5542,6 +5610,7 @@ function updateMapLibreEvents() {
       if (ev.time > eventCumulativeTimeMax()) return false;
       if (_demoEventAllow && !_demoEventAllow.has(ev.id)) return false;
       if (!eventFitsMapSpeciesFocus(ev)) return false;
+      if (_pickedCategory && ev.category !== _pickedCategory) return false;
       return true;
     })
     : [];
@@ -6291,8 +6360,8 @@ function isMobileViewport() {
 /** Tighter species rows on small viewports — shorter track, more room for the map. */
 function getLaneMetrics() {
   return isMobileViewport()
-    ? (isMobileTimelineExpanded() ? { h: 13, gap: 3 } : { h: 8, gap: 1 })
-    : timelineViewMode === 'sapiens' ? { h: 14, gap: 2 } : { h: 10, gap: 1 }; // ten rows only: room for larger names
+    ? (isMobileTimelineExpanded() ? (timelineViewMode === 'sapiens' ? { h: 11, gap: 25 } : { h: 13, gap: 3 }) : { h: 8, gap: 1 })
+    : timelineViewMode === 'sapiens' ? { h: 10, gap: 20 } : { h: 10, gap: 1 }; // the milestones of a region stand above its bar
 }
 
 /** Pixel offset from the top of the track for a given row index. */
@@ -6349,7 +6418,7 @@ function layoutSpeciesLanesForCurrentTime() {
   if (layoutKey === _lastLaneLayoutKey) return;
   _lastLaneLayoutKey = layoutKey;
   const compactLm = { h: h0, gap: gap };
-  const trackH = n * (h0 + gap) + gap;
+  const trackH = n * (h0 + gap) + (timelineViewMode === 'sapiens' ? 2 : gap);
   const track = document.getElementById('timeline-species-track');
   if (track) track.style.height = trackH + 'px';
   laneModels.forEach(function (row, laneIdx) {
@@ -6653,7 +6722,8 @@ function mobileSheetDetent() {
 function mobileSheetHeight(detent) {
   const vh = window.innerHeight;
   if (detent === 'folded') return 88;
-  const medium = 162 + Math.min(0.24 * vh, 196);
+  const rows = timelineViewMode === 'sapiens' ? Math.min(0.35 * vh, 290) : Math.min(0.24 * vh, 196); // rows with their milestones are taller
+  const medium = 162 + rows;
   return Math.round(detent === 'medium' ? medium : Math.max(medium, (vh - 44) * 0.86));
 }
 
@@ -6809,7 +6879,8 @@ function syncTimelineBandsToSpeciesTrack() {
   if (tr.width < 4) return;
 
   const evTrack = document.getElementById('events-band-track');
-  if (evTrack) {
+  if (evTrack && timelineViewMode === 'sapiens') layoutRegionMilestones();
+  else if (evTrack) {
     const br = evTrack.getBoundingClientRect();
     evTrack.querySelectorAll('.event-marker').forEach(function (el) {
       const tLin = parseFloat(el.getAttribute('data-t-linear'));
@@ -7339,10 +7410,16 @@ function fitPinnedTip() {
   tip.style.top = Math.max(8, bottom - tip.offsetHeight) + 'px';
 }
 
+/** Kind of a milestone, in words and in its colour. */
+function eventCategoryHtml(ev) {
+  return '<span class="event-category" style="--tip-color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(getCategoryLabel(ev.category)) + '</span>';
+}
+
 /** Level 1 of a milestone: what was found and why it matters. */
 function eventPlainHtml(ev) {
   return '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(ev.color) + '">' + bandTipEscapeHtml(ev.plainTitle) + '</strong>' +
     '<span class="plain-date">' + bandTipEscapeHtml(plainDate(ev.time)) + '</span>' +
+    eventCategoryHtml(ev) +
     '<span class="plain-text">' + bandTipEscapeHtml(ev.plainText) + '</span>';
 }
 
@@ -7554,7 +7631,8 @@ function buildEventsBand() {
   const band = document.getElementById('events-band');
   const track = document.getElementById('events-band-track');
   if (!band || !track) return;
-  band.querySelectorAll('.event-marker').forEach(function (n) { n.remove(); });
+  placeMilestonesOnRows(band, track);
+  track.querySelectorAll('.event-marker').forEach(function (n) { n.remove(); });
   if (typeof hideEventsPeek === 'function') hideEventsPeek();
 
   eventsInView().forEach(ev => {
@@ -7570,17 +7648,207 @@ function buildEventsBand() {
     el.innerHTML = eventPictogramHtml(ev);
     el.style.setProperty('--glyph-color', ev.color);
 
+    el.dataset.cats = ev.category;
     el.addEventListener('click', function (e) {
       e.stopPropagation();
       activateEventFromBand(ev, el);
     });
+    if (timelineViewMode === 'sapiens') wireRowMilestoneTip(el, ev);
     track.appendChild(el);
   });
-  wireRovingFocus(track, '.event-marker');
+  wireRovingFocus(track, '.event-marker:not(.is-grouped)');
   syncRovingFocus(track);
   installBandTooltipGlobalCloserIfNeeded();
   installEventsPeekLayer();
   syncTimelineBandsToSpeciesTrack();
+}
+
+// --- Homo sapiens view: each milestone stands on the row of its region ---
+
+/** Kind of milestone picked in the legend, or null. */
+let _pickedCategory = null;
+
+/** The milestones move from their band to the rows, and the legend takes their place in the band. */
+function placeMilestonesOnRows(band, track) {
+  const onRows = timelineViewMode === 'sapiens';
+  const home = onRows ? document.getElementById('timeline-species-track') : band;
+  if (track.parentNode !== home) home.appendChild(track);
+  track._rowsKey = '';
+  const legend = document.getElementById('category-legend');
+  legend.hidden = !onRows;
+  if (!onRows) { pickCategory(null); return; }
+  legend.setAttribute('aria-label', uiT('categoryLegendAria', 'Highlight one kind of milestone'));
+  legend.innerHTML = Object.keys(CATEGORY_COLORS).map(function (cat) {
+    return '<button type="button" data-category="' + cat + '" aria-pressed="' + (cat === _pickedCategory) + '" style="--cat:' + CATEGORY_COLORS[cat] + '">' +
+      '<span class="event-glyph" style="--glyph-color:' + CATEGORY_COLORS[cat] + '">' + eventPictogramHtml({ id: CATEGORY_DRAWINGS[cat] }) + '</span>' +
+      bandTipEscapeHtml(getCategoryLabel(cat)) + '</button>';
+  }).join('');
+  legend.onclick = function (e) {
+    const b = e.target.closest('button');
+    e.stopPropagation(); // #needle-wrapper would move the date
+    if (b) pickCategory(b.dataset.category === _pickedCategory ? null : b.dataset.category);
+  };
+}
+
+/** Highlight one kind of milestone on the rows, and show only that kind on the map; null shows them all. */
+function pickCategory(cat) {
+  _pickedCategory = cat;
+  if (cat) document.documentElement.dataset.pickedCategory = cat;
+  else delete document.documentElement.dataset.pickedCategory;
+  document.querySelectorAll('#category-legend button').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.category === cat));
+  });
+  layoutRegionMilestones();
+  updateMapLibreEvents();
+}
+
+/** Hover or keyboard focus on a milestone of a row: its short card. */
+function wireRowMilestoneTip(el, ev) {
+  const show = function () {
+    if (isMobileViewport() || isCardPinned()) return;
+    const tip = document.getElementById('band-tooltip');
+    tip.classList.remove('band-tooltip--species', 'is-reachable');
+    tip.innerHTML = eventTooltipHtml(ev);
+    tip.style.display = 'block';
+    requestAnimationFrame(function () { positionBandTipNearIcon(el); });
+  };
+  const hide = function () {
+    if (!isMobileViewport() && !isCardPinned()) document.getElementById('band-tooltip').style.display = 'none';
+  };
+  el.addEventListener('mouseenter', show);
+  el.addEventListener('mouseleave', hide);
+  el.addEventListener('focus', function () { if (el.matches(':focus-visible')) show(); });
+  el.addEventListener('blur', hide);
+}
+
+/** Milestones of a row, gathered from left to right when they are closer than `near` pixels. */
+function groupRowMilestones(items, near) {
+  const groups = items.map(function (item) { return { evs: [item.ev], from: item.x, to: item.x, x: item.x }; });
+  for (let i = 1; i < groups.length;) {
+    const a = groups[i - 1], b = groups[i];
+    if (b.x - a.x >= near) { i++; continue; }
+    a.evs = a.evs.concat(b.evs);
+    a.to = b.to;
+    a.x = (a.from + a.to) / 2;
+    groups.splice(i, 1);
+    if (i > 1) i--; // a group moves to its middle: it can now touch the one before
+  }
+  return groups;
+}
+
+/**
+ * Put the milestones above the bar of their region. Those too close to be told apart share one button,
+ * which shows how many they are and opens their list.
+ */
+function layoutRegionMilestones() {
+  const track = document.getElementById('events-band-track');
+  if (!track || timelineViewMode !== 'sapiens') return;
+  const width = track.offsetWidth;
+  if (width < 4) return;
+  const phone = isMobileViewport();
+  const near = phone ? 32 : 26;
+  const evs = eventsInView();
+  let groups = [];
+  REGIONAL_LANES.forEach(function (region) {
+    const lane = document.getElementById('lane-' + region.id);
+    if (!lane) return;
+    const items = evs.filter(function (ev) { return ev.region === region.id; })
+      .map(function (ev) { return { ev: ev, x: Math.max(near / 2, Math.min(width - near / 2, timeToLinear(ev.time) * width)) }; })
+      .sort(function (a, b) { return a.x - b.x; });
+    const y = Math.round(parseFloat(lane.style.top) + (lane.classList.contains('active') ? 1 : 0) - (phone ? 13 : 10));
+    groups = groups.concat(groupRowMilestones(items, near).map(function (g) {
+      return Object.assign(g, { y: y, shown: lane.style.visibility !== 'hidden' });
+    }));
+  });
+  const key = [_pickedCategory, currentDataLang()].concat(groups.map(function (g) {
+    return [Math.round(g.x), g.y, g.shown].concat(g.evs.map(function (ev) { return ev.id; })).join();
+  })).join(';');
+  if (track._rowsKey === key) return;
+  track._rowsKey = key;
+  const idsOf = function (el) { return el.dataset.ids || el.dataset.eventId; };
+  const focused = track.contains(document.activeElement) ? idsOf(document.activeElement) : null;
+  track.querySelectorAll('.event-group').forEach(function (n) { n.remove(); });
+  groups.forEach(function (g) {
+    const grouped = g.evs.length > 1;
+    g.evs.forEach(function (ev) {
+      const el = track.querySelector('.event-marker[data-event-id="' + CSS.escape(ev.id) + '"]');
+      if (!el) return;
+      el.style.left = g.x + 'px';
+      el.style.top = g.y + 'px';
+      el.style.visibility = g.shown ? '' : 'hidden';
+      el.classList.toggle('is-grouped', grouped);
+      if (grouped) el.removeAttribute('tabindex');
+    });
+    if (grouped && g.shown) track.appendChild(milestoneGroupButton(g));
+  });
+  const back = focused && Array.from(track.querySelectorAll('.event-marker:not(.is-grouped)')).find(function (el) { return idsOf(el) === focused; });
+  syncRovingFocus(track, back);
+  if (back && back !== document.activeElement) back.focus({ preventScroll: true });
+}
+
+/** Text of a group, also its name for screen readers: "3 milestones close in time". */
+function milestoneGroupLabel(evs) {
+  return evs.length + ' ' + uiT('milestoneGroup', 'milestones close in time');
+}
+
+/** Button standing for several milestones of one region: their number, and the colours of their kinds. */
+function milestoneGroupButton(g) {
+  const cats = Object.keys(CATEGORY_COLORS).filter(function (c) { return g.evs.some(function (ev) { return ev.category === c; }); });
+  const picked = g.evs.filter(function (ev) { return ev.category === _pickedCategory; }).length;
+  const el = document.createElement('div');
+  el.className = 'event-marker event-group';
+  el.dataset.ids = g.evs.map(function (ev) { return ev.id; }).join();
+  el.dataset.cats = cats.join(' ');
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', milestoneGroupLabel(g.evs) + ', ' + spokenPeriod(g.evs[0].time, g.evs[g.evs.length - 1].time));
+  el.style.left = g.x + 'px';
+  el.style.top = g.y + 'px';
+  el.innerHTML = '<span class="event-group-count">' + (picked || g.evs.length) + '</span><span class="event-group-cats">' +
+    cats.map(function (c) { return '<i style="background:' + CATEGORY_COLORS[c] + '"></i>'; }).join('') + '</span>';
+  el.addEventListener('click', function (e) {
+    e.stopPropagation();
+    showMilestoneGroup(g.evs, el);
+  });
+  return el;
+}
+
+/** Card with the milestones of a group; a click on one opens it, as on the timeline. */
+function showMilestoneGroup(evs, anchor) {
+  const tip = document.getElementById('band-tooltip');
+  if (!tip) return;
+  const byKeyboard = anchor.matches(':focus-visible');
+  if (isMobileViewport()) _bandTipPinKey = 'group:' + evs[0].id;
+  _eventsPeek.held = null;
+  _eventsPeek.ownsTip = true;
+  _eventsPeek.pinnedTipId = 'group:' + evs[0].id;
+  tip._pinId = _eventsPeek.pinnedTipId;
+  tip._pinBottom = 0;
+  tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-reachable');
+  tip.classList.add('is-pinned');
+  tip.innerHTML = '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' +
+    '<strong>' + bandTipEscapeHtml(milestoneGroupLabel(evs)) + '</strong>' +
+    evs.map(function (ev) {
+      return '<button type="button" class="mobile-milestone event-group-item" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
+        eventCardPictogramHtml(ev) + '<span>' + bandTipEscapeHtml(ev.plainTitle || ev.label) + eventCategoryHtml(ev) + '</span>' +
+        '<span class="mobile-milestone-date">' + bandTipEscapeHtml(plainDate(ev.time)) + '</span></button>';
+    }).join('') + '</div>';
+  tip.style.display = 'block';
+  tip.querySelectorAll('.event-group-item').forEach(function (row) {
+    row.addEventListener('click', function () {
+      const ev = evs.find(function (x) { return x.id === row.dataset.eventId; });
+      activateEventFromBand(ev, document.querySelector('#events-band-track .event-marker[data-event-id="' + CSS.escape(ev.id) + '"]'));
+    });
+  });
+  if (isMobileViewport()) {
+    tip.style.left = tip.style.right = '8px';
+    tip.style.bottom = 'auto';
+    tip._pinBottom = document.getElementById('timeline').getBoundingClientRect().top - 6;
+  } else {
+    tip.querySelector('.tip-scroll').style.maxHeight = Math.max(160, anchor.getBoundingClientRect().top - 40) + 'px';
+    positionBandTipNearIcon(anchor);
+  }
+  fitPinnedTip();
+  if (byKeyboard) tip.querySelector('.event-group-item').focus();
 }
 
 const EVENTS_PEEK_W = 300; // minimum: the peek widens to hold all its icons
@@ -7862,7 +8130,7 @@ function updateEventsPeekFrame() {
   const peek = document.getElementById('events-peek');
   const track = document.getElementById('events-band-track');
   if (!peek || !track) return hideEventsPeek();
-  if (isMobileViewport()) return hideEventsPeek();
+  if (isMobileViewport() || timelineViewMode === 'sapiens') return hideEventsPeek(); // on the rows, nothing overlaps
   if (typeof _timelineScrubDragging !== 'undefined' && _timelineScrubDragging) return hideEventsPeek();
 
   const x = _eventsPeek.x;
@@ -8008,6 +8276,10 @@ function installEventsPeekTouch(track, peek) {
 
   function start(e) {
     if (isMobileViewport()) return;
+    if (timelineViewMode === 'sapiens') {
+      if (e.target.closest('.event-marker')) e.stopPropagation(); // #needle-wrapper would move the date
+      return;
+    }
     if (e.touches.length > 1) {
       if (active) hideEventsPeek();
       active = false;
@@ -8314,6 +8586,14 @@ function panMobileTimeline() {
   const track = document.getElementById('timeline-species-track');
   if (!track) return;
   renderMobileMilestones();
+  if (timelineViewMode === 'sapiens') {
+    track.style.setProperty('--region-rows-h', rows.length * rowH + 2 + 'px');
+    layoutRegionMilestones();
+    /* Not all rows fit: keep those the finger brought into view until others appear */
+    const key = [first, last, rows.length].join();
+    if (track._shownRows === key) return;
+    track._shownRows = key;
+  }
   if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
 }
 
@@ -8768,22 +9048,24 @@ function initThemeToggle() {
 // EVENTS_DATA is filled by loadData(): fetch ./data/events.json (or _EMBEDDED_EVENTS fallback).
 let EVENTS_DATA  = [];
 
+/* One colour per kind of milestone, the same on the timeline, the map and the cards, in every view. */
 const CATEGORY_COLORS = {
-  tools: '#A07820', fire: '#E06020', phylo: '#805090', symbolic: '#C0A000',
-  art: '#8050C0', migration: '#208060', neolithic: '#60A040',
+  neolithic: '#2e7d32', building: '#b23a1c', tools: '#836300', art: '#7b3fb5',
+  burial: '#4a5560', migration: '#00788a', phylo: '#b52a68',
+};
+/* Milestone whose drawing stands for its kind in the legend of the Homo sapiens view */
+const CATEGORY_DRAWINGS = {
+  neolithic: 'lahuradewa', building: 'indus-cities', tools: 'zhokhov', art: 'beads-nassarius',
+  burial: 'burial-tinshemet', migration: 'pilauco-footprint', phylo: 'jebel-irhoud',
 };
 // Category labels: i18next when ready, else French fallbacks below.
 function getCategoryLabel(cat) {
-  const map = {
-    tools: 'catTools', fire: 'catFire', phylo: 'catPhylo',
-    symbolic: 'catSymbolic', art: 'catArt', migration: 'catMigration', neolithic: 'catNeolithic',
+  const fr = {
+    neolithic: 'Agriculture et élevage', building: 'Villages, villes et monuments', tools: 'Outils et savoir-faire',
+    art: 'Art, parures et écriture', burial: 'Sépultures', migration: 'Voyages et premières traces', phylo: 'Fossiles et ADN',
   };
-  const key = map[cat];
-  if (!key) return cat;
-  if (typeof i18next !== 'undefined' && i18next.isInitialized) return i18next.t('ui.' + key);
-  const fb = { catTools: 'Technologie lithique', catFire: 'Maîtrise du feu', catPhylo: 'Phylogénie',
-    catSymbolic: 'Comportements symboliques', catArt: 'Art pariétal', catMigration: 'Migrations', catNeolithic: 'Agriculteurs et éleveurs' };
-  return fb[key] || cat;
+  if (!fr[cat]) return cat;
+  return uiT('cat' + cat.charAt(0).toUpperCase() + cat.slice(1), fr[cat]);
 }
 
 let showEvents = true;
@@ -15275,7 +15557,6 @@ const _EMBEDDED_EVENTS = {
         "en": "\"Little Foot\" (StW 573) — taxonomy and dating debated"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#805090",
       "hominin:dateYearsBP": -3670000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "ACTIVE_DEBATE",
@@ -15320,7 +15601,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Lomekwian tools"
       },
       "hominin:icon": "🪨",
-      "hominin:color": "#8B6914",
       "hominin:dateYearsBP": -3300000,
       "hominin:category": "tools",
       "hominin:debateLevel": "ACTIVE_DEBATE",
@@ -15360,7 +15640,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Discovery of \"Lucy\" (A. afarensis)"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#8B6914",
       "hominin:dateYearsBP": -3200000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
@@ -15400,7 +15679,6 @@ const _EMBEDDED_EVENTS = {
         "en": "At least 3 hominin lineages in the Afar"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#805090",
       "hominin:dateYearsBP": -2780000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "ACTIVE_DEBATE",
@@ -15440,7 +15718,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Continuous Oldowan 2.75–2.44 Ma"
       },
       "hominin:icon": "⚒",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -2600000,
       "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
@@ -15485,7 +15762,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Ain Boucherit, Algeria (~2.4 million years)"
       },
       "hominin:icon": "🪨",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -2400000,
       "hominin:category": "tools",
       "hominin:debateLevel": "UNASSESSED",
@@ -15530,7 +15806,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Tools in East Asia (Shangchen)"
       },
       "hominin:icon": "⚒",
-      "hominin:color": "#A06020",
       "hominin:dateYearsBP": -2100000,
       "hominin:category": "tools",
       "hominin:debateLevel": "ACTIVE_DEBATE",
@@ -15570,7 +15845,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Ishango molar, DR Congo (at least 2 million years)"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#805090",
       "hominin:dateYearsBP": -2000000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "UNASSESSED",
@@ -15615,7 +15889,6 @@ const _EMBEDDED_EVENTS = {
         "en": "First Out-of-Africa (Dmanisi)"
       },
       "hominin:icon": "🗺",
-      "hominin:color": "#A06020",
       "hominin:dateYearsBP": -1770000,
       "hominin:category": "migration",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
@@ -15655,7 +15928,6 @@ const _EMBEDDED_EVENTS = {
         "en": "First handaxe (Acheulean)"
       },
       "hominin:icon": "🗿",
-      "hominin:color": "#C04010",
       "hominin:dateYearsBP": -1760000,
       "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
@@ -15695,9 +15967,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Fire use (>1 Ma)"
       },
       "hominin:icon": "🔥",
-      "hominin:color": "#D05010",
       "hominin:dateYearsBP": -1000000,
-      "hominin:category": "fire",
+      "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Berna et al., PNAS 109:E1215 (2012) 10.1073/pnas.1117620109",
@@ -15735,7 +16006,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Yunxian crania: age and attribution debated"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#805090",
       "hominin:dateYearsBP": -1770000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "ACTIVE_DEBATE",
@@ -15780,7 +16050,6 @@ const _EMBEDDED_EVENTS = {
         "en": "Common ancestor Sapiens / Neanderthal / Denisovan"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#805090",
       "hominin:dateYearsBP": -773000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
@@ -15825,9 +16094,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Intentional fire-making"
       },
       "hominin:icon": "🔥",
-      "hominin:color": "#E06020",
       "hominin:dateYearsBP": -400000,
-      "hominin:category": "fire",
+      "hominin:category": "tools",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Davis et al., Nature (2025) 10.1038/s41586-025-09855-6",
@@ -15865,9 +16133,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Early H. sapiens (Jebel Irhoud)"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#C04010",
       "hominin:dateYearsBP": -315000,
       "hominin:category": "phylo",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Hublin et al., Nature 546:289 (2017) 10.1038/nature22336; Richter et al., Nature 546:293 (2017) 10.1038/nature22335",
@@ -15905,9 +16173,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Claimed funerary practices — H. naledi"
       },
       "hominin:icon": "⚠️",
-      "hominin:color": "#B04070",
       "hominin:dateYearsBP": -280000,
-      "hominin:category": "symbolic",
+      "hominin:category": "burial",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:lastReviewed": "2026-08-30",
@@ -15950,9 +16217,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Revised East African H. sapiens (Omo Kibish)"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#C04010",
       "hominin:dateYearsBP": -233000,
       "hominin:category": "phylo",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Vidal et al., Nature 601:579 (2022) 10.1038/s41586-021-04275-8",
@@ -15990,9 +16257,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Bruniquel structures (Neanderthal)"
       },
       "hominin:icon": "🗺",
-      "hominin:color": "#2070B0",
       "hominin:dateYearsBP": -176500,
-      "hominin:category": "symbolic",
+      "hominin:category": "building",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Jaubert et al., Nature 534:111 (2016) 10.1038/nature18291",
@@ -16030,9 +16296,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Bété I, Côte d’Ivoire (~150,000 years)"
       },
       "hominin:icon": "🌳",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -150000,
       "hominin:category": "tools",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Ben Arous et al., Nature 640:402 (2025) 10.1038/s41586-025-08613-y",
@@ -16075,9 +16341,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Perforated shells (ornaments)"
       },
       "hominin:icon": "📿",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -130000,
-      "hominin:category": "symbolic",
+      "hominin:category": "art",
+      "hominin:region": "reg-west-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bouzouggar et al., PNAS 104:9964 (2007) 10.1073/pnas.0703877104",
@@ -16115,9 +16381,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Endemic dwarf hominins of Flores"
       },
       "hominin:icon": "🏝️",
-      "hominin:color": "#307090",
       "hominin:dateYearsBP": -120000,
-      "hominin:category": "migration",
+      "hominin:category": "phylo",
       "hominin:debateLevel": "STRONG_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Gordon et al., PNAS 105:1342 (2008) 10.1073/pnas.0710041105; van den Bergh et al., Nature 534:245 (2016) 10.1038/nature17999; Sutikna et al., Nature 532:366 (2016) 10.1038/nature17179",
@@ -16155,9 +16420,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Tinshemet burials, among the oldest known"
       },
       "hominin:icon": "⚰",
-      "hominin:color": "#D07010",
       "hominin:dateYearsBP": -100000,
-      "hominin:category": "symbolic",
+      "hominin:category": "burial",
+      "hominin:region": "reg-west-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
@@ -16195,9 +16460,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Blombos Cave beads"
       },
       "hominin:icon": "📿",
-      "hominin:color": "#E08020",
       "hominin:dateYearsBP": -75000,
-      "hominin:category": "symbolic",
+      "hominin:category": "art",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "d'Errico et al., J. Hum. Evol. 48:3 (2005) 10.1016/j.jhevol.2004.09.002",
@@ -16235,9 +16500,9 @@ const _EMBEDDED_EVENTS = {
         "en": "World's oldest rock art (≥67,800 years)"
       },
       "hominin:icon": "🎨",
-      "hominin:color": "#8050C0",
       "hominin:dateYearsBP": -67800,
       "hominin:category": "art",
+      "hominin:region": "reg-southeast-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Oktaviana et al., Nature (2026) 10.1038/s41586-025-09968-y",
@@ -16275,9 +16540,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Peopling of Australia (65,000 years)"
       },
       "hominin:icon": "●",
-      "hominin:color": "#208060",
       "hominin:dateYearsBP": -65000,
       "hominin:category": "migration",
+      "hominin:region": "reg-oceania",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Clarkson et al., Nature 547:306 (2017) 10.1038/nature22968",
@@ -16315,9 +16580,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Oldest narrative scene (51,200 years)"
       },
       "hominin:icon": "🎨",
-      "hominin:color": "#9060D0",
       "hominin:dateYearsBP": -51200,
       "hominin:category": "art",
+      "hominin:region": "reg-southeast-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Oktaviana et al., Nature 631 (2024) 10.1038/s41586-024-07541-7",
@@ -16355,9 +16620,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Fa-Hien Lena, Sri Lanka (~48,000 years)"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -48000,
-      "hominin:category": "symbolic",
+      "hominin:category": "tools",
+      "hominin:region": "reg-south-asia",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Langley et al., Science Advances 6:eaba3831 (2020) 10.1126/sciadv.aba3831",
@@ -16400,9 +16665,9 @@ const _EMBEDDED_EVENTS = {
         "en": "H. sapiens in Europe (47,500 years)"
       },
       "hominin:icon": "●",
-      "hominin:color": "#E08020",
       "hominin:dateYearsBP": -47500,
       "hominin:category": "migration",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Mylopotamitaki et al., Nature 626:341 (2024) 10.1038/s41586-023-06923-7",
@@ -16440,9 +16705,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Ust’-Ishim man, Siberia (~45,000 years)"
       },
       "hominin:icon": "🧬",
-      "hominin:color": "#208060",
       "hominin:dateYearsBP": -45000,
-      "hominin:category": "migration",
+      "hominin:category": "phylo",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Fu et al., Nature 514:445 (2014) 10.1038/nature13810",
@@ -16485,9 +16750,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Aurignacian culture"
       },
       "hominin:icon": "⚒",
-      "hominin:color": "#E08020",
       "hominin:dateYearsBP": -43000,
       "hominin:category": "tools",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Shao et al., Nature Communications (2024) 10.1038/s41467-024-51349-y; Gelabert et al., Science Advances (2026) 10.1126/sciadv.aeh6128",
@@ -16530,9 +16795,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Lake Mungo burials, Australia (~40,000 years)"
       },
       "hominin:icon": "⚰",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -40000,
-      "hominin:category": "symbolic",
+      "hominin:category": "burial",
+      "hominin:region": "reg-oceania",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
@@ -16575,9 +16840,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Chauvet Cave (cave art)"
       },
       "hominin:icon": "🎨",
-      "hominin:color": "#A070D0",
       "hominin:dateYearsBP": -36000,
       "hominin:category": "art",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Quiles et al., PNAS 113:4670 (2016) 10.1073/pnas.1523158113",
@@ -16615,9 +16880,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Altamira (≥ 35.6 ka)"
       },
       "hominin:icon": "🎨",
-      "hominin:color": "#A070D0",
       "hominin:dateYearsBP": -35600,
       "hominin:category": "art",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Pike et al., Science 336:1409 (2012) 10.1126/science.1219957; García-Diez et al., J. Archaeol. Sci. 40:4098 (2013) 10.1016/j.jas.2013.05.011; Valladas et al., Radiocarbon 43:977 (2001) 10.1017/S0033822200041643",
@@ -16655,9 +16920,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Yana, Arctic Siberia (~31,600 years)"
       },
       "hominin:icon": "❄️",
-      "hominin:color": "#208060",
       "hominin:dateYearsBP": -31600,
       "hominin:category": "migration",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Sikora et al., Nature 570:182 (2019) 10.1038/s41586-019-1279-z",
@@ -16700,9 +16965,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Chiquihuite Cave (highly debated)"
       },
       "hominin:icon": "🪨",
-      "hominin:color": "#8B6914",
       "hominin:dateYearsBP": -26500,
       "hominin:category": "tools",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Ardelean et al., Nature 584:87 (2020) 10.1038/s41586-020-2509-0; Chatters et al., PaleoAmerica 8:1 (2021) 10.1080/20555563.2021.1940441",
@@ -16741,9 +17006,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Mal’ta, southern Siberia (~24,000 years)"
       },
       "hominin:icon": "🐦",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -24000,
-      "hominin:category": "symbolic",
+      "hominin:category": "art",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Raghavan et al., Nature 505:87 (2014) 10.1038/nature12736; Lbova, Evolutionary Human Sciences 3 (2021) 10.1017/ehs.2021.5",
@@ -16786,9 +17051,9 @@ const _EMBEDDED_EVENTS = {
         "en": "White Sands footprints (~23,000 years, debated)"
       },
       "hominin:icon": "👣",
-      "hominin:color": "#C0406A",
       "hominin:dateYearsBP": -23000,
       "hominin:category": "migration",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bennett et al., Science 373:1528 (2021) 10.1126/science.abg7586; Springer et al., Science Advances (2026) 10.1126/sciadv.aeh0707; Pigati et al., Science 382:73 (2023) 10.1126/science.adh5007; Oviatt et al., Quaternary Research 111:138 (2022) 10.1017/qua.2022.38",
@@ -16827,9 +17092,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Lascaux (~21,000 years)"
       },
       "hominin:icon": "🎨",
-      "hominin:color": "#B080E0",
       "hominin:dateYearsBP": -21000,
       "hominin:category": "art",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Ducasse & Langlais, Paléo 30-1:130 (2019) 10.4000/paleo.4558; Reiche et al., Archaeometry 66:877 (2024) 10.1111/arcm.12960",
@@ -16867,9 +17132,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Cooper’s Ferry tools (~16,000 years)"
       },
       "hominin:icon": "⚒",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -16000,
       "hominin:category": "tools",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Davis et al., Science Advances 8:eade1248 (2022) 10.1126/sciadv.ade1248; Fiedel et al., PaleoAmerica 7:28 (2020) 10.1080/20555563.2020.1778416",
@@ -16908,9 +17173,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Pottery of the Lower Amur (~16,000 years)"
       },
       "hominin:icon": "🏺",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -16000,
       "hominin:category": "tools",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Shoda et al., Quaternary Science Reviews 106124 (2020) 10.1016/j.quascirev.2019.106124",
@@ -16953,9 +17218,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Pilauco footprint (~15,600 years, debated)"
       },
       "hominin:icon": "👣",
-      "hominin:color": "#A05080",
       "hominin:dateYearsBP": -15600,
       "hominin:category": "migration",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Moreno et al., PLOS ONE 14:e0213572 (2019) 10.1371/journal.pone.0213572; Prates et al., PLOS ONE 15:e0236023 (2020) 10.1371/journal.pone.0236023",
@@ -16994,9 +17259,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Monte Verde (age highly debated)"
       },
       "hominin:icon": "●",
-      "hominin:color": "#E04040",
       "hominin:dateYearsBP": -14500,
       "hominin:category": "migration",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Surovell et al., Science 391:1283 (2026) 10.1126/science.adw9217; Dillehay et al., PaleoAmerica 12:132 (2026) 10.1080/20555563.2026.2699017",
@@ -17039,9 +17304,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Calvert Island footprints (~13,000 years)"
       },
       "hominin:icon": "👣",
-      "hominin:color": "#208060",
       "hominin:dateYearsBP": -13000,
       "hominin:category": "migration",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "McLaren et al., PLOS ONE 13:e0193522 (2018) 10.1371/journal.pone.0193522",
@@ -17080,9 +17345,9 @@ const _EMBEDDED_EVENTS = {
         "en": "The Anzick child (~12,800 years)"
       },
       "hominin:icon": "⚰",
-      "hominin:color": "#D07010",
       "hominin:dateYearsBP": -12800,
-      "hominin:category": "symbolic",
+      "hominin:category": "burial",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Rasmussen et al., Nature 506:225 (2014) 10.1038/nature13025; Becerra-Valdivia et al., PNAS 115:7000 (2018) 10.1073/pnas.1803624115; Waters et al., Science Advances 6:eaaz0455 (2020) 10.1126/sciadv.aaz0455",
@@ -17121,9 +17386,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Hoyo Negro (~13,000–12,000 years)"
       },
       "hominin:icon": "🦴",
-      "hominin:color": "#C04010",
       "hominin:dateYearsBP": -12500,
       "hominin:category": "phylo",
+      "hominin:region": "reg-americas",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Chatters et al., Science 344:750 (2014) 10.1126/science.1252619",
@@ -17162,9 +17427,9 @@ const _EMBEDDED_EVENTS = {
         "en": "First crops (~11,700 to 10,700 years)"
       },
       "hominin:icon": "🌾",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -11500,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-west-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Arranz-Otaegui et al., PNAS 113:14001 (2016) 10.1073/pnas.1612797113; Larson et al., PNAS 111:6139 (2014) 10.1073/pnas.1323964111",
@@ -17207,9 +17472,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Goat domestication"
       },
       "hominin:icon": "🐑",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -10400,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-west-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Stiner et al., PNAS 119:e2110930119 (2022) 10.1073/pnas.2110930119",
@@ -17247,9 +17512,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Dogs and sledges of Zhokhov (~9,000 years)"
       },
       "hominin:icon": "🛷",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -9000,
       "hominin:category": "tools",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Pitulko et al., Antiquity 93 (2019) 10.15184/aqy.2019.2; Sinding et al., Science 368:1495 (2020) 10.1126/science.aaz8599",
@@ -17292,9 +17557,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Seals of Lake Baikal (from ~9,000 years)"
       },
       "hominin:icon": "🦭",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -9000,
       "hominin:category": "tools",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Nomokonova et al., PLoS ONE 10:e0128314 (2015) 10.1371/journal.pone.0128314; Losey et al., Scientific Reports 7 (2017) 10.1038/s41598-017-02636-w",
@@ -17337,9 +17602,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Rice at Lahuradewa, India (~8,400 years)"
       },
       "hominin:icon": "🌾",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -8400,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-south-asia",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Bates, Frontiers in Ecology and Evolution 10:924977 (2022) 10.3389/fevo.2022.924977; Bates et al., PLoS ONE (2025) 10.1371/journal.pone.0313409",
@@ -17382,9 +17647,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Shum Laka, Cameroon (~8,000 and 3,000 years)"
       },
       "hominin:icon": "🧬",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -8000,
-      "hominin:category": "symbolic",
+      "hominin:category": "burial",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Lipson et al., Nature 577:665 (2020) 10.1038/s41586-020-1929-1",
@@ -17427,9 +17692,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Fortified village of Amnya (~8,000 years)"
       },
       "hominin:icon": "🛖",
-      "hominin:color": "#A07820",
       "hominin:dateYearsBP": -8000,
-      "hominin:category": "tools",
+      "hominin:category": "building",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Piezonka et al., Antiquity 97 (2023) 10.15184/aqy.2023.164",
@@ -17472,9 +17737,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Mehrgarh, Pakistan (~7,200 to 6,900 years)"
       },
       "hominin:icon": "🐑",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -7000,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-south-asia",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Mutin et al., Scientific Reports 15:11345 (2025) 10.1038/s41598-025-92621-5",
@@ -17517,9 +17782,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Farming at Kuk, New Guinea (~7,000 to 6,400 years)"
       },
       "hominin:icon": "🌱",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -6700,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-oceania",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Denham et al., Frontiers in Environmental Archaeology 5:1818722 (2026) 10.3389/fearc.2026.1818722; Shaw et al., Science Advances 6:eaay4573 (2020) 10.1126/sciadv.aay4573",
@@ -17562,9 +17827,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Milk at Takarkori, Libya (~7,200 to 5,800 years)"
       },
       "hominin:icon": "🥛",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -6200,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Dunne et al., Nature 486:390 (2012) 10.1038/nature11186",
@@ -17607,9 +17872,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Hierakonpolis, Egypt (~5,800 to 5,100 years)"
       },
       "hominin:icon": "🧱",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -5700,
-      "hominin:category": "neolithic",
+      "hominin:category": "building",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Aziz et al., Scientific Reports (2026) 10.1038/s41598-026-58177-8",
@@ -17652,9 +17917,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Hunter-gatherers and farmers at Blätterhöhle (~6,000 to 5,000 years)"
       },
       "hominin:icon": "🤝",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -5600,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bollongino et al., Science 342:479 (2013) 10.1126/science.1245049; Lipson et al., Nature 551:368 (2017) 10.1038/nature24476",
@@ -17697,9 +17962,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Horses at Botai, Kazakhstan (~5,500 years)"
       },
       "hominin:icon": "🐎",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -5500,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-central-asia",
       "hominin:debateLevel": "ACTIVE_DEBATE",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Gaunitz et al., Science 360:111 (2018) 10.1126/science.aao3297; Taylor & Barrón-Ortiz, Scientific Reports 11:7440 (2021) 10.1038/s41598-021-86832-9; Librado et al., Nature 631:819 (2024) 10.1038/s41586-024-07597-5",
@@ -17742,9 +18007,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Sorghum at KG23, Sudan (~5,700 to 4,900 years)"
       },
       "hominin:icon": "🌾",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -5300,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Winchell et al., Current Anthropology 58:673 (2017) 10.1086/693898; Barron et al., Journal of Archaeological Science 123:105259 (2020) 10.1016/j.jas.2020.105259",
@@ -17787,9 +18052,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Waim carvings, New Guinea (~5,050 to 4,200 years)"
       },
       "hominin:icon": "🗿",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -5000,
-      "hominin:category": "symbolic",
+      "hominin:category": "art",
+      "hominin:region": "reg-oceania",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Shaw et al., Science Advances 6:eaay4573 (2020) 10.1126/sciadv.aay4573",
@@ -17832,9 +18097,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Herders of the Altai (~5,000 years)"
       },
       "hominin:icon": "🐏",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -5000,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Allentoft et al., Nature 522:167 (2015) 10.1038/nature14507; Wang et al., Current Biology 33:423 (2023) 10.1016/j.cub.2022.11.062",
@@ -17877,9 +18142,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Lothagam North cemetery, Kenya (~5,000 years)"
       },
       "hominin:icon": "🪨",
-      "hominin:color": "#C0A000",
       "hominin:dateYearsBP": -4900,
-      "hominin:category": "symbolic",
+      "hominin:category": "burial",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Hildebrand et al., PNAS 115:8942 (2018) 10.1073/pnas.1721975115",
@@ -17922,9 +18187,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Stonehenge (~5,000 to 3,500 years)"
       },
       "hominin:icon": "🪨",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -4500,
-      "hominin:category": "neolithic",
+      "hominin:category": "building",
+      "hominin:region": "reg-europe",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Darvill et al., Antiquity 86:1021 (2012) 10.1017/S0003598X00048225; Nash et al., Science Advances 6:eabc0133 (2020) 10.1126/sciadv.abc0133; Willis et al., Antiquity 90:337 (2016) 10.15184/aqy.2016.26; Snoeck et al., Scientific Reports 8:10790 (2018) 10.1038/s41598-018-28969-8; Brace et al., Nature Ecology & Evolution 3:765 (2019) 10.1038/s41559-019-0871-9; Olalde et al., Nature 555:190 (2018) 10.1038/nature25738; Marciniak et al., PNAS 119:e2106743119 (2022) 10.1073/pnas.2106743119; Craig et al., Antiquity 89:1096 (2015) 10.15184/aqy.2015.110; Stevens & Fuller, Antiquity 86:707 (2012) 10.1017/S0003598X00047864; Bishop, World Archaeology 47:834 (2015) 10.1080/00438243.2015.1072477",
@@ -17967,9 +18232,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Pearl millet in northern Mali (~5,000 to 3,900 years)"
       },
       "hominin:icon": "🌾",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -4400,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-africa",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Fuller et al., African Archaeological Review 38:211 (2021) 10.1007/s10437-021-09428-8",
@@ -18012,9 +18277,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Indus cities, Pakistan and India (~4,600 to 3,900 years)"
       },
       "hominin:icon": "🧱",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -4200,
-      "hominin:category": "neolithic",
+      "hominin:category": "building",
+      "hominin:region": "reg-south-asia",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Green, Journal of Archaeological Research 29:153 (2021) 10.1007/s10814-020-09147-9",
@@ -18057,9 +18322,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Teouma, Vanuatu (~3,100 to 2,800 years)"
       },
       "hominin:icon": "🏺",
-      "hominin:color": "#208060",
       "hominin:dateYearsBP": -3000,
       "hominin:category": "migration",
+      "hominin:region": "reg-oceania",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "White et al., PNAS 107:15512 (2010) 10.1073/pnas.1005780107; Kinaston et al., PLoS ONE 9:e90376 (2014) 10.1371/journal.pone.0090376",
@@ -18102,9 +18367,9 @@ const _EMBEDDED_EVENTS = {
         "en": "Reindeer of Ust’-Polui (~2,200 to 2,000 years)"
       },
       "hominin:icon": "🦌",
-      "hominin:color": "#60A040",
       "hominin:dateYearsBP": -2100,
       "hominin:category": "neolithic",
+      "hominin:region": "reg-north-asia",
       "hominin:debateLevel": "UNASSESSED",
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "Losey et al., Journal of Archaeological Method and Theory (2021) 10.1007/s10816-020-09455-w",
@@ -18152,7 +18417,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '0df9cb18d29c';
+const DATA_VERSION = 'd9b7348e78fb';
 async function loadData() {
   let sj, ej;
   try {
@@ -18358,7 +18623,8 @@ function adaptEvent(item) {
     time:     item['hominin:dateYearsBP'],
     label:    pickLang(item.name),
     icon:     item['hominin:icon']  || '●',
-    color:    item['hominin:color'] || '#888',
+    color:    CATEGORY_COLORS[item['hominin:category']] || CATEGORY_COLORS.tools,
+    region:   item['hominin:region'] || '',
     desc:     pickLang(item.description),
     category: item['hominin:category'] || 'tools',
     lat:      geo.latitude  || 0,
@@ -19985,9 +20251,15 @@ const TRANSLATIONS = {
         layerRangeTitle: 'Show / hide geographic ranges',
         layerEventsTitle: 'Show / hide cultural milestones',
         // Event categories
-        catTools: 'Lithic technology', catFire: 'Fire mastery',
-        catPhylo: 'Phylogeny', catSymbolic: 'Symbolic behaviour',
-        catArt: 'Cave art', catMigration: 'Migrations', catNeolithic: 'Farmers and herders',
+        catNeolithic: 'Farming and herding',
+        catBuilding: 'Villages, cities and monuments',
+        catTools: 'Tools and skills',
+        catArt: 'Art, ornaments and writing',
+        catBurial: 'Burials',
+        catMigration: 'Journeys and first traces',
+        catPhylo: 'Fossils and DNA',
+        categoryLegendAria: 'Highlight one kind of milestone',
+        milestoneGroup: 'milestones close in time',
         infoMenuTitle: 'Project context and scientific certainty',
         infoDrawerTitle: 'Information',
         infoDrawerClose: 'Close panel',
@@ -20206,9 +20478,15 @@ const TRANSLATIONS = {
         layerMigrationsTitle: 'Afficher / masquer les routes de migration',
         layerRangeTitle: 'Afficher / masquer les aires géographiques',
         layerEventsTitle: 'Afficher / masquer les jalons culturels',
-        catTools: 'Technologie lithique', catFire: 'Maîtrise du feu',
-        catPhylo: 'Phylogénie', catSymbolic: 'Comportement symbolique',
-        catArt: 'Art pariétal', catMigration: 'Migrations', catNeolithic: 'Agriculteurs et éleveurs',
+        catNeolithic: 'Agriculture et élevage',
+        catBuilding: 'Villages, villes et monuments',
+        catTools: 'Outils et savoir-faire',
+        catArt: 'Art, parures et écriture',
+        catBurial: 'Sépultures',
+        catMigration: 'Voyages et premières traces',
+        catPhylo: 'Fossiles et ADN',
+        categoryLegendAria: 'Mettre en avant une catégorie de jalons',
+        milestoneGroup: 'jalons proches dans le temps',
         infoMenuTitle: 'Contexte du projet et certitude scientifique',
         infoDrawerTitle: 'Informations',
         infoDrawerClose: 'Fermer le panneau',
@@ -20552,12 +20830,12 @@ function setWelcomeCopy() {
     var el = document.getElementById(id);
     if (el) el.setAttribute('title', t(key, fb));
   }
-  setTitle('welcome-glyph-art', 'catArt', 'Cave art');
-  setTitle('welcome-glyph-beads', 'catSymbolic', 'Symbolic behaviour');
-  setTitle('welcome-glyph-burial', 'catSymbolic', 'Symbolic behaviour');
-  setTitle('welcome-glyph-tools', 'catTools', 'Lithic technology');
-  setTitle('welcome-glyph-stone', 'catTools', 'Lithic technology');
-  setTitle('welcome-glyph-fire', 'catFire', 'Fire mastery');
+  setTitle('welcome-glyph-art', 'catArt', 'Art, ornaments and writing');
+  setTitle('welcome-glyph-beads', 'catArt', 'Art, ornaments and writing');
+  setTitle('welcome-glyph-burial', 'catBurial', 'Burials');
+  setTitle('welcome-glyph-tools', 'catTools', 'Tools and skills');
+  setTitle('welcome-glyph-stone', 'catTools', 'Tools and skills');
+  setTitle('welcome-glyph-fire', 'catTools', 'Tools and skills');
   setHtml('welcome-tagline', t('welcomeTagline', 'From African origins to the peopling of the world'));
   setHtml('welcome-critics-note', t('welcomeCriticsNote', 'Experimental - Draft for comments'));
   setHtml('welcome-icon-hominin', t('welcomeIconHominin', 'Hominins') + '<span class="welcome-landmark-sub" id="welcome-icon-hominin-sub">' + t('welcomeIconHomininSub', '(The different human species)') + '</span>');
@@ -20675,7 +20953,6 @@ function applyTranslations() {
   if (typeof buildEventsBand === 'function') {
     const eventsBand = document.getElementById('events-band');
     if (eventsBand) {
-      eventsBand.querySelectorAll('.event-marker').forEach(function (n) { n.remove(); });
       buildEventsBand();
     }
   }
@@ -20908,7 +21185,7 @@ window.addEventListener('load', initDataViewer);
 
   wrapper.addEventListener('touchstart', function(e) {
     cancelAnimationFrame(glide);
-    if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
+    if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn, #category-legend')) return;
     if (slides()) {
       pan = { x: fromEvent(e), v: 0, at: e.timeStamp, moved: false };
       return;

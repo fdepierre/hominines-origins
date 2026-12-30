@@ -130,8 +130,9 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 |-----|------|
 | `@id` | Slug used as runtime `id` |
 | `name`, `description` | `{en,fr}` scientific title and description → `label`, `desc` |
-| `hominin:category` | One of the categories below → `category` |
-| `hominin:icon`, `hominin:color` | Fallback emoji and hex colour of the pictogram → `icon`, `color` |
+| `hominin:category` | One of the categories below, after the claim shown on the card → `category`. It gives the colour. |
+| `hominin:region` | Row of the milestone in the Homo sapiens view: an `id` of `REGIONAL_LANES` → `region`. Required on every milestone that view shows. |
+| `hominin:icon` | Fallback emoji of the pictogram → `icon` |
 | `location.geo` | `latitude` / `longitude` → `lat`, `lng` |
 | `hominin:dateYearsBP` | Years BP (negative) → `time` |
 | `hominin:dateReference` | Display citation **and** DOI, with the first-author surname on the same line |
@@ -177,9 +178,10 @@ One object per milestone in `app/data/events.json`. Shape:
   time:     Number,   // hominin:dateYearsBP (negative)
   label:    String,   // name, en or fr per the selected language
   icon:     String,   // emoji; fallback when no pictogram is drawn for the event
-  color:    String,   // hex, chosen per milestone (may differ from CATEGORY_COLORS)
+  color:    String,   // hex, CATEGORY_COLORS of its category
   desc:     String,   // description, en or fr per the selected language
-  category: String,   // tools | fire | phylo | symbolic | art | migration | neolithic
+  category: String,   // neolithic | building | tools | art | burial | migration | phylo
+  region:   String,   // hominin:region
   lat:      Number,
   lng:      Number,
   source:   String,   // hominin:dateReference (DOI / citation)
@@ -195,15 +197,17 @@ One object per milestone in `app/data/events.json`. Shape:
 
 ### Categories
 
-| Category | Colour | Examples |
-|----------|--------|---------|
-| `tools` | #A07820 | Lomekwi tools, Acheulean biface |
-| `fire` | #E06020 | Fire use >1 Ma, intentional fire-making |
-| `phylo` | #805090 | Phylogenetic divergence events |
-| `symbolic` | #C0A000 | Ochre, beads, burial |
-| `art` | #8050C0 | Cave art, Sulawesi stencils |
-| `migration` | #208060 | Out of Africa, peopling |
-| `neolithic` | #60A040 | Domestication, agriculture (shown as "Farmers and herders") |
+Each milestone has one category, and each category one colour (`CATEGORY_COLORS`), the same on the timeline, the map and the cards. The card also gives the category in words, so that nothing depends on colour alone.
+
+| Category | Colour | Shown as | Examples |
+|----------|--------|----------|---------|
+| `neolithic` | #2e7d32 | Farming and herding | Lahuradewa rice, Altai herders |
+| `building` | #b23a1c | Villages, cities and monuments | Indus cities, Stonehenge, Amnya |
+| `tools` | #836300 | Tools and skills | Handaxe, fire, pottery, sledges |
+| `art` | #7b3fb5 | Art, ornaments and writing | Shell beads, Sulawesi stencils |
+| `burial` | #4a5560 | Burials | Tinshemet, Lake Mungo |
+| `migration` | #00788a | Journeys and first traces | Footprints, first settlements |
+| `phylo` | #b52a68 | Fossils and DNA | Lucy, Jebel Irhoud |
 
 ---
 
@@ -215,7 +219,7 @@ One object per milestone in `app/data/events.json`. Shape:
 - The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone, and its tooltip does not list the catalogue entries. Skin colour is shown by the figures and the species card, not by the timeline.
 - A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
 - **Hominins** (`detailed`): one row per species. The *H. sapiens* entries are periods and regions of one species, so they share the same single row as in Discovery.
-- **Homo sapiens** (`sapiens`): ten rows, one per region (`REGIONAL_LANES`), in a geographic order that starts in Africa. The timeline then runs from `SAPIENS_VIEW_START` (315 ka) to 2 ka, and the other species and their milestones (`OTHER_SPECIES_EVENT_IDS`) are left out. `presence` gives the stretches of the bar; an `uncertain` stretch is paler. The dates and their sources are in *First known presence of Homo sapiens by region* (`data/Hominins-Morphology-Pigmentation.md`): change both together. A click on a region, on its row or its name on the map, frames it on the map (`zoomToRegion`) without moving the date; the panel then shows a card of `memberIds`, or says that there is none. A new regional card must be added to `memberIds`.
+- **Homo sapiens** (`sapiens`): ten rows, one per region (`REGIONAL_LANES`), in a geographic order that starts in Africa. The timeline then runs from `SAPIENS_VIEW_START` (315 ka) to 2 ka, and the other species and their milestones (`OTHER_SPECIES_EVENT_IDS`) are left out. `presence` gives the stretches of the bar; an `uncertain` stretch is paler. The dates and their sources are in *First known presence of Homo sapiens by region* (`data/Hominins-Morphology-Pigmentation.md`): change both together. A click on a region, on its row or its name on the map, frames it on the map (`zoomToRegion`) without moving the date; the panel then shows a card of `memberIds`, or says that there is none. A new regional card must be added to `memberIds`. The milestones stand on the row of their region (`hominin:region`, `layoutRegionMilestones`); those too close to be told apart share a numbered button that opens their list. The milestones band then holds the legend of the categories, which highlights one of them.
 
 - Rows are sorted by **`start` descending**: the oldest species gets the **bottom** row in the track.
 - The number of `.species-lane` rows must match `buildTimelineLaneModels()`, in every view (see unit tests).
