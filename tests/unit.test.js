@@ -995,36 +995,62 @@ async function runUnitTests() {
       setTimelineViewMode('sapiens');
       await new Promise((r) => setTimeout(r, 100));
       await Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))); // the scale is animated
-      const look = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.is-grouped)')].map((el) => {
+      const look = () => [...document.querySelectorAll('#events-band-track .event-marker')].map((el) => {
         const r = el.getBoundingClientRect();
-        const ids = (el.dataset.ids || el.dataset.eventId).split(',');
-        return { ids, x: r.left + r.width / 2, y: r.top + r.height / 2, group: ids.length > 1 };
+        return { id: el.dataset.eventId, x: r.left + r.width / 2, y: r.top + r.height / 2 };
       });
       const items = look();
-      const wrongRow = [], close = [];
-      items.forEach((a, i) => {
-        const region = [...new Set(a.ids.map((id) => EVENTS_DATA.find((ev) => ev.id === id).region))];
-        const lane = document.getElementById('lane-' + region[0]).getBoundingClientRect();
-        if (region.length > 1 || lane.top - a.y < 0 || lane.top - a.y > 20) wrongRow.push(a.ids.join('+'));
-        items.slice(i + 1).forEach((b) => { if (Math.abs(a.y - b.y) < 5 && Math.abs(a.x - b.x) < 25) close.push(a.ids[0] + '/' + b.ids[0]); });
+      const track = document.getElementById('events-band-track').getBoundingClientRect();
+      const wrongRow = [], wrongDate = [];
+      items.forEach((a) => {
+        const ev = EVENTS_DATA.find((e) => e.id === a.id);
+        const lane = document.getElementById('lane-' + ev.region).getBoundingClientRect();
+        if (lane.top - a.y < 0 || lane.top - a.y > 20) wrongRow.push(a.id);
+        if (Math.abs(track.left + timeToLinear(ev.time) * track.width - a.x) > 14) wrongDate.push(a.id); // moved only at the edges
       });
-      const shown = items.flatMap((a) => a.ids).sort().join();
+      const shown = items.map((a) => a.id).sort().join();
       const wanted = eventsInView().map((ev) => ev.id).sort().join();
-      const group = document.querySelector('.event-group');
-      const groupSize = group.dataset.ids.split(',').length;
-      group.click();
-      const listed = document.querySelectorAll('#band-tooltip .event-group-item').length;
-      closePinnedTip();
       setTimelineViewMode('simple');
       const left = !!document.querySelector('#events-band > #events-band-track');
       setTimelineViewMode(before);
-      return { wrongRow, close, all: shown === wanted, groupSize, listed, left };
+      return { wrongRow, wrongDate, all: shown === wanted, left };
     });
-    assert(st.all, 'every milestone of the view is on a row, alone or in a group');
+    assert(st.all, 'every milestone of the view is on a row');
     assert(!st.wrongRow.length, `each one is just above the bar of its region (${st.wrongRow.join() || 'ok'})`);
-    assert(!st.close.length, `no two overlap (${st.close.join() || 'ok'})`);
-    assert(st.groupSize > 1 && st.listed === st.groupSize, `a group opens the list of its milestones (${st.listed} of ${st.groupSize})`);
+    assert(!st.wrongDate.length, `each one is at its date (${st.wrongDate.join() || 'ok'})`);
     assert(st.left, 'the other views get their band back');
+  });
+
+  await test('Homo sapiens view: the peek spreads the milestones of one region', async () => {
+    await page.evaluate(() => { window._viewBefore = timelineViewMode; setTimelineViewMode('sapiens'); });
+    await page.waitForTimeout(900); // the scale is animated
+    const at = await page.evaluate(() => {
+      const r = document.querySelector('.event-marker[data-event-id="anzick"]').getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    });
+    await page.mouse.move(at.x, at.y, { steps: 3 });
+    await page.waitForTimeout(400);
+    const st = await page.evaluate(() => {
+      const icons = [...document.querySelectorAll('#events-peek.is-open .events-peek-item')];
+      const xs = icons.map((el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; });
+      return {
+        regions: [...new Set(icons.map((el) => EVENTS_DATA.find((ev) => ev.id === el.dataset.eventId).region))].join(),
+        gap: Math.min(...xs.slice(1).map((x, i) => x - xs[i])),
+        count: icons.length,
+        aboveRow: document.getElementById('events-peek').getBoundingClientRect().bottom,
+        card: document.getElementById('band-tooltip').style.display,
+      };
+    });
+    await page.mouse.move(5, 5);
+    await page.waitForTimeout(200);
+    const closed = await page.evaluate(() => {
+      setTimelineViewMode(window._viewBefore);
+      return !document.querySelector('#events-peek.is-open');
+    });
+    assert(st.count > 2 && st.regions === 'reg-americas', `only the row under the pointer (${st.count}, ${st.regions})`);
+    assert(st.gap >= 40, `its drawings no longer overlap (${st.gap})`);
+    assert(st.aboveRow <= at.y, 'the peek stands above the row');
+    assert(st.card === 'block' && closed, 'the card shows, and the peek closes when the pointer leaves');
   });
 
   await test('Milestones filter: one kind at a time, in the three views', async () => {
@@ -1033,7 +1059,7 @@ async function runUnitTests() {
       const btn = document.getElementById('category-filter');
       const menu = document.getElementById('category-menu');
       const item = (cat) => menu.querySelector(`[data-category="${cat}"]`);
-      const ids = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.event-group)')].map((el) => el.dataset.eventId).sort().join();
+      const ids = () => [...document.querySelectorAll('#events-band-track .event-marker')].map((el) => el.dataset.eventId).sort().join();
       const wanted = (cat) => eventsInView().filter((ev) => !cat || ev.category === cat).map((ev) => ev.id).sort().join();
       const bad = [];
       for (const mode of ['simple', 'detailed', 'sapiens']) {

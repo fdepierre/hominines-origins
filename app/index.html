@@ -1173,17 +1173,9 @@ html[data-map-ready="1"] #map {
 html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 .timeline-species-track > .events-band-track { position: absolute; inset: 0; pointer-events: none; }
 .timeline-species-track > .events-band-track .event-marker { pointer-events: auto; font-size: 19px; }
-.event-marker.is-grouped { visibility: hidden; pointer-events: none !important; }
-.event-group {
-  width: 24px;
-  height: 21px;
-  background: var(--color-text);
-  text-align: center;
+@media (pointer: coarse) { /* small drawings: a finger may land beside them */
+  .timeline-species-track > .events-band-track .event-marker::before { content: ''; position: absolute; inset: -5px; }
 }
-.event-group .event-group-count { display: block; font: 700 13px/17px var(--font-body); color: var(--color-surface); }
-.event-group-cats { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; display: flex; }
-.event-group-cats i { flex: 1; }
-.event-group-item .event-category { margin: 0; font-size: 13px; }
 /* Filter of the milestones: a button beside the views, and the menu it opens */
 #category-filter {
   display: flex;
@@ -3601,8 +3593,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
   #events-band .timeline-band-label { display: none; }
 
   .timeline-species-track > .events-band-track .event-marker { font-size: 22px !important; }
-  .events-band-track .event-marker.event-group { display: block; width: 28px; height: 25px; min-width: 0; min-height: 0; }
-  .event-marker.event-group .event-group-count { font-size: 15px; line-height: 20px; }
   html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-species-track { height: calc(min(35dvh, 290px) + 34px) !important; } /* the place of the milestones band */
   html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-lanes,
   html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #events-band-track { height: max(100%, var(--region-rows-h, 0px)); bottom: auto; }
@@ -8274,7 +8264,7 @@ function buildEventsBand() {
     if (timelineViewMode === 'sapiens') wireRowMilestoneTip(el, ev);
     track.appendChild(el);
   });
-  wireRovingFocus(track, '.event-marker:not(.is-grouped)');
+  wireRovingFocus(track, '.event-marker');
   syncRovingFocus(track);
   installBandTooltipGlobalCloserIfNeeded();
   installEventsPeekLayer();
@@ -8287,7 +8277,6 @@ function buildEventsBand() {
 function placeMilestonesOnRows(band, track) {
   const home = timelineViewMode === 'sapiens' ? document.getElementById('timeline-species-track') : band;
   if (track.parentNode !== home) home.appendChild(track);
-  track._rowsKey = '';
 }
 
 // --- Filter of the milestones by kind, in every view ---
@@ -8403,151 +8392,37 @@ function initCategoryFilter() {
   syncCategoryFilter();
 }
 
-/** Hover or keyboard focus on a milestone of a row: its short card. */
+/** Keyboard focus on a milestone of a row: its short card. The pointer opens the peek instead. */
 function wireRowMilestoneTip(el, ev) {
-  const show = function () {
-    if (isMobileViewport() || isCardPinned()) return;
+  el.addEventListener('focus', function () {
+    if (!el.matches(':focus-visible') || isMobileViewport() || isCardPinned()) return;
     const tip = document.getElementById('band-tooltip');
     tip.classList.remove('band-tooltip--species', 'is-reachable');
     tip.innerHTML = eventTooltipHtml(ev);
     tip.style.display = 'block';
     requestAnimationFrame(function () { positionBandTipNearIcon(el); });
-  };
-  const hide = function () {
-    if (!isMobileViewport() && !isCardPinned()) document.getElementById('band-tooltip').style.display = 'none';
-  };
-  el.addEventListener('mouseenter', show);
-  el.addEventListener('mouseleave', hide);
-  el.addEventListener('focus', function () { if (el.matches(':focus-visible')) show(); });
-  el.addEventListener('blur', hide);
+  });
+  el.addEventListener('blur', function () {
+    if (!isMobileViewport() && !isCardPinned() && !_eventsPeek.open) document.getElementById('band-tooltip').style.display = 'none';
+  });
 }
 
-/** Milestones of a row, gathered from left to right when they are closer than `near` pixels. */
-function groupRowMilestones(items, near) {
-  const groups = items.map(function (item) { return { evs: [item.ev], from: item.x, to: item.x, x: item.x }; });
-  for (let i = 1; i < groups.length;) {
-    const a = groups[i - 1], b = groups[i];
-    if (b.x - a.x >= near) { i++; continue; }
-    a.evs = a.evs.concat(b.evs);
-    a.to = b.to;
-    a.x = (a.from + a.to) / 2;
-    groups.splice(i, 1);
-    if (i > 1) i--; // a group moves to its middle: it can now touch the one before
-  }
-  return groups;
-}
-
-/**
- * Put the milestones above the bar of their region. Those too close to be told apart share one button,
- * which shows how many they are and opens their list.
- */
+/** Put each milestone at its date, above the bar of its region. Close ones overlap: the peek spreads them. */
 function layoutRegionMilestones() {
   const track = document.getElementById('events-band-track');
   if (!track || timelineViewMode !== 'sapiens') return;
   const width = track.offsetWidth;
   if (width < 4) return;
   const phone = isMobileViewport();
-  const near = phone ? 32 : 26;
-  const evs = eventsShown();
-  let groups = [];
-  REGIONAL_LANES.forEach(function (region) {
-    const lane = document.getElementById('lane-' + region.id);
-    if (!lane) return;
-    const items = evs.filter(function (ev) { return ev.region === region.id; })
-      .map(function (ev) { return { ev: ev, x: Math.max(near / 2, Math.min(width - near / 2, timeToLinear(ev.time) * width)) }; })
-      .sort(function (a, b) { return a.x - b.x; });
-    const y = Math.round(parseFloat(lane.style.top) + (lane.classList.contains('active') ? 1 : 0) - (phone ? 13 : 10));
-    groups = groups.concat(groupRowMilestones(items, near).map(function (g) {
-      return Object.assign(g, { y: y, shown: lane.style.visibility !== 'hidden' });
-    }));
+  const edge = phone ? 16 : 13;
+  eventsShown().forEach(function (ev) {
+    const lane = document.getElementById('lane-' + ev.region);
+    const el = track.querySelector('.event-marker[data-event-id="' + CSS.escape(ev.id) + '"]');
+    if (!lane || !el) return;
+    el.style.left = Math.max(edge, Math.min(width - edge, timeToLinear(ev.time) * width)) + 'px';
+    el.style.top = Math.round(parseFloat(lane.style.top) + (lane.classList.contains('active') ? 1 : 0) - (phone ? 13 : 10)) + 'px';
+    el.style.visibility = lane.style.visibility === 'hidden' ? 'hidden' : '';
   });
-  const key = [currentDataLang()].concat(groups.map(function (g) {
-    return [Math.round(g.x), g.y, g.shown].concat(g.evs.map(function (ev) { return ev.id; })).join();
-  })).join(';');
-  if (track._rowsKey === key) return;
-  track._rowsKey = key;
-  const idsOf = function (el) { return el.dataset.ids || el.dataset.eventId; };
-  const focused = track.contains(document.activeElement) ? idsOf(document.activeElement) : null;
-  track.querySelectorAll('.event-group').forEach(function (n) { n.remove(); });
-  groups.forEach(function (g) {
-    const grouped = g.evs.length > 1;
-    g.evs.forEach(function (ev) {
-      const el = track.querySelector('.event-marker[data-event-id="' + CSS.escape(ev.id) + '"]');
-      if (!el) return;
-      el.style.left = g.x + 'px';
-      el.style.top = g.y + 'px';
-      el.style.visibility = g.shown ? '' : 'hidden';
-      el.classList.toggle('is-grouped', grouped);
-      if (grouped) el.removeAttribute('tabindex');
-    });
-    if (grouped && g.shown) track.appendChild(milestoneGroupButton(g));
-  });
-  const back = focused && Array.from(track.querySelectorAll('.event-marker:not(.is-grouped)')).find(function (el) { return idsOf(el) === focused; });
-  syncRovingFocus(track, back);
-  if (back && back !== document.activeElement) back.focus({ preventScroll: true });
-}
-
-/** Text of a group, also its name for screen readers: "3 milestones close in time". */
-function milestoneGroupLabel(evs) {
-  return evs.length + ' ' + uiT('milestoneGroup', 'milestones close in time');
-}
-
-/** Button standing for several milestones of one region: their number, and the colours of their kinds. */
-function milestoneGroupButton(g) {
-  const cats = Object.keys(CATEGORY_COLORS).filter(function (c) { return g.evs.some(function (ev) { return ev.category === c; }); });
-  const el = document.createElement('div');
-  el.className = 'event-marker event-group';
-  el.dataset.ids = g.evs.map(function (ev) { return ev.id; }).join();
-  el.setAttribute('role', 'button');
-  el.setAttribute('aria-label', milestoneGroupLabel(g.evs) + ', ' + spokenPeriod(g.evs[0].time, g.evs[g.evs.length - 1].time));
-  el.style.left = g.x + 'px';
-  el.style.top = g.y + 'px';
-  el.innerHTML = '<span class="event-group-count">' + g.evs.length + '</span><span class="event-group-cats">' +
-    cats.map(function (c) { return '<i style="background:' + CATEGORY_COLORS[c] + '"></i>'; }).join('') + '</span>';
-  el.addEventListener('click', function (e) {
-    e.stopPropagation();
-    showMilestoneGroup(g.evs, el);
-  });
-  return el;
-}
-
-/** Card with the milestones of a group; a click on one opens it, as on the timeline. */
-function showMilestoneGroup(evs, anchor) {
-  const tip = document.getElementById('band-tooltip');
-  if (!tip) return;
-  const byKeyboard = anchor.matches(':focus-visible');
-  if (isMobileViewport()) _bandTipPinKey = 'group:' + evs[0].id;
-  _eventsPeek.held = null;
-  _eventsPeek.ownsTip = true;
-  _eventsPeek.pinnedTipId = 'group:' + evs[0].id;
-  tip._pinId = _eventsPeek.pinnedTipId;
-  tip._pinBottom = 0;
-  tip.classList.remove('band-tooltip--species', 'band-tooltip--peek', 'is-reachable');
-  tip.classList.add('is-pinned');
-  tip.innerHTML = '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' +
-    '<strong>' + bandTipEscapeHtml(milestoneGroupLabel(evs)) + '</strong>' +
-    evs.map(function (ev) {
-      return '<button type="button" class="mobile-milestone event-group-item" data-event-id="' + bandTipEscapeHtml(ev.id) + '">' +
-        eventCardPictogramHtml(ev) + '<span>' + bandTipEscapeHtml(ev.plainTitle || ev.label) + eventCategoryHtml(ev) + '</span>' +
-        '<span class="mobile-milestone-date">' + bandTipEscapeHtml(plainDate(ev.time)) + '</span></button>';
-    }).join('') + '</div>';
-  tip.style.display = 'block';
-  tip.querySelectorAll('.event-group-item').forEach(function (row) {
-    row.addEventListener('click', function () {
-      const ev = evs.find(function (x) { return x.id === row.dataset.eventId; });
-      activateEventFromBand(ev, document.querySelector('#events-band-track .event-marker[data-event-id="' + CSS.escape(ev.id) + '"]'));
-    });
-  });
-  if (isMobileViewport()) {
-    tip.style.left = tip.style.right = '8px';
-    tip.style.bottom = 'auto';
-    tip._pinBottom = document.getElementById('timeline').getBoundingClientRect().top - 6;
-  } else {
-    tip.querySelector('.tip-scroll').style.maxHeight = Math.max(160, anchor.getBoundingClientRect().top - 40) + 'px';
-    positionBandTipNearIcon(anchor);
-  }
-  fitPinnedTip();
-  if (byKeyboard) tip.querySelector('.event-group-item').focus();
 }
 
 const EVENTS_PEEK_W = 300; // minimum: the peek widens to hold all its icons
@@ -8558,6 +8433,8 @@ const EVENTS_PEEK_NEAR = 64;
 const EVENTS_PEEK_WINDOW = 120;
 const EVENTS_PEEK_GAP = 44; // the frame around one icon stays clear of its neighbours
 const EVENTS_PEEK_CAP = 8;
+const EVENTS_PEEK_ROW_HALF = 12; // half the height of a row of milestones, above the bar of its region
+const EVENTS_PEEK_DWELL = 120; // ms on a milestone of a row: a pointer on its way to another row opens nothing
 const EVENTS_PEEK_PAD = 32; // half an icon, its frame and a margin
 /* Finger: 44px targets, wide enough for EVENTS_PEEK_CAP of them */
 const EVENTS_PEEK_TOUCH_W = 392;
@@ -8577,6 +8454,8 @@ const _eventsPeek = {
   ids: '',
   frozen: null,
   lastPinnedId: null,
+  rowY: 0, // Homo sapiens view: middle of the row of milestones under the pointer
+  dwell: 0,
   touch: false, // last pointer over the band was a finger
   held: null, // clicked card, set aside while the peek shows another milestone
   cleared: false, // the clicked card was moved off the peek since it opened
@@ -8678,10 +8557,15 @@ function eventsPeekCollectMarkers() {
     const ev = EVENTS_DATA.find(function (item) { return item.id === id; });
     if (!ev) return;
     const r = el.getBoundingClientRect();
-    if (r.width < 1 && r.height < 1) return;
-    out.push({ el: el, ev: ev, x: r.left + r.width / 2 });
+    if ((r.width < 1 && r.height < 1) || el.style.visibility === 'hidden') return;
+    out.push({ el: el, ev: ev, x: r.left + r.width / 2, y: r.top + r.height / 2 });
   });
   return out;
+}
+
+/** Homo sapiens view: the milestones of one region, on the row at height y. */
+function eventsPeekRow(markers, y) {
+  return markers.filter(function (item) { return Math.abs(item.y - y) <= EVENTS_PEEK_ROW_HALF; });
 }
 
 /** Marker whose centre is closest to clientX. */
@@ -8829,7 +8713,7 @@ function updateEventsPeekFrame() {
   const peek = document.getElementById('events-peek');
   const track = document.getElementById('events-band-track');
   if (!peek || !track) return hideEventsPeek();
-  if (isMobileViewport() || timelineViewMode === 'sapiens') return hideEventsPeek(); // on the rows, nothing overlaps
+  if (isMobileViewport()) return hideEventsPeek();
   if (typeof _timelineScrubDragging !== 'undefined' && _timelineScrubDragging) return hideEventsPeek();
 
   const x = _eventsPeek.x;
@@ -8839,17 +8723,21 @@ function updateEventsPeekFrame() {
   if (eventsPeekRectContains(document.getElementById('play-btn'), x, y)) return hideEventsPeek();
   if (eventsPeekRectContains(document.getElementById('timeline-scrubber'), x, y)) return hideEventsPeek();
 
-  const overTrack = eventsPeekRectContains(track, x, y);
+  const onRows = timelineViewMode === 'sapiens';
   const overPeek = _eventsPeek.open && eventsPeekRectContains(peek, x, y);
   const overBridge = _eventsPeek.open && eventsPeekRectContains(document.getElementById('events-peek-bridge'), x, y);
+  const insidePeek = overPeek || overBridge || (_eventsPeek.open && aimingAtCard());
+  let markers = eventsPeekCollectMarkers();
+  if (onRows) {
+    const kept = insidePeek && _eventsPeek.frozen && markers.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
+    markers = eventsPeekRow(markers, kept ? kept.y : y);
+  }
+  const overTrack = onRows || eventsPeekRectContains(track, x, y);
   if (!overTrack && !overPeek && !overBridge) return hideEventsPeek();
-
-  const markers = eventsPeekCollectMarkers();
   if (!markers.length) return hideEventsPeek();
 
   const nearest = eventsPeekNearest(markers, x);
   const nearestDist = Math.abs(nearest.x - x);
-  const insidePeek = overPeek || overBridge || (_eventsPeek.open && aimingAtCard());
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
   const hoverItem = document.elementFromPoint(x, y);
@@ -8862,9 +8750,9 @@ function updateEventsPeekFrame() {
   let top;
   let xs;
   let touch;
-  const band = document.getElementById('events-band') || track;
-  const br = band.getBoundingClientRect();
-  const tr = track.getBoundingClientRect();
+  _eventsPeek.rowY = nearest.y;
+  /* Top of what the peek points at: the row of the region, or the band */
+  const stripTop = onRows ? nearest.y - EVENTS_PEEK_ROW_HALF : track.getBoundingClientRect().top;
 
   if (insidePeek && _eventsPeek.frozen) {
     peekW = _eventsPeek.frozen.w;
@@ -8892,7 +8780,7 @@ function updateEventsPeekFrame() {
     const first = offsets[0];
     const last = offsets[offsets.length - 1];
     peekW = Math.min(Math.max(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, last - first + 2 * pad), window.innerWidth - 16);
-    const anchorTop = Math.min(br.top, tr.top);
+    const anchorTop = onRows ? stripTop : Math.min(document.getElementById('events-band').getBoundingClientRect().top, stripTop);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
     /* Centred on the pointer, moved only as far as the outermost icons or the screen edges require */
@@ -8925,7 +8813,7 @@ function updateEventsPeekFrame() {
 
   const bridge = document.getElementById('events-peek-bridge');
   if (bridge) {
-    const gap = Math.max(0, tr.top - (top + peekH));
+    const gap = Math.max(0, stripTop - (top + peekH));
     bridge.style.height = (gap + 6) + 'px';
   }
 
@@ -8966,19 +8854,16 @@ function installEventsPeekTouch(track, peek) {
 
   function follow(touch) {
     const tr = track.getBoundingClientRect();
-    const onBand = touch.clientY >= tr.top;
-    /* The band touches the screen edge: a finger that drifts below or past its ends stays on it */
+    const onRows = timelineViewMode === 'sapiens';
+    const onBand = touch.clientY >= (onRows ? _eventsPeek.rowY - EVENTS_PEEK_ROW_HALF : tr.top);
+    /* The band touches the screen edge: a finger that drifts below or past its ends stays on it. A finger also keeps its row */
     _eventsPeek.x = onBand ? Math.max(tr.left, Math.min(tr.right, touch.clientX)) : touch.clientX;
-    _eventsPeek.y = onBand ? Math.min(tr.bottom, touch.clientY) : touch.clientY;
+    _eventsPeek.y = !onBand ? touch.clientY : onRows ? _eventsPeek.rowY : Math.min(tr.bottom, touch.clientY);
     _eventsPeek.touch = true;
   }
 
   function start(e) {
     if (isMobileViewport()) return;
-    if (timelineViewMode === 'sapiens') {
-      if (e.target.closest('.event-marker')) e.stopPropagation(); // #needle-wrapper would move the date
-      return;
-    }
     if (e.touches.length > 1) {
       if (active) hideEventsPeek();
       active = false;
@@ -8987,6 +8872,11 @@ function installEventsPeekTouch(track, peek) {
     const x = e.touches[0].clientX;
     const markers = eventsPeekCollectMarkers();
     const onPeek = peek.contains(e.target);
+    const touched = timelineViewMode === 'sapiens' && e.target.closest('.event-marker');
+    if (touched) { // the row of the milestone under the finger
+      const r = touched.getBoundingClientRect();
+      _eventsPeek.rowY = r.top + r.height / 2;
+    }
     if (!onPeek && (!markers.length || Math.abs(eventsPeekNearest(markers, x).x - x) > EVENTS_PEEK_NEAR)) {
       hideEventsPeek(); // empty stretch of the band: the touch sets the date, as elsewhere
       return;
@@ -9044,8 +8934,10 @@ function installEventsPeekLayer() {
     _eventsPeek.touch = false;
     _eventsPeek.x = e.clientX;
     _eventsPeek.y = e.clientY;
-    _eventsPeek.armed = true;
-    scheduleEventsPeekFrame();
+    clearTimeout(_eventsPeek.dwell);
+    const open = function () { _eventsPeek.armed = true; scheduleEventsPeekFrame(); };
+    if (timelineViewMode === 'sapiens' && !_eventsPeek.open) _eventsPeek.dwell = setTimeout(open, EVENTS_PEEK_DWELL);
+    else open();
   }
 
   track.addEventListener('pointerenter', onPtr);
@@ -9057,6 +8949,8 @@ function installEventsPeekLayer() {
   track.addEventListener('pointerleave', function (e) {
     if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && peek.contains(e.relatedTarget)) return;
+    clearTimeout(_eventsPeek.dwell);
+    if (timelineViewMode === 'sapiens' && !_eventsPeek.open) return;
     scheduleEventsPeekFrame();
   });
   peek.addEventListener('pointerleave', function (e) {
@@ -22371,7 +22265,6 @@ const TRANSLATIONS = {
         categoryFilter: 'Milestones',
         categoryFilterAria: 'Filter the milestones',
         categoryAll: 'Show all',
-        milestoneGroup: 'milestones close in time',
         infoMenuTitle: 'Project context and scientific certainty',
         infoDrawerTitle: 'Information',
         infoDrawerClose: 'Close panel',
@@ -22605,7 +22498,6 @@ const TRANSLATIONS = {
         categoryFilter: 'Repères',
         categoryFilterAria: 'Filtrer les repères',
         categoryAll: 'Tout afficher',
-        milestoneGroup: 'repères proches dans le temps',
         infoMenuTitle: 'Contexte du projet et certitude scientifique',
         infoDrawerTitle: 'Informations',
         infoDrawerClose: 'Fermer le panneau',
