@@ -5331,30 +5331,6 @@
       "hominin:fossilSites": [
         {
           "name": {
-            "fr": "Ötmarsum (Pays-Bas)",
-            "en": "Ootmarsum (Netherlands)"
-          },
-          "lat": 52.41,
-          "lng": 6.9,
-          "note": {
-            "fr": "WHG tardif — peau claire émergente, ~3 500 ans",
-            "en": "Late WHG — emerging light skin, ~3,500 years"
-          }
-        },
-        {
-          "name": {
-            "fr": "Lolland (Danemark)",
-            "en": "Lolland (Denmark)"
-          },
-          "lat": 54.77,
-          "lng": 11.5,
-          "note": {
-            "fr": "Peau claire attestée, ~3 200 ans",
-            "en": "Light skin confirmed, ~3,200 years"
-          }
-        },
-        {
-          "name": {
             "fr": "Hallstatt (Autriche)",
             "en": "Hallstatt (Austria)"
           },
