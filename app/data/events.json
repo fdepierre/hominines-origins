@@ -690,12 +690,12 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bouzouggar et al., PNAS 104:9964 (2007) 10.1073/pnas.0703877104",
       "description": {
-        "fr": "Nassarius perforés — Skhul (Israël) 140–100 ka ; Taforalt (Maroc) 82 ka. Premières parures symboliques.",
-        "en": "Perforated Nassarius — Skhul (Israel) 140–100 ka; Taforalt (Morocco) 82 ka. First symbolic ornaments."
+        "fr": "Nassarius perforés — Skhul (Levant) 140–100 ka ; Taforalt (Maroc) 82 ka. Premières parures symboliques.",
+        "en": "Perforated Nassarius — Skhul (Levant) 140–100 ka; Taforalt (Morocco) 82 ka. First symbolic ornaments."
       },
       "location": {
         "@type": "Place",
-        "name": "Skhul, Israel",
+        "name": "Skhul, Levant",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.67,
@@ -707,8 +707,8 @@
         "en": "Shells worn as ornaments?"
       },
       "hominin:plainText": {
-        "fr": "En Israël et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
-        "en": "In Israel and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
+        "fr": "Dans le Levant et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
+        "en": "In the Levant and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
       },
       "hominin:plainOpen": {
         "fr": "Un coquillage peut aussi se percer naturellement : il faut examiner chaque trou et ses traces d’usure.",
@@ -770,12 +770,12 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
       "description": {
-        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, Israël. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
-        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, Israel. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
+        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, dans le Levant. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
+        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, in the Levant. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
       },
       "location": {
         "@type": "Place",
-        "name": "Tinshemet Cave, Israel",
+        "name": "Tinshemet Cave, Levant",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.6,
@@ -787,8 +787,8 @@
         "en": "The dead, carefully buried"
       },
       "hominin:plainText": {
-        "fr": "Dans une grotte d’Israël, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
-        "en": "In a cave in Israel, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
+        "fr": "Dans une grotte du Levant, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
+        "en": "In a cave in the Levant, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas avec certitude à quel groupe humain appartenaient ces morts. Plusieurs groupes de la région semblent avoir partagé les mêmes gestes.",
@@ -957,6 +957,51 @@
     },
     {
       "@type": "Event",
+      "@id": "fa-hien-lena",
+      "name": {
+        "fr": "Fa-Hien Lena, Sri Lanka (~48 000 ans)",
+        "en": "Fa-Hien Lena, Sri Lanka (~48,000 years)"
+      },
+      "hominin:icon": "🦴",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -48000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Langley et al., Science Advances 6:eaba3831 (2020) 10.1126/sciadv.aba3831",
+      "description": {
+        "fr": "Occupation de ~48 à 34 ka en forêt tropicale : 130 pointes en os, dont certaines portent des traces de fixation, perles en coquillage et ocre rouge. Les auteurs y voient les plus anciens arcs et flèches connus hors d’Afrique.",
+        "en": "Occupation from ~48 to 34 ka in tropical rainforest: 130 bone points, some with traces of hafting, shell beads and red ochre. The authors see the earliest known bows and arrows outside Africa."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Fa-Hien Lena, Sri Lanka",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 6.65,
+          "longitude": 80.22
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Aucun arc n’a été retrouvé. Selon les auteurs, l’usure seule ne permet pas de distinguer une pointe de flèche d’une pointe de lance. Deux des trois perles d’ocre, trouvées lors de fouilles anciennes, n’ont pas de position assurée. Les restes humains de la grotte sont plus récents que cette première occupation. Une seule étude principale.",
+        "en": "No bow was found. According to the authors, use wear alone cannot tell an arrow point from a spear point. Two of the three ochre beads, found in earlier excavations, have no secure position. The human remains from the cave are more recent than this first occupation. One main study."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Vivre dans la forêt tropicale",
+        "en": "Living in the tropical rainforest"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud, des humains vivent dans la forêt tropicale il y a environ 48 000 ans. Dans la grotte de Fa-Hien Lena, au sud-ouest du Sri Lanka, on a retrouvé des pointes en os et des perles en coquillage. Ces pointes ont peut-être servi à chasser avec un arc.",
+        "en": "In South Asia, people were living in the tropical rainforest about 48,000 years ago. In Fa-Hien Lena cave, in the south-west of Sri Lanka, bone points and shell beads were found. These points may have been used to hunt with a bow."
+      },
+      "hominin:plainOpen": {
+        "fr": "Aucun arc n’a été retrouvé : son usage est déduit de la forme et de l’usure des pointes. Ce site repose surtout sur une seule étude.",
+        "en": "No bow was found: its use is inferred from the shape and wear of the points. This site rests mainly on a single study."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "sapiens-europe",
       "name": {
         "fr": "H. sapiens en Europe (47 500 ans)",
@@ -1038,6 +1083,51 @@
       "hominin:plainOpen": {
         "fr": "Des objets semblables ne veulent pas dire un seul peuple : plusieurs populations ont pu partager cette culture.",
         "en": "Similar objects do not mean a single people: several populations may have shared this culture."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "lake-mungo",
+      "name": {
+        "fr": "Tombes du lac Mungo, Australie (~40 000 ans)",
+        "en": "Lake Mungo burials, Australia (~40,000 years)"
+      },
+      "hominin:icon": "⚰",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -40000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
+      "description": {
+        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Des humains sont présents au lac Mungo dès 50 à 46 ka.",
+        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Humans were present at Lake Mungo by 50 to 46 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Lake Mungo, New South Wales, Australia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -33.73,
+          "longitude": 143.05
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Une estimation antérieure de 62 ± 6 ka pour Mungo III est corrigée par les datations de 2003. L’âge est celui des sédiments. Aucune synthèse récente n’a été lue pour ce niveau de débat.",
+        "en": "An earlier estimate of 62 ± 6 ka for Mungo III is corrected by the 2003 dates. The age is that of the sediments. No recent synthesis was read for this debate level."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Deux tombes au bord d’un lac",
+        "en": "Two graves beside a lake"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le sud-est de l’Australie, des humains enterrent leurs morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge.",
+        "en": "In south-eastern Australia, people buried their dead with care about 40,000 years ago. At Lake Mungo, one person’s body was burnt before burial. Another body was laid with ochre, a red earth."
+      },
+      "hominin:plainOpen": {
+        "fr": "Une étude plus ancienne donnait environ 62 000 ans à l’une des tombes. De nouvelles mesures, en 2003, ont ramené les deux à environ 40 000 ans.",
+        "en": "An older study gave one of the graves about 62,000 years. New measurements in 2003 brought both to about 40,000 years."
       }
     },
     {
@@ -1579,6 +1669,141 @@
     },
     {
       "@type": "Event",
+      "@id": "lahuradewa",
+      "name": {
+        "fr": "Riz à Lahuradewa, Inde (~8 400 ans)",
+        "en": "Rice at Lahuradewa, India (~8,400 years)"
+      },
+      "hominin:icon": "🌾",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -8400,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Bates, Frontiers in Ecology and Evolution 10:924977 (2022) 10.3389/fevo.2022.924977; Bates et al., PLoS ONE (2025) 10.1371/journal.pone.0313409",
+      "description": {
+        "fr": "Grains de riz carbonisés datés de ~8 400 ans dans la plaine du Gange. Les fouilleurs les disent domestiques ; d’autres y voient du riz sauvage, récolté ou cultivé.",
+        "en": "Charred rice grains dated to ~8,400 years in the Ganges plain. The excavators call them domesticated; others see wild rice, gathered or cultivated."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Lahuradewa, Uttar Pradesh, India",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 26.77,
+          "longitude": 82.95
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Peu de restes : 26 grains et quatre bases d’épillets dans les niveaux anciens, peut-être mêlés à des niveaux plus récents. La forme des grains domestiques et sauvages se recouvre. Des dates plus anciennes, sur du charbon et non sur du riz, sont contestées.",
+        "en": "Few remains: 26 grains and four spikelet bases in the early levels, possibly mixed with later ones. The shapes of domesticated and wild grains overlap. Older dates, on charcoal and not on rice, are disputed."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Du riz au bord du Gange",
+        "en": "Rice by the Ganges"
+      },
+      "hominin:plainText": {
+        "fr": "Dans la plaine du Gange, au nord de l’Inde actuelle, des humains utilisent du riz il y a environ 8 400 ans. On l’a découvert à Lahuradewa, sous forme de grains brûlés.",
+        "en": "In the Ganges plain, in the north of present-day India, people used rice about 8,400 years ago. It was found at Lahuradewa, as burnt grains."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ce riz était-il sauvage, cultivé, ou déjà transformé par la culture ? Les chercheurs ne sont pas d’accord, et très peu de grains ont été retrouvés.",
+        "en": "Was this rice wild, cultivated, or already changed by farming? Researchers disagree, and very few grains were found."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "mehrgarh",
+      "name": {
+        "fr": "Mehrgarh, Pakistan (~7 200 à 6 900 ans)",
+        "en": "Mehrgarh, Pakistan (~7,200 to 6,900 years)"
+      },
+      "hominin:icon": "🐑",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -7000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Mutin et al., Scientific Reports 15:11345 (2025) 10.1038/s41598-025-92621-5",
+      "description": {
+        "fr": "L’émail des dents de 23 personnes enterrées situe le début du cimetière entre 5200 et 4900 av. J.-C., pour deux à cinq siècles, et non vers 8000 av. J.-C. comme on le pensait. Plantes et animaux y sont domestiques dès le début.",
+        "en": "Tooth enamel from 23 buried people places the start of the cemetery between 5200 and 4900 BC, for two to five centuries, not around 8000 BC as was thought. Plants and animals are domesticated there from the start."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Mehrgarh, Balochistan, Pakistan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 29.39,
+          "longitude": 67.61
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La date est celle d’un cimetière, pas de toute l’Asie du Sud. Les auteurs préfèrent une diffusion depuis l’Iran et l’Asie centrale, mais n’excluent ni des inventions locales ni des sites plus anciens encore inconnus.",
+        "en": "The date is that of a cemetery, not of all South Asia. The authors favour diffusion from Iran and Central Asia, but exclude neither local inventions nor older sites still unknown."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un village d’agriculteurs près de l’Indus",
+        "en": "A farming village near the Indus"
+      },
+      "hominin:plainText": {
+        "fr": "Dans la région de l’Indus, au Pakistan et au nord-ouest de l’Inde actuels, des humains deviennent agriculteurs et éleveurs. Le site de Mehrgarh, au Pakistan, fait partie des premiers villages agricoles connus de cette région. Ses premières tombes ont environ 7 000 ans.",
+        "en": "In the Indus region, in present-day Pakistan and north-west India, people became farmers and herders. The site of Mehrgarh, in Pakistan, is among the first farming villages known in this region. Its first graves are about 7,000 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "On le croyait bien plus ancien, vers 10 000 ans. L’agriculture est-elle venue de régions voisines, ou a-t-elle aussi été inventée sur place ? La question reste ouverte.",
+        "en": "It was thought to be much older, about 10,000 years. Did farming come from neighbouring regions, or was it also invented locally? The question remains open."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "kuk-new-guinea",
+      "name": {
+        "fr": "Agriculture à Kuk, Nouvelle-Guinée (~7 000 à 6 400 ans)",
+        "en": "Farming at Kuk, New Guinea (~7,000 to 6,400 years)"
+      },
+      "hominin:icon": "🌱",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -6700,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Denham et al., Frontiers in Environmental Archaeology 5:1818722 (2026) 10.3389/fearc.2026.1818722; Shaw et al., Science Advances 6:eaay4573 (2020) 10.1126/sciadv.aay4573",
+      "description": {
+        "fr": "Buttes de culture en bordure de marais, ~7 000 à 6 400 ans ; ignames et bananes cultivées sur place depuis ~6 800 ans ; réseaux de fossés vers 4 400 à 4 000 ans.",
+        "en": "Growing mounds at the edge of a swamp, ~7,000 to 6,400 years ago; yams and bananas grown there from ~6,800 years ago; ditch networks around 4,400 to 4,000 years ago."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Kuk Swamp, Western Highlands, Papua New Guinea",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -5.78,
+          "longitude": 144.33
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Une phase plus ancienne, vers 10 000 ans, est débattue : début de culture ou autre usage des plantes. Elle n’est pas retenue ici.",
+        "en": "An older phase, around 10,000 years ago, is debated: early growing or another use of plants. It is not used here."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des jardins de bananes et d’ignames",
+        "en": "Gardens of bananas and yams"
+      },
+      "hominin:plainText": {
+        "fr": "Dans les hautes terres de Nouvelle-Guinée, en Papouasie-Nouvelle-Guinée actuelle, des humains développent leur propre agriculture. À Kuk, il y a environ 7 000 à 6 400 ans, ils élèvent des buttes de terre au bord d’un marais. Ils y font pousser des bananes et des ignames, de gros tubercules.",
+        "en": "In the highlands of New Guinea, in present-day Papua New Guinea, people developed their own farming. At Kuk, about 7,000 to 6,400 years ago, they raised mounds of earth at the edge of a swamp. There they grew bananas and yams, which are large tubers."
+      },
+      "hominin:plainOpen": {
+        "fr": "Des traces plus anciennes, vers 10 000 ans, sont encore discutées : on ne sait pas s’il s’agissait déjà de cultures.",
+        "en": "Older traces, from about 10,000 years ago, are still discussed: it is not known whether they were already crops."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "blatterhohle",
       "name": {
         "fr": "Chasseurs-cueilleurs et agriculteurs à Blätterhöhle (~6 000 à 5 000 ans)",
@@ -1624,6 +1849,96 @@
     },
     {
       "@type": "Event",
+      "@id": "botai",
+      "name": {
+        "fr": "Chevaux à Botaï, Kazakhstan (~5 500 ans)",
+        "en": "Horses at Botai, Kazakhstan (~5,500 years)"
+      },
+      "hominin:icon": "🐎",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -5500,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Gaunitz et al., Science 360:111 (2018) 10.1126/science.aao3297; Taylor & Barrón-Ortiz, Scientific Reports 11:7440 (2021) 10.1038/s41598-021-86832-9; Librado et al., Nature 631:819 (2024) 10.1038/s41586-024-07597-5",
+      "description": {
+        "fr": "Économie centrée sur le cheval vers 3500 av. J.-C. Ces chevaux sont liés aux chevaux de Przewalski, pas aux chevaux domestiques actuels. Librado et al. (2024) y voient un élevage local : le temps entre générations raccourcit. Taylor et Barrón-Ortiz (2021) y voient une chasse de masse.",
+        "en": "An economy centred on horses around 3500 BC. These horses are related to Przewalski’s horses, not to present-day domestic horses. Librado et al. (2024) see local herding: the time between generations shortens. Taylor and Barrón-Ortiz (2021) see mass hunting."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Botai, northern Kazakhstan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 53.31,
+          "longitude": 67.65
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’usure d’une dent, d’abord attribuée à un mors, existe aussi chez des chevaux sauvages. Des résidus de lait de jument sont proposés dans des poteries, mais aucune protéine de lait n’a été trouvée dans le tartre dentaire de deux personnes.",
+        "en": "Wear on a tooth, first attributed to a bit, also exists in wild horses. Residues of mare’s milk are proposed in pottery, but no milk protein was found in the dental tartar of two people."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Vivre avec les chevaux dans la steppe",
+        "en": "Living with horses on the steppe"
+      },
+      "hominin:plainText": {
+        "fr": "Dans les steppes d’Asie centrale, au nord du Kazakhstan actuel, des humains vivent surtout du cheval il y a environ 5 500 ans. À Botaï, presque tous les os d’animaux retrouvés sont des os de chevaux.",
+        "en": "On the steppes of Central Asia, in the north of present-day Kazakhstan, people lived mainly from horses about 5,500 years ago. At Botai, almost all the animal bones found are horse bones."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces chevaux étaient-ils élevés ou chassés ? Des équipes défendent chacune des deux idées. Ils ne sont pas les ancêtres directs de nos chevaux domestiques.",
+        "en": "Were these horses herded or hunted? Different teams defend each idea. They are not the direct ancestors of today’s domestic horses."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "waim",
+      "name": {
+        "fr": "Sculptures de Waim, Nouvelle-Guinée (~5 050 à 4 200 ans)",
+        "en": "Waim carvings, New Guinea (~5,050 to 4,200 years)"
+      },
+      "hominin:icon": "🗿",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -5000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Shaw et al., Science Advances 6:eaay4573 (2020) 10.1126/sciadv.aay4573",
+      "description": {
+        "fr": "Pilons façonnés et visages sculptés dans la pierre, au moins 1 000 ans avant l’arrivée dans la région de la culture lapita, venue par la mer. De l’amidon d’igname, de banane et de noix est resté sur les pilons.",
+        "en": "Shaped pestles and faces carved in stone, at least 1,000 years before the seafaring Lapita culture appeared in the region. Starch from yam, banana and nuts remained on the pestles."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Waim, Jiwaka Province, Papua New Guinea",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -5.3,
+          "longitude": 144.5
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Une étude principale, sur une petite surface fouillée (6,5 m² en 2016). Les plantes des pilons peuvent être sauvages ou cultivées. Position sur la carte approximative.",
+        "en": "One main study, on a small excavated area (6.5 m² in 2016). The plants on the pestles may be wild or cultivated. The position on the map is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des visages sculptés dans la pierre",
+        "en": "Faces carved in stone"
+      },
+      "hominin:plainText": {
+        "fr": "Dans les hautes terres de Nouvelle-Guinée, en Papouasie-Nouvelle-Guinée actuelle, des humains sculptent la pierre il y a environ 5 000 ans. À Waim, on a retrouvé des visages sculptés et des pilons, qui servaient à écraser des ignames, des bananes et des noix.",
+        "en": "In the highlands of New Guinea, in present-day Papua New Guinea, people carved stone about 5,000 years ago. At Waim, carved faces were found, along with pestles used to crush yams, bananas and nuts."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas si ces plantes étaient cultivées ou sauvages. Le site repose surtout sur une seule étude.",
+        "en": "It is not known whether these plants were grown or wild. The site rests mainly on a single study."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "stonehenge",
       "name": {
         "fr": "Stonehenge (~5 000 à 3 500 ans)",
@@ -1665,6 +1980,96 @@
       "hominin:plainOpen": {
         "fr": "Leur couleur est déduite de l’ADN d’un seul homme d’Angleterre, qui a vécu un millier d’années avant ces grandes pierres. Leur taille n’a pas été mesurée ; les premiers paysans d’Europe faisaient en moyenne 1,65 m pour les hommes et 1,51 m pour les femmes. Les chercheurs discutent encore de l’ordre des travaux et de la place des céréales.",
         "en": "Their colouring is inferred from the DNA of a single man from England, who lived about a thousand years before these great stones. Their height has not been measured; early farmers in Europe averaged 1.65 m for men and 1.51 m for women. Researchers still discuss the order of the building work and how much cereal was grown."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "indus-cities",
+      "name": {
+        "fr": "Villes de l’Indus, Pakistan et Inde (~4 600 à 3 900 ans)",
+        "en": "Indus cities, Pakistan and India (~4,600 to 3,900 years)"
+      },
+      "hominin:icon": "🧱",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -4200,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Green, Journal of Archaeological Research 29:153 (2021) 10.1007/s10814-020-09147-9",
+      "description": {
+        "fr": "Grandes villes vers 2600 à 1900 av. J.-C. : Mohenjo-daro et Harappa (Pakistan), Dholavira et Rakhigarhi (Inde). À Mohenjo-daro, les maisons sont disposées en blocs et reliées à un réseau d’évacuation des eaux. Aucun palais ni tombe royale reconnus.",
+        "en": "Large cities around 2600 to 1900 BC: Mohenjo-daro and Harappa (Pakistan), Dholavira and Rakhigarhi (India). At Mohenjo-daro, houses stand in blocks and share a drainage network. No palace or royal tomb is recognised."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Mohenjo-daro, Sindh, Pakistan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 27.33,
+          "longitude": 68.14
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Ne pas avoir trouvé de palais ne prouve pas qu’il n’y en avait pas. Un chercheur a proposé d’appeler « palais » de grandes maisons de Mohenjo-daro, et d’autres supposent des dirigeants. Le point de la carte est une ville parmi plusieurs.",
+        "en": "Not having found a palace does not prove that there was none. One researcher proposed calling some large houses at Mohenjo-daro “palaces”, and others suppose rulers. The point on the map is one city among several."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "De grandes villes sans roi connu",
+        "en": "Great cities with no known king"
+      },
+      "hominin:plainText": {
+        "fr": "Dans la région de l’Indus, au Pakistan et au nord-ouest de l’Inde actuels, de grandes villes existent il y a environ 4 600 à 3 900 ans. À Mohenjo-daro, au Pakistan, les maisons étaient reliées à un réseau pour évacuer l’eau. On n’y connaît ni palais ni tombe de roi.",
+        "en": "In the Indus region, in present-day Pakistan and north-west India, great cities existed about 4,600 to 3,900 years ago. At Mohenjo-daro, in Pakistan, houses were linked to a network that carried water away. No palace or king’s tomb is known there."
+      },
+      "hominin:plainOpen": {
+        "fr": "Qui dirigeait ces villes ? On ne le sait pas. Certains chercheurs pensent que le pouvoir y était partagé, d’autres imaginent des dirigeants qui ont laissé peu de traces.",
+        "en": "Who governed these cities? It is not known. Some researchers think that power was shared, others imagine rulers who left few traces."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "teouma",
+      "name": {
+        "fr": "Teouma, Vanuatu (~3 100 à 2 800 ans)",
+        "en": "Teouma, Vanuatu (~3,100 to 2,800 years)"
+      },
+      "hominin:icon": "🏺",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -3000,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "White et al., PNAS 107:15512 (2010) 10.1073/pnas.1005780107; Kinaston et al., PLoS ONE 9:e90376 (2014) 10.1371/journal.pone.0090376",
+      "description": {
+        "fr": "Cimetière puis village de la culture lapita, première présence humaine connue au Vanuatu. Les restes de repas contiennent des tortues terrestres géantes (Meiolaniidae), disparues de l’île d’Éfaté moins de 300 ans après l’arrivée des humains.",
+        "en": "Cemetery, then village, of the Lapita culture, the first known human presence in Vanuatu. Food remains include giant land turtles (Meiolaniidae), gone from Efate island within 300 years of people’s arrival."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Teouma, Efate, Vanuatu",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -17.79,
+          "longitude": 168.39
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La chasse et les porcs apportés par les humains sont des causes probables de cette disparition, pas des causes démontrées. Un seul site, étudié par des équipes liées.",
+        "en": "Hunting and the pigs people brought are likely causes of this extinction, not demonstrated ones. A single site, studied by related teams."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des navigateurs s’installent dans le Pacifique",
+        "en": "Seafarers settle in the Pacific"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le sud-ouest du Pacifique, au Vanuatu, en Nouvelle-Calédonie et aux Fidji actuels, des humains arrivent par la mer il y a environ 3 000 ans. À Teouma, au Vanuatu, on a retrouvé leur cimetière et les restes de leurs repas. Ils mangeaient des tortues terrestres géantes, aujourd’hui disparues.",
+        "en": "In the south-west Pacific, in present-day Vanuatu, New Caledonia and Fiji, people arrived by sea about 3,000 years ago. At Teouma, in Vanuatu, their cemetery and the remains of their meals were found. They ate giant land turtles, which no longer exist."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs apportés par les humains. Cela n’est pas démontré.",
+        "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs people brought. This is not demonstrated."
       }
     }
   ]
