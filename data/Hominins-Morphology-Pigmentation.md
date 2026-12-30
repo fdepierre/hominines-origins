@@ -456,6 +456,8 @@ The Homo sapiens view tells one story in four periods, for all regions together 
 
 Each text names a subregion with some of today's countries, then the site and its country. These subregions are plain landmarks, without strict limits: Ranis and Blätterhöhle are placed in Western Europe, though Ranis is often said to be in Central Europe. "Etc." means that the list is not complete. A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger groups" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
 
+The common text says "we, *Homo sapiens*" and recalls the hominin species born before us. "We" means the species as a whole: it does not make the people of a site the ancestors of a reader. The species named and their dates are those of their own sections: *H. habilis* and *H. erectus* appear long before us, *H. naledi* (335–241 ka) and the Neanderthals (from 400 ka) live when the story begins, and the last other species known here disappear before the third period. "Children are born of these encounters" rests on ancient DNA (Neanderthal and Denisovan sections, and "Movements shown on the map").
+
 **1. Born in Africa (from 315 ka).** Jebel Irhoud, then Omo Kibish and Herto (section 7). No trace is kept here for the other regions; Misliya and Fuyan are contested (see above).
 
 **2. Peopling the Earth (from 130 ka).** Dates, limits and levels are those of the table above. Africa: Blombos beads (chronology, `blombos-beads`).
