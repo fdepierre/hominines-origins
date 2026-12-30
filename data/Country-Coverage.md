@@ -90,9 +90,9 @@ When a milestone or a site is added to a reference document, change the status o
 | Djibouti | Found, not yet added | Candidate articles to be read in full. |
 | Eritrea | Found, not yet added | Candidate articles to be read in full. |
 | Ethiopia | In the references | Chronology: “*Ardipithecus ramidus*”, `lucy` (Hadar), `ledi-geraru`, `omo-kibish`. |
-| Kenya | In the references | Chronology: `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`. Species reference: section 7b2 (Panga ya Saidi). |
+| Kenya | In the references | Chronology: `orrorin`, `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`. Species reference: section 7b2 (Panga ya Saidi). |
 | Madagascar | Found, not yet added | Candidate articles to be read in full. |
-| Malawi | In the references | Species reference: section 7b3 (Hora 1). |
+| Malawi | In the references | Chronology: `uraha-jaw`. Species reference: section 7b3 (Hora 1). |
 | Mauritius | After 2 ka only | Gosling et al., *Biotropica* (2017). [10.1111/btp.12490](https://doi.org/10.1111/btp.12490). |
 | Mozambique | Found, not yet added | Candidate articles to be read in full. |
 | Rwanda | Found, not yet added | Candidate articles to be read in full. |
@@ -142,7 +142,7 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| Kazakhstan | In the references | Chronology: `botai`. Species reference: “First known presence of *Homo sapiens* by region” (Ushbulak). |
+| Kazakhstan | In the references | Chronology: `ushbulak`, `botai`. Species reference: “First known presence of *Homo sapiens* by region” (Ushbulak). |
 | Kyrgyzstan | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Obishir-5). |
 | Tajikistan | Found, not yet added | Candidate articles to be read in full. |
 | Turkmenistan | Found, not yet added | Candidate articles to be read in full. |
@@ -182,7 +182,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Laos | In the references | Chronology: `plain-of-jars`. Species reference: section 7b2 (Tam Pà Ling). |
 | Malaysia | Found, not yet added | Candidate articles to be read in full. |
 | Myanmar | Found, not yet added | Candidate articles to be read in full. |
-| Philippines | Found, not yet added | Candidate articles to be read in full. |
+| Philippines | In the references | Chronology: `luzonensis`. |
 | Singapore | Nothing found yet | No verified source found yet. |
 | Thailand | In the references | Chronology: `ban-non-wat`, `ban-chiang`. |
 | Timor-Leste | Found, not yet added | Candidate articles to be read in full. |
@@ -200,7 +200,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Nauru | Nothing found yet | No verified source found yet. |
 | New Zealand | After 2 ka only | Bunbury et al., *Proceedings of the National Academy of Sciences* (2022). [10.1073/pnas.2207609119](https://doi.org/10.1073/pnas.2207609119). |
 | Palau | Found, not yet added | Candidate articles to be read in full. |
-| Papua New Guinea | In the references | Chronology: `kuk-new-guinea`, `waim`. |
+| Papua New Guinea | In the references | Chronology: `ivane-valley`, `kuk-new-guinea`, `waim`. |
 | Samoa | Found, not yet added | Candidate articles to be read in full. |
 | Solomon Islands | Found, not yet added | Candidate articles to be read in full. |
 | Tonga | Found, not yet added | Candidate articles to be read in full. |
@@ -301,7 +301,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Saint Kitts and Nevis | Nothing found yet | No verified source found yet. |
 | Saint Lucia | After 2 ka only | Napolitano et al., *Science Advances* (2019). [10.1126/sciadv.aar7806](https://doi.org/10.1126/sciadv.aar7806). Modelled date, to be treated with caution. |
 | Saint Vincent and the Grenadines | Found, not yet added | Candidate articles to be read in full. |
-| Trinidad and Tobago | Found, not yet added | Candidate articles to be read in full. |
+| Trinidad and Tobago | In the references | Chronology: `banwari-trace`. |
 | Puerto Rico (territory) | In the references | Species reference: “Movements shown on the map” (Puerto Rico). |
 
 ### South America
@@ -316,7 +316,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Ecuador | Found, not yet added | Candidate articles to be read in full. |
 | Guyana | Found, not yet added | Candidate articles to be read in full. |
 | Paraguay | Found, not yet added | Candidate articles to be read in full. |
-| Peru | In the references | Chronology: `norte-chico`. Species reference: section 7c2 (Huaca Prieta). |
+| Peru | In the references | Chronology: `norte-chico`, `chavin`. Species reference: section 7c2 (Huaca Prieta). |
 | Suriname | Found, not yet added | Candidate articles to be read in full. |
 | Uruguay | Found, not yet added | Candidate articles to be read in full. |
 | Venezuela | Found, not yet added | Candidate articles to be read in full. |
