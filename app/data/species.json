@@ -2879,16 +2879,16 @@
           "lng": 35.5,
           "radius": 600000,
           "note": {
-            "fr": "Israël, territoires palestiniens, Liban, Syrie, Jordanie. Fossiles trouvés en Israël",
-            "en": "Israel, Palestinian territories, Lebanon, Syria, Jordan. Fossils found in Israel"
+            "fr": "Israël, territoires palestiniens, Liban, Syrie, Jordanie",
+            "en": "Israel, Palestinian territories, Lebanon, Syria, Jordan"
           }
         }
       ],
       "hominin:fossilSites": [
         {
           "name": {
-            "fr": "Skhul (Israël)",
-            "en": "Skhul (Israel)"
+            "fr": "Skhul (Levant)",
+            "en": "Skhul (Levant)"
           },
           "lat": 32.67,
           "lng": 35.07,
@@ -2899,8 +2899,8 @@
         },
         {
           "name": {
-            "fr": "Qafzeh (Israël)",
-            "en": "Qafzeh (Israel)"
+            "fr": "Qafzeh (Levant)",
+            "en": "Qafzeh (Levant)"
           },
           "lat": 32.7,
           "lng": 35.27,
@@ -2911,8 +2911,8 @@
         },
         {
           "name": {
-            "fr": "Tinshemet (Israël)",
-            "en": "Tinshemet (Israel)"
+            "fr": "Tinshemet (Levant)",
+            "en": "Tinshemet (Levant)"
           },
           "lat": 32.6,
           "lng": 34.97,
@@ -2989,16 +2989,16 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, au Levant. Cette région couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
-        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in the Levant. Today this region covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, au Levant. Cette région couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes de cette région. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in the Levant. Today this region covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in this region. They used ochre, a red colouring, probably wore shells and buried some of their dead."
       },
       "hominin:plainOpen": {
         "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "They do not seem to be the ancestors of people today: other departures from Africa followed. Their skin colour is assumed: we do not have their DNA."
       },
       "hominin:spokenText": {
-        "fr": "Certains Homo sapiens sortent tôt d’Afrique. Il y a environ 130 000 à 90 000 ans, ils vivaient au Levant, une région à l’est de la Méditerranée. Elle couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Une étude de 2020 leur attribue aussi des empreintes de pas en Arabie saoudite, vieilles d’environ 110 000 à 120 000 ans. Ils étaient grands : environ un mètre quatre-vingt-cinq pour les hommes, et un mètre soixante-dix pour les femmes. Ils utilisaient de l’ocre, un colorant rouge, et portaient sans doute des coquillages. Ils enterraient certains de leurs morts. Leur peau, sans doute très foncée, est supposée, car on n’a pas leur ADN. Ils ne semblent pas être les ancêtres des humains d’aujourd’hui. D’autres départs ont suivi.",
-        "en": "Some Homo sapiens left Africa early. About 130,000 to 90,000 years ago, they lived in the Levant, a region east of the Mediterranean. Today it covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. A 2020 study also links them to footprints in Saudi Arabia, about 110,000 to 120,000 years old. They were tall: about 185 centimetres for men, and 170 for women. They used ochre, a red colouring, and probably wore shells. They buried some of their dead. Their skin, probably very dark, is an assumption, because we do not have their DNA. They do not seem to be the ancestors of people today. Other departures followed."
+        "fr": "Certains Homo sapiens sortent tôt d’Afrique. Il y a environ 130 000 à 90 000 ans, ils vivaient au Levant, une région à l’est de la Méditerranée. Elle couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes de cette région. Une étude de 2020 leur attribue aussi des empreintes de pas en Arabie saoudite, vieilles d’environ 110 000 à 120 000 ans. Ils étaient grands : environ un mètre quatre-vingt-cinq pour les hommes, et un mètre soixante-dix pour les femmes. Ils utilisaient de l’ocre, un colorant rouge, et portaient sans doute des coquillages. Ils enterraient certains de leurs morts. Leur peau, sans doute très foncée, est supposée, car on n’a pas leur ADN. Ils ne semblent pas être les ancêtres des humains d’aujourd’hui. D’autres départs ont suivi.",
+        "en": "Some Homo sapiens left Africa early. About 130,000 to 90,000 years ago, they lived in the Levant, a region east of the Mediterranean. Today it covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in this region. A 2020 study also links them to footprints in Saudi Arabia, about 110,000 to 120,000 years old. They were tall: about 185 centimetres for men, and 170 for women. They used ochre, a red colouring, and probably wore shells. They buried some of their dead. Their skin, probably very dark, is an assumption, because we do not have their DNA. They do not seem to be the ancestors of people today. Other departures followed."
       }
     },
     {
@@ -3126,8 +3126,8 @@
         },
         {
           "name": {
-            "fr": "Manot (Israël)",
-            "en": "Manot (Israel)"
+            "fr": "Manot (Levant)",
+            "en": "Manot (Levant)"
           },
           "lat": 33.04,
           "lng": 35.2,
