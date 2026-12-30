@@ -2,12 +2,13 @@
 
 The app is online at <https://ho.lookingforanswers.eu/>.
 
-Read in this order. Every document below describes current policy.
+Read in this order. Every document below describes current policy, except `STORY_SEQUENCE.md`, whose sequences are still a proposal.
 
 | Document | What it is for |
 |----------|----------------|
 | [`DATA_LINEAGE.md`](DATA_LINEAGE.md) | How scientific knowledge travels through the repository: the three data layers, which one is authoritative for what, the sync commands, and the safeguards in place. Start here for anything about data flow. |
 | [`scientific-references.md`](scientific-references.md) | Curated bibliography grouped by topic. Every DOI resolves and matches its stated author and title. |
+| [`STORY_SEQUENCE.md`](STORY_SEQUENCE.md) | The three timelines, what each one shows, and the order of the scenes in its story: date, region, sentence, arrow. |
 | [`ROADMAP.md`](ROADMAP.md) | Planned and completed work. |
 
 ## Elsewhere in the repository
