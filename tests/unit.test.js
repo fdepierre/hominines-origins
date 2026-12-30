@@ -1048,6 +1048,32 @@ async function runUnitTests() {
     assert(st.gone, 'the periods stay in the Homo sapiens view');
   });
 
+  await test('The story of the Homo sapiens view tells the shared periods, then every region', async () => {
+    const st = await page.evaluate(() => {
+      setNarration(false);
+      setTimelineViewMode('sapiens');
+      showSapiensPeriod(SAPIENS_PERIODS[1]);
+      stepSpecies(1);
+      const farming = SAPIENS_PERIODS[2];
+      const out = {
+        moved: currentTime === farming.at,
+        common: _narration.period && _narration.period.period === 'farming' && _narration.period.region === null,
+        regions: _narration.queue.map((x) => x.region).join() === REGIONAL_LANES.map((l) => l.id).join(),
+        spoken: periodSpokenText({ period: 'farming', region: 'reg-west-asia' }),
+        shown: farming.regions['reg-west-asia'].en,
+      };
+      speakNextInQueue();
+      out.marked = [...document.querySelectorAll('.period-regions .is-told')].map((el) => el.dataset.regionText).join();
+      stopStory();
+      out.cleared = !document.querySelector('.is-told');
+      setTimelineViewMode('simple');
+      return out;
+    });
+    assert(st.moved && st.common && st.regions, 'Next goes to the next period: the common text, then the regions in the order of the rows');
+    assert(st.shown.includes('(Israel,') && !st.spoken.includes('(Israel,') && st.spoken.includes('Syria'), 'the list of countries is shown, not spoken');
+    assert(st.marked === 'reg-africa' && st.cleared, `the region being told is marked (${st.marked})`);
+  });
+
   // ─── close ────────────────────────────────────────────────────────────────
   await browser.close();
   return errors;

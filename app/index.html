@@ -2041,6 +2041,9 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
   .species-lane.species-lane--region .species-lane-label { font-size: 12px; line-height: 1; }
   .species-lane.species-lane--region:not(.is-label-inside) .species-lane-label { left: auto; right: calc(100% + 6px); }
 }
+.period-regions li.is-told { background: var(--color-surface-offset); box-shadow: inset 3px 0 0 var(--color-text); padding-left: var(--space-3); }
+.species-lane.species-lane--region.is-told { outline: 2px dashed var(--color-text); outline-offset: 0; z-index: 3; }
+.region-label-marker.is-told .continent-label-marker { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .species-lane.species-lane--region.is-zoomed { outline: 2px solid var(--color-text); outline-offset: 0; z-index: 3; }
 .species-lane--group:not(.active):not(.species-lane--region) {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
@@ -4300,7 +4303,7 @@ function sapiensPeriodAt(t) {
   return SAPIENS_PERIODS.filter(function (p) { return p.start <= t; }).pop() || SAPIENS_PERIODS[0];
 }
 
-/** The panel tells the period of all regions, until a card is asked for (map, Play, story buttons). */
+/** The panel and the story tell the period of all regions, until a card is asked for on the map. */
 let _periodPanelWanted = true;
 
 function periodPanelIsOn() {
@@ -4350,7 +4353,7 @@ function renderPeriodPanel() {
     '<p class="period-panel-date">' + esc(periodStartText(period)) + '</p>' +
     '<p class="period-panel-story">' + esc(pickLang(period.story, '')) + '</p>' +
     '<ul class="period-regions">' + REGIONAL_LANES.filter(function (lane) { return period.regions[lane.id]; }).map(function (lane) {
-      return '<li><button type="button" data-region="' + lane.id + '">' + esc(groupLaneTimelineLabel(lane)) + '</button><p>' +
+      return '<li data-region-text="' + lane.id + '"><button type="button" data-region="' + lane.id + '">' + esc(groupLaneTimelineLabel(lane)) + '</button><p>' +
         esc(pickLang(period.regions[lane.id], '')) + '</p></li>';
     }).join('') + '</ul>' +
     (period.elsewhere ? '<p class="period-panel-note">' + esc(pickLang(period.elsewhere, '')) + '</p>' : '') +
@@ -4360,6 +4363,7 @@ function renderPeriodPanel() {
     btn.addEventListener('click', function () { zoomToRegion(btn.dataset.region); });
   });
   syncSapiensPeriod();
+  markToldRegion();
 }
 
 /** Period names above the rows of the Homo sapiens view, each from its beginning. */
@@ -4553,7 +4557,8 @@ function setTimelineViewMode(mode) {
     // The view chooses the story: tell the species on stage again, in short or in full.
     const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
     clearNarration();
-    narrateSpecies(onStage, true);
+    if (tellsPeriods()) narratePeriod();
+    else narrateSpecies(onStage || speciesToTell(), true);
   }
 }
 
@@ -4567,7 +4572,7 @@ function enterOrLeaveSapiensView() {
     _timeBeforeSapiensView = null;
     zoomToRegion(null);
   }
-  _periodPanelWanted = !storyIsRunning();
+  _periodPanelWanted = true;
   _mapFocusSpeciesIds = null;
   _lastVisibleIds = '';
   setTime(time);
@@ -8864,7 +8869,7 @@ function moveNeedleTo(time) {
     if (periodPanelIsOn()) renderPeriodPanel();
   }
   setTime(time);
-  if (_narration.solo && _narration.id && !speciesOnStage(_narration.id)) { _narration.solo = false; clearNarration(); }
+  if (_narration.solo && !narrationIsOnStage()) { _narration.solo = false; clearNarration(); }
   if (isPlaying) { _introHoldUntil = 0; narrateAfterJump(); return; } // the next Play tick takes care of the figures
   _narration.moved = true;
   _figuresFollowNeedle = true;
@@ -9129,8 +9134,7 @@ function startPlay() {
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
   const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
-  _periodPanelWanted = false; // the panel shows what is told
-  if (timelineViewMode === 'sapiens' && selectedSpecies) renderPanel(selectedSpecies);
+  _periodPanelWanted = true; // the panel shows what is told
   if (freshStart) {
     clearAllWalkingFigures();
     _seenArrivalIds.clear();
@@ -9144,6 +9148,7 @@ function startPlay() {
   // Play tells the story of every species, seen from the world view, even when one had been picked before.
   _keepMapViewUntil = 0;
   if (_zoomedRegionId) { _zoomedRegionId = null; syncZoomedRegion(); }
+  if (periodPanelIsOn()) renderPeriodPanel();
   clearMapSpeciesFocus();
   showWholeStory();
 
@@ -9154,7 +9159,7 @@ function startPlay() {
   if (fromTheBeginning) {
     _narration.moved = false;
     tellStoryWarning();
-    if (timelineViewMode === 'sapiens') narrateSpecies(selectedSpecies); // already there at the first date: it will not “arrive”
+    if (tellsPeriods()) narratePeriod(); // already begun at the first date
   }
   else resumeNarration();
 
@@ -9191,8 +9196,13 @@ function startPlay() {
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
     const movements = spokenMovementsArriving(currentTime, linearToTime(newLinear));
+    const periodBefore = sapiensPeriodAt(currentTime);
     setTime(linearToTime(newLinear));
     checkAndSpawnFigures(); // spawn figures for newly visible species
+    if (tellsPeriods()) {
+      if (sapiensPeriodAt(currentTime) !== periodBefore) narratePeriod();
+      return;
+    }
     arrivals.forEach(function (s) { narrateSpecies(s); });
     movements.forEach(function (x) { queueNarration(x.species, x.index); });
   };
@@ -9273,6 +9283,8 @@ function startTimelineFromOrigin() {
 // Two stories. Simple view: the storyText of a few species, one or two sentences each, told fast.
 // Detailed view: every species, with its spokenText, or its plainText when it has none; a
 // movement with a spokenText is told on its own, once its arrow is on the map.
+// Homo sapiens view: the periods shared by all regions, the common text first, then each region in turn. A card
+// opened from the map is still told on its own.
 // Without the voice, Play still tells the story: the subtitles stay long enough to be read.
 // Texts are spoken a few sentences at a time: Chrome cuts long utterances with
 // online voices, and Pause can then resume at the same place.
@@ -9285,6 +9297,8 @@ const _narration = {
   solo: false,       // one species is being told outside Play, by a click on it or Previous / Next
   brief: false,      // the short story of the simple view is being told
   movement: null,    // index of the movement being told, null when it is the species itself
+  period: null,      // { period, region } being told in the Homo sapiens view; region is null for the text shared by all
+  lastPeriod: null,  // id of the last period told to its end
   text: null,        // text of the introduction, or warning of the story, being read
   parts: [], part: 0,
   busy: false,       // a text has begun and is not finished, even if paused
@@ -9305,6 +9319,10 @@ const _narration = {
 /** With the voice at any time; without it, as subtitles, during Play or when one species is told. */
 function narrationActive() {
   return _narration.on || isPlaying || _narration.solo;
+}
+
+function tellsPeriods() {
+  return timelineViewMode === 'sapiens' && _periodPanelWanted;
 }
 
 function tellsShortStory() {
@@ -9403,8 +9421,25 @@ function spokenMovementsArriving(from, to) {
   return out;
 }
 
+/** False once the date has left the species or the period being told. */
+function narrationIsOnStage() {
+  const n = _narration;
+  if (n.period) return n.period.period === sapiensPeriodAt(currentTime).id;
+  return !n.id || !!speciesOnStage(n.id);
+}
+
+/** Text of a period, or of one region in it. Lists of today's countries stay in the panel: ten of them are too long to hear. */
+function periodSpokenText(item) {
+  const period = sapiensPeriodAt(currentTime);
+  if (period.id !== item.period) return '';
+  if (!item.region) return pickLang(period.name, '') + '. ' + pickLang(period.story, '');
+  const text = item.region === 'elsewhere' ? period.elsewhere : period.regions[item.region];
+  return text ? pickLang(text, '').replace(/ \([^()]*,[^()]*\)/g, '') : '';
+}
+
 /** What the voice says for a queue item, '' when there is nothing to say now. */
 function narrationText(item) {
+  if (item.period) return periodSpokenText(item);
   const s = speciesOnStage(item.id);
   if (!s) return '';
   if (item.brief) return s.storyText || s.plainText || '';
@@ -9426,6 +9461,7 @@ function hushBrowser() {
 function clearNarration() {
   hushBrowser();
   _narration.queue = [];
+  _narration.period = null;
   _narration.busy = false;
   _narration.id = null;
   _narration.movement = null;
@@ -9436,6 +9472,7 @@ function clearNarration() {
   _narration.sayBubble = false;
   _narration.displayedAt = 0;
   showSubtitle('');
+  markToldRegion();
   syncTellButton();
 }
 
@@ -9451,8 +9488,24 @@ function showSubtitle(text, lang) {
   if (lang) el.lang = lang;
 }
 
-/** Read a species or one of its movements, a text of the introduction, or "Voice on" without either. */
-function beginNarration(id, text, movement, brief) {
+/** Point at the region being told: its text in the panel, its row and its name on the map. */
+function markToldRegion() {
+  const region = _narration.period && _narration.period.region;
+  document.querySelectorAll('[data-region-text], .species-lane--region, .region-label-marker').forEach(function (el) {
+    const on = !!region && (el.dataset.regionText || el.dataset.id || el.dataset.regionId) === region;
+    el.classList.toggle('is-told', on);
+    if (!on || !el.dataset.regionText) return;
+    // Only the panel scrolls: on a phone it may be off screen, and scrollIntoView would drag the whole page.
+    const panel = document.getElementById('side-panel');
+    const box = panel.getBoundingClientRect();
+    const at = el.getBoundingClientRect();
+    const by = at.top < box.top ? at.top - box.top - 8 : at.bottom > box.bottom ? at.bottom - box.bottom + 8 : 0;
+    if (by) panel.scrollBy({ top: by, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+}
+
+/** Read a species or one of its movements, a period, a text of the introduction, or "Voice on" without any. */
+function beginNarration(id, text, movement, brief, period) {
   const n = _narration;
   hushBrowser();
   const run = n.run;
@@ -9460,18 +9513,20 @@ function beginNarration(id, text, movement, brief) {
   n.movement = movement === undefined ? null : movement;
   n.brief = !!brief;
   n.text = text || null;
+  n.period = period || null;
   n.parts = [];
   n.part = 0;
   n.busy = true;
   n.talking = true;
   n.blocked = false;
   showSubtitle('');
-  if (id === null && !n.text) {
+  markToldRegion();
+  if (id === null && !n.text && !n.period) {
     n.parts = sentencesOf(document.getElementById('voice-on-text').textContent);
     speakSentence();
     return;
   }
-  const source = (n.text || narrationText({ id: id, movement: n.movement, brief: n.brief })).replace(/\s+/g, ' ').trim();
+  const source = (n.text || narrationText(n.period || { id: id, movement: n.movement, brief: n.brief })).replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
     // A bubble is short: read it in one go, because browsers leave a silence between two sentences sent apart.
@@ -9505,7 +9560,9 @@ function speakNextInQueue() {
   n.id = null;
   n.movement = null;
   n.text = null;
+  n.period = null;
   showSubtitle('');
+  markToldRegion();
   if (n.sayBubble) {
     n.sayBubble = false;
     narrateIntroduction(demoController.bubbleText());
@@ -9515,6 +9572,12 @@ function speakNextInQueue() {
     const item = n.queue.shift();
     if (item.text) { beginNarration(null, item.text); return; }
     if (!narrationText(item)) continue;
+    if (item.period) {
+      if (!n.queue.length) n.lastPeriod = item.period;
+      beginNarration(null, null, null, false, item);
+      syncTellButton();
+      return;
+    }
     const s = speciesOnStage(item.id);
     n.lastId = s.id;
     // The panel shows what is being read.
@@ -9576,7 +9639,7 @@ function speakSentence() {
     if (run !== n.run) return;
     n.heard = true;
     // The bubbles of the introduction are already on display.
-    if (n.id || (n.text && !demoController.isActive())) showSubtitle(text, choice.lang);
+    if (n.id || n.period || (n.text && !demoController.isActive())) showSubtitle(text, choice.lang);
     clearTimeout(n.timer);
     n.timer = setTimeout(next, 8000 + text.length * 300);
   };
@@ -9637,6 +9700,19 @@ function narrateSpecies(species, asked) {
   });
 }
 
+/** Tell the period of the current date: what all regions share, then each region on the way from Africa. */
+function narratePeriod() {
+  const n = _narration;
+  if (!narrationActive()) return;
+  const period = sapiensPeriodAt(currentTime);
+  n.lastPeriod = null;
+  const regions = REGIONAL_LANES.map(function (lane) { return lane.id; }).filter(function (id) { return period.regions[id]; });
+  [null].concat(regions, period.elsewhere ? ['elsewhere'] : []).forEach(function (region) {
+    n.queue.push({ period: period.id, region: region });
+  });
+  if (!n.busy) speakNextInQueue();
+}
+
 function queueNarration(species, movement, brief) {
   const n = _narration;
   if (!narrationActive()) return;
@@ -9648,7 +9724,7 @@ function queueNarration(species, movement, brief) {
 
 /** Read the species on display now, in place of whatever was being read. */
 function narrateDisplayedSpecies() {
-  if (!selectedSpecies || _demoLockSelection || _clickStoppedStory) return;
+  if (!selectedSpecies || _demoLockSelection || _clickStoppedStory || tellsPeriods()) return;
   if (_narration.talking && _narration.brief === tellsShortStory() && _narration.id === selectedSpecies.id) return;
   if (!isPlaying) _narration.solo = _narration.on;
   if (!narrationActive()) { clearNarration(); return; }
@@ -9666,10 +9742,11 @@ function narrateAfterJump() {
 /** Called at each tick of Play. */
 function updateNarration() {
   const n = _narration;
-  if (n.id && !speciesOnStage(n.id)) { hushBrowser(); speakNextInQueue(); }
+  if (!narrationIsOnStage()) { hushBrowser(); speakNextInQueue(); }
   if (n.displayedAt && performance.now() >= n.displayedAt) {
     n.displayedAt = 0;
-    narrateSpecies(speciesToTell());
+    if (tellsPeriods()) narratePeriod();
+    else narrateSpecies(speciesToTell());
   }
 }
 
@@ -9685,13 +9762,18 @@ function resumeNarration() {
   if (n.moved) {
     n.moved = false;
     clearNarration();
-    narrateSpecies(speciesToTell());
+    if (tellsPeriods()) narratePeriod();
+    else narrateSpecies(speciesToTell());
     return;
   }
-  if (n.id && !speciesOnStage(n.id)) { clearNarration(); }
+  if (!narrationIsOnStage()) { clearNarration(); }
   const told = n.id && speciesOnStage(n.id); // the panel shows what is being read, even if another species was looked at meanwhile
   if (told && (!selectedSpecies || selectedSpecies.id !== told.id)) selectSpecies(told);
   if (n.busy && !n.talking) retryNarration();
+  if (tellsPeriods()) {
+    if (!n.busy && n.lastPeriod !== sapiensPeriodAt(currentTime).id) narratePeriod();
+    return;
+  }
   if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
     narrateSpecies(selectedSpecies);
   }
@@ -9701,12 +9783,13 @@ function resumeNarration() {
 function retryNarration() {
   _narration.blocked = false;
   if (_narration.parts.length) speakSentence();
-  else beginNarration(_narration.id, _narration.text, _narration.movement, _narration.brief);
+  else beginNarration(_narration.id, _narration.text, _narration.movement, _narration.brief, _narration.period);
 }
 
 function narrationHoldsNeedle(nextTime) {
   const n = _narration;
   if (!narrationActive() || !n.busy || n.blocked) return false;
+  if (tellsPeriods()) return !!n.text || nextTime === Infinity || sapiensPeriodAt(nextTime) !== sapiensPeriodAt(currentTime);
   if (n.queue.length || nextTime === Infinity) return true;
   const s = n.id && speciesOnStage(n.id);
   return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).some(function (x) { return !tellsShortStory() || x.storyText; })
@@ -9717,7 +9800,7 @@ function narrationHoldsNeedle(nextTime) {
 function restartNarrationInNewLanguage() {
   const n = _narration;
   if (!n.busy) return;
-  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyWarning() : n.text, n.movement, n.brief);
+  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyWarning() : n.text, n.movement, n.brief, n.period);
   else n.parts = [];
 }
 
@@ -9743,6 +9826,7 @@ function toggleNarration() {
   if (!n.on) {
     if (warning) tellStoryWarning();
     else if (isPlaying) resumeNarration();
+    else if (n.solo && tellsPeriods()) narratePeriod();
     else if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
     return;
   }
@@ -9752,7 +9836,8 @@ function toggleNarration() {
   beginNarration(null); // said at once: it confirms that the sound works
   if (n.sayBubble) return;
   if (warning) n.queue.push({ text: storyWarning() });
-  if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+  if (tellsPeriods()) { if (n.solo || isPlaying) narratePeriod(); }
+  else if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
   else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
@@ -9829,8 +9914,22 @@ function syncTellButton() {
   b.setAttribute('aria-label', s.label);
 }
 
-/** Previous / next buttons of both stories. The short one only stops at the species it tells. */
+/** Previous / next in the Homo sapiens view: from one shared period to the next. */
+function stepPeriod(step) {
+  const target = SAPIENS_PERIODS[SAPIENS_PERIODS.indexOf(sapiensPeriodAt(currentTime)) + step];
+  if (!target) return;
+  clearMapSpeciesFocus();
+  _introHoldUntil = 0;
+  if (isPlaying) moveNeedleTo(target.start); // from its beginning: the regions fill up while it is told
+  else showSapiensPeriod(target);
+  clearNarration();
+  _narration.solo = !isPlaying;
+  narratePeriod();
+}
+
+/** Previous / next buttons of the stories. The short one only stops at the species it tells. */
 function stepSpecies(step) {
+  if (timelineViewMode === 'sapiens') { stepPeriod(step); return; }
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
   const order = SPECIES_DATA.filter(speciesInView).filter(function (s) { return s.id === id || !tellsShortStory() || s.storyText; })
     .sort(function (a, b) { return a.start - b.start; });
@@ -9839,7 +9938,6 @@ function stepSpecies(step) {
   if (!target) return;
   clearMapSpeciesFocus();
   moveNeedleTo(target.start);
-  _periodPanelWanted = false; // the card of what is told
   _introHoldUntil = 0;
   clearNarration();
   _narration.solo = !isPlaying;
