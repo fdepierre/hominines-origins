@@ -135,7 +135,7 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 | `location.geo` | `latitude` / `longitude` → `lat`, `lng` |
 | `hominin:dateYearsBP` | Years BP (negative) → `time` |
 | `hominin:dateReference` | Display citation **and** DOI, with the first-author surname on the same line |
-| `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. |
+| `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. Such a milestone is left out of the Discovery view (`eventsInView()`). |
 | `hominin:lastReviewed` | Optional ISO date. Copied by `adaptEvent()`. |
 | `hominin:uncertaintyNote` | Optional `{en,fr}` note (e.g. date vs phylogeny). Shown in the scientific part of the card; does **not** replace `description`. `adaptEvent()` unwraps it with `pickLang()`. |
 | `hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: title, short summary, what is still unsettled. See *Plain texts* below. Copied by `adaptEvent()` as `plainTitle`, `plainText`, `plainOpen`. |
