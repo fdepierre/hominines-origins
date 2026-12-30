@@ -38,12 +38,12 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| Algeria | Found, not yet added | Candidate articles to be read in full. |
-| Egypt | Found, not yet added | Candidate articles to be read in full. |
-| Libya | In the references | Species reference: section 7b3 (Takarkori). |
+| Algeria | In the references | Chronology: `ain-boucherit`. |
+| Egypt | In the references | Chronology: `hierakonpolis`. |
+| Libya | In the references | Chronology: `takarkori-milk`. Species reference: section 7b3 (Takarkori). |
 | Morocco | In the references | Chronology: `thomas-quarry`, `jebel-irhoud`, `beads-nassarius` (Taforalt). Species reference: section 7b3 (Taforalt, Kaf Taht el-Ghar). |
 | Tunisia | Found, not yet added | Candidate articles to be read in full. |
-| Sudan | In the references | Species reference: section 7b3 (KG23). |
+| Sudan | In the references | Chronology: `kg23-sorghum`. Species reference: section 7b3 (KG23). |
 | Western Sahara | Found, not yet added | Candidate articles to be read in full. |
 
 ### West Africa
@@ -53,13 +53,13 @@ When a milestone or a site is added to a reference document, change the status o
 | Benin | Found, not yet added | Candidate articles to be read in full. |
 | Burkina Faso | Found, not yet added | Candidate articles to be read in full. |
 | Cape Verde | After 2 ka only | Gaiser et al., *Proceedings of the Royal Society B* (2026). [10.1098/rspb.2026.2028](https://doi.org/10.1098/rspb.2026.2028). |
-| Côte d'Ivoire | Found, not yet added | Candidate articles to be read in full. |
+| Côte d'Ivoire | In the references | Chronology: `bete-i`. |
 | Gambia | Nothing found yet | No verified source found yet. |
 | Ghana | Found, not yet added | Candidate articles to be read in full. |
 | Guinea | Nothing found yet | No verified source found yet. |
 | Guinea-Bissau | Nothing found yet | No verified source found yet. |
 | Liberia | Nothing found yet | No verified source found yet. |
-| Mali | In the references | Species reference: section 7b3 (MK36). |
+| Mali | In the references | Chronology: `mali-pearl-millet`. Species reference: section 7b3 (MK36). |
 | Mauritania | Found, not yet added | Candidate articles to be read in full. |
 | Niger | In the references | Species reference: section 7b3 (Gobero). |
 | Nigeria | Found, not yet added | Candidate articles to be read in full. |
@@ -72,11 +72,11 @@ When a milestone or a site is added to a reference document, change the status o
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
 | Angola | Found, not yet added | Candidate articles to be read in full. |
-| Cameroon | In the references | Species reference: section 7b3 (Shum Laka). |
+| Cameroon | In the references | Chronology: `shum-laka`. Species reference: section 7b3 (Shum Laka). |
 | Central African Republic | Found, not yet added | Candidate articles to be read in full. |
 | Chad | In the references | Chronology: “Toumaï”. Species reference: section 0a (Toros-Menalla). |
 | Republic of the Congo | Found, not yet added | Candidate articles to be read in full. |
-| Democratic Republic of the Congo | Found, not yet added | Candidate articles to be read in full. |
+| Democratic Republic of the Congo | In the references | Chronology: `ishango-molar`. |
 | Equatorial Guinea | Found, not yet added | Candidate articles to be read in full. |
 | Gabon | Found, not yet added | Candidate articles to be read in full. |
 | São Tomé and Príncipe | After 2 ka only | Ciccarella et al., *Molecular Biology and Evolution* (2025). [10.1093/molbev/msaf156](https://doi.org/10.1093/molbev/msaf156). |
@@ -90,7 +90,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Djibouti | Found, not yet added | Candidate articles to be read in full. |
 | Eritrea | Found, not yet added | Candidate articles to be read in full. |
 | Ethiopia | In the references | Chronology: “*Ardipithecus ramidus*”, `lucy` (Hadar), `ledi-geraru`, `omo-kibish`. |
-| Kenya | In the references | Chronology: `lomekwi`, `oldowayen`, `acheulean`. Species reference: section 7b2 (Panga ya Saidi). |
+| Kenya | In the references | Chronology: `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`. Species reference: section 7b2 (Panga ya Saidi). |
 | Madagascar | Found, not yet added | Candidate articles to be read in full. |
 | Malawi | In the references | Species reference: section 7b3 (Hora 1). |
 | Mauritius | After 2 ka only | Gosling et al., *Biotropica* (2017). [10.1111/btp.12490](https://doi.org/10.1111/btp.12490). |
