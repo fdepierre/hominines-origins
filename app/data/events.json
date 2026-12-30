@@ -1025,8 +1025,8 @@
         "en": "The first people of Australia"
       },
       "hominin:plainText": {
-        "fr": "Au nord de l’Australie, un site occupé par des humains a été daté d’environ 65 000 ans. Pour y arriver, il fallait traverser la mer. L’étude des gènes donne plutôt une arrivée il y a environ 60 000 ans, voire plus tard.",
-        "en": "In northern Australia, a site occupied by humans was dated to about 65,000 years ago. Getting there meant crossing the sea. The study of genes points instead to an arrival about 60,000 years ago, or even later."
+        "fr": "Au nord de l’Australie, un site occupé par des Homo sapiens a été daté d’environ 65 000 ans. Pour y arriver, il fallait traverser la mer. L’étude des gènes donne plutôt une arrivée il y a environ 60 000 ans, voire plus tard.",
+        "en": "In northern Australia, a site occupied by Homo sapiens was dated to about 65,000 years ago. Getting there meant crossing the sea. The study of genes points instead to an arrival about 60,000 years ago, or even later."
       },
       "hominin:plainOpen": {
         "fr": "Les deux méthodes ne donnent pas la même date, et on ne sait pas encore pourquoi.",
@@ -1110,8 +1110,8 @@
         "en": "Living in the tropical rainforest"
       },
       "hominin:plainText": {
-        "fr": "En Asie du Sud, des humains vivent dans la forêt tropicale il y a environ 48 000 ans. Dans la grotte de Fa-Hien Lena, au sud-ouest du Sri Lanka, on a retrouvé des pointes en os et des perles en coquillage. Ces pointes ont peut-être servi à chasser avec un arc.",
-        "en": "In South Asia, people were living in the tropical rainforest about 48,000 years ago. In Fa-Hien Lena cave, in the south-west of Sri Lanka, bone points and shell beads were found. These points may have been used to hunt with a bow."
+        "fr": "En Asie du Sud, nous, les Homo sapiens, vivons dans la forêt tropicale il y a environ 48 000 ans. Dans la grotte de Fa-Hien Lena, au sud-ouest du Sri Lanka, on a retrouvé des pointes en os et des perles en coquillage. Ces pointes ont peut-être servi à chasser avec un arc.",
+        "en": "In South Asia, we, Homo sapiens, were living in the tropical rainforest about 48,000 years ago. In Fa-Hien Lena cave, in the south-west of Sri Lanka, bone points and shell beads were found. These points may have been used to hunt with a bow."
       },
       "hominin:plainOpen": {
         "fr": "Aucun arc n’a été retrouvé : son usage est déduit de la forme et de l’usure des pointes. Ce site repose surtout sur une seule étude.",
@@ -1263,8 +1263,8 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
       "description": {
-        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Des humains sont présents au lac Mungo dès 50 à 46 ka.",
-        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Humans were present at Lake Mungo by 50 to 46 ka."
+        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka.",
+        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka."
       },
       "location": {
         "@type": "Place",
@@ -1285,8 +1285,8 @@
         "en": "Two graves beside a lake"
       },
       "hominin:plainText": {
-        "fr": "Dans le sud-est de l’Australie, des humains enterrent leurs morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge.",
-        "en": "In south-eastern Australia, people buried their dead with care about 40,000 years ago. At Lake Mungo, one person’s body was burnt before burial. Another body was laid with ochre, a red earth."
+        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge.",
+        "en": "In south-eastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, one person’s body was burnt before burial. Another body was laid with ochre, a red earth."
       },
       "hominin:plainOpen": {
         "fr": "Une étude plus ancienne donnait environ 62 000 ans à l’une des tombes. De nouvelles mesures, en 2003, ont ramené les deux à environ 40 000 ans.",
@@ -1325,8 +1325,8 @@
         "en": "The animals of Chauvet Cave"
       },
       "hominin:plainText": {
-        "fr": "En Ardèche, les parois d’une grotte portent de grands dessins d’animaux, comme des lions et des rhinocéros. Plus de 250 mesures montrent que des humains y sont venus à deux époques : d’abord il y a environ 37 000 à 33 500 ans, puis il y a 31 000 à 28 000 ans.",
-        "en": "In the Ardèche, France, the walls of a cave bear large drawings of animals such as lions and rhinoceroses. More than 250 measurements show that people came there in two periods: first about 37,000 to 33,500 years ago, then 31,000 to 28,000 years ago."
+        "fr": "En Ardèche, les parois d’une grotte portent de grands dessins d’animaux, comme des lions et des rhinocéros. Plus de 250 mesures montrent que nous, les Homo sapiens, y sommes venus à deux époques : d’abord il y a environ 37 000 à 33 500 ans, puis il y a 31 000 à 28 000 ans.",
+        "en": "In the Ardèche, France, the walls of a cave bear large drawings of animals such as lions and rhinoceroses. More than 250 measurements show that we, Homo sapiens, came there in two periods: first about 37,000 to 33,500 years ago, then 31,000 to 28,000 years ago."
       },
       "hominin:plainOpen": {
         "fr": "Les chercheurs discutent encore de la culture à laquelle appartenaient ces artistes : certains la jugent plus récente.",
@@ -1410,8 +1410,8 @@
         "en": "Living north of the Arctic Circle"
       },
       "hominin:plainText": {
-        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, des humains vivaient déjà au nord du cercle polaire il y a environ 31 600 ans. À Yana, ils ont laissé des outils de pierre, des objets en os et en ivoire, et des dents de lait.",
-        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, people already lived north of the Arctic Circle about 31,600 years ago. At Yana, they left stone tools, bone and ivory objects, and milk teeth."
+        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, nous, les Homo sapiens, vivions déjà au nord du cercle polaire il y a environ 31 600 ans. À Yana, nous avons laissé des outils de pierre, des objets en os et en ivoire, et des dents de lait.",
+        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, we, Homo sapiens, already lived north of the Arctic Circle about 31,600 years ago. At Yana, we left stone tools, bone and ivory objects, and milk teeth."
       },
       "hominin:plainOpen": {
         "fr": "D’autres groupes ont vécu ensuite dans la région. On ne retrouve aujourd’hui que des traces de l’ADN des habitants de Yana.",
@@ -1451,12 +1451,12 @@
         "en": "A cave in Mexico: tools or broken stones?"
       },
       "hominin:plainText": {
-        "fr": "Dans une grotte de montagne, des chercheurs ont décrit environ 1 900 pierres taillées, dans des couches vieilles de 19 000 à 26 500 ans. Si ce sont bien des outils, des humains vivaient en Amérique bien plus tôt qu’on ne le pensait.",
-        "en": "In a mountain cave, researchers described about 1,900 worked stones, in layers 19,000 to 26,500 years old. If they really are tools, people lived in the Americas much earlier than was thought."
+        "fr": "Dans une grotte de montagne, des chercheurs ont décrit environ 1 900 pierres taillées, dans des couches vieilles de 19 000 à 26 500 ans. Si ce sont bien des outils, nous, les Homo sapiens, vivions en Amérique bien plus tôt qu’on ne le pensait.",
+        "en": "In a mountain cave, researchers described about 1,900 worked stones, in layers 19,000 to 26,500 years old. If they really are tools, we, Homo sapiens, lived in the Americas much earlier than was thought."
       },
       "hominin:plainOpen": {
-        "fr": "D’autres chercheurs ne sont pas convaincus que des humains aient vécu là à cette époque.",
-        "en": "Other researchers are not convinced that people lived there at that time."
+        "fr": "D’autres chercheurs ne sont pas convaincus que nous, les Homo sapiens, ayons vécu là à cette époque.",
+        "en": "Other researchers are not convinced that we, Homo sapiens, lived there at that time."
       }
     },
     {
@@ -1537,8 +1537,8 @@
         "en": "Footprints of children and teenagers by a lake"
       },
       "hominin:plainText": {
-        "fr": "Au Nouveau-Mexique, des humains ont marché pieds nus dans la boue, au bord d’un lac aujourd’hui disparu. Beaucoup de traces semblent être celles d’enfants et d’adolescents. Elles sont datées de 21 700 à 23 500 ans : elles compteraient parmi les plus anciennes traces humaines d’Amérique.",
-        "en": "In New Mexico, people walked barefoot in the mud beside a lake that has since disappeared. Many of the tracks seem to be those of children and teenagers. They are dated to 21,700 to 23,500 years ago, which would place them among the oldest human traces in the Americas."
+        "fr": "Au Nouveau-Mexique, nous, les Homo sapiens, avons marché pieds nus dans la boue, au bord d’un lac aujourd’hui disparu. Beaucoup de traces semblent être celles d’enfants et d’adolescents. Elles sont datées de 21 700 à 23 500 ans : elles compteraient parmi les plus anciennes traces humaines d’Amérique.",
+        "en": "In New Mexico, we, Homo sapiens, walked barefoot in the mud beside a lake that has since disappeared. Many of the tracks seem to be those of children and teenagers. They are dated to 21,700 to 23,500 years ago, which would place them among the oldest human traces in the Americas."
       },
       "hominin:plainOpen": {
         "fr": "Des chercheurs ont contesté ces dates en 2022, puis d’autres mesures les ont appuyées. Les recherches continuent : des milliers de traces n’ont pas encore été étudiées.",
@@ -1577,12 +1577,12 @@
         "en": "The paintings of Lascaux cave"
       },
       "hominin:plainText": {
-        "fr": "En Dordogne, des humains ont couvert de peintures les parois d’une grotte. Des restes de rennes retrouvés sur place ont entre 21 000 et 21 500 ans. On suppose que les peintures datent de la même époque, mais elles n’ont pas été datées directement.",
-        "en": "In the Dordogne, France, people covered the walls of a cave with paintings. Reindeer remains found there are 21,000 to 21,500 years old. The paintings are assumed to date from the same time, but they have not been dated directly."
+        "fr": "En Dordogne, nous, les Homo sapiens, avons couvert de peintures les parois d’une grotte. Des restes de rennes retrouvés sur place ont entre 21 000 et 21 500 ans. On suppose que les peintures datent de la même époque, mais elles n’ont pas été datées directement.",
+        "en": "In the Dordogne, France, we, Homo sapiens, covered the walls of a cave with paintings. Reindeer remains found there are 21,000 to 21,500 years old. The paintings are assumed to date from the same time, but they have not been dated directly."
       },
       "hominin:plainOpen": {
-        "fr": "Les chercheurs discutent encore de leur âge et du groupe humain qui les a peintes.",
-        "en": "Their age, and which group of people painted them, are still discussed."
+        "fr": "Les chercheurs discutent encore de leur âge et du groupe d’Homo sapiens qui les a peintes.",
+        "en": "Their age, and which group of Homo sapiens painted them, are still discussed."
       }
     },
     {
@@ -1618,8 +1618,8 @@
         "en": "Stone points south of the ice sheets"
       },
       "hominin:plainText": {
-        "fr": "Près d’une rivière de l’Idaho, des humains ont laissé des pointes de pierre dans des fosses, il y a environ 16 000 ans. À cette époque, d’immenses glaciers barraient encore l’intérieur du Canada. Ces humains sont peut-être arrivés par la côte du Pacifique.",
-        "en": "Near a river in Idaho, people left stone points in pits about 16,000 years ago. At that time, huge ice sheets still blocked the interior of Canada. These people may have come along the Pacific coast."
+        "fr": "Près d’une rivière de l’Idaho, nous, les Homo sapiens, avons laissé des pointes de pierre dans des fosses, il y a environ 16 000 ans. À cette époque, d’immenses glaciers barraient encore l’intérieur du Canada. Nous sommes peut-être arrivés par la côte du Pacifique.",
+        "en": "Near a river in Idaho, we, Homo sapiens, left stone points in pits about 16,000 years ago. At that time, huge ice sheets still blocked the interior of Canada. We may have come along the Pacific coast."
       },
       "hominin:plainOpen": {
         "fr": "L’âge du site a été critiqué, et le lien proposé avec le Japon est discuté.",
@@ -1704,8 +1704,8 @@
         "en": "A single step, in Chile"
       },
       "hominin:plainText": {
-        "fr": "Au Chili, des chercheurs ont trouvé une trace qui ressemble à celle d’un pied nu d’adulte. Le bois, les graines et les os de la même couche ont environ 15 600 ans. Si elle est humaine, des humains avaient alors déjà atteint le sud du continent.",
-        "en": "In Chile, researchers found a mark that looks like the bare foot of an adult. The wood, seeds and bones in the same layer are about 15,600 years old. If it is human, people had already reached the south of the continent by then."
+        "fr": "Au Chili, des chercheurs ont trouvé une trace qui ressemble à celle d’un pied nu d’adulte. Le bois, les graines et les os de la même couche ont environ 15 600 ans. Si elle est humaine, nous, les Homo sapiens, avions alors déjà atteint le sud du continent.",
+        "en": "In Chile, researchers found a mark that looks like the bare foot of an adult. The wood, seeds and bones in the same layer are about 15,600 years old. If it is human, we, Homo sapiens, had already reached the south of the continent by then."
       },
       "hominin:plainOpen": {
         "fr": "Il n’y a qu’une seule trace, et d’autres chercheurs jugent l’âge du site trop incertain.",
@@ -1790,8 +1790,8 @@
         "en": "Footprints on a Pacific beach"
       },
       "hominin:plainText": {
-        "fr": "Sur une île de la côte ouest du Canada, au moins trois personnes ont marché pieds nus sur une plage, il y a environ 13 000 ans. Elles venaient peut-être de débarquer d’un bateau. Leurs traces montrent que des humains vivaient sur cette côte.",
-        "en": "On an island off the west coast of Canada, at least three people walked barefoot on a beach about 13,000 years ago. They may just have landed from a boat. Their tracks show that people were living on this coast."
+        "fr": "Sur une île de la côte ouest du Canada, au moins trois personnes ont marché pieds nus sur une plage, il y a environ 13 000 ans. Elles venaient peut-être de débarquer d’un bateau. Leurs traces montrent que nous, les Homo sapiens, vivions sur cette côte.",
+        "en": "On an island off the west coast of Canada, at least three people walked barefoot on a beach about 13,000 years ago. They may just have landed from a boat. Their tracks show that we, Homo sapiens, were living on this coast."
       },
       "hominin:plainOpen": {
         "fr": "Ces pas sont trop récents pour dire si les tout premiers arrivants sont passés par la côte.",
@@ -1917,8 +1917,8 @@
         "en": "Where did farming begin?"
       },
       "hominin:plainText": {
-        "fr": "Jusque-là, tous les humains vivaient de chasse, de pêche et de cueillette. Il y a un peu plus de 11 000 ans, au Proche-Orient, certains ont commencé à semer des céréales encore sauvages. Il a fallu plus d’un millier d’années pour que les plantes cultivées deviennent leur nourriture principale. Ailleurs, en Asie ou en Amérique par exemple, d’autres peuples ont inventé l’agriculture de leur côté.",
-        "en": "Until then, all humans lived by hunting, fishing and gathering. A little over 11,000 years ago, in the Near East, some began to sow cereals that were still wild. It took more than a thousand years for crops to become their main food. Elsewhere, in Asia or the Americas for example, other peoples invented farming on their own."
+        "fr": "Jusque-là, nous, les Homo sapiens, vivions tous de chasse, de pêche et de cueillette. Il y a un peu plus de 11 000 ans, au Proche-Orient, certains d’entre nous ont commencé à semer des céréales encore sauvages. Il a fallu plus d’un millier d’années pour que les plantes cultivées deviennent leur nourriture principale. Ailleurs, en Asie ou en Amérique par exemple, d’autres peuples ont inventé l’agriculture de leur côté.",
+        "en": "Until then, all of us, Homo sapiens, lived by hunting, fishing and gathering. A little over 11,000 years ago, in the Near East, some of us began to sow cereals that were still wild. It took more than a thousand years for crops to become their main food. Elsewhere, in Asia or the Americas for example, other peoples invented farming on their own."
       },
       "hominin:plainOpen": {
         "fr": "Pourquoi sont-ils devenus agriculteurs ? Climat, population plus nombreuse ou choix de société : les chercheurs en discutent encore.",
@@ -1953,12 +1953,12 @@
         }
       },
       "hominin:plainTitle": {
-        "fr": "Des chèvres et des moutons élevés par les humains",
-        "en": "Goats and sheep raised by humans"
+        "fr": "Nous élevons des chèvres et des moutons",
+        "en": "We raise goats and sheep"
       },
       "hominin:plainText": {
-        "fr": "En Turquie, dans un très ancien village, des humains ont commencé il y a environ 10 400 ans par capturer de jeunes chèvres et moutons sauvages. Peu à peu, en un millier d’années, ils les ont fait naître sur place, puis ont gardé de grands troupeaux.",
-        "en": "In a very old village in Turkey, people began about 10,400 years ago by capturing young wild goats and sheep. Little by little, over about a thousand years, they bred them on site, then kept large herds."
+        "fr": "En Turquie, dans un très ancien village, nous, les Homo sapiens, avons commencé il y a environ 10 400 ans par capturer de jeunes chèvres et moutons sauvages. Peu à peu, en un millier d’années, nous les avons fait naître sur place, puis avons gardé de grands troupeaux.",
+        "en": "In a very old village in Turkey, we, Homo sapiens, began about 10,400 years ago by capturing young wild goats and sheep. Little by little, over about a thousand years, we bred them on site, then kept large herds."
       },
       "hominin:plainOpen": {
         "fr": "D’autres régions ont pu apprivoiser ces animaux de leur côté. Les chercheurs discutent encore du rôle de chacune.",
@@ -2047,8 +2047,8 @@
         "en": "Dogs and sledges in the Arctic"
       },
       "hominin:plainText": {
-        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, des humains vivaient avec des chiens et utilisaient des traîneaux il y a environ 9 000 ans. À Jokhov, ils chassaient le renne et l’ours polaire. Une pierre à outils, l’obsidienne, leur venait d’environ 1 500 kilomètres.",
-        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, people lived with dogs and used sledges about 9,000 years ago. At Zhokhov, they hunted reindeer and polar bears. A stone for tools, obsidian, came to them from about 1,500 kilometres away."
+        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, nous, les Homo sapiens, vivions avec des chiens et utilisions des traîneaux il y a environ 9 000 ans. À Jokhov, nous chassions le renne et l’ours polaire. Une pierre à outils, l’obsidienne, nous venait d’environ 1 500 kilomètres.",
+        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, we, Homo sapiens, lived with dogs and used sledges about 9,000 years ago. At Zhokhov, we hunted reindeer and polar bears. A stone for tools, obsidian, came to us from about 1,500 kilometres away."
       },
       "hominin:plainOpen": {
         "fr": "Les chiens tiraient sans doute les traîneaux, mais on le déduit des objets retrouvés.",
@@ -2092,8 +2092,8 @@
         "en": "Hunting seals on Lake Baikal"
       },
       "hominin:plainText": {
-        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des humains chassaient le phoque au bord du lac Baïkal il y a environ 9 000 ans, à Sagan-Zaba. Des animaux d’élevage arrivent bien plus tard, il y a environ 3 300 ans. La chasse et la pêche continuent quand même.",
-        "en": "In North Asia, in southern Siberia, in present-day Russia, people hunted seals on the shore of Lake Baikal about 9,000 years ago, at Sagan-Zaba. Herd animals arrive much later, about 3,300 years ago. Hunting and fishing go on all the same."
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, nous, les Homo sapiens, chassions le phoque au bord du lac Baïkal il y a environ 9 000 ans, à Sagan-Zaba. Des animaux d’élevage arrivent bien plus tard, il y a environ 3 300 ans. La chasse et la pêche continuent quand même.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, we, Homo sapiens, hunted seals on the shore of Lake Baikal about 9,000 years ago, at Sagan-Zaba. Herd animals arrive much later, about 3,300 years ago. Hunting and fishing go on all the same."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas si des éleveurs sont venus s’installer ou si les habitants ont adopté l’élevage.",
@@ -2137,8 +2137,8 @@
         "en": "Rice by the Ganges"
       },
       "hominin:plainText": {
-        "fr": "Dans la plaine du Gange, au nord de l’Inde actuelle, des humains utilisent du riz il y a environ 8 400 ans. On l’a découvert à Lahuradewa, sous forme de grains brûlés.",
-        "en": "In the Ganges plain, in the north of present-day India, people used rice about 8,400 years ago. It was found at Lahuradewa, as burnt grains."
+        "fr": "Dans la plaine du Gange, au nord de l’Inde actuelle, nous, les Homo sapiens, utilisons du riz il y a environ 8 400 ans. On l’a découvert à Lahuradewa, sous forme de grains brûlés.",
+        "en": "In the Ganges plain, in the north of present-day India, we, Homo sapiens, used rice about 8,400 years ago. It was found at Lahuradewa, as burnt grains."
       },
       "hominin:plainOpen": {
         "fr": "Ce riz était-il sauvage, cultivé, ou déjà transformé par la culture ? Les chercheurs ne sont pas d’accord, et très peu de grains ont été retrouvés.",
@@ -2317,8 +2317,8 @@
         "en": "A farming village near the Indus"
       },
       "hominin:plainText": {
-        "fr": "Dans la région de l’Indus, au Pakistan et au nord-ouest de l’Inde actuels, des humains deviennent agriculteurs et éleveurs. Le site de Mehrgarh, au Pakistan, fait partie des premiers villages agricoles connus de cette région. Ses premières tombes ont environ 7 000 ans.",
-        "en": "In the Indus region, in present-day Pakistan and north-west India, people became farmers and herders. The site of Mehrgarh, in Pakistan, is among the first farming villages known in this region. Its first graves are about 7,000 years old."
+        "fr": "Dans la région de l’Indus, au Pakistan et au nord-ouest de l’Inde actuels, nous, les Homo sapiens, devenons agriculteurs et éleveurs. Le site de Mehrgarh, au Pakistan, fait partie des premiers villages agricoles connus de cette région. Ses premières tombes ont environ 7 000 ans.",
+        "en": "In the Indus region, in present-day Pakistan and north-west India, we, Homo sapiens, became farmers and herders. The site of Mehrgarh, in Pakistan, is among the first farming villages known in this region. Its first graves are about 7,000 years old."
       },
       "hominin:plainOpen": {
         "fr": "On le croyait bien plus ancien, vers 10 000 ans. L’agriculture est-elle venue de régions voisines, ou a-t-elle aussi été inventée sur place ? La question reste ouverte.",
@@ -2362,8 +2362,8 @@
         "en": "Gardens of bananas and yams"
       },
       "hominin:plainText": {
-        "fr": "Dans les hautes terres de Nouvelle-Guinée, en Papouasie-Nouvelle-Guinée actuelle, des humains développent leur propre agriculture. À Kuk, il y a environ 7 000 à 6 400 ans, ils élèvent des buttes de terre au bord d’un marais. Ils y font pousser des bananes et des ignames, de gros tubercules.",
-        "en": "In the highlands of New Guinea, in present-day Papua New Guinea, people developed their own farming. At Kuk, about 7,000 to 6,400 years ago, they raised mounds of earth at the edge of a swamp. There they grew bananas and yams, which are large tubers."
+        "fr": "Dans les hautes terres de Nouvelle-Guinée, en Papouasie-Nouvelle-Guinée actuelle, nous, les Homo sapiens, développons une agriculture née sur place. À Kuk, il y a environ 7 000 à 6 400 ans, nous élevons des buttes de terre au bord d’un marais. Nous y faisons pousser des bananes et des ignames, de gros tubercules.",
+        "en": "In the highlands of New Guinea, in present-day Papua New Guinea, we, Homo sapiens, developed farming that began there. At Kuk, about 7,000 to 6,400 years ago, we raised mounds of earth at the edge of a swamp. There we grew bananas and yams, which are large tubers."
       },
       "hominin:plainOpen": {
         "fr": "Des traces plus anciennes, vers 10 000 ans, sont encore discutées : on ne sait pas s’il s’agissait déjà de cultures.",
@@ -2407,8 +2407,8 @@
         "en": "Milk in a green Sahara"
       },
       "hominin:plainText": {
-        "fr": "Au Sahara, dans le sud-ouest de l’actuelle Libye, des humains élevaient des vaches, des moutons et des chèvres il y a environ 7 200 à 5 800 ans. Le Sahara était alors plus vert. À Takarkori, des poteries gardent des traces de graisse de lait. Ici, l’élevage est venu bien avant les cultures.",
-        "en": "In the Sahara, in the south-west of present-day Libya, people herded cattle, sheep and goats about 7,200 to 5,800 years ago. The Sahara was greener then. At Takarkori, pots keep traces of milk fat. Here, herding came long before crops."
+        "fr": "Au Sahara, dans le sud-ouest de l’actuelle Libye, nous, les Homo sapiens, élevions des vaches, des moutons et des chèvres il y a environ 7 200 à 5 800 ans. Le Sahara était alors plus vert. À Takarkori, des poteries gardent des traces de graisse de lait. Ici, l’élevage est venu bien avant les cultures.",
+        "en": "In the Sahara, in the south-west of present-day Libya, we, Homo sapiens, herded cattle, sheep and goats about 7,200 to 5,800 years ago. The Sahara was greener then. At Takarkori, pots keep traces of milk fat. Here, herding came long before crops."
       },
       "hominin:plainOpen": {
         "fr": "On sait que le lait était transformé dans des poteries, mais pas s’il était bu frais.",
@@ -2542,8 +2542,8 @@
         "en": "Living with horses on the steppe"
       },
       "hominin:plainText": {
-        "fr": "Dans les steppes d’Asie centrale, au nord du Kazakhstan actuel, des humains vivent surtout du cheval il y a environ 5 500 ans. À Botaï, presque tous les os d’animaux retrouvés sont des os de chevaux.",
-        "en": "On the steppes of Central Asia, in the north of present-day Kazakhstan, people lived mainly from horses about 5,500 years ago. At Botai, almost all the animal bones found are horse bones."
+        "fr": "Dans les steppes d’Asie centrale, au nord du Kazakhstan actuel, nous, les Homo sapiens, vivons surtout du cheval il y a environ 5 500 ans. À Botaï, presque tous les os d’animaux retrouvés sont des os de chevaux.",
+        "en": "On the steppes of Central Asia, in the north of present-day Kazakhstan, we, Homo sapiens, lived mainly from horses about 5,500 years ago. At Botai, almost all the animal bones found are horse bones."
       },
       "hominin:plainOpen": {
         "fr": "Ces chevaux étaient-ils élevés ou chassés ? Des équipes défendent chacune des deux idées. Ils ne sont pas les ancêtres directs de nos chevaux domestiques.",
@@ -2587,8 +2587,8 @@
         "en": "Sorghum in the clay of pots"
       },
       "hominin:plainText": {
-        "fr": "En Afrique de l’Est, dans l’est de l’actuel Soudan, des humains cultivent le sorgho, une céréale africaine, il y a environ 5 700 à 4 900 ans. Sur le site KG23, ses restes sont pris dans la terre des poteries. Les habitants chassaient aussi beaucoup.",
-        "en": "In East Africa, in the east of present-day Sudan, people grew sorghum, an African cereal, about 5,700 to 4,900 years ago. At the KG23 site, its remains are caught in the clay of the pots. The inhabitants also hunted a great deal."
+        "fr": "En Afrique de l’Est, dans l’est de l’actuel Soudan, nous, les Homo sapiens, cultivons le sorgho, une céréale africaine, il y a environ 5 700 à 4 900 ans. Sur le site KG23, ses restes sont pris dans la terre des poteries. Les habitants chassaient aussi beaucoup.",
+        "en": "In East Africa, in the east of present-day Sudan, we, Homo sapiens, grew sorghum, an African cereal, about 5,700 to 4,900 years ago. At the KG23 site, its remains are caught in the clay of the pots. The inhabitants also hunted a great deal."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas encore où ni quand le sorgho a été cultivé pour la première fois.",
@@ -2677,8 +2677,8 @@
         "en": "Faces carved in stone"
       },
       "hominin:plainText": {
-        "fr": "Dans les hautes terres de Nouvelle-Guinée, en Papouasie-Nouvelle-Guinée actuelle, des humains sculptent la pierre il y a environ 5 000 ans. À Waim, on a retrouvé des visages sculptés et des pilons, qui servaient à écraser des ignames, des bananes et des noix.",
-        "en": "In the highlands of New Guinea, in present-day Papua New Guinea, people carved stone about 5,000 years ago. At Waim, carved faces were found, along with pestles used to crush yams, bananas and nuts."
+        "fr": "Dans les hautes terres de Nouvelle-Guinée, en Papouasie-Nouvelle-Guinée actuelle, nous, les Homo sapiens, sculptons la pierre il y a environ 5 000 ans. À Waim, on a retrouvé des visages sculptés et des pilons, qui servaient à écraser des ignames, des bananes et des noix.",
+        "en": "In the highlands of New Guinea, in present-day Papua New Guinea, we, Homo sapiens, carved stone about 5,000 years ago. At Waim, carved faces were found, along with pestles used to crush yams, bananas and nuts."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas si ces plantes étaient cultivées ou sauvages. Le site repose surtout sur une seule étude.",
@@ -3105,8 +3105,8 @@
       "hominin:evidenceType": "UNASSESSED",
       "hominin:dateReference": "White et al., PNAS 107:15512 (2010) 10.1073/pnas.1005780107; Kinaston et al., PLoS ONE 9:e90376 (2014) 10.1371/journal.pone.0090376",
       "description": {
-        "fr": "Cimetière puis village de la culture lapita, première présence humaine connue au Vanuatu. Les restes de repas contiennent des tortues terrestres géantes (Meiolaniidae), disparues de l’île d’Éfaté moins de 300 ans après l’arrivée des humains.",
-        "en": "Cemetery, then village, of the Lapita culture, the first known human presence in Vanuatu. Food remains include giant land turtles (Meiolaniidae), gone from Efate island within 300 years of people’s arrival."
+        "fr": "Cimetière puis village de la culture lapita, première présence humaine connue au Vanuatu. Les restes de repas contiennent des tortues terrestres géantes (Meiolaniidae), disparues de l’île d’Éfaté moins de 300 ans après l’arrivée d’Homo sapiens.",
+        "en": "Cemetery, then village, of the Lapita culture, the first known human presence in Vanuatu. Food remains include giant land turtles (Meiolaniidae), gone from Efate island within 300 years of the arrival of Homo sapiens."
       },
       "location": {
         "@type": "Place",
@@ -3118,8 +3118,8 @@
         }
       },
       "hominin:uncertaintyNote": {
-        "fr": "La chasse et les porcs apportés par les humains sont des causes probables de cette disparition, pas des causes démontrées. Un seul site, étudié par des équipes liées.",
-        "en": "Hunting and the pigs people brought are likely causes of this extinction, not demonstrated ones. A single site, studied by related teams."
+        "fr": "La chasse et les porcs apportés par Homo sapiens sont des causes probables de cette disparition, pas des causes démontrées. Un seul site, étudié par des équipes liées.",
+        "en": "Hunting and the pigs Homo sapiens brought are likely causes of this extinction, not demonstrated ones. A single site, studied by related teams."
       },
       "hominin:lastReviewed": "2026-12-30",
       "hominin:plainTitle": {
@@ -3127,12 +3127,12 @@
         "en": "Seafarers settle in the Pacific"
       },
       "hominin:plainText": {
-        "fr": "Dans le sud-ouest du Pacifique, au Vanuatu, en Nouvelle-Calédonie et aux Fidji actuels, des humains arrivent par la mer il y a environ 3 000 ans. À Teouma, au Vanuatu, on a retrouvé leur cimetière et les restes de leurs repas. Ils mangeaient des tortues terrestres géantes, aujourd’hui disparues.",
-        "en": "In the south-west Pacific, in present-day Vanuatu, New Caledonia and Fiji, people arrived by sea about 3,000 years ago. At Teouma, in Vanuatu, their cemetery and the remains of their meals were found. They ate giant land turtles, which no longer exist."
+        "fr": "Dans le sud-ouest du Pacifique, au Vanuatu, en Nouvelle-Calédonie et aux Fidji actuels, nous, les Homo sapiens, arrivons par la mer il y a environ 3 000 ans. À Teouma, au Vanuatu, on a retrouvé un cimetière et des restes de repas. Nous mangions des tortues terrestres géantes, aujourd’hui disparues.",
+        "en": "In the south-west Pacific, in present-day Vanuatu, New Caledonia and Fiji, we, Homo sapiens, arrived by sea about 3,000 years ago. At Teouma, in Vanuatu, a cemetery and the remains of meals were found. We ate giant land turtles, which no longer exist."
       },
       "hominin:plainOpen": {
-        "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs apportés par les humains. Cela n’est pas démontré.",
-        "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs people brought. This is not demonstrated."
+        "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs que nous avons apportés. Cela n’est pas démontré.",
+        "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs we brought. This is not demonstrated."
       }
     },
     {
@@ -3307,8 +3307,8 @@
         "en": "Reindeer for getting around?"
       },
       "hominin:plainText": {
-        "fr": "En Asie du Nord, dans le nord-ouest de la Sibérie, dans l’actuelle Russie, des humains dressaient peut-être des rennes il y a un peu plus de 2 000 ans. À Oust-Polouï, des objets en bois de renne ressemblent à des pièces de harnais.",
-        "en": "In North Asia, in north-western Siberia, in present-day Russia, people may have been training reindeer a little over 2,000 years ago. At Ust’-Polui, antler objects look like harness parts."
+        "fr": "En Asie du Nord, dans le nord-ouest de la Sibérie, dans l’actuelle Russie, nous, les Homo sapiens, dressions peut-être des rennes il y a un peu plus de 2 000 ans. À Oust-Polouï, des objets en bois de renne ressemblent à des pièces de harnais.",
+        "en": "In North Asia, in north-western Siberia, in present-day Russia, we, Homo sapiens, may have been training reindeer a little over 2,000 years ago. At Ust’-Polui, antler objects look like harness parts."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas encore quand ni où le renne a été dressé pour la première fois. Il s’agissait sans doute de quelques animaux, pas de grands troupeaux.",
