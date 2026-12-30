@@ -142,7 +142,7 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| Kazakhstan | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Ushbulak). |
+| Kazakhstan | In the references | Chronology: `botai`. Species reference: “First known presence of *Homo sapiens* by region” (Ushbulak). |
 | Kyrgyzstan | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Obishir-5). |
 | Tajikistan | Found, not yet added | Candidate articles to be read in full. |
 | Turkmenistan | Found, not yet added | Candidate articles to be read in full. |
@@ -155,11 +155,11 @@ When a milestone or a site is added to a reference document, change the status o
 | Afghanistan | Found, not yet added | Candidate articles to be read in full. |
 | Bangladesh | Found, not yet added | Candidate articles to be read in full. |
 | Bhutan | Nothing found yet | No verified source found yet. |
-| India | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
+| India | In the references | Chronology: `lahuradewa`, `indus-cities`. Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
 | Maldives | Found, not yet added | The two dates found disagree, one before and one after 2 ka. Candidate articles to be read in full. |
 | Nepal | Found, not yet added | Candidate articles to be read in full. |
-| Pakistan | Found, not yet added | Candidate articles to be read in full. |
-| Sri Lanka | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Fa-Hien Lena). |
+| Pakistan | In the references | Chronology: `mehrgarh`, `indus-cities`. |
+| Sri Lanka | In the references | Chronology: `fa-hien-lena`. Species reference: “First known presence of *Homo sapiens* by region” (Fa-Hien Lena). |
 
 ### East Asia
 
@@ -192,7 +192,7 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| Australia | In the references | Chronology: `peuplement-australie`. |
+| Australia | In the references | Chronology: `peuplement-australie`, `lake-mungo`. |
 | Fiji | Found, not yet added | Candidate articles to be read in full. |
 | Kiribati | After 2 ka only | Larena et al., *Genome Biology and Evolution* (2025). [10.1093/gbe/evaf046](https://doi.org/10.1093/gbe/evaf046). One island only (Kiritimati); nothing found for the other atolls. |
 | Marshall Islands | Found, not yet added | The settlement date found is close to 2 ka. Candidate articles to be read in full. |
@@ -200,12 +200,12 @@ When a milestone or a site is added to a reference document, change the status o
 | Nauru | Nothing found yet | No verified source found yet. |
 | New Zealand | After 2 ka only | Bunbury et al., *Proceedings of the National Academy of Sciences* (2022). [10.1073/pnas.2207609119](https://doi.org/10.1073/pnas.2207609119). |
 | Palau | Found, not yet added | Candidate articles to be read in full. |
-| Papua New Guinea | Found, not yet added | Candidate articles to be read in full. |
+| Papua New Guinea | In the references | Chronology: `kuk-new-guinea`, `waim`. |
 | Samoa | Found, not yet added | Candidate articles to be read in full. |
 | Solomon Islands | Found, not yet added | Candidate articles to be read in full. |
 | Tonga | Found, not yet added | Candidate articles to be read in full. |
 | Tuvalu | Nothing found yet | No verified source found yet. |
-| Vanuatu | Found, not yet added | Candidate articles to be read in full. |
+| Vanuatu | In the references | Chronology: `teouma`. |
 | New Caledonia (territory) | Found, not yet added | Candidate articles to be read in full. |
 | French Polynesia (territory) | After 2 ka only | Terrell et al., *Proceedings of the National Academy of Sciences* (2011). [10.1073/pnas.1018804108](https://doi.org/10.1073/pnas.1018804108). |
 
