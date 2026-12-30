@@ -1967,6 +1967,51 @@
     },
     {
       "@type": "Event",
+      "@id": "shangshan",
+      "name": {
+        "fr": "Riz de Shangshan (~9 400 ans)",
+        "en": "Rice at Shangshan (~9,400 years)"
+      },
+      "hominin:icon": "🌾",
+      "hominin:dateYearsBP": -9400,
+      "hominin:category": "neolithic",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Zuo et al., PNAS 114 (2017) 10.1073/pnas.1704304114",
+      "description": {
+        "fr": "De minuscules restes de feuilles de riz, datés d’environ 9 400 ans, ont une forme intermédiaire entre le riz sauvage et le riz cultivé d’aujourd’hui.",
+        "en": "Tiny remains of rice leaves, dated to about 9,400 years ago, have a shape between wild rice and today’s farmed rice."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Shangshan, Pujiang, Zhejiang, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 29.45,
+          "longitude": 119.97
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les équipes ne sont pas d’accord : ce riz était-il sauvage, cultivé, ou en train de changer ? Le changement a pu durer des milliers d’années.",
+        "en": "Teams disagree: was this rice wild, farmed, or changing? The change may have taken thousands of years."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Le riz commence à changer",
+        "en": "Rice begins to change"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, près du bas Yangtsé, dans l’est de l’actuelle Chine, des humains récoltaient du riz il y a environ 9 400 ans. À Shangshan, ce riz commençait peut-être à se transformer sous l’effet de la culture.",
+        "en": "In East Asia, near the lower Yangtze, in the east of present-day China, people were gathering rice about 9,400 years ago. At Shangshan, this rice may have begun to change as people grew it."
+      },
+      "hominin:plainOpen": {
+        "fr": "À partir de quand peut-on parler de riz cultivé ? Les spécialistes en débattent encore.",
+        "en": "From when can we speak of farmed rice? Specialists still debate it."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "zhokhov",
       "name": {
         "fr": "Chiens et traîneaux de Jokhov (~9 000 ans)",
@@ -2188,6 +2233,51 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas pourquoi ils ont entouré leur village : se protéger, garder un lieu riche en poisson et en gibier, ou autre chose ?",
         "en": "It is not known why they surrounded their village: for protection, to keep a place rich in fish and game, or for another reason?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "cishan",
+      "name": {
+        "fr": "Millet de Cishan (~8 000 ans)",
+        "en": "Millet at Cishan (~8,000 years)"
+      },
+      "hominin:icon": "🌾",
+      "hominin:dateYearsBP": -8000,
+      "hominin:category": "neolithic",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Lu et al., PNAS 106 (2009) 10.1073/pnas.0900158106; Stevens et al., Vegetation History and Archaeobotany (2020) 10.1007/s00334-020-00804-z",
+      "description": {
+        "fr": "Des fosses contenaient des restes de millet réduits en cendres. Une équipe les date de 10 300 à 8 700 ans ; une autre juge ces dates peu fiables et retient environ 8 000 à 7 500 ans.",
+        "en": "Pits held remains of millet turned to ash. One team dates them to 10,300 to 8,700 years ago; another finds these dates unreliable and keeps about 8,000 to 7,500 years."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Cishan, Wu’an, Hebei, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.58,
+          "longitude": 114.11
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge est discuté, et aucun grain brûlé n’a été conservé : le millet est reconnu à des traces microscopiques.",
+        "en": "The age is disputed, and no charred grain was preserved: the millet is recognised from microscopic traces."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Du millet gardé dans des fosses",
+        "en": "Millet kept in pits"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, dans le nord de l’actuelle Chine, des humains gardaient du millet dans des fosses creusées dans le sol. C’était à Cishan, il y a environ 8 000 ans, ou plus tôt selon une autre étude.",
+        "en": "In East Asia, in the north of present-day China, people kept millet in pits dug into the ground. This was at Cishan, about 8,000 years ago, or earlier according to another study."
+      },
+      "hominin:plainOpen": {
+        "fr": "Quand ce millet a-t-il été récolté, et était-il déjà bien différent du millet sauvage ?",
+        "en": "When was this millet harvested, and was it already very different from wild millet?"
       }
     },
     {
@@ -2507,6 +2597,51 @@
     },
     {
       "@type": "Event",
+      "@id": "liangzhu",
+      "name": {
+        "fr": "Barrages de Liangzhu (~5 100 ans)",
+        "en": "Dams of Liangzhu (~5,100 years)"
+      },
+      "hominin:icon": "🌊",
+      "hominin:dateYearsBP": -5100,
+      "hominin:category": "building",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Liu et al., PNAS 114 (2017) 10.1073/pnas.1710516114",
+      "description": {
+        "fr": "Une dizaine de barrages et une digue en terre, près d’une ville entourée de murs d’environ 300 hectares. Leurs restes végétaux sont datés de 5 200 à 4 800 ans.",
+        "en": "About ten earthen dams and a levee, near a walled city of about 300 hectares. Their plant remains are dated to 5,200 to 4,800 years ago."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Liangzhu, Hangzhou, Zhejiang, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 30.4,
+          "longitude": 119.99
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge des barrages est bien établi. Leur usage exact et l’organisation politique de la ville sont déduits des vestiges.",
+        "en": "The age of the dams is well established. Their exact use and the political organisation of the city are inferred from the remains."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une ville du riz et ses barrages",
+        "en": "A rice city and its dams"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, près du bas Yangtsé, dans l’est de l’actuelle Chine, des humains ont bâti de grands barrages de terre il y a environ 5 100 ans. À Liangzhu, une ville entourée de murs vivait de la culture du riz.",
+        "en": "In East Asia, near the lower Yangtze, in the east of present-day China, people built large earthen dams about 5,100 years ago. At Liangzhu, a walled city lived from rice farming."
+      },
+      "hominin:plainOpen": {
+        "fr": "À quoi servaient surtout les barrages : éviter les crues, arroser le riz ou transporter des matériaux par bateau ?",
+        "en": "What were the dams mainly for: preventing floods, watering rice or carrying materials by boat?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "waim",
       "name": {
         "fr": "Sculptures de Waim, Nouvelle-Guinée (~5 050 à 4 200 ans)",
@@ -2777,6 +2912,186 @@
     },
     {
       "@type": "Event",
+      "@id": "shimao",
+      "name": {
+        "fr": "Ville de pierre de Shimao (~4 200 ans)",
+        "en": "Stone city of Shimao (~4,200 years)"
+      },
+      "hominin:icon": "🧱",
+      "hominin:dateYearsBP": -4100,
+      "hominin:category": "building",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Fung et al., Journal of World Prehistory 38 (2025) 10.1007/s10963-025-09195-3",
+      "description": {
+        "fr": "Un site fortifié en pierre d’environ 400 hectares, daté d’environ 4 200 à 3 700 ans, au nord du plateau de Lœss.",
+        "en": "A stone-fortified site of about 400 hectares, dated to about 4,200 to 3,700 years ago, in the north of the Loess Plateau."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Shimao, Shenmu, Shaanxi, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 38.57,
+          "longitude": 110.32
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La taille et l’âge général sont acceptés. Les dates précises changent un peu selon les modèles, et les raisons de l’essor du site restent à étudier.",
+        "en": "The size and general age are accepted. The precise dates vary a little between models, and the reasons for the growth of the site remain to be studied."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une grande ville de pierre",
+        "en": "A large stone city"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, au nord du plateau de Lœss, dans l’actuelle Chine, des humains ont bâti une très grande ville fortifiée en pierre il y a 4 200 à 3 700 ans. C’était à Shimao, dans une région d’échanges entre plusieurs groupes humains.",
+        "en": "In East Asia, in the north of the Loess Plateau, in present-day China, people built a very large stone-fortified city 4,200 to 3,700 years ago. This was at Shimao, in a region of exchange between several human groups."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore bien pourquoi cette ville est devenue si grande.",
+        "en": "It is not yet well understood why this city grew so large."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "man-bac",
+      "name": {
+        "fr": "Rencontre à Man Bac (~4 000 ans)",
+        "en": "Meeting at Man Bac (~4,000 years)"
+      },
+      "hominin:icon": "🧬",
+      "hominin:dateYearsBP": -4000,
+      "hominin:category": "neolithic",
+      "hominin:region": "reg-southeast-asia",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Lipson et al., Science 361 (2018) 10.1126/science.aat3188",
+      "description": {
+        "fr": "L’ADN de huit personnes, datées de 4 100 à 3 600 ans, montre des liens avec des agriculteurs venus du nord et avec des chasseurs-cueilleurs de la région.",
+        "en": "DNA from eight people, dated to 4,100 to 3,600 years ago, shows links with farmers from the north and with hunter-gatherers of the region."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Man Bac, Ninh Binh, Vietnam",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 20.13,
+          "longitude": 105.98
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’ADN est mal conservé et les personnes étudiées sont peu nombreuses. Le mélange avait en partie commencé avant Man Bac.",
+        "en": "The DNA is poorly preserved and few people were studied. The mixing had partly begun before Man Bac."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Agriculteurs et chasseurs-cueilleurs réunis",
+        "en": "Farmers and hunter-gatherers together"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, dans le nord de l’actuel Vietnam, des agriculteurs et des chasseurs-cueilleurs ont eu des enfants ensemble. L’ADN de personnes enterrées à Man Bac il y a environ 4 000 ans en garde la trace.",
+        "en": "In Southeast Asia, in the north of present-day Vietnam, farmers and hunter-gatherers had children together. The DNA of people buried at Man Bac about 4,000 years ago keeps the trace of it."
+      },
+      "hominin:plainOpen": {
+        "fr": "Comment ces groupes se sont-ils rencontrés, et que se sont-ils appris ?",
+        "en": "How did these groups meet, and what did they learn from each other?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ban-non-wat",
+      "name": {
+        "fr": "Poules de Ban Non Wat (~3 400 ans)",
+        "en": "Chickens at Ban Non Wat (~3,400 years)"
+      },
+      "hominin:icon": "🐔",
+      "hominin:dateYearsBP": -3400,
+      "hominin:category": "neolithic",
+      "hominin:region": "reg-southeast-asia",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Peters et al., PNAS 119 (2022) 10.1073/pnas.2121978119",
+      "description": {
+        "fr": "Des os de poules ou de coqs sauvages, datés d’environ 3 600 à 3 200 ans, souvent jeunes et parfois placés dans des tombes.",
+        "en": "Bones of chickens or wild junglefowl, dated to about 3,600 to 3,200 years ago, often young and sometimes placed in graves."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ban Non Wat, Nakhon Ratchasima, Thailand",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 15.27,
+          "longitude": 102.28
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les os seuls ne suffisent pas à distinguer la poule du coq sauvage. Les auteurs s’appuient sur le nombre d’oiseaux, leur jeune âge et leur place dans les tombes.",
+        "en": "Bones alone are not enough to tell chickens from wild junglefowl. The authors rely on the number of birds, their young age and their place in graves."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des poules près des champs ?",
+        "en": "Chickens near the fields?"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, dans le nord-est de l’actuelle Thaïlande, des humains élevaient peut-être des poules il y a environ 3 400 ans. À Ban Non Wat, les grains de riz et de millet ont pu attirer des coqs sauvages près des villages.",
+        "en": "In Southeast Asia, in the north-east of present-day Thailand, people may have been raising chickens about 3,400 years ago. At Ban Non Wat, rice and millet grains may have drawn wild junglefowl close to villages."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces oiseaux étaient-ils déjà des poules, ou encore des coqs sauvages ?",
+        "en": "Were these birds already chickens, or still wild junglefowl?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "yinxu",
+      "name": {
+        "fr": "Écriture de Yinxu (~3 200 ans)",
+        "en": "Writing at Yinxu (~3,200 years)"
+      },
+      "hominin:icon": "📜",
+      "hominin:dateYearsBP": -3200,
+      "hominin:category": "art",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Liu et al., Radiocarbon (2020) 10.1017/RDC.2020.90",
+      "description": {
+        "fr": "Des questions gravées sur des os et des carapaces de tortue. Les os datés situent le règne du roi Wu Ding vers 3 200 à 3 150 ans.",
+        "en": "Questions carved on bones and turtle shells. The dated bones place the reign of King Wu Ding about 3,200 to 3,150 years ago."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Yinxu, Anyang, Henan, China",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.13,
+          "longitude": 114.31
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les dates reposent sur une cinquantaine d’os et sur un modèle statistique. Plus de 4 500 signes sont connus, dont environ 1 200 sont déchiffrés.",
+        "en": "The dates rest on about fifty bones and a statistical model. More than 4,500 signs are known, about 1,200 of them deciphered."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des questions écrites sur des os",
+        "en": "Questions written on bones"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, dans la plaine du fleuve Jaune, dans l’actuelle Chine, des humains gravaient des questions sur des os il y a environ 3 200 ans. À Yinxu, ces signes sont la plus ancienne écriture chinoise connue.",
+        "en": "In East Asia, on the Yellow River plain, in present-day China, people carved questions on bones about 3,200 years ago. At Yinxu, these signs are the earliest known Chinese writing."
+      },
+      "hominin:plainOpen": {
+        "fr": "Beaucoup de signes ne sont pas encore déchiffrés. Que disent-ils ?",
+        "en": "Many signs have not been deciphered yet. What do they say?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "teouma",
       "name": {
         "fr": "Teouma, Vanuatu (~3 100 à 2 800 ans)",
@@ -2818,6 +3133,141 @@
       "hominin:plainOpen": {
         "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs apportés par les humains. Cela n’est pas démontré.",
         "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs people brought. This is not demonstrated."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ban-chiang",
+      "name": {
+        "fr": "Bronze de Ban Chiang (~3 000 ans)",
+        "en": "Bronze at Ban Chiang (~3,000 years)"
+      },
+      "hominin:icon": "🔔",
+      "hominin:dateYearsBP": -3000,
+      "hominin:category": "tools",
+      "hominin:region": "reg-southeast-asia",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Higham et al., PLOS ONE 10 (2015) 10.1371/journal.pone.0137542",
+      "description": {
+        "fr": "Des objets en bronze placés dans des tombes. Les dates faites sur les os situent les premiers vers 3 000 ans ; une autre chronologie propose environ 4 000 ans.",
+        "en": "Bronze objects placed in graves. Dates made on the bones place the first ones about 3,000 years ago; another chronology proposes about 4,000 years."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ban Chiang, Udon Thani, Thailand",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 17.41,
+          "longitude": 103.24
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Deux équipes défendent des dates séparées d’environ mille ans. L’article lu soutient la date récente.",
+        "en": "Two teams defend dates about a thousand years apart. The article read supports the later date."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des objets en bronze dans un village",
+        "en": "Bronze objects in a village"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, dans le nord-est de l’actuelle Thaïlande, des humains utilisaient des objets en bronze il y a environ 3 000 ans, ou 4 000 ans selon une autre équipe. On en a trouvé dans des tombes à Ban Chiang.",
+        "en": "In Southeast Asia, in the north-east of present-day Thailand, people used bronze objects about 3,000 years ago, or 4,000 years ago according to another team. Some were found in graves at Ban Chiang."
+      },
+      "hominin:plainOpen": {
+        "fr": "Quand ce savoir-faire est-il arrivé, et par quel chemin ?",
+        "en": "When did this skill arrive, and by which route?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "plain-of-jars",
+      "name": {
+        "fr": "Plaine des Jarres (~2 900 ans)",
+        "en": "Plain of Jars (~2,900 years)"
+      },
+      "hominin:icon": "🏺",
+      "hominin:dateYearsBP": -2900,
+      "hominin:category": "building",
+      "hominin:region": "reg-southeast-asia",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Shewan et al., PLOS ONE 16 (2021) 10.1371/journal.pone.0247167",
+      "description": {
+        "fr": "De grandes jarres taillées dans la pierre. Au site 2, le sol sous les jarres indique une mise en place il y a environ 3 200 à 2 600 ans, au plus tôt.",
+        "en": "Large jars carved from stone. At Site 2, the soil under the jars indicates that they were set up about 3,200 to 2,600 years ago, at the earliest."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Plain of Jars, Site 2, Xieng Khouang, Laos",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 19.32,
+          "longitude": 103.15
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Seules quelques jarres sont datées, et la date est un âge maximum. Des tombes beaucoup plus récentes montrent que le lieu a été réutilisé.",
+        "en": "Only a few jars are dated, and the date is a maximum age. Much later graves show that the place was reused."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "De grandes jarres de pierre",
+        "en": "Large stone jars"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, dans le nord de l’actuel Laos, des humains ont taillé et déplacé d’énormes jarres de pierre, peut-être il y a environ 2 900 ans. Elles se dressent encore dans la plaine des Jarres.",
+        "en": "In Southeast Asia, in the north of present-day Laos, people carved and moved huge stone jars, perhaps about 2,900 years ago. They still stand on the Plain of Jars."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait ni qui les a faites, ni à quoi elles servaient.",
+        "en": "It is not known who made them, nor what they were for."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "co-loa",
+      "name": {
+        "fr": "Remparts de Co Loa (~2 200 ans)",
+        "en": "Ramparts of Co Loa (~2,200 years)"
+      },
+      "hominin:icon": "🏯",
+      "hominin:dateYearsBP": -2200,
+      "hominin:category": "building",
+      "hominin:region": "reg-southeast-asia",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Kim et al., Journal of Urban Archaeology 7 (2023) 10.1484/J.JUA.5.133450",
+      "description": {
+        "fr": "De grands remparts de terre et des fossés remplis d’eau, bâtis il y a environ 2 300 à 2 100 ans, avant la conquête par l’empire Han.",
+        "en": "Large earthen ramparts and water-filled moats, built about 2,300 to 2,100 years ago, before the conquest by the Han Empire."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Co Loa, Hanoi, Vietnam",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 21.11,
+          "longitude": 105.87
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge des remparts est mesuré. Le rôle de centre politique est une interprétation, et le nombre d’habitants reste une supposition.",
+        "en": "The age of the ramparts is measured. The role of political centre is an interpretation, and the number of inhabitants remains a guess."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une ville entourée d’eau et de remparts",
+        "en": "A city ringed by water and ramparts"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, dans le delta du fleuve Rouge, dans le nord de l’actuel Vietnam, des humains ont bâti de grands remparts et des fossés il y a environ 2 200 ans. Co Loa était bien plus grande que les villages voisins.",
+        "en": "In Southeast Asia, in the Red River delta, in the north of present-day Vietnam, people built large ramparts and moats about 2,200 years ago. Co Loa was much larger than the villages around it."
+      },
+      "hominin:plainOpen": {
+        "fr": "Combien de personnes y vivaient, et qui dirigeait ces grands travaux ?",
+        "en": "How many people lived there, and who directed these great works?"
       }
     },
     {
