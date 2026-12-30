@@ -1177,6 +1177,51 @@
     },
     {
       "@type": "Event",
+      "@id": "ust-ishim",
+      "name": {
+        "fr": "Homme d’Ust’-Ishim, Sibérie (~45 000 ans)",
+        "en": "Ust’-Ishim man, Siberia (~45,000 years)"
+      },
+      "hominin:icon": "🧬",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -45000,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Fu et al., Nature 514:445 (2014) 10.1038/nature13810",
+      "description": {
+        "fr": "Fémur trouvé dans la berge de l’Irtych, daté directement de ~45 ka (46 880–43 210 ans calibrés). Son génome a été lu en entier.",
+        "en": "Thigh bone found in the bank of the Irtysh river, dated directly to ~45 ka (46,880–43,210 cal BP). Its whole genome has been read."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ust’-Ishim, Omsk Oblast, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 57.3,
+          "longitude": 69
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Un seul individu, sans campement associé. L’endroit exact de la découverte n’est pas certain.",
+        "en": "A single individual, with no camp found with it. The exact place of the find is not certain."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un homme au bord de l’Irtych",
+        "en": "A man by the Irtysh river"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’ouest de la Sibérie, dans l’actuelle Russie, un homme vivait près de la rivière Irtych il y a environ 45 000 ans. À Ust’-Ishim, un os de sa jambe a permis de lire son ADN : il appartenait à notre espèce.",
+        "en": "In North Asia, in western Siberia, in present-day Russia, a man lived near the Irtysh river about 45,000 years ago. At Ust’-Ishim, a bone from his leg made it possible to read his DNA: he belonged to our species."
+      },
+      "hominin:plainOpen": {
+        "fr": "On n’a pas retrouvé son campement. On ne sait donc pas comment vivait son groupe.",
+        "en": "His camp has not been found. So it is not known how his group lived."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "aurignacian",
       "name": {
         "fr": "Culture Aurignacienne",
@@ -1347,6 +1392,51 @@
     },
     {
       "@type": "Event",
+      "@id": "yana",
+      "name": {
+        "fr": "Yana, Sibérie arctique (~31 600 ans)",
+        "en": "Yana, Arctic Siberia (~31,600 years)"
+      },
+      "hominin:icon": "❄️",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -31600,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Sikora et al., Nature 570:182 (2019) 10.1038/s41586-019-1279-z",
+      "description": {
+        "fr": "Campement vers 70° N, daté de ~31,6 ka : outils de pierre, objets en os et en ivoire, et deux dents de lait dont l’ADN a été lu.",
+        "en": "Camp at about 70° N, dated to ~31.6 ka: stone tools, bone and ivory objects, and two milk teeth whose DNA has been read."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Yana RHS, Sakha Republic (Yakutia), Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 70.72,
+          "longitude": 135.42
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les habitants de Yana ne sont pas les ancêtres directs des Sibériens actuels, même si des traces de leur ADN subsistent. Une étude principale lue.",
+        "en": "The people of Yana are not the direct ancestors of present-day Siberians, although traces of their DNA remain. One main study read."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Vivre au nord du cercle polaire",
+        "en": "Living north of the Arctic Circle"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, des humains vivaient déjà au nord du cercle polaire il y a environ 31 600 ans. À Yana, ils ont laissé des outils de pierre, des objets en os et en ivoire, et des dents de lait.",
+        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, people already lived north of the Arctic Circle about 31,600 years ago. At Yana, they left stone tools, bone and ivory objects, and milk teeth."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres groupes ont vécu ensuite dans la région. On ne retrouve aujourd’hui que des traces de l’ADN des habitants de Yana.",
+        "en": "Other groups lived in the region later. Only traces of the DNA of the people of Yana are found today."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "chiquihuite",
       "name": {
         "fr": "Grotte de Chiquihuite (très débattu)",
@@ -1384,6 +1474,51 @@
       "hominin:plainOpen": {
         "fr": "D’autres chercheurs ne sont pas convaincus que des humains aient vécu là à cette époque.",
         "en": "Other researchers are not convinced that people lived there at that time."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "malta",
+      "name": {
+        "fr": "Mal’ta, sud de la Sibérie (~24 000 ans)",
+        "en": "Mal’ta, southern Siberia (~24,000 years)"
+      },
+      "hominin:icon": "🐦",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -24000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Raghavan et al., Nature 505:87 (2014) 10.1038/nature12736; Lbova, Evolutionary Human Sciences 3 (2021) 10.1017/ehs.2021.5",
+      "description": {
+        "fr": "Une quinzaine d’habitations, une sépulture d’enfant datée de ~24 ka (24 423–23 891 ans calibrés) et des figurines, dont des oiseaux et des personnages.",
+        "en": "Some fifteen dwellings, a child’s burial dated to ~24 ka (24,423–23,891 cal BP) and figurines, including birds and people."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Mal’ta, Irkutsk Oblast, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.85,
+          "longitude": 103.53
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Site fouillé surtout entre 1928 et 1958. Le sens des figurines (jouets, amulettes, portraits) reste une interprétation.",
+        "en": "Site excavated mostly between 1928 and 1958. The meaning of the figurines (toys, amulets, portraits) remains an interpretation."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des figurines au temps du grand froid",
+        "en": "Figurines in a time of great cold"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des familles vivaient à Mal’ta, près du lac Baïkal, il y a environ 24 000 ans, pendant une période très froide. Elles sculptaient de petites figurines, dont des oiseaux, et ont enterré un enfant avec soin.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, families lived at Mal’ta, near Lake Baikal, about 24,000 years ago, in a very cold period. They carved small figurines, including birds, and buried a child with care."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas à quoi servaient les figurines : jouets, objets protecteurs ou portraits ?",
+        "en": "It is not known what the figurines were for: toys, protective objects or portraits?"
       }
     },
     {
@@ -1506,6 +1641,51 @@
       "hominin:plainOpen": {
         "fr": "L’âge du site a été critiqué, et le lien proposé avec le Japon est discuté.",
         "en": "The age of the site has been criticised, and the proposed link with Japan is discussed."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "amur-pottery",
+      "name": {
+        "fr": "Poteries du bas Amour (~16 000 ans)",
+        "en": "Pottery of the Lower Amur (~16,000 years)"
+      },
+      "hominin:icon": "🏺",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -16000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Shoda et al., Quaternary Science Reviews 106124 (2020) 10.1016/j.quascirev.2019.106124",
+      "description": {
+        "fr": "Poteries de Khoummi, Gassia et Gontcharka 1, utilisées par des chasseurs-cueilleurs dès ~16 ka. Des graisses de poissons y sont conservées.",
+        "en": "Pottery from Khummi, Gasya and Goncharka 1, used by hunter-gatherers from ~16 ka. Fats from fish are preserved in it."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Lower Amur (Khummi, Gasya, Goncharka 1), Khabarovsk Krai, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 49,
+          "longitude": 136
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les dates viennent surtout de charbons trouvés dans les couches. Le saumon est probable, pas certain. Des poteries aussi anciennes existent dans le sud de la Chine et au Japon.",
+        "en": "The dates come mostly from charcoal found in the layers. Salmon is likely, not certain. Pottery just as old exists in southern China and Japan."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Cuire le poisson dans des poteries",
+        "en": "Cooking fish in pots"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’est de l’actuelle Russie, des chasseurs, pêcheurs et cueilleurs fabriquaient déjà des poteries il y a environ 16 000 ans, bien avant l’agriculture. Près du fleuve Amour, à Khoummi, Gassia et Gontcharka, elles servaient à préparer du poisson.",
+        "en": "In North Asia, in the east of present-day Russia, hunters, fishers and gatherers were already making pottery about 16,000 years ago, long before farming. Near the Amur river, at Khummi, Gasya and Goncharka, it was used to prepare fish."
+      },
+      "hominin:plainOpen": {
+        "fr": "C’était sans doute souvent du saumon, mais ce n’est pas certain. D’autres groupes, en Chine et au Japon, fabriquaient aussi des poteries à cette époque.",
+        "en": "It was probably often salmon, but this is not certain. Other groups, in China and Japan, were also making pottery at that time."
       }
     },
     {
@@ -1800,6 +1980,96 @@
       "hominin:plainOpen": {
         "fr": "D’autres régions ont pu apprivoiser ces animaux de leur côté. Les chercheurs discutent encore du rôle de chacune.",
         "en": "Other regions may have domesticated these animals on their own. The role of each is still discussed."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "zhokhov",
+      "name": {
+        "fr": "Chiens et traîneaux de Jokhov (~9 000 ans)",
+        "en": "Dogs and sledges of Zhokhov (~9,000 years)"
+      },
+      "hominin:icon": "🛷",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -9000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Pitulko et al., Antiquity 93 (2019) 10.15184/aqy.2019.2; Sinding et al., Science 368:1495 (2020) 10.1126/science.aaz8599",
+      "description": {
+        "fr": "Pièces de traîneaux en bois, os de chiens (un chien daté de ~9 500 ans), restes de rennes et d’ours polaires chassés, et obsidienne venue d’environ 1 500 km.",
+        "en": "Wooden sledge parts, dog bones (one dog dated to ~9,500 years), remains of hunted reindeer and polar bears, and obsidian from about 1,500 km away."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Zhokhov Island, New Siberian Islands, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 76.13,
+          "longitude": 152.72
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Que les chiens tiraient les traîneaux est déduit des objets et des os, pas observé directement.",
+        "en": "That dogs pulled the sledges is inferred from the objects and bones, not observed directly."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des chiens et des traîneaux dans l’Arctique",
+        "en": "Dogs and sledges in the Arctic"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, des humains vivaient avec des chiens et utilisaient des traîneaux il y a environ 9 000 ans. À Jokhov, ils chassaient le renne et l’ours polaire. Une pierre à outils, l’obsidienne, leur venait d’environ 1 500 kilomètres.",
+        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, people lived with dogs and used sledges about 9,000 years ago. At Zhokhov, they hunted reindeer and polar bears. A stone for tools, obsidian, came to them from about 1,500 kilometres away."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les chiens tiraient sans doute les traîneaux, mais on le déduit des objets retrouvés.",
+        "en": "The dogs probably pulled the sledges, but this is inferred from the objects found."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "baikal-seals",
+      "name": {
+        "fr": "Phoques du lac Baïkal (dès ~9 000 ans)",
+        "en": "Seals of Lake Baikal (from ~9,000 years)"
+      },
+      "hominin:icon": "🦭",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -9000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Nomokonova et al., PLoS ONE 10:e0128314 (2015) 10.1371/journal.pone.0128314; Losey et al., Scientific Reports 7 (2017) 10.1038/s41598-017-02636-w",
+      "description": {
+        "fr": "À Sagan-Zaba II, la chasse au phoque commence il y a au moins 9 000 ans. Autour du lac, les animaux d’élevage n’apparaissent que vers 3 275 ans, et la chasse et la pêche continuent.",
+        "en": "At Sagan-Zaba II, seal hunting begins at least 9,000 years ago. Around the lake, herd animals appear only about 3,275 years ago, and hunting and fishing continue."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Sagan-Zaba II, Lake Baikal, Irkutsk Oblast, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.7,
+          "longitude": 106.5
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "On ne sait pas si l’élevage a été apporté par des nouveaux venus ou adopté par les habitants du lac.",
+        "en": "It is not known whether herding was brought by newcomers or adopted by the people of the lake."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Chasser le phoque au bord du Baïkal",
+        "en": "Hunting seals on Lake Baikal"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des humains chassaient le phoque au bord du lac Baïkal il y a environ 9 000 ans, à Sagan-Zaba. Des animaux d’élevage arrivent bien plus tard, il y a environ 3 300 ans. La chasse et la pêche continuent quand même.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, people hunted seals on the shore of Lake Baikal about 9,000 years ago, at Sagan-Zaba. Herd animals arrive much later, about 3,300 years ago. Hunting and fishing go on all the same."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas si des éleveurs sont venus s’installer ou si les habitants ont adopté l’élevage.",
+        "en": "It is not known whether herders came to settle or whether the inhabitants took up herding."
       }
     },
     {
@@ -2250,6 +2520,51 @@
       "hominin:plainOpen": {
         "fr": "On ne sait pas si ces plantes étaient cultivées ou sauvages. Le site repose surtout sur une seule étude.",
         "en": "It is not known whether these plants were grown or wild. The site rests mainly on a single study."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "altai-herders",
+      "name": {
+        "fr": "Éleveurs de l’Altaï (~5 000 ans)",
+        "en": "Herders of the Altai (~5,000 years)"
+      },
+      "hominin:icon": "🐏",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -5000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Allentoft et al., Nature 522:167 (2015) 10.1038/nature14507; Wang et al., Current Biology 33:423 (2023) 10.1016/j.cub.2022.11.062",
+      "description": {
+        "fr": "L’ADN de personnes enterrées dans l’Altaï vers 5 ka (culture d’Afanassiévo) ne se distingue pas de celui d’éleveurs de la steppe située au nord de la mer Noire et de la Caspienne.",
+        "en": "The DNA of people buried in the Altai around 5 ka (Afanasievo culture) cannot be told apart from that of herders of the steppe north of the Black Sea and the Caspian."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Altai Mountains, southern Siberia, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 50.8,
+          "longitude": 87
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La façon dont les nouveaux venus et les habitants de l’Altaï ont échangé reste mal connue. Le point de la carte est approximatif.",
+        "en": "How the newcomers and the people of the Altai exchanged with one another is still poorly known. The map point is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des éleveurs arrivent dans l’Altaï",
+        "en": "Herders arrive in the Altai"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des éleveurs venus de l’ouest s’installent dans les montagnes de l’Altaï il y a environ 5 000 ans. Des chasseurs-cueilleurs y vivaient déjà depuis des milliers d’années.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, herders from the west settle in the Altai mountains about 5,000 years ago. Hunter-gatherers had already lived there for thousands of years."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’ADN montre d’où venaient ces éleveurs. Il dit peu de choses de leurs échanges avec les habitants de l’Altaï.",
+        "en": "DNA shows where these herders came from. It says little about their exchanges with the people of the Altai."
       }
     },
     {

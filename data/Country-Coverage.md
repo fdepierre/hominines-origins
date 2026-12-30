@@ -255,7 +255,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Poland | Found, not yet added | Candidate articles to be read in full. |
 | Portugal | Found, not yet added | Candidate articles to be read in full. |
 | Romania | Found, not yet added | Candidate articles to be read in full. |
-| Russia | In the references | Species reference: section 6 (Denisova); section 7c (Ust'-Ishim, Kostenki 14). |
+| Russia | In the references | Chronology: `ust-ishim`, `yana`, `malta`, `amur-pottery`, `zhokhov`, `baikal-seals`, `altai-herders`. Species reference: section 6 (Denisova); section 7c (Ust'-Ishim, Kostenki 14). |
 | San Marino | Nothing found yet | No verified source found yet. |
 | Serbia | Found, not yet added | Candidate articles to be read in full. |
 | Slovakia | Found, not yet added | Candidate articles to be read in full. |
