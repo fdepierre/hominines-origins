@@ -188,7 +188,7 @@ async function runUnitTests() {
       assert(/découverte/i.test(chrome.simple), `Discovery view is French (got "${chrome.simple}")`);
       assert(/hominines/i.test(chrome.detailed), `Hominins view is French (got "${chrome.detailed}")`);
       assert(/migrations humaines/i.test(chrome.subtitle), `Header subtitle is French (got "${chrome.subtitle}")`);
-      assert(/jalons/i.test(chrome.events), `Milestones band is French (got "${chrome.events}")`);
+      assert(/repères/i.test(chrome.events), `Milestones band is French (got "${chrome.events}")`);
       assert(/\sà\s/i.test(chrome.period), `Period separator is « à » (got "${chrome.period}")`);
       assert(/taille/i.test(chrome.height), `Height label is French (got "${chrome.height}")`);
       assert(/peau/i.test(chrome.pig), `Pigmentation label is French (got "${chrome.pig}")`);
