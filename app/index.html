@@ -3887,7 +3887,7 @@ function formatPeriodSeparator() {
 
 // =====================================================================
 // TIMELINE ROW VIEW — "simple" (grouped pedagogical lanes) vs "detailed"
-// (one DOM lane per catalogue row). timelineViewMode is the UI state.
+// (one DOM lane per species). timelineViewMode is the UI state.
 // SIMPLE_TIMELINE_GROUPS + resolveSimpleTimelineGroups() define merges;
 // buildTimelineLaneModels() turns that into rows for layout + initTimeline().
 // =====================================================================
@@ -3946,8 +3946,8 @@ const SIMPLE_TIMELINE_GROUPS = [
       'sapiens-bronze': { fr: 'Âges du bronze et du fer', en: 'Bronze and Iron Age' },
     },
     tooltipExtra: {
-      fr: 'Lecture simplifiée : phases chronologiques du même taxon sur une ligne (vue Hominines = segments du catalogue).',
-      en: 'Simplified: chronological phases of the same species on one row (detailed = catalogue segments).'
+      fr: 'Une seule espèce sur une ligne : les fins traits marquent le début de ses périodes. La vue Homo sapiens la montre région par région.',
+      en: 'One species on one row: thin lines mark where its periods begin. The Homo sapiens view shows it region by region.'
     },
   },
   {
@@ -4356,13 +4356,10 @@ function groupFurLaneClass(members) {
 /** Row list for timeline DOM + vertical layout — see timelineViewMode and SIMPLE_TIMELINE_GROUPS above. */
 function buildTimelineLaneModels() {
   if (!SPECIES_DATA || !SPECIES_DATA.length) return [];
-  if (timelineViewMode === 'detailed') {
-    return buildRowOrder(SPECIES_DATA).map(function (sp) {
-      return { kind: 'species', species: sp };
-    });
-  }
   if (timelineViewMode === 'sapiens') return buildRegionalLaneModels();
   var configs = resolveSimpleTimelineGroups();
+  /* Hominins view: one row per species. The phases of H. sapiens are one species, so they keep their shared row. */
+  if (timelineViewMode === 'detailed') configs = configs.filter(function (g) { return g.id === 'grp-sapiens'; });
   var inGrouped = Object.create(null);
   configs.forEach(function (cfg) {
     cfg.memberIds.forEach(function (id) { inGrouped[id] = true; });
@@ -4424,12 +4421,12 @@ function speciesForGroupedLaneClick(model, t) {
  * (per species, including each stripe of a grouped bar).
  * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Asian clade),
  * except for groups that list their members (early hominins), which keep each
- * catalogue name; detailed view uses each catalogue name.
+ * catalogue name; detailed view uses each catalogue name, and Homo sapiens for all its phases.
  */
 function figureMapCaption(species) {
   var label = ((species && species.name) || '').replace('Homo sapiens — ', 'H.s. ');
   var color = speciesSkinVisual(species).laneFill;
-  if (timelineViewMode === 'simple' && species) {
+  if (timelineViewMode !== 'sapiens' && species) {
     var models = buildTimelineLaneModels();
     for (var i = 0; i < models.length; i++) {
       var model = models[i];
@@ -6332,12 +6329,6 @@ function getLaneMetrics() {
   return isMobileViewport()
     ? (isMobileTimelineExpanded() ? { h: 13, gap: 3 } : { h: 8, gap: 1 })
     : timelineViewMode === 'sapiens' ? { h: 14, gap: 2 } : { h: 10, gap: 1 }; // ten rows only: room for larger names
-}
-
-/** Sort species oldest-first so row 0 is the bottom lane. */
-function buildRowOrder(speciesList) {
-  // sort by start descending: oldest (largest start) first = row 0 = bottom
-  return [...speciesList].sort((a, b) => b.start - a.start);
 }
 
 /** Pixel offset from the top of the track for a given row index. */
