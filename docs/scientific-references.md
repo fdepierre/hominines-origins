@@ -120,6 +120,11 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Wang et al. (2023) — High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry | 10.1016/j.xgen.2023.100377 | Ötzi genome and pigmentation |
 | Marciniak et al. (2022) — An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers | 10.1073/pnas.2106743119 | Height of early farmers |
 | Allentoft et al. (2015) — Population genomics of Bronze Age Eurasia | 10.1038/nature14507 | Bronze Age genomes and pigmentation |
+| Richmond & Jungers (2008) — Orrorin tugenensis femoral morphology and the evolution of hominin bipedalism | 10.1126/science.1154197 | Orrorin femur and relationships |
+| Almécija et al. (2013) — The femur of Orrorin tugenensis exhibits morphometric affinities with both Miocene apes and later hominins | 10.1038/ncomms3888 | Orrorin femur, later shape analysis |
+| Leakey et al. (2012) — New fossils from Koobi Fora in northern Kenya confirm taxonomic diversity in early Homo | 10.1038/nature11322 | H. rudolfensis face, jaws and dates |
+| Antón (2012) — Early Homo: Who, When, and Where | 10.1086/667695 | H. rudolfensis ("1470 group") brain volume and limits |
+| Grün & Stringer (2023) — Direct dating of human fossils and the ever-changing story of human evolution | 10.1016/j.quascirev.2023.108379 | H. luzonensis minimum ages |
 
 ## Key cultural milestones
 
