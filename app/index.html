@@ -1102,25 +1102,37 @@ html[data-map-ready="1"] #map {
   stroke-dasharray: 10 6;
 }
 
-/* === DATE TICKS (desktop / tablet : lisible) === */
+/* === TIME SCALE — at the top: numbers, ticks, then the line where the needle slides === */
+/* The ticks rise above Play and the date, which sit on the line: the numbers are never covered. */
 .timeline-ticks-row {
   position: relative;
   z-index: 21;
-  height: 28px;
-  margin-bottom: 2px;
+  height: 56px;
+  --axis-y: 38px; /* middle of the line, from the top of the row */
+}
+.timeline-ticks-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--axis-y) - 1px);
+  height: 2px;
+  background: var(--color-border);
+  pointer-events: none;
 }
 .tl-tick {
   position: absolute;
   top: 0;
+  height: var(--axis-y);
   transform: translateX(-50%);
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse; /* number above its tick */
   align-items: center;
   gap: 2px;
 }
 .tl-tick-line {
   width: 2px;
-  height: 10px;
+  flex: 1;
   background: var(--color-border);
   border-radius: 0;
 }
@@ -1131,8 +1143,11 @@ html[data-map-ready="1"] #map {
   font-family: var(--font-body);
   color: var(--color-text);
   font-weight: 600;
+  line-height: 16px;
   white-space: nowrap;
 }
+/* Tablet: no room for the numbers of the close neighbours, their ticks stay */
+@media (min-width: 769px) and (max-width: 1024px) { .tl-tick.is-minor .tl-tick-text { visibility: hidden; } }
 
 .timeline-band-label {
   font-size: 12px;
@@ -2146,8 +2161,10 @@ html.demo-active .region-figure { visibility: hidden; }
   #tl-title-strip.timeline-header {
     padding: 6px 0;
   }
-  #needle-wrapper { margin-top: 8px; padding-top: 24px; }
-  .timeline-needle-handle { top: -6px; }
+  #needle-wrapper { margin-top: 6px; padding-top: 0; }
+  /* Centred on the line of the time scale; the shaft starts there, under the numbers */
+  .timeline-needle-handle { top: 38px; transform: translate(-50%, -50%); }
+  .timeline-full-needle { top: 38px; }
 }
 
 /* Play: position set by updatePlayButtonPosition() — same row as the needle round, left/right of handle */
@@ -2175,19 +2192,6 @@ html.demo-active .region-figure { visibility: hidden; }
   border: 1px solid var(--color-border);
   z-index: 24;
   line-height: 1.2;
-}
-/* Ligne d’unité : segment JS entre le centre de l’élément le plus à gauche et le centre du plus à droite */
-#needle-control-rail {
-  position: absolute;
-  left: 0;
-  width: 0;
-  right: auto;
-  height: 2px;
-  border-radius: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.5;
-  background: var(--color-border);
 }
 /* needle-wrapper starts right after timeline padding — no extra padding needed */
 
@@ -3391,8 +3395,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
   #play-btn #play-icon { width: 14px; height: 14px; }
   .timeline-current-label { font-size: 11px; padding: 2px 6px; }
   #timeline { padding: var(--space-1) var(--space-2) var(--space-1); }
-  .timeline-ticks-row { height: 26px !important; margin-bottom: 2px; }
-  .tl-tick-line { height: 5px; }
+  .timeline-ticks-row { height: 28px; margin-bottom: 2px; --axis-y: 27px; }
   .tl-tick-text {
     display: block !important;
     left: 0;
@@ -3520,7 +3523,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
     height: 12px !important;
     clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
-  #needle-control-rail { display: none !important; }
 
   /* Folded: overview of the whole period */
   html:not([data-mobile-timeline="expanded"]) #category-filter,
@@ -3588,12 +3590,13 @@ html.demo-active .figure-meeting { visibility: hidden; }
   #story-steps .story-step::after { content: ''; position: absolute; width: 44px; height: 40px; }
   @media (max-width: 374px) { #story-steps .story-step { width: 38px; } }
   html[data-mobile-timeline="expanded"] #needle-wrapper {
-    padding-top: 74px;
+    padding-top: 58px;
     touch-action: pan-y;
     cursor: grab;
   }
-  html[data-mobile-timeline="expanded"] #timeline-full-needle { top: 58px; }
-  html[data-mobile-timeline="expanded"] .timeline-needle-handle { pointer-events: none; }
+  html[data-mobile-timeline="expanded"] #timeline-full-needle { top: 84px; }
+  /* Its tip rests on the line; the numbers slide by above it */
+  html[data-mobile-timeline="expanded"] .timeline-needle-handle { top: 73px !important; pointer-events: none; }
   html[data-mobile-timeline="expanded"] #timeline-species-track,
   html[data-mobile-timeline="expanded"] #timeline-ticks-row,
   html[data-mobile-timeline="expanded"] #events-band {
@@ -3817,7 +3820,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
 
     <!-- Needle wrapper — play btn + time label float inside as overlays -->
     <div id="needle-wrapper" data-testid="timeline-needle-row">
-      <div id="needle-control-rail" aria-hidden="true"></div>
       <!-- Play/pause button — overlays left of species track -->
       <button id="play-btn" type="button" data-testid="play-toggle" data-i18n-title="ui.playTitle">
         <svg id="play-icon" width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
@@ -3837,6 +3839,9 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <!-- Vertical needle shaft UNDER species lanes so lane labels aren't covered; handle is sibling below -->
       <div class="timeline-full-needle" id="timeline-full-needle" aria-hidden="true"></div>
 
+      <!-- Row 1: time scale; the needle, Play and the date sit on its line -->
+      <div class="timeline-ticks-row" id="timeline-ticks-row"></div>
+
       <!-- Homo sapiens view: periods shared by all regions (buildPeriodBand) -->
       <div id="period-band" data-testid="period-band" role="group" data-i18n-aria="ui.periodChoose" aria-label="Periods shared by all regions" hidden></div>
 
@@ -3850,10 +3855,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
         <div id="timeline-appear-marks" aria-hidden="true"></div>
       </div>
 
-      <!-- Row 3: date ticks -->
-      <div class="timeline-ticks-row" id="timeline-ticks-row"></div>
-
-      <!-- Row 4: technology / events band -->
+      <!-- Row 3: technology / events band -->
       <div class="events-band" id="events-band">
         <div class="timeline-band-label" id="events-band-name">Milestones</div>
         <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
@@ -7315,7 +7317,7 @@ function mobileSheetHeight(detent) {
   const vh = window.innerHeight;
   if (detent === 'folded') return 88;
   const rows = timelineViewMode === 'sapiens' ? Math.min(0.35 * vh, 290) : Math.min(0.24 * vh, 196); // rows with their milestones are taller
-  const medium = 162 + rows;
+  const medium = 148 + rows;
   return Math.round(detent === 'medium' ? medium : Math.max(medium, (vh - 44) * 0.86));
 }
 
@@ -9055,51 +9057,6 @@ if (typeof ResizeObserver !== 'undefined') {
     if (btn) new ResizeObserver(function () { updateNeedlePosition(); }).observe(btn);
   });
 }
-/** Ligne d’unité : segment du centre (axe X) du contrôle le plus à gauche au centre du plus à droite. */
-function updateNeedleControlRailPosition() {
-  const rail = document.getElementById('needle-control-rail');
-  const wrapper = document.getElementById('needle-wrapper');
-  const scrub = document.getElementById('timeline-scrubber');
-  const play = document.getElementById('play-btn');
-  const label = document.getElementById('timeline-current-label');
-  if (!rail || !wrapper || !scrub) return;
-  const wRect = wrapper.getBoundingClientRect();
-  const hRect = scrub.getBoundingClientRect();
-  if (hRect.width < 0.5 || wRect.width < 0.5) return;
-
-  function centerX(el) {
-    if (!el) return null;
-    const cs = window.getComputedStyle(el);
-    if (cs.display === 'none' || cs.visibility === 'hidden' || cs.opacity === '0') return null;
-    const r = el.getBoundingClientRect();
-    if (r.width < 0.25 && r.height < 0.25) return null;
-    return r.left + r.width / 2;
-  }
-  const xs = [centerX(scrub), centerX(play), centerX(label)].filter(function (v) { return v != null && isFinite(v); });
-  if (xs.length < 1) return;
-  const minCx = Math.min.apply(null, xs);
-  const maxCx = Math.max.apply(null, xs);
-  var leftPx = minCx - wRect.left;
-  var widthPx = maxCx - minCx;
-  if (widthPx < 0.5) {
-    leftPx = leftPx - 1;
-    widthPx = 2;
-  }
-  leftPx = Math.max(0, Math.min(leftPx, wRect.width - 1));
-  widthPx = Math.max(1, Math.min(widthPx, wRect.width - leftPx));
-
-  const cy = hRect.top - wRect.top + hRect.height / 2;
-  const L = Math.round(leftPx);
-  const W = Math.round(widthPx);
-  const T = Math.round(cy - 1);
-  if (rail._ctl === L && rail._ctw === W && rail._ctt === T) return;
-  rail._ctl = L; rail._ctw = W; rail._ctt = T;
-  rail.style.left = L + 'px';
-  rail.style.width = W + 'px';
-  rail.style.right = 'auto';
-  rail.style.top = T + 'px';
-}
-
 /** Time value label: right of needle, but never over the Play pill (runs after Play is laid out). */
 function updateTimelineValueLabelPosition() {
   const wrapper = document.getElementById('needle-wrapper');
@@ -9334,9 +9291,6 @@ function updateNeedlePosition() {
       updatePlayButtonPosition();
       if (typeof updateTimelineValueLabelPosition === 'function') {
         updateTimelineValueLabelPosition();
-      }
-      if (typeof updateNeedleControlRailPosition === 'function') {
-        updateNeedleControlRailPosition();
       }
     });
   }
