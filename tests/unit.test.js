@@ -1023,13 +1023,19 @@ async function runUnitTests() {
 
   await test('Homo sapiens view: the peek spreads the milestones of one region', async () => {
     await page.evaluate(() => { window._viewBefore = timelineViewMode; setTimelineViewMode('sapiens'); });
-    await page.waitForTimeout(900); // the scale is animated
+    // Wait for the states themselves, not for a fixed time: a slow machine needs longer. A state that
+    // never comes is reported by the assertions below.
+    const settled = (sel) => page.evaluate((s) => Promise.all([...document.querySelectorAll(s)]
+      .flatMap((el) => el.getAnimations({ subtree: true })).map((a) => a.finished.catch(() => {}))).then(() => {}), sel);
+    await settled('#events-band-track'); // the scale is animated
     const at = await page.evaluate(() => {
       const r = document.querySelector('.event-marker[data-event-id="anzick"]').getBoundingClientRect();
       return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     });
     await page.mouse.move(at.x, at.y, { steps: 3 });
-    await page.waitForTimeout(400);
+    await page.waitForFunction(() => document.querySelectorAll('#events-peek.is-open .events-peek-item').length
+      && document.getElementById('band-tooltip').style.display === 'block', null, { timeout: 5000 }).catch(() => {});
+    await settled('#events-peek');
     const st = await page.evaluate(() => {
       const icons = [...document.querySelectorAll('#events-peek.is-open .events-peek-item')];
       const xs = icons.map((el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; });
@@ -1042,7 +1048,7 @@ async function runUnitTests() {
       };
     });
     await page.mouse.move(5, 5);
-    await page.waitForTimeout(200);
+    await page.waitForFunction(() => !document.querySelector('#events-peek.is-open'), null, { timeout: 5000 }).catch(() => {});
     const closed = await page.evaluate(() => {
       setTimelineViewMode(window._viewBefore);
       return !document.querySelector('#events-peek.is-open');
