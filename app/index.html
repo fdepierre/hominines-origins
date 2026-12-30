@@ -3996,6 +3996,10 @@ const SIMPLE_TIMELINE_GROUPS = [
  * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
  * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
+// Known or inferred skin of the regions without a card: the tones of the sapiens-upper-paleo and sapiens-americas cards.
+// Basis and limits: "Skin colour of the region figures" in data/Hominins-Morphology-Pigmentation.md.
+const REGION_SKIN_DARK = '#4a2800';
+const REGION_SKIN_MEDIUM = '#7a4a2a';
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
@@ -4022,6 +4026,14 @@ const REGIONAL_LANES = [
       { start: -55000, end: -43000, uncertain: true },
       { start: -43000, end: -2000 },
     ],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, d’après l’ADN d’agriculteurs anciens d’Iran et de Turquie. Supposée pour les autres lieux et les autres dates.',
+        en: 'Dark skin, from the DNA of ancient farmers of Iran and Türkiye. Inferred for other places and dates.',
+      },
+    ],
     note: {
       fr: 'Une première présence, puis un vide dans les traces retenues ici. Vers 55 000 ans, peut-être plus : un seul crâne, à Manot, daté par la croûte minérale qui le recouvre. Vers 43 000 ans : un squelette à Ksar Akil, au Liban, daté par les coquillages de sa couche.',
       en: 'A first presence, then a gap in the traces kept here. About 55,000 years ago, perhaps more: a single skull, at Manot, dated from the mineral crust covering it. About 43,000 years ago: a skeleton at Ksar Akil, Lebanon, dated from the shells of its layer.',
@@ -4034,6 +4046,14 @@ const REGIONAL_LANES = [
     label: [49, 14],
     bounds: [[-11, 35], [42, 66]],
     presence: [{ start: -47500, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, supposée : elle l’est chez presque toutes les personnes un peu plus récentes étudiées en Europe et en Sibérie.',
+        en: 'Dark skin, inferred: it is dark in almost all the slightly more recent people studied in Europe and Siberia.',
+      },
+    ],
     note: {
       fr: 'Des os de la grotte de Ranis, en Allemagne, identifiés par leur ADN.',
       en: 'Bones from Ranis cave, Germany, identified by their DNA.',
@@ -4045,6 +4065,21 @@ const REGIONAL_LANES = [
     label: [45, 68],
     bounds: [[46, 35], [88, 55]],
     presence: [{ start: -45000, end: -11000, uncertain: true }, { start: -11000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, supposée : elle l’est chez presque toutes les personnes anciennes étudiées en Europe et en Sibérie avant 13 000 ans.',
+        en: 'Dark skin, inferred: it is dark in almost all the ancient people studied in Europe and Siberia before 13,000 years ago.',
+      },
+      {
+        from: -6000,
+        color: REGION_SKIN_MEDIUM,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau intermédiaire à foncée, d’après l’ADN de quelques personnes du Kazakhstan. Supposée ailleurs dans la région.',
+        en: 'Intermediate to dark skin, from the DNA of a few people in Kazakhstan. Inferred elsewhere in the region.',
+      },
+    ],
     note: {
       fr: 'Vers 45 000 ans : des outils à Ushbulak, au Kazakhstan, sans restes humains. Vers 11 000 ans, date approximative : une dent d’enfant à Obishir, au Kirghizistan.',
       en: 'About 45,000 years ago: tools at Ushbulak, Kazakhstan, without human remains. About 11,000 years ago, an approximate date: a child’s tooth at Obishir, Kyrgyzstan.',
@@ -4056,6 +4091,14 @@ const REGIONAL_LANES = [
     label: [63, 105],
     bounds: [[60, 48], [180, 74]],
     presence: [{ start: -45000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, d’après l’ADN d’une seule personne, l’homme d’Ust’-Ishim, il y a environ 45 000 ans. Supposée ensuite.',
+        en: 'Dark skin, from the DNA of a single person, the man of Ust’-Ishim, about 45,000 years ago. Inferred afterwards.',
+      },
+    ],
     note: {
       fr: 'Un os d’Ust’-Ishim, daté directement, dont l’ADN a été lu.',
       en: 'A directly dated bone from Ust’-Ishim, whose DNA was read.',
@@ -4067,6 +4110,14 @@ const REGIONAL_LANES = [
     label: [21, 79],
     bounds: [[61, 5], [97, 36]],
     presence: [{ start: -80000, end: -48000, uncertain: true }, { start: -48000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Crawford et al. (2017)', '10.1126/science.aan8433'],
+        fr: 'Peau foncée, supposée : des variantes génétiques de peau foncée, très proches de celles d’Afrique, sont présentes chez des habitants actuels de la région.',
+        en: 'Dark skin, inferred: genetic variants for dark skin, very close to those of Africa, are present in people of the region today.',
+      },
+    ],
     note: {
       fr: 'Vers 80 000 ans : des outils à Dhaba, en Inde, sans restes humains. Vers 48 000 ans : la grotte de Fa-Hien, au Sri Lanka, où les restes humains sont plus récents.',
       en: 'About 80,000 years ago: tools at Dhaba, India, without human remains. About 48,000 years ago: Fa-Hien cave, Sri Lanka, where the human remains are more recent.',
@@ -4078,6 +4129,21 @@ const REGIONAL_LANES = [
     label: [35, 108],
     bounds: [[73, 18], [146, 52]],
     presence: [{ start: -45000, end: -40000, uncertain: true }, { start: -40000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Yang et al. (2016)', '10.1093/molbev/msw003'],
+        fr: 'Peau foncée, supposée : une variante génétique qui éclaircit la peau en Asie de l’Est ne serait devenue fréquente qu’à partir d’environ 15 000 ans.',
+        en: 'Dark skin, inferred: a genetic variant that lightens skin in East Asia is thought to have become common only from about 15,000 years ago.',
+      },
+      {
+        from: -15000,
+        color: REGION_SKIN_MEDIUM,
+        source: ['Yang et al. (2016)', '10.1093/molbev/msw003'],
+        fr: 'Peau intermédiaire, supposée : une variante génétique qui éclaircit la peau se répand peu à peu dans la région à partir d’environ 15 000 ans. Date estimée à partir de l’ADN de personnes actuelles.',
+        en: 'Intermediate skin, inferred: a genetic variant that lightens skin gradually spreads in the region from about 15,000 years ago. The date is estimated from the DNA of people living today.',
+      },
+    ],
     note: {
       fr: 'Vers 45 000 ans : des outils à Tolbor, en Mongolie, sans restes humains. Vers 40 000 ans : un squelette à Tianyuan, en Chine.',
       en: 'About 45,000 years ago: tools at Tolbor, Mongolia, without human remains. About 40,000 years ago: a skeleton at Tianyuan, China.',
@@ -4089,6 +4155,14 @@ const REGIONAL_LANES = [
     label: [12, 106],
     bounds: [[92, -11], [130, 24]],
     presence: [{ start: -86000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Yang et al. (2016)', '10.1093/molbev/msw003'],
+        fr: 'Peau foncée, supposée : la variante génétique qui éclaircit la peau en Asie de l’Est est plus rare dans des populations actuelles du Cambodge. C’est l’une des suppositions les moins sûres.',
+        en: 'Dark skin, inferred: the genetic variant that lightens skin in East Asia is rarer in present-day populations of Cambodia. This is one of the least certain inferences.',
+      },
+    ],
     note: {
       fr: 'Des fossiles du Laos et de Sumatra seraient plus vieux que 50 000 ans. Leur âge est discuté.',
       en: 'Fossils from Laos and Sumatra may be older than 50,000 years. Their age is debated.',
@@ -4101,6 +4175,14 @@ const REGIONAL_LANES = [
     figureAt: [-32, 123], // beside the milestone of northern Australia
     bounds: [[112, -47], [179, 0]],
     presence: [{ start: -65000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Crawford et al. (2017)', '10.1126/science.aan8433'],
+        fr: 'Peau foncée, supposée : des variantes génétiques de peau foncée, très proches de celles d’Afrique, sont présentes chez des habitants actuels de Mélanésie et d’Australie.',
+        en: 'Dark skin, inferred: genetic variants for dark skin, very close to those of Africa, are present in people of Melanesia and Australia today.',
+      },
+    ],
     note: {
       fr: 'L’arrivée en Australie est débattue : vers 65 000 ans, vers 60 000 ans ou après 50 000 ans.',
       en: 'The arrival in Australia is debated: about 65,000 years ago, about 60,000, or after 50,000.',
@@ -4471,7 +4553,16 @@ function showRegionPanel(lane) {
     '<div class="species-name-common">' + bandTipEscapeHtml(groupLaneTimelineLabel(lane)) + '</div>' +
     '<div class="period-label">' + bandTipEscapeHtml(told ? pickLang(period.name, '') : uiT('regionFirstPresence', 'First known presence')) + '</div></div></div>' +
     (told ? line(pickLang(told, '')) + '<h3 class="period-label region-panel-text">' + bandTipEscapeHtml(uiT('regionFirstPresence', 'First known presence')) + '</h3>' : '') +
-    line(pickLang(lane.note, '')) + (regionNeedsFigure(lane) ? line(uiT('regionFigureNote', 'The blue figure stands for the region: we have no skin colour to show here.')) : '') + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
+    line(pickLang(lane.note, '')) + regionSkinHtml(lane) + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
+}
+
+/** What the skin colour of the region figure rests on, with its article. */
+function regionSkinHtml(lane) {
+  const skin = regionNeedsFigure(lane) && regionSkinNow(lane);
+  if (!skin) return '';
+  return '<h3 class="period-label region-panel-text">' + bandTipEscapeHtml(uiT('regionFigureSkin', 'Colour of the figure')) + '</h3>' +
+    '<p class="region-panel-text">' + bandTipEscapeHtml(pickLang(skin, '')) + ' <a href="https://doi.org/' + skin.source[1] +
+    '" target="_blank" rel="noopener">' + bandTipEscapeHtml(skin.source[0]) + '</a></p>';
 }
 
 /** Mark the framed region on the timeline and the map, and show the way back. */
@@ -17760,8 +17851,11 @@ function syncMeetings() {
 }
 
 const regionFigures = new Map(); // region id → marker
-/** Neither a known nor an inferred skin colour: a colour that nobody can take for one. */
-const REGION_FIGURE_COLOR = '#005F80';
+
+/** Skin of the region figure at the date of the needle, with its basis. */
+function regionSkinNow(lane) {
+  return (lane.skin || []).filter(function (x) { return !x.from || x.from <= currentTime; }).pop();
+}
 
 /** People live in this region at the date of the needle, and no card puts a figure there. */
 function regionNeedsFigure(lane) {
@@ -17782,20 +17876,27 @@ function syncRegionFigures() {
       if (shown) { shown.remove(); regionFigures.delete(lane.id); }
       return;
     }
-    const name = groupLaneTimelineLabel(lane) + (card ? '' : ' (' + uiT('figureSkinUnknown', 'skin colour unknown') + ')');
-    if (shown) { shown.getElement().title = name; shown.getElement().setAttribute('aria-label', name); return; }
+    const name = groupLaneTimelineLabel(lane) ;
+    const skin = card ? null : regionSkinNow(lane);
+    const color = card ? mapWalkingSkinColor(card) : skin.color;
+    const title = skin ? name + '\n' + pickLang(skin, '') : name;
+    const paint = function (el) {
+      el.title = title;
+      el.setAttribute('aria-label', name);
+      if (el.dataset.skin === color) return;
+      el.dataset.skin = color;
+      el.innerHTML = '<svg width="22" height="35" viewBox="0 0 120 160" fill="none" aria-hidden="true">' +
+        humanFigureSVG(color, '#3a2000', '#1a0800', 60, null, true) + '</svg>';
+    };
+    if (shown) { paint(shown.getElement()); return; }
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'region-figure';
     el.dataset.regionId = lane.id;
-    el.title = name;
-    el.innerHTML = '<svg width="22" height="35" viewBox="0 0 120 160" fill="none" aria-hidden="true">' +
-      (card ? humanFigureSVG(mapWalkingSkinColor(card), card.pigmentation.eyes.color, card.pigmentation.hair.color, 60, null, true)
-        : humanFigureSVG(REGION_FIGURE_COLOR, '#ffffff', '#003C52', 60, null, true)) + '</svg>';
     el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
     regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
       .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
-    el.setAttribute('aria-label', name);
+    paint(el); // after MapLibre, which sets its own label
   });
 }
 
@@ -19312,8 +19413,7 @@ const TRANSLATIONS = {
         periodChoose: 'Periods shared by all regions',
         periodOverlap: 'Periods overlap: they do not begin everywhere at the same time.',
         regionFirstPresence: 'First known presence',
-        figureSkinUnknown: 'skin colour unknown',
-        regionFigureNote: 'The blue figure stands for the region: we have no skin colour to show here.',
+        regionFigureSkin: 'Colour of the figure',
         regionNoCard: 'There is no card yet for this region at this date.',
         regionZoomHint: 'Click to bring the map closer.',
         timelineViewDetailed: 'Hominins',
@@ -19539,8 +19639,7 @@ const TRANSLATIONS = {
         periodChoose: 'Périodes communes à toutes les régions',
         periodOverlap: 'Les périodes se chevauchent : elles ne commencent pas partout en même temps.',
         regionFirstPresence: 'Première présence connue',
-        figureSkinUnknown: 'couleur de peau inconnue',
-        regionFigureNote: 'Le bonhomme bleu représente la région : nous n’avons pas de couleur de peau à montrer ici.',
+        regionFigureSkin: 'Couleur du bonhomme',
         regionNoCard: 'Pas encore de fiche pour cette région à cette date.',
         regionZoomHint: 'Cliquer pour rapprocher la carte.',
         timelineViewDetailed: 'Hominines',
