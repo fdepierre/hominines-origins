@@ -1936,7 +1936,7 @@ html.demo-active #story-bar .story-step { display: none; }
 @media (prefers-reduced-motion: reduce) {
   #burger-btn.is-shown-pressed { animation: none; box-shadow: 0 0 0 4px var(--color-primary); }
 }
-.burger-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.burger-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 #burger-panel .burger-tile {
   display: flex;
   flex-direction: column;
@@ -2077,6 +2077,11 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
 .period-band-btn[aria-pressed="false"] { --period-fill: color-mix(in srgb, var(--color-border) 35%, var(--color-surface)); }
 @media (min-width: 769px) { .period-steps { display: none; } }
 @media (max-width: 768px) { #period-band { display: none; } }
+.region-figure { padding: 0; background: none; border: 0; cursor: pointer; z-index: 1; }
+.region-figure svg { display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.72)); }
+[data-theme="dark"] .region-figure svg { filter: drop-shadow(0 0 0.8px #fff) drop-shadow(0 0 0.8px #fff); }
+.region-figure:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+html.demo-active .region-figure { visibility: hidden; }
 .region-label-marker { padding: 6px; background: none; border: 0; cursor: pointer; }
 .region-label-marker .continent-label-marker { letter-spacing: 0.02em; text-transform: none; }
 .region-label-marker:hover .continent-label-marker,
@@ -2089,6 +2094,9 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
   .species-lane.species-lane--region .species-lane-label { font-size: 12px; line-height: 1; }
   .species-lane.species-lane--region:not(.is-label-inside) .species-lane-label { left: auto; right: calc(100% + 6px); }
 }
+.period-regions li.is-told { background: var(--color-surface-offset); box-shadow: inset 3px 0 0 var(--color-text); padding-left: var(--space-3); }
+.species-lane.species-lane--region.is-told { outline: 2px dashed var(--color-text); outline-offset: 0; z-index: 3; }
+.region-label-marker.is-told .continent-label-marker { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .species-lane.species-lane--region.is-zoomed { outline: 2px solid var(--color-text); outline-offset: 0; z-index: 3; }
 .species-lane--group:not(.active):not(.species-lane--region) {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
@@ -4037,7 +4045,7 @@ const SIMPLE_TIMELINE_GROUPS = [
   {
     id: 'grp-asian-clade',
     memberIds: ['longi', 'denisovan'],
-    laneLabel: { fr: 'Clade asiatique', en: 'Asian clade' },
+    laneLabel: { fr: 'Dénisoviens et Homo longi', en: 'Denisovans and Homo longi' },
     translateLabel: true,
     tooltipExtra: {
       fr: 'Lecture simplifiée : H. longi / H. juluensis (morphométrie, débat actif) et Dénisoviens (ADN / protéomique). Deux lectures du même matériel asiatique — vue Hominines pour les distinguer.',
@@ -4055,10 +4063,16 @@ const SIMPLE_TIMELINE_GROUPS = [
  * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
  * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
+// Known or inferred skin of the regions without a card: the tones of the sapiens-upper-paleo and sapiens-americas cards.
+// Basis and limits: "Skin colour of the region figures" in data/Hominins-Morphology-Pigmentation.md.
+const REGION_SKIN_DARK = '#4a2800';
+const REGION_SKIN_MEDIUM = '#7a4a2a';
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
-    memberIds: ['sapiens-africa', 'sapiens-africa-later'],
+    memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
+    // The figure of this card walks out of Africa, where people still live: another one stays there, in the same colours.
+    figureLeaves: 'sapiens-dispersal',
     laneLabel: { fr: 'Afrique', en: 'Africa' },
     label: [5, 20],
     bounds: [[-19, -35], [52, 37]],
@@ -4079,6 +4093,14 @@ const REGIONAL_LANES = [
       { start: -55000, end: -43000, uncertain: true },
       { start: -43000, end: -2000 },
     ],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, d’après l’ADN d’agriculteurs anciens d’Iran et de Turquie. Supposée pour les autres lieux et les autres dates.',
+        en: 'Dark skin, from the DNA of ancient farmers of Iran and Türkiye. Inferred for other places and dates.',
+      },
+    ],
     note: {
       fr: 'Une première présence, puis un vide dans les traces retenues ici. Vers 55 000 ans, peut-être plus : un seul crâne, à Manot, daté par la croûte minérale qui le recouvre. Vers 43 000 ans : un squelette à Ksar Akil, au Liban, daté par les coquillages de sa couche.',
       en: 'A first presence, then a gap in the traces kept here. About 55,000 years ago, perhaps more: a single skull, at Manot, dated from the mineral crust covering it. About 43,000 years ago: a skeleton at Ksar Akil, Lebanon, dated from the shells of its layer.',
@@ -4091,6 +4113,14 @@ const REGIONAL_LANES = [
     label: [49, 14],
     bounds: [[-11, 35], [42, 66]],
     presence: [{ start: -47500, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, supposée : elle l’est chez presque toutes les personnes un peu plus récentes étudiées en Europe et en Sibérie.',
+        en: 'Dark skin, inferred: it is dark in almost all the slightly more recent people studied in Europe and Siberia.',
+      },
+    ],
     note: {
       fr: 'Des os de la grotte de Ranis, en Allemagne, identifiés par leur ADN.',
       en: 'Bones from Ranis cave, Germany, identified by their DNA.',
@@ -4102,6 +4132,21 @@ const REGIONAL_LANES = [
     label: [45, 68],
     bounds: [[46, 35], [88, 55]],
     presence: [{ start: -45000, end: -11000, uncertain: true }, { start: -11000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, supposée : elle l’est chez presque toutes les personnes anciennes étudiées en Europe et en Sibérie avant 13 000 ans.',
+        en: 'Dark skin, inferred: it is dark in almost all the ancient people studied in Europe and Siberia before 13,000 years ago.',
+      },
+      {
+        from: -6000,
+        color: REGION_SKIN_MEDIUM,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau intermédiaire à foncée, d’après l’ADN de quelques personnes du Kazakhstan. Supposée ailleurs dans la région.',
+        en: 'Intermediate to dark skin, from the DNA of a few people in Kazakhstan. Inferred elsewhere in the region.',
+      },
+    ],
     note: {
       fr: 'Vers 45 000 ans : des outils à Ushbulak, au Kazakhstan, sans restes humains. Vers 11 000 ans, date approximative : une dent d’enfant à Obishir, au Kirghizistan.',
       en: 'About 45,000 years ago: tools at Ushbulak, Kazakhstan, without human remains. About 11,000 years ago, an approximate date: a child’s tooth at Obishir, Kyrgyzstan.',
@@ -4113,6 +4158,14 @@ const REGIONAL_LANES = [
     label: [63, 105],
     bounds: [[60, 48], [180, 74]],
     presence: [{ start: -45000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée, d’après l’ADN d’une seule personne, l’homme d’Ust’-Ishim, il y a environ 45 000 ans. Supposée ensuite.',
+        en: 'Dark skin, from the DNA of a single person, the man of Ust’-Ishim, about 45,000 years ago. Inferred afterwards.',
+      },
+    ],
     note: {
       fr: 'Un os d’Ust’-Ishim, daté directement, dont l’ADN a été lu.',
       en: 'A directly dated bone from Ust’-Ishim, whose DNA was read.',
@@ -4124,6 +4177,14 @@ const REGIONAL_LANES = [
     label: [21, 79],
     bounds: [[61, 5], [97, 36]],
     presence: [{ start: -80000, end: -48000, uncertain: true }, { start: -48000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Crawford et al. (2017)', '10.1126/science.aan8433'],
+        fr: 'Peau foncée, supposée : des variantes génétiques de peau foncée, très proches de celles d’Afrique, sont présentes chez des habitants actuels de la région.',
+        en: 'Dark skin, inferred: genetic variants for dark skin, very close to those of Africa, are present in people of the region today.',
+      },
+    ],
     note: {
       fr: 'Vers 80 000 ans : des outils à Dhaba, en Inde, sans restes humains. Vers 48 000 ans : la grotte de Fa-Hien, au Sri Lanka, où les restes humains sont plus récents.',
       en: 'About 80,000 years ago: tools at Dhaba, India, without human remains. About 48,000 years ago: Fa-Hien cave, Sri Lanka, where the human remains are more recent.',
@@ -4135,6 +4196,21 @@ const REGIONAL_LANES = [
     label: [35, 108],
     bounds: [[73, 18], [146, 52]],
     presence: [{ start: -45000, end: -40000, uncertain: true }, { start: -40000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Yang et al. (2016)', '10.1093/molbev/msw003'],
+        fr: 'Peau foncée, supposée : une variante génétique qui éclaircit la peau en Asie de l’Est ne serait devenue fréquente qu’à partir d’environ 15 000 ans.',
+        en: 'Dark skin, inferred: a genetic variant that lightens skin in East Asia is thought to have become common only from about 15,000 years ago.',
+      },
+      {
+        from: -15000,
+        color: REGION_SKIN_MEDIUM,
+        source: ['Yang et al. (2016)', '10.1093/molbev/msw003'],
+        fr: 'Peau intermédiaire, supposée : une variante génétique qui éclaircit la peau se répand peu à peu dans la région à partir d’environ 15 000 ans. Date estimée à partir de l’ADN de personnes actuelles.',
+        en: 'Intermediate skin, inferred: a genetic variant that lightens skin gradually spreads in the region from about 15,000 years ago. The date is estimated from the DNA of people living today.',
+      },
+    ],
     note: {
       fr: 'Vers 45 000 ans : des outils à Tolbor, en Mongolie, sans restes humains. Vers 40 000 ans : un squelette à Tianyuan, en Chine.',
       en: 'About 45,000 years ago: tools at Tolbor, Mongolia, without human remains. About 40,000 years ago: a skeleton at Tianyuan, China.',
@@ -4146,6 +4222,14 @@ const REGIONAL_LANES = [
     label: [12, 106],
     bounds: [[92, -11], [130, 24]],
     presence: [{ start: -86000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Yang et al. (2016)', '10.1093/molbev/msw003'],
+        fr: 'Peau foncée, supposée : la variante génétique qui éclaircit la peau en Asie de l’Est est plus rare dans des populations actuelles du Cambodge. C’est l’une des suppositions les moins sûres.',
+        en: 'Dark skin, inferred: the genetic variant that lightens skin in East Asia is rarer in present-day populations of Cambodia. This is one of the least certain inferences.',
+      },
+    ],
     note: {
       fr: 'Des fossiles du Laos et de Sumatra seraient plus vieux que 50 000 ans. Leur âge est discuté.',
       en: 'Fossils from Laos and Sumatra may be older than 50,000 years. Their age is debated.',
@@ -4155,8 +4239,17 @@ const REGIONAL_LANES = [
     id: 'reg-oceania',
     laneLabel: { fr: 'Océanie', en: 'Oceania' },
     label: [-24, 134],
+    figureAt: [-32, 123], // beside the milestone of northern Australia
     bounds: [[112, -47], [179, 0]],
     presence: [{ start: -65000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    skin: [
+      {
+        color: REGION_SKIN_DARK,
+        source: ['Crawford et al. (2017)', '10.1126/science.aan8433'],
+        fr: 'Peau foncée, supposée : des variantes génétiques de peau foncée, très proches de celles d’Afrique, sont présentes chez des habitants actuels de Mélanésie et d’Australie.',
+        en: 'Dark skin, inferred: genetic variants for dark skin, very close to those of Africa, are present in people of Melanesia and Australia today.',
+      },
+    ],
     note: {
       fr: 'L’arrivée en Australie est débattue : vers 65 000 ans, vers 60 000 ans ou après 50 000 ans.',
       en: 'The arrival in Australia is debated: about 65,000 years ago, about 60,000, or after 50,000.',
@@ -4190,8 +4283,8 @@ const SAPIENS_PERIODS = [
     at: -300000,
     name: { fr: 'Naître en Afrique', en: 'Born in Africa' },
     story: {
-      fr: 'Notre histoire commence en Afrique, pour tout le monde. D’autres humains vivent alors en Europe et en Asie.',
-      en: 'Our story begins in Africa, for everyone. Other humans then live in Europe and Asia.',
+      fr: 'Nous, les Homo sapiens, ne sommes pas les premiers hominines. D’autres espèces sont nées bien avant nous, comme Homo habilis et Homo erectus. Notre histoire commence en Afrique, pour nous tous. À cette époque, nous ne sommes pas seuls : Homo naledi vit en Afrique australe, et les Néandertaliens en Europe.',
+      en: 'We, Homo sapiens, are not the first hominins. Other species were born long before us, such as Homo habilis and Homo erectus. Our story begins in Africa, for all of us. At that time we are not alone: Homo naledi lives in southern Africa, and the Neanderthals in Europe.',
     },
     regions: {
       'reg-africa': {
@@ -4210,8 +4303,8 @@ const SAPIENS_PERIODS = [
     at: -45000,
     name: { fr: 'Peupler la Terre', en: 'Peopling the Earth' },
     story: {
-      fr: 'Des humains atteignent peu à peu toutes les régions. Ils vivent de chasse, de pêche et de cueillette. En Europe et en Asie, d’autres humains étaient déjà là.',
-      en: 'Humans gradually reach every region. They live by hunting, fishing and gathering. In Europe and Asia, other humans were already there.',
+      fr: 'Nous, les Homo sapiens, atteignons peu à peu toutes les régions. Nous vivons de chasse, de pêche et de cueillette. En Europe et en Asie, d’autres espèces, nées avant nous, sont déjà là, comme les Néandertaliens et les Dénisoviens. Nous en rencontrons certaines, et des enfants naissent de ces rencontres.',
+      en: 'We, Homo sapiens, gradually reach every region. We live by hunting, fishing and gathering. In Europe and Asia, other species, born before us, are already there, such as the Neanderthals and the Denisovans. We meet some of them, and children are born of these encounters.',
     },
     regions: {
       'reg-africa': {
@@ -4219,8 +4312,8 @@ const SAPIENS_PERIODS = [
         en: 'In southern Africa (South Africa, Namibia, Botswana, etc.), humans pierce shells at Blombos, South Africa, about 75,000 years ago.',
       },
       'reg-west-asia': {
-        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des humains vivent à Skhul et à Qafzeh, en Israël, à partir d’environ 130 000 ans. Une autre présence est connue à Manot, aussi en Israël, vers 55 000 ans, d’après un seul crâne.',
-        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), humans live at Skhul and Qafzeh, Israel, from about 130,000 years ago. Another presence is known at Manot, also in Israel, about 55,000 years ago, from a single skull.',
+        fr: 'Au Levant (Israël, territoires palestiniens, Liban, Syrie, Jordanie), des humains vivent à Skhul et à Qafzeh à partir d’environ 130 000 ans. Une autre présence est connue à Manot, aussi dans le Levant, vers 55 000 ans, d’après un seul crâne.',
+        en: 'In the Levant (Israel, the Palestinian territories, Lebanon, Syria, Jordan), humans live at Skhul and Qafzeh from about 130,000 years ago. Another presence is known at Manot, also in the Levant, about 55,000 years ago, from a single skull.',
       },
       'reg-europe': {
         fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des humains vivent à Ranis, en Allemagne, il y a environ 47 500 ans.',
@@ -4262,8 +4355,8 @@ const SAPIENS_PERIODS = [
     at: -7000,
     name: { fr: 'Cultiver et élever', en: 'Growing and herding' },
     story: {
-      fr: 'Dans plusieurs régions, des humains commencent à cultiver des plantes ou à élever des animaux, chacun avec les espèces de chez lui ou venues d’ailleurs. Beaucoup continuent à chasser, à pêcher et à cueillir : aucun mode de vie n’est en avance sur un autre.',
-      en: 'In several regions, humans begin to grow plants or herd animals, with local species or species from elsewhere. Many go on hunting, fishing and gathering: no way of life is ahead of another.',
+      fr: 'Les autres espèces d’hominines connues ont disparu : nous, les Homo sapiens, sommes les seuls encore en vie. Dans plusieurs régions, nous commençons à cultiver des plantes ou à élever des animaux, avec les espèces de chez nous ou venues d’ailleurs. Beaucoup d’entre nous continuent à chasser, à pêcher et à cueillir : aucun mode de vie n’est en avance sur un autre.',
+      en: 'The other known hominin species have died out: we, Homo sapiens, are the only ones still living. In several regions, we begin to grow plants or herd animals, with local species or species from elsewhere. Many of us go on hunting, fishing and gathering: no way of life is ahead of another.',
     },
     regions: {
       'reg-africa': {
@@ -4314,8 +4407,8 @@ const SAPIENS_PERIODS = [
     at: -4000,
     name: { fr: 'Vivre plus nombreux', en: 'Living in larger groups' },
     story: {
-      fr: 'Des villages grandissent et des villes apparaissent dans plusieurs régions. Ailleurs, des humains vivent toujours de chasse, de pêche et de cueillette.',
-      en: 'Villages grow and cities appear in several regions. Elsewhere, humans still live by hunting, fishing and gathering.',
+      fr: 'Nos villages grandissent et des villes apparaissent dans plusieurs régions. Ailleurs, beaucoup d’entre nous vivent toujours de chasse, de pêche et de cueillette.',
+      en: 'Our villages grow and cities appear in several regions. Elsewhere, many of us still live by hunting, fishing and gathering.',
     },
     regions: {
       'reg-africa': {
@@ -4367,7 +4460,7 @@ function sapiensPeriodAt(t) {
   return SAPIENS_PERIODS.filter(function (p) { return p.start <= t; }).pop() || SAPIENS_PERIODS[0];
 }
 
-/** The panel tells the period of all regions, until a card is asked for (map, Play, story buttons). */
+/** The panel and the story tell the period of all regions, until a card is asked for on the map. */
 let _periodPanelWanted = true;
 
 function periodPanelIsOn() {
@@ -4417,7 +4510,7 @@ function renderPeriodPanel() {
     '<p class="period-panel-date">' + esc(periodStartText(period)) + '</p>' +
     '<p class="period-panel-story">' + esc(pickLang(period.story, '')) + '</p>' +
     '<ul class="period-regions">' + REGIONAL_LANES.filter(function (lane) { return period.regions[lane.id]; }).map(function (lane) {
-      return '<li><button type="button" data-region="' + lane.id + '">' + esc(groupLaneTimelineLabel(lane)) + '</button><p>' +
+      return '<li data-region-text="' + lane.id + '"><button type="button" data-region="' + lane.id + '">' + esc(groupLaneTimelineLabel(lane)) + '</button><p>' +
         esc(pickLang(period.regions[lane.id], '')) + '</p></li>';
     }).join('') + '</ul>' +
     (period.elsewhere ? '<p class="period-panel-note">' + esc(pickLang(period.elsewhere, '')) + '</p>' : '') +
@@ -4427,6 +4520,7 @@ function renderPeriodPanel() {
     btn.addEventListener('click', function () { zoomToRegion(btn.dataset.region); });
   });
   syncSapiensPeriod();
+  markToldRegion();
 }
 
 /** Period names above the rows of the Homo sapiens view, each from its beginning. */
@@ -4485,8 +4579,12 @@ function eventsInView() {
   });
 }
 
-/** The Homo sapiens view leaves the other species out of the map, the timeline and the story. */
+/** Species told in the Hominins view only, to keep the Discovery view short. */
+const NOT_IN_DISCOVERY_IDS = ['antecessor'];
+
+/** Species the current view shows on the map, on the timeline and in the story. The Homo sapiens view leaves the others out. */
 function speciesInView(species) {
+  if (timelineViewMode === 'simple') return NOT_IN_DISCOVERY_IDS.indexOf(species.id) < 0;
   return timelineViewMode !== 'sapiens' || /^sapiens-/.test(species.id);
 }
 
@@ -4518,11 +4616,23 @@ function showRegionPanel(lane) {
   if (card) { selectSpecies(card); return; }
   selectedSpecies = null;
   updateMap();
+  const period = sapiensPeriodAt(currentTime);
+  const told = period.regions[lane.id];
   const line = function (text) { return '<p class="region-panel-text">' + bandTipEscapeHtml(text) + '</p>'; };
   document.getElementById('panel-content').innerHTML = '<div class="side-panel-header"><div class="side-panel-header-text">' +
     '<div class="species-name-common">' + bandTipEscapeHtml(groupLaneTimelineLabel(lane)) + '</div>' +
-    '<div class="period-label">' + bandTipEscapeHtml(uiT('regionFirstPresence', 'First known presence')) + '</div></div></div>' +
-    line(pickLang(lane.note, '')) + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
+    '<div class="period-label">' + bandTipEscapeHtml(told ? pickLang(period.name, '') : uiT('regionFirstPresence', 'First known presence')) + '</div></div></div>' +
+    (told ? line(pickLang(told, '')) + '<h3 class="period-label region-panel-text">' + bandTipEscapeHtml(uiT('regionFirstPresence', 'First known presence')) + '</h3>' : '') +
+    line(pickLang(lane.note, '')) + regionSkinHtml(lane) + line(uiT('regionNoCard', 'There is no card yet for this region at this date.'));
+}
+
+/** What the skin colour of the region figure rests on, with its article. */
+function regionSkinHtml(lane) {
+  const skin = regionNeedsFigure(lane) && regionSkinNow(lane);
+  if (!skin) return '';
+  return '<h3 class="period-label region-panel-text">' + bandTipEscapeHtml(uiT('regionFigureSkin', 'Colour of the figure')) + '</h3>' +
+    '<p class="region-panel-text">' + bandTipEscapeHtml(pickLang(skin, '')) + ' <a href="https://doi.org/' + skin.source[1] +
+    '" target="_blank" rel="noopener">' + bandTipEscapeHtml(skin.source[0]) + '</a></p>';
 }
 
 /** Mark the framed region on the timeline and the map, and show the way back. */
@@ -4606,6 +4716,7 @@ function setTimelineViewMode(mode) {
     syncTimelineViewToggleUI();
     return;
   }
+  if (_narration.solo) stopStory();
   const scaleBefore = timelineStart;
   timelineViewMode = mode;
   timelineStart = mode === 'sapiens' ? SAPIENS_VIEW_START : TIMELINE_MIN;
@@ -4618,13 +4729,16 @@ function setTimelineViewMode(mode) {
   if (timelineStart !== scaleBefore) {
     enterOrLeaveSapiensView();
     animateTimelineScale(scaleBefore);
+  } else {
+    setTime(currentTime); // a species may have entered or left the map and the card
   }
   if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
-  if (storyIsRunning() && !_narration.text) {
+  if (isPlaying && !_narration.text) {
     // The view chooses the story: tell the species on stage again, in short or in full.
     const onStage = speciesOnStage(_narration.id || (selectedSpecies && selectedSpecies.id));
     clearNarration();
-    narrateSpecies(onStage, true);
+    if (tellsPeriods()) narratePeriod();
+    else narrateSpecies(onStage || speciesToTell(), true);
   }
 }
 
@@ -4638,7 +4752,7 @@ function enterOrLeaveSapiensView() {
     _timeBeforeSapiensView = null;
     zoomToRegion(null);
   }
-  _periodPanelWanted = !storyIsRunning();
+  _periodPanelWanted = true;
   _mapFocusSpeciesIds = null;
   _lastVisibleIds = '';
   setTime(time);
@@ -4751,7 +4865,7 @@ function buildTimelineLaneModels() {
     });
   });
   SPECIES_DATA.forEach(function (sp) {
-    if (!inGrouped[sp.id]) {
+    if (!inGrouped[sp.id] && speciesInView(sp)) {
       merged.push({ kind: 'species', species: sp });
     }
   });
@@ -4784,7 +4898,7 @@ function speciesForGroupedLaneClick(model, t) {
  * Map caption for a walking figure: the same name as its timeline row.
  * Text stays black on a light chip; the chip border uses that row’s fill
  * (per species, including each stripe of a grouped bar).
- * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Asian clade),
+ * Simple view uses the merged lane name (H. erectus s.l., Homo sapiens, Denisovans and Homo longi),
  * except for groups that list their members (early hominins), which keep each
  * catalogue name; detailed view uses each catalogue name, and Homo sapiens for all its phases.
  */
@@ -4869,9 +4983,7 @@ function bindPanelGroupMembers(root) {
 /** User choice of a species: go to the middle of its period, then show its card. */
 function pickSpeciesAtItsPeriod(sp) {
   moveNeedleTo((sp.start + sp.end) / 2);
-  window._userPickedSpecies = true;
   selectSpecies(sp);
-  window._userPickedSpecies = false;
 }
 
 /** Display name of a grouped lane in the active UI language. */
@@ -5286,7 +5398,8 @@ function applyMapDataContrast() {
     ? ['interpolate', ['linear'], 0.35, 0, ['to-color', ['get', 'color']], 1, '#ffffff']
     : ['get', 'color'];
   if (mapLibreMap.getLayer('hominine-migrations-casing')) {
-    mapLibreMap.setPaintProperty('hominine-migrations-casing', 'line-color', dark ? '#0b1a26' : '#ffffff');
+    mapLibreMap.setPaintProperty('hominine-migrations-casing', 'line-color',
+      dark ? '#0b1a26' : ['case', ['==', ['get', 'darkEdge'], true], '#0a1720', '#ffffff']);
   }
   [['hominine-migrations', 'line-color'],
     ['hominine-migrations-debated', 'line-color'],
@@ -5473,11 +5586,18 @@ function updateMapLegend(visible) {
     ? '<div style="font-size:var(--text-xs);color:var(--color-text-faint)">' + uiT('noSpecies', 'No species at this period') + '</div>'
     : visible.map(s => `
       <div class="map-legend-item">
-        <div class="legend-dot" style="background:${s.color}"></div>
-        <span translate="no" style="color:${s.color};font-style:italic">${bandTipEscapeHtml(s.name.replace('Homo sapiens — ', 'H.s. '))}</span>
+        <div class="legend-dot" style="background:${mapPointColor(s)}"></div>
+        <span translate="no" style="color:${mapPointColor(s)};font-style:italic">${bandTipEscapeHtml(s.name.replace('Homo sapiens — ', 'H.s. '))}</span>
       </div>
     `).join('');
 }
+
+/** On the map a species has one colour. Homo sapiens, told by several cards, keeps the yellow of its row in every view. */
+const SAPIENS_ARROW_COLOR = '#FFD000'; // always with a dark edge
+const SAPIENS_POINT_COLOR = '#8A7200'; // same hue, dark enough for a thin ring
+function isSapiensCard(species) { return /^sapiens-/.test(species.id); }
+function mapPointColor(species) { return isSapiensCard(species) ? SAPIENS_POINT_COLOR : species.color || '#d2a45f'; }
+function mapArrowColor(species) { return isSapiensCard(species) ? SAPIENS_ARROW_COLOR : species.color || '#d2a45f'; }
 
 /** Send features to a map source, only when they differ from what it already shows. */
 function setMapSourceFeatures(id, features) {
@@ -5526,7 +5646,7 @@ function paintMigrationLines() {
 function movementPopupHtml(species, mig) {
   const E = bandTipEscapeHtml;
   return '<div style="font-size:13px;line-height:1.5">' +
-    '<strong class="tip-title" style="--tip-color:' + E(species.color || '#d2a45f') + '">' + E(mig.label) + '</strong>' +
+    '<strong class="tip-title" style="--tip-color:' + E(mapPointColor(species)) + '">' + E(mig.label) + '</strong>' +
     '<em class="tip-sub">' + scientificNameHtml(species.name) + '</em>' +
     E(movementDateText(mig)) + '<br>' + E(mig.note || '') +
     '<span class="tip-meta">' + E([certaintyDebateLevelLabel(mig.debateLevel, uiT), certaintyEvidShortLabel(mig.evidenceType, uiT)].join(' · ')) + '</span>' +
@@ -5671,19 +5791,15 @@ function ensureMapLibreSitesLayer() {
       if (onSite(e)) return; // the site under the pointer answers
       const species = SPECIES_DATA.find(s => s.id === e.features[0].properties.speciesId);
       if (!species) return;
-      window._userPickedSpecies = true;
       _periodPanelWanted = false;
       selectSpecies(species);
-      window._userPickedSpecies = false;
     });
     mapLibreMap.on('click', 'hominine-sites', function (e) {
       const f = e.features && e.features[0];
       const species = f ? SPECIES_DATA.find(s => s.id === f.properties.speciesId) : null;
       if (!species) return;
-      window._userPickedSpecies = true;
       _periodPanelWanted = false;
       selectSpecies(species);
-      window._userPickedSpecies = false;
     });
     mapLibreSiteHandlersReady = true;
   }
@@ -6033,12 +6149,12 @@ function updateMapLibreLabels() {
 
 /** Arrowhead (rotated by bearing), departure dot or date of a movement. */
 function mapLibreMigrationCueHtml(item) {
-  const color = bandTipEscapeHtml(item.species.color || '#d2a45f');
+  const color = item.kind === 'date' || item.kind === 'dot' ? mapPointColor(item.species) : mapArrowColor(item.species);
   if (item.kind === 'date') return '<span class="maplibre-migration-cue-date" style="--cue-color:' + color + '">' + bandTipEscapeHtml(item.text) + '</span>';
   if (item.kind === 'dot') return '<span class="maplibre-migration-cue-dot" style="--cue-color:' + color + '"></span>';
   const size = isPlaying ? 22 : 18;
   return '<svg class="maplibre-migration-cue-arrow" width="' + size + '" height="' + size + '" viewBox="0 0 12 12" aria-hidden="true" style="' +
-    '--cue-color:' + color + ';transform:rotate(' + Number(item.bearing || 0) + 'deg)">' +
+    '--cue-color:' + color + (isSapiensCard(item.species) ? ';--cue-edge:#0a1720' : '') + ';transform:rotate(' + Number(item.bearing || 0) + 'deg)">' +
     '<path d="M6 1.2 10.3 10.2 6 8.1 1.7 10.2Z"/></svg>';
 }
 
@@ -6122,7 +6238,7 @@ function updateMapLibre() {
     distinctLatLngs(species.sites).map((at, idx) => ({
       type: 'Feature',
       geometry: { type: 'Point', coordinates: [at[1], at[0]] },
-      properties: { id: species.id + '-range-' + idx, speciesId: species.id, color: species.color },
+      properties: { id: species.id + '-range-' + idx, speciesId: species.id, color: mapPointColor(species) },
     }))
   ) : [];
   const migrationFeatures = layerStates.migrations ? visible.flatMap(species =>
@@ -6134,7 +6250,8 @@ function updateMapLibre() {
         speciesId: species.id,
         index: species.migrations.indexOf(mig),
         debated: isMovementDebated(mig),
-        color: species.color,
+        color: mapArrowColor(species),
+        darkEdge: isSapiensCard(species),
       },
     })))
   ) : [];
@@ -6148,7 +6265,7 @@ function updateMapLibre() {
         speciesName: species.name,
         siteName: site.name,
         siteNote: site.note,
-        color: species.color,
+        color: mapPointColor(species),
         selected: !!(selectedSpecies && selectedSpecies.id === species.id),
       },
     }))
@@ -6521,7 +6638,6 @@ function selectSpecies(species) {
   selectedSpecies = species;
   renderPanel(species);
   updateMap();
-  if (window._userPickedSpecies) narrateDisplayedSpecies();
   document.dispatchEvent(new CustomEvent('speciesSelected', { detail: species }));
 }
 
@@ -9221,7 +9337,7 @@ function moveNeedleTo(time) {
     if (periodPanelIsOn()) renderPeriodPanel();
   }
   setTime(time);
-  if (_narration.solo && _narration.id && !speciesOnStage(_narration.id)) { _narration.solo = false; clearNarration(); }
+  if (_narration.solo && !narrationIsOnStage()) { _narration.solo = false; clearNarration(); }
   if (isPlaying) { _introHoldUntil = 0; narrateAfterJump(); return; } // the next Play tick takes care of the figures
   _narration.moved = true;
   _figuresFollowNeedle = true;
@@ -9428,7 +9544,7 @@ const _seenArrivalIds = new Set();
 
 // Speed map: log-scale steps per tick (in "log-time" fraction of total range)
 const PLAY_FPS = 30;
-const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about two minutes
+const PLAY_TOTAL_TICKS_SIMPLE = 1600; // simple view: the whole story in about three minutes with the voice
 const PLAY_TOTAL_TICKS = 7200; // Hominins view, and in proportion for the Homo sapiens view: full sweep at speed ×1: 4 min at 30fps, plus the pauses for arrivals and walks
 
 /** @param {string} k @param {string} d */
@@ -9488,8 +9604,7 @@ function startPlay() {
   const freshStart = currentTime >= TIMELINE_MAX - 1000;
   const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
-  _periodPanelWanted = false; // the panel shows what is told
-  if (timelineViewMode === 'sapiens' && selectedSpecies) renderPanel(selectedSpecies);
+  _periodPanelWanted = true; // the panel shows what is told
   if (freshStart) {
     clearAllWalkingFigures();
     _seenArrivalIds.clear();
@@ -9503,6 +9618,7 @@ function startPlay() {
   // Play tells the story of every species, seen from the world view, even when one had been picked before.
   _keepMapViewUntil = 0;
   if (_zoomedRegionId) { _zoomedRegionId = null; syncZoomedRegion(); }
+  if (periodPanelIsOn()) renderPeriodPanel();
   clearMapSpeciesFocus();
   showWholeStory();
 
@@ -9513,7 +9629,7 @@ function startPlay() {
   if (fromTheBeginning) {
     _narration.moved = false;
     tellStoryWarning();
-    if (timelineViewMode === 'sapiens') narrateSpecies(selectedSpecies); // already there at the first date: it will not “arrive”
+    if (tellsPeriods()) narratePeriod(); // already begun at the first date
   }
   else resumeNarration();
 
@@ -9550,8 +9666,13 @@ function startPlay() {
     }
     const arrivals = speciesArriving(currentTime, linearToTime(newLinear));
     const movements = spokenMovementsArriving(currentTime, linearToTime(newLinear));
+    const periodBefore = sapiensPeriodAt(currentTime);
     setTime(linearToTime(newLinear));
     checkAndSpawnFigures(); // spawn figures for newly visible species
+    if (tellsPeriods()) {
+      if (sapiensPeriodAt(currentTime) !== periodBefore) narratePeriod();
+      return;
+    }
     arrivals.forEach(function (s) { narrateSpecies(s); });
     movements.forEach(function (x) { queueNarration(x.species, x.index); });
   };
@@ -9632,6 +9753,8 @@ function startTimelineFromOrigin() {
 // Two stories. Simple view: the storyText of a few species, one or two sentences each, told fast.
 // Detailed view: every species, with its spokenText, or its plainText when it has none; a
 // movement with a spokenText is told on its own, once its arrow is on the map.
+// Homo sapiens view: the periods shared by all regions, the common text first, then each region in turn. A card
+// opened from the map is still told on its own.
 // Without the voice, Play still tells the story: the subtitles stay long enough to be read.
 // Texts are spoken a few sentences at a time: Chrome cuts long utterances with
 // online voices, and Pause can then resume at the same place.
@@ -9641,9 +9764,11 @@ const _narration = {
   on: false,
   queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself. { text } for the warning
   id: null,          // species being read; null for the introduction and the short "Voice on" message
-  solo: false,       // one species is being told outside Play, by a click on it or Previous / Next
+  solo: false,       // one card is being read outside Play, by its “Listen” button
   brief: false,      // the short story of the simple view is being told
   movement: null,    // index of the movement being told, null when it is the species itself
+  period: null,      // { period, region } being told in the Homo sapiens view; region is null for the text shared by all
+  lastPeriod: null,  // id of the last period told to its end
   text: null,        // text of the introduction, or warning of the story, being read
   parts: [], part: 0,
   busy: false,       // a text has begun and is not finished, even if paused
@@ -9664,6 +9789,10 @@ const _narration = {
 /** With the voice at any time; without it, as subtitles, during Play or when one species is told. */
 function narrationActive() {
   return _narration.on || isPlaying || _narration.solo;
+}
+
+function tellsPeriods() {
+  return timelineViewMode === 'sapiens' && !_narration.solo;
 }
 
 function tellsShortStory() {
@@ -9762,8 +9891,25 @@ function spokenMovementsArriving(from, to) {
   return out;
 }
 
+/** False once the date has left the species or the period being told. */
+function narrationIsOnStage() {
+  const n = _narration;
+  if (n.period) return n.period.period === sapiensPeriodAt(currentTime).id;
+  return !n.id || !!speciesOnStage(n.id);
+}
+
+/** Text of a period, or of one region in it. Lists of today's countries stay in the panel: ten of them are too long to hear. */
+function periodSpokenText(item) {
+  const period = sapiensPeriodAt(currentTime);
+  if (period.id !== item.period) return '';
+  if (!item.region) return pickLang(period.name, '') + '. ' + pickLang(period.story, '');
+  const text = item.region === 'elsewhere' ? period.elsewhere : period.regions[item.region];
+  return text ? pickLang(text, '').replace(/ \([^()]*,[^()]*\)/g, '') : '';
+}
+
 /** What the voice says for a queue item, '' when there is nothing to say now. */
 function narrationText(item) {
+  if (item.period) return periodSpokenText(item);
   const s = speciesOnStage(item.id);
   if (!s) return '';
   if (item.brief) return s.storyText || s.plainText || '';
@@ -9785,6 +9931,7 @@ function hushBrowser() {
 function clearNarration() {
   hushBrowser();
   _narration.queue = [];
+  _narration.period = null;
   _narration.busy = false;
   _narration.id = null;
   _narration.movement = null;
@@ -9795,6 +9942,7 @@ function clearNarration() {
   _narration.sayBubble = false;
   _narration.displayedAt = 0;
   showSubtitle('');
+  markToldRegion();
   syncTellButton();
 }
 
@@ -9810,8 +9958,24 @@ function showSubtitle(text, lang) {
   if (lang) el.lang = lang;
 }
 
-/** Read a species or one of its movements, a text of the introduction, or "Voice on" without either. */
-function beginNarration(id, text, movement, brief) {
+/** Point at the region being told: its text in the panel, its row and its name on the map. */
+function markToldRegion() {
+  const region = _narration.period && _narration.period.region;
+  document.querySelectorAll('[data-region-text], .species-lane--region, .region-label-marker').forEach(function (el) {
+    const on = !!region && (el.dataset.regionText || el.dataset.id || el.dataset.regionId) === region;
+    el.classList.toggle('is-told', on);
+    if (!on || !el.dataset.regionText) return;
+    // Only the panel scrolls: on a phone it may be off screen, and scrollIntoView would drag the whole page.
+    const panel = document.getElementById('side-panel');
+    const box = panel.getBoundingClientRect();
+    const at = el.getBoundingClientRect();
+    const by = at.top < box.top ? at.top - box.top - 8 : at.bottom > box.bottom ? at.bottom - box.bottom + 8 : 0;
+    if (by) panel.scrollBy({ top: by, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  });
+}
+
+/** Read a species or one of its movements, a period, a text of the introduction, or "Voice on" without any. */
+function beginNarration(id, text, movement, brief, period) {
   const n = _narration;
   hushBrowser();
   const run = n.run;
@@ -9819,18 +9983,20 @@ function beginNarration(id, text, movement, brief) {
   n.movement = movement === undefined ? null : movement;
   n.brief = !!brief;
   n.text = text || null;
+  n.period = period || null;
   n.parts = [];
   n.part = 0;
   n.busy = true;
   n.talking = true;
   n.blocked = false;
   showSubtitle('');
-  if (id === null && !n.text) {
+  markToldRegion();
+  if (id === null && !n.text && !n.period) {
     n.parts = sentencesOf(document.getElementById('voice-on-text').textContent);
     speakSentence();
     return;
   }
-  const source = (n.text || narrationText({ id: id, movement: n.movement, brief: n.brief })).replace(/\s+/g, ' ').trim();
+  const source = (n.text || narrationText(n.period || { id: id, movement: n.movement, brief: n.brief })).replace(/\s+/g, ' ').trim();
   const el = document.getElementById('voice-text');
   const read = function (text, lang) {
     // A bubble is short: read it in one go, because browsers leave a silence between two sentences sent apart.
@@ -9864,7 +10030,9 @@ function speakNextInQueue() {
   n.id = null;
   n.movement = null;
   n.text = null;
+  n.period = null;
   showSubtitle('');
+  markToldRegion();
   if (n.sayBubble) {
     n.sayBubble = false;
     narrateIntroduction(demoController.bubbleText());
@@ -9874,6 +10042,12 @@ function speakNextInQueue() {
     const item = n.queue.shift();
     if (item.text) { beginNarration(null, item.text); return; }
     if (!narrationText(item)) continue;
+    if (item.period) {
+      if (!n.queue.length) n.lastPeriod = item.period;
+      beginNarration(null, null, null, false, item);
+      syncTellButton();
+      return;
+    }
     const s = speciesOnStage(item.id);
     n.lastId = s.id;
     // The panel shows what is being read.
@@ -9935,7 +10109,7 @@ function speakSentence() {
     if (run !== n.run) return;
     n.heard = true;
     // The bubbles of the introduction are already on display.
-    if (n.id || (n.text && !demoController.isActive())) showSubtitle(text, choice.lang);
+    if (n.id || n.period || (n.text && !demoController.isActive())) showSubtitle(text, choice.lang);
     clearTimeout(n.timer);
     n.timer = setTimeout(next, 8000 + text.length * 300);
   };
@@ -9996,6 +10170,19 @@ function narrateSpecies(species, asked) {
   });
 }
 
+/** Tell the period of the current date: what all regions share, then each region on the way from Africa. */
+function narratePeriod() {
+  const n = _narration;
+  if (!narrationActive()) return;
+  const period = sapiensPeriodAt(currentTime);
+  n.lastPeriod = null;
+  const regions = REGIONAL_LANES.map(function (lane) { return lane.id; }).filter(function (id) { return period.regions[id]; });
+  [null].concat(regions, period.elsewhere ? ['elsewhere'] : []).forEach(function (region) {
+    n.queue.push({ period: period.id, region: region });
+  });
+  if (!n.busy) speakNextInQueue();
+}
+
 function queueNarration(species, movement, brief) {
   const n = _narration;
   if (!narrationActive()) return;
@@ -10005,14 +10192,12 @@ function queueNarration(species, movement, brief) {
   if (!n.busy) speakNextInQueue();
 }
 
-/** Read the species on display now, in place of whatever was being read. */
-function narrateDisplayedSpecies() {
-  if (!selectedSpecies || _demoLockSelection || _clickStoppedStory) return;
-  if (_narration.talking && _narration.brief === tellsShortStory() && _narration.id === selectedSpecies.id) return;
-  if (!isPlaying) _narration.solo = _narration.on;
-  if (!narrationActive()) { clearNarration(); return; }
+/** Read the card on display, and nothing else. */
+function narrateCard() {
+  const n = _narration;
   clearNarration();
-  narrateSpecies(selectedSpecies, true);
+  n.solo = true;
+  queueNarration(selectedSpecies, null);
 }
 
 /** The needle was moved during Play: wait until it settles, then tell the species there from its beginning. */
@@ -10025,10 +10210,11 @@ function narrateAfterJump() {
 /** Called at each tick of Play. */
 function updateNarration() {
   const n = _narration;
-  if (n.id && !speciesOnStage(n.id)) { hushBrowser(); speakNextInQueue(); }
+  if (!narrationIsOnStage()) { hushBrowser(); speakNextInQueue(); }
   if (n.displayedAt && performance.now() >= n.displayedAt) {
     n.displayedAt = 0;
-    narrateSpecies(speciesToTell());
+    if (tellsPeriods()) narratePeriod();
+    else narrateSpecies(speciesToTell());
   }
 }
 
@@ -10044,13 +10230,18 @@ function resumeNarration() {
   if (n.moved) {
     n.moved = false;
     clearNarration();
-    narrateSpecies(speciesToTell());
+    if (tellsPeriods()) narratePeriod();
+    else narrateSpecies(speciesToTell());
     return;
   }
-  if (n.id && !speciesOnStage(n.id)) { clearNarration(); }
+  if (!narrationIsOnStage()) { clearNarration(); }
   const told = n.id && speciesOnStage(n.id); // the panel shows what is being read, even if another species was looked at meanwhile
   if (told && (!selectedSpecies || selectedSpecies.id !== told.id)) selectSpecies(told);
   if (n.busy && !n.talking) retryNarration();
+  if (tellsPeriods()) {
+    if (!n.busy && n.lastPeriod !== sapiensPeriodAt(currentTime).id) narratePeriod();
+    return;
+  }
   if (!n.id && !n.queue.length && selectedSpecies && selectedSpecies.id !== n.lastId && speciesOnStage(selectedSpecies.id)) {
     narrateSpecies(selectedSpecies);
   }
@@ -10060,12 +10251,13 @@ function resumeNarration() {
 function retryNarration() {
   _narration.blocked = false;
   if (_narration.parts.length) speakSentence();
-  else beginNarration(_narration.id, _narration.text, _narration.movement, _narration.brief);
+  else beginNarration(_narration.id, _narration.text, _narration.movement, _narration.brief, _narration.period);
 }
 
 function narrationHoldsNeedle(nextTime) {
   const n = _narration;
   if (!narrationActive() || !n.busy || n.blocked) return false;
+  if (tellsPeriods()) return !!n.text || nextTime === Infinity || sapiensPeriodAt(nextTime) !== sapiensPeriodAt(currentTime);
   if (n.queue.length || nextTime === Infinity) return true;
   const s = n.id && speciesOnStage(n.id);
   return !!(s && s.end < nextTime) || speciesArriving(currentTime, nextTime).some(function (x) { return !tellsShortStory() || x.storyText; })
@@ -10076,7 +10268,7 @@ function narrationHoldsNeedle(nextTime) {
 function restartNarrationInNewLanguage() {
   const n = _narration;
   if (!n.busy) return;
-  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyWarning() : n.text, n.movement, n.brief);
+  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyWarning() : n.text, n.movement, n.brief, n.period);
   else n.parts = [];
 }
 
@@ -10102,7 +10294,7 @@ function toggleNarration() {
   if (!n.on) {
     if (warning) tellStoryWarning();
     else if (isPlaying) resumeNarration();
-    else if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+    else if (n.solo && selectedSpecies) narrateCard();
     return;
   }
   n.heard = false;
@@ -10111,7 +10303,8 @@ function toggleNarration() {
   beginNarration(null); // said at once: it confirms that the sound works
   if (n.sayBubble) return;
   if (warning) n.queue.push({ text: storyWarning() });
-  if (n.solo && selectedSpecies) narrateSpecies(selectedSpecies, true);
+  if (n.solo && selectedSpecies) queueNarration(selectedSpecies, null);
+  else if (tellsPeriods()) { if (isPlaying) narratePeriod(); }
   else if (isPlaying && n.on && selectedSpecies && speciesOnStage(selectedSpecies.id)) narrateSpecies(selectedSpecies);
 }
 
@@ -10132,15 +10325,16 @@ function stopStory() {
   clearNarration();
 }
 
-/** Play button of the card: the whole story of the current view, from the date of the needle. While any story runs, it stops it. */
-function toggleStoryFromCard() {
-  if (storyIsRunning()) { stopStory(); return; }
-  if (isMobileViewport()) switchMobileTabToMap(); // the arrows and the subtitles are there
-  startPlay();
+/** “Listen” button of the card: reads that card, the date does not move. A second press stops it. During Play, the story gives way to the card. */
+function toggleCardReading() {
+  if (_narration.solo && _narration.busy) { stopStory(); return; }
+  if (!selectedSpecies) return;
+  stopPlay();
+  if (!_narration.on && isMobileViewport()) switchMobileTabToMap(); // without the voice, the subtitles are there
+  narrateCard();
 }
 
 let _pressAt = null;            // where the pointer went down
-let _clickStoppedStory = false; // during the click that has just stopped the story
 
 /** A click, not the end of a drag (map or needle moved). */
 function isPlainClick(e) {
@@ -10158,25 +10352,22 @@ function initStoryStopOnClick() {
     if (!e.target.closest('.map-container, #needle-wrapper, #events-peek, #mobile-milestones')) return;
     if (e.target.closest('#burger-btn, #story-bar, #map-key, #page-translate-banner, .maplibregl-ctrl, ' +
       '#play-btn, #timeline-scrubber, #mobile-timeline-expand-btn')) return;
-    if (isPlaying) {
-      _clickStoppedStory = true;
-      setTimeout(function () { _clickStoppedStory = false; }, 0);
-    }
     stopStory();
   }, true);
 }
 
 function tellButtonState() {
-  const on = storyIsRunning();
-  return { on: on, label: on ? uiT('tellStop', 'Stop the story')
-    : tellsShortStory() ? uiT('tellShort', 'Play the short story') : uiT('tellDetailed', 'Play the detailed story') };
+  const on = _narration.solo && _narration.busy;
+  return { on: on, label: on ? uiT('listenStop', 'Stop') : uiT('listen', 'Listen') };
 }
 
+/** Headphones: the Play triangle tells the story of the view, and the loudspeaker turns the voice on or off. */
 function tellButtonHtml() {
   const s = tellButtonState();
   return '<button type="button" class="tell-species" data-tell-story data-telling="' + s.on + '"' +
     ' title="' + escapeHtmlAttr(s.label) + '" aria-label="' + escapeHtmlAttr(s.label) + '">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M7 4v16l13-8z"/><path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/>' +
+    '<path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
 }
 
 function syncTellButton() {
@@ -10188,8 +10379,22 @@ function syncTellButton() {
   b.setAttribute('aria-label', s.label);
 }
 
-/** Previous / next buttons of both stories. The short one only stops at the species it tells. */
+/** Previous / next in the Homo sapiens view: from one shared period to the next. */
+function stepPeriod(step) {
+  const target = SAPIENS_PERIODS[SAPIENS_PERIODS.indexOf(sapiensPeriodAt(currentTime)) + step];
+  if (!target) return;
+  clearMapSpeciesFocus();
+  _introHoldUntil = 0;
+  if (isPlaying) moveNeedleTo(target.start); // from its beginning: the regions fill up while it is told
+  else showSapiensPeriod(target);
+  clearNarration();
+  _narration.solo = false;
+  if (isPlaying) narratePeriod();
+}
+
+/** Previous / next buttons of the stories: read aloud during Play only. The short one only stops at the species it tells. */
 function stepSpecies(step) {
+  if (timelineViewMode === 'sapiens') { stepPeriod(step); return; }
   const id = _narration.id || (selectedSpecies && selectedSpecies.id);
   const order = SPECIES_DATA.filter(speciesInView).filter(function (s) { return s.id === id || !tellsShortStory() || s.storyText; })
     .sort(function (a, b) { return a.start - b.start; });
@@ -10198,12 +10403,11 @@ function stepSpecies(step) {
   if (!target) return;
   clearMapSpeciesFocus();
   moveNeedleTo(target.start);
-  _periodPanelWanted = false; // the card of what is told
   _introHoldUntil = 0;
   clearNarration();
-  _narration.solo = !isPlaying;
+  _narration.solo = false;
   selectSpecies(target);
-  narrateSpecies(target, true);
+  if (isPlaying) narrateSpecies(target, true);
 }
 
 let _storyEndTimer = null;
@@ -10227,7 +10431,7 @@ function cancelStoryEnd() {
   document.getElementById('burger-btn').classList.remove('is-shown-pressed');
 }
 
-/** Tell one of the two stories from its beginning. */
+/** Tell the story of a view from its beginning. */
 function playStory(mode) {
   stopPlay();
   setTimelineViewMode(mode);
@@ -10238,13 +10442,14 @@ function playStory(mode) {
 function initStoryControls() {
   const on = function (id, action) { document.getElementById(id).addEventListener('click', action); };
   document.getElementById('side-panel').addEventListener('click', function (e) {
-    if (e.target.closest('[data-tell-story]')) toggleStoryFromCard();
+    if (e.target.closest('[data-tell-story]')) toggleCardReading();
   });
   initStoryStopOnClick();
   on('story-prev', function () { stepSpecies(-1); });
   on('story-next', function () { stepSpecies(1); });
   on('burger-story-short', function () { window.closeBurgerMenu(); demoController.exit(); playStory('simple'); });
   on('burger-story-long', function () { window.closeBurgerMenu(); demoController.exit(); playStory('detailed'); });
+  on('burger-story-sapiens', function () { window.closeBurgerMenu(); demoController.exit(); playStory('sapiens'); });
 }
 document.addEventListener('DOMContentLoaded', initStoryControls);
 
@@ -13287,16 +13492,16 @@ const _EMBEDDED_SPECIES = {
           "lng": 35.5,
           "radius": 600000,
           "note": {
-            "fr": "Israël, territoires palestiniens, Liban, Syrie, Jordanie. Fossiles trouvés en Israël",
-            "en": "Israel, Palestinian territories, Lebanon, Syria, Jordan. Fossils found in Israel"
+            "fr": "Israël, territoires palestiniens, Liban, Syrie, Jordanie",
+            "en": "Israel, Palestinian territories, Lebanon, Syria, Jordan"
           }
         }
       ],
       "hominin:fossilSites": [
         {
           "name": {
-            "fr": "Skhul (Israël)",
-            "en": "Skhul (Israel)"
+            "fr": "Skhul (Levant)",
+            "en": "Skhul (Levant)"
           },
           "lat": 32.67,
           "lng": 35.07,
@@ -13307,8 +13512,8 @@ const _EMBEDDED_SPECIES = {
         },
         {
           "name": {
-            "fr": "Qafzeh (Israël)",
-            "en": "Qafzeh (Israel)"
+            "fr": "Qafzeh (Levant)",
+            "en": "Qafzeh (Levant)"
           },
           "lat": 32.7,
           "lng": 35.27,
@@ -13319,8 +13524,8 @@ const _EMBEDDED_SPECIES = {
         },
         {
           "name": {
-            "fr": "Tinshemet (Israël)",
-            "en": "Tinshemet (Israel)"
+            "fr": "Tinshemet (Levant)",
+            "en": "Tinshemet (Levant)"
           },
           "lat": 32.6,
           "lng": 34.97,
@@ -13397,16 +13602,16 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:plainText": {
-        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, au Levant. Cette région couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
-        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in the Levant. Today this region covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. They used ochre, a red colouring, probably wore shells and buried some of their dead."
+        "fr": "Il y a environ 130 000 à 90 000 ans, des membres de notre espèce ont vécu hors d’Afrique, au Levant. Cette région couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes de cette région. Ils utilisaient de l’ocre, un colorant rouge, portaient sans doute des coquillages et enterraient certains de leurs morts.",
+        "en": "About 130,000 to 90,000 years ago, members of our species lived outside Africa, in the Levant. Today this region covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in this region. They used ochre, a red colouring, probably wore shells and buried some of their dead."
       },
       "hominin:plainOpen": {
         "fr": "Ils ne semblent pas être les ancêtres des humains d’aujourd’hui : d’autres départs d’Afrique ont suivi. Leur couleur de peau est supposée : on n’a pas leur ADN.",
         "en": "They do not seem to be the ancestors of people today: other departures from Africa followed. Their skin colour is assumed: we do not have their DNA."
       },
       "hominin:spokenText": {
-        "fr": "Certains Homo sapiens sortent tôt d’Afrique. Il y a environ 130 000 à 90 000 ans, ils vivaient au Levant, une région à l’est de la Méditerranée. Elle couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes situées en Israël. Une étude de 2020 leur attribue aussi des empreintes de pas en Arabie saoudite, vieilles d’environ 110 000 à 120 000 ans. Ils étaient grands : environ un mètre quatre-vingt-cinq pour les hommes, et un mètre soixante-dix pour les femmes. Ils utilisaient de l’ocre, un colorant rouge, et portaient sans doute des coquillages. Ils enterraient certains de leurs morts. Leur peau, sans doute très foncée, est supposée, car on n’a pas leur ADN. Ils ne semblent pas être les ancêtres des humains d’aujourd’hui. D’autres départs ont suivi.",
-        "en": "Some Homo sapiens left Africa early. About 130,000 to 90,000 years ago, they lived in the Levant, a region east of the Mediterranean. Today it covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in Israel. A 2020 study also links them to footprints in Saudi Arabia, about 110,000 to 120,000 years old. They were tall: about 185 centimetres for men, and 170 for women. They used ochre, a red colouring, and probably wore shells. They buried some of their dead. Their skin, probably very dark, is an assumption, because we do not have their DNA. They do not seem to be the ancestors of people today. Other departures followed."
+        "fr": "Certains Homo sapiens sortent tôt d’Afrique. Il y a environ 130 000 à 90 000 ans, ils vivaient au Levant, une région à l’est de la Méditerranée. Elle couvre aujourd’hui Israël, les territoires palestiniens, le Liban, la Syrie et la Jordanie. Leurs ossements viennent de grottes de cette région. Une étude de 2020 leur attribue aussi des empreintes de pas en Arabie saoudite, vieilles d’environ 110 000 à 120 000 ans. Ils étaient grands : environ un mètre quatre-vingt-cinq pour les hommes, et un mètre soixante-dix pour les femmes. Ils utilisaient de l’ocre, un colorant rouge, et portaient sans doute des coquillages. Ils enterraient certains de leurs morts. Leur peau, sans doute très foncée, est supposée, car on n’a pas leur ADN. Ils ne semblent pas être les ancêtres des humains d’aujourd’hui. D’autres départs ont suivi.",
+        "en": "Some Homo sapiens left Africa early. About 130,000 to 90,000 years ago, they lived in the Levant, a region east of the Mediterranean. Today it covers Israel, the Palestinian territories, Lebanon, Syria and Jordan. Their bones come from caves in this region. A 2020 study also links them to footprints in Saudi Arabia, about 110,000 to 120,000 years old. They were tall: about 185 centimetres for men, and 170 for women. They used ochre, a red colouring, and probably wore shells. They buried some of their dead. Their skin, probably very dark, is an assumption, because we do not have their DNA. They do not seem to be the ancestors of people today. Other departures followed."
       }
     },
     {
@@ -13534,8 +13739,8 @@ const _EMBEDDED_SPECIES = {
         },
         {
           "name": {
-            "fr": "Manot (Israël)",
-            "en": "Manot (Israel)"
+            "fr": "Manot (Levant)",
+            "en": "Manot (Levant)"
           },
           "lat": 33.04,
           "lng": 35.2,
@@ -17038,12 +17243,12 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Bouzouggar et al., PNAS 104:9964 (2007) 10.1073/pnas.0703877104",
       "description": {
-        "fr": "Nassarius perforés — Skhul (Israël) 140–100 ka ; Taforalt (Maroc) 82 ka. Premières parures symboliques.",
-        "en": "Perforated Nassarius — Skhul (Israel) 140–100 ka; Taforalt (Morocco) 82 ka. First symbolic ornaments."
+        "fr": "Nassarius perforés — Skhul (Levant) 140–100 ka ; Taforalt (Maroc) 82 ka. Premières parures symboliques.",
+        "en": "Perforated Nassarius — Skhul (Levant) 140–100 ka; Taforalt (Morocco) 82 ka. First symbolic ornaments."
       },
       "location": {
         "@type": "Place",
-        "name": "Skhul, Israel",
+        "name": "Skhul, Levant",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.67,
@@ -17055,8 +17260,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Shells worn as ornaments?"
       },
       "hominin:plainText": {
-        "fr": "En Israël et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
-        "en": "In Israel and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
+        "fr": "Dans le Levant et au Maroc, on a trouvé de petits coquillages percés, vieux de plus de 80 000 ans, et de plus de 100 000 ans pour les plus anciens. Les chercheurs pensent que des humains les portaient, peut-être enfilés sur un lien. Ce serait l’un des plus anciens signes connus du goût pour la parure.",
+        "en": "In the Levant and Morocco, researchers found small pierced shells more than 80,000 years old, and more than 100,000 years old for the earliest ones. They think that people wore them, perhaps threaded on a string. This would be one of the oldest known signs of a taste for ornaments."
       },
       "hominin:plainOpen": {
         "fr": "Un coquillage peut aussi se percer naturellement : il faut examiner chaque trou et ses traces d’usure.",
@@ -17117,12 +17322,12 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Zaidner et al., Nature Human Behaviour (2025) 10.1038/s41562-025-02110-y",
       "description": {
-        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, Israël. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
-        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, Israel. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
+        "fr": "Restes d'au moins 5 individus, dont 2 squelettes aux os encore en place, en position repliée, avec de l'ocre — grotte de Tinshemet, dans le Levant. Environ 100 000 ans : 97 ± 9 ka par thermoluminescence, 106 à 114 ka selon les couches par luminescence optique (Nature Human Behaviour 2025).",
+        "en": "Remains of at least 5 individuals, including 2 fully articulated skeletons in a flexed position, with ochre — Tinshemet Cave, in the Levant. About 100,000 years: 97 ± 9 ka by thermoluminescence, 106 to 114 ka depending on the layer by optical luminescence (Nature Human Behaviour 2025)."
       },
       "location": {
         "@type": "Place",
-        "name": "Tinshemet Cave, Israel",
+        "name": "Tinshemet Cave, Levant",
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.6,
@@ -17134,8 +17339,8 @@ const _EMBEDDED_EVENTS = {
         "en": "The dead, carefully buried"
       },
       "hominin:plainText": {
-        "fr": "Dans une grotte d’Israël, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
-        "en": "In a cave in Israel, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
+        "fr": "Dans une grotte du Levant, on a trouvé des squelettes humains dont les os étaient encore en place, avec de l’ocre, une roche qui sert de colorant rouge. Les chercheurs pensent que ces morts ont été enterrés volontairement. Ces tombes comptent parmi les plus anciennes connues.",
+        "en": "In a cave in the Levant, researchers found human skeletons with their bones still in place, along with ochre, a rock used as a red colouring. They think that these dead were buried on purpose. The graves are among the oldest known."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas avec certitude à quel groupe humain appartenaient ces morts. Plusieurs groupes de la région semblent avoir partagé les mêmes gestes.",
@@ -19557,7 +19762,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '0b0e9dca08f8';
+const DATA_VERSION = '5b009bfea944';
 async function loadData() {
   let sj, ej;
   try {
@@ -19975,6 +20180,7 @@ const meetingMarkers = new Map(); // id of the species that carries the meeting 
 
 /** Show the two species of a documented mixing side by side, while the needle is in its dates. */
 function syncMeetings() {
+  syncRegionFigures();
   const shown = new Set(getVisibleSpecies().map(function (s) { return s.id; }));
   (SPECIES_DATA || []).forEach(function (species) {
     const m = species.meeting;
@@ -19995,6 +20201,56 @@ function syncMeetings() {
       '<br>' + bandTipEscapeHtml(uiT('figureMeeting', 'Mixing · exact place unknown'));
     el.appendChild(label);
     meetingMarkers.set(species.id, new maplibregl.Marker({ element: el, anchor: 'bottom' }).setLngLat([m.lng, m.lat]).addTo(mapLibreMap));
+  });
+}
+
+const regionFigures = new Map(); // region id → marker
+
+/** Skin of the region figure at the date of the needle, with its basis. */
+function regionSkinNow(lane) {
+  return (lane.skin || []).filter(function (x) { return !x.from || x.from <= currentTime; }).pop();
+}
+
+/** People live in this region at the date of the needle, and no card puts a figure there. */
+function regionNeedsFigure(lane) {
+  const now = function (span) { return span && span.start <= currentTime && span.end >= currentTime; };
+  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId).find(now);
+  return timelineViewMode === 'sapiens' && lane.presence.some(now) &&
+    (!card || (card.id === lane.figureLeaves && movementsAtTime(card).length > 0));
+}
+
+/** Homo sapiens view: one figure above the name of each inhabited region without a card. A click does the same as its name. */
+function syncRegionFigures() {
+  if (!mapLibreMap) return;
+  REGIONAL_LANES.forEach(function (lane) {
+    const shown = regionFigures.get(lane.id);
+    const card = lane.figureLeaves && speciesRecordByCatalogueId(lane.figureLeaves);
+    const at = lane.figureAt || lane.label;
+    if (!regionNeedsFigure(lane)) {
+      if (shown) { shown.remove(); regionFigures.delete(lane.id); }
+      return;
+    }
+    const name = groupLaneTimelineLabel(lane) ;
+    const skin = card ? null : regionSkinNow(lane);
+    const color = card ? mapWalkingSkinColor(card) : skin.color;
+    const title = skin ? name + '\n' + pickLang(skin, '') : name;
+    const paint = function (el) {
+      el.title = title;
+      el.setAttribute('aria-label', name);
+      if (el.dataset.skin === color) return;
+      el.dataset.skin = color;
+      el.innerHTML = '<svg width="22" height="35" viewBox="0 0 120 160" fill="none" aria-hidden="true">' +
+        humanFigureSVG(color, '#3a2000', '#1a0800', 60, null, true) + '</svg>';
+    };
+    if (shown) { paint(shown.getElement()); return; }
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'region-figure';
+    el.dataset.regionId = lane.id;
+    el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
+    regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
+      .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
+    paint(el); // after MapLibre, which sets its own label
   });
 }
 
@@ -21502,13 +21758,14 @@ const TRANSLATIONS = {
         knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
         tutorial: 'Tutorial',
         tutoIntro: 'Introduction',
-        tutoIntroSub: 'How it works',
-        tutoShort: 'Short story',
-        tutoShortSub: '“Discovery” view',
-        tutoLong: 'Detailed story',
-        tutoLongSub: '“Hominins” view',
-        tellShort: 'Play the short story', tellDetailed: 'Play the detailed story',
-        tellStop: 'Stop the story',
+        tutoIntroSub: 'How does it work?',
+        tutoShort: 'Discovery',
+        tutoShortSub: 'The whole story in about 3 minutes',
+        tutoLong: 'Hominins',
+        tutoLongSub: 'The detailed story, species by species',
+        tutoSapiens: 'Homo sapiens',
+        tutoSapiensSub: 'How we peopled the Earth, region by region',
+        listen: 'Listen', listenStop: 'Stop',
         voiceOn: 'Voice on.', voiceNone: 'This device has no voice for this language.',
         timelineViewSimple: 'Discovery',
         wholeEarth: 'Whole Earth',
@@ -21516,6 +21773,7 @@ const TRANSLATIONS = {
         periodChoose: 'Periods shared by all regions',
         periodOverlap: 'Periods overlap: they do not begin everywhere at the same time.',
         regionFirstPresence: 'First known presence',
+        regionFigureSkin: 'Colour of the figure',
         regionNoCard: 'There is no card yet for this region at this date.',
         regionZoomHint: 'Click to bring the map closer.',
         timelineViewDetailed: 'Hominins',
@@ -21731,14 +21989,15 @@ const TRANSLATIONS = {
         knowDebate: '« Débat actif »',
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         tutorial: 'Tutoriel',
-        tutoIntro: 'Découverte',
-        tutoIntroSub: 'Comment ça marche',
-        tutoShort: 'Récit court',
-        tutoShortSub: 'Vue « Découverte »',
-        tutoLong: 'Récit détaillé',
-        tutoLongSub: 'Vue « Hominines »',
-        tellShort: 'Lancer le récit court', tellDetailed: 'Lancer le récit détaillé',
-        tellStop: 'Arrêter le récit',
+        tutoIntro: 'Introduction',
+        tutoIntroSub: 'Comment ça marche ?',
+        tutoShort: 'Découverte',
+        tutoShortSub: 'Toute l’histoire en 3 minutes environ',
+        tutoLong: 'Hominines',
+        tutoLongSub: 'L’histoire détaillée, espèce par espèce',
+        tutoSapiens: 'Homo sapiens',
+        tutoSapiensSub: 'Comment nous avons peuplé la Terre, région par région',
+        listen: 'Écouter', listenStop: 'Arrêter',
         voiceOn: 'Voix activée.', voiceNone: 'Cet appareil n’a pas de voix pour cette langue.',
         timelineViewSimple: 'Découverte',
         wholeEarth: 'Toute la Terre',
@@ -21746,6 +22005,7 @@ const TRANSLATIONS = {
         periodChoose: 'Périodes communes à toutes les régions',
         periodOverlap: 'Les périodes se chevauchent : elles ne commencent pas partout en même temps.',
         regionFirstPresence: 'Première présence connue',
+        regionFigureSkin: 'Couleur du bonhomme',
         regionNoCard: 'Pas encore de fiche pour cette région à cette date.',
         regionZoomHint: 'Cliquer pour rapprocher la carte.',
         timelineViewDetailed: 'Hominines',
@@ -22525,21 +22785,25 @@ bootWelcome();
     </div>
     <div id="burger-panel-body">
 
-      <!-- Tutorial: the introduction and the two stories -->
+      <!-- Tutorial: the introduction and the three stories -->
       <div>
         <div class="burger-section-title" data-i18n="ui.tutorial">Tutorial</div>
         <div class="burger-tiles">
           <button id="burger-replay-demo" type="button" class="burger-tile" data-testid="burger-replay-demo">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 8h30v20H21l-8 7v-7H5z"/><path d="M12 15h16M12 21h9"/><path class="tile-fill" d="m30 26 13 8-6 1.500-2.500 6z"/></svg>
-            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How it works</span>
+            <strong data-i18n="ui.tutoIntro">Introduction</strong><span data-i18n="ui.tutoIntroSub">How does it work?</span>
           </button>
           <button id="burger-story-short" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
-            <strong data-i18n="ui.tutoShort">Short story</strong><span data-i18n="ui.tutoShortSub">“Discovery” view</span>
+            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in about 3 minutes</span>
           </button>
           <button id="burger-story-long" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
-            <strong data-i18n="ui.tutoLong">Detailed story</strong><span data-i18n="ui.tutoLongSub">“Hominins” view</span>
+            <strong data-i18n="ui.tutoLong">Hominins</strong><span data-i18n="ui.tutoLongSub">The detailed story, species by species</span>
+          </button>
+          <button id="burger-story-sapiens" type="button" class="burger-tile">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c-7 5-7 31 0 36M24 6c7 5 7 31 0 36"/><circle class="tile-fill" cx="24" cy="24" r="4"/></svg>
+            <strong data-i18n="ui.tutoSapiens">Homo sapiens</strong><span data-i18n="ui.tutoSapiensSub">How we peopled the Earth, region by region</span>
           </button>
         </div>
       </div>
