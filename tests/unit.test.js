@@ -1015,21 +1015,51 @@ async function runUnitTests() {
       group.click();
       const listed = document.querySelectorAll('#band-tooltip .event-group-item').length;
       closePinnedTip();
-      const button = document.querySelector('#category-legend [data-category="building"]');
-      button.click();
-      const picked = [button.getAttribute('aria-pressed'), document.documentElement.dataset.pickedCategory].join();
       setTimelineViewMode('simple');
-      const left = [document.documentElement.dataset.pickedCategory, document.getElementById('category-legend').hidden,
-        !!document.querySelector('#events-band > #events-band-track')].join();
+      const left = !!document.querySelector('#events-band > #events-band-track');
       setTimelineViewMode(before);
-      return { wrongRow, close, all: shown === wanted, groupSize, listed, picked, left };
+      return { wrongRow, close, all: shown === wanted, groupSize, listed, left };
     });
     assert(st.all, 'every milestone of the view is on a row, alone or in a group');
     assert(!st.wrongRow.length, `each one is just above the bar of its region (${st.wrongRow.join() || 'ok'})`);
     assert(!st.close.length, `no two overlap (${st.close.join() || 'ok'})`);
     assert(st.groupSize > 1 && st.listed === st.groupSize, `a group opens the list of its milestones (${st.listed} of ${st.groupSize})`);
-    assert(st.picked === 'true,building', `the legend highlights one category (${st.picked})`);
-    assert(st.left === ',true,true', `the other views get their band back (${st.left})`);
+    assert(st.left, 'the other views get their band back');
+  });
+
+  await test('Milestones filter: one kind at a time, in the three views', async () => {
+    const st = await page.evaluate(async () => {
+      const before = timelineViewMode;
+      const btn = document.getElementById('category-filter');
+      const menu = document.getElementById('category-menu');
+      const item = (cat) => menu.querySelector(`[data-category="${cat}"]`);
+      const ids = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.event-group)')].map((el) => el.dataset.eventId).sort().join();
+      const wanted = (cat) => eventsInView().filter((ev) => !cat || ev.category === cat).map((ev) => ev.id).sort().join();
+      const bad = [];
+      for (const mode of ['simple', 'detailed', 'sapiens']) {
+        setTimelineViewMode(mode);
+        for (const cat of [...Object.keys(CATEGORY_COLORS), '']) {
+          btn.click();
+          item(cat).click();
+          if (ids() !== wanted(cat) || (mode !== 'simple' && !ids())) bad.push(mode + ':' + cat);
+        }
+      }
+      btn.click();
+      const opened = [menu.hidden, btn.getAttribute('aria-expanded'), document.activeElement.dataset.category].join();
+      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      const closed = [menu.hidden, btn.getAttribute('aria-expanded'), document.activeElement === btn].join();
+      pickCategory('building');
+      const on = [btn.classList.contains('is-on'), btn.textContent === getCategoryLabel('building')].join();
+      focusEventOnMap(EVENTS_DATA.find((ev) => ev.category === 'art').id);
+      const freed = _pickedCategory;
+      setTimelineViewMode(before);
+      return { bad, opened, closed, on, freed };
+    });
+    assert(!st.bad.length, `the timeline shows only the chosen kind (${st.bad.join() || 'ok'})`);
+    assert(st.opened === 'false,true,', `the keyboard opens the menu on the current choice (${st.opened})`);
+    assert(st.closed === 'true,false,true', `Escape closes it and gives the focus back (${st.closed})`);
+    assert(st.on === 'true,true', `the button shows the active filter (${st.on})`);
+    assert(st.freed === null, 'opening a milestone of another kind removes the filter');
   });
 
   await test('Guided demo is wired to real Homo sapiens catalogue data', async () => {

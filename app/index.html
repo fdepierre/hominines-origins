@@ -1169,7 +1169,8 @@ html[data-map-ready="1"] #map {
   transition: filter 0.15s;
 }
 
-/* Homo sapiens view: milestones on the row of their region, legend in the band */
+/* Homo sapiens view: milestones on the row of their region; their band is empty */
+html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 .timeline-species-track > .events-band-track { position: absolute; inset: 0; pointer-events: none; }
 .timeline-species-track > .events-band-track .event-marker { pointer-events: auto; font-size: 19px; }
 .event-marker.is-grouped { visibility: hidden; pointer-events: none !important; }
@@ -1183,37 +1184,66 @@ html[data-map-ready="1"] #map {
 .event-group-cats { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; display: flex; }
 .event-group-cats i { flex: 1; }
 .event-group-item .event-category { margin: 0; font-size: 13px; }
-#category-legend { display: flex; flex: 1; gap: 6px; min-width: 0; }
-#category-legend[hidden] { display: none; }
-@media (min-width: 769px) {
-  html[data-timeline-view="sapiens"] .events-band { height: auto; min-height: 36px; }
-  #category-legend { flex-wrap: wrap; padding: 4px 0; }
-}
-#category-legend button {
+/* Filter of the milestones: a button beside the views, and the menu it opens */
+#category-filter {
   display: flex;
   align-items: center;
   gap: 5px;
-  min-height: 28px;
-  padding: 0 9px 0 5px;
+  flex: 0 0 auto;
+  max-width: 230px;
+  min-height: 22px;
+  padding: 2px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
   background: var(--color-surface);
   color: var(--color-text);
-  border: 1px solid var(--color-border);
-  font: 600 12px/1.1 var(--font-body);
+  font: 600 11px/1.25 var(--font-body);
+  cursor: pointer;
+}
+#category-filter:hover, #category-filter[aria-expanded="true"] { background: var(--color-primary-highlight); }
+#category-filter:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+#category-filter > svg { width: 14px; height: 14px; flex-shrink: 0; fill: currentColor; }
+#category-filter .event-glyph { font-size: 16px; }
+#category-filter-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#category-filter.is-on,
+#category-filter.is-on .event-glyph { background: var(--cat); border-color: var(--cat); color: #fff; }
+@media (max-width: 1000px) {
+  #timeline #tl-app-desc { display: none; }
+}
+#category-menu {
+  position: fixed;
+  z-index: 1400;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+}
+#category-menu[hidden] { display: none; }
+#category-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 14px 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-text);
+  font: 600 13px/1.2 var(--font-body);
   text-align: left;
   cursor: pointer;
 }
-#category-legend .event-glyph { font-size: 19px; }
-#category-legend button:hover { border-color: var(--color-text); }
-#category-legend button:focus-visible { outline: 3px solid var(--color-text); outline-offset: 1px; }
-#category-legend button[aria-pressed="true"],
-#category-legend button[aria-pressed="true"] .event-glyph { background: var(--cat); color: #fff; }
-html[data-picked-category="neolithic"] [data-cats]:not([data-cats~="neolithic"]),
-html[data-picked-category="building"] [data-cats]:not([data-cats~="building"]),
-html[data-picked-category="tools"] [data-cats]:not([data-cats~="tools"]),
-html[data-picked-category="art"] [data-cats]:not([data-cats~="art"]),
-html[data-picked-category="burial"] [data-cats]:not([data-cats~="burial"]),
-html[data-picked-category="migration"] [data-cats]:not([data-cats~="migration"]),
-html[data-picked-category="phylo"] [data-cats]:not([data-cats~="phylo"]) { opacity: 0.15; }
+#category-menu button + button { border-top: 1px solid var(--color-divider); }
+#category-menu .event-glyph { font-size: 21px; }
+#category-menu .category-menu-all { width: 21px; text-align: center; }
+#category-menu button:hover { background: var(--color-primary-highlight); }
+#category-menu button:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; }
+#category-menu button[aria-checked="true"],
+#category-menu button[aria-checked="true"] .event-glyph { background: var(--cat, var(--color-text)); color: #fff; }
+#category-menu button[aria-checked="true"]:not([style]) { color: var(--color-surface); }
 
 /* Desktop local peek — unpacks nearby jalons without a per-icon zoom */
 #events-peek {
@@ -2806,6 +2836,7 @@ html.demo-active .species-lane:not([data-id="grp-sapiens"]):not([data-id^="sapie
   filter: grayscale(0.6);
   pointer-events: none;
 }
+html.demo-active #category-filter,
 html.demo-active .timeline-view-switch {
   opacity: 0.28;
   pointer-events: none;
@@ -3490,6 +3521,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
   #needle-control-rail { display: none !important; }
 
   /* Folded: overview of the whole period */
+  html:not([data-mobile-timeline="expanded"]) #category-filter,
   html:not([data-mobile-timeline="expanded"]) .timeline-view-switch,
   html:not([data-mobile-timeline="expanded"]) #timeline-lanes,
   html:not([data-mobile-timeline="expanded"]) #timeline-ticks-row,
@@ -3568,22 +3600,17 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
   #events-band .timeline-band-label { display: none; }
 
-  /* Homo sapiens view: the legend scrolls sideways under the rows */
   .timeline-species-track > .events-band-track .event-marker { font-size: 22px !important; }
   .events-band-track .event-marker.event-group { display: block; width: 28px; height: 25px; min-width: 0; min-height: 0; }
   .event-marker.event-group .event-group-count { font-size: 15px; line-height: 20px; }
-  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #events-band {
-    width: 100%;
-    height: 46px !important;
-    transform: none;
-    overflow-x: auto;
-    touch-action: pan-x;
-    scrollbar-width: none;
-  }
-  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-species-track { height: calc(min(35dvh, 290px) - 12px) !important; }
+  html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-species-track { height: calc(min(35dvh, 290px) + 34px) !important; } /* the place of the milestones band */
   html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-lanes,
   html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #events-band-track { height: max(100%, var(--region-rows-h, 0px)); bottom: auto; }
-  #category-legend button { flex: none; min-height: 44px; font-size: 14px; white-space: nowrap; }
+  /* Beside the voice button: the row of the views is full. Only the drawing. */
+  #category-filter { position: absolute; top: -27px; right: 56px; justify-content: center; width: 48px; height: 24px; padding: 0; }
+  #category-filter::after { content: ''; position: absolute; width: 48px; height: 40px; }
+  #category-filter-label { display: none; }
+  #category-menu button { min-height: 44px; font-size: 15px; }
 
   /* Large: the milestones of the visible window, by name */
   #mobile-milestones {
@@ -3743,6 +3770,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
 
   <!-- TIMELINE: log-scale footer. JS builds .species-lane rows and the
        events band inside #timeline-lanes / #events-band. -->
+  <div id="category-menu" role="menu" aria-labelledby="category-filter" hidden></div>
   <footer id="timeline" data-testid="timeline">
 
     <!-- hidden controls kept for JS compat -->
@@ -3755,6 +3783,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
         <span id="tl-app-name">Hominin<em>es</em> Origins</span>
         <span id="tl-app-desc" data-i18n="ui.appSubtitle">Explore nearly seven and a half million years of human migrations</span>
       </div>
+      <!-- Filter of the milestones, in every view (initCategoryFilter) -->
+      <button type="button" id="category-filter" data-testid="category-filter" aria-haspopup="menu" aria-expanded="false" aria-controls="category-menu"></button>
       <div class="timeline-view-switch" id="timeline-view-mode-group" role="group">
         <div class="timeline-segmented" role="presentation"><button type="button" id="timeline-view-mode-simple" class="timeline-segmented__button is-active"
             data-testid="timeline-view-simple" data-timeline-mode="simple" aria-pressed="true" tabindex="0"
@@ -3813,8 +3843,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <div class="events-band" id="events-band">
         <div class="timeline-band-label" id="events-band-name">Milestones</div>
         <div class="events-band-track" id="events-band-track" role="toolbar" aria-labelledby="events-band-name"></div>
-        <!-- Homo sapiens view: the milestones stand on the rows, and the band holds their legend (placeMilestonesOnRows) -->
-        <div id="category-legend" role="group" hidden></div>
+        <!-- Homo sapiens view: the milestones stand on the rows instead (placeMilestonesOnRows) -->
       </div>
 
       <!-- Draggable scrubber knob — sibling after bands, paints above lanes + shaft -->
@@ -4577,6 +4606,15 @@ function eventsInView() {
   return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
     return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
   });
+}
+
+/** Kind of milestone picked in the filter, or null for all. It stays when the view changes. */
+let _pickedCategory = null;
+
+/** Milestones of the view that the filter lets through. */
+function eventsShown() {
+  const evs = eventsInView();
+  return _pickedCategory ? evs.filter(function (ev) { return ev.category === _pickedCategory; }) : evs;
 }
 
 /** Species told in the Hominins view only, to keep the Discovery view short. */
@@ -6059,11 +6097,10 @@ function pulseMapLibreEventMarker(eventId, durationMs) {
 function updateMapLibreEvents() {
   if (!mapLibreMap || !mapLibreMap.getSource('hominine-events')) return;
   const visibleEvents = showEvents
-    ? eventsInView().filter(function (ev) {
+    ? eventsShown().filter(function (ev) {
       if (ev.time > eventCumulativeTimeMax()) return false;
       if (_demoEventAllow && !_demoEventAllow.has(ev.id)) return false;
       if (!eventFitsMapSpeciesFocus(ev)) return false;
-      if (_pickedCategory && ev.category !== _pickedCategory) return false;
       return true;
     })
     : [];
@@ -6359,6 +6396,7 @@ function focusEventOnMap(eventId) {
   if (!mapLibreMap) return;
   const ev = EVENTS_DATA.find(item => item.id === eventId);
   if (!ev) return;
+  if (_pickedCategory && ev.category !== _pickedCategory) pickCategory(null);
   _keepMapViewUntil = performance.now() + 4000;
   try {
     updateMapLibreEvents();
@@ -7238,7 +7276,7 @@ function renderMobileMilestones() {
   if (!box || mobileSheetDetent() !== 'large') return;
   const now = timeToLinear(currentTime);
   const dist = function (ev) { return Math.abs(timeToLinear(ev.time) - now); };
-  const list = eventsInView().filter(function (ev) { return dist(ev) <= 0.5 / MOBILE_TIMELINE_ZOOM; })
+  const list = eventsShown().filter(function (ev) { return dist(ev) <= 0.5 / MOBILE_TIMELINE_ZOOM; })
     .sort(function (a, b) { return a.time - b.time; });
   const key = currentDataLang() + list.map(function (ev) { return ev.id; }).join();
   if (box._key !== key) {
@@ -8089,10 +8127,11 @@ function buildEventsBand() {
   const track = document.getElementById('events-band-track');
   if (!band || !track) return;
   placeMilestonesOnRows(band, track);
+  syncCategoryFilter();
   track.querySelectorAll('.event-marker').forEach(function (n) { n.remove(); });
   if (typeof hideEventsPeek === 'function') hideEventsPeek();
 
-  eventsInView().forEach(ev => {
+  eventsShown().forEach(ev => {
     const tLin = timeToLinear(ev.time);
     const el = document.createElement('div');
     el.className = 'event-marker';
@@ -8105,7 +8144,6 @@ function buildEventsBand() {
     el.innerHTML = eventPictogramHtml(ev);
     el.style.setProperty('--glyph-color', ev.color);
 
-    el.dataset.cats = ev.category;
     el.addEventListener('click', function (e) {
       e.stopPropagation();
       activateEventFromBand(ev, el);
@@ -8122,41 +8160,124 @@ function buildEventsBand() {
 
 // --- Homo sapiens view: each milestone stands on the row of its region ---
 
-/** Kind of milestone picked in the legend, or null. */
-let _pickedCategory = null;
-
-/** The milestones move from their band to the rows, and the legend takes their place in the band. */
+/** The milestones move from their band to the rows, and back. */
 function placeMilestonesOnRows(band, track) {
-  const onRows = timelineViewMode === 'sapiens';
-  const home = onRows ? document.getElementById('timeline-species-track') : band;
+  const home = timelineViewMode === 'sapiens' ? document.getElementById('timeline-species-track') : band;
   if (track.parentNode !== home) home.appendChild(track);
   track._rowsKey = '';
-  const legend = document.getElementById('category-legend');
-  legend.hidden = !onRows;
-  if (!onRows) { pickCategory(null); return; }
-  legend.setAttribute('aria-label', uiT('categoryLegendAria', 'Highlight one kind of milestone'));
-  legend.innerHTML = Object.keys(CATEGORY_COLORS).map(function (cat) {
-    return '<button type="button" data-category="' + cat + '" aria-pressed="' + (cat === _pickedCategory) + '" style="--cat:' + CATEGORY_COLORS[cat] + '">' +
-      '<span class="event-glyph" style="--glyph-color:' + CATEGORY_COLORS[cat] + '">' + eventPictogramHtml({ id: CATEGORY_DRAWINGS[cat] }) + '</span>' +
-      bandTipEscapeHtml(getCategoryLabel(cat)) + '</button>';
-  }).join('');
-  legend.onclick = function (e) {
-    const b = e.target.closest('button');
-    e.stopPropagation(); // #needle-wrapper would move the date
-    if (b) pickCategory(b.dataset.category === _pickedCategory ? null : b.dataset.category);
-  };
 }
 
-/** Highlight one kind of milestone on the rows, and show only that kind on the map; null shows them all. */
+// --- Filter of the milestones by kind, in every view ---
+
+/** Drawing of a kind, in its colour. */
+function categoryGlyphHtml(cat) {
+  return '<span class="event-glyph" style="--glyph-color:' + CATEGORY_COLORS[cat] + '">' + eventPictogramHtml({ id: CATEGORY_DRAWINGS[cat] }) + '</span>';
+}
+
+/** Name and state of the button and of its menu, in the current language. */
+function syncCategoryFilter() {
+  const btn = document.getElementById('category-filter');
+  const menu = document.getElementById('category-menu');
+  const cat = _pickedCategory;
+  const all = uiT('categoryAll', 'Show all');
+  const text = cat ? getCategoryLabel(cat) : uiT('categoryFilter', 'Milestones');
+  btn.classList.toggle('is-on', !!cat);
+  btn.style.setProperty('--cat', cat ? CATEGORY_COLORS[cat] : '');
+  btn.setAttribute('aria-label', uiT('categoryFilterAria', 'Filter the milestones') + ' (' + (cat ? text : all) + ')');
+  btn.innerHTML = (cat ? categoryGlyphHtml(cat) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20l-8 9v8l-4-2v-6z"/></svg>') +
+    '<span id="category-filter-label">' + bandTipEscapeHtml(text) + '</span>';
+  const focused = menu.contains(document.activeElement) ? document.activeElement.dataset.category : null;
+  menu.innerHTML = '<button type="button" role="menuitemradio" tabindex="-1" data-category="" aria-checked="' + !cat + '">' +
+    '<span class="category-menu-all" aria-hidden="true">✱</span>' + bandTipEscapeHtml(all) + '</button>' +
+    Object.keys(CATEGORY_COLORS).map(function (c) {
+      return '<button type="button" role="menuitemradio" tabindex="-1" data-category="' + c + '" aria-checked="' + (c === cat) + '" style="--cat:' + CATEGORY_COLORS[c] + '">' +
+        categoryGlyphHtml(c) + bandTipEscapeHtml(getCategoryLabel(c)) + '</button>';
+    }).join('');
+  if (focused !== null) menu.querySelector('[data-category="' + focused + '"]').focus();
+}
+
+/** Show one kind of milestone on the timeline and on the map; null shows them all. */
 function pickCategory(cat) {
+  if (cat === _pickedCategory) return;
   _pickedCategory = cat;
-  if (cat) document.documentElement.dataset.pickedCategory = cat;
-  else delete document.documentElement.dataset.pickedCategory;
-  document.querySelectorAll('#category-legend button').forEach(function (b) {
-    b.setAttribute('aria-pressed', String(b.dataset.category === cat));
-  });
-  layoutRegionMilestones();
+  syncCategoryFilter();
+  closePinnedTip(); // its milestone may be hidden now
+  buildEventsBand();
   updateMapLibreEvents();
+  renderMobileMilestones();
+}
+
+/** The menu opens on hover, and also by click, finger or keyboard. */
+function initCategoryFilter() {
+  const btn = document.getElementById('category-filter');
+  const menu = document.getElementById('category-menu');
+  let pinned = false, leaving = 0;
+  const open = function (pin) {
+    clearTimeout(leaving);
+    pinned = pinned || pin;
+    if (!menu.hidden) return;
+    menu.hidden = false;
+    btn.setAttribute('aria-expanded', 'true');
+    const b = btn.getBoundingClientRect();
+    menu.style.left = Math.max(8, Math.min(b.left, window.innerWidth - menu.offsetWidth - 8)) + 'px';
+    menu.style.top = Math.max(8, b.top - menu.offsetHeight + 1) + 'px';
+  };
+  const close = function (backToButton) {
+    clearTimeout(leaving);
+    pinned = false;
+    if (menu.hidden) return;
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    if (backToButton) btn.focus({ preventScroll: true });
+  };
+  [btn, menu].forEach(function (el) {
+    el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') open(false); });
+    el.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || pinned) return;
+      clearTimeout(leaving);
+      leaving = setTimeout(close, 250); // time to reach the menu
+    });
+  });
+  btn.addEventListener('click', function (e) {
+    if (pinned) { close(); return; }
+    open(true);
+    if (!e.detail) menu.querySelector('[aria-checked="true"]').focus(); // opened with the keyboard
+  });
+  btn.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    e.preventDefault();
+    open(true);
+    menu.querySelector('[aria-checked="true"]').focus();
+  });
+  let byMouse = false;
+  menu.addEventListener('pointerdown', function (e) { byMouse = e.pointerType === 'mouse'; });
+  menu.addEventListener('click', function (e) {
+    const item = e.target.closest('button');
+    if (!item) return;
+    pickCategory(item.dataset.category || null);
+    /* With a mouse the menu stays, to try another kind; a finger or a key has made its choice */
+    if (!e.detail || !byMouse) close(!e.detail);
+  });
+  menu.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') { close(true); return; }
+    const items = Array.from(menu.querySelectorAll('button'));
+    const at = items.indexOf(document.activeElement);
+    const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: items.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    e.stopPropagation();
+    items[(to + items.length) % items.length].focus();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || menu.hidden) return;
+    e.stopPropagation();
+    close(menu.contains(document.activeElement));
+  }, true);
+  document.addEventListener('pointerdown', function (e) {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) close();
+  }, true);
+  window.addEventListener('resize', function () { close(); });
+  syncCategoryFilter();
 }
 
 /** Hover or keyboard focus on a milestone of a row: its short card. */
@@ -8204,7 +8325,7 @@ function layoutRegionMilestones() {
   if (width < 4) return;
   const phone = isMobileViewport();
   const near = phone ? 32 : 26;
-  const evs = eventsInView();
+  const evs = eventsShown();
   let groups = [];
   REGIONAL_LANES.forEach(function (region) {
     const lane = document.getElementById('lane-' + region.id);
@@ -8217,7 +8338,7 @@ function layoutRegionMilestones() {
       return Object.assign(g, { y: y, shown: lane.style.visibility !== 'hidden' });
     }));
   });
-  const key = [_pickedCategory, currentDataLang()].concat(groups.map(function (g) {
+  const key = [currentDataLang()].concat(groups.map(function (g) {
     return [Math.round(g.x), g.y, g.shown].concat(g.evs.map(function (ev) { return ev.id; })).join();
   })).join(';');
   if (track._rowsKey === key) return;
@@ -8251,16 +8372,14 @@ function milestoneGroupLabel(evs) {
 /** Button standing for several milestones of one region: their number, and the colours of their kinds. */
 function milestoneGroupButton(g) {
   const cats = Object.keys(CATEGORY_COLORS).filter(function (c) { return g.evs.some(function (ev) { return ev.category === c; }); });
-  const picked = g.evs.filter(function (ev) { return ev.category === _pickedCategory; }).length;
   const el = document.createElement('div');
   el.className = 'event-marker event-group';
   el.dataset.ids = g.evs.map(function (ev) { return ev.id; }).join();
-  el.dataset.cats = cats.join(' ');
   el.setAttribute('role', 'button');
   el.setAttribute('aria-label', milestoneGroupLabel(g.evs) + ', ' + spokenPeriod(g.evs[0].time, g.evs[g.evs.length - 1].time));
   el.style.left = g.x + 'px';
   el.style.top = g.y + 'px';
-  el.innerHTML = '<span class="event-group-count">' + (picked || g.evs.length) + '</span><span class="event-group-cats">' +
+  el.innerHTML = '<span class="event-group-count">' + g.evs.length + '</span><span class="event-group-cats">' +
     cats.map(function (c) { return '<i style="background:' + CATEGORY_COLORS[c] + '"></i>'; }).join('') + '</span>';
   el.addEventListener('click', function (e) {
     e.stopPropagation();
@@ -20527,6 +20646,7 @@ var demoController = (function () {
     _mapFocusSpeciesIds = null;
     _demoLockSelection = true;
     document.documentElement.classList.add('demo-active');
+    pickCategory(null);
     setTimelineViewMode('simple');
     // On a phone the rows, the milestones and the two views are only in the unfolded timeline.
     if (isMobileViewport()) setMobileSheet('medium');
@@ -20992,6 +21112,7 @@ function bootApp() {
   loadTimelineViewModeFromStorage();
   initTimeline();
   initTimelineViewControls();
+  initCategoryFilter();
   initMobileTimelineExpand();
   wireMapSpeciesFocusClear();
   window.addEventListener('resize', function () {
@@ -21311,7 +21432,9 @@ const TRANSLATIONS = {
         catBurial: 'Burials',
         catMigration: 'Journeys and first traces',
         catPhylo: 'Fossils and DNA',
-        categoryLegendAria: 'Highlight one kind of milestone',
+        categoryFilter: 'Milestones',
+        categoryFilterAria: 'Filter the milestones',
+        categoryAll: 'Show all',
         milestoneGroup: 'milestones close in time',
         infoMenuTitle: 'Project context and scientific certainty',
         infoDrawerTitle: 'Information',
@@ -21543,7 +21666,9 @@ const TRANSLATIONS = {
         catBurial: 'Sépultures',
         catMigration: 'Voyages et premières traces',
         catPhylo: 'Fossiles et ADN',
-        categoryLegendAria: 'Mettre en avant une catégorie de jalons',
+        categoryFilter: 'Jalons',
+        categoryFilterAria: 'Filtrer les jalons',
+        categoryAll: 'Tout afficher',
         milestoneGroup: 'jalons proches dans le temps',
         infoMenuTitle: 'Contexte du projet et certitude scientifique',
         infoDrawerTitle: 'Informations',
@@ -22248,7 +22373,7 @@ window.addEventListener('load', initDataViewer);
 
   wrapper.addEventListener('touchstart', function(e) {
     cancelAnimationFrame(glide);
-    if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn, #category-legend')) return;
+    if (e.target && e.target.closest && e.target.closest('#play-btn, #mobile-timeline-expand-btn')) return;
     if (slides()) {
       pan = { x: fromEvent(e), v: 0, at: e.timeStamp, moved: false };
       return;
