@@ -40,10 +40,10 @@ When a milestone or a site is added to a reference document, change the status o
 |---|---|---|
 | Algeria | Found, not yet added | Candidate articles to be read in full. |
 | Egypt | Found, not yet added | Candidate articles to be read in full. |
-| Libya | Found, not yet added | Candidate articles to be read in full. |
-| Morocco | In the references | Chronology: `thomas-quarry`, `jebel-irhoud`, `beads-nassarius` (Taforalt). Species reference: section 7b3 (Taforalt). |
+| Libya | In the references | Species reference: section 7b3 (Takarkori). |
+| Morocco | In the references | Chronology: `thomas-quarry`, `jebel-irhoud`, `beads-nassarius` (Taforalt). Species reference: section 7b3 (Taforalt, Kaf Taht el-Ghar). |
 | Tunisia | Found, not yet added | Candidate articles to be read in full. |
-| Sudan | Found, not yet added | Candidate articles to be read in full. |
+| Sudan | In the references | Species reference: section 7b3 (KG23). |
 | Western Sahara | Found, not yet added | Candidate articles to be read in full. |
 
 ### West Africa
@@ -59,7 +59,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Guinea | Nothing found yet | No verified source found yet. |
 | Guinea-Bissau | Nothing found yet | No verified source found yet. |
 | Liberia | Nothing found yet | No verified source found yet. |
-| Mali | Found, not yet added | Candidate articles to be read in full. |
+| Mali | In the references | Species reference: section 7b3 (MK36). |
 | Mauritania | Found, not yet added | Candidate articles to be read in full. |
 | Niger | In the references | Species reference: section 7b3 (Gobero). |
 | Nigeria | Found, not yet added | Candidate articles to be read in full. |
