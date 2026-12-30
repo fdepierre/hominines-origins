@@ -983,6 +983,85 @@ async function runUnitTests() {
     assert(!st.hasLongDebate, 'map popup uses the short certainty labels');
   });
 
+  await test('Every milestone has a known category, and its colour', async () => {
+    const st = await page.evaluate(() => EVENTS_DATA.filter((ev) => !CATEGORY_COLORS[ev.category] || ev.color !== CATEGORY_COLORS[ev.category] ||
+      getCategoryLabel(ev.category) === ev.category).map((ev) => ev.id));
+    assert(st.length === 0, `Milestones without a known category: ${st.join() || 'none'}`);
+  });
+
+  await test('Homo sapiens view: milestones stand on the row of their region', async () => {
+    const st = await page.evaluate(async () => {
+      const before = timelineViewMode;
+      setTimelineViewMode('sapiens');
+      await new Promise((r) => setTimeout(r, 100));
+      await Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))); // the scale is animated
+      const look = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.is-grouped)')].map((el) => {
+        const r = el.getBoundingClientRect();
+        const ids = (el.dataset.ids || el.dataset.eventId).split(',');
+        return { ids, x: r.left + r.width / 2, y: r.top + r.height / 2, group: ids.length > 1 };
+      });
+      const items = look();
+      const wrongRow = [], close = [];
+      items.forEach((a, i) => {
+        const region = [...new Set(a.ids.map((id) => EVENTS_DATA.find((ev) => ev.id === id).region))];
+        const lane = document.getElementById('lane-' + region[0]).getBoundingClientRect();
+        if (region.length > 1 || lane.top - a.y < 0 || lane.top - a.y > 20) wrongRow.push(a.ids.join('+'));
+        items.slice(i + 1).forEach((b) => { if (Math.abs(a.y - b.y) < 5 && Math.abs(a.x - b.x) < 25) close.push(a.ids[0] + '/' + b.ids[0]); });
+      });
+      const shown = items.flatMap((a) => a.ids).sort().join();
+      const wanted = eventsInView().map((ev) => ev.id).sort().join();
+      const group = document.querySelector('.event-group');
+      const groupSize = group.dataset.ids.split(',').length;
+      group.click();
+      const listed = document.querySelectorAll('#band-tooltip .event-group-item').length;
+      closePinnedTip();
+      setTimelineViewMode('simple');
+      const left = !!document.querySelector('#events-band > #events-band-track');
+      setTimelineViewMode(before);
+      return { wrongRow, close, all: shown === wanted, groupSize, listed, left };
+    });
+    assert(st.all, 'every milestone of the view is on a row, alone or in a group');
+    assert(!st.wrongRow.length, `each one is just above the bar of its region (${st.wrongRow.join() || 'ok'})`);
+    assert(!st.close.length, `no two overlap (${st.close.join() || 'ok'})`);
+    assert(st.groupSize > 1 && st.listed === st.groupSize, `a group opens the list of its milestones (${st.listed} of ${st.groupSize})`);
+    assert(st.left, 'the other views get their band back');
+  });
+
+  await test('Milestones filter: one kind at a time, in the three views', async () => {
+    const st = await page.evaluate(async () => {
+      const before = timelineViewMode;
+      const btn = document.getElementById('category-filter');
+      const menu = document.getElementById('category-menu');
+      const item = (cat) => menu.querySelector(`[data-category="${cat}"]`);
+      const ids = () => [...document.querySelectorAll('#events-band-track .event-marker:not(.event-group)')].map((el) => el.dataset.eventId).sort().join();
+      const wanted = (cat) => eventsInView().filter((ev) => !cat || ev.category === cat).map((ev) => ev.id).sort().join();
+      const bad = [];
+      for (const mode of ['simple', 'detailed', 'sapiens']) {
+        setTimelineViewMode(mode);
+        for (const cat of [...Object.keys(CATEGORY_COLORS), '']) {
+          btn.click();
+          item(cat).click();
+          if (ids() !== wanted(cat) || (mode !== 'simple' && !ids())) bad.push(mode + ':' + cat);
+        }
+      }
+      btn.click();
+      const opened = [menu.hidden, btn.getAttribute('aria-expanded'), document.activeElement.dataset.category].join();
+      document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      const closed = [menu.hidden, btn.getAttribute('aria-expanded'), document.activeElement === btn].join();
+      pickCategory('building');
+      const on = [btn.classList.contains('is-on'), btn.textContent === getCategoryLabel('building')].join();
+      focusEventOnMap(EVENTS_DATA.find((ev) => ev.category === 'art').id);
+      const freed = _pickedCategory;
+      setTimelineViewMode(before);
+      return { bad, opened, closed, on, freed };
+    });
+    assert(!st.bad.length, `the timeline shows only the chosen kind (${st.bad.join() || 'ok'})`);
+    assert(st.opened === 'false,true,', `the keyboard opens the menu on the current choice (${st.opened})`);
+    assert(st.closed === 'true,false,true', `Escape closes it and gives the focus back (${st.closed})`);
+    assert(st.on === 'true,true', `the button shows the active filter (${st.on})`);
+    assert(st.freed === null, 'opening a milestone of another kind removes the filter');
+  });
+
   await test('Guided demo is wired to real Homo sapiens catalogue data', async () => {
     const st = await page.evaluate(() => {
       const sapiens = (SPECIES_DATA || []).filter((s) => /^sapiens-/i.test(String(s.id)));
