@@ -269,7 +269,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Biometrics:** estimated male height >180 cm; estimated lean mass ~100 kg (Bence Viola, University of Toronto, 2025); brain volume high, estimated ≥ *H. sapiens*.
 
-**Morphology (Dragon Man, 2025):** large, massive skull; prominent brow ridges; rounded nose; flat cheekbones; large mouth; unusually large molars, distinct from Neanderthals. The Xiahe (Tibet) and Penghu (Taiwan) jaws: very robust, chinless.
+**Morphology (Dragon Man, 2025):** large, massive skull; prominent brow ridges; rounded nose; flat cheekbones; large mouth; unusually large molars, distinct from Neanderthals. The Xiahe (Tibetan Plateau) and Penghu (Taiwan) jaws: very robust, chinless.
 
 **Pigmentation ✅ Direct DNA:** dark skin, dark eyes, dark hair — all directly supported by ancient DNA.[^12]
 
@@ -426,6 +426,28 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world. A 2025 study with another method predicts dark skin more often: of 43 Bronze Age individuals from Europe and Asia, 22 are dark, 15 intermediate and 6 light; of 11 Iron Age individuals, 6, 3 and 2.[^17] The two results are not reconciled here. The figure on the map uses dark, the most frequent colour in that study; its authors note that their category boundaries are partly arbitrary and that skin is predicted less surely than eyes or hair.
 
 **Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed.
+
+***
+## First known presence of *Homo sapiens* by region
+
+The detailed view of the timeline has one *H. sapiens* row per region (`REGIONAL_LANES` in `app/index.html`, copied by hand from this table). Regions are geographic zones, not countries. They are listed by first known presence, not by importance: Türkiye, Cyprus, the Caucasus and Iran are in West Asia, Mongolia in East Asia, and the whole island of New Guinea in Oceania. This choice is practical and takes no political position.
+
+A date shows that humans were there. It does not show that they are the ancestors of the people who live there now. "Uncertain" (paler on the timeline) means that the date is still discussed, or that the makers of the tools are not known for certain.
+
+| Region | Uncertain | Known from | Basis and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|---|---|
+| Africa | — | 315 ka | Jebel Irhoud, Morocco (section 7). | See section 7 | See section 7 | Section 7 |
+| West Asia | 55–43 ka | 130–90 ka, then 43 ka | Skhul and Qafzeh (section 7b). Manot, Israel: one skull, dated from its calcite crust. Ksâr ‘Akil, Lebanon: the "Egbert" skeleton, modern human, 43.2–42.9 ka from shells of its layer; the fossil is lost. An older maxilla there ("Ethelruda") would be above 45.9 ka. Another team finds ages 3,000 to 4,000 years younger for these layers. No trace is kept here between 90 and 55 ka. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA6][^RP1] |
+| Southeast Asia | 86–50 ka | 50 ka | Tam Pà Ling and Lida Ajer. A critique finds the evidence before 50 ka not compelling (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA4][^OA5][^OA12] |
+| South Asia | 80–48 ka | 48 ka | Dhaba, India: tools from ~80 ka, no human remains; "likely" *H. sapiens* for the authors. Fa-Hien Lena, Sri Lanka: occupation from ~48 ka; the human remains found there are more recent (~30.6 ka, uncalibrated radiocarbon) and dated indirectly. | Not evaluated: one study for each date | INDIRECT_DATA | [^RP2][^RP3] |
+| Oceania | 65–50 ka | 50 ka | Madjedbebe, Australia, ~65 ka, contested (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA11][^OA12] |
+| Europe | — | 47.5 ka | Ranis, Germany: chronology row `sapiens-europe`. | See chronology | See chronology | Chronology, `sapiens-europe` |
+| Central Asia | 45–11 ka | 11 ka | Ushbulak, Kazakhstan: Initial Upper Palaeolithic tools, ~45–35 ka, no human remains reported and no species named. Obishir-5, Kyrgyzstan: a child's milk tooth in layer 2, placed at ~13–7 ka by comparison with other sites; 11 ka is a rounded value within that range. | Not evaluated: short field reports | INDIRECT_DATA | [^RP4][^RP5] |
+| East Asia | 45–40 ka | 40 ka | Tolbor-16, Mongolia: tools at 45.6–42.5 ka, no human remains; *H. sapiens* is the more likely maker for the authors, who do not exclude others. Tianyuan, China: skeleton, bone dated directly to 40.3 ± 0.8 ka (~42–39 ka for the layer). | MODERATE_CONSENSUS from 40 ka | DIRECT_DATA from 40 ka | [^RP6][^RP7] |
+| North Asia (Siberia) | — | 45 ka | Ust'-Ishim: femur dated directly, genome read. | MODERATE_CONSENSUS | DIRECT_DATA | [^UP2] |
+| Americas | 23.5–13.5 ka | 13.5 ka | Section 7c2. | See section 7c2 | See section 7c2 | Section 7c2 |
+
+**Older claims not drawn:** fossils from Misliya (West Asia) and Fuyan (East Asia) have been presented as older and their age is contested. They are not evaluated here.
 
 ***
 ## Movements shown on the map
@@ -718,3 +740,10 @@ that verification over the whole repository.
 [^AF16]: Fuller D.Q. et al., "Transition from wild to domesticated pearl millet (Pennisetum glaucum) revealed in ceramic temper at three Middle Holocene sites in northern Mali", *African Archaeological Review* 38 (2021). DOI [10.1007/s10437-021-09428-8](https://doi.org/10.1007/s10437-021-09428-8) (read through an extraction tool, not in full)
 [^AF17]: Simões L.G. et al., "Northwest African Neolithic initiated by migrants from Iberia and Levant", *Nature* 618 (2023). DOI [10.1038/s41586-023-06166-6](https://doi.org/10.1038/s41586-023-06166-6) (main text read)
 [^AF18]: Quillen E.E. et al., "Shades of complexity: New perspectives on the evolution and genetic architecture of human skin", *American Journal of Physical Anthropology* (2018). DOI [10.1002/ajpa.23737](https://doi.org/10.1002/ajpa.23737) (main text read)
+[^RP1]: Bosch M.D. et al., "New chronology for Ksâr ‘Akil (Lebanon) supports Levantine route of modern human dispersal into Europe", *PNAS* 112 (2015). DOI [10.1073/pnas.1501529112](https://doi.org/10.1073/pnas.1501529112) (relevant passages read through an extraction tool)
+[^RP2]: Clarkson C. et al., "Human occupation of northern India spans the Toba super-eruption ~74,000 years ago", *Nature Communications* 11 (2020). DOI [10.1038/s41467-020-14668-4](https://doi.org/10.1038/s41467-020-14668-4) (relevant passages read through an extraction tool)
+[^RP3]: Wedage O. et al., "Specialized rainforest hunting by *Homo sapiens* ~45,000 years ago", *Nature Communications* 10 (2019). DOI [10.1038/s41467-019-08623-1](https://doi.org/10.1038/s41467-019-08623-1) (relevant passages read through an extraction tool)
+[^RP4]: Shunkov M. et al., "Ushbulak-1: new Initial Upper Palaeolithic evidence from Central Asia", *Antiquity* 91(360):e1 (2017). DOI [10.15184/aqy.2017.208](https://doi.org/10.15184/aqy.2017.208) (short field report, read through an extraction tool)
+[^RP5]: Shnaider S.V. et al., "New investigations of the Epipalaeolithic in western Central Asia: Obishir-5", *Antiquity* 91(360) (2017). DOI [10.15184/aqy.2017.213](https://doi.org/10.15184/aqy.2017.213) (short field report, read through an extraction tool)
+[^RP6]: Zwyns N. et al., "The Northern Route for Human dispersal in Central and Northeast Asia: New evidence from the site of Tolbor-16, Mongolia", *Scientific Reports* 9 (2019). DOI [10.1038/s41598-019-47972-1](https://doi.org/10.1038/s41598-019-47972-1) (relevant passages read through an extraction tool)
+[^RP7]: Shang H. et al., "An early modern human from Tianyuan Cave, Zhoukoudian, China", *PNAS* 104 (2007). DOI [10.1073/pnas.0702169104](https://doi.org/10.1073/pnas.0702169104) (relevant passages read through an extraction tool)

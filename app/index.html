@@ -1987,13 +1987,14 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* Region whose card is still to be written: an empty frame, no hatching. */
-.species-lane.species-lane--to-write {
-  background: transparent;
-  border: 1px dashed var(--color-text-muted);
-  box-shadow: none;
+/* Regions: ten bars of one colour, kept apart by a line. */
+.species-lane.species-lane--region,
+.species-lane.species-lane--region.active { box-shadow: inset 0 1px 0 var(--color-surface), inset 0 -1px 0 var(--color-surface); }
+/* The name and first date of a region stand before the bar, on the free side of the row. */
+@media (min-width: 769px) {
+  .species-lane.species-lane--region .species-lane-label { left: auto; right: calc(100% + 6px); font-size: 11px; line-height: 1; }
 }
-.species-lane--group:not(.active) {
+.species-lane--group:not(.active):not(.species-lane--region) {
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
 }
 
@@ -2696,7 +2697,7 @@ html.demo-active #side-panel,
 html.demo-active #burger-btn {
   pointer-events: none;
 }
-html.demo-active .species-lane:not([data-id="grp-sapiens"]):not([data-id^="sapiens-"]) {
+html.demo-active .species-lane:not([data-id="grp-sapiens"]):not([data-id^="reg-"]) {
   opacity: 0.08 !important;
   filter: grayscale(0.6);
   pointer-events: none;
@@ -3578,7 +3579,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
           <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 13Q12 3 25 7"/><path class="map-key-head" d="M33 10 25 2l-3 9z"/></svg><span id="map-key-solid">Documented movement, broadly accepted</span></li>
           <li><svg viewBox="0 0 34 16" aria-hidden="true"><path d="M1 13Q12 3 25 7" stroke-dasharray="5 3.5"/><path class="map-key-head" d="M33 10 25 2l-3 9z"/></svg><span id="map-key-dashed">Documented movement, still debated</span></li>
         </ul>
-        <p id="map-key-note">The curves are schematic, not exact routes.</p>
+        <p id="map-key-note">The curves are schematic, not exact routes. Borders and names are those of today: simple landmarks, no political position.</p>
       </details>
 
       <!-- Legend -->
@@ -3930,47 +3931,163 @@ const SIMPLE_TIMELINE_GROUPS = [
 ];
 
 /**
- * Detailed view: from 45,000 years ago, H. sapiens has one row per region, top to bottom in this order.
- * A region without a card keeps its row, marked "to be written", so that the gap stays visible.
+ * Detailed view: one H. sapiens row per region, listed top to bottom by first known presence, not by importance.
+ * Regions are geographic zones, not countries.
+ * `presence`: stretches of the bar. `uncertain` ones are paler: the date is still discussed, or
+ * the makers of the tools are not known for certain. No stretch means no trace kept for that period. Sources of every date: section "First known presence
+ * of Homo sapiens by region" of data/Hominins-Morphology-Pigmentation.md, to be updated together with this list.
+ * `memberIds`: cards that describe the region, opened by a click; a card can serve several regions.
+ * `toWrite`: the region has no card of its own yet.
  */
 const REGIONAL_LANES = [
-  { id: 'reg-africa', memberIds: ['sapiens-africa-later'], laneLabel: { fr: 'Afrique', en: 'Africa' } },
-  { id: 'reg-south-asia', memberIds: [], laneLabel: { fr: 'Asie du Sud', en: 'South Asia' } },
-  { id: 'reg-east-asia', memberIds: [], laneLabel: { fr: 'Asie de l’Est et du Sud-Est', en: 'East and Southeast Asia' } },
-  { id: 'reg-oceania', memberIds: [], laneLabel: { fr: 'Océanie', en: 'Oceania' } },
   {
-    id: 'reg-west-eurasia',
-    memberIds: ['sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
-    laneLabel: { fr: 'Europe et Asie de l’Ouest', en: 'Europe and West Asia' },
+    id: 'reg-africa',
+    memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
+    laneLabel: { fr: 'Afrique', en: 'Africa' },
+    presence: [{ start: -315000, end: -2000 }],
+    note: {
+      fr: 'Les plus anciens Homo sapiens connus sont à Jebel Irhoud, au Maroc.',
+      en: 'The oldest known Homo sapiens are at Jebel Irhoud, in Morocco.',
+    },
   },
-  { id: 'reg-americas', memberIds: ['sapiens-americas'], laneLabel: { fr: 'Amériques', en: 'Americas' } },
+  {
+    id: 'reg-west-asia',
+    toWrite: true,
+    memberIds: ['sapiens-levant', 'sapiens-dispersal', 'sapiens-neolithic'],
+    laneLabel: { fr: 'Asie de l’Ouest', en: 'West Asia' },
+    presence: [
+      { start: -130000, end: -90000 },
+      { start: -55000, end: -43000, uncertain: true },
+      { start: -43000, end: -2000 },
+    ],
+    note: {
+      fr: 'Une première présence, puis un vide dans les traces retenues ici. Vers 55 000 ans : un seul crâne, à Manot, daté par la croûte minérale qui le recouvre. Vers 43 000 ans : un squelette à Ksar Akil, au Liban, daté par les coquillages de sa couche.',
+      en: 'A first presence, then a gap in the traces kept here. About 55,000 years ago: a single skull, at Manot, dated from the mineral crust covering it. About 43,000 years ago: a skeleton at Ksar Akil, Lebanon, dated from the shells of its layer.',
+    },
+  },
+  {
+    id: 'reg-southeast-asia',
+    toWrite: true,
+    memberIds: ['sapiens-dispersal'],
+    laneLabel: { fr: 'Asie du Sud-Est', en: 'Southeast Asia' },
+    presence: [{ start: -86000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    note: {
+      fr: 'Des fossiles du Laos et de Sumatra seraient plus vieux que 50 000 ans. Leur âge est discuté.',
+      en: 'Fossils from Laos and Sumatra may be older than 50,000 years. Their age is debated.',
+    },
+  },
+  {
+    id: 'reg-south-asia',
+    toWrite: true,
+    memberIds: [],
+    laneLabel: { fr: 'Asie du Sud', en: 'South Asia' },
+    presence: [{ start: -80000, end: -48000, uncertain: true }, { start: -48000, end: -2000 }],
+    note: {
+      fr: 'Vers 80 000 ans : des outils à Dhaba, en Inde, sans restes humains. Vers 48 000 ans : la grotte de Fa-Hien, au Sri Lanka, où les restes humains sont plus récents.',
+      en: 'About 80,000 years ago: tools at Dhaba, India, without human remains. About 48,000 years ago: Fa-Hien cave, Sri Lanka, where the human remains are more recent.',
+    },
+  },
+  {
+    id: 'reg-oceania',
+    toWrite: true,
+    memberIds: ['sapiens-dispersal'],
+    laneLabel: { fr: 'Océanie', en: 'Oceania' },
+    presence: [{ start: -65000, end: -50000, uncertain: true }, { start: -50000, end: -2000 }],
+    note: {
+      fr: 'L’arrivée en Australie est débattue : vers 65 000 ans, vers 60 000 ans ou après 50 000 ans.',
+      en: 'The arrival in Australia is debated: about 65,000 years ago, about 60,000, or after 50,000.',
+    },
+  },
+  {
+    id: 'reg-europe',
+    memberIds: ['sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
+    laneLabel: { fr: 'Europe', en: 'Europe' },
+    presence: [{ start: -47500, end: -2000 }],
+    note: {
+      fr: 'Des os de la grotte de Ranis, en Allemagne, identifiés par leur ADN.',
+      en: 'Bones from Ranis cave, Germany, identified by their DNA.',
+    },
+  },
+  {
+    id: 'reg-central-asia',
+    toWrite: true,
+    memberIds: [],
+    laneLabel: { fr: 'Asie centrale', en: 'Central Asia' },
+    presence: [{ start: -45000, end: -11000, uncertain: true }, { start: -11000, end: -2000 }],
+    note: {
+      fr: 'Vers 45 000 ans : des outils à Ushbulak, au Kazakhstan, sans restes humains. Vers 11 000 ans, date approximative : une dent d’enfant à Obishir, au Kirghizistan.',
+      en: 'About 45,000 years ago: tools at Ushbulak, Kazakhstan, without human remains. About 11,000 years ago, an approximate date: a child’s tooth at Obishir, Kyrgyzstan.',
+    },
+  },
+  {
+    id: 'reg-east-asia',
+    toWrite: true,
+    memberIds: [],
+    laneLabel: { fr: 'Asie de l’Est', en: 'East Asia' },
+    presence: [{ start: -45000, end: -40000, uncertain: true }, { start: -40000, end: -2000 }],
+    note: {
+      fr: 'Vers 45 000 ans : des outils à Tolbor, en Mongolie, sans restes humains. Vers 40 000 ans : un squelette à Tianyuan, en Chine.',
+      en: 'About 45,000 years ago: tools at Tolbor, Mongolia, without human remains. About 40,000 years ago: a skeleton at Tianyuan, China.',
+    },
+  },
+  {
+    id: 'reg-north-asia',
+    toWrite: true,
+    memberIds: ['sapiens-upper-paleo'],
+    laneLabel: { fr: 'Asie du Nord (Sibérie)', en: 'North Asia (Siberia)' },
+    presence: [{ start: -45000, end: -2000 }],
+    note: {
+      fr: 'Un os d’Ust’-Ishim, daté directement, dont l’ADN a été lu.',
+      en: 'A directly dated bone from Ust’-Ishim, whose DNA was read.',
+    },
+  },
+  {
+    id: 'reg-americas',
+    memberIds: ['sapiens-americas'],
+    laneLabel: { fr: 'Amériques', en: 'Americas' },
+    presence: [{ start: -23500, end: -13500, uncertain: true }, { start: -13500, end: -2000 }],
+    note: {
+      fr: 'Des sites plus anciens que 13 500 ans existent, mais leur âge est débattu.',
+      en: 'Sites older than 13,500 years exist, but their age is debated.',
+    },
+  },
 ];
-const REGIONAL_LANES_START = -45000;
 
 /** Row models of REGIONAL_LANES, bottom row first like the other rows. */
 function buildRegionalLaneModels() {
-  var phaseNames = SIMPLE_TIMELINE_GROUPS.find(function (g) { return g.id === 'grp-sapiens'; }).memberLabels;
+  var sapiens = SIMPLE_TIMELINE_GROUPS.find(function (g) { return g.id === 'grp-sapiens'; });
   return REGIONAL_LANES.map(function (lane) {
-    var members = lane.memberIds.map(speciesRecordByCatalogueId).filter(Boolean)
-      .sort(function (a, b) { return a.start - b.start; });
-    var toWrite = !members.length;
     return {
       kind: 'group',
       id: lane.id,
-      toWrite: toWrite,
-      laneLabel: toWrite
-        ? { fr: lane.laneLabel.fr + ' : à écrire', en: lane.laneLabel.en + ': to be written' }
-        : lane.laneLabel,
-      memberLabels: phaseNames,
+      isRegion: true,
+      laneLabel: lane.laneLabel,
+      laneColor: sapiens.laneColor,
+      memberLabels: sapiens.memberLabels,
       translateLabel: true,
-      tooltipExtra: toWrite
-        ? { fr: 'Homo sapiens vivait aussi ici. La fiche de cette région reste à écrire.', en: 'Homo sapiens lived here too. The card for this region is still to be written.' }
-        : { fr: 'Homo sapiens, région par région depuis 45 000 ans.', en: 'Homo sapiens, region by region since 45,000 years ago.' },
-      members: members,
-      start: toWrite ? REGIONAL_LANES_START : members[0].start,
-      end: toWrite ? TIMELINE_MAX : Math.max.apply(null, members.map(function (m) { return m.end; })),
+      presence: lane.presence,
+      tooltipExtra: lane.toWrite
+        ? { fr: lane.note.fr + ' La fiche de cette région reste à écrire.', en: lane.note.en + ' The card for this region is still to be written.' }
+        : lane.note,
+      members: lane.memberIds.map(speciesRecordByCatalogueId).filter(Boolean)
+        .sort(function (a, b) { return a.start - b.start; }),
+      start: lane.presence[0].start,
+      end: lane.presence[lane.presence.length - 1].end,
     };
   }).reverse();
+}
+
+/** True when a timeline row has something to show at date t. */
+function laneModelIsActive(model, t) {
+  var spans = model.presence || (model.kind === 'species' ? [model.species] : model.members);
+  return spans.some(function (s) { return s.start <= t && s.end >= t; });
+}
+
+/** First known presence, printed beside the name of a region: "86,000 years?". */
+function regionArrivalText(model) {
+  var fr = currentDataLang() === 'fr';
+  var n = Math.abs(model.start).toLocaleString(fr ? 'fr-FR' : 'en-GB');
+  return n + (fr ? ' ans' : ' years') + (model.presence[0].uncertain ? (fr ? ' ?' : '?') : '');
 }
 
 /** Clone SIMPLE_TIMELINE_GROUPS and attach every sapiens-* catalogue id to grp-sapiens. */
@@ -4332,6 +4449,16 @@ function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   }
   if (!gradientParts.length) return clips[Math.floor(clips.length / 2)].color;
   return 'linear-gradient(to right, ' + gradientParts.join(', ') + ')';
+}
+
+/** Bar of a region: full colour where presence is known, paler where it is uncertain, nothing in between. */
+function regionLaneBackground(model) {
+  return model.presence.map(function (p) {
+    var x0 = groupTimelinePositionPercent(p.start, model.start, model.end).toFixed(3) + '%';
+    var x1 = groupTimelinePositionPercent(p.end, model.start, model.end).toFixed(3) + '%';
+    var col = p.uncertain ? 'color-mix(in srgb, ' + model.laneColor + ' 40%, transparent)' : model.laneColor;
+    return 'linear-gradient(to right, transparent ' + x0 + ', ' + col + ' ' + x0 + ', ' + col + ' ' + x1 + ', transparent ' + x1 + ')';
+  }).join(', ');
 }
 
 /** Bar of a group with its own colour: thin lines where its phases begin, except those that run alongside. */
@@ -6118,10 +6245,7 @@ function layoutSpeciesLanesForCurrentTime() {
   const ct = currentTime;
   const activeSig = laneModels
     .map(function (row) {
-      if (row.kind === 'species') {
-        return row.species.start <= ct && row.species.end >= ct ? '1' : '0';
-      }
-      return row.members.some(function (sp) { return sp.start <= ct && sp.end >= ct; }) ? '1' : '0';
+      return laneModelIsActive(row, ct) ? '1' : '0';
     })
     .join('');
   const layoutKey = h0 + '/' + gap + '/' + timelineViewMode + '/' + n + '/' + activeSig;
@@ -6135,12 +6259,7 @@ function layoutSpeciesLanesForCurrentTime() {
     const domId = row.kind === 'species' ? row.species.id : row.id;
     const lane = document.getElementById('lane-' + domId);
     if (!lane) return;
-    var isActive = false;
-    if (row.kind === 'species') {
-      isActive = row.species.start <= ct && row.species.end >= ct;
-    } else {
-      isActive = row.members.some(function (sp) { return sp.start <= ct && sp.end >= ct; });
-    }
+    var isActive = laneModelIsActive(row, ct);
     var isGroup = row.kind === 'group';
     var selInside = isGroup && typeof selectedSpecies !== 'undefined' && selectedSpecies &&
       row.members.some(function (m) { return m.id === selectedSpecies.id; });
@@ -6220,10 +6339,10 @@ function initTimeline() {
       x2pct = timeToLinear(model.end) * 100;
       widthPct = Math.abs(x2pct - x1pct);
       laneDomId = model.id;
-      laneBg = model.laneColor ? singleColourLaneBackground(model) : buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
+      laneBg = model.isRegion ? regionLaneBackground(model) : model.laneColor ? singleColourLaneBackground(model) : buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
       dataId = model.id;
       ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
-      labelTxt = groupLaneTimelineLabel(model);
+      labelTxt = groupLaneTimelineLabel(model) + (model.isRegion ? ' · ' + regionArrivalText(model) : '');
       tipHtml = groupLaneTooltipHtml(model);
       onClickSpecies = speciesForGroupedLaneClick(model, currentTime);
     }
@@ -6232,13 +6351,13 @@ function initTimeline() {
     const furClass = model.kind === 'species'
       ? speciesFurLaneClass(model.species)
       : groupFurLaneClass(model.members);
-    lane.className = 'species-lane' + (model.kind === 'group' ? ' species-lane--group' : '') + (model.toWrite ? ' species-lane--to-write' : '') + furClass;
+    lane.className = 'species-lane' + (model.kind === 'group' ? ' species-lane--group' : '') + (model.isRegion ? ' species-lane--region' : '') + furClass;
     lane.id = 'lane-' + laneDomId;
     lane.style.left = x1pct + '%';
     lane.style.width = widthPct + '%';
     lane.style.top = '0px';
     lane.style.height = lm.h + (model.kind === 'group' ? 1 : 0) + 'px';
-    if (!model.toWrite) lane.style.background = laneBg;
+    lane.style.background = laneBg;
     const furEnds = (model.members || [model.species]).map(function (m) { return m.pigmentation.skin.later; }).find(Boolean);
     if (furEnds) {
       const row = model.members ? model : model.species;
@@ -6278,7 +6397,16 @@ function initTimeline() {
     lane.addEventListener('focus', function () { if (lane.matches(':focus-visible')) showLaneTip(); });
     lane.addEventListener('blur', hideLaneTip);
 
-    lane.addEventListener('click', function () {
+    lane.addEventListener('click', function (e) {
+      // A region without a card for the clicked date: its tooltip says so. Opening the card of another region would mislead.
+      if (model.isRegion && !isMobileViewport()) {
+        const box = lane.getBoundingClientRect();
+        const at = e.detail && e.clientX >= box.left
+          ? linearToTime(timeToLinear(model.start) + (e.clientX - box.left) / box.width * (timeToLinear(model.end) - timeToLinear(model.start)))
+          : null;
+        const described = at === null ? model.members.length : model.members.some(function (m) { return m.start <= at && m.end >= at; });
+        if (!described) { e.stopPropagation(); return; }
+      }
       const sp = model.kind === 'group' ? speciesForGroupedLaneClick(model, currentTime) : onClickSpecies;
       var focusIds = model.kind === 'group'
         ? (model.members || []).map(function (m) { return m.id; })
@@ -11869,8 +11997,8 @@ const _EMBEDDED_SPECIES = {
         },
         {
           "name": {
-            "fr": "Xiahe (Tibet)",
-            "en": "Xiahe (Tibet)"
+            "fr": "Xiahe (plateau tibétain)",
+            "en": "Xiahe (Tibetan Plateau)"
           },
           "lat": 35.2,
           "lng": 102.5,
@@ -16667,7 +16795,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'a4e41e3612b5';
+const DATA_VERSION = 'ca8c6681e91e';
 async function loadData() {
   let sj, ej;
   try {
@@ -17541,7 +17669,7 @@ var demoController = (function () {
   function sapiensLaneEl() {
     return document.getElementById('lane-grp-sapiens')
       || document.querySelector('[data-id="grp-sapiens"]')
-      || document.querySelector('[id^="lane-sapiens-"]');
+      || document.getElementById('lane-reg-africa');
   }
 
   function sapiensFigureEl() {
@@ -18455,7 +18583,7 @@ const TRANSLATIONS = {
         mapKeyHalo: 'Probable presence nearby',
         mapKeySolid: 'Documented movement, broadly accepted',
         mapKeyDashed: 'Documented movement, still debated',
-        mapKeyNote: 'The curves are schematic, not exact routes.',
+        mapKeyNote: 'The curves are schematic, not exact routes. Borders and names are those of today: simple landmarks, no political position.',
         movementYears: '{n} years ago',
         movementMillionYears: '{n} million years ago',
         movementsTitle: 'Its documented movements',
@@ -18675,7 +18803,7 @@ const TRANSLATIONS = {
         mapKeyHalo: 'Présence probable autour',
         mapKeySolid: 'Déplacement documenté, largement admis',
         mapKeyDashed: 'Déplacement documenté, encore débattu',
-        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts.',
+        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts. Frontières et noms actuels : simples repères, sans position politique.',
         movementYears: 'il y a {n} ans',
         movementMillionYears: 'il y a {n} million d’années',
         movementsTitle: 'Ses déplacements documentés',

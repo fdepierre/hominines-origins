@@ -128,7 +128,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Israel | In the references | Chronology: `burial-tinshemet`. Species reference: section 7b (Skhul, Qafzeh); section 7b2 (Manot). |
 | Jordan | Found, not yet added | Candidate articles to be read in full. |
 | Kuwait | Found, not yet added | Candidate articles to be read in full. |
-| Lebanon | Found, not yet added | Candidate articles to be read in full. |
+| Lebanon | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Ksâr ‘Akil). |
 | Oman | Found, not yet added | Candidate articles to be read in full. |
 | Palestine | Found, not yet added | Candidate articles to be read in full. |
 | Qatar | Found, not yet added | Candidate articles to be read in full. |
@@ -142,8 +142,8 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| Kazakhstan | Found, not yet added | Candidate articles to be read in full. |
-| Kyrgyzstan | Found, not yet added | Candidate articles to be read in full. |
+| Kazakhstan | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Ushbulak). |
+| Kyrgyzstan | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Obishir-5). |
 | Tajikistan | Found, not yet added | Candidate articles to be read in full. |
 | Turkmenistan | Found, not yet added | Candidate articles to be read in full. |
 | Uzbekistan | Found, not yet added | Candidate articles to be read in full. |
@@ -155,19 +155,19 @@ When a milestone or a site is added to a reference document, change the status o
 | Afghanistan | Found, not yet added | Candidate articles to be read in full. |
 | Bangladesh | Found, not yet added | Candidate articles to be read in full. |
 | Bhutan | Nothing found yet | No verified source found yet. |
-| India | Found, not yet added | Candidate articles to be read in full. |
+| India | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Dhaba). |
 | Maldives | Found, not yet added | The two dates found disagree, one before and one after 2 ka. Candidate articles to be read in full. |
 | Nepal | Found, not yet added | Candidate articles to be read in full. |
 | Pakistan | Found, not yet added | Candidate articles to be read in full. |
-| Sri Lanka | Found, not yet added | Candidate articles to be read in full. |
+| Sri Lanka | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Fa-Hien Lena). |
 
 ### East Asia
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| China | In the references | Chronology: `shangchen`, `yunxian-longi`. Species reference: section 6 (Harbin, Xiahe); section 6b (Xujiayao). |
+| China | In the references | Chronology: `shangchen`, `yunxian-longi`. Species reference: section 6 (Harbin, Xiahe); section 6b (Xujiayao); “First known presence of *Homo sapiens* by region” (Tianyuan). |
 | Japan | Found, not yet added | Candidate articles to be read in full. |
-| Mongolia | Found, not yet added | Candidate articles to be read in full. |
+| Mongolia | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Tolbor-16). |
 | North Korea | Found, not yet added | Candidate articles to be read in full. |
 | South Korea | Found, not yet added | Candidate articles to be read in full. |
 | Taiwan | In the references | Chronology: “*Homo juluensis* proposal”. Species reference: section 6 (Penghu). |

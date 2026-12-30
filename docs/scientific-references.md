@@ -51,6 +51,18 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Olalde et al. (2018) — The Beaker phenomenon and the genomic transformation of northwest Europe | 10.1038/nature25738 | Population change in Britain after 2450 BC |
 | Lipson et al. (2017) — Parallel palaeogenomic transects reveal complex genetic history of early European farmers | 10.1038/nature24476 | Mixing of farmers and hunter-gatherers |
 
+## First presence of Homo sapiens by region
+
+| Publication | DOI | Relevance |
+|-------------|-----|-----------|
+| Bosch et al. (2015) — New chronology for Ksâr 'Akil (Lebanon) supports Levantine route of modern human dispersal into Europe | 10.1073/pnas.1501529112 | West Asia, ~43 ka |
+| Clarkson et al. (2020) — Human occupation of northern India spans the Toba super-eruption ~74,000 years ago | 10.1038/s41467-020-14668-4 | South Asia, tools from ~80 ka |
+| Wedage et al. (2019) — Specialized rainforest hunting by Homo sapiens ~45,000 years ago | 10.1038/s41467-019-08623-1 | South Asia, from ~48 ka |
+| Shunkov et al. (2017) — Ushbulak-1: new Initial Upper Palaeolithic evidence from Central Asia | 10.15184/aqy.2017.208 | Central Asia, tools from ~45 ka |
+| Shnaider et al. (2017) — New investigations of the Epipalaeolithic in western Central Asia: Obishir-5 | 10.15184/aqy.2017.213 | Central Asia, child's tooth |
+| Zwyns et al. (2019) — The Northern Route for Human dispersal in Central and Northeast Asia: New evidence from the site of Tolbor-16, Mongolia | 10.1038/s41598-019-47972-1 | East Asia, tools at ~45 ka |
+| Shang et al. (2007) — An early modern human from Tianyuan Cave, Zhoukoudian, China | 10.1073/pnas.0702169104 | East Asia, ~40 ka |
+
 ## Hominine fossil record
 
 | Publication | DOI | Relevance |
