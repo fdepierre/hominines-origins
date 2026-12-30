@@ -96,6 +96,8 @@ TIMELINE_MIN       // const — -7500000 (years BP, negative)
 TIMELINE_MAX       // const — -2000 (years BP — the "2 ka" tick, where the last catalogue period ends)
 ```
 
+**No Eurocentric period names in the app:** Mesolithic, Neolithic, Bronze Age, Iron Age and similar names describe mostly Europe. Texts shown by the app say what people did and when instead. The editorial Markdown may keep them, as in the cited articles. Catalogue ids such as `sapiens-neolithic` are internal. For the spread of humans, the app says "peopling" ("peuplement", "Peupler la Terre"), not "dispersal".
+
 **Timeline rows:** `buildTimelineLaneModels()` builds the rows. The **Discovery** view (`simple`, default) merges some species into the groups of `SIMPLE_TIMELINE_GROUPS`; the **Hominins** view (`detailed`) shows one row per species, with a single one for all `sapiens-*` entries; the **Homo sapiens** view (`sapiens`) shows one row per region (`REGIONAL_LANES`) on a timeline that starts at 315 ka (`timelineStart`), and a click on a region frames it on the map (`zoomToRegion`). The oldest row is at the bottom. There is **no** `LANE_ASSIGNMENTS` object in code. JSON may still contain **`hominin:lane`** on items; **`adaptSpecies` does not copy it** into the runtime object — treat it as legacy / documentation-only unless you extend the adapter.
 
 Full field lists: [`data/data-schema.md`](../data/data-schema.md).

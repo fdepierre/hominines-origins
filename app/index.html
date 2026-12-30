@@ -184,7 +184,6 @@
   --tip-title-min: 0.82;  /* oklch lightness floor / ceiling of coloured titles */
   --tip-title-max: 1;
   --lane-ink:      #ffffff;
-  --lane-tick:     #14202b; /* start of a phase on the Homo sapiens bar */
   --lane-halo:     #04090d;
 
   --shadow-sm: none;
@@ -232,7 +231,6 @@
   --tip-title-min: 0;
   --tip-title-max: 0.46;
   --lane-ink:      #0a1720;
-  --lane-tick:     #ffffff;
   --lane-halo:     #ffffff;
 
   --shadow-sm: none;
@@ -3931,23 +3929,11 @@ const SIMPLE_TIMELINE_GROUPS = [
     id: 'grp-sapiens',
     memberIds: ['sapiens-africa', 'sapiens-levant', 'sapiens-dispersal', 'sapiens-africa-later', 'sapiens-upper-paleo', 'sapiens-americas', 'sapiens-mesolithic', 'sapiens-neolithic', 'sapiens-bronze'],
     laneLabel: { fr: 'Homo sapiens', en: 'Homo sapiens' },
-    /* One species, one colour, not a skin tone. Thin lines mark where the phases begin. */
+    /* One species, one colour, not a skin tone. Its tooltip does not list the catalogue entries. */
     laneColor: '#C0A000',
-    /* Same species name for every member: the tooltip names the phase instead. */
-    memberLabels: {
-      'sapiens-africa': { fr: 'Afrique ancienne', en: 'Early Africa' },
-      'sapiens-levant': { fr: 'Levant', en: 'Levant' },
-      'sapiens-dispersal': { fr: 'Afrique et dispersion', en: 'Africa and dispersal' },
-      'sapiens-africa-later': { fr: 'Afrique après la dispersion', en: 'Africa after the dispersal' },
-      'sapiens-upper-paleo': { fr: 'Paléolithique supérieur', en: 'Upper Palaeolithic' },
-      'sapiens-americas': { fr: 'Premiers peuples des Amériques', en: 'First peoples of the Americas' },
-      'sapiens-mesolithic': { fr: 'Mésolithique', en: 'Mesolithic' },
-      'sapiens-neolithic': { fr: 'Néolithique', en: 'Neolithic' },
-      'sapiens-bronze': { fr: 'Âges du bronze et du fer', en: 'Bronze and Iron Age' },
-    },
     tooltipExtra: {
-      fr: 'Une seule espèce sur une ligne : les fins traits marquent le début de ses périodes. La vue Homo sapiens la montre région par région.',
-      en: 'One species on one row: thin lines mark where its periods begin. The Homo sapiens view shows it region by region.'
+      fr: 'Notre espèce, sur une seule ligne. La vue Homo sapiens la montre région par région.',
+      en: 'Our species, on a single row. The Homo sapiens view shows it region by region.'
     },
   },
   {
@@ -4373,7 +4359,6 @@ function buildTimelineLaneModels() {
       kind: 'group',
       id: g.id,
       laneLabel: g.laneLabel,
-      memberLabels: g.memberLabels,
       translateLabel: g.translateLabel,
       tooltipExtra: g.tooltipExtra,
       listMembersInPanel: g.listMembersInPanel,
@@ -4526,9 +4511,6 @@ function groupTimelinePositionPercent(tAbsolute, gs, ge) {
   return Math.max(0, Math.min(100, pct));
 }
 
-/** Phases that run alongside the others of their group instead of following them. */
-const PARALLEL_PHASE_IDS = ['sapiens-africa-later', 'sapiens-americas'];
-
 /**
  * Simple-mode grouped rows: gradient across the union interval using each member’s catalogue colour
  * on its chronological span inside the bar (aligns hues with arrows / markers in detailed mode).
@@ -4536,17 +4518,6 @@ const PARALLEL_PHASE_IDS = ['sapiens-africa-later', 'sapiens-americas'];
  */
 function buildGroupedSpeciesLaneBackground(gs, ge, members, showGaps) {
   if (!members || !members.length) return '#888';
-  var aside = members.filter(function (m) { return PARALLEL_PHASE_IDS.indexOf(m.id) >= 0; });
-  if (aside.length && aside.length < members.length) {
-    // A phase of another continent runs under the others, as a strip along the bottom of the bar.
-    return aside.map(function (m) {
-      var x0 = groupTimelinePositionPercent(m.start, gs, ge).toFixed(3) + '%';
-      var x1 = groupTimelinePositionPercent(m.end, gs, ge).toFixed(3) + '%';
-      var col = speciesSkinVisual(m).laneFill;
-      return 'linear-gradient(to right, transparent ' + x0 + ', ' + col + ' ' + x0 + ', ' + col + ' ' + x1 +
-        ', transparent ' + x1 + ') bottom / 100% 40% no-repeat';
-    }).concat(buildGroupedSpeciesLaneBackground(gs, ge, members.filter(function (m) { return aside.indexOf(m) < 0; }), showGaps)).join(', ');
-  }
   var clips = [];
   members.forEach(function (m) {
     laneStretches(m).forEach(function (s) {
@@ -4600,21 +4571,11 @@ function regionLaneBackground(model) {
   }).join(', ');
 }
 
-/** Bar of a group with its own colour: thin lines where its phases begin, except those that run alongside. */
-function singleColourLaneBackground(model) {
-  return model.members.filter(function (m) { return m.start > model.start && PARALLEL_PHASE_IDS.indexOf(m.id) < 0; })
-    .map(function (m) {
-      var x = groupTimelinePositionPercent(m.start, model.start, model.end).toFixed(3) + '%';
-      return 'linear-gradient(var(--lane-tick), var(--lane-tick)) ' + x + ' 0 / 2px 100% no-repeat';
-    }).concat(model.laneColor).join(', ');
-}
-
-/** HTML for the grouped-lane tooltip (name, extra note, member list; phase names when the group has them). */
+/** HTML for the grouped-lane tooltip (name, extra note, member list unless the group is a single species). */
 function groupLaneTooltipHtml(model) {
   var extra = pickLang(model.tooltipExtra, '');
-  var membersLines = model.members.map(function (sp) {
-    var phase = pickLang((model.memberLabels || {})[sp.id], '');
-    return '&nbsp;&nbsp;' + (phase ? bandTipEscapeHtml(phase) : scientificNameHtml(sp.name)) +
+  var membersLines = model.laneColor ? '' : model.members.map(function (sp) {
+    return '&nbsp;&nbsp;' + scientificNameHtml(sp.name) +
       '<span style="color:var(--color-text-muted);font-size:10px;margin-left:4px;font-family:var(--font-body)">' +
       formatTimeHtml(sp.start) + ' → ' + formatTimeHtml(sp.end) + '</span>';
   }).join('<br>');
@@ -6472,7 +6433,7 @@ function initTimeline() {
       x2pct = timeToLinear(model.end) * 100;
       widthPct = Math.abs(x2pct - x1pct);
       laneDomId = model.id;
-      laneBg = model.isRegion ? regionLaneBackground(model) : model.laneColor ? singleColourLaneBackground(model) : buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
+      laneBg = model.isRegion ? regionLaneBackground(model) : model.laneColor ? model.laneColor : buildGroupedSpeciesLaneBackground(model.start, model.end, model.members, model.showGaps);
       dataId = model.id;
       ariaT = groupLaneTimelineLabel(model) + ' (' + spokenPeriod(model.start, model.end) + ')';
       labelTxt = groupLaneTimelineLabel(model) + (model.isRegion ? ' · ' + regionArrivalText(model) : '');
@@ -8764,7 +8725,7 @@ function getCategoryLabel(cat) {
   if (!key) return cat;
   if (typeof i18next !== 'undefined' && i18next.isInitialized) return i18next.t('ui.' + key);
   const fb = { catTools: 'Technologie lithique', catFire: 'Maîtrise du feu', catPhylo: 'Phylogénie',
-    catSymbolic: 'Comportements symboliques', catArt: 'Art pariétal', catMigration: 'Migrations', catNeolithic: 'Néolithique' };
+    catSymbolic: 'Comportements symboliques', catArt: 'Art pariétal', catMigration: 'Migrations', catNeolithic: 'Agriculteurs et éleveurs' };
   return fb[key] || cat;
 }
 
@@ -10744,8 +10705,8 @@ const _EMBEDDED_SPECIES = {
           "en": "No handaxes"
         },
         {
-          "fr": "Première dispersion eurasienne documentée",
-          "en": "Earliest documented Eurasian dispersal"
+          "fr": "Premier peuplement documenté de l’Eurasie",
+          "en": "Earliest documented peopling of Eurasia"
         }
       ],
       "hominin:debate": {
@@ -11171,8 +11132,8 @@ const _EMBEDDED_SPECIES = {
           "en": "Cannibalism documented at Gran Dolina (TD6)"
         },
         {
-          "fr": "Dispersion européenne ancienne",
-          "en": "Early European dispersal"
+          "fr": "Peuplement ancien de l’Europe",
+          "en": "Early peopling of Europe"
         }
       ],
       "hominin:debate": {
@@ -11788,8 +11749,8 @@ const _EMBEDDED_SPECIES = {
           "lng": 10,
           "radius": 1800000,
           "note": {
-            "fr": "Centre principal de dispersion",
-            "en": "Main dispersal centre"
+            "fr": "Centre principal de peuplement",
+            "en": "Main centre of settlement"
           }
         },
         {
@@ -12642,8 +12603,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. La grande dispersion vient d'une vague ultérieure (~70 à 50 ka, date débattue).",
-        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main dispersal came with a later wave (~70 to 50 ka, date debated)."
+        "fr": "Cette 1ère sortie (~130 ka) ne semble pas avoir contribué au peuplement mondial. Celui-ci vient surtout d'une vague ultérieure (~70 à 50 ka, date débattue).",
+        "en": "This first Out-of-Africa (~130 ka) does not appear to have contributed to the global population. The main peopling of the Earth came with a later wave (~70 to 50 ka, date debated)."
       },
       "hominin:regions": [
         {
@@ -12723,7 +12684,7 @@ const _EMBEDDED_SPECIES = {
           ],
           "note": {
             "fr": "Plusieurs arrivées en Asie du Sud-Ouest sont possibles pendant cette période. Le tracé est schématique.",
-            "en": "Several dispersals into Southwest Asia are possible in this period. The route is schematic."
+            "en": "Several arrivals in Southwest Asia are possible in this period. The route is schematic."
           },
           "hominin:spokenText": {
             "fr": "La flèche montre leur voyage, du nord-est de l’Afrique au Levant. Plusieurs arrivées sont possibles, il y a environ 130 000 à 75 000 ans. Le tracé ne montre pas leur route exacte.",
@@ -12938,7 +12899,7 @@ const _EMBEDDED_SPECIES = {
           "bend": 0.16,
           "label": {
             "fr": "Grande sortie d’Afrique",
-            "en": "Main dispersal out of Africa"
+            "en": "Main journey out of Africa"
           },
           "hominin:dateFrom": -70000,
           "hominin:dateTo": -50000,
@@ -13706,8 +13667,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Sombre chez presque tous les individus étudiés (12 génomes du Paléolithique)",
-        "en": "Dark in almost all individuals studied (12 Palaeolithic genomes)"
+        "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
+        "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
       "hominin:skinColor": "#4a2800",
       "hominin:skinVariant": null,
@@ -13725,8 +13686,8 @@ const _EMBEDDED_SPECIES = {
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "dna-direct",
       "hominin:pigmentationCertLabel": {
-        "fr": "✅ ADN direct — 12 génomes du Paléolithique (PNAS 2025)",
-        "en": "✅ Direct DNA — 12 Palaeolithic genomes (PNAS 2025)"
+        "fr": "✅ ADN direct — 12 génomes anciens (PNAS 2025)",
+        "en": "✅ Direct DNA — 12 ancient genomes (PNAS 2025)"
       },
       "hominin:tools": [
         {
@@ -13768,8 +13729,8 @@ const _EMBEDDED_SPECIES = {
           "lng": 40,
           "radius": 3000000,
           "note": {
-            "fr": "Dispersion post-sortie d'Afrique",
-            "en": "Post Out-of-Africa dispersal"
+            "fr": "Peuplement après la sortie d’Afrique",
+            "en": "Peopling after Out of Africa"
           }
         },
         {
@@ -13831,8 +13792,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 48.88,
           "lng": 16.65,
           "note": {
-            "fr": "Vénus paléolithique — ~26 ka",
-            "en": "Palaeolithic Venus — ~26 ka"
+            "fr": "Statuette « Vénus » — ~26 ka",
+            "en": "“Venus” figurine — ~26 ka"
           }
         },
         {
@@ -14036,7 +13997,7 @@ const _EMBEDDED_SPECIES = {
       ],
       "hominin:debate": {
         "fr": "La date d’arrivée n’est pas tranchée. À White Sands, 20 niveaux d’empreintes sont datés de 23,5 à 21,7 ka (Springer et al. 2026) ; Oviatt et al. (2022) contestaient les premières dates du site. L’âge de Monte Verde (~14,5 ka) est contesté par Surovell et al. (2026) et défendu par Dillehay et al. (2026). Chiquihuite et Santa Elina, proposés vers 27–19 ka, ne sont pas acceptés par tous. La route par la côte et celle du couloir intérieur restent discutées. L’ADN de génomes anciens montre au moins trois vagues vers l’Amérique du Sud (Castro e Silva et al. 2026).",
-        "en": "The date of arrival is not settled. At White Sands, 20 footprint levels are dated to 23.5–21.7 ka (Springer et al. 2026); Oviatt et al. (2022) contested the first dates of the site. The age of Monte Verde (~14.5 ka) is contested by Surovell et al. (2026) and defended by Dillehay et al. (2026). Chiquihuite and Santa Elina, proposed at about 27–19 ka, are not accepted by everyone. The coastal route and the interior corridor are both still discussed. Genomes point to at least three dispersals into South America (Castro e Silva et al. 2026)."
+        "en": "The date of arrival is not settled. At White Sands, 20 footprint levels are dated to 23.5–21.7 ka (Springer et al. 2026); Oviatt et al. (2022) contested the first dates of the site. The age of Monte Verde (~14.5 ka) is contested by Surovell et al. (2026) and defended by Dillehay et al. (2026). Chiquihuite and Santa Elina, proposed at about 27–19 ka, are not accepted by everyone. The coastal route and the interior corridor are both still discussed. Genomes point to at least three waves into South America (Castro e Silva et al. 2026)."
       },
       "hominin:regions": [
         {
@@ -14563,8 +14524,8 @@ const _EMBEDDED_SPECIES = {
         "en": "~164 cm"
       },
       "hominin:heightF": {
-        "fr": "~157 cm (moyenne avec le Paléolithique supérieur)",
-        "en": "~157 cm (mean including the Upper Palaeolithic)"
+        "fr": "~157 cm (moyenne incluant des chasseurs-cueilleurs plus anciens)",
+        "en": "~157 cm (mean including earlier hunter-gatherers)"
       },
       "hominin:weightM": {
         "fr": "~65 kg",
@@ -14603,10 +14564,6 @@ const _EMBEDDED_SPECIES = {
         "en": "✅ Direct DNA — dark skin and light eyes documented"
       },
       "hominin:tools": [
-        {
-          "fr": "Industrie Mésolithique",
-          "en": "Mesolithic industry"
-        },
         {
           "fr": "Microlithes géométriques",
           "en": "Geometric microliths"
@@ -14872,8 +14829,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 37.67,
           "lng": 32.83,
           "note": {
-            "fr": "Grande ville néolithique — ~7 500 ans",
-            "en": "Large Neolithic town — ~7,500 years"
+            "fr": "Grande ville d’agriculteurs — ~7 500 ans",
+            "en": "Large farming town — ~7,500 years"
           }
         },
         {
@@ -15020,12 +14977,12 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#A06020",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~167 cm (âge du bronze)",
-        "en": "~167 cm (Bronze Age)"
+        "fr": "~167 cm (Europe)",
+        "en": "~167 cm (Europe)"
       },
       "hominin:heightF": {
-        "fr": "~156 cm (âge du bronze)",
-        "en": "~156 cm (Bronze Age)"
+        "fr": "~156 cm (Europe)",
+        "en": "~156 cm (Europe)"
       },
       "hominin:weightM": {
         "fr": "~65–70 kg",
@@ -15081,8 +15038,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:tools": [
         {
-          "fr": "Métallurgie bronze puis fer",
-          "en": "Bronze then iron metallurgy"
+          "fr": "Travail des métaux",
+          "en": "Metalworking"
         },
         {
           "fr": "Chars de combat",
@@ -15154,8 +15111,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 54.77,
           "lng": 11.5,
           "note": {
-            "fr": "Bronze Age — peau claire attestée, ~3 200 ans",
-            "en": "Bronze Age — light skin confirmed, ~3,200 years"
+            "fr": "Peau claire attestée, ~3 200 ans",
+            "en": "Light skin confirmed, ~3,200 years"
           }
         },
         {
@@ -15166,8 +15123,8 @@ const _EMBEDDED_SPECIES = {
           "lat": 47.56,
           "lng": 13.65,
           "note": {
-            "fr": "Civilisation du Fer — ~2 800 ans",
-            "en": "Iron Age civilisation — ~2,800 years"
+            "fr": "Usage du fer — ~2 800 ans",
+            "en": "Use of iron — ~2,800 years"
           }
         }
       ],
@@ -15233,8 +15190,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:plainText": {
-        "fr": "Les humains travaillent le bronze, puis le fer, et l’écriture se répand dans certaines régions. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
-        "en": "People work bronze, then iron, and writing spreads in some regions. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
+        "fr": "Dans certaines régions, des humains travaillent les métaux et l’écriture se répand. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
+        "en": "In some regions, people work metals and writing spreads. DNA shows great migrations in Europe and Asia. In Europe, light skin becomes more common, but elsewhere in the world skin colours remain very varied."
       },
       "hominin:plainOpen": {
         "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun.",
@@ -15245,8 +15202,8 @@ const _EMBEDDED_SPECIES = {
         "en": "In Europe, light skin becomes more common. Elsewhere, skin colours remain very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
       },
       "hominin:spokenText": {
-        "fr": "Qui a bâti Stonehenge, en Angleterre ? Des agriculteurs, qui élevaient surtout des porcs et des vaches. Leurs plus grandes pierres ont été dressées il y a environ 4 500 ans. Leurs ancêtres venaient en grande partie des bords de la mer Égée. Ils avaient peut-être la peau assez foncée, mais on n’a pas leur ADN. Dans d’autres régions, des humains travaillent déjà le bronze, puis viendra le fer. L’écriture se répand dans certaines régions, et le commerce se fait sur de longues distances. En Europe, à l’âge du bronze, les hommes mesuraient environ un mètre soixante-sept, et les femmes un mètre cinquante-six. La peau claire y devient plus courante. Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun. Ailleurs dans le monde, les couleurs de peau restent très variées, et les yeux bruns sont les plus fréquents.",
-        "en": "Who built Stonehenge, in England? Farmers, who mostly raised pigs and cattle. Their largest stones were raised about 4,500 years ago. Their ancestors came largely from the shores of the Aegean Sea. They may have had fairly dark skin, but we do not have their DNA. In other regions, people already work bronze, and iron will follow. Writing spreads in some regions, and trade covers long distances. In Bronze Age Europe, men were about 167 centimetres tall, and women about 156. Light skin becomes more common there. Migration, chance or an advantage where sunlight is scarce: researchers are still studying the share of each. Elsewhere in the world, skin colours remain very varied, and brown eyes are the most common."
+        "fr": "Qui a bâti Stonehenge, en Angleterre ? Des agriculteurs, qui élevaient surtout des porcs et des vaches. Leurs plus grandes pierres ont été dressées il y a environ 4 500 ans. Leurs ancêtres venaient en grande partie des bords de la mer Égée. Ils avaient peut-être la peau assez foncée, mais on n’a pas leur ADN. Dans d’autres régions, des humains travaillent déjà les métaux. L’écriture se répand dans certaines régions, et le commerce se fait sur de longues distances. En Europe, au début de cette période, les hommes mesuraient environ un mètre soixante-sept, et les femmes un mètre cinquante-six. La peau claire y devient plus courante. Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun. Ailleurs dans le monde, les couleurs de peau restent très variées, et les yeux bruns sont les plus fréquents.",
+        "en": "Who built Stonehenge, in England? Farmers, who mostly raised pigs and cattle. Their largest stones were raised about 4,500 years ago. Their ancestors came largely from the shores of the Aegean Sea. They may have had fairly dark skin, but we do not have their DNA. In other regions, people already work metals. Writing spreads in some regions, and trade covers long distances. In Europe, at the start of this period, men were about 167 centimetres tall, and women about 156. Light skin becomes more common there. Migration, chance or an advantage where sunlight is scarce: researchers are still studying the share of each. Elsewhere in the world, skin colours remain very varied, and brown eyes are the most common."
       }
     }
   ]
@@ -16892,8 +16849,8 @@ const _EMBEDDED_EVENTS = {
       "hominin:evidenceType": "INDIRECT_DATA",
       "hominin:dateReference": "Darvill et al., Antiquity 86:1021 (2012) 10.1017/S0003598X00048225; Nash et al., Science Advances 6:eabc0133 (2020) 10.1126/sciadv.abc0133; Willis et al., Antiquity 90:337 (2016) 10.15184/aqy.2016.26; Snoeck et al., Scientific Reports 8:10790 (2018) 10.1038/s41598-018-28969-8; Brace et al., Nature Ecology & Evolution 3:765 (2019) 10.1038/s41559-019-0871-9; Olalde et al., Nature 555:190 (2018) 10.1038/nature25738; Marciniak et al., PNAS 119:e2106743119 (2022) 10.1073/pnas.2106743119; Craig et al., Antiquity 89:1096 (2015) 10.15184/aqy.2015.110; Stevens & Fuller, Antiquity 86:707 (2012) 10.1017/S0003598X00047864; Bishop, World Archaeology 47:834 (2015) 10.1080/00438243.2015.1072477",
       "description": {
-        "fr": "Cinq étapes entre ~3000 et 1500 av. J.-C. ; grands blocs de sarsen dressés vers 2500 av. J.-C. (radiocarbone sur des pics en bois de cerf). Population d’éleveurs : à Durrington Walls, probable village des bâtisseurs, porcs et bovins dominent, avec des laitages et presque pas de gibier. Génomes de 67 individus du Néolithique britannique : ascendance surtout égéenne, arrivée vers 4000 av. J.-C. Un individu du Derbyshire (3656–3521 av. J.-C.) : peau prédite foncée à intermédiaire, yeux bruns, cheveux noirs ou brun foncé.",
-        "en": "Five stages between ~3000 and 1500 BC; large sarsen blocks raised around 2500 BC (radiocarbon on antler picks). A herding population: at Durrington Walls, probably the builders’ village, pigs and cattle dominate, with dairy foods and almost no game. Genomes of 67 British Neolithic individuals: mostly Aegean ancestry, arriving around 4000 BC. One individual from Derbyshire (3656–3521 BC): predicted dark to intermediate skin, brown eyes, black or dark brown hair."
+        "fr": "Cinq étapes entre ~3000 et 1500 av. J.-C. ; grands blocs de sarsen dressés vers 2500 av. J.-C. (radiocarbone sur des pics en bois de cerf). Population d’éleveurs : à Durrington Walls, probable village des bâtisseurs, porcs et bovins dominent, avec des laitages et presque pas de gibier. Génomes de 67 individus des premières sociétés agricoles britanniques : ascendance surtout égéenne, arrivée vers 4000 av. J.-C. Un individu du Derbyshire (3656–3521 av. J.-C.) : peau prédite foncée à intermédiaire, yeux bruns, cheveux noirs ou brun foncé.",
+        "en": "Five stages between ~3000 and 1500 BC; large sarsen blocks raised around 2500 BC (radiocarbon on antler picks). A herding population: at Durrington Walls, probably the builders’ village, pigs and cattle dominate, with dairy foods and almost no game. Genomes of 67 individuals from the first farming societies of Britain: mostly Aegean ancestry, arriving around 4000 BC. One individual from Derbyshire (3656–3521 BC): predicted dark to intermediate skin, brown eyes, black or dark brown hair."
       },
       "location": {
         "@type": "Place",
@@ -16905,8 +16862,8 @@ const _EMBEDDED_EVENTS = {
         }
       },
       "hominin:uncertaintyNote": {
-        "fr": "Aucun de ces génomes ne vient de Stonehenge : l’aspect des bâtisseurs est déduit. Taille : moyenne du Néolithique européen (~164,5 cm hommes, ~151 cm femmes), pas une mesure prise sur le site. La chronologie des étapes est provisoire selon ses auteurs. Après 2450 av. J.-C., des arrivants du continent remplacent ~90 % du patrimoine génétique britannique en quelques siècles. La place des céréales à cette époque est débattue.",
-        "en": "None of these genomes comes from Stonehenge: the builders’ appearance is inferred. Height: European Neolithic mean (~164.5 cm men, ~151 cm women), not a measurement from the site. The authors call the sequence of stages provisional. After 2450 BC, newcomers from the continent replaced ~90% of Britain’s gene pool within a few centuries. How much cereal was grown at this time is debated."
+        "fr": "Aucun de ces génomes ne vient de Stonehenge : l’aspect des bâtisseurs est déduit. Taille : moyenne des premières sociétés agricoles européennes (~164,5 cm hommes, ~151 cm femmes), pas une mesure prise sur le site. La chronologie des étapes est provisoire selon ses auteurs. Après 2450 av. J.-C., des arrivants du continent remplacent ~90 % du patrimoine génétique britannique en quelques siècles. La place des céréales à cette époque est débattue.",
+        "en": "None of these genomes comes from Stonehenge: the builders’ appearance is inferred. Height: mean of early European farming societies (~164.5 cm men, ~151 cm women), not a measurement from the site. The authors call the sequence of stages provisional. After 2450 BC, newcomers from the continent replaced ~90% of Britain’s gene pool within a few centuries. How much cereal was grown at this time is debated."
       },
       "hominin:lastReviewed": "2026-12-28",
       "hominin:plainTitle": {
@@ -16935,7 +16892,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'ca8c6681e91e';
+const DATA_VERSION = '4c0f6092d405';
 async function loadData() {
   let sj, ej;
   try {
@@ -18770,7 +18727,7 @@ const TRANSLATIONS = {
         // Event categories
         catTools: 'Lithic technology', catFire: 'Fire mastery',
         catPhylo: 'Phylogeny', catSymbolic: 'Symbolic behaviour',
-        catArt: 'Cave art', catMigration: 'Migrations', catNeolithic: 'Neolithic',
+        catArt: 'Cave art', catMigration: 'Migrations', catNeolithic: 'Farmers and herders',
         infoMenuTitle: 'Project context and scientific certainty',
         infoDrawerTitle: 'Information',
         infoDrawerClose: 'Close panel',
@@ -18991,7 +18948,7 @@ const TRANSLATIONS = {
         layerEventsTitle: 'Afficher / masquer les jalons culturels',
         catTools: 'Technologie lithique', catFire: 'Maîtrise du feu',
         catPhylo: 'Phylogénie', catSymbolic: 'Comportement symbolique',
-        catArt: 'Art pariétal', catMigration: 'Migrations', catNeolithic: 'Néolithique',
+        catArt: 'Art pariétal', catMigration: 'Migrations', catNeolithic: 'Agriculteurs et éleveurs',
         infoMenuTitle: 'Contexte du projet et certitude scientifique',
         infoDrawerTitle: 'Informations',
         infoDrawerClose: 'Fermer le panneau',

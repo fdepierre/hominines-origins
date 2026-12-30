@@ -203,7 +203,7 @@ One object per milestone in `app/data/events.json`. Shape:
 | `symbolic` | #C0A000 | Ochre, beads, burial |
 | `art` | #8050C0 | Cave art, Sulawesi stencils |
 | `migration` | #208060 | Out of Africa, peopling |
-| `neolithic` | #60A040 | Domestication, agriculture |
+| `neolithic` | #60A040 | Domestication, agriculture (shown as "Farmers and herders") |
 
 ---
 
@@ -212,7 +212,7 @@ One object per milestone in `app/data/events.json`. Shape:
 `buildTimelineLaneModels()` returns the rows for the current view:
 
 - **Discovery** (`simple`, default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
-- The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone; thin lines mark where its phases begin, except `PARALLEL_PHASE_IDS`. Skin colour is shown by the figures and the species card, not by the timeline.
+- The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone, and its tooltip does not list the catalogue entries. Skin colour is shown by the figures and the species card, not by the timeline.
 - A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
 - **Hominins** (`detailed`): one row per species. The *H. sapiens* entries are periods and regions of one species, so they share the same single row as in Discovery.
 - **Homo sapiens** (`sapiens`): ten rows, one per region (`REGIONAL_LANES`), in a geographic order that starts in Africa. The timeline then runs from `SAPIENS_VIEW_START` (315 ka) to 2 ka, and the other species and their milestones (`OTHER_SPECIES_EVENT_IDS`) are left out. `presence` gives the stretches of the bar; an `uncertain` stretch is paler. The dates and their sources are in *First known presence of Homo sapiens by region* (`data/Hominins-Morphology-Pigmentation.md`): change both together. A click on a region, on its row or its name on the map, frames it on the map (`zoomToRegion`) without moving the date; the panel then shows a card of `memberIds`, or says that there is none. A new regional card must be added to `memberIds`.
