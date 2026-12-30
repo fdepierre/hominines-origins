@@ -3501,6 +3501,416 @@
     },
     {
       "@type": "Species",
+      "@id": "sapiens-africa-later",
+      "taxon:scientificName": "Homo sapiens",
+      "name": {
+        "fr": "Afrique : chasseurs, pêcheurs, puis éleveurs",
+        "en": "Africa: hunters, fishers, then herders"
+      },
+      "hominin:periodStart": -45000,
+      "hominin:periodEnd": -2000,
+      "hominin:color": "#159A9C",
+      "hominin:lane": 4,
+      "hominin:heightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:heightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:brain": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:dimorphism": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:skinDesc": {
+        "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
+        "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
+      },
+      "hominin:skinColor": "#3a1800",
+      "hominin:skinVariant": null,
+      "hominin:eyesDesc": {
+        "fr": "Bruns (prédits par l’ADN en Afrique australe)",
+        "en": "Brown (predicted from DNA in southern Africa)"
+      },
+      "hominin:eyesColor": "#2a1400",
+      "hominin:hairDesc": {
+        "fr": "Noirs (supposés)",
+        "en": "Black (assumed)"
+      },
+      "hominin:hairColor": "#080400",
+      "hominin:pigmentationCertainty": "genetic",
+      "hominin:pigmentationCertLabel": {
+        "fr": "🔬 Prédiction génétique peu sûre — sept génomes, tous d’Afrique australe",
+        "en": "🔬 Genetic prediction, uncertain — seven genomes, all from southern Africa"
+      },
+      "hominin:tools": [
+        {
+          "fr": "Petits outils de pierre emmanchés (Later Stone Age)",
+          "en": "Small hafted stone tools (Later Stone Age)"
+        },
+        {
+          "fr": "Perles en œuf d’autruche",
+          "en": "Ostrich eggshell beads"
+        },
+        {
+          "fr": "Pointes en os et bâtons à fouir (Border Cave)",
+          "en": "Bone points and digging sticks (Border Cave)"
+        },
+        {
+          "fr": "Pêche au bord des lacs du Sahara",
+          "en": "Fishing beside the lakes of the Sahara"
+        },
+        {
+          "fr": "Élevage en Afrique de l’Est dès ~5 000 ans",
+          "en": "Herding in eastern Africa from ~5,000 years ago"
+        },
+        {
+          "fr": "Lait transformé dans des poteries (Takarkori)",
+          "en": "Milk processed in pottery (Takarkori)"
+        },
+        {
+          "fr": "Culture du sorgho et du mil",
+          "en": "Sorghum and millet growing"
+        }
+      ],
+      "hominin:debate": {
+        "fr": "La date du mode de vie proche de celui des San est discutée : ~44 ka d’après les objets de Border Cave (d’Errico et al. 2012), alors qu’on le plaçait plutôt vers 20 ka. Les liens entre régions aussi : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
+        "en": "The date of a way of life close to that of the San is discussed: ~44 ka from the Border Cave objects (d’Errico et al. 2012), whereas it was usually placed at about 20 ka. So are the links between regions: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
+      },
+      "hominin:regions": [
+        {
+          "name": {
+            "fr": "Afrique",
+            "en": "Africa"
+          },
+          "lat": 5,
+          "lng": 20,
+          "radius": 3000000,
+          "note": {
+            "fr": "Plusieurs populations régionales, distinctes d’après l’ADN",
+            "en": "Several regional populations, distinct in their DNA"
+          }
+        }
+      ],
+      "hominin:fossilSites": [
+        {
+          "name": {
+            "fr": "Border Cave (Afrique du Sud)",
+            "en": "Border Cave (South Africa)"
+          },
+          "lat": -27.02,
+          "lng": 31.99,
+          "note": {
+            "fr": "Perles, pointes en os, bâton à fouir — ~44 à 39 ka",
+            "en": "Beads, bone points, digging stick — ~44 to 39 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Hofmeyr (Afrique du Sud)",
+            "en": "Hofmeyr (South Africa)"
+          },
+          "lat": -31.65,
+          "lng": 25.8,
+          "note": {
+            "fr": "Crâne — ~36 ka",
+            "en": "Skull — ~36 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Mlambalasi (Tanzanie)",
+            "en": "Mlambalasi (Tanzania)"
+          },
+          "lat": -7.6,
+          "lng": 35.5,
+          "note": {
+            "fr": "ADN ancien — ~20 à 17 ka, date indirecte",
+            "en": "Ancient DNA — ~20 to 17 ka, indirect date"
+          }
+        },
+        {
+          "name": {
+            "fr": "Taforalt (Maroc)",
+            "en": "Taforalt (Morocco)"
+          },
+          "lat": 34.81,
+          "lng": -2.41,
+          "note": {
+            "fr": "ADN ancien — ~15 ka ; ascendance liée au Levant et à l’Afrique subsaharienne",
+            "en": "Ancient DNA — ~15 ka; ancestry related to the Levant and to sub-Saharan Africa"
+          }
+        },
+        {
+          "name": {
+            "fr": "Hora 1 (Malawi)",
+            "en": "Hora 1 (Malawi)"
+          },
+          "lat": -11.66,
+          "lng": 33.65,
+          "note": {
+            "fr": "ADN ancien — ~17 à 14 ka, date indirecte",
+            "en": "Ancient DNA — ~17 to 14 ka, indirect date"
+          }
+        },
+        {
+          "name": {
+            "fr": "Matjes River (Afrique du Sud)",
+            "en": "Matjes River (South Africa)"
+          },
+          "lat": -34.0,
+          "lng": 23.47,
+          "note": {
+            "fr": "ADN ancien — individus à partir de ~10,2 ka",
+            "en": "Ancient DNA — individuals from ~10.2 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Gobero (Niger)",
+            "en": "Gobero (Niger)"
+          },
+          "lat": 17.0,
+          "lng": 9.5,
+          "note": {
+            "fr": "Environ 200 sépultures au bord d’un ancien lac du Sahara — ~9,7 à 4,5 ka",
+            "en": "About 200 burials beside a former lake in the Sahara — ~9.7 to 4.5 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Shum Laka (Cameroun)",
+            "en": "Shum Laka (Cameroon)"
+          },
+          "lat": 5.86,
+          "lng": 10.08,
+          "note": {
+            "fr": "ADN de quatre enfants — ~8 et ~3 ka",
+            "en": "DNA of four children — ~8 and ~3 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Kaf Taht el-Ghar (Maroc)",
+            "en": "Kaf Taht el-Ghar (Morocco)"
+          },
+          "lat": 35.5,
+          "lng": -5.35,
+          "note": {
+            "fr": "Premiers agriculteurs du nord du Maroc — ~7,4 ka ; ascendance surtout européenne (sud de l’Ibérie probable), mêlée à celle de groupes locaux",
+            "en": "First farmers of northern Morocco — ~7.4 ka; mostly European ancestry (southern Iberia likely), mixed with that of local groups"
+          }
+        },
+        {
+          "name": {
+            "fr": "Takarkori (Libye)",
+            "en": "Takarkori (Libya)"
+          },
+          "lat": 24.5,
+          "lng": 10.4,
+          "note": {
+            "fr": "Lait transformé dans des poteries par des éleveurs — ~7,2 à 5,8 ka",
+            "en": "Milk processed in pottery by herders — ~7.2 to 5.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "KG23 (Soudan)",
+            "en": "KG23 (Sudan)"
+          },
+          "lat": 15.68,
+          "lng": 36.1,
+          "note": {
+            "fr": "Sorgho en grande partie domestique, à côté du sauvage — ~5,7 à 4,9 ka ; pas un lieu d’origine établi",
+            "en": "Sorghum largely domesticated, beside the wild form — ~5.7 to 4.9 ka; not an established place of origin"
+          }
+        }
+      ],
+      "hominin:migrations": [
+        {
+          "from": [
+            16,
+            33
+          ],
+          "to": [
+            3.5,
+            36
+          ],
+          "bend": 0.12,
+          "label": {
+            "fr": "Des éleveurs vers l’Afrique de l’Est",
+            "en": "Herders to eastern Africa"
+          },
+          "hominin:dateFrom": -5000,
+          "hominin:dateTo": -3300,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Prendergast et al. (2019) 10.1126/science.aaw6275"
+          ],
+          "note": {
+            "fr": "L’ADN montre un mélange, en plusieurs étapes, entre des groupes liés au nord-est de l’Afrique et des chasseurs-cueilleurs de l’Est. L’élevage atteint le lac Turkana vers 5 000 ans, puis le Kenya et la Tanzanie après 3 300 ans. La route par le Nil Blanc est probable, pas certaine.",
+            "en": "DNA shows mixing, in several steps, between groups related to northeastern Africa and eastern foragers. Herding reached Lake Turkana about 5,000 years ago, then Kenya and Tanzania after 3,300 years ago. The route along the White Nile is likely, not certain."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche va du nord-est de l’Afrique vers le lac Turkana, au Kenya. Il y a environ 5 000 ans, des éleveurs y arrivent avec leurs animaux, et ils se mêlent peu à peu aux chasseurs-cueilleurs.",
+            "en": "The arrow goes from northeastern Africa to Lake Turkana, in Kenya. About 5,000 years ago, herders arrive there with their animals, and they gradually mix with the hunter-gatherers."
+          }
+        },
+        {
+          "from": [
+            6,
+            11
+          ],
+          "to": [
+            -14,
+            27
+          ],
+          "bend": 0.18,
+          "label": {
+            "fr": "Expansion bantoue",
+            "en": "Bantu expansion"
+          },
+          "hominin:dateFrom": -6000,
+          "hominin:dateTo": -2000,
+          "hominin:debateLevel": "MODERATE_CONSENSUS",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Fortes-Lima et al. (2024) 10.1038/s41586-023-06770-6",
+            "Jakobsson et al. (2025) 10.1038/s41586-025-09811-4"
+          ],
+          "note": {
+            "fr": "Des groupes de langues bantoues partent de l’ouest de l’Afrique centrale il y a environ 6 000 à 4 000 ans. L’ADN de leurs descendants soutient un déplacement par étapes, à travers la forêt du Congo, puis vers l’est et le sud. Des agriculteurs sont connus en Afrique australe vers 2 000 ans. La route précise reste débattue.",
+            "en": "Groups speaking Bantu languages left west-central Africa about 6,000 to 4,000 years ago. The DNA of their descendants supports a movement in steps, through the Congo rainforest, then to the east and south. Farmers are known in southern Africa from about 2,000 years ago. The exact route is still debated."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche part de l’ouest de l’Afrique centrale et va vers le sud. Des groupes de langues bantoues s’y déploient peu à peu, à travers la forêt du Congo, puis au-delà. Leur route exacte est encore débattue.",
+            "en": "The arrow starts in west-central Africa and goes south. Groups speaking Bantu languages gradually spread through the Congo rainforest, then beyond. Their exact route is still debated."
+          }
+        }
+      ],
+      "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
+      "hominin:taxonomyEvidenceType": "DIRECT_DATA",
+      "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
+      "hominin:pigmentationEvidenceType": "INDIRECT_DATA",
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:references": [
+        {
+          "name": "Jakobsson et al. (2025) 10.1038/s41586-025-09811-4",
+          "identifier": "10.1038/s41586-025-09811-4",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Lin et al. (2018) 10.1073/pnas.1801948115",
+          "identifier": "10.1073/pnas.1801948115",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Martin et al. (2017) 10.1016/j.cell.2017.11.015",
+          "identifier": "10.1016/j.cell.2017.11.015",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Lipson et al. (2022) 10.1038/s41586-022-04430-9",
+          "identifier": "10.1038/s41586-022-04430-9",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Lipson et al. (2020) 10.1038/s41586-020-1929-1",
+          "identifier": "10.1038/s41586-020-1929-1",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "van de Loosdrecht et al. (2018) 10.1126/science.aar8380",
+          "identifier": "10.1126/science.aar8380",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Grine et al. (2007) 10.1126/science.1136294",
+          "identifier": "10.1126/science.1136294",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "d’Errico et al. (2012) 10.1073/pnas.1204213109",
+          "identifier": "10.1073/pnas.1204213109",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
+          "identifier": "10.1073/pnas.1202629109",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Miller & Wang (2022) 10.1038/s41586-021-04227-2",
+          "identifier": "10.1038/s41586-021-04227-2",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Sereno et al. (2008) 10.1371/journal.pone.0002995",
+          "identifier": "10.1371/journal.pone.0002995",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Quillen et al. (2018) 10.1002/ajpa.23737",
+          "identifier": "10.1002/ajpa.23737",
+          "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Simões et al. (2023) 10.1038/s41586-023-06166-6",
+          "identifier": "10.1038/s41586-023-06166-6",
+          "hominin:supports": "taxonomy"
+        },
+        {
+          "name": "Dunne et al. (2012) 10.1038/nature11186",
+          "identifier": "10.1038/nature11186",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Barron et al. (2020) 10.1016/j.jas.2020.105259",
+          "identifier": "10.1016/j.jas.2020.105259",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Winchell et al. (2017) 10.1086/693898",
+          "identifier": "10.1086/693898",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Fuller et al. (2021) 10.1007/s10437-021-09428-8",
+          "identifier": "10.1007/s10437-021-09428-8",
+          "hominin:supports": "behavior"
+        }
+      ],
+      "hominin:plainText": {
+        "fr": "Pendant que des humains peuplaient les autres continents, de nombreux groupes vivaient toujours en Afrique. Ils vivaient de chasse, de pêche et de cueillette, et ils fabriquaient des perles en œuf d’autruche. Plus tard, certains ont élevé des animaux, utilisé du lait et cultivé du sorgho ou du mil. Des éleveurs puis des agriculteurs se sont déplacés vers l’est et le sud. En Afrique australe, l’ADN suggère une peau foncée et des yeux bruns.",
+        "en": "While people settled the other continents, Africa remained home to many groups. They lived by hunting, fishing and gathering, and made ostrich eggshell beads. Later, some kept animals, used milk and grew sorghum or millet. Herders and then farmers moved east and south. In southern Africa, DNA suggests dark skin and brown eyes."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’ADN ancien est rare en Afrique. La couleur de peau n’y est prédite que pour sept personnes, toutes d’Afrique australe et des 10 200 dernières années. Cette prédiction est peu sûre : des modèles construits avec des Européens ne marchent pas pour les populations actuelles étudiées dans cette région. Ailleurs, la couleur est supposée. Aujourd’hui, l’Afrique est le continent où les couleurs de peau varient le plus.",
+        "en": "Ancient DNA is rare in Africa. Skin colour is predicted for only seven people, all from southern Africa and the last 10,200 years. This prediction is uncertain: models built with Europeans do not work for the present-day populations studied in this region. Elsewhere the colour is assumed. Today, Africa is the continent where skin colours vary the most."
+      },
+      "hominin:storyText": {
+        "fr": "En Afrique, des groupes différents vivent de chasse, de pêche et de cueillette. Ils fabriquent des perles en œuf d’autruche.",
+        "en": "In Africa, different groups live by hunting, fishing and gathering. They make ostrich eggshell beads."
+      },
+      "hominin:spokenText": {
+        "fr": "Restons en Afrique. Des groupes différents y vivaient de chasse, de pêche et de cueillette. En Afrique du Sud, dans la grotte de Border Cave, ils ont laissé des perles en œuf d’autruche, des pointes en os et un bâton à fouir, vieux d’environ 40 000 ans. Au Sahara, alors plus humide, des pêcheurs vivaient au bord d’un lac. Plus tard, des éleveurs y utilisaient du lait. D’autres groupes ont cultivé le sorgho et le mil. Des éleveurs, puis des agriculteurs, se sont déplacés vers l’est et le sud. En Afrique australe, l’ADN de sept personnes suggère une peau foncée et des yeux bruns, mais cette prédiction est peu sûre. Ailleurs, on le suppose.",
+        "en": "Let us stay in Africa. Different groups lived there by hunting, fishing and gathering. In South Africa, in Border Cave, they left ostrich eggshell beads, bone points and a digging stick, about 40,000 years old. In the Sahara, which was wetter then, fishers lived beside a lake. Later, herders there used milk. Other groups grew sorghum and millet. Herders, then farmers, moved east and south. In southern Africa, the DNA of seven people suggests dark skin and brown eyes, but this prediction is uncertain. Elsewhere, this is assumed."
+      }
+    },
+    {
+      "@type": "Species",
       "@id": "sapiens-upper-paleo",
       "taxon:scientificName": "Homo sapiens",
       "name": {

@@ -96,7 +96,7 @@ TIMELINE_MIN       // const — -7500000 (years BP, negative)
 TIMELINE_MAX       // const — -2000 (years BP — the "2 ka" tick, where the last catalogue period ends)
 ```
 
-**Timeline rows:** `buildTimelineLaneModels()` builds the rows. The **simple view** (default) merges some species into the groups of `SIMPLE_TIMELINE_GROUPS`; the **detailed view** shows one row per species. The oldest row is at the bottom. There is **no** `LANE_ASSIGNMENTS` object in code. JSON may still contain **`hominin:lane`** on items; **`adaptSpecies` does not copy it** into the runtime object — treat it as legacy / documentation-only unless you extend the adapter.
+**Timeline rows:** `buildTimelineLaneModels()` builds the rows. The **simple view** (default) merges some species into the groups of `SIMPLE_TIMELINE_GROUPS`; the **detailed view** shows one row per species, except that *H. sapiens* has one row per region from 45,000 years ago (`REGIONAL_LANES`); a region without a card keeps an empty row marked "to be written". The oldest row is at the bottom. There is **no** `LANE_ASSIGNMENTS` object in code. JSON may still contain **`hominin:lane`** on items; **`adaptSpecies` does not copy it** into the runtime object — treat it as legacy / documentation-only unless you extend the adapter.
 
 Full field lists: [`data/data-schema.md`](../data/data-schema.md).
 

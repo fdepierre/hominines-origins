@@ -40,10 +40,10 @@ When a milestone or a site is added to a reference document, change the status o
 |---|---|---|
 | Algeria | Found, not yet added | Candidate articles to be read in full. |
 | Egypt | Found, not yet added | Candidate articles to be read in full. |
-| Libya | Found, not yet added | Candidate articles to be read in full. |
-| Morocco | In the references | Chronology: `thomas-quarry`, `jebel-irhoud`, `beads-nassarius` (Taforalt). |
+| Libya | In the references | Species reference: section 7b3 (Takarkori). |
+| Morocco | In the references | Chronology: `thomas-quarry`, `jebel-irhoud`, `beads-nassarius` (Taforalt). Species reference: section 7b3 (Taforalt, Kaf Taht el-Ghar). |
 | Tunisia | Found, not yet added | Candidate articles to be read in full. |
-| Sudan | Found, not yet added | Candidate articles to be read in full. |
+| Sudan | In the references | Species reference: section 7b3 (KG23). |
 | Western Sahara | Found, not yet added | Candidate articles to be read in full. |
 
 ### West Africa
@@ -59,9 +59,9 @@ When a milestone or a site is added to a reference document, change the status o
 | Guinea | Nothing found yet | No verified source found yet. |
 | Guinea-Bissau | Nothing found yet | No verified source found yet. |
 | Liberia | Nothing found yet | No verified source found yet. |
-| Mali | Found, not yet added | Candidate articles to be read in full. |
+| Mali | In the references | Species reference: section 7b3 (MK36). |
 | Mauritania | Found, not yet added | Candidate articles to be read in full. |
-| Niger | Found, not yet added | Candidate articles to be read in full. |
+| Niger | In the references | Species reference: section 7b3 (Gobero). |
 | Nigeria | Found, not yet added | Candidate articles to be read in full. |
 | Senegal | In the references | Species reference: section 7b2 (Senegal). |
 | Sierra Leone | Found, not yet added | Candidate articles to be read in full. |
@@ -72,7 +72,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
 | Angola | Found, not yet added | Candidate articles to be read in full. |
-| Cameroon | Found, not yet added | Candidate articles to be read in full. |
+| Cameroon | In the references | Species reference: section 7b3 (Shum Laka). |
 | Central African Republic | Found, not yet added | Candidate articles to be read in full. |
 | Chad | In the references | Chronology: “Toumaï”. Species reference: section 0a (Toros-Menalla). |
 | Republic of the Congo | Found, not yet added | Candidate articles to be read in full. |
@@ -92,14 +92,14 @@ When a milestone or a site is added to a reference document, change the status o
 | Ethiopia | In the references | Chronology: “*Ardipithecus ramidus*”, `lucy` (Hadar), `ledi-geraru`, `omo-kibish`. |
 | Kenya | In the references | Chronology: `lomekwi`, `oldowayen`, `acheulean`. Species reference: section 7b2 (Panga ya Saidi). |
 | Madagascar | Found, not yet added | Candidate articles to be read in full. |
-| Malawi | Found, not yet added | Candidate articles to be read in full. |
+| Malawi | In the references | Species reference: section 7b3 (Hora 1). |
 | Mauritius | After 2 ka only | Gosling et al., *Biotropica* (2017). [10.1111/btp.12490](https://doi.org/10.1111/btp.12490). |
 | Mozambique | Found, not yet added | Candidate articles to be read in full. |
 | Rwanda | Found, not yet added | Candidate articles to be read in full. |
 | Seychelles | Nothing found yet | No verified source found yet. |
 | Somalia | Found, not yet added | Candidate articles to be read in full. |
 | South Sudan | Found, not yet added | Candidate articles to be read in full. |
-| Tanzania | In the references | Chronology: `lucy` (Laetoli). Species reference: section 2 (Olduvai). |
+| Tanzania | In the references | Chronology: `lucy` (Laetoli). Species reference: section 2 (Olduvai), section 7b3 (Mlambalasi). |
 | Uganda | Found, not yet added | Candidate articles to be read in full. |
 | Zambia | In the references | Species reference: section 4 (Kabwe). |
 | Zimbabwe | Found, not yet added | Candidate articles to be read in full. |
@@ -112,7 +112,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Eswatini | Found, not yet added | Candidate articles to be read in full. |
 | Lesotho | Found, not yet added | Candidate articles to be read in full. |
 | Namibia | Found, not yet added | Candidate articles to be read in full. |
-| South Africa | In the references | Chronology: `little-foot`, `fire-use`, `blombos-beads`, `naledi-burial`. Species reference: section 7b2 (Border Cave). |
+| South Africa | In the references | Chronology: `little-foot`, `fire-use`, `blombos-beads`, `naledi-burial`. Species reference: section 7b2 (Border Cave), section 7b3 (Hofmeyr, Matjes River). |
 
 ### West Asia and the Caucasus
 
