@@ -1146,6 +1146,8 @@ html[data-map-ready="1"] #map {
   font-weight: 600;
 }
 /* === EVENTS BAND (tools, fire, art, etc.) === */
+/* Read by screen readers only: the earliest milestones need its place, and the filter button already shows the word. */
+#events-band .timeline-band-label { display: none; }
 .events-band {
   position: relative;
   z-index: 21;
@@ -3591,7 +3593,6 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html[data-mobile-timeline="expanded"] #events-band { height: 34px !important; }
   html[data-mobile-timeline="expanded"] .event-marker { font-size: 24px; }
   html[data-mobile-timeline="expanded"] .event-marker svg:not(.event-picto) { width: 19px; height: 26px; }
-  #events-band .timeline-band-label { display: none; }
 
   .timeline-species-track > .events-band-track .event-marker { font-size: 22px !important; }
   html[data-mobile-timeline="expanded"][data-timeline-view="sapiens"] #timeline-species-track { height: calc(min(35dvh, 290px) + 34px) !important; } /* the place of the milestones band */
@@ -4638,7 +4639,7 @@ function buildRegionalLaneModels() {
 }
 
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
-const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic'];
+const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
 
 /** Milestones the current view can show. Discovery leaves out those whose debate level is not assessed yet. */
 function eventsInView() {
@@ -7705,6 +7706,18 @@ const EVENT_PICTOGRAMS = {
   'ur': '<path d="M10 12H15V8H20V12H28V8H33V12H38V32H27V24H21V32H10Z"/><path d="M1 36H10V44H1ZM14 38H22V45H14ZM27 38H35V45H27ZM39 35H47V44H39Z" opacity=".55"/>',
   // shell trumpet
   'chavin': '<path d="M24 1 28 8H20Z"/><path d="M18 9.5H30L34 15H14Z" opacity=".75"/><path fill-rule="evenodd" d="M12 16.5H36L44 23C42 34 33 41 27 47H22C19 39 9 33 6 23ZM31 21C24 25 22 34 24 43 30 38 36 31 36 23Z"/>',
+  // upper part of a thigh bone
+  'orrorin': '<path d="M10 4C16 2 21 6 21 12L27 14C29 9 37 8 39 14 40 19 37 22 34 24 32 32 31 38 32 46H20C20 36 19 28 16 21 9 22 4 17 5 11 5 8 7 5 10 4Z"/>',
+  // lower jaw with teeth
+  'uraha-jaw': '<path d="M4 8H13L16 26C24 31 33 31 44 28 46 34 43 40 37 42 26 45 13 42 8 34 5 27 4 17 4 8Z"/><path d="M18 17H23V26L18 24ZM25 18H30V27H25ZM32 18H37V26L32 27ZM39 19H43V25L39 26Z" opacity=".6"/>',
+  // foot bone and tooth
+  'luzonensis': '<path d="M6 6C10 1 17 4 16 10L22 32C28 34 28 43 21 45 14 47 9 41 12 35L8 15C4 14 3 9 6 6Z"/><path d="M29 8C32 4 35 7 37 7S43 4 45 9C47 15 43 19 42 27 41 30 39 28 38 21 37 18 36 18 35 21 34 28 32 30 31 27 31 19 27 14 29 8Z" opacity=".7"/>',
+  // mountains and waisted stone axe
+  'ivane-valley': '<path d="M0 46 11 27 17 35 34 18 48 46Z" opacity=".4"/><path d="M12 2H34C38 9 36 14 30 18 36 23 38 33 32 42H14C8 33 10 23 16 18 10 14 8 9 12 2Z"/>',
+  // long stone blades
+  'ushbulak': '<path d="M12 2 20 8 21 38 15 46 9 38 8 10Z"/><path d="M32 6 40 12 39 36 33 44 28 36 27 13Z" opacity=".6"/>',
+  // fish hook and shell
+  'banwari-trace': '<path d="M13 5V29C13 43 33 43 33 29L28 33M33 28 36 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M8 3H18V9H8Z"/><path d="M36 22C29 18 29 9 36 4 43 9 43 18 36 22Z" opacity=".5"/>',
   // goat
   'domestication': '<path d="M5 25c4-3.5 14-3 21-3l5.5-10 7 1.5 5 5-1 2.5-6 .3C36 26 34 31 31 33l.5 12H28l-2-11.5H14L12.5 45H9L8.5 33C5.5 31 4 28 5 25Z"/><path d="M33.5 12C31 3.5 22.5 2.5 19.5 9.5M36.5 12.5C36 6 30 1.5 25 2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"/><path d="M38.5 21.5 37.5 27M5.5 25 2.5 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
 };
@@ -16612,6 +16625,50 @@ const _EMBEDDED_EVENTS = {
   "itemListElement": [
     {
       "@type": "Event",
+      "@id": "orrorin",
+      "name": {
+        "fr": "Orrorin tugenensis, Kenya (~6 millions d’années)",
+        "en": "Orrorin tugenensis, Kenya (~6 million years)"
+      },
+      "hominin:icon": "🦴",
+      "hominin:dateYearsBP": -6000000,
+      "hominin:category": "phylo",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Richmond & Jungers, Science 319 (2008) 10.1126/science.1154197; Almécija et al., Nature Communications 4 (2013) 10.1038/ncomms3888",
+      "description": {
+        "fr": "Trois fémurs incomplets, un os de doigt courbe et d’autres restes, dans des couches de 6 à 5,7 millions d’années. La forme du fémur ressemble à celle d’hominines qui marchaient debout.",
+        "en": "Three incomplete thigh bones, a curved finger bone and other remains, in layers 6 to 5.7 million years old. The shape of the thigh bone resembles that of hominins that walked upright."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Kapsomin, Tugen Hills, Baringo, Kenya",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 0.753,
+          "longitude": 35.875
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La marche debout est déduite de la forme d’un os. Sa place dans notre parenté est discutée : l’étude citée ne la dit pas plus proche de nous que les australopithèques.",
+        "en": "Upright walking is inferred from the shape of a bone. Its place among our relatives is disputed: the study cited does not find it closer to us than the australopiths."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Debout, il y a six millions d’années ?",
+        "en": "Upright, six million years ago?"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Est, dans les collines Tugen, au Kenya, vivait Orrorin tugenensis il y a environ 6 millions d’années. La forme de l’os de sa cuisse laisse penser qu’il pouvait marcher debout. Il grimpait sans doute aussi aux arbres.",
+        "en": "In East Africa, in the Tugen Hills of Kenya, Orrorin tugenensis lived about 6 million years ago. The shape of its thigh bone suggests that it could walk upright. It probably climbed trees too."
+      },
+      "hominin:plainOpen": {
+        "fr": "Marchait-il souvent debout, et quel est son lien avec nous ?",
+        "en": "Did it often walk upright, and how is it related to us?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "little-foot",
       "name": {
         "fr": "« Little Foot » (StW 573) — taxon et datation débattus",
@@ -16857,6 +16914,50 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "On ne sait pas quelle espèce a fabriqué ces outils. Leur âge est estimé d’après les couches de terre, et une seule équipe les a étudiés.",
         "en": "It is not known which species made these tools. Their age is estimated from the layers of earth, and a single team has studied them."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "uraha-jaw",
+      "name": {
+        "fr": "Mâchoire d’Uraha, Malawi (~2,5 à 2,3 millions d’années)",
+        "en": "Uraha jaw, Malawi (~2.5 to 2.3 million years)"
+      },
+      "hominin:icon": "🦷",
+      "hominin:dateYearsBP": -2400000,
+      "hominin:category": "phylo",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Lüdecke et al., PNAS 115 (2018) 10.1073/pnas.1809439115; Zanolli et al., Frontiers in Ecology and Evolution 8 (2020) 10.3389/fevo.2020.00042; Antón, Current Anthropology 53 (2012) 10.1086/667695",
+      "description": {
+        "fr": "Une mâchoire inférieure (UR 501) attribuée à Homo rudolfensis. Son âge vient des animaux fossiles des mêmes couches.",
+        "en": "A lower jaw (UR 501) attributed to Homo rudolfensis. Its age comes from the animal fossils of the same layers."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Uraha, Karonga Basin, Malawi",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -10.35,
+          "longitude": 34.15
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’espèce est discutée : certains traits la rapprochent d’autres hominines, comme les australopithèques. Une autre étude juge que la mâchoire pourrait n’avoir que 1,9 million d’années.",
+        "en": "The species is disputed: some features bring it closer to other hominins, such as the australopiths. Another study finds that the jaw could be as young as 1.9 million years."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une mâchoire près du lac Malawi",
+        "en": "A jaw near Lake Malawi"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Est, au nord de l’actuel Malawi, une mâchoire a été trouvée à Uraha, près du lac. Elle aurait environ 2,5 à 2,3 millions d’années. Des chercheurs l’attribuent à Homo rudolfensis, une espèce proche des premiers Homo.",
+        "en": "In East Africa, in the north of present-day Malawi, a jaw was found at Uraha, near the lake. It may be about 2.5 to 2.3 million years old. Some researchers attribute it to Homo rudolfensis, one of the species of early Homo."
+      },
+      "hominin:plainOpen": {
+        "fr": "Est-ce bien un Homo, ou un autre hominine ?",
+        "en": "Is it really a Homo, or another hominin?"
       }
     },
     {
@@ -17639,6 +17740,50 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "luzonensis",
+      "name": {
+        "fr": "Homo luzonensis, Philippines (au moins ~67 000 ans)",
+        "en": "Homo luzonensis, Philippines (at least ~67,000 years)"
+      },
+      "hominin:icon": "🦶",
+      "hominin:dateYearsBP": -67000,
+      "hominin:category": "phylo",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Détroit et al., Nature 568 (2019) 10.1038/s41586-019-1067-9; Grün & Stringer, Quaternary Science Reviews 322 (2023) 10.1016/j.quascirev.2023.108379; Gousset et al., Cladistics (2026) 10.1111/cla.70027",
+      "description": {
+        "fr": "Treize restes d’au moins trois individus : des dents et des os du pied, de la main et de la cuisse. Un os du pied a au moins 67 000 ans environ ; une dent aurait au moins 134 000 ans, à 14 000 ans près.",
+        "en": "Thirteen remains of at least three individuals: teeth and bones of the foot, hand and thigh. A foot bone is at least about 67,000 years old; a tooth may be at least 134,000 years old, give or take 14,000."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Callao Cave, Peñablanca, Luzon, Philippines",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 17.703,
+          "longitude": 121.824
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Ce sont des âges minimums. Celui de 134 000 ans vient d’une seule dent et d’une seule étude. Les fossiles sont trop peu nombreux pour établir la parenté de cette espèce.",
+        "en": "These are minimum ages. The 134,000-year one comes from a single tooth and a single study. There are too few fossils to settle how this species is related to others."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une autre espèce sur l’île de Luçon",
+        "en": "Another species on the island of Luzon"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, au nord des Philippines, vivait une autre espèce que la nôtre : Homo luzonensis. Ses restes, trouvés dans la grotte de Callao, ont au moins 67 000 ans environ, et peut-être plus de 100 000 ans.",
+        "en": "In Southeast Asia, in the north of the Philippines, lived a species other than ours: Homo luzonensis. Its remains, found in Callao Cave, are at least about 67,000 years old, and perhaps more than 100,000."
+      },
+      "hominin:plainOpen": {
+        "fr": "Descend-il d’Homo erectus d’Asie, et comment a-t-il atteint cette île ?",
+        "en": "Did it descend from Homo erectus in Asia, and how did it reach this island?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "peuplement-australie",
       "name": {
         "fr": "Peuplement Australie (65 000 ans)",
@@ -17804,6 +17949,51 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "ivane-valley",
+      "name": {
+        "fr": "Vallée de l’Ivane, Papouasie-Nouvelle-Guinée (~49 000 à 43 000 ans)",
+        "en": "Ivane Valley, Papua New Guinea (~49,000 to 43,000 years)"
+      },
+      "hominin:icon": "⛰️",
+      "hominin:dateYearsBP": -46000,
+      "hominin:category": "migration",
+      "hominin:region": "reg-oceania",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Summerhayes et al., Science 330 (2010) 10.1126/science.1193130",
+      "description": {
+        "fr": "Des outils de pierre, des coques brûlées de noix de pandanus et des grains d’amidon qui ressemblent à ceux de l’igname, à environ 2 000 mètres d’altitude.",
+        "en": "Stone tools, charred pandanus nutshells and starch grains that resemble those of yam, at about 2,000 metres above sea level."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ivane Valley, Kosipe, Papua New Guinea",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -8.453,
+          "longitude": 147.209
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La date la plus ancienne vient d’un seul site, avec une large marge. L’usage de l’igname repose sur peu de grains. Aucun fossile n’indique l’espèce.",
+        "en": "The earliest date comes from a single site, with a wide margin. The use of yam rests on few grains. No fossil shows which species it was."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des noix et des haches en haute montagne",
+        "en": "Nuts and axes in the high mountains"
+      },
+      "hominin:plainText": {
+        "fr": "En Océanie, dans les montagnes de l’actuelle Papouasie-Nouvelle-Guinée, des humains fréquentaient la vallée de l’Ivane il y a environ 49 000 à 43 000 ans. À 2 000 mètres d’altitude, ils mangeaient des noix de pandanus et sans doute des ignames venues de plus bas.",
+        "en": "In Oceania, in the mountains of present-day Papua New Guinea, humans came to the Ivane Valley about 49,000 to 43,000 years ago. At 2,000 metres above sea level, they ate pandanus nuts and probably yams brought from lower down."
+      },
+      "hominin:plainOpen": {
+        "fr": "Vivaient-ils là toute l’année, ou venaient-ils seulement pour les plantes ?",
+        "en": "Did they live there all year, or did they only come for the plants?"
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "ust-ishim",
       "name": {
         "fr": "Homme d’Ust’-Ishim, Sibérie (~45 000 ans)",
@@ -17890,6 +18080,51 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "Des objets semblables ne veulent pas dire un seul peuple : plusieurs populations ont pu partager cette culture.",
         "en": "Similar objects do not mean a single people: several populations may have shared this culture."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ushbulak",
+      "name": {
+        "fr": "Outils d’Ushbulak, Kazakhstan (~45 000 à 39 000 ans)",
+        "en": "Tools at Ushbulak, Kazakhstan (~45,000 to 39,000 years)"
+      },
+      "hominin:icon": "🔪",
+      "hominin:dateYearsBP": -42000,
+      "hominin:category": "tools",
+      "hominin:region": "reg-central-asia",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Anoikin et al., Archaeology, Ethnology & Anthropology of Eurasia 47 (2019) 10.17746/1563-0110.2019.47.4.016-029",
+      "description": {
+        "fr": "De longues lames de pierre et des grattoirs. La couche 6 a deux dates au carbone 14, sur un charbon et sur des os.",
+        "en": "Long stone blades and scrapers. Layer 6 has two radiocarbon dates, on charcoal and on bone."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ushbulak, Shilikty valley, East Kazakhstan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 47.2,
+          "longitude": 84.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Une seule équipe a publié ces dates. Aucun reste humain n’a été signalé : on ne connaît pas l’espèce.",
+        "en": "A single team has published these dates. No human remains have been reported: the species is unknown."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "De longues lames au pied des montagnes",
+        "en": "Long blades at the foot of the mountains"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie centrale, à l’est de l’actuel Kazakhstan, des humains taillaient de longues lames de pierre à Ushbulak. C’était il y a environ 45 000 à 39 000 ans, près d’un ruisseau de la vallée de Shilikty.",
+        "en": "In Central Asia, in the east of present-day Kazakhstan, humans made long stone blades at Ushbulak. This was about 45,000 to 39,000 years ago, near a stream in the Shilikty valley."
+      },
+      "hominin:plainOpen": {
+        "fr": "Qui étaient-ils ? Aucun os humain n’a été trouvé pour le dire.",
+        "en": "Who were they? No human bone has been found to tell us."
       }
     },
     {
@@ -19057,6 +19292,51 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "Quand ce millet a-t-il été récolté, et était-il déjà bien différent du millet sauvage ?",
         "en": "When was this millet harvested, and was it already very different from wild millet?"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "banwari-trace",
+      "name": {
+        "fr": "Banwari Trace, Trinité-et-Tobago (~7 900 à 5 500 ans)",
+        "en": "Banwari Trace, Trinidad and Tobago (~7,900 to 5,500 years)"
+      },
+      "hominin:icon": "🐚",
+      "hominin:dateYearsBP": -7900,
+      "hominin:category": "tools",
+      "hominin:region": "reg-americas",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Tankersley et al., Latin American Antiquity 29 (2018) 10.1017/laq.2018.49",
+      "description": {
+        "fr": "Un amas de coquillages en trois couches datées, avec des pointes, des hameçons, des pierres à moudre et des restes d’animaux.",
+        "en": "A shell mound in three dated layers, with points, fish hooks, grinding stones and animal remains."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Banwari Trace, Trinidad, Trinidad and Tobago",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 10.17,
+          "longitude": -61.48
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Le site a été abandonné puis réoccupé. Une grande partie a été détruite en 1985. Il n’est pas présenté ici comme le premier de l’île.",
+        "en": "The site was abandoned and then reoccupied. A large part was destroyed in 1985. It is not presented here as the first on the island."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Coquillages et hameçons à Trinité",
+        "en": "Shells and fish hooks in Trinidad"
+      },
+      "hominin:plainText": {
+        "fr": "Dans les Caraïbes, sur l’île de Trinité, à Trinité-et-Tobago, nous, les Homo sapiens, avons vécu à Banwari Trace il y a environ 7 900 ans, puis à plusieurs reprises. Nous y avons laissé des coquillages, des hameçons et des pierres à moudre.",
+        "en": "In the Caribbean, on the island of Trinidad, in Trinidad and Tobago, we, Homo sapiens, lived at Banwari Trace about 7,900 years ago, and again several times later. We left shells, fish hooks and grinding stones there."
+      },
+      "hominin:plainOpen": {
+        "fr": "Pourquoi le site a-t-il été quitté, puis habité de nouveau ?",
+        "en": "Why was the site left, then lived in again?"
       }
     },
     {
@@ -20422,7 +20702,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'e7a9f1b74b2e';
+const DATA_VERSION = '7a0636db8dd0';
 async function loadData() {
   let sj, ej;
   try {
