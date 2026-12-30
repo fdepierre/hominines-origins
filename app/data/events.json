@@ -222,6 +222,51 @@
     },
     {
       "@type": "Event",
+      "@id": "ain-boucherit",
+      "name": {
+        "fr": "Aïn Boucherit, Algérie (~2,4 millions d’années)",
+        "en": "Ain Boucherit, Algeria (~2.4 million years)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -2400000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Sahnouni et al., Science 362:1297 (2018) 10.1126/science.aau0008; Cáceres et al., Archaeological and Anthropological Sciences 15 (2023) 10.1007/s12520-023-01783-8",
+      "description": {
+        "fr": "Outils de pierre et os portant des traces de découpe dans deux niveaux, estimés à ~2,4 et ~1,9 Ma : les plus anciennes traces d’activité connues en Afrique du Nord.",
+        "en": "Stone tools and cut-marked bones in two levels, estimated at ~2.4 and ~1.9 Ma: the oldest known traces of activity in North Africa."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ain Boucherit, Sétif, Algeria",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.2,
+          "longitude": 5.65
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge de ~2,4 Ma est estimé d’après la vitesse de dépôt des sédiments, pas mesuré directement sur ce niveau. Une seule équipe. Aucun fossile ne dit quelle espèce a taillé ces outils.",
+        "en": "The ~2.4 Ma age is estimated from how fast the sediments built up, not measured directly on that level. A single team. No fossil says which species made these tools."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des outils très anciens au nord de l’Afrique",
+        "en": "Very old tools in the north of Africa"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique du Nord, dans l’Algérie actuelle, des outils de pierre ont été retrouvés avec des os d’animaux découpés. À Aïn Boucherit, les plus anciens auraient environ 2,4 millions d’années.",
+        "en": "In North Africa, in present-day Algeria, stone tools were found with butchered animal bones. At Ain Boucherit, the oldest may be about 2.4 million years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a fabriqué ces outils. Leur âge est estimé d’après les couches de terre, et une seule équipe les a étudiés.",
+        "en": "It is not known which species made these tools. Their age is estimated from the layers of earth, and a single team has studied them."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "shangchen",
       "name": {
         "fr": "Outils en Asie de l'Est (Shangchen)",
@@ -258,6 +303,51 @@
       "hominin:plainOpen": {
         "fr": "L’âge de ces outils et leurs auteurs restent discutés.",
         "en": "The age of these tools, and who made them, are still discussed."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ishango-molar",
+      "name": {
+        "fr": "Molaire d’Ishango, RD Congo (au moins 2 millions d’années)",
+        "en": "Ishango molar, DR Congo (at least 2 million years)"
+      },
+      "hominin:icon": "🦴",
+      "hominin:color": "#805090",
+      "hominin:dateYearsBP": -2000000,
+      "hominin:category": "phylo",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Crevecoeur et al., PLoS ONE 9:e84652 (2014) 10.1371/journal.pone.0084652",
+      "description": {
+        "fr": "Une molaire supérieure d’un jeune hominine, proche des australopithèques par sa taille, des australopithèques et des premiers Homo par sa forme interne. Elle viendrait de couches datées de ~2,6 à 2 Ma par les animaux fossiles.",
+        "en": "An upper molar of a young hominin, close to australopiths in size, and to australopiths and early Homo in internal shape. It is thought to come from beds dated to ~2.6 to 2 Ma by fossil animals."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ishango, Semliki Valley, Democratic Republic of the Congo",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -0.13,
+          "longitude": 29.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La dent n’a pas été trouvée dans sa couche d’origine : son âge est déduit. Une seule dent ne suffit pas pour nommer une espèce.",
+        "en": "The tooth was not found in its original layer: its age is inferred. A single tooth is not enough to name a species."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une dent au cœur de l’Afrique",
+        "en": "A tooth in the heart of Africa"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique centrale, dans l’est de l’actuelle République démocratique du Congo, une seule dent témoigne d’un très ancien parent des humains. Trouvée à Ishango, elle aurait au moins 2 millions d’années.",
+        "en": "In Central Africa, in the east of the present-day Democratic Republic of the Congo, a single tooth bears witness to a very ancient relative of humans. Found at Ishango, it may be at least 2 million years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas à quelle espèce elle appartient. La dent avait été déplacée, et son âge est déduit des couches voisines.",
+        "en": "It is not known which species it belongs to. The tooth had been moved, and its age is inferred from nearby layers."
       }
     },
     {
@@ -677,6 +767,51 @@
     },
     {
       "@type": "Event",
+      "@id": "bete-i",
+      "name": {
+        "fr": "Bété I, Côte d’Ivoire (~150 000 ans)",
+        "en": "Bété I, Côte d’Ivoire (~150,000 years)"
+      },
+      "hominin:icon": "🌳",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -150000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Ben Arous et al., Nature 640:402 (2025) 10.1038/s41586-025-08613-y",
+      "description": {
+        "fr": "Outils de pierre datés de ~150 ka par deux méthodes, dans un milieu de forêt humide reconnu par les pollens, les cires de plantes et les phytolithes (restes minéraux de plantes).",
+        "en": "Stone tools dated to ~150 ka by two methods, in a wet forest setting shown by pollen, plant waxes and phytoliths (mineral remains of plants)."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Bété I, Anyama, Côte d’Ivoire",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 5.515,
+          "longitude": -4.06
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Aucun fossile humain : le lien avec Homo sapiens est déduit de l’âge et des outils. Une étude principale. Les collections ont été perdues en 2011 et le site a été détruit depuis.",
+        "en": "No human fossil: the link with Homo sapiens is inferred from the age and the tools. One main study. The collections were lost in 2011 and the site has since been destroyed."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Vivre dans une forêt humide d’Afrique",
+        "en": "Living in a wet African forest"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Ouest, dans l’actuelle Côte d’Ivoire, des humains vivaient dans une forêt tropicale humide il y a environ 150 000 ans. À Bété I, près d’Abidjan, ils ont laissé des outils de pierre.",
+        "en": "In West Africa, in present-day Côte d’Ivoire, people lived in a wet tropical forest about 150,000 years ago. At Bété I, near Abidjan, they left stone tools."
+      },
+      "hominin:plainOpen": {
+        "fr": "Aucun os humain n’a été retrouvé : on pense à notre espèce d’après l’âge du site. Il repose surtout sur une seule étude.",
+        "en": "No human bone was found: our species is suggested by the age of the site. It rests mainly on a single study."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "beads-nassarius",
       "name": {
         "fr": "Coquillages perforés (parures)",
@@ -1042,6 +1177,51 @@
     },
     {
       "@type": "Event",
+      "@id": "ust-ishim",
+      "name": {
+        "fr": "Homme d’Ust’-Ishim, Sibérie (~45 000 ans)",
+        "en": "Ust’-Ishim man, Siberia (~45,000 years)"
+      },
+      "hominin:icon": "🧬",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -45000,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Fu et al., Nature 514:445 (2014) 10.1038/nature13810",
+      "description": {
+        "fr": "Fémur trouvé dans la berge de l’Irtych, daté directement de ~45 ka (46 880–43 210 ans calibrés). Son génome a été lu en entier.",
+        "en": "Thigh bone found in the bank of the Irtysh river, dated directly to ~45 ka (46,880–43,210 cal BP). Its whole genome has been read."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ust’-Ishim, Omsk Oblast, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 57.3,
+          "longitude": 69
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Un seul individu, sans campement associé. L’endroit exact de la découverte n’est pas certain.",
+        "en": "A single individual, with no camp found with it. The exact place of the find is not certain."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un homme au bord de l’Irtych",
+        "en": "A man by the Irtysh river"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’ouest de la Sibérie, dans l’actuelle Russie, un homme vivait près de la rivière Irtych il y a environ 45 000 ans. À Ust’-Ishim, un os de sa jambe a permis de lire son ADN : il appartenait à notre espèce.",
+        "en": "In North Asia, in western Siberia, in present-day Russia, a man lived near the Irtysh river about 45,000 years ago. At Ust’-Ishim, a bone from his leg made it possible to read his DNA: he belonged to our species."
+      },
+      "hominin:plainOpen": {
+        "fr": "On n’a pas retrouvé son campement. On ne sait donc pas comment vivait son groupe.",
+        "en": "His camp has not been found. So it is not known how his group lived."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "aurignacian",
       "name": {
         "fr": "Culture Aurignacienne",
@@ -1212,6 +1392,51 @@
     },
     {
       "@type": "Event",
+      "@id": "yana",
+      "name": {
+        "fr": "Yana, Sibérie arctique (~31 600 ans)",
+        "en": "Yana, Arctic Siberia (~31,600 years)"
+      },
+      "hominin:icon": "❄️",
+      "hominin:color": "#208060",
+      "hominin:dateYearsBP": -31600,
+      "hominin:category": "migration",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Sikora et al., Nature 570:182 (2019) 10.1038/s41586-019-1279-z",
+      "description": {
+        "fr": "Campement vers 70° N, daté de ~31,6 ka : outils de pierre, objets en os et en ivoire, et deux dents de lait dont l’ADN a été lu.",
+        "en": "Camp at about 70° N, dated to ~31.6 ka: stone tools, bone and ivory objects, and two milk teeth whose DNA has been read."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Yana RHS, Sakha Republic (Yakutia), Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 70.72,
+          "longitude": 135.42
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les habitants de Yana ne sont pas les ancêtres directs des Sibériens actuels, même si des traces de leur ADN subsistent. Une étude principale lue.",
+        "en": "The people of Yana are not the direct ancestors of present-day Siberians, although traces of their DNA remain. One main study read."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Vivre au nord du cercle polaire",
+        "en": "Living north of the Arctic Circle"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, des humains vivaient déjà au nord du cercle polaire il y a environ 31 600 ans. À Yana, ils ont laissé des outils de pierre, des objets en os et en ivoire, et des dents de lait.",
+        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, people already lived north of the Arctic Circle about 31,600 years ago. At Yana, they left stone tools, bone and ivory objects, and milk teeth."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres groupes ont vécu ensuite dans la région. On ne retrouve aujourd’hui que des traces de l’ADN des habitants de Yana.",
+        "en": "Other groups lived in the region later. Only traces of the DNA of the people of Yana are found today."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "chiquihuite",
       "name": {
         "fr": "Grotte de Chiquihuite (très débattu)",
@@ -1249,6 +1474,51 @@
       "hominin:plainOpen": {
         "fr": "D’autres chercheurs ne sont pas convaincus que des humains aient vécu là à cette époque.",
         "en": "Other researchers are not convinced that people lived there at that time."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "malta",
+      "name": {
+        "fr": "Mal’ta, sud de la Sibérie (~24 000 ans)",
+        "en": "Mal’ta, southern Siberia (~24,000 years)"
+      },
+      "hominin:icon": "🐦",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -24000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Raghavan et al., Nature 505:87 (2014) 10.1038/nature12736; Lbova, Evolutionary Human Sciences 3 (2021) 10.1017/ehs.2021.5",
+      "description": {
+        "fr": "Une quinzaine d’habitations, une sépulture d’enfant datée de ~24 ka (24 423–23 891 ans calibrés) et des figurines, dont des oiseaux et des personnages.",
+        "en": "Some fifteen dwellings, a child’s burial dated to ~24 ka (24,423–23,891 cal BP) and figurines, including birds and people."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Mal’ta, Irkutsk Oblast, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.85,
+          "longitude": 103.53
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Site fouillé surtout entre 1928 et 1958. Le sens des figurines (jouets, amulettes, portraits) reste une interprétation.",
+        "en": "Site excavated mostly between 1928 and 1958. The meaning of the figurines (toys, amulets, portraits) remains an interpretation."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des figurines au temps du grand froid",
+        "en": "Figurines in a time of great cold"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des familles vivaient à Mal’ta, près du lac Baïkal, il y a environ 24 000 ans, pendant une période très froide. Elles sculptaient de petites figurines, dont des oiseaux, et ont enterré un enfant avec soin.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, families lived at Mal’ta, near Lake Baikal, about 24,000 years ago, in a very cold period. They carved small figurines, including birds, and buried a child with care."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas à quoi servaient les figurines : jouets, objets protecteurs ou portraits ?",
+        "en": "It is not known what the figurines were for: toys, protective objects or portraits?"
       }
     },
     {
@@ -1371,6 +1641,51 @@
       "hominin:plainOpen": {
         "fr": "L’âge du site a été critiqué, et le lien proposé avec le Japon est discuté.",
         "en": "The age of the site has been criticised, and the proposed link with Japan is discussed."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "amur-pottery",
+      "name": {
+        "fr": "Poteries du bas Amour (~16 000 ans)",
+        "en": "Pottery of the Lower Amur (~16,000 years)"
+      },
+      "hominin:icon": "🏺",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -16000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Shoda et al., Quaternary Science Reviews 106124 (2020) 10.1016/j.quascirev.2019.106124",
+      "description": {
+        "fr": "Poteries de Khoummi, Gassia et Gontcharka 1, utilisées par des chasseurs-cueilleurs dès ~16 ka. Des graisses de poissons y sont conservées.",
+        "en": "Pottery from Khummi, Gasya and Goncharka 1, used by hunter-gatherers from ~16 ka. Fats from fish are preserved in it."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Lower Amur (Khummi, Gasya, Goncharka 1), Khabarovsk Krai, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 49,
+          "longitude": 136
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les dates viennent surtout de charbons trouvés dans les couches. Le saumon est probable, pas certain. Des poteries aussi anciennes existent dans le sud de la Chine et au Japon.",
+        "en": "The dates come mostly from charcoal found in the layers. Salmon is likely, not certain. Pottery just as old exists in southern China and Japan."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Cuire le poisson dans des poteries",
+        "en": "Cooking fish in pots"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’est de l’actuelle Russie, des chasseurs, pêcheurs et cueilleurs fabriquaient déjà des poteries il y a environ 16 000 ans, bien avant l’agriculture. Près du fleuve Amour, à Khoummi, Gassia et Gontcharka, elles servaient à préparer du poisson.",
+        "en": "In North Asia, in the east of present-day Russia, hunters, fishers and gatherers were already making pottery about 16,000 years ago, long before farming. Near the Amur river, at Khummi, Gasya and Goncharka, it was used to prepare fish."
+      },
+      "hominin:plainOpen": {
+        "fr": "C’était sans doute souvent du saumon, mais ce n’est pas certain. D’autres groupes, en Chine et au Japon, fabriquaient aussi des poteries à cette époque.",
+        "en": "It was probably often salmon, but this is not certain. Other groups, in China and Japan, were also making pottery at that time."
       }
     },
     {
@@ -1669,6 +1984,96 @@
     },
     {
       "@type": "Event",
+      "@id": "zhokhov",
+      "name": {
+        "fr": "Chiens et traîneaux de Jokhov (~9 000 ans)",
+        "en": "Dogs and sledges of Zhokhov (~9,000 years)"
+      },
+      "hominin:icon": "🛷",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -9000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Pitulko et al., Antiquity 93 (2019) 10.15184/aqy.2019.2; Sinding et al., Science 368:1495 (2020) 10.1126/science.aaz8599",
+      "description": {
+        "fr": "Pièces de traîneaux en bois, os de chiens (un chien daté de ~9 500 ans), restes de rennes et d’ours polaires chassés, et obsidienne venue d’environ 1 500 km.",
+        "en": "Wooden sledge parts, dog bones (one dog dated to ~9,500 years), remains of hunted reindeer and polar bears, and obsidian from about 1,500 km away."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Zhokhov Island, New Siberian Islands, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 76.13,
+          "longitude": 152.72
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Que les chiens tiraient les traîneaux est déduit des objets et des os, pas observé directement.",
+        "en": "That dogs pulled the sledges is inferred from the objects and bones, not observed directly."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des chiens et des traîneaux dans l’Arctique",
+        "en": "Dogs and sledges in the Arctic"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’Arctique sibérien, dans l’actuelle Russie, des humains vivaient avec des chiens et utilisaient des traîneaux il y a environ 9 000 ans. À Jokhov, ils chassaient le renne et l’ours polaire. Une pierre à outils, l’obsidienne, leur venait d’environ 1 500 kilomètres.",
+        "en": "In North Asia, in the Siberian Arctic, in present-day Russia, people lived with dogs and used sledges about 9,000 years ago. At Zhokhov, they hunted reindeer and polar bears. A stone for tools, obsidian, came to them from about 1,500 kilometres away."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les chiens tiraient sans doute les traîneaux, mais on le déduit des objets retrouvés.",
+        "en": "The dogs probably pulled the sledges, but this is inferred from the objects found."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "baikal-seals",
+      "name": {
+        "fr": "Phoques du lac Baïkal (dès ~9 000 ans)",
+        "en": "Seals of Lake Baikal (from ~9,000 years)"
+      },
+      "hominin:icon": "🦭",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -9000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Nomokonova et al., PLoS ONE 10:e0128314 (2015) 10.1371/journal.pone.0128314; Losey et al., Scientific Reports 7 (2017) 10.1038/s41598-017-02636-w",
+      "description": {
+        "fr": "À Sagan-Zaba II, la chasse au phoque commence il y a au moins 9 000 ans. Autour du lac, les animaux d’élevage n’apparaissent que vers 3 275 ans, et la chasse et la pêche continuent.",
+        "en": "At Sagan-Zaba II, seal hunting begins at least 9,000 years ago. Around the lake, herd animals appear only about 3,275 years ago, and hunting and fishing continue."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Sagan-Zaba II, Lake Baikal, Irkutsk Oblast, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 52.7,
+          "longitude": 106.5
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "On ne sait pas si l’élevage a été apporté par des nouveaux venus ou adopté par les habitants du lac.",
+        "en": "It is not known whether herding was brought by newcomers or adopted by the people of the lake."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Chasser le phoque au bord du Baïkal",
+        "en": "Hunting seals on Lake Baikal"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des humains chassaient le phoque au bord du lac Baïkal il y a environ 9 000 ans, à Sagan-Zaba. Des animaux d’élevage arrivent bien plus tard, il y a environ 3 300 ans. La chasse et la pêche continuent quand même.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, people hunted seals on the shore of Lake Baikal about 9,000 years ago, at Sagan-Zaba. Herd animals arrive much later, about 3,300 years ago. Hunting and fishing go on all the same."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas si des éleveurs sont venus s’installer ou si les habitants ont adopté l’élevage.",
+        "en": "It is not known whether herders came to settle or whether the inhabitants took up herding."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "lahuradewa",
       "name": {
         "fr": "Riz à Lahuradewa, Inde (~8 400 ans)",
@@ -1710,6 +2115,96 @@
       "hominin:plainOpen": {
         "fr": "Ce riz était-il sauvage, cultivé, ou déjà transformé par la culture ? Les chercheurs ne sont pas d’accord, et très peu de grains ont été retrouvés.",
         "en": "Was this rice wild, cultivated, or already changed by farming? Researchers disagree, and very few grains were found."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "shum-laka",
+      "name": {
+        "fr": "Shum Laka, Cameroun (~8 000 et 3 000 ans)",
+        "en": "Shum Laka, Cameroon (~8,000 and 3,000 years)"
+      },
+      "hominin:icon": "🧬",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -8000,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Lipson et al., Nature 577:665 (2020) 10.1038/s41586-020-1929-1",
+      "description": {
+        "fr": "ADN de quatre enfants et adolescents enterrés vers 8 000 et 3 000 ans, proches surtout des chasseurs-cueilleurs actuels de l’ouest de l’Afrique centrale. Les habitants actuels de l’ouest du Cameroun ne descendent pas en grande partie du groupe qu’ils représentent.",
+        "en": "DNA of four children and teenagers buried around 8,000 and 3,000 years ago, closest to present-day hunter-gatherers of western Central Africa. Today’s inhabitants of western Cameroon do not descend substantially from the group they represent."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Shum Laka, Grassfields, Cameroon",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 5.86,
+          "longitude": 10.08
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Quatre individus seulement, une étude principale. La séparation n’est pas totale : un peu d’ADN est partagé avec les habitants actuels. Plusieurs groupes ont pu utiliser l’abri.",
+        "en": "Only four individuals, one main study. The separation is not complete: some DNA is shared with today’s inhabitants. Several groups may have used the shelter."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Quatre enfants sous un abri rocheux",
+        "en": "Four children in a rock shelter"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique centrale, dans l’ouest de l’actuel Cameroun, des chasseurs-cueilleurs ont enterré leurs morts sous l’abri rocheux de Shum Laka. On a lu l’ADN de quatre jeunes : deux ont vécu il y a environ 8 000 ans, deux il y a environ 3 000 ans. Vivre au même endroit à des époques différentes ne veut pas toujours dire être de la même famille : la plupart des habitants actuels ont surtout d’autres ancêtres.",
+        "en": "In Central Africa, in the west of present-day Cameroon, hunter-gatherers buried their dead in the Shum Laka rock shelter. The DNA of four young people was read: two lived about 8,000 years ago, two about 3,000 years ago. Living in the same place at different times does not always mean being of the same family: most of today’s inhabitants have mainly other ancestors."
+      },
+      "hominin:plainOpen": {
+        "fr": "Quatre personnes ne racontent pas toute une région. D’autres groupes ont peut-être vécu au même endroit.",
+        "en": "Four people do not tell the story of a whole region. Other groups may have lived in the same place."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "amnya",
+      "name": {
+        "fr": "Village fortifié d’Amnia (~8 000 ans)",
+        "en": "Fortified village of Amnya (~8,000 years)"
+      },
+      "hominin:icon": "🛖",
+      "hominin:color": "#A07820",
+      "hominin:dateYearsBP": -8000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Piezonka et al., Antiquity 97 (2023) 10.15184/aqy.2023.164",
+      "description": {
+        "fr": "Une vingtaine de maisons semi-enterrées, des fossés et des palissades, bâtis par des chasseurs-cueilleurs qui fabriquaient aussi des poteries.",
+        "en": "About twenty pit houses, ditches and palisades, built by hunter-gatherers who also made pottery."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Amnya, Lower Ob, Khanty-Mansi Autonomous Okrug, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 63.7,
+          "longitude": 67.3
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La raison des fossés et des palissades est discutée : conflits, défense d’un territoire riche ou changements sociaux. Une étude principale lue. Le point de la carte est approximatif.",
+        "en": "The reason for the ditches and palisades is debated: conflict, defence of a rich territory or social change. One main study read. The map point is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un village fortifié sans agriculture",
+        "en": "A fortified village without farming"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans l’ouest de la Sibérie, dans l’actuelle Russie, des chasseurs-cueilleurs ont bâti un village entouré de fossés et de palissades il y a environ 8 000 ans. À Amnia, ils vivaient dans des maisons en partie creusées dans le sol, sans pratiquer l’agriculture.",
+        "en": "In North Asia, in western Siberia, in present-day Russia, hunter-gatherers built a village surrounded by ditches and palisades about 8,000 years ago. At Amnya, they lived in houses partly dug into the ground, without farming."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas pourquoi ils ont entouré leur village : se protéger, garder un lieu riche en poisson et en gibier, ou autre chose ?",
+        "en": "It is not known why they surrounded their village: for protection, to keep a place rich in fish and game, or for another reason?"
       }
     },
     {
@@ -1804,6 +2299,96 @@
     },
     {
       "@type": "Event",
+      "@id": "takarkori-milk",
+      "name": {
+        "fr": "Lait à Takarkori, Libye (~7 200 à 5 800 ans)",
+        "en": "Milk at Takarkori, Libya (~7,200 to 5,800 years)"
+      },
+      "hominin:icon": "🥛",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -6200,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Dunne et al., Nature 486:390 (2012) 10.1038/nature11186",
+      "description": {
+        "fr": "Des graisses de lait conservées dans des poteries montrent que des éleveurs du Sahara, alors plus vert, transformaient du lait, bien avant les premières cultures de la région.",
+        "en": "Milk fats preserved in pottery show that herders of the Sahara, then greener, processed milk, long before the first crops of the region."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Takarkori, Acacus Mountains, Libya",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 24.5,
+          "longitude": 10.4
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les graisses montrent un usage du lait, pas qu’il était bu frais. Une étude principale : niveau choisi avec hésitation.",
+        "en": "The fats show that milk was used, not that it was drunk fresh. One main study: level chosen with hesitation."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Du lait dans un Sahara vert",
+        "en": "Milk in a green Sahara"
+      },
+      "hominin:plainText": {
+        "fr": "Au Sahara, dans le sud-ouest de l’actuelle Libye, des humains élevaient des vaches, des moutons et des chèvres il y a environ 7 200 à 5 800 ans. Le Sahara était alors plus vert. À Takarkori, des poteries gardent des traces de graisse de lait. Ici, l’élevage est venu bien avant les cultures.",
+        "en": "In the Sahara, in the south-west of present-day Libya, people herded cattle, sheep and goats about 7,200 to 5,800 years ago. The Sahara was greener then. At Takarkori, pots keep traces of milk fat. Here, herding came long before crops."
+      },
+      "hominin:plainOpen": {
+        "fr": "On sait que le lait était transformé dans des poteries, mais pas s’il était bu frais.",
+        "en": "It is known that milk was processed in pots, but not whether it was drunk fresh."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "hierakonpolis",
+      "name": {
+        "fr": "Hiérakonpolis, Égypte (~5 800 à 5 100 ans)",
+        "en": "Hierakonpolis, Egypt (~5,800 to 5,100 years)"
+      },
+      "hominin:icon": "🧱",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -5700,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Aziz et al., Scientific Reports (2026) 10.1038/s41598-026-58177-8",
+      "description": {
+        "fr": "Grand centre de peuplement et de pouvoir de Haute-Égypte vers 3800 à 3100 av. J.-C., avant les pharaons. Vers 3700 av. J.-C., il s’étend sur près de 3 km. Un radar a suivi la tranchée d’un mur de poteaux de bois.",
+        "en": "A major population and political centre of Upper Egypt around 3800 to 3100 BC, before the pharaohs. Around 3700 BC it extends over nearly 3 km. A radar survey traced the trench of a wall of wooden posts."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Hierakonpolis, Upper Egypt",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 25.09,
+          "longitude": 32.78
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Le rôle de centre de pouvoir est une interprétation des vestiges. L’article lu porte surtout sur ce mur ; il résume le reste d’après d’autres travaux.",
+        "en": "The role of political centre is an interpretation of the remains. The article read is mostly about this wall; it summarises the rest from other work."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Une grande cité avant les pharaons",
+        "en": "A great town before the pharaohs"
+      },
+      "hominin:plainText": {
+        "fr": "Dans la vallée du Nil, dans le sud de l’actuelle Égypte, une grande cité se développe avant le temps des pharaons, il y a environ 5 800 à 5 100 ans. Hiérakonpolis s’étendait alors sur près de trois kilomètres.",
+        "en": "In the Nile valley, in the south of present-day Egypt, a great town grew before the time of the pharaohs, about 5,800 to 5,100 years ago. Hierakonpolis then stretched over nearly three kilometres."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les archéologues y voient un centre de pouvoir. C’est leur lecture des vestiges, pas une chose observée directement.",
+        "en": "Archaeologists see it as a centre of power. That is their reading of the remains, not something directly observed."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "blatterhohle",
       "name": {
         "fr": "Chasseurs-cueilleurs et agriculteurs à Blätterhöhle (~6 000 à 5 000 ans)",
@@ -1894,6 +2479,51 @@
     },
     {
       "@type": "Event",
+      "@id": "kg23-sorghum",
+      "name": {
+        "fr": "Sorgho à KG23, Soudan (~5 700 à 4 900 ans)",
+        "en": "Sorghum at KG23, Sudan (~5,700 to 4,900 years)"
+      },
+      "hominin:icon": "🌾",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -5300,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Winchell et al., Current Anthropology 58:673 (2017) 10.1086/693898; Barron et al., Journal of Archaeological Science 123:105259 (2020) 10.1016/j.jas.2020.105259",
+      "description": {
+        "fr": "Restes et empreintes de sorgho dans des tessons de poterie. Des images en trois dimensions montrent ~73 % d’épillets de type domestique et ~27 % de type sauvage.",
+        "en": "Remains and imprints of sorghum in potsherds. Three-dimensional images show ~73% of spikelets of the domesticated type and ~27% of the wild type."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "KG23, near Kassala, Sudan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 15.68,
+          "longitude": 36.1
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Le site ne prouve pas à lui seul où le sorgho a été cultivé pour la première fois. Les dates, faites sur du charbon de bois, peuvent être trop anciennes de un à quelques siècles. L’étude de 2017 trouvait une plus petite part de type domestique.",
+        "en": "The site alone does not prove where sorghum was first grown. The dates, made on wood charcoal, may be one to a few centuries too old. The 2017 study found a smaller share of the domesticated type."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Du sorgho dans la terre des pots",
+        "en": "Sorghum in the clay of pots"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Est, dans l’est de l’actuel Soudan, des humains cultivent le sorgho, une céréale africaine, il y a environ 5 700 à 4 900 ans. Sur le site KG23, ses restes sont pris dans la terre des poteries. Les habitants chassaient aussi beaucoup.",
+        "en": "In East Africa, in the east of present-day Sudan, people grew sorghum, an African cereal, about 5,700 to 4,900 years ago. At the KG23 site, its remains are caught in the clay of the pots. The inhabitants also hunted a great deal."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore où ni quand le sorgho a été cultivé pour la première fois.",
+        "en": "It is not yet known where or when sorghum was first grown."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "waim",
       "name": {
         "fr": "Sculptures de Waim, Nouvelle-Guinée (~5 050 à 4 200 ans)",
@@ -1939,6 +2569,96 @@
     },
     {
       "@type": "Event",
+      "@id": "altai-herders",
+      "name": {
+        "fr": "Éleveurs de l’Altaï (~5 000 ans)",
+        "en": "Herders of the Altai (~5,000 years)"
+      },
+      "hominin:icon": "🐏",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -5000,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Allentoft et al., Nature 522:167 (2015) 10.1038/nature14507; Wang et al., Current Biology 33:423 (2023) 10.1016/j.cub.2022.11.062",
+      "description": {
+        "fr": "L’ADN de personnes enterrées dans l’Altaï vers 5 ka (culture d’Afanassiévo) ne se distingue pas de celui d’éleveurs de la steppe située au nord de la mer Noire et de la Caspienne.",
+        "en": "The DNA of people buried in the Altai around 5 ka (Afanasievo culture) cannot be told apart from that of herders of the steppe north of the Black Sea and the Caspian."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Altai Mountains, southern Siberia, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 50.8,
+          "longitude": 87
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La façon dont les nouveaux venus et les habitants de l’Altaï ont échangé reste mal connue. Le point de la carte est approximatif.",
+        "en": "How the newcomers and the people of the Altai exchanged with one another is still poorly known. The map point is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des éleveurs arrivent dans l’Altaï",
+        "en": "Herders arrive in the Altai"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le sud de la Sibérie, dans l’actuelle Russie, des éleveurs venus de l’ouest s’installent dans les montagnes de l’Altaï il y a environ 5 000 ans. Des chasseurs-cueilleurs y vivaient déjà depuis des milliers d’années.",
+        "en": "In North Asia, in southern Siberia, in present-day Russia, herders from the west settle in the Altai mountains about 5,000 years ago. Hunter-gatherers had already lived there for thousands of years."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’ADN montre d’où venaient ces éleveurs. Il dit peu de choses de leurs échanges avec les habitants de l’Altaï.",
+        "en": "DNA shows where these herders came from. It says little about their exchanges with the people of the Altai."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "lothagam-north",
+      "name": {
+        "fr": "Cimetière de Lothagam Nord, Kenya (~5 000 ans)",
+        "en": "Lothagam North cemetery, Kenya (~5,000 years)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:color": "#C0A000",
+      "hominin:dateYearsBP": -4900,
+      "hominin:category": "symbolic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Hildebrand et al., PNAS 115:8942 (2018) 10.1073/pnas.1721975115",
+      "description": {
+        "fr": "Cimetière collectif construit par des éleveurs il y a ~5 000 ans et achevé vers 4 100 ans. Au moins 580 personnes estimées ; presque toutes celles fouillées portent des parures.",
+        "en": "Communal cemetery built by herders ~5,000 years ago and completed by about 4,100 years ago. At least 580 people estimated; almost all those excavated wear ornaments."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Lothagam North, Lake Turkana, Kenya",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 3.0,
+          "longitude": 36.05
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Le nombre de personnes est calculé à partir d’une petite surface fouillée (4 m²). L’absence de hiérarchie est l’interprétation des auteurs. Une étude principale. Position sur la carte approximative.",
+        "en": "The number of people is calculated from a small excavated area (4 m²). The absence of hierarchy is the authors’ interpretation. One main study. The position on the map is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Un grand cimetière pour tous",
+        "en": "A great cemetery for all"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Est, dans le nord-ouest de l’actuel Kenya, des éleveurs construisent un grand cimetière près du lac Turkana il y a environ 5 000 ans. À Lothagam Nord, des centaines de personnes sont enterrées ensemble, presque toutes avec des parures.",
+        "en": "In East Africa, in the north-west of present-day Kenya, herders built a great cemetery near Lake Turkana about 5,000 years ago. At Lothagam North, hundreds of people are buried together, almost all with ornaments."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les chercheurs n’y voient aucun signe de chefs ou de groupe privilégié. Seule une petite partie du cimetière a été fouillée.",
+        "en": "The researchers see no sign of chiefs or of a privileged group. Only a small part of the cemetery has been excavated."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "stonehenge",
       "name": {
         "fr": "Stonehenge (~5 000 à 3 500 ans)",
@@ -1980,6 +2700,51 @@
       "hominin:plainOpen": {
         "fr": "Leur couleur est déduite de l’ADN d’un seul homme d’Angleterre, qui a vécu un millier d’années avant ces grandes pierres. Leur taille n’a pas été mesurée ; les premiers paysans d’Europe faisaient en moyenne 1,65 m pour les hommes et 1,51 m pour les femmes. Les chercheurs discutent encore de l’ordre des travaux et de la place des céréales.",
         "en": "Their colouring is inferred from the DNA of a single man from England, who lived about a thousand years before these great stones. Their height has not been measured; early farmers in Europe averaged 1.65 m for men and 1.51 m for women. Researchers still discuss the order of the building work and how much cereal was grown."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "mali-pearl-millet",
+      "name": {
+        "fr": "Mil du nord du Mali (~5 000 à 3 900 ans)",
+        "en": "Pearl millet in northern Mali (~5,000 to 3,900 years)"
+      },
+      "hominin:icon": "🌾",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -4400,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Fuller et al., African Archaeological Review 38:211 (2021) 10.1007/s10437-021-09428-8",
+      "description": {
+        "fr": "Restes de mil dans la pâte de poteries de trois sites du Sahara. Seul le site MK36 montre des formes domestiques claires, datées de 3020 à 1940 av. J.-C. ; sur un site plus ancien, le mil est encore sauvage.",
+        "en": "Remains of pearl millet in the clay of pots from three Saharan sites. Only the MK36 site shows clear domesticated forms, dated to 3020–1940 BC; at an older site, the millet is still wild."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "MK36, northern Mali",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 20.5,
+          "longitude": -1.5
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Peu de tessons, et une datation large : les auteurs penchent pour le milieu ou la fin du 3e millénaire av. J.-C. Des formes sauvages restent présentes. Position sur la carte approximative.",
+        "en": "Few sherds, and a wide date: the authors lean towards the middle or end of the 3rd millennium BC. Wild forms remain present. The position on the map is approximate."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Le mil devient une plante cultivée",
+        "en": "Pearl millet becomes a crop"
+      },
+      "hominin:plainText": {
+        "fr": "Au Sahara, dans le nord de l’actuel Mali, le mil sauvage devient peu à peu une plante cultivée. Sur le site MK36, on en trouve des restes dans la terre de poteries vieilles d’environ 5 000 à 3 900 ans.",
+        "en": "In the Sahara, in the north of present-day Mali, wild pearl millet gradually becomes a crop. At the MK36 site, its remains are found in the clay of pots about 5,000 to 3,900 years old."
+      },
+      "hominin:plainOpen": {
+        "fr": "La date reste large et peu de poteries ont été étudiées. Le mil sauvage était encore présent à côté du mil cultivé.",
+        "en": "The date remains wide and few pots have been studied. Wild millet was still present beside the crop."
       }
     },
     {
@@ -2070,6 +2835,51 @@
       "hominin:plainOpen": {
         "fr": "Ces tortues ont disparu de l’île en moins de 300 ans, sans doute à cause de la chasse et des porcs apportés par les humains. Cela n’est pas démontré.",
         "en": "These turtles vanished from the island in less than 300 years, probably because of hunting and the pigs people brought. This is not demonstrated."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ust-polui",
+      "name": {
+        "fr": "Rennes d’Oust-Polouï (~2 200 à 2 000 ans)",
+        "en": "Reindeer of Ust’-Polui (~2,200 to 2,000 years)"
+      },
+      "hominin:icon": "🦌",
+      "hominin:color": "#60A040",
+      "hominin:dateYearsBP": -2100,
+      "hominin:category": "neolithic",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Losey et al., Journal of Archaeological Method and Theory (2021) 10.1007/s10816-020-09455-w",
+      "description": {
+        "fr": "Des objets en bois de renne, datés d’environ 260 avant notre ère à 140 de notre ère, ressemblent à des pièces de harnais. Des éleveurs nenets ont aidé à les étudier.",
+        "en": "Antler objects, dated to about 260 BCE to 140 CE, look like harness parts. Nenets herders helped to study them."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ust’-Polui, Salekhard, Yamal, Russia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 66.55,
+          "longitude": 66.6
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Aucune pièce n’a été trouvée assemblée, et certaines ne convenaient pas à un usage quotidien selon les éleveurs consultés. L’interprétation vient surtout d’une même équipe.",
+        "en": "No part was found assembled, and some were not suited to daily use according to the herders consulted. The interpretation comes mainly from one team."
+      },
+      "hominin:lastReviewed": "2026-12-30",
+      "hominin:plainTitle": {
+        "fr": "Des rennes pour se déplacer ?",
+        "en": "Reindeer for getting around?"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Nord, dans le nord-ouest de la Sibérie, dans l’actuelle Russie, des humains dressaient peut-être des rennes il y a un peu plus de 2 000 ans. À Oust-Polouï, des objets en bois de renne ressemblent à des pièces de harnais.",
+        "en": "In North Asia, in north-western Siberia, in present-day Russia, people may have been training reindeer a little over 2,000 years ago. At Ust’-Polui, antler objects look like harness parts."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas encore quand ni où le renne a été dressé pour la première fois. Il s’agissait sans doute de quelques animaux, pas de grands troupeaux.",
+        "en": "It is not yet known when or where reindeer were first trained. It probably involved a few animals, not large herds."
       }
     }
   ]
