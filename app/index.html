@@ -9900,12 +9900,12 @@ function tellButtonState() {
   return { on: on, label: on ? uiT('listenStop', 'Stop') : uiT('listen', 'Listen') };
 }
 
-/** A loudspeaker, never the Play triangle: Play tells the story of the view. */
+/** Headphones: the Play triangle tells the story of the view, and the loudspeaker turns the voice on or off. */
 function tellButtonHtml() {
   const s = tellButtonState();
   return '<button type="button" class="tell-species" data-tell-story data-telling="' + s.on + '"' +
     ' title="' + escapeHtmlAttr(s.label) + '" aria-label="' + escapeHtmlAttr(s.label) + '">' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M3 9v6h4l6 5V4L7 9zM15.500 8.100l1.200-1.200a7 7 0 0 1 0 10.200l-1.200-1.200a5.300 5.300 0 0 0 0-7.800z"/>' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/>' +
     '<path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
 }
 
