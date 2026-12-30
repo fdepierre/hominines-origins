@@ -1308,11 +1308,15 @@ async function runUnitTests() {
       const next = document.getElementById('story-next');
       const place = () => { const b = next.getBoundingClientRect(); return b.left + ' ' + b.top; };
       const start = place();
-      const out = { visible: next.getBoundingClientRect().width > 0, inBar: !!next.closest('#tl-title-strip'), moved: 0, texts: [] };
+      placeStorySteps();
+      const middle = (...els) => { const b = els.map((e) => e.getBoundingClientRect()); return (b[0].left + b[b.length - 1].right) / 2; };
+      const offCentre = () => Math.abs(middle(document.getElementById('story-prev'), next) - middle(document.getElementById('voice-subtitle')));
+      const out = { offCentre: 0, visible: next.getBoundingClientRect().width > 0, inBar: !!next.closest('#tl-title-strip'), moved: 0, texts: [] };
       for (let i = 0; i < 4; i++) {
         next.click();
         if (place() !== start) out.moved++;
         out.texts.push(document.getElementById('voice-subtitle').textContent);
+        out.offCentre = Math.max(out.offCentre, offCentre());
       }
       out.playing = isPlaying;
       stopPlay();
@@ -1325,6 +1329,7 @@ async function runUnitTests() {
       return out;
     });
     assert(st.visible && st.inBar && !st.moved, `the buttons stay in the bar of the views (${JSON.stringify(st)})`);
+    assert(st.offCentre <= 1, `the buttons are centred under the text (${JSON.stringify(st)})`);
     assert(st.playing && new Set(st.texts.filter(Boolean)).size === 4, `each press shows its own text at once (${JSON.stringify(st)})`);
   });
 

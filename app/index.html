@@ -1942,7 +1942,8 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 }
 /* In simple view, they come with the story: the map stays clear until Play. */
 .story-step[hidden],
-#story-steps { display: flex; gap: 4px; flex: 0 0 auto; }
+/* In the bar of the views, centred under the text on the map (placeStorySteps). */
+#story-steps { position: absolute; left: var(--story-steps-x, 50%); transform: translateX(-50%); display: flex; gap: 4px; }
 html[data-timeline-view="simple"]:not(.story-started) #story-steps,
 html.demo-active #story-steps { display: none; }
 .story-step[aria-disabled="true"] { color: var(--color-text-muted); cursor: default; }
@@ -1950,8 +1951,12 @@ html.demo-active #story-steps { display: none; }
 .story-step:hover { background: var(--color-primary-highlight); }
 .story-step:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
 .story-step svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
-/* In the bar of the views, at the size of its other buttons. */
 #story-steps .story-step { min-height: 24px; padding: 2px 9px; font-size: 11px; }
+/* Narrow bar: the drawings alone, so that the buttons stay under the text. */
+.steps-tight #story-steps .story-step { justify-content: center; width: 36px; padding: 0; }
+.steps-tight .story-step span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.steps-tight #category-filter-label,
+.steps-tight #voice-label { display: none; }
 #burger-btn.is-shown-pressed { animation: burger-shown-pressed 1.5s ease-in-out both; }
 @keyframes burger-shown-pressed {
   0%, 100% { box-shadow: 0 0 0 0 var(--color-primary); }
@@ -3573,11 +3578,12 @@ html.demo-active .figure-meeting { visibility: hidden; }
     z-index: 56;
   }
   html:not(.demo-active) #tl-title-strip.timeline-header > * { pointer-events: auto; }
-  /* Left end of the handle row, across from the voice button. Only the arrows. */
-  #story-steps { position: absolute; top: -27px; left: 0; gap: 8px; }
-  #story-steps .story-step { position: relative; width: 48px; height: 24px; min-height: 0; padding: 0; }
+  /* On each side of the handle, so under the middle of the text. Only the arrows. */
+  #tl-title-strip.timeline-header > #story-steps { top: -27px; left: 50%; gap: 48px; pointer-events: none; }
+  #story-steps .story-step { position: relative; width: 44px; height: 24px; min-height: 0; padding: 0; }
   html:not([data-mobile-timeline="expanded"]) #story-steps .story-step { height: 36px; }
-  #story-steps .story-step::after { content: ''; position: absolute; width: 48px; height: 40px; }
+  #story-steps .story-step::after { content: ''; position: absolute; width: 44px; height: 40px; }
+  @media (max-width: 374px) { #story-steps .story-step { width: 38px; } }
   html[data-mobile-timeline="expanded"] #needle-wrapper {
     padding-top: 74px;
     touch-action: pan-y;
@@ -10603,7 +10609,27 @@ function playStory(mode) {
   unlockNarration();
 }
 
+/** Previous and Next are centred under the text on the map; where the bar is too narrow, its buttons lose their words. */
+function placeStorySteps() {
+  const strip = document.getElementById('tl-title-strip');
+  const steps = document.getElementById('story-steps');
+  const desc = document.getElementById('tl-app-desc');
+  strip.classList.remove('steps-tight');
+  desc.style.maxWidth = '';
+  if (isMobileViewport() || !steps.offsetWidth) return;
+  const text = document.getElementById('story-bar').getBoundingClientRect();
+  const bar = strip.getBoundingClientRect();
+  if (!text.width) return;
+  strip.style.setProperty('--story-steps-x', Math.round(text.left + text.width / 2 - bar.left) + 'px');
+  const box = steps.getBoundingClientRect();
+  if (box.right + 8 > document.getElementById('category-filter').getBoundingClientRect().left) strip.classList.add('steps-tight');
+  if (desc.offsetWidth) desc.style.maxWidth = Math.max(0, steps.getBoundingClientRect().left - 12 - desc.getBoundingClientRect().left) + 'px';
+}
+
 function initStoryControls() {
+  const placed = new ResizeObserver(placeStorySteps);
+  ['story-bar', 'story-steps', 'tl-title-strip', 'category-filter', 'timeline-view-mode-group']
+    .forEach(function (id) { placed.observe(document.getElementById(id)); });
   const on = function (id, action) { document.getElementById(id).addEventListener('click', action); };
   document.getElementById('side-panel').addEventListener('click', function (e) {
     if (e.target.closest('[data-tell-story]')) toggleCardReading();
