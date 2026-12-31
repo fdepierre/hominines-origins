@@ -1660,8 +1660,8 @@
       "@id": "antecessor",
       "taxon:scientificName": "Homo antecessor",
       "name": {
-        "fr": "Atapuerca — lignée européenne archaïque",
-        "en": "Atapuerca — archaic European lineage"
+        "fr": "Atapuerca — une lignée ancienne d’Europe",
+        "en": "Atapuerca — an ancient lineage of Europe"
       },
       "hominin:periodStart": -1200000,
       "hominin:periodEnd": -770000,
@@ -2337,8 +2337,8 @@
         },
         {
           "name": {
-            "fr": "Proche-Orient",
-            "en": "Near East"
+            "fr": "Asie de l’Ouest",
+            "en": "West Asia"
           },
           "lat": 35,
           "lng": 38,
@@ -3191,8 +3191,8 @@
       "hominin:regions": [
         {
           "name": {
-            "fr": "Levant / Proche-Orient",
-            "en": "Levant / Near East"
+            "fr": "Levant",
+            "en": "Levant"
           },
           "lat": 32,
           "lng": 35.5,
@@ -3388,8 +3388,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "Date de la grande sortie d'Afrique débattue. Des travaux génétiques et écologiques récents placent vers 50 ka l'expansion dont descendent les non-Africains actuels. Des restes au Laos (~77–70 ka) et à Sumatra (73–63 ka), et des outils en Australie (~65 ka), suggèrent des arrivées plus anciennes. Une étude de 2018 juge peu convaincantes les preuves antérieures à 50 ka en Asie du Sud-Est et en Australie ; elle précède la nouvelle datation du Laos (2023). Si ces dates tiennent, ces groupes ont laissé peu ou pas d'ascendance détectable.",
-        "en": "The date of the main Out-of-Africa is debated. Recent genetic and ecological work places the expansion ancestral to living non-Africans at ~50 ka. Remains in Laos (~77–70 ka) and Sumatra (73–63 ka), and tools in Australia (~65 ka), suggest earlier arrivals. A 2018 study finds the evidence before 50 ka in Southeast Asia and Australia not compelling; it predates the new dating in Laos (2023). If these dates hold, these groups left little or no detectable ancestry."
+        "fr": "Date de la grande sortie d'Afrique débattue. Des travaux génétiques et écologiques récents placent vers 50 ka l'expansion dont descendent les populations actuelles issues de la sortie d'Afrique. Des restes au Laos (~77–70 ka) et à Sumatra (73–63 ka), et des outils en Australie (~65 ka), suggèrent des arrivées plus anciennes. Une étude de 2018 juge peu convaincantes les preuves antérieures à 50 ka en Asie du Sud-Est et en Australie ; elle précède la nouvelle datation du Laos (2023). Si ces dates tiennent, ces groupes ont laissé peu ou pas d'ascendance détectable.",
+        "en": "The date of the main Out-of-Africa is debated. Recent genetic and ecological work places the expansion ancestral to the living populations that descend from the Out-of-Africa at ~50 ka. Remains in Laos (~77–70 ka) and Sumatra (73–63 ka), and tools in Australia (~65 ka), suggest earlier arrivals. A 2018 study finds the evidence before 50 ka in Southeast Asia and Australia not compelling; it predates the new dating in Laos (2023). If these dates hold, these groups left little or no detectable ancestry."
       },
       "hominin:regions": [
         {
@@ -3672,8 +3672,8 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Notre espèce vivait dans toute l’Afrique, puis a émigré vers les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
-        "en": "Our species lived across Africa, then migrated to the other continents. People of non-African origin descend mostly from one group. This group left Africa about 50,000 to 60,000 years ago. During this journey, the group had children with Neanderthals."
+        "fr": "Notre espèce vivait dans toute l’Afrique, puis a émigré vers les autres continents. Les personnes dont les ancêtres vivaient hors d’Afrique il y a 50 000 ans descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens.",
+        "en": "Our species lived across Africa, then migrated to the other continents. Some people have ancestors who lived outside Africa 50,000 years ago. These people descend mostly from one group. This group left Africa about 50,000 to 60,000 years ago. During this journey, the group had children with Neanderthals."
       },
       "hominin:plainOpen": {
         "fr": "Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Leur âge est discuté. La couleur de peau est supposée.",
@@ -3684,8 +3684,8 @@
         "en": "Our species lived across Africa, then migrated to the other continents. During these journeys, Homo sapiens had children with Neanderthals."
       },
       "hominin:spokenText": {
-        "fr": "Il y a 100 000 ans, Homo sapiens vivait dans toute l’Afrique. Au Kenya, un enfant a été enterré dans une grotte il y a environ 78 000 ans. Puis notre espèce s’est déployée sur les autres continents. Les personnes d’origine non africaine descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens. Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Mais les chercheurs discutent encore de leur âge. On suppose que ces Homo sapiens avaient la peau très foncée.",
-        "en": "About 100,000 years ago, Homo sapiens lived across Africa. In Kenya, a group buried a child in a cave about 78,000 years ago. Then our species migrated to the other continents. People of non-African origin descend mostly from one group. This group left Africa about 50,000 to 60,000 years ago. During this journey, the group had children with Neanderthals. Older remains and tools, in Asia and Australia, suggest that other groups left earlier. Researchers still debate the age of these remains and tools. The very dark skin of these Homo sapiens is an assumption."
+        "fr": "Il y a 100 000 ans, Homo sapiens vivait dans toute l’Afrique. Au Kenya, un enfant a été enterré dans une grotte il y a environ 78 000 ans. Puis notre espèce s’est déployée sur les autres continents. Les personnes dont les ancêtres vivaient hors d’Afrique il y a 50 000 ans descendent surtout d’un groupe parti il y a environ 50 000 à 60 000 ans. En chemin, il a eu des enfants avec des Néandertaliens. Des restes et des outils plus anciens, en Asie et en Australie, suggèrent des départs antérieurs. Mais les chercheurs discutent encore de leur âge. On suppose que ces Homo sapiens avaient la peau très foncée.",
+        "en": "About 100,000 years ago, Homo sapiens lived across Africa. In Kenya, a group buried a child in a cave about 78,000 years ago. Then our species migrated to the other continents. Some people have ancestors who lived outside Africa 50,000 years ago. These people descend mostly from one group. This group left Africa about 50,000 to 60,000 years ago. During this journey, the group had children with Neanderthals. Older remains and tools, in Asia and Australia, suggest that other groups left earlier. Researchers still debate the age of these remains and tools. The very dark skin of these Homo sapiens is an assumption."
       }
     },
     {
@@ -4610,8 +4610,8 @@
           "lat": 57.3,
           "lng": 69,
           "note": {
-            "fr": "Plus ancien génome H. sapiens non-africain — 45 ka",
-            "en": "Oldest non-African H. sapiens genome — 45 ka"
+            "fr": "Plus ancien génome H. sapiens connu hors d’Afrique — 45 ka",
+            "en": "Oldest H. sapiens genome known outside Africa — 45 ka"
           }
         },
         {
@@ -5576,16 +5576,16 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Après la dernière période glaciaire, les Européens vivaient encore de chasse, de pêche et de cueillette. Leur aspect variait. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs ; en Scandinavie, d’autres avaient la peau claire.",
-        "en": "After the last ice age, the Homo sapiens of Europe still lived by hunting, fishing and gathering. Their skin and eye colours varied. A man from Spain probably had dark skin and light eyes. In Scandinavia, other Homo sapiens had light skin."
+        "fr": "Après la dernière période glaciaire, nous, les Homo sapiens, vivions en Europe de chasse, de pêche et de cueillette. Notre aspect variait. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs ; en Scandinavie, d’autres avaient la peau claire.",
+        "en": "After the last ice age, we, Homo sapiens, lived in Europe by hunting, fishing and gathering. Our skin and eye colours varied. A man from Spain probably had dark skin and light eyes. In Scandinavia, other Homo sapiens had light skin."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas pourquoi les yeux clairs se sont répandus avant la peau claire dans l’ouest de l’Europe.",
         "en": "In western Europe, light eyes became common before light skin. Researchers do not know why."
       },
       "hominin:spokenText": {
-        "fr": "La période glaciaire se termine. Dans toutes les régions, nous, les Homo sapiens, vivons encore de chasse, de pêche et de cueillette. Dans l’est de l’actuelle Russie, près du fleuve Amour, nous préparons déjà du poisson dans des poteries. Au Mexique, une adolescente est tombée au fond d’une grotte il y a 12 000 à 13 000 ans. Au Niger, des pêcheurs et des chasseurs vivront plus tard au bord d’un lac, dans un Sahara plus humide. En Europe, nous avons des arcs, des flèches et des pirogues. Les couleurs de peau et d’yeux y variaient. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs. En Scandinavie, d’autres avaient la peau claire. Dans l’ouest de l’Europe, les yeux clairs se sont répandus avant la peau claire. On ne sait pas pourquoi.",
-        "en": "The ice age ended. In every region, we, Homo sapiens, still lived by hunting, fishing and gathering. In the east of present-day Russia, near the Amur River, we already prepared fish in pottery. In Mexico, a teenage girl fell into a cave about 12,000 to 13,000 years ago. Later, in Niger, fishers and hunters lived beside a lake, when the Sahara was wetter. In Europe, we had bows, arrows and canoes made from tree trunks. Skin and eye colours varied there. A man from Spain probably had dark skin and light eyes. In Scandinavia, other Homo sapiens had light skin. In western Europe, light eyes became common before light skin. Researchers do not know why."
+        "fr": "La période glaciaire se termine. Dans toutes les régions, nous, les Homo sapiens, vivons de chasse, de pêche et de cueillette. Dans l’est de l’actuelle Russie, près du fleuve Amour, nous préparons déjà du poisson dans des poteries. Au Mexique, une adolescente est tombée au fond d’une grotte il y a 12 000 à 13 000 ans. Au Niger, des pêcheurs et des chasseurs vivront plus tard au bord d’un lac, dans un Sahara plus humide. En Europe, nous avons des arcs, des flèches et des pirogues. Les couleurs de peau et d’yeux y variaient. Un homme trouvé en Espagne avait probablement la peau foncée et les yeux clairs. En Scandinavie, d’autres avaient la peau claire. Dans l’ouest de l’Europe, les yeux clairs se sont répandus avant la peau claire. On ne sait pas pourquoi.",
+        "en": "The ice age ended. In every region, we, Homo sapiens, lived by hunting, fishing and gathering. In the east of present-day Russia, near the Amur River, we already prepared fish in pottery. In Mexico, a teenage girl fell into a cave about 12,000 to 13,000 years ago. Later, in Niger, fishers and hunters lived beside a lake, when the Sahara was wetter. In Europe, we had bows, arrows and canoes made from tree trunks. Skin and eye colours varied there. A man from Spain probably had dark skin and light eyes. In Scandinavia, other Homo sapiens had light skin. In western Europe, light eyes became common before light skin. Researchers do not know why."
       }
     },
     {
@@ -5593,8 +5593,8 @@
       "@id": "sapiens-neolithic",
       "taxon:scientificName": "Homo sapiens",
       "name": {
-        "fr": "Europe et Proche-Orient : agriculture et peau",
-        "en": "Europe and Near East: farming and skin"
+        "fr": "Europe et Asie de l’Ouest : agriculture et peau",
+        "en": "Europe and West Asia: farming and skin"
       },
       "hominin:periodStart": -10000,
       "hominin:periodEnd": -5000,
@@ -5692,8 +5692,8 @@
         },
         {
           "name": {
-            "fr": "Proche-Orient (Croissant fertile)",
-            "en": "Near East (Fertile Crescent)"
+            "fr": "Asie de l’Ouest (Croissant fertile)",
+            "en": "West Asia (Fertile Crescent)"
           },
           "lat": 39,
           "lng": 33,
@@ -5870,8 +5870,8 @@
         }
       ],
       "hominin:plainText": {
-        "fr": "Les chasseurs-cueilleurs vivaient de chasse, de pêche et de plantes sauvages. Puis nous, les Homo sapiens, commençons à semer, à récolter et à élever des animaux, au Proche-Orient et, séparément, dans d’autres régions du monde. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. Ils y rencontrent des chasseurs-cueilleurs : les deux groupes se côtoient longtemps et se mêlent peu à peu. Ötzi, l’homme des glaces, est proche de ces paysans. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
-        "en": "Before this period, we, Homo sapiens, lived by hunting, fishing and gathering wild plants. Then we began to grow plants and raise animals in the Near East. This also began separately in other regions of the world. In Europe, the first farmers descended mostly from families from present-day Turkey. These farmers met hunter-gatherers in Europe. The two groups lived close to each other for a long time, and they gradually mixed. Ötzi, the Iceman, was related to these farmers. His skin was probably darker than the skin of Europeans today."
+        "fr": "Les chasseurs-cueilleurs vivaient de chasse, de pêche et de plantes sauvages. Puis nous, les Homo sapiens, commençons à semer, à récolter et à élever des animaux, en Asie de l’Ouest et, séparément, dans d’autres régions du monde. En Europe, les premiers paysans descendent surtout de familles venues de l’actuelle Turquie. Ils y rencontrent des chasseurs-cueilleurs : les deux groupes se côtoient longtemps et se mêlent peu à peu. Ötzi, l’homme des glaces, est proche de ces paysans. Il avait sans doute la peau plus foncée que les Européens d’aujourd’hui.",
+        "en": "Before this period, we, Homo sapiens, lived by hunting, fishing and gathering wild plants. Then we began to grow plants and raise animals in West Asia. This also began separately in other regions of the world. In Europe, the first farmers descended mostly from families from present-day Turkey. These farmers met hunter-gatherers in Europe. The two groups lived close to each other for a long time, and they gradually mixed. Ötzi, the Iceman, was related to these farmers. His skin was probably darker than the skin of Europeans today."
       },
       "hominin:plainOpen": {
         "fr": "La nourriture devient moins variée, et des os de paysans portent des marques de carences ou de maladies. Mais leur santé change d’un village à l’autre. Ils semblent plus petits que les groupes d’avant : on ne sait pas si l’agriculture en est la cause.",
@@ -6543,8 +6543,8 @@
         "en": "In several regions of the world, we built cities, worked metals and began to write. In the Pacific, we reached new islands. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
       },
       "hominin:spokenText": {
-        "fr": "Il y a environ 5 000 ans, nous, les Homo sapiens, écrivons déjà sur de l’argile, dans le sud de l’actuel Irak. Plus tard, nous gravons des questions sur des os, en Chine, et nous peignons des signes sur des murs, au Guatemala. Nous bâtissons aussi. Au Kenya, des éleveurs construisent un grand cimetière. Au Pakistan, une ville a un réseau pour évacuer l’eau. En Angleterre, des agriculteurs dressent les pierres de Stonehenge. Nous travaillons les métaux : de l’or au Pérou, du bronze en Thaïlande. Près du lac Baïkal, en Sibérie, nous vivons encore de la chasse et de la pêche. Et il y a environ 3 000 ans, nous arrivons par la mer au Vanuatu, dans le Pacifique. Nos façons de vivre sont très variées, et nos couleurs de peau aussi.",
-        "en": "About 5,000 years ago, we, Homo sapiens, already wrote on clay in the south of present-day Iraq. Later, we carved questions on bones in China. We also painted signs on walls in Guatemala. We built large places too. In Kenya, herders built a large cemetery. In Pakistan, a city had a network that carried water away. In England, farmers erected the stones of Stonehenge. We worked metals. We used gold in Peru and bronze in Thailand. Near Lake Baikal, in Siberia, we still lived from hunting and fishing. About 3,000 years ago, we arrived by sea in Vanuatu, in the Pacific. Our ways of life were very varied. Our skin colours were very varied too."
+        "fr": "Il y a environ 5 000 ans, nous, les Homo sapiens, écrivons déjà sur de l’argile, dans le sud de l’actuel Irak. Plus tard, nous gravons des questions sur des os, en Chine, et nous peignons des signes sur des murs, au Guatemala. Nous bâtissons aussi. Au Kenya, des éleveurs construisent un grand cimetière. Au Pakistan, une ville a un réseau pour évacuer l’eau. En Angleterre, des agriculteurs dressent les pierres de Stonehenge. Nous travaillons les métaux : de l’or au Pérou, du bronze en Thaïlande. Près du lac Baïkal, en Sibérie, nous vivons de la chasse et de la pêche. Et il y a environ 3 000 ans, nous arrivons par la mer au Vanuatu, dans le Pacifique. Nos façons de vivre sont très variées, et nos couleurs de peau aussi.",
+        "en": "About 5,000 years ago, we, Homo sapiens, already wrote on clay in the south of present-day Iraq. Later, we carved questions on bones in China. We also painted signs on walls in Guatemala. We built large places too. In Kenya, herders built a large cemetery. In Pakistan, a city had a network that carried water away. In England, farmers erected the stones of Stonehenge. We worked metals. We used gold in Peru and bronze in Thailand. Near Lake Baikal, in Siberia, we lived from hunting and fishing. About 3,000 years ago, we arrived by sea in Vanuatu, in the Pacific. Our ways of life were very varied. Our skin colours were very varied too."
       }
     }
   ]
