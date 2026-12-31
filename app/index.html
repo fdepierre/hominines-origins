@@ -4172,7 +4172,7 @@ const REGIONAL_LANES = [
   },
   {
     id: 'reg-europe',
-    memberIds: ['sapiens-upper-paleo', 'sapiens-mesolithic', 'sapiens-bronze'],
+    memberIds: ['sapiens-upper-paleo', 'sapiens-mesolithic'],
     laneLabel: { fr: 'Europe', en: 'Europe' },
     label: [49, 14],
     bounds: [[-11, 35], [42, 66]],
@@ -4183,6 +4183,13 @@ const REGIONAL_LANES = [
         source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
         fr: 'Peau foncée, supposée : elle l’est chez presque toutes les personnes un peu plus récentes étudiées en Europe et en Sibérie.',
         en: 'Dark skin, inferred: it is dark in almost all the slightly more recent people studied in Europe and Siberia.',
+      },
+      {
+        from: -5000,
+        color: '#5a2e10', // same tone as the sapiens-bronze card
+        source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
+        fr: 'Peau foncée : la couleur la plus fréquente chez 54 personnes étudiées en Europe et en Asie. D’autres avaient la peau intermédiaire ou claire.',
+        en: 'Dark skin: the most common colour in 54 people studied in Europe and Asia. Others had intermediate or light skin.',
       },
     ],
     note: {
@@ -16784,16 +16791,16 @@ const _EMBEDDED_SPECIES = {
       "hominin:color": "#A06020",
       "hominin:lane": 4,
       "hominin:heightM": {
-        "fr": "~167 cm (Europe)",
-        "en": "~167 cm (Europe)"
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:heightF": {
-        "fr": "~156 cm (Europe)",
-        "en": "~156 cm (Europe)"
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:weightM": {
-        "fr": "~65–70 kg",
-        "en": "~65–70 kg"
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "~1 400 cm³",
@@ -16845,69 +16852,152 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:tools": [
         {
-          "fr": "Travail des métaux",
-          "en": "Metalworking"
+          "fr": "Travail des métaux (or, bronze)",
+          "en": "Metalworking (gold, bronze)"
         },
         {
-          "fr": "Chars de combat",
-          "en": "War chariots"
+          "fr": "Écriture (Irak, Chine, Guatemala actuels)",
+          "en": "Writing (present-day Iraq, China, Guatemala)"
         },
         {
-          "fr": "Écriture (cunéiforme, hiéroglyphes)",
-          "en": "Writing (cuneiform, hieroglyphs)"
+          "fr": "Villes et grands monuments",
+          "en": "Cities and large monuments"
         },
         {
-          "fr": "Navigation avancée",
-          "en": "Advanced navigation"
+          "fr": "Voyages en haute mer (Pacifique)",
+          "en": "Journeys across the open sea (Pacific)"
         },
         {
-          "fr": "Commerce longue distance",
+          "fr": "Commerce sur de longues distances",
           "en": "Long-distance trade"
         }
       ],
       "hominin:debate": {
-        "fr": "Deux études de l’ADN ancien donnent des images différentes, qui ne sont pas conciliées ici. Pour Allentoft et al. (2015), une variante génétique de peau claire est déjà presque générale en Europe au début de cette période. Avec une autre méthode, Perretti et al. (2025) prédisent encore une peau sombre chez 28 des 54 individus étudiés en Europe et en Asie. La part des migrations, de la sélection et du hasard dans cet éclaircissement est toujours discutée.",
-        "en": "Two ancient DNA studies give different pictures, which are not reconciled here. For Allentoft et al. (2015), one genetic variant for light skin is already almost general in Europe early in this period. With another method, Perretti et al. (2025) still predict dark skin in 28 of the 54 individuals studied in Europe and Asia. The share of migration, selection and chance in this lightening is still discussed."
+        "fr": "Deux études de l’ADN ancien donnent des images différentes, qui ne sont pas conciliées ici. Pour Allentoft et al. (2015), une variante génétique de peau claire est déjà presque générale en Europe au début de cette période. Avec une autre méthode, Perretti et al. (2025) prédisent encore une peau sombre chez 28 des 54 individus étudiés en Europe et en Asie. La part des migrations, de la sélection et du hasard dans cet éclaircissement est toujours discutée. Ces deux études portent sur l’Europe et l’Asie : elles ne décrivent pas les autres régions du monde.",
+        "en": "Two ancient DNA studies give different pictures, which are not reconciled here. For Allentoft et al. (2015), one genetic variant for light skin is already almost general in Europe early in this period. With another method, Perretti et al. (2025) still predict dark skin in 28 of the 54 individuals studied in Europe and Asia. The share of migration, selection and chance in this lightening is still discussed. These two studies concern Europe and Asia: they do not describe the other regions of the world."
       },
       "hominin:regions": [
         {
           "name": {
-            "fr": "Europe",
-            "en": "Europe"
+            "fr": "Asie centrale",
+            "en": "Central Asia"
           },
-          "lat": 52,
-          "lng": 18,
-          "radius": 2000000,
-          "note": {
-            "fr": "Peau claire généralisée en Europe du Nord",
-            "en": "Light skin widespread in Northern Europe"
-          }
-        },
-        {
-          "name": {
-            "fr": "Steppes pontiques",
-            "en": "Pontic steppes"
-          },
-          "lat": 48,
-          "lng": 40,
+          "lat": 45,
+          "lng": 68,
           "radius": 1200000,
           "note": {
-            "fr": "Yamna / Cordé — migrants des steppes",
-            "en": "Yamnaya / Corded Ware — steppe migrants"
+            "fr": "Blé et millet utilisés par des éleveurs mobiles, dans l’actuel Kazakhstan — ~4,8 à 4,1 ka",
+            "en": "Wheat and millet used by mobile herders, in present-day Kazakhstan — ~4.8 to 4.1 ka"
           }
         }
       ],
       "hominin:fossilSites": [
         {
           "name": {
-            "fr": "Hallstatt (Autriche)",
-            "en": "Hallstatt (Austria)"
+            "fr": "Lothagam Nord (Kenya)",
+            "en": "Lothagam North (Kenya)"
           },
-          "lat": 47.56,
-          "lng": 13.65,
+          "lat": 3.0,
+          "lng": 36.05,
           "note": {
-            "fr": "Usage du fer — ~2 800 ans",
-            "en": "Use of iron — ~2,800 years"
+            "fr": "Grand cimetière construit par des éleveurs — ~5 à 4,1 ka",
+            "en": "Large cemetery built by herders — ~5 to 4.1 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Our (Irak)",
+            "en": "Ur (Iraq)"
+          },
+          "lat": 30.96,
+          "lng": 46.1,
+          "note": {
+            "fr": "Ville habitée aussi hors de ses murs — ~5 à 3,8 ka",
+            "en": "City also inhabited outside its walls — ~5 to 3.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Stonehenge (Angleterre)",
+            "en": "Stonehenge (England)"
+          },
+          "lat": 51.18,
+          "lng": -1.83,
+          "note": {
+            "fr": "Monument construit en plusieurs étapes par des agriculteurs — ~5 à 3,5 ka",
+            "en": "Monument built in several stages by farmers — ~5 to 3.5 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Caballete (Pérou)",
+            "en": "Caballete (Peru)"
+          },
+          "lat": -10.6,
+          "lng": -77.7,
+          "note": {
+            "fr": "Six grandes plateformes — ~5 à 3,8 ka",
+            "en": "Six large platforms — ~5 to 3.8 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Mohenjo-daro (Pakistan)",
+            "en": "Mohenjo-daro (Pakistan)"
+          },
+          "lat": 27.33,
+          "lng": 68.14,
+          "note": {
+            "fr": "Ville avec un réseau pour évacuer l’eau — ~4,6 à 3,9 ka",
+            "en": "City with a network that carried water away — ~4.6 to 3.9 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Yinxu (Chine)",
+            "en": "Yinxu (China)"
+          },
+          "lat": 36.13,
+          "lng": 114.31,
+          "note": {
+            "fr": "Signes gravés sur des os, plus ancienne écriture chinoise connue — ~3,2 ka",
+            "en": "Signs carved on bones, the earliest known Chinese writing — ~3.2 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Ban Chiang (Thaïlande)",
+            "en": "Ban Chiang (Thailand)"
+          },
+          "lat": 17.41,
+          "lng": 103.24,
+          "note": {
+            "fr": "Objets en bronze dans des tombes — ~3 ka, ou ~4 ka selon une autre équipe",
+            "en": "Bronze objects in graves — ~3 ka, or ~4 ka for another team"
+          }
+        },
+        {
+          "name": {
+            "fr": "Teouma (Vanuatu)",
+            "en": "Teouma (Vanuatu)"
+          },
+          "lat": -17.79,
+          "lng": 168.39,
+          "note": {
+            "fr": "Cimetière des premiers habitants connus, arrivés par la mer — ~3 ka",
+            "en": "Cemetery of the first known inhabitants, who arrived by sea — ~3 ka"
+          }
+        },
+        {
+          "name": {
+            "fr": "Oust-Polouï (Russie)",
+            "en": "Ust’-Polui (Russia)"
+          },
+          "lat": 66.55,
+          "lng": 66.6,
+          "note": {
+            "fr": "Objets qui ressemblent à des pièces de harnais pour rennes — ~2,2 à 1,8 ka",
+            "en": "Objects that look like parts of reindeer harness — ~2.2 to 1.8 ka"
           }
         }
       ],
@@ -17260,23 +17350,93 @@ const _EMBEDDED_SPECIES = {
           "name": "Perretti et al. (2025) 10.1073/pnas.2502158122",
           "identifier": "10.1073/pnas.2502158122",
           "hominin:supports": "pigmentation"
+        },
+        {
+          "name": "Baten et al. (2026) 10.1073/pnas.2606828123",
+          "identifier": "10.1073/pnas.2606828123",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Stock et al. (2023) 10.1073/pnas.2209482119",
+          "identifier": "10.1073/pnas.2209482119",
+          "hominin:supports": "biometrics"
+        },
+        {
+          "name": "Kelley et al. (2025) 10.15184/aqy.2024.165",
+          "identifier": "10.15184/aqy.2024.165",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Liu et al. (2020) 10.1017/RDC.2020.90",
+          "identifier": "10.1017/RDC.2020.90",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Stuart et al. (2022) 10.1126/sciadv.abl9290",
+          "identifier": "10.1126/sciadv.abl9290",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Aldenderfer et al. (2008) 10.1073/pnas.0710937105",
+          "identifier": "10.1073/pnas.0710937105",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Higham et al. (2015) 10.1371/journal.pone.0137542",
+          "identifier": "10.1371/journal.pone.0137542",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Scott et al. (2021) 10.1073/pnas.2014956117",
+          "identifier": "10.1073/pnas.2014956117",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Hildebrand et al. (2018) 10.1073/pnas.1721975115",
+          "identifier": "10.1073/pnas.1721975115",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Hammer & Di Michele (2023) 10.1086/725907",
+          "identifier": "10.1086/725907",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Green (2021) 10.1007/s10814-020-09147-9",
+          "identifier": "10.1007/s10814-020-09147-9",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Haas et al. (2013) 10.1073/pnas.1219425110",
+          "identifier": "10.1073/pnas.1219425110",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Kinaston et al. (2014) 10.1371/journal.pone.0090376",
+          "identifier": "10.1371/journal.pone.0090376",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Spengler et al. (2014) 10.1098/rspb.2013.3382",
+          "identifier": "10.1098/rspb.2013.3382",
+          "hominin:supports": "behavior"
         }
       ],
       "hominin:plainText": {
-        "fr": "Dans certaines régions, nous, les Homo sapiens, travaillons les métaux et l’écriture se répand. L’ADN montre de grandes migrations en Europe et en Asie. En Europe, la peau claire devient plus courante, mais ailleurs dans le monde les couleurs de peau restent très variées.",
-        "en": "In some regions, we, Homo sapiens, worked metals, and writing appeared. DNA shows large migrations in Europe and Asia. DNA is the molecule that carries genes. In Europe, light skin became more common. In other regions of the world, skin colours remained very varied."
+        "fr": "Dans plusieurs régions du monde, nous, les Homo sapiens, bâtissons des villes, travaillons les métaux et commençons à écrire. Ailleurs, nous vivons aussi de l’élevage, de la chasse ou de la pêche. L’ADN montre de grands déplacements, par exemple en Europe, en Asie, en Afrique et dans le Pacifique. Dans le monde, les couleurs de peau restent très variées.",
+        "en": "In several regions of the world, we, Homo sapiens, built cities, worked metals and began to write. In other regions, we also lived from herding, hunting or fishing. DNA shows large movements, for example in Europe, Asia, Africa and the Pacific. DNA is the molecule that carries genes. Across the world, skin colours remained very varied."
       },
       "hominin:plainOpen": {
-        "fr": "Pourquoi la peau s’est-elle éclaircie en Europe ? Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun.",
-        "en": "Skin became lighter in Europe. The causes may be migration, chance, or an advantage in places with little sunlight. Researchers still debate the role of each cause."
+        "fr": "L’agriculture et les villes ont-elles changé notre corps ? La taille a changé avec le temps dans plusieurs régions, mais l’agriculture n’en est pas la seule cause. Les chercheurs en discutent encore les raisons.",
+        "en": "Did farming and cities change our bodies? Body height changed over time in several regions. Farming was not the only cause. Researchers still debate the causes."
       },
       "hominin:storyText": {
-        "fr": "En Europe, la peau claire devient plus courante. Ailleurs, les couleurs de peau restent très variées. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
-        "en": "In Europe, light skin became more common. In other regions, skin colours remained very varied. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
+        "fr": "Dans plusieurs régions du monde, nous bâtissons des villes, travaillons les métaux et commençons à écrire. Dans le Pacifique, nous atteignons de nouvelles îles. Nous sommes tous des Homo sapiens, une seule espèce. Nous venons d’Afrique, et nous peuplons toute la Terre.",
+        "en": "In several regions of the world, we built cities, worked metals and began to write. In the Pacific, we reached new islands. We are all Homo sapiens, one single species. We come from Africa, and we live all over the Earth."
       },
       "hominin:spokenText": {
-        "fr": "Qui a bâti Stonehenge, en Angleterre ? Des agriculteurs, qui élevaient surtout des porcs et des vaches. Leurs plus grandes pierres ont été dressées il y a environ 4 500 ans. Leurs ancêtres venaient en grande partie des bords de la mer Égée. Ils avaient peut-être la peau assez foncée, mais on n’a pas leur ADN. Dans d’autres régions, nous, les Homo sapiens, travaillons déjà les métaux. L’écriture se répand dans certaines régions, et le commerce se fait sur de longues distances. En Europe, au début de cette période, les hommes mesuraient environ un mètre soixante-sept, et les femmes un mètre cinquante-six. La peau claire y devient plus courante. Migrations, hasard ou avantage face au manque de soleil : les chercheurs étudient encore la part de chacun. Ailleurs dans le monde, les couleurs de peau restent très variées, et les yeux bruns sont les plus fréquents.",
-        "en": "Farmers built Stonehenge, in England. These farmers raised mostly pigs and cattle. They erected the largest stones about 4,500 years ago. Their ancestors came largely from the shores of the Aegean Sea. These farmers may have had fairly dark skin, but researchers do not have their DNA. In other regions, we, Homo sapiens, already worked metals. Writing appeared in some regions, and trade covered long distances. In Europe, at the start of this period, men were about 167 centimetres tall, and women were about 156 centimetres tall. Light skin became more common there. The causes may be migration, chance, or an advantage in places with little sunlight. Researchers still study the role of each cause. In the rest of the world, skin colours remained very varied, and brown eyes were the most common."
+        "fr": "Il y a environ 5 000 ans, nous, les Homo sapiens, écrivons déjà sur de l’argile, dans le sud de l’actuel Irak. Plus tard, nous gravons des questions sur des os, en Chine, et nous peignons des signes sur des murs, au Guatemala. Nous bâtissons aussi. Au Kenya, des éleveurs construisent un grand cimetière. Au Pakistan, une ville a un réseau pour évacuer l’eau. En Angleterre, des agriculteurs dressent les pierres de Stonehenge. Nous travaillons les métaux : de l’or au Pérou, du bronze en Thaïlande. Près du lac Baïkal, en Sibérie, nous vivons encore de la chasse et de la pêche. Et il y a environ 3 000 ans, nous arrivons par la mer au Vanuatu, dans le Pacifique. Nos façons de vivre sont très variées, et nos couleurs de peau aussi.",
+        "en": "About 5,000 years ago, we, Homo sapiens, already wrote on clay in the south of present-day Iraq. Later, we carved questions on bones in China. We also painted signs on walls in Guatemala. We built large places too. In Kenya, herders built a large cemetery. In Pakistan, a city had a network that carried water away. In England, farmers erected the stones of Stonehenge. We worked metals. We used gold in Peru and bronze in Thailand. Near Lake Baikal, in Siberia, we still lived from hunting and fishing. About 3,000 years ago, we arrived by sea in Vanuatu, in the Pacific. Our ways of life were very varied. Our skin colours were very varied too."
       }
     }
   ]
@@ -21418,7 +21578,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '4a5ef85099a0';
+const DATA_VERSION = '5542d76978b6';
 async function loadData() {
   let sj, ej;
   try {
