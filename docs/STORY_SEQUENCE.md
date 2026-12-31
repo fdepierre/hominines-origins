@@ -102,7 +102,7 @@ During Play, Previous and Next go from one scene to the next; outside Play, from
 
 The other *Homo sapiens* movements are told in the *Homo sapiens* view, region by region.
 
-## *Homo sapiens*: 57 scenes
+## *Homo sapiens*: 61 scenes
 
 Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period opens with its shared text, without an arrow.
 
@@ -111,77 +111,81 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
 | 1 | 315,000 | all | shared text | none |
-| 2 | 300,000 | Africa | In North Africa, the oldest known Homo sapiens live at Jebel… | none |
-| 3 | 300,000 | other regions | In the other regions, no trace is kept here. Fossils have… | none |
+| 2 | 300,000 | Africa | In North Africa, the oldest known Homo sapiens lived at Jebel… | none |
+| 3 | 300,000 | other regions | This application shows no trace of Homo sapiens in the other… | none |
 
 ### Peopling the Earth
 
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
 | 1 | 130,000 | all | shared text | none |
-| 2 | 130,000 | West Asia | In the Levant, we, Homo sapiens, live at Skhul and Qafzeh… | `sapiens-levant / 0` |
-| 3 | 75,000 | Africa | In southern Africa, we, Homo sapiens, pierce shells at Blombos, South… | none |
-| 4 | 70,000 | Africa | Then groups leave Africa for the other continents. Studies date this… | `sapiens-dispersal / 0` |
-| 5 | 55,000 | West Asia | Another presence is known at Manot, also in the Levant, about… | none |
-| 6 | 50,000 | South Asia | One team argues that groups from East Africa follow the coasts… | `sapiens-dispersal / 2` |
-| 7 | 50,000 | South Asia | In Sri Lanka, we, Homo sapiens, live in Fa-Hien cave about… | none |
-| 8 | 50,000 | Southeast Asia | We, Homo sapiens, live in Southeast Asia 50,000 years ago. Some… | none |
-| 9 | 50,000 | Oceania | Groups from Southeast Asia reach Australia. The date is debated: about… | `sapiens-dispersal / 1` |
-| 10 | 45,000 | Europe | In Western Europe, we, Homo sapiens, live at Ranis, Germany, about… | none |
-| 11 | 45,000 | Europe | Other groups arrive from Southwest Asia, about 45,000 to 38,000 years… | `sapiens-upper-paleo / 1` |
-| 12 | 45,000 | Central Asia | In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years… | none |
-| 13 | 45,000 | Siberia | In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000… | `sapiens-upper-paleo / 0` |
-| 14 | 40,000 | East Asia | In northern China, a person lives at Tianyuan, near Beijing, about… | none |
-| 15 | 23,000 | Americas | Groups go from Siberia to Alaska, when the sea is lower.… | `sapiens-americas / 0` |
-| 16 | 16,000 | Americas | They may go south along the Pacific coast.… | `sapiens-americas / 1` |
-| 17 | 15,000 | Americas | Then groups reach South America, about 15,500 to 14,000 years ago.… | `sapiens-americas / 3` |
-| 18 | 13,500 | Americas | In North America, we, Homo sapiens, live at least 13,500 years… | none |
-| 19 | 13,000 | Americas | Other groups reach eastern Brazil and southern Patagonia.… | `sapiens-americas / 4`, `sapiens-americas / 5` |
+| 2 | 130,000 | West Asia | In the Levant, we, Homo sapiens, lived at Skhul and Qafzeh… | `sapiens-levant / 0` |
+| 3 | 75,000 | Africa | In southern Africa, we, Homo sapiens, pierced shells at Blombos, South… | none |
+| 4 | 70,000 | Africa | Then groups left Africa for the other continents. Studies date this… | `sapiens-dispersal / 0` |
+| 5 | 55,000 | West Asia | We, Homo sapiens, were also present at Manot, in the Levant,… | none |
+| 6 | 50,000 | South Asia | One team argues that groups from East Africa followed the coasts… | `sapiens-dispersal / 2` |
+| 7 | 50,000 | South Asia | In Sri Lanka, we, Homo sapiens, lived in Fa-Hien Cave about… | none |
+| 8 | 50,000 | Southeast Asia | We, Homo sapiens, lived in Southeast Asia 50,000 years ago. Some… | none |
+| 9 | 50,000 | Oceania | Groups from Southeast Asia reached Australia. Researchers still debate the date.… | `sapiens-dispersal / 1` |
+| 10 | 45,000 | Europe | In Western Europe, we, Homo sapiens, lived at Ranis, Germany, about… | none |
+| 11 | 45,000 | Europe | Other groups arrived from Southwest Asia, about 45,000 to 38,000 years… | `sapiens-upper-paleo / 1` |
+| 12 | 45,000 | Central Asia | In eastern Kazakhstan, tools from Ushbulak are about 45,000 years old.… | none |
+| 13 | 45,000 | Siberia | In western Siberia, Russia, a man lived at Ust’-Ishim about 45,000… | `sapiens-upper-paleo / 0` |
+| 14 | 45,000 | East Asia | We, Homo sapiens, may have reached East Asia from the south. DNA… | `sapiens-dispersal / 3` |
+| 15 | 45,000 | East Asia | Another route is possible, in the north, from the Altai… | `sapiens-upper-paleo / 2` |
+| 16 | 40,000 | East Asia | In northern China, a person lived at Tianyuan, near Beijing, about… | none |
+| 17 | 38,000 | East Asia | About 38,000 years ago, we, Homo sapiens, crossed the sea to… | `sapiens-upper-paleo / 3` |
+| 18 | 23,000 | Americas | Groups went from Siberia to Alaska, when the sea was lower.… | `sapiens-americas / 0` |
+| 19 | 16,000 | Americas | These groups may have gone south along the Pacific coast. | `sapiens-americas / 1` |
+| 20 | 15,000 | Americas | Then groups reached South America, about 15,500 to 14,000 years ago. | `sapiens-americas / 3` |
+| 21 | 13,500 | Americas | In North America, we, Homo sapiens, lived at least 13,500 years… | none |
+| 22 | 13,000 | Americas | Other groups reached eastern Brazil and southern Patagonia. | `sapiens-americas / 4`, `sapiens-americas / 5` |
 
 ### Growing and herding
 
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
 | 1 | 11,700 | all | shared text | none |
-| 2 | 11,000 | West Asia | In the Levant, still-wild cereals are grown, for example at Jerf… | none |
-| 3 | 10,000 | Americas | In Amazonia, manioc and squash are grown in the Llanos de… | none |
-| 4 | 9,000 | Europe | Farmers arrive in Europe from Anatolia.… | `sapiens-neolithic / 0` |
-| 5 | 9,000 | Europe | In Western Europe, hunter-gatherers still live near them thousands of years… | none |
-| 6 | 8,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, hunt deer and fish… | none |
-| 7 | 8,000 | East Asia | In northern China, millet is grown. In eastern China, near the… | none |
-| 8 | 8,000 | Southeast Asia | In the islands of Southeast Asia, hunter-gatherers of Timor and Alor… | none |
-| 9 | 7,000 | Africa | In the Sahara, greener then, herders use milk at Takarkori, Libya,… | none |
-| 10 | 7,000 | Africa | In northern Morocco, farmers from the Iberian Peninsula mix with the… | `sapiens-africa-later / 2` |
-| 11 | 7,000 | South Asia | In the Indus region, we, Homo sapiens, live by farming at… | none |
-| 12 | 7,000 | Oceania | In Melanesia, we, Homo sapiens, grow bananas and yams at Kuk,… | none |
-| 13 | 6,700 | Africa | On the coast of Morocco, some people have mostly ancestors from… | `sapiens-africa-later / 3` |
-| 14 | 6,000 | East Asia | Farmers from the Yellow River region settle in the high valleys… | `sapiens-neolithic / 1` |
-| 15 | 5,500 | Central Asia | In the steppes of northern Kazakhstan, at Botai, we, Homo sapiens,… | none |
+| 2 | 11,000 | West Asia | In the Levant, we, Homo sapiens, grew cereals that were still… | none |
+| 3 | 10,000 | Americas | In Amazonia, we, Homo sapiens, grew manioc and squash in the… | none |
+| 4 | 9,000 | Europe | Farmers arrived in Europe from Anatolia (Turkey). | `sapiens-neolithic / 0` |
+| 5 | 9,000 | Europe | In Western Europe, hunter-gatherers still lived near these farmers thousands of… | none |
+| 6 | 8,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, hunted deer and fished… | none |
+| 7 | 8,000 | East Asia | In northern China, we, Homo sapiens, grew millet. In eastern China,… | none |
+| 8 | 8,000 | Southeast Asia | In the islands of Southeast Asia, hunter-gatherers lived on Timor and… | none |
+| 9 | 7,000 | Africa | In the Sahara, herders used milk at Takarkori, Libya, about 7,000… | none |
+| 10 | 7,000 | Africa | In northern Morocco, farmers from the Iberian Peninsula mixed with the… | `sapiens-africa-later / 2` |
+| 11 | 7,000 | South Asia | In the Indus region, we, Homo sapiens, lived by farming at… | none |
+| 12 | 7,000 | Oceania | In Melanesia, we, Homo sapiens, grew bananas and yams about 7,000… | none |
+| 13 | 6,700 | Africa | On the coast of Morocco, some people had ancestors mostly from… | `sapiens-africa-later / 3` |
+| 14 | 6,000 | East Asia | Farmers from the Yellow River region settled in the high valleys… | `sapiens-neolithic / 1` |
+| 15 | 5,500 | Central Asia | In northern Kazakhstan, we, Homo sapiens, lived at Botai about 5,500… | none |
 
 ### Living in larger groups
 
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
 | 1 | 5,000 | all | shared text | none |
-| 2 | 5,000 | Africa | In East Africa, herders build a large cemetery together at Lothagam,… | `sapiens-africa-later / 0` |
-| 3 | 5,000 | Africa | From western Central Africa, groups speaking Bantu languages gradually spread south.… | `sapiens-africa-later / 1` |
-| 4 | 5,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, live by hunting and… | none |
-| 5 | 5,000 | Siberia | Further west, in the Altai, herders arrive from the steppe north… | `sapiens-bronze / 1` |
-| 6 | 5,000 | Americas | In the far north, another group from Siberia, the Paleo-Inuit, reaches… | `sapiens-americas / 6` |
-| 7 | 4,900 | East Asia | In eastern China, near the lower Yangtze, Liangzhu, a city of… | none |
-| 8 | 4,500 | Africa | In the Sahara, in northern Mali, pearl millet gradually becomes a… | none |
-| 9 | 4,500 | Americas | In the Andes and along their coast, we, Homo sapiens, build… | none |
-| 10 | 4,500 | Europe | In north-western Europe, we, Homo sapiens, build Stonehenge, England, in several… | none |
-| 11 | 4,500 | Europe | In central Europe, groups arrive from the steppe north of the… | `sapiens-bronze / 0` |
-| 12 | 4,500 | South Asia | In the Indus region, large cities grow, such as Mohenjo-daro, Pakistan,… | none |
-| 13 | 4,000 | West Asia | In Mesopotamia, Ur, in southern Iraq, is a wide city with… | none |
-| 14 | 4,000 | Central Asia | In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders… | none |
-| 15 | 4,000 | Central Asia | Further south, a few people linked to the herders of the… | `sapiens-bronze / 3` |
-| 16 | 4,000 | Southeast Asia | In mainland Southeast Asia, farmers from the north mix with hunter-gatherers… | `sapiens-bronze / 6` |
-| 17 | 3,800 | South Asia | In eastern India, some people also have ancestors from Southeast Asia.… | `sapiens-bronze / 7` |
-| 18 | 3,400 | Siberia | Near Lake Baikal, herders arrive about 3,400 years ago.… | none |
-| 19 | 3,000 | Oceania | In Melanesia, seafarers settle at Teouma, Vanuatu, about 3,000 years ago.… | `sapiens-bronze / 9` |
-| 20 | 2,200 | closing sentence | We are all Homo sapiens, one single species. We come from… | none |
+| 2 | 5,000 | Africa | In East Africa, herders built a large cemetery together at Lothagam,… | `sapiens-africa-later / 0` |
+| 3 | 5,000 | Africa | Groups who spoke Bantu languages gradually migrated south from western Central… | `sapiens-africa-later / 1` |
+| 4 | 5,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, lived by hunting and… | none |
+| 5 | 5,000 | Siberia | Further west, in the Altai Mountains, herders arrived from the steppe… | `sapiens-bronze / 1` |
+| 6 | 5,000 | Americas | In the far north, another group from Siberia, the Paleo-Inuit, reached… | `sapiens-americas / 6` |
+| 7 | 4,900 | East Asia | In eastern China, near the lower Yangtze River, Liangzhu was a… | none |
+| 8 | 4,500 | Africa | In the Sahara, in northern Mali, pearl millet gradually became a… | none |
+| 9 | 4,500 | Americas | In the Andes and along their coast, we, Homo sapiens, built… | none |
+| 10 | 4,500 | Europe | In northwestern Europe, we, Homo sapiens, built Stonehenge, England, in several… | none |
+| 11 | 4,500 | Europe | In central Europe, groups arrived from the steppe north of the… | `sapiens-bronze / 0` |
+| 12 | 4,500 | South Asia | In the Indus region, large cities grew. Two examples are Mohenjo-daro,… | none |
+| 13 | 4,200 | Southeast Asia | In the islands of Southeast Asia, farmers sailed from Taiwan to… | `sapiens-bronze / 11` |
+| 14 | 4,000 | West Asia | In Mesopotamia, the city of Ur, in southern Iraq, was large… | none |
+| 15 | 4,000 | Central Asia | In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders… | none |
+| 16 | 4,000 | Central Asia | Further south, a few people lived near the cities of the… | `sapiens-bronze / 3` |
+| 17 | 4,000 | Southeast Asia | In mainland Southeast Asia, farmers from the north mixed with hunter-gatherers… | `sapiens-bronze / 6` |
+| 18 | 3,800 | South Asia | In eastern India, some people also had ancestors from Southeast Asia.… | `sapiens-bronze / 7` |
+| 19 | 3,400 | Siberia | Near Lake Baikal, herders arrived about 3,400 years ago. | none |
+| 20 | 3,000 | Oceania | In Melanesia, seafarers settled at Teouma, Vanuatu, about 3,000 years ago.… | `sapiens-bronze / 9` |
+| 21 | 2,200 | closing sentence | We are all Homo sapiens, one single species. We come from… | none |
 
 Several scenes share a date: the needle waits, and the arrows come one sentence at a time. The arrows already told stay
 as thin lines without their dates, so the map stays readable near 3,000 years ago. The panel shows the scenes of a region
@@ -190,16 +194,21 @@ On a phone the map slides to the arrow, or to the region, being told.
 
 ## Gaps to settle
 
-- **No sourced arrow** reaches Southeast, East or Central Asia during "Peopling the Earth". Do not draw one without
-  a peer-reviewed article.
+- **No sourced arrow** reaches Central Asia during "Peopling the Earth". Do not draw one without a peer-reviewed
+  article. For Southeast Asia, one 2026 article (Shipton, 10.1002/evan.70027) proposes a movement from South Asia as a
+  new hypothesis. It is kept in reserve, like Taiwan to the Ryukyu Islands (Kaifu, 10.1126/sciadv.adv5507).
+- **The two routes to East Asia are told together**, the southern one, then the northern one. Neither is presented as
+  the only one.
 - **Arrows left out of the stories**, visible when exploring: `sapiens-americas / 2` and `/ 7`,
   `sapiens-africa-later / 4`, `sapiens-bronze / 2`, `/ 4`, `/ 5`, `/ 8` and `/ 10`.
 - **Ranis is about 47,500 years old**, but the arrow to Europe starts at 45,000. The scene uses 45,000 so that the
   arrow is not told too early; the text keeps the date of the site.
 - Some scene dates (Lake Baikal, Timor and Alor, East Asia) only place the scene inside a longer, sourced interval.
-- The *Homo sapiens* story is longer than before: about 9 min 50 s in French and 8 min 30 s in English, measured
-  with a simulated voice (a little over six minutes before the scenes).
+- The *Homo sapiens* story is longer than before: about 9 min 50 s in French, measured with a
+  simulated voice (a little over six minutes before the scenes). In English it took 8 min 30 s; the plain English of
+  31 December 2026 is about 14% longer, so expect a little under 10 minutes (estimated, not measured).
 
 ## Keeping this file up to date
 
+The English of the stories follows *English of the stories* in `data/data-schema.md`.
 Change this file in the same pull request as any change to a story text, an arrow, a period or Play.
