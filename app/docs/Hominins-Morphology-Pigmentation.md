@@ -578,6 +578,181 @@ Sentences that go with an arrow rest on the row of that movement in "Movements s
 | Americas | Caral and the Norte Chico, Peru, ~4.6–3.9 ka: large monuments. The role of maize is debated. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE19] |
 
 ***
+## Homo sapiens cards
+
+Two kinds of card describe our species, copied by hand from this section into `app/index.html`. The catalogue entries `sapiens-*` keep their sites, movements, measurements and articles: they feed the map and the stories.
+
+**No region stands for all of us.** The common card never uses a height, a skin colour or a date that comes from one region only. A region card never compares the region with another. A card says what this application lacks, so that a gap in our research is not read as an absence of people.
+
+### Common card
+
+Shown in the Discovery and Hominins views (`COMMON_SAPIENS_CARD`). Its text is that of "Periods shared by all regions", at the current date.
+
+| Period | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Born in Africa | The oldest known fossils are at Jebel Irhoud and Omo Kibish (section 7). | STRONG_CONSENSUS | INDIRECT_DATA | [^15][^16] |
+| Born in Africa | Very dark skin, inferred from ultraviolet radiation, without DNA. | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE | [^2] |
+| Peopling the Earth | Date of the main journey out of Africa: ~50 ka from genetics, with older traces whose age is debated (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA1][^OA11][^OA12] |
+| Growing and herding | At least 11 independent centres of domestication; the number varies with authors. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL3] |
+| Growing and herding | Skin colours vary throughout the species, most of all in Africa today. Ancient DNA used here comes mostly from Europe and Asia and does not describe the world. The three figures are a drawing choice, not a measured distribution. | MODERATE_CONSENSUS | DIRECT_DATA | [^AF12][^SK1][^17] |
+| Living in larger groups | Large cities or monuments in several regions: Ur, Mohenjo-daro, Liangzhu, Caral. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE13][^PE15][^PE16][^PE19] |
+| Living in larger groups | Height changed over time in several regions; farming is not the only cause (section 7f). No height is given, because no worldwide mean exists. | ACTIVE_DEBATE | INDIRECT_DATA | [^BR8][^BR9] |
+
+### Region cards
+
+Shown in the Homo sapiens view (`REGION_CARDS`), all with the same parts: first traces, life in the four shared periods, what is known and what is debated, what is missing. The ten regions have a card.
+
+Levels come from the chronology, from the tables above and from the catalogue entries `sapiens-*`. "Not evaluated" is kept where a statement rests mostly on one study, as in the chronology. The cards replace those of the phases of *Homo sapiens* on screen, so their statements, limits and articles were shared out between the regions. Left out on purpose: heights, weights and brain volumes (Carretero et al. 2012, Cameron et al. 2021, Cox et al. 2019, DeSilva et al. 2023). They were measured in a few places, mostly in Europe, and would invite a comparison between regions. They stay in the sections above. For the same reason, the card of a map figure gives no height or weight for *Homo sapiens*.
+
+**Africa.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| The oldest known fossils of our species come from Africa. Researchers still debate the exact role of each region of the continent. | MODERATE_CONSENSUS | DIRECT_DATA | [^15][^16], chronology: `jebel-irhoud` |
+| The forest site of Bété I rests mostly on one study. Researchers link this site to our species because of its age and tools. | Not evaluated | Not evaluated | chronology: `bete-i` |
+| A group buried the child of Panga ya Saidi, Kenya, about 78,000 years ago. The bones are like ours, but some features of the teeth are older. | Not evaluated | Not evaluated | [^OA2] |
+| We wore pierced shells, probably as beads, at Blombos, South Africa, and at Taforalt, Morocco. Researchers do not know what these shells meant. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `blombos-beads`, `beads-nassarius` |
+| The objects of Border Cave are like those of the San, a people of southern Africa. This way of life may be about 44,000 years old, not 20,000. Researchers still debate this date. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF6][^OA7] |
+| DNA shows several regional groups, with few long journeys at the end of the last ice age. Beads suggest links between the east and the south, about 50,000 to 33,000 years ago. Ancient DNA remains rare, mostly in the west and the centre. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF2][^AF5][^AF1][^AF4] |
+| The Hofmeyr skull, South Africa, is about 36,000 years old. This skull is like some ancient skulls from Europe and Asia. The comparison uses only four or five skulls, so it does not prove a family link. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF7] |
+| Ways of life changed at different dates. In Senegal, old ways of making stone tools lasted until about 11,000 years ago. At Gobero, Niger, two groups lived beside the lake, one after the other. | MODERATE_CONSENSUS | INDIRECT_DATA | [^OA8][^AF8] |
+| At Shum Laka, Cameroon, the DNA of four young people does not tell the story of a whole region. Most inhabitants today have mainly other ancestors. | Not evaluated | Not evaluated | [^AF3] |
+| Herding and farming began at different dates and in different ways. Researchers do not know where or when people first grew sorghum and pearl millet. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF13][^AF14][^AF15][^AF16] |
+| In northern Morocco, DNA shows farmers from the Iberian Peninsula, then people with links to the Levant. Researchers studied few people. At Ifri n’Amr o’Moussa, the local inhabitants began to farm without mixing with these farmers. | MODERATE_CONSENSUS | DIRECT_DATA | [^AF17] |
+| Herders, and groups who spoke Bantu languages, moved east and south, in several steps. Researchers still debate their exact routes. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF9][^AF10][^MV28][^MV29] |
+| At Giza, a branch of the Nile probably helped to bring materials by boat. This branch no longer exists. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `giza` |
+| At Lothagam North, Kenya, researchers see no sign of leaders. At Hierakonpolis, Egypt, researchers see a centre of power. These are interpretations of the remains, from few studies. | Not evaluated | Not evaluated | [^PE12], chronology: `hierakonpolis` |
+| Very dark skin is an assumption for the first Homo sapiens, because researchers do not have their DNA. Later, the DNA of seven people from southern Africa suggests dark skin and brown eyes. This prediction is uncertain. There is no single African colour: skin colours vary widely on the continent. | MODERATE_CONSENSUS | INDIRECT_DATA | [^2][^AF1][^AF12][^AF11][^AF18] |
+
+**West Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Homo sapiens lived in the region about 130,000 to 90,000 years ago. They do not seem to be the ancestors of people today. In Saudi Arabia, researchers link the footprints to us from their size and place, without bones. | MODERATE_CONSENSUS | INDIRECT_DATA | [^SL1][^SL3][^SL4][^MV6][^SL5][^OA3] |
+| Researchers think that a group buried the dead of Tinshemet on purpose. Researchers do not know for certain which human group these dead belonged to. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `burial-tinshemet` |
+| Between 90,000 and 55,000 years ago, this application shows no trace. The age of the Manot skull is a minimum. The dates of Ksar Akil differ by 3,000 to 4,000 years between teams. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA6][^RP1][^RP8][^RP9] |
+| After the journey out of Africa, groups perhaps stayed for a long time on the Persian plateau, in present-day Iran. This is one proposal among others. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV7] |
+| Farming and herding began slowly, in several parts of the region and in several groups. Researchers still debate the reasons for this change. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL4][^NL5], chronology: `domestication` |
+| At Göbekli Tepe, Turkey, researchers accept the general age. Researchers still debate the use of the buildings. The place was perhaps for ceremonies, or a village, or both. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `gobekli-tepe` |
+| At Çatalhöyük, Turkey, cereals were the main food. The teeth of almost all inhabitants show marks of difficult growth, but signs of infection became less common over time. So health did not decline everywhere. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL7][^NL6] |
+| Researchers still debate the roles of northern and southern Mesopotamia in the beginning of cities. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `tell-brak` |
+| At Ur, Iraq, researchers estimate the size of the city mostly from pottery on the surface. | Not evaluated | Not evaluated | [^PE13] |
+| The signs of Uruk are about 5,350 to 5,000 years old. At Megiddo, in the Levant, traces on teeth suggest turmeric and soya. Only one person carries both traces. | MODERATE_CONSENSUS | INDIRECT_DATA | [^BR2][^BR7] |
+| Very dark skin is an assumption for the inhabitants of Skhul and Qafzeh, because researchers do not have their DNA. | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE | [^2] |
+
+**Europe.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| The bones of Ranis show that we lived north of the Alps before the Neanderthals disappeared. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `sapiens-europe` |
+| Researchers propose at least two waves of arrival. Researchers do not know exactly where these waves began. Similar objects, called Aurignacian, do not mean one single people. | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9], chronology: `aurignacian` |
+| At Altamira, Spain, a painted sign is at least 35,600 years old. The bison paintings are much more recent. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `art-altamira` |
+| Researchers still debate the age of the paintings of Chauvet and Lascaux, France. Researchers also debate which groups made these paintings. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `art-chauvet`, `art-lascaux` |
+| DNA links the first farmers of Europe to Anatolia and the shores of the Aegean Sea. | STRONG_CONSENSUS | DIRECT_DATA | [^MV12][^MV13] |
+| In Germany, hunter-gatherers and farmers lived side by side for a long time. Four people from one cave do not tell the story of all Europe. | MODERATE_CONSENSUS | DIRECT_DATA | [^NL11][^NL9] |
+| In central Europe, the skulls of many early farmers have marks. A poor diet or illness may explain these marks. The marks differ from one village to another. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL8][^NL2] |
+| Farmers built Stonehenge, England, in several stages. Researchers still debate the order of the work and the role of cereals. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `stonehenge` |
+| About 4,500 years ago, DNA shows a large arrival from the steppe. The link between this arrival and languages is a separate question. | STRONG_CONSENSUS | DIRECT_DATA | [^MV13][^BR1] |
+| During the last ice age, DNA predicts dark skin in almost all the people studied. Later, colours varied. One man in Spain had dark skin and light eyes, and some people in Scandinavia had light skin. A colour prediction from such old DNA remains uncertain. | MODERATE_CONSENSUS | DIRECT_DATA | [^17][^ME2][^ME1][^UP4][^OA10] |
+| Two studies give different pictures of when light skin became common. Researchers still debate the causes. Ötzi, the Iceman, probably had darker skin than Europeans today. | ACTIVE_DEBATE | DIRECT_DATA | [^BR1][^17][^NL1][^6] |
+
+**Central Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Only one team has published the dates of Ushbulak. This team reported no human remains there. | Not evaluated | Not evaluated | [^RP4], chronology: `ushbulak` |
+| Researchers dated the Obishir tooth by comparison with other sites. The tooth is between 13,000 and 7,000 years old. | Not evaluated | Not evaluated | [^RP5] |
+| Some teams think that the people of Botai raised horses. Other teams think that these people hunted horses. These horses are not the direct ancestors of domestic horses today. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE1][^PE2], chronology: `botai` |
+| At Tasbas and Begash, Kazakhstan, herders used wheat and millet. Researchers found few grains, and do not know whether people grew these cereals there. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE14] |
+| In the oases of Turkmenistan and Uzbekistan, a few people had ancestors from the steppe about 4,100 years ago. Most inhabitants did not have these ancestors. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] |
+
+**North Asia (Siberia).**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| The man of Ust’-Ishim is a Homo sapiens who lived about 45,000 years ago. Researchers did not find his camp. | MODERATE_CONSENSUS | DIRECT_DATA | [^UP2] |
+| At Yana, the DNA comes from milk teeth. Only traces of the DNA of these inhabitants remain in people today. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `yana` |
+| At Mal’ta, a group carefully buried a child. Researchers do not know the purpose of the figurines. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `malta` |
+| People used the pottery of the Amur River to prepare fish, probably often salmon. Other groups also made pottery, in China and Japan. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `amur-pottery` |
+| At Zhokhov, dogs probably pulled the sledges. Researchers infer this from the objects and the bones. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `zhokhov` |
+| Near Lake Baikal, we lived by hunting and fishing for a long time. Some dates may be too old. Researchers do not know whether new groups brought herding, or whether the inhabitants adopted it. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE3], chronology: `baikal-seals` |
+| Researchers do not know why the inhabitants of Amnya built ditches and wooden walls around their village. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `amnya` |
+| DNA links the herders who reached the Altai Mountains about 5,000 years ago to the steppe, further west. Researchers know little about their exchanges with the inhabitants. | MODERATE_CONSENSUS | DIRECT_DATA | [^BR1][^MV31] |
+| A DNA study shows a movement from Yakutia to the west, about 4,200 to 4,000 years ago. This is the only study used here. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV32] |
+| At Ust’-Polui, some objects look like parts of a harness. Researchers do not know when or where people first trained reindeer. | Not evaluated | Not evaluated | chronology: `ust-polui` |
+
+**South Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate the date and the route of our arrival. One team argues for a journey along the coasts about 60,000 to 50,000 years ago. Researchers know of no human remains from this time in India. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV40][^RP2] |
+| At Fa-Hien, Sri Lanka, we perhaps used the bone points to hunt with a bow. Researchers did not find a bow. | Not evaluated | Not evaluated | [^RP3], chronology: `fa-hien-lena` |
+| Researchers still debate whether the rice of Lahuradewa, India, was wild or grown by people. Researchers found very few grains. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `lahuradewa` |
+| Researchers still debate the age of Mehrgarh, Pakistan. The new date is the date of a cemetery. Farming may have come from other regions nearby, or may have begun partly in the region. | ACTIVE_DEBATE | DIRECT_DATA | [^PE4][^NL5][^NL10] |
+| At Masudpur, India, domesticated forms of rice gradually replaced wild forms. Researchers found few remains. | Not evaluated | Not evaluated | chronology: `masudpur` |
+| Researchers know of no palace or royal tomb in the Indus cities. This does not prove that there were none. Researchers do not know who led these cities. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE15] |
+| In the Swat valley, DNA dates the mixing with groups from the steppe to about 3,900 to 3,500 years ago. The link with languages is an interpretation. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] |
+| In eastern India, researchers estimate an arrival from Southeast Asia from the DNA of people today. Another team contests this sequence of events. | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE | [^MV41][^MV42] |
+
+**East Asia.** Statements already in "Periods shared by all regions", "Movements shown on the map" and the chronology (`shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`) keep their levels and limits. The five milestones of the region are all in China; three statements were added so that Japan, Korea and Mongolia are told too.
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Tianyuan, China: skeleton dated directly to ~40 ka. | MODERATE_CONSENSUS | DIRECT_DATA | [^RP7] |
+| Route of arrival, from the south or the north; both may have been used. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV43][^MV44][^RP6][^MV45] |
+| Arrival in Japan at ~38 ka; the starting point is debated. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV46][^MV47] |
+| Japan: pottery of hunter-gatherers from ~14.5 ka, strongly associated with aquatic foods; use broadly unchanged when the climate warmed. The share of aquatic residues is a minimum, and plants cannot be ruled out. | MODERATE_CONSENSUS | INDIRECT_DATA | [^EA1] |
+| Beginnings of rice and millet growing in China. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE5][^PE6] |
+| Korea: millet by the fourth millennium BC, beside hunting, gathering and fishing. Farming reached Kyushu, Japan, more than 2,500 years later. The level concerns how millet arrived, brought by farmers or adopted by the inhabitants. The language hypothesis of this article is not used. | ACTIVE_DEBATE | INDIRECT_DATA | [^EA2] |
+| Mongolia: milk proteins on the teeth of a person of Shatar Chuluu, 3316–2918 cal BC. One study; nobody older was analysed, so the beginning may be earlier. Hesitation with a less affirmative level. | MODERATE_CONSENSUS | DIRECT_DATA | [^EA3] |
+| Ages of Liangzhu, Shimao and the carved bones of Yinxu. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE16][^EA4][^BR3] |
+| Arrival from Korea in western Japan, ~3–2.3 ka. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV34][^MV35] |
+
+**Southeast Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate our presence before 50,000 years ago. A 2018 study finds the evidence weak. This study is older than the new dates from Laos, published in 2023. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA4][^OA5][^OA12] |
+| The ages of the hand and of the painting in Indonesia are minimum ages. The idea that the painting tells a story is an interpretation. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `art-sulawesi-old`, `art-sulawesi-fig` |
+| On Timor and Alor, food came less from the coast and more from the forest after about 20,000 years ago. Only one person represents the oldest date. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE7] |
+| Researchers still debate the arrival of farmers from Taiwan in the Philippines. Pottery and jade support this arrival. DNA also suggests older arrivals. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV48][^MV49] |
+| At Man Bac, Vietnam, DNA shows that farmers and hunter-gatherers had children together. Researchers studied few people. | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV36] |
+| The bones of Ban Non Wat, Thailand, are not enough to separate chickens from wild birds. | Not evaluated | Not evaluated | chronology: `ban-non-wat` |
+| Researchers still debate the date of bronze at Ban Chiang, Thailand. The date is about 3,000 years ago, or 4,000 years ago for another team. | ACTIVE_DEBATE | INDIRECT_DATA | [^BR6] |
+| Researchers do not know who made the jars of Laos, or why. At Co Loa, Vietnam, the role of political centre is an interpretation. | Not evaluated | Not evaluated | chronology: `plain-of-jars`, `co-loa` |
+
+**Oceania.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate the date of our arrival in Australia. One site suggests about 65,000 years ago, and DNA suggests about 60,000 years ago. Another team argues for less than 50,000 years ago. DNA suggests at least two routes. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA11][^OA12][^MV8] |
+| In the Ivane valley, no fossil shows which species lived there. The oldest date comes from one site, and is not precise. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `ivane-valley` |
+| At Lake Mungo, a group burned one body before the burial, and buried another body with ochre. An older study gave about 62,000 years. New measurements give about 40,000 years. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `lake-mungo` |
+| At Kuk, farming is well established about 7,000 to 6,400 years ago. Researchers still debate older traces, from about 10,000 years ago. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE8][^PE9] |
+| At Waim, people crushed plants. Researchers do not know whether these plants were wild or grown by people. The site rests mostly on one study. | Not evaluated | Not evaluated | [^PE9] |
+| DNA links the arrival in Guam to the Philippines. This DNA comes from two people who lived much later. Researchers have proposed other starting points. | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV37] |
+| In Vanuatu, the DNA of a few people shows an arrival from the region of Taiwan and the Philippines. DNA then shows another arrival from the Bismarck Archipelago, Papua New Guinea. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV38][^MV39] |
+| At Teouma, Vanuatu, food came mostly from the sea and from wild animals. This method does not detect grown plants well. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE18] |
+| Giant tortoises disappeared from the island of Teouma in less than 300 years. Hunting and pigs are probable causes, but this is not proven. | Not evaluated | Not evaluated | chronology: `teouma` |
+
+**Americas.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate the date of our arrival. A DNA study dates the entry to 23,000 years ago at the earliest. This does not fit well with the footprints of White Sands. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV10][^MV11][^AM5][^MV15], chronology: `white-sands` |
+| Researchers still debate the route. We went along the Pacific coast, through the interior between the glaciers, or by both routes. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV16][^MV17][^MV19][^MV18][^AM11], chronology: `coopers-ferry` |
+| Some researchers propose older sites in Mexico, Brazil and Chile. Other researchers contest their age, or the human origin of their traces. | ACTIVE_DEBATE | INDIRECT_DATA | [^AM9][^AM10][^AM6][^AM7], chronology: `chiquihuite`, `pedra-furada`, `pilauco-footprint` |
+| We reached South America about 15,500 years ago, according to the sites, or about 14,000 years ago, according to DNA. DNA shows at least three arrivals. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV20][^MV21][^AM3][^AM8][^MV22][^MV23][^MV24] |
+| DNA links the Anzick child and the girl of Hoyo Negro to the Indigenous peoples of the Americas today. | MODERATE_CONSENSUS | DIRECT_DATA | [^AM2][^AM12][^AM4], chronology: `anzick` |
+| Researchers know early manioc, squash and maize from very small plant remains, not from cobs. Researchers do not know whether maize changed in one valley only. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE10][^PE11] |
+| The cobs of El Gigante, Honduras, do not prove that all the inhabitants lived mostly on maize. | Not evaluated | Not evaluated | chronology: `el-gigante` |
+| In the Caribbean, people who made pottery and farmed arrived from northeastern South America about 2,500 to 2,300 years ago. Other groups already lived there. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV27], chronology: `banwari-trace` |
+| In the far north, DNA shows that the Paleo-Inuit arrived much later than the first inhabitants, and separately. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV25][^MV26] |
+| In Peru, researchers still debate the role of maize for the builders of the large platforms. At Chavín, the role of the ceremonies is an interpretation. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE19], chronology: `chavin` |
+| The gold beads come from Jiskairumoko, Peru. This application does not present the signs of San Bartolo as the first writing of the region. | MODERATE_CONSENSUS | INDIRECT_DATA | [^BR5][^BR4] |
+| A DNA study predicts intermediate to darker skin, brown eyes and black hair. Its summary does not separate ancient people from people today. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AM1] |
+
+***
 ## Movements shown on the map
 
 The map uses three signs, with the same rule for every species. A **point** is a place where remains or traces were found. The **halo** around a point suggests probable presence nearby; it is a drawing convention, not a measured range. An **arrow** is drawn only when a peer-reviewed article with a DOI supports its departure, its arrival and its date. The line is solid for `STRONG_CONSENSUS` and `MODERATE_CONSENSUS`, dashed for `ACTIVE_DEBATE` and `SPECULATIVE_HYPOTHESIS`. A species without a row below has no documented movement in this catalogue.
@@ -964,3 +1139,7 @@ that verification over the whole repository.
 [^PE17]: Lipson M. et al., "Ancient genomes document multiple waves of migration in Southeast Asian prehistory", *Science* 361:92 (2018). DOI [10.1126/science.aat3188](https://doi.org/10.1126/science.aat3188)
 [^PE18]: Kinaston R. et al., "Lapita diet in Remote Oceania: new stable isotope evidence from the 3000-year-old Teouma site, Efate Island, Vanuatu", *PLoS ONE* 9(3):e90376 (2014). DOI [10.1371/journal.pone.0090376](https://doi.org/10.1371/journal.pone.0090376)
 [^PE19]: Haas J. et al., "Evidence for maize (*Zea mays*) in the Late Archaic (3000–1800 B.C.) in the Norte Chico region of Peru", *PNAS* 110(13):4945–4949 (2013). DOI [10.1073/pnas.1219425110](https://doi.org/10.1073/pnas.1219425110)
+[^EA1]: Lucquin A. et al., "The impact of environmental change on the use of early pottery by East Asian hunter-gatherers", *PNAS* 115 (2018). DOI [10.1073/pnas.1803782115](https://doi.org/10.1073/pnas.1803782115) (relevant passages read through an extraction tool)
+[^EA2]: Hudson M.J. & Robbeets M., "Archaeolinguistic evidence for the farming/language dispersal of Koreanic", *Evolutionary Human Sciences* 2:e52 (2020). DOI [10.1017/ehs.2020.49](https://doi.org/10.1017/ehs.2020.49) (relevant passages read, not in full)
+[^EA3]: Wilkin S. et al., "Dairy pastoralism sustained eastern Eurasian steppe populations for 5,000 years", *Nature Ecology & Evolution* 4 (2020). DOI [10.1038/s41559-020-1120-y](https://doi.org/10.1038/s41559-020-1120-y) (relevant passages of the author manuscript read, not in full)
+[^EA4]: Fung et al., *Journal of World Prehistory* 38 (2025). DOI [10.1007/s10963-025-09195-3](https://doi.org/10.1007/s10963-025-09195-3) (cited from the chronology file)
