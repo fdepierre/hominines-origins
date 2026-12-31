@@ -72,16 +72,21 @@ Coded. "Own" means the `hominin:storyText` of the species; the other texts are i
 | 13 | 50,000 | South Asia, and Australia | scene | `sapiens-dispersal / 1`, `/ 2` |
 | 14 | 45,000 | Africa at the same time | own | none |
 | 15 | 44,000 | Siberia, and Europe | scene | `sapiens-upper-paleo / 0`, `/ 1` |
-| 16 | 36,000 | Painted caves and figurines | own | none |
+| 16 | 36,000 | We live in several regions: China, Australia, Indonesia, France | own | none |
 | 17 | 23,000 | From Siberia to America | own | `sapiens-americas / 0` |
 | 18 | 13,000 | Then south, to Patagonia | scene | `sapiens-americas / 3`, `/ 5` |
-| 19 | 9,000 | Hunter-gatherers become farmers | own | `sapiens-neolithic / 0` |
+| 19 | 9,000 | Farming begins separately in several regions | own | `sapiens-neolithic / 0` |
 | 20 | 4,500 | One single species, all over the Earth | own | none |
 
 The arrows drawn are those of the scenes already told.
 The arrows of a scene appear together, with its first words. Those of *Homo sapiens* stay to the end as thin lines;
 those of other species leave with their species. A pause keeps them; moving the needle by hand shows every arrow of
 the date again. If the needle is moved during the story, the story goes on from the scene at that date.
+
+The texts of scenes 16 and 19, and those of the same phases in the Hominins story, name places in several regions.
+Their sources are those of the milestones `art-sulawesi-fig`, `lake-mungo`, `yana`, `art-chauvet`, `amur-pottery`, `hoyo-negro`,
+`first-farming`, `balsas-maize`, `kuk-new-guinea` and `takarkori-milk`, and, for Tianyuan, Gobero and the crops of China, the
+regional tables and section 7b3 of `data/Hominins-Morphology-Pigmentation.md`. Skin colours keep the sources of their phase.
 
 ## Hominins: 33 scenes
 
