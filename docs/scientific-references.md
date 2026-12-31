@@ -62,6 +62,9 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Shnaider et al. (2017) — New investigations of the Epipalaeolithic in western Central Asia: Obishir-5 | 10.15184/aqy.2017.213 | Central Asia, child's tooth |
 | Zwyns et al. (2019) — The Northern Route for Human dispersal in Central and Northeast Asia: New evidence from the site of Tolbor-16, Mongolia | 10.1038/s41598-019-47972-1 | East Asia, tools at ~45 ka |
 | Shang et al. (2007) — An early modern human from Tianyuan Cave, Zhoukoudian, China | 10.1073/pnas.0702169104 | East Asia, ~40 ka |
+| Lucquin et al. (2018) — The impact of environmental change on the use of early pottery by East Asian hunter-gatherers | 10.1073/pnas.1803782115 | East Asia card, Japan |
+| Hudson & Robbeets (2020) — Archaeolinguistic evidence for the farming/language dispersal of Koreanic | 10.1017/ehs.2020.49 | East Asia card, millet in Korea |
+| Wilkin et al. (2020) — Dairy pastoralism sustained eastern Eurasian steppe populations for 5,000 years | 10.1038/s41559-020-1120-y | East Asia card, milk in Mongolia |
 
 ## Hominine fossil record
 
