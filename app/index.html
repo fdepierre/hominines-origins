@@ -7168,8 +7168,10 @@ function initTimeline() {
       const tipEl = document.getElementById('band-tooltip');
       if (tipEl) tipEl.style.display = 'none';
     }
-    lane.addEventListener('mouseenter', showLaneTip);
-    lane.addEventListener('mouseleave', hideLaneTip);
+    /* The bar between the two rows of an open peek: the card of the milestone stays */
+    const betweenPeekRows = function () { return _eventsPeek.open && milestonesOnTwoRows() && lane.id === 'lane-grp-sapiens'; };
+    lane.addEventListener('mouseenter', function () { if (!betweenPeekRows()) showLaneTip(); });
+    lane.addEventListener('mouseleave', function () { if (!betweenPeekRows()) hideLaneTip(); });
     lane.addEventListener('focus', function () { if (lane.matches(':focus-visible')) showLaneTip(); });
     lane.addEventListener('blur', hideLaneTip);
 
@@ -8507,6 +8509,7 @@ function layoutRegionMilestones() {
 
 const EVENTS_PEEK_W = 300; // minimum: the peek widens to hold all its icons
 const EVENTS_PEEK_H = 64;
+const EVENTS_PEEK_ROW_STEP = 52; // second row of the peek: 44px targets stay apart
 const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
@@ -8648,6 +8651,16 @@ function eventsPeekRow(markers, y) {
   return markers.filter(function (item) { return Math.abs(item.y - y) <= EVENTS_PEEK_ROW_HALF; });
 }
 
+/** The milestones to show, row by row from the top: the row at height y, or both rows around the Homo sapiens bar. */
+function eventsPeekRows(markers, y) {
+  if (!milestonesOnTwoRows()) return [eventsPeekRow(markers, y)];
+  if (!markers.length) return [];
+  const ys = markers.map(function (item) { return item.y; });
+  const top = Math.min.apply(null, ys), bottom = Math.max.apply(null, ys);
+  if (y < top - EVENTS_PEEK_ROW_HALF || y > bottom + EVENTS_PEEK_ROW_HALF) return [];
+  return [eventsPeekRow(markers, top)].concat(bottom > top + EVENTS_PEEK_ROW_HALF ? [eventsPeekRow(markers, bottom)] : []);
+}
+
 /** Marker whose centre is closest to clientX. */
 function eventsPeekNearest(markers, x) {
   return markers.reduce(function (best, item) {
@@ -8729,8 +8742,8 @@ function bindEventsPeekItem(itemEl) {
   });
 }
 
-/** Render peek buttons at the resolved X positions. */
-function renderEventsPeekItems(cluster, xs, pinnedId) {
+/** Render peek buttons at the resolved positions. */
+function renderEventsPeekItems(cluster, xs, ys, pinnedId) {
   const host = document.getElementById('events-peek-items');
   if (!host) return;
   const nextIds = cluster.map(function (item) { return item.ev.id; }).join('|');
@@ -8756,6 +8769,7 @@ function renderEventsPeekItems(cluster, xs, pinnedId) {
   host.querySelectorAll('.events-peek-item').forEach(function (node, i) {
     const localX = xs[i];
     node.style.left = localX + 'px';
+    node.style.top = ys[i] - 2 + 'px'; // inside the 2px border
     const pinned = node.getAttribute('data-event-id') === pinnedId;
     node.classList.toggle('is-pinned', pinned);
     const pin = node.querySelector('.events-peek-pin');
@@ -8806,12 +8820,18 @@ function updateEventsPeekFrame() {
   const overPeek = _eventsPeek.open && eventsPeekRectContains(peek, x, y);
   const overBridge = _eventsPeek.open && eventsPeekRectContains(document.getElementById('events-peek-bridge'), x, y);
   const insidePeek = overPeek || overBridge || (_eventsPeek.open && aimingAtCard());
-  let markers = eventsPeekCollectMarkers();
-  const kept = insidePeek && _eventsPeek.frozen && markers.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
-  markers = eventsPeekRow(markers, kept ? kept.y : y);
+  const all = eventsPeekCollectMarkers();
+  const kept = insidePeek && _eventsPeek.frozen && all.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
+  const rows = eventsPeekRows(all, kept ? kept.y : y);
+  const markers = rows.flat();
   if (!markers.length) return hideEventsPeek();
 
-  const nearest = eventsPeekNearest(markers, x);
+  /* The row of the pointer first; the other one when it has nothing here */
+  const closest = rows.map(function (row) { return eventsPeekNearest(row, x); }).sort(function (a, b) {
+    const farA = Math.abs(a.x - x) > EVENTS_PEEK_NEAR, farB = Math.abs(b.x - x) > EVENTS_PEEK_NEAR;
+    return farA - farB || Math.abs(a.y - y) - Math.abs(b.y - y);
+  });
+  const nearest = closest[0];
   const nearestDist = Math.abs(nearest.x - x);
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
@@ -8824,10 +8844,11 @@ function updateEventsPeekFrame() {
   let left;
   let top;
   let xs;
+  let ys;
   let touch;
   _eventsPeek.rowY = nearest.y;
-  /* Top of what the peek points at: the row of the pointer */
-  const stripTop = nearest.y - EVENTS_PEEK_ROW_HALF;
+  /* Top of what the peek points at: the row of the pointer, or the upper of the two rows */
+  const stripTop = rows[0][0].y - EVENTS_PEEK_ROW_HALF;
 
   if (insidePeek && _eventsPeek.frozen) {
     peekW = _eventsPeek.frozen.w;
@@ -8835,28 +8856,41 @@ function updateEventsPeekFrame() {
     left = _eventsPeek.frozen.left;
     top = _eventsPeek.frozen.top;
     xs = _eventsPeek.frozen.xs;
+    ys = _eventsPeek.frozen.ys;
     touch = _eventsPeek.frozen.touch;
     cluster = _eventsPeek.frozen.ids.map(function (id) {
       return markers.find(function (item) { return item.ev.id === id; });
     }).filter(Boolean);
     if (!cluster.length) return hideEventsPeek();
   } else {
-    cluster = markers
-      .filter(function (item) { return Math.abs(item.x - x) <= EVENTS_PEEK_WINDOW; })
-      .sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })
-      .slice(0, EVENTS_PEEK_CAP)
-      .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
+    const near = rows.map(function (row) {
+      return row
+        .filter(function (item) { return Math.abs(item.x - x) <= EVENTS_PEEK_WINDOW; })
+        .sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })
+        .slice(0, EVENTS_PEEK_CAP)
+        .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
+    }).filter(function (row) { return row.length; });
+    cluster = near.flat();
     if (!cluster.length) return hideEventsPeek();
 
     touch = _eventsPeek.touch;
     const pad = touch ? EVENTS_PEEK_TOUCH_PAD : EVENTS_PEEK_PAD;
-    const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
-    const offsets = eventsPeekSpread(cluster, Math.max(0, pinForLayout), touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
-    const first = offsets[0];
-    const last = offsets[offsets.length - 1];
+    const offsets = [];
+    ys = [];
+    near.forEach(function (row, i) {
+      const own = eventsPeekNearest(row, x);
+      /* Two rows: each stays above its own drawings, so that going from one to the other moves nothing */
+      const shift = milestonesOnTwoRows() ? own.x - x : 0;
+      eventsPeekSpread(row, row.indexOf(own), touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP).forEach(function (offset) {
+        offsets.push(offset + shift);
+        ys.push(EVENTS_PEEK_H / 2 + i * EVENTS_PEEK_ROW_STEP);
+      });
+    });
+    const first = Math.min.apply(null, offsets);
+    const last = Math.max.apply(null, offsets);
     peekW = Math.min(Math.max(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, last - first + 2 * pad), window.innerWidth - 16);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
-    peekH = EVENTS_PEEK_H;
+    peekH = EVENTS_PEEK_H + (near.length - 1) * EVENTS_PEEK_ROW_STEP;
     /* Centred on the pointer, moved only as far as the outermost icons or the screen edges require */
     left = Math.min(Math.max(x - peekW / 2, x + last + pad - peekW), x + first - pad);
     left = Math.max(8, Math.min(window.innerWidth - peekW - 8, left));
@@ -8870,6 +8904,7 @@ function updateEventsPeekFrame() {
       left: left,
       top: top,
       xs: xs,
+      ys: ys,
       touch: touch,
       ids: cluster.map(function (item) { return item.ev.id; }),
     };
@@ -8901,7 +8936,7 @@ function updateEventsPeekFrame() {
   pinnedId = cluster[pinIdx].ev.id;
   _eventsPeek.lastPinnedId = pinnedId;
 
-  renderEventsPeekItems(cluster, xs, pinnedId);
+  renderEventsPeekItems(cluster, xs, ys, pinnedId);
 
   const caret = document.getElementById('events-peek-caret');
   if (caret) {
