@@ -2038,6 +2038,11 @@ html.demo-active #story-steps { display: none; }
   pointer-events: none;
 }
 #voice-subtitle:empty { display: none; }
+/* Page translated into a language written from right to left: where a sentence sits beside another
+   text or holds a Latin name, its parts must follow that order. Firefox changes only the lang. */
+html:is(.translated-rtl, :lang(ar), :lang(fa), :lang(he), :lang(iw), :lang(ur)) :is(#voice-subtitle, .plain-agree, #burger-translate-hint, #timeline-current-label:not([data-unit="Ma"])) {
+  direction: rtl;
+}
 @media (max-width: 768px) {
   #story-bar { left: var(--space-2); bottom: 44px; }
   #voice-subtitle { font-size: 14px; padding: 6px 10px; }
@@ -3816,7 +3821,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
     <!-- Timeline header — title left, view mode segmented control right (see syncTimelineViewToggleUI) -->
     <div id="tl-title-strip" class="timeline-header">
       <div class="timeline-header__title tl-title-brand">
-        <span id="tl-app-name">Hominin<em>es</em> Origins</span>
+        <span id="tl-app-name" class="notranslate" translate="no">Hominin<em>es</em> Origins</span>
         <span id="tl-app-desc" data-i18n="ui.appSubtitle">Explore nearly seven and a half million years of human migrations</span>
       </div>
       <!-- Previous / next of the story: here they keep their place, whatever the length of the sentence on the map. -->
@@ -3825,7 +3830,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
         <button type="button" id="story-next" class="story-step"><span data-i18n="ui.storyNext">Next</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m4 1 5 5-5 5"/></svg></button>
       </div>
       <!-- Filter of the milestones, in every view (initCategoryFilter) -->
-      <button type="button" id="category-filter" data-testid="category-filter" aria-haspopup="menu" aria-expanded="false" aria-controls="category-menu"></button>
+      <button type="button" id="category-filter" data-testid="category-filter" aria-haspopup="menu" aria-expanded="false" aria-controls="category-menu" aria-labelledby="category-filter-name"></button>
+      <span class="sr-only" id="category-filter-name" aria-hidden="true"></span>
       <div class="timeline-view-switch" id="timeline-view-mode-group" role="group">
         <div class="timeline-segmented" role="presentation"><button type="button" id="timeline-view-mode-simple" class="timeline-segmented__button is-active"
             data-testid="timeline-view-simple" data-timeline-mode="simple" aria-pressed="true" tabindex="0"
@@ -3868,7 +3874,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
       <div class="timeline-ticks-row" id="timeline-ticks-row"></div>
 
       <!-- Homo sapiens view: periods shared by all regions (buildPeriodBand) -->
-      <div id="period-band" data-testid="period-band" role="group" data-i18n-aria="ui.periodChoose" aria-label="Periods shared by all regions" hidden></div>
+      <div id="period-band" data-testid="period-band" role="group" aria-labelledby="period-band-name" hidden></div>
+      <span class="sr-only" id="period-band-name" aria-hidden="true" data-i18n="ui.periodChoose">Periods shared by all regions</span>
 
       <!-- Row 2: species lanes track -->
       <div class="timeline-species-track" id="timeline-species-track">
@@ -4364,14 +4371,14 @@ const SAPIENS_PERIODS = [
         en: 'In North Africa (Morocco, Algeria, Egypt, etc.), the oldest known Homo sapiens lived at Jebel Irhoud, Morocco. Later, in East Africa (Ethiopia, Kenya, Tanzania, etc.), other Homo sapiens lived at Omo Kibish, Ethiopia.' },
       { region: 'elsewhere', at: -300000,
         fr: 'Dans les autres régions, aucune trace n’est retenue ici. Des fossiles y sont proposés, mais leur âge est contesté.',
-        en: 'This application shows no trace of Homo sapiens in the other regions at that time. Some researchers have proposed fossils from these regions, but other researchers contest their age.' },
+        en: 'On this map, there is no trace of Homo sapiens in the other regions at that time. Some researchers have proposed fossils from these regions, but other researchers contest their age.' },
     ],
   },
   {
     id: 'peopling',
     start: -130000,
     at: -45000,
-    name: { fr: 'Peupler la Terre', en: 'Peopling the Earth' },
+    name: { fr: 'Peupler la Terre', en: 'Settling the whole Earth' },
     story: {
       fr: 'Nous, les Homo sapiens, atteignons peu à peu toutes les régions. Nous vivons de chasse, de pêche et de cueillette. En Europe et en Asie, d’autres espèces, nées avant nous, sont déjà là, comme les Néandertaliens et les Dénisoviens. Nous en rencontrons certaines, et des enfants naissent de ces rencontres.',
       en: 'We, Homo sapiens, gradually reached every region. We lived by hunting, fishing and gathering. In Europe and Asia, other species already lived there, such as the Neanderthals and the Denisovans. These species appeared before us. We met some of these species, and we had children with them.',
@@ -4397,7 +4404,7 @@ const SAPIENS_PERIODS = [
         en: 'In Sri Lanka, we, Homo sapiens, lived in Fa-Hien Cave about 48,000 years ago. In northern India, tools from Dhaba are older, but researchers found no human remains with these tools.' },
       { region: 'reg-southeast-asia', at: -50000,
         fr: 'Nous, les Homo sapiens, vivons en Asie du Sud-Est il y a 50 000 ans. Des fossiles seraient plus vieux, sur le continent à Tam Pà Ling, au Laos, et dans les îles à Lida Ajer, à Sumatra, en Indonésie ; leur âge est discuté.',
-        en: 'We, Homo sapiens, lived in Southeast Asia 50,000 years ago. Some fossils may be older. Some of these fossils come from Tam Pà Ling, on the mainland, in Laos. Other fossils come from Lida Ajer, on the island of Sumatra, in Indonesia. Researchers still debate their age.' },
+        en: 'We, Homo sapiens, lived in Southeast Asia 50,000 years ago. Some fossils may be older. Some of these fossils come from Tam Pà Ling, in Laos. Other fossils come from Lida Ajer, on the island of Sumatra, in Indonesia. Researchers still debate their age.' },
       { region: 'reg-oceania', at: -50000, arrows: [['sapiens-dispersal', 1]],
         fr: 'Des groupes venus d’Asie du Sud-Est gagnent l’Australie. La date est débattue : il y a environ 65 000 ans à Madjedbebe, dans le nord, ou plus tard, vers 50 000 ans.',
         en: 'Groups from Southeast Asia reached Australia. Researchers still debate the date. One possible date is about 65,000 years ago, at Madjedbebe, in northern Australia. Another possible date is later, about 50,000 years ago.' },
@@ -4412,7 +4419,7 @@ const SAPIENS_PERIODS = [
         en: 'In eastern Kazakhstan, tools from Ushbulak are about 45,000 years old. Researchers do not know for certain who made these tools.' },
       { region: 'reg-north-asia', at: -45000, arrows: [['sapiens-upper-paleo', 0]],
         fr: 'Dans l’ouest de la Sibérie, en Russie, un homme vit à Ust’-Ishim il y a environ 45 000 ans. Son ADN a été lu. Son groupe est venu d’Asie du Sud-Ouest à ce moment-là, ou avant.',
-        en: 'In western Siberia, Russia, a man lived at Ust’-Ishim about 45,000 years ago. Researchers read his DNA, the molecule that carries genes. His group came from Southwest Asia at that time, or earlier.' },
+        en: 'In western Siberia, Russia, a man lived at Ust’-Ishim about 45,000 years ago. Researchers studied his DNA. DNA is the molecule that carries genes. His group came from Southwest Asia at that time, or earlier.' },
       { region: 'reg-east-asia', at: -45000, arrows: [['sapiens-dispersal', 3]],
         fr: 'Nous, les Homo sapiens, sommes peut-être arrivés en Asie de l’Est (Chine, Mongolie, Corée, Japon, etc.) par le sud. L’ADN soutient cette route, mais sa date est très incertaine : il y a environ 60 000 à 40 000 ans.',
         en: 'We, Homo sapiens, may have reached East Asia (China, Mongolia, Korea, Japan, etc.) from the south. DNA supports this route. Its date is very uncertain, about 60,000 to 40,000 years ago.' },
@@ -4424,7 +4431,7 @@ const SAPIENS_PERIODS = [
         en: 'In northern China, a person lived at Tianyuan, near Beijing, about 40,000 years ago.' },
       { region: 'reg-east-asia', at: -38000, arrows: [['sapiens-upper-paleo', 3]],
         fr: 'Il y a environ 38 000 ans, nous, les Homo sapiens, traversons la mer jusqu’au Japon, probablement depuis la Corée. Le point de départ est encore débattu.',
-        en: 'About 38,000 years ago, we, Homo sapiens, crossed the sea to Japan. We probably came from Korea. Researchers still debate the starting point.' },
+        en: 'About 38,000 years ago, we, Homo sapiens, crossed the sea to Japan. This sea crossing probably began in Korea. Researchers still debate where it began.' },
       { region: 'reg-americas', at: -23000, arrows: [['sapiens-americas', 0]],
         fr: 'Des groupes passent de la Sibérie à l’Alaska, quand la mer est plus basse. La date est encore discutée.',
         en: 'Groups went from Siberia to Alaska, when the sea was lower. Researchers still debate the date.' },
@@ -4446,7 +4453,7 @@ const SAPIENS_PERIODS = [
     id: 'farming',
     start: -11700,
     at: -7000,
-    name: { fr: 'Cultiver et élever', en: 'Growing and herding' },
+    name: { fr: 'Cultiver et élever', en: 'Farming and herding' },
     story: {
       fr: 'Les autres espèces d’hominines connues ont disparu : nous, les Homo sapiens, sommes les seuls encore en vie. Dans plusieurs régions, nous commençons à cultiver des plantes ou à élever des animaux, avec les espèces de chez nous ou venues d’ailleurs. Beaucoup d’entre nous continuent à chasser, à pêcher et à cueillir : aucun mode de vie n’est en avance sur un autre.',
       en: 'The other known hominin species had disappeared. We, Homo sapiens, were the only hominins still alive. In several regions, we began to grow plants or raise animals. These plants and animals were local, or they came from other regions. Many of us continued to hunt, fish and gather. No way of life is more advanced than another.',
@@ -4475,7 +4482,7 @@ const SAPIENS_PERIODS = [
         en: 'In the islands of Southeast Asia (Indonesia, Timor-Leste, Philippines, etc.), hunter-gatherers lived on Timor and Alor. Over time, they ate less food from the coast and more food from the forest.' },
       { region: 'reg-africa', at: -7000,
         fr: 'Au Sahara (Algérie, Libye, Tchad, etc.), alors plus vert, des éleveurs utilisent du lait à Takarkori, en Libye, il y a environ 7 000 ans. Dans l’est du Soudan, du sorgho est cultivé il y a plus de 5 000 ans.',
-        en: 'In the Sahara (Algeria, Libya, Chad, etc.), herders used milk at Takarkori, Libya, about 7,000 years ago. The Sahara was greener then. In eastern Sudan, we, Homo sapiens, grew sorghum more than 5,000 years ago.' },
+        en: 'In the Sahara (Algeria, Libya, Chad, etc.), herders used the milk of their animals at Takarkori, Libya, about 7,000 years ago. The Sahara was greener then. In eastern Sudan, we, Homo sapiens, grew sorghum more than 5,000 years ago.' },
       { region: 'reg-africa', at: -7000, arrows: [['sapiens-africa-later', 2]],
         fr: 'Dans le nord du Maroc, des agriculteurs venus de la péninsule Ibérique (Espagne, Portugal) se mêlent aux habitants.',
         en: 'In northern Morocco, farmers from the Iberian Peninsula (Spain, Portugal) mixed with the local inhabitants.' },
@@ -4500,7 +4507,7 @@ const SAPIENS_PERIODS = [
     id: 'villages',
     start: -5000,
     at: -4000,
-    name: { fr: 'Vivre plus nombreux', en: 'Living in larger groups' },
+    name: { fr: 'Vivre plus nombreux', en: 'Living in larger communities' },
     story: {
       fr: 'Nos villages grandissent et des villes apparaissent dans plusieurs régions. Ailleurs, beaucoup d’entre nous vivent toujours de chasse, de pêche et de cueillette.',
       en: 'Our villages grew, and cities appeared in several regions. In other regions, many of us still lived by hunting, fishing and gathering.',
@@ -4547,7 +4554,7 @@ const SAPIENS_PERIODS = [
         en: 'In Mesopotamia (Iraq, Syria, etc.), the city of Ur, in southern Iraq, was large and had suburbs.' },
       { region: 'reg-central-asia', at: -4000,
         fr: 'Dans les montagnes de l’est du Kazakhstan, à Tasbas et à Begash, des éleveurs utilisent du blé et du millet il y a plus de 4 000 ans.',
-        en: 'In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders used wheat and millet more than 4,000 years ago.' },
+        en: 'In the mountains of eastern Kazakhstan, herders lived at Tasbas and Begash more than 4,000 years ago. Researchers found wheat and millet there.' },
       { region: 'reg-central-asia', at: -4000, arrows: [['sapiens-bronze', 3]],
         fr: 'Plus au sud, quelques personnes liées aux éleveurs de la steppe vivent près des villes des oasis, au Turkménistan et en Ouzbékistan.',
         en: 'Further south, a few people lived near the cities of the oases, in Turkmenistan and Uzbekistan. These people had links to the herders of the steppe.' },
@@ -8152,9 +8159,9 @@ function speciesEvidenceHtml(species, T) {
     ['pigmentation', T('plainTopicPigmentation', 'Skin, eyes and hair'), T('certaintyDomainPig', 'Pigmentation'),
       '<p>' + certLabelHtml(pig.certLabel) + '</p>' +
       list([T('certaintySkin', 'Skin') + T('colon', ': ') + pig.skin.desc, T('certaintyEyes', 'Eyes') + T('colon', ': ') + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + T('colon', ': ') + pig.hair.desc]) +
-      (dna.length ? h5(T('certaintySites', 'Sites')) + list(dna.map(site)) : '')],
+      (dna.length ? h5(T('certaintySites', 'Places of discovery')) + list(dna.map(site)) : '')],
     ['taxonomy', T('plainTopicTaxonomy', 'Its name and classification'), T('certaintyDomainTax', 'Taxonomy'),
-      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Sites')) + list(sites.map(site)) : '')],
+      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Places of discovery')) + list(sites.map(site)) : '')],
     ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
       p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)]
   ];
@@ -8395,7 +8402,8 @@ function syncCategoryFilter() {
   const text = cat ? getCategoryLabel(cat) : uiT('categoryFilter', 'Milestones');
   btn.classList.toggle('is-on', !!cat);
   btn.style.setProperty('--cat', cat ? CATEGORY_COLORS[cat] : '');
-  btn.setAttribute('aria-label', uiT('categoryFilterAria', 'Filter the milestones') + ' (' + (cat ? text : all) + ')');
+  // Named by an element: Google Translate never translates again the text of an element that has an aria-label.
+  document.getElementById('category-filter-name').textContent = uiT('categoryFilterAria', 'Filter the milestones') + ' (' + (cat ? text : all) + ')';
   btn.innerHTML = (cat ? categoryGlyphHtml(cat) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20l-8 9v8l-4-2v-6z"/></svg>') +
     '<span id="category-filter-label">' + bandTipEscapeHtml(text) + '</span>';
   const focused = menu.contains(document.activeElement) ? document.activeElement.dataset.category : null;
@@ -10939,7 +10947,7 @@ const _EMBEDDED_SPECIES = {
       "taxon:scientificName": "Sahelanthropus tchadensis",
       "name": {
         "fr": "Toumaï — peut-être le plus ancien préhumain",
-        "en": "Toumaï — possibly the earliest known prehuman"
+        "en": "Toumaï — possibly the oldest known member of our family"
       },
       "hominin:periodStart": -7200000,
       "hominin:periodEnd": -6800000,
@@ -11809,7 +11817,7 @@ const _EMBEDDED_SPECIES = {
       "taxon:scientificName": "Homo habilis",
       "name": {
         "fr": "\"L'homme habile\" — 1er genre Homo",
-        "en": "\"Handy Man\" — first Homo genus"
+        "en": "\"Handy Human\" — one of the first species of our genus"
       },
       "hominin:periodStart": -2400000,
       "hominin:periodEnd": -1400000,
@@ -11966,7 +11974,7 @@ const _EMBEDDED_SPECIES = {
       ],
       "hominin:plainText": {
         "fr": "Homo habilis, « l’homme habile », est l’un des premiers membres du genre Homo, le nôtre. Il a vécu en Afrique. Il avait un cerveau un peu plus gros que celui des australopithèques et de longs bras. On l’associe à des outils de pierre simples.",
-        "en": "Homo habilis is one of the first members of the genus Homo, our own genus. Its name means “handy man”. This species lived in Africa. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools."
+        "en": "Homo habilis is one of the first members of the genus Homo, our own genus. Its name means “handy human”. This species lived in Africa. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools."
       },
       "hominin:plainOpen": {
         "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
@@ -11978,7 +11986,7 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:spokenText": {
         "fr": "Voici l’homme habile, Homo habilis. C’est l’un des premiers membres du genre Homo, le nôtre. Il vivait en Afrique, il y a environ 2,4 à 1,4 millions d’années. Il avait de longs bras, et un cerveau un peu plus gros que celui des australopithèques. On l’associe à des outils simples, des galets taillés et des éclats de pierre. Les hommes mesuraient environ un mètre trente, et les femmes entre un mètre et un mètre vingt. On lui suppose un reste de pelage, sur une peau claire. Ce nom regroupe peut-être plusieurs espèces.",
-        "en": "This is Homo habilis. Its name means “handy man”. Homo habilis is one of the first members of the genus Homo, our own genus. This species lived in Africa, about 2.4 to 1.4 million years ago. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools, such as chipped pebbles and stone flakes. Men were about 130 centimetres tall, and women were between 100 and 120 centimetres tall. Its light skin under some remaining fur is an assumption. The name Homo habilis may cover several species."
+        "en": "This is Homo habilis. Its name means “handy human”. Homo habilis is one of the first members of the genus Homo, our own genus. This species lived in Africa, about 2.4 to 1.4 million years ago. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools, such as chipped pebbles and stone flakes. Men were about 130 centimetres tall, and women were between 100 and 120 centimetres tall. Its light skin under some remaining fur is an assumption. The name Homo habilis may cover several species."
       }
     },
     {
@@ -12570,7 +12578,7 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:spokenText": {
         "fr": "Voici l’homme debout, Homo erectus. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que notre espèce, jusqu’ici. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Il taillait des bifaces, des outils de pierre en forme d’amande. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes de personnes d’aujourd’hui. Et ce nom regroupe peut-être plusieurs espèces.",
-        "en": "This is Homo erectus. Its name means “upright man”. This species lived in Africa and Asia for more than one and a half million years. Our own species has existed for a much shorter time so far. The body of Homo erectus was similar to our body, and it could walk long distances. Its brain was smaller than our brain, and its forehead sloped back. Homo erectus was between 130 and 185 centimetres tall. This species made handaxes, which are stone tools with the shape of an almond. Its skin probably became dark more than a million years ago. This is an estimate from the genes of living people. The name Homo erectus may cover several species."
+        "en": "This is Homo erectus. Its name means “human who stands upright”. This species lived in Africa and Asia for more than one and a half million years. Our own species has existed for a much shorter time so far. The body of Homo erectus was similar to our body, and it could walk long distances. Its brain was smaller than our brain, and its forehead sloped back. Homo erectus was between 130 and 185 centimetres tall. This species made handaxes, which are stone tools with the shape of an almond. Its skin probably became dark more than a million years ago. This is an estimate from the genes of living people. The name Homo erectus may cover several species."
       },
       "hominin:storyText": {
         "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. Il atteint même l’île de Java, à une date débattue.",
@@ -13177,7 +13185,7 @@ const _EMBEDDED_SPECIES = {
       "hominin:lane": 3,
       "hominin:heightM": {
         "fr": "~164 cm (148–177)",
-        "en": "~164 cm (148–177)"
+        "en": "~164 cm (148–177 cm)"
       },
       "hominin:heightF": {
         "fr": "~155 cm",
@@ -13906,7 +13914,7 @@ const _EMBEDDED_SPECIES = {
       "hominin:tools": [
         {
           "fr": "Pointes et éclats de pierre",
-          "en": "Stone points and flakes"
+          "en": "Pointed stone tools and flakes"
         },
         {
           "fr": "Pointes en forme de feuille",
@@ -14091,7 +14099,7 @@ const _EMBEDDED_SPECIES = {
       "hominin:tools": [
         {
           "fr": "Pointes et éclats de pierre",
-          "en": "Stone points and flakes"
+          "en": "Pointed stone tools and flakes"
         },
         {
           "fr": "Ocre utilisée",
@@ -14298,7 +14306,7 @@ const _EMBEDDED_SPECIES = {
       "hominin:tools": [
         {
           "fr": "Pointes et éclats de pierre",
-          "en": "Stone points and flakes"
+          "en": "Pointed stone tools and flakes"
         },
         {
           "fr": "Nouveaux outils, dont des pointes en os, dès ~44 ka en Afrique du Sud",
@@ -14616,7 +14624,7 @@ const _EMBEDDED_SPECIES = {
       "taxon:scientificName": "Homo floresiensis",
       "name": {
         "fr": "\"Le Hobbit\" de Flores",
-        "en": "The Flores \"Hobbit\""
+        "en": "The \"Hobbit\" of Flores"
       },
       "hominin:periodStart": -100000,
       "hominin:periodEnd": -60000,
@@ -15420,7 +15428,7 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:spokenText": {
         "fr": "Restons en Afrique. Des groupes différents y vivaient de chasse, de pêche et de cueillette. En Afrique du Sud, dans la grotte de Border Cave, ils ont laissé des perles en œuf d’autruche, des pointes en os et un bâton à fouir, vieux d’environ 40 000 ans. Au Sahara, alors plus humide, des pêcheurs vivaient au bord d’un lac. Plus tard, des éleveurs y utilisaient du lait. D’autres groupes ont cultivé le sorgho et le mil. Des éleveurs, puis des agriculteurs, se sont déplacés vers l’est et le sud. En Afrique australe, l’ADN de sept personnes suggère une peau foncée et des yeux bruns, mais cette prédiction est peu sûre. Ailleurs, on le suppose.",
-        "en": "In Africa, different groups of Homo sapiens lived by hunting, fishing and gathering. Some groups lived in Border Cave, in South Africa, about 40,000 years ago. They left ostrich eggshell beads, bone points and a stick for digging. In the Sahara, which was wetter then, fishers lived beside a lake. Later, herders used milk there. Other groups grew sorghum and pearl millet. Herders, then farmers, moved east and south. In southern Africa, the DNA of seven people suggests dark skin and brown eyes. This prediction is uncertain. In the rest of Africa, these colours are an assumption."
+        "en": "In Africa, different groups of Homo sapiens lived by hunting, fishing and gathering. Some groups lived in Border Cave, in South Africa, about 40,000 years ago. They left ostrich eggshell beads, bone points and a stick for digging. In the Sahara, which was wetter then, fishers lived beside a lake. Later, herders used the milk of their animals there. Other groups grew sorghum and pearl millet. Herders, then farmers, moved east and south. In southern Africa, the DNA of seven people suggests dark skin and brown eyes. This prediction is uncertain. In the rest of Africa, these colours are an assumption."
       }
     },
     {
@@ -17785,7 +17793,7 @@ const _EMBEDDED_EVENTS = {
       "hominin:lastReviewed": "2026-12-30",
       "hominin:plainTitle": {
         "fr": "Des os découpés près des Carpates",
-        "en": "Butchered bones near the Carpathians"
+        "en": "Bones with cut marks near the Carpathians"
       },
       "hominin:plainText": {
         "fr": "En Europe de l’Est, dans le sud de l’actuelle Roumanie, des os d’animaux portent des traces de découpe. À Grăunceanu, elles montrent que des hominines sont sans doute passés par là il y a environ 1,95 million d’années.",
@@ -17994,7 +18002,7 @@ const _EMBEDDED_EVENTS = {
       },
       "hominin:plainText": {
         "fr": "En Chine, à Yunxian, on a trouvé des crânes humains très anciens. On leur donnait environ un million d’années ; une mesure publiée en 2026 leur en donne près de 1,8 million. Selon les équipes, il s’agit d’Homo erectus ou d’ancêtres d’un groupe asiatique proche de nous.",
-        "en": "At Yunxian, in China, researchers found very old human skulls. Researchers first thought that these skulls were about one million years old. A 2026 measurement suggests nearly 1.8 million years. Some teams attribute these skulls to Homo erectus. Other teams attribute them to early members of an Asian group related to us, Homo sapiens."
+        "en": "At Yunxian, in China, researchers found very old human skulls. Researchers first thought that these skulls were about one million years old. A 2026 measurement suggests nearly 1.8 million years. Some teams attribute these skulls to Homo erectus. Other teams attribute them to early members of another group, in Asia. This group was related to our species, Homo sapiens."
       },
       "hominin:plainOpen": {
         "fr": "Leur âge et leur espèce sont tous deux discutés. L’ADN qui aiderait à trancher n’a pas été retrouvé.",
@@ -18073,7 +18081,7 @@ const _EMBEDDED_EVENTS = {
       },
       "hominin:plainTitle": {
         "fr": "Allumer un feu soi-même",
-        "en": "Making fire on purpose"
+        "en": "Humans light a fire themselves"
       },
       "hominin:plainText": {
         "fr": "En Angleterre, on a trouvé de la terre chauffée, des outils de silex éclatés par la chaleur et deux morceaux de pyrite, un minéral qui sert à faire des étincelles. Ces traces ont environ 400 000 ans. Pour les chercheurs, ce feu a été allumé volontairement, et pas seulement récupéré dans la nature.",
@@ -18360,7 +18368,7 @@ const _EMBEDDED_EVENTS = {
       },
       "hominin:plainTitle": {
         "fr": "De très petits humains sur une île",
-        "en": "Very small humans on an island"
+        "en": "Very short humans on an island"
       },
       "hominin:plainText": {
         "fr": "Sur l’île de Flores, en Indonésie, vivaient des humains hauts d’environ un mètre, avec un cerveau à peu près trois fois plus petit que le nôtre. Sur une île, certaines espèces deviennent plus petites au fil des générations. C’est l’explication la plus souvent donnée.",
@@ -18564,7 +18572,7 @@ const _EMBEDDED_EVENTS = {
       },
       "hominin:plainTitle": {
         "fr": "Les premiers habitants de l’Australie",
-        "en": "The first people of Australia"
+        "en": "When did Homo sapiens reach Australia?"
       },
       "hominin:plainText": {
         "fr": "Au nord de l’Australie, un site occupé par des Homo sapiens a été daté d’environ 65 000 ans. Pour y arriver, il fallait traverser la mer. L’étude des gènes donne plutôt une arrivée il y a environ 60 000 ans, voire plus tard.",
@@ -19292,11 +19300,11 @@ const _EMBEDDED_EVENTS = {
       "hominin:lastReviewed": "2026-12-28",
       "hominin:plainTitle": {
         "fr": "Des pointes de pierre au sud des glaciers",
-        "en": "Stone points south of the ice sheets"
+        "en": "Pointed stone tools south of the ice sheets"
       },
       "hominin:plainText": {
         "fr": "Près d’une rivière de l’Idaho, nous, les Homo sapiens, avons laissé des pointes de pierre dans des fosses, il y a environ 16 000 ans. À cette époque, d’immenses glaciers barraient encore l’intérieur du Canada. Nous sommes peut-être arrivés par la côte du Pacifique.",
-        "en": "Near a river in Idaho, we, Homo sapiens, left stone points in pits about 16,000 years ago. At that time, very large ice sheets still blocked the interior of Canada. We may have come along the Pacific coast."
+        "en": "Near a river in Idaho, we, Homo sapiens, left pointed stone tools in pits about 16,000 years ago. At that time, very large ice sheets still blocked the interior of Canada. We may have come along the Pacific coast."
       },
       "hominin:plainOpen": {
         "fr": "L’âge du site a été critiqué, et le lien proposé avec le Japon est discuté.",
@@ -20621,7 +20629,7 @@ const _EMBEDDED_EVENTS = {
       "hominin:lastReviewed": "2026-12-30",
       "hominin:plainTitle": {
         "fr": "Un grand cimetière pour tous",
-        "en": "A large cemetery for everyone"
+        "en": "A large cemetery shared by the community"
       },
       "hominin:plainText": {
         "fr": "En Afrique de l’Est, dans le nord-ouest de l’actuel Kenya, des éleveurs construisent un grand cimetière près du lac Turkana il y a environ 5 000 ans. À Lothagam Nord, des centaines de personnes sont enterrées ensemble, presque toutes avec des parures.",
@@ -21455,7 +21463,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '4a5ef85099a0';
+const DATA_VERSION = '2b9ee0f268e4';
 async function loadData() {
   let sj, ej;
   try {
@@ -23388,7 +23396,7 @@ const TRANSLATIONS = {
         certaintySkin: 'Skin',
         certaintyEyes: 'Eyes',
         certaintyHair: 'Hair / coat',
-        certaintySites: 'Sites',
+        certaintySites: 'Places of discovery',
         plainMillionYears: '{n} million years',
         plainMillionYearsOne: '{n} million years',
         plainYears: '{n} years',
@@ -23878,7 +23886,7 @@ function syncBrowserTranslateHint() {
     welcomeHint.innerHTML = html;
     welcomePanel.hidden = !html || pageTranslateActive();
   }
-  if (burgerHint) {
+  if (burgerHint && !pageTranslateActive()) {
     burgerHint.innerHTML = pageTranslateDesignedHtml();
     burgerHint.hidden = false;
   }
@@ -24467,7 +24475,7 @@ bootWelcome();
   <div id="burger-overlay"></div>
   <div id="burger-panel" role="dialog" aria-modal="true" aria-label="Menu" inert>
     <div id="burger-panel-header">
-      <div id="burger-app-title">Hominin<span>es</span> Origins</div>
+      <div id="burger-app-title" class="notranslate" translate="no">Hominin<span>es</span> Origins</div>
       <button id="burger-close" type="button" data-testid="burger-close">
         <span class="sr-only" data-i18n="ui.closeButton">Close</span>
         <span aria-hidden="true">✕</span>
@@ -24555,7 +24563,7 @@ bootWelcome();
   <div id="welcome-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div id="welcome-modal" tabindex="-1">
       <div>
-        <div class="welcome-logo" id="welcome-title">Hominin<span>es</span> Origins</div>
+        <div class="welcome-logo notranslate" id="welcome-title" translate="no">Hominin<span>es</span> Origins</div>
         <div class="welcome-tagline" id="welcome-tagline">From African origins to the peopling of the world</div>
         <p class="welcome-critics" id="welcome-critics-note">Experimental - Draft for comments</p>
       </div>
