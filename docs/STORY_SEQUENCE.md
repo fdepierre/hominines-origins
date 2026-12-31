@@ -203,5 +203,5 @@ On a phone the map slides to the arrow, or to the region, being told.
 
 ## Keeping this file up to date
 
-The English of the stories follows *English of the stories* in `data/data-schema.md`.
+The English of the stories follows *English to be translated* in `data/data-schema.md`.
 Change this file in the same pull request as any change to a story text, an arrow, a period or Play.

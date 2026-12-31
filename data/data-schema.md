@@ -146,22 +146,22 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 Every species and milestone opens on a text written for beginners; the scientific description comes after it.
 These texts live only in the JSON files, not in the Markdown documents.
 
-- Two to four short sentences, in both languages: no acronym, no unexplained technical term, dates in years.
+- A few short sentences, in both languages: no acronym except DNA, no unexplained technical term, dates in years.
 - They say nothing more certain than the scientific description. When that description changes, review them too.
 - `plainOpen` keeps the main reservation or debate. An inferred skin, eye or hair colour is said to be inferred.
 - For our own species, write "we, *Homo sapiens*" (« nous, les Homo sapiens »), not "humans" or "people". Keep "humans" for other species, or when the species is not established. "We" means the species: never the ancestors of the reader.
 - The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
 
-### English of the stories
+### English to be translated
 
-Browsers translate the English text into every language other than French. This rule covers the English of `hominin:storyText`, `hominin:spokenText`, `DISCOVERY_SCENES` and `SAPIENS_PERIODS`, and any new story text.
+Browsers translate the English text into every language other than French. This rule covers the English of the stories (`hominin:storyText`, `hominin:spokenText`, `DISCOVERY_SCENES`, `SAPIENS_PERIODS`) and of the plain texts (`hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen`), and any new one.
 
 - Write in simple British English that will be machine-translated.
 - Use one idea per sentence, under 25 words. The countries listed in brackets count.
 - Use active voice and subject-verb-object order. A place or a date may come first.
 - Always use the same word for the same concept (see the table).
-- Avoid idioms, humour, sentence fragments and unclear pronouns. Do not use "we" for researchers: "we" is *Homo sapiens*. Write statements, not questions.
-- Define each acronym at first use in each view. DNA: "the molecule that carries genes".
+- Avoid idioms, humour, sentence fragments and unclear pronouns. Do not use "we" for researchers: "we" is *Homo sapiens*. Write statements, not questions; only a title or `plainOpen` may ask a short, complete question. A title may be a short phrase without a verb.
+- Define each acronym at first use: in each view for a story, in each `plainText` for a card. DNA: "the molecule that carries genes".
 - Use the past tense for past events, and the present for what is known or true today.
 
 | Concept | Write | Not |
