@@ -16,6 +16,12 @@ This is a living document. Priorities may shift based on community contributions
 - [x] Short text for beginners on every species and milestone, in English and French
 - [x] Scientific description, debate level, evidence type and articles shown after it
 
+## Views and stories ✓ DONE
+
+- [x] Three views of the timeline: Discovery, Hominins, and *Homo sapiens* in ten regions of the world
+- [x] A story for each view, told scene by scene, with a voice and subtitles ([sequence](STORY_SEQUENCE.md))
+- [x] One *Homo sapiens* card shared by all regions, and one for each region
+
 ## v0.3 — Ancient DNA mixing
 
 - [ ] Add a visualisation layer showing Neanderthal DNA % in modern populations
@@ -50,7 +56,6 @@ This is a living document. Priorities may shift based on community contributions
 - Species comparison view (side-by-side biometrics)
 - 3D skull viewer (using published 3D scan data)
 - Climate overlay (ice ages, sea levels at each time period)
-- Audio narration (accessibility + engagement)
 - Wikipedia integration (auto-link species names)
 - Citizen science mode (let researchers flag data issues directly in the app)
 

@@ -2,7 +2,7 @@
 
 The app is online at <https://ho.lookingforanswers.eu/>.
 
-Read in this order. Every document below describes current policy, except `STORY_SEQUENCE.md`, part of which is still to be coded, as it says.
+Read in this order. Every document below describes the project as it is, except `ROADMAP.md`, which also lists planned work.
 
 | Document | What it is for |
 |----------|----------------|
