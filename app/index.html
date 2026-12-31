@@ -34,7 +34,7 @@
 <meta name="generator" content="Hominines Origins">
 <meta name="author" content="fdepierre">
 <title>Hominines — Evolution & Migrations on Earth</title>
-<meta name="description" content="Interactive map of hominin evolution: emergence, migrations, pigmentation and tools from 7.5 million to 2,000 years ago.">
+<meta name="description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. In English and French.">
 <script>
 // Bundled UI is English or French only.
 // French browser (navigator.language starts with "fr") → French chrome + JSON.
@@ -3841,7 +3841,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
     <div id="tl-title-strip" class="timeline-header">
       <div class="timeline-header__title tl-title-brand">
         <span id="tl-app-name" class="notranslate" translate="no">Hominin<em>es</em> Origins</span>
-        <span id="tl-app-desc" data-i18n="ui.appSubtitle">Explore nearly seven and a half million years of human migrations</span>
+        <span id="tl-app-desc" data-i18n="ui.appSubtitle">Explore seven million years of human evolution and migrations</span>
       </div>
       <!-- Previous / next of the story: here they keep their place, whatever the length of the sentence on the map. -->
       <div id="story-steps">
@@ -23794,7 +23794,7 @@ var demoController = (function () {
   }
 
   function stepMenu() {
-    var text = say('demoStepMenu', 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play the short or the detailed story.');
+    var text = say('demoStepMenu', 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play one of the three stories.');
     setTimelineViewMode('simple');
     placeTooltip(text, [spotlight(document.getElementById('burger-btn'), 'demo-btn-spotlight')], 'burger');
     // Then the panel slides in, while the first sentence ends. It is shown, not opened
@@ -24282,10 +24282,10 @@ const TRANSLATIONS = {
         themeLabel: 'Theme',
         play: 'Play', pause: 'Pause',
         pageTitle: 'Hominines — Evolution & Migrations on Earth',
-        appSubtitle: 'Explore nearly seven and a half million years of human migrations',
+        appSubtitle: 'Explore seven million years of human evolution and migrations',
         language: 'Language',
-        pageTranslateDesigned: 'This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
-        browserTranslateHint: 'This page can be translated from English into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).',
+        pageTranslateDesigned: 'Your browser can translate this page from English into many other languages. In Chrome, Edge, Firefox or Safari, choose <strong>Translate this page</strong> in the address bar or in the browser menu. The list of languages depends on the browser.',
+        browserTranslateHint: 'Your browser may be able to translate this page from English into <strong>{lang}</strong> (<code>{code}</code>). In Chrome, Edge, Firefox or Safari, choose <strong>Translate this page</strong> in the address bar or in the browser menu. The list of languages depends on the browser.',
         mapLayers: 'Map layers',
         displayBurgerSection: 'Display',
         aboutAppTitle: 'The project',
@@ -24294,9 +24294,9 @@ const TRANSLATIONS = {
         authorWordShort: 'We are all Homo sapiens. In every region of the world, we invented, learned from each other and shared. Today, there are very many of us, on one single Earth. I hope that together we will learn to live without damaging it.',
         authorWordLong: 'Our story does not stop 2,000 years ago. Since then, we have burned coal, oil and gas. We have built factories, and then we created artificial intelligence. Today, there are very many of us, on one single Earth. This can be worrying. But we, Homo sapiens, have already changed our way of life many times, on every continent, and we learned from each other. I hope that we can do this again. We can live with less carbon. We can take care of plants, animals and each other.',
         criticsIntro: 'Experimental - Draft for comments',
-        aboutAppBody: 'Hominines Origins is a revisable editorial synthesis, not a certified scientific database. Primary literature (DOI) remains the reference. The app is generated from a structured collection of data extracted from research papers with the help of AI. Claims stay traceable and linked to sources, with a DOI when one is available.',
-        aboutAppShows: 'The map and timeline show where each group lived, when, how they moved, and what material traces say about appearance and technology. The app runs in the browser: no server, no login.',
-        aboutAppData: 'Under the display, the catalogue is JSON-LD: that is what the app loads. You can read it here.',
+        aboutAppBody: 'Hominines Origins is a revisable editorial synthesis, not a certified scientific database. Primary literature (DOI) remains the reference. The data and the texts were prepared from research papers with the help of AI. They have not been validated by scientific experts. Each species and each milestone cites at least one article with a DOI.',
+        aboutAppShows: 'The map and the timeline show where and when each species lived, how it moved, and what it left behind. The app has three views. Discovery groups related species and tells a short story. Hominins shows each species on its own row. Homo sapiens shows how we peopled ten regions of the Earth. Each view has its own story, read aloud. The app runs in your browser, without an account.',
+        aboutAppData: 'The app reads its data from open files, in the JSON-LD format. You can read them here.',
         selectSpecies: 'Select a species',
         selectSpeciesDesc: 'Click a marker on the map or drag the timeline to explore',
         slideTimeline: '◄ drag or tap the timeline ►',
@@ -24336,10 +24336,10 @@ const TRANSLATIONS = {
         oneSpecies: 'Homo sapiens — one single species',
         tabMap: 'Map', tabDetail: 'Detail',
         dataViewerTitle: 'JSON data', dataViewerHeading: 'Raw data (JSON-LD)',
-        tabSpecies: 'Species', tabEvents: 'Events', copyJSON: 'Copy', copied: 'Copied!',
+        tabSpecies: 'Species', tabEvents: 'Milestones', copyJSON: 'Copy', copied: 'Copied!',
         experimentalWarning: 'Experimental · AI-generated · Verify sources',
         // Tooltips UI
-        playTitle: 'Auto-play — watch migrations in real time',
+        playTitle: 'Play the story of this view',
         scrubberTitle: 'Drag to navigate through time',
         timelineSlider: 'Date on the timeline', timeAgo: '{time} ago',
         zoomIn: 'Zoom in', zoomOut: 'Zoom out',
@@ -24443,7 +24443,7 @@ const TRANSLATIONS = {
         uncertaintyEvid_UNASSESSED: 'Evidence type not yet assessed.',
         timelineViewGroupAria: 'Choose a view: Discovery (related species share a row), Hominins (one row per species) or Homo sapiens (one row per region).',
         voice: 'Voice', voiceAria: 'Voice: read the texts aloud',
-        voiceTitle: 'Read the text of each species aloud as it appears',
+        voiceTitle: 'Read the introduction and the stories aloud',
         storyPrev: 'Previous',
         storyNext: 'Next',
         knowTitle: 'How do we know?',
@@ -24461,7 +24461,7 @@ const TRANSLATIONS = {
         tutoIntro: 'Introduction',
         tutoIntroSub: 'How does it work?',
         tutoShort: 'Discovery',
-        tutoShortSub: 'The whole story in 3 to 4 minutes',
+        tutoShortSub: 'The whole story in about 4 minutes',
         tutoLong: 'Hominins',
         tutoLongSub: 'The detailed story, species by species',
         tutoSapiens: 'Homo sapiens',
@@ -24501,7 +24501,7 @@ const TRANSLATIONS = {
         welcomeIconHomininSub: '(The different human species)',
         welcomeIconArt: 'Artworks and traces',
         welcomeIconTools: 'Tools and objects',
-        welcomeBlurb: 'Discover the application in less than a minute through the story of Homo sapiens.',
+        welcomeBlurb: 'Discover the application in about a minute through the story of Homo sapiens.',
         demoTitle: 'Introduction',
         demoSkip: 'Skip introduction',
         demoExit: 'Exit',
@@ -24515,7 +24515,7 @@ const TRANSLATIONS = {
         demoStep4: 'Here is an object found by researchers. You will be able to click on it to learn more.',
         demoStepViews: 'The Discovery view will tell a short story. The Hominins view will tell the story of each species. The Homo sapiens view will follow our own species, region by region.',
         demoStepVoice: 'This button will turn the voice on or off.',
-        demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play the short or the detailed story.',
+        demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play one of the three stories.',
         demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
         demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
@@ -24529,10 +24529,10 @@ const TRANSLATIONS = {
         themeLabel: 'Thème',
         play: 'Lecture', pause: 'Pause',
         pageTitle: 'Hominines — Évolution et migrations sur Terre',
-        appSubtitle: 'Explorer près de sept millions et demi d’années de migrations humaines',
+        appSubtitle: 'Explorer sept millions d’années d’évolution et de migrations humaines',
         language: 'Langue',
-        pageTranslateDesigned: 'Cette page peut être traduite de l’anglais vers n’importe quelle autre langue. Choisissez d’abord <strong>English</strong> ci-dessus. Utilisez ensuite un navigateur comme Chrome ou Edge et cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
-        browserTranslateHint: 'Cette page peut être traduite de l’anglais vers n’importe quelle autre langue, y compris le <strong>{lang}</strong> (<code>{code}</code>). Utilisez un navigateur comme Chrome ou Edge, puis cliquez sur l’icône <strong>Traduire cette page</strong> à droite de la barre de menu, à côté de l’étoile (favoris).',
+        pageTranslateDesigned: 'Votre navigateur peut traduire cette page de l’anglais vers de nombreuses autres langues. Choisissez d’abord <strong>English</strong> ci-dessus. Ensuite, dans Chrome, Edge, Firefox ou Safari, choisissez <strong>Traduire cette page</strong> dans la barre d’adresse ou dans le menu du navigateur. Les langues proposées dépendent du navigateur.',
+        browserTranslateHint: 'Votre navigateur peut peut-être traduire cette page de l’anglais vers cette langue : <strong>{lang}</strong> (<code>{code}</code>). Dans Chrome, Edge, Firefox ou Safari, choisissez <strong>Traduire cette page</strong> dans la barre d’adresse ou dans le menu du navigateur. Les langues proposées dépendent du navigateur.',
         mapLayers: 'Couches de la carte',
         displayBurgerSection: 'Affichage',
         aboutAppTitle: 'Le projet',
@@ -24541,9 +24541,9 @@ const TRANSLATIONS = {
         authorWordShort: 'Nous sommes tous des Homo sapiens. Dans toutes les régions du monde, nous avons inventé, appris les uns des autres et partagé. Nous sommes aujourd’hui très nombreux, sur une seule Terre. J’ai l’espoir que nous saurons, ensemble, vivre sans l’abîmer.',
         authorWordLong: 'Notre histoire ne s’arrête pas il y a 2 000 ans. Depuis, nous avons brûlé du charbon, du pétrole et du gaz. Nous avons construit des usines, puis créé l’intelligence artificielle. Nous sommes aujourd’hui très nombreux, sur une seule Terre. Cela peut inquiéter. Mais nous, les Homo sapiens, avons déjà changé bien des fois de façon de vivre, sur tous les continents, en apprenant les uns des autres. J’ai l’espoir que nous saurons le faire encore : vivre avec moins de carbone, et prendre soin des plantes, des animaux et de chacun d’entre nous.',
         criticsIntro: 'Expérimental - Ébauche pour commentaires',
-        aboutAppBody: 'Hominines Origins est une synthèse éditoriale révisable, non une base scientifique certifiée. La littérature primaire (DOI) reste la référence. L’application est générée à partir d’un corpus structuré extrait d’articles de recherche, avec l’aide de l’IA. Les affirmations restent traçables et liées aux sources, avec un DOI lorsqu’il existe.',
-        aboutAppShows: 'La carte et la frise montrent où chaque groupe a vécu, quand, comment il s’est déplacé, et ce que les traces matérielles disent de l’apparence et des techniques. L’application tourne dans le navigateur : pas de serveur, pas de compte.',
-        aboutAppData: 'Sous l’affichage, le catalogue est du JSON-LD : c’est ce que l’application charge. Vous pouvez le lire ici.',
+        aboutAppBody: 'Hominines Origins est une synthèse éditoriale révisable, non une base scientifique certifiée. La littérature primaire (DOI) reste la référence. Les données et les textes ont été préparés à partir d’articles de recherche, avec l’aide de l’IA. Ils n’ont pas été validés par des experts scientifiques. Chaque espèce et chaque repère cite au moins un article avec un DOI.',
+        aboutAppShows: 'La carte et la frise montrent où et quand chaque espèce a vécu, comment elle s’est déplacée et ce qu’elle a laissé. L’application a trois vues. Découverte regroupe les espèces proches et fait un récit court. Hominines montre chaque espèce sur sa propre ligne. Homo sapiens montre comment nous avons peuplé dix régions de la Terre. Chaque vue a son récit, lu à voix haute. L’application fonctionne dans votre navigateur, sans compte.',
+        aboutAppData: 'L’application lit ses données dans des fichiers ouverts, au format JSON-LD. Vous pouvez les lire ici.',
         selectSpecies: 'Choisir une espèce',
         selectSpeciesDesc: 'Cliquez un marqueur sur la carte ou faites glisser la frise pour explorer',
         slideTimeline: '◄ glissez ou touchez la frise ►',
@@ -24584,7 +24584,7 @@ const TRANSLATIONS = {
         dataViewerTitle: 'Données JSON', dataViewerHeading: 'Données brutes (JSON-LD)',
         tabSpecies: 'Espèces', tabEvents: 'Repères', copyJSON: 'Copier', copied: 'Copié !',
         experimentalWarning: 'Expérimental · Généré avec l’IA · Vérifier les sources',
-        playTitle: 'Lecture automatique — voir les migrations en temps réel',
+        playTitle: 'Lancer le récit de cette vue',
         scrubberTitle: 'Glisser pour parcourir le temps',
         timelineSlider: 'Date sur la frise', timeAgo: 'il y a {time}',
         zoomIn: 'Zoom avant', zoomOut: 'Zoom arrière',
@@ -24687,7 +24687,7 @@ const TRANSLATIONS = {
         uncertaintyEvid_UNASSESSED: 'Type de preuve pas encore évalué.',
         timelineViewGroupAria: 'Choisir une vue : Découverte (espèces regroupées), Hominines (une ligne par espèce) ou Homo sapiens (une ligne par région).',
         voice: 'Voix', voiceAria: 'Voix : lire les textes à voix haute',
-        voiceTitle: 'Lire à voix haute le texte de chaque espèce quand elle apparaît',
+        voiceTitle: 'Lire à voix haute l’introduction et les récits',
         storyPrev: 'Précédent',
         storyNext: 'Suivant',
         knowTitle: 'Comment le sait-on ?',
@@ -24705,7 +24705,7 @@ const TRANSLATIONS = {
         tutoIntro: 'Introduction',
         tutoIntroSub: 'Comment ça marche ?',
         tutoShort: 'Découverte',
-        tutoShortSub: 'Toute l’histoire en 3 à 4 minutes',
+        tutoShortSub: 'Toute l’histoire en 4 minutes environ',
         tutoLong: 'Hominines',
         tutoLongSub: 'L’histoire détaillée, espèce par espèce',
         tutoSapiens: 'Homo sapiens',
@@ -24745,7 +24745,7 @@ const TRANSLATIONS = {
         welcomeIconHomininSub: '(Les différentes espèces humaines)',
         welcomeIconArt: 'Œuvres et traces',
         welcomeIconTools: 'Outils et objets',
-        welcomeBlurb: 'Découvrez l’application en moins d’une minute, à travers l’histoire d’Homo sapiens.',
+        welcomeBlurb: 'Découvrez l’application en une minute environ, à travers l’histoire d’Homo sapiens.',
         demoTitle: 'Découverte de l’application',
         demoSkip: 'Passer la démo',
         demoExit: 'Quitter',
@@ -24759,7 +24759,7 @@ const TRANSLATIONS = {
         demoStep4: 'Voici un objet retrouvé par les chercheurs. Vous pourrez cliquer dessus pour en savoir plus.',
         demoStepViews: 'La vue Découverte fera un récit court. La vue Hominines racontera chaque espèce. La vue Homo sapiens suivra notre espèce, région par région.',
         demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
-        demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette découverte, ou lancer le récit court ou le récit détaillé.',
+        demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette découverte, ou lancer l’un des trois récits.',
         demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
@@ -24884,7 +24884,7 @@ function i18nHtmlOrFallback(key, fallback) {
 function pageTranslateDesignedHtml() {
   return i18nHtmlOrFallback(
     'ui.pageTranslateDesigned',
-    'This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).'
+    'Your browser can translate this page from English into many other languages. In Chrome, Edge, Firefox or Safari, choose <strong>Translate this page</strong> in the address bar or in the browser menu. The list of languages depends on the browser.'
   );
 }
 
@@ -24892,7 +24892,7 @@ function browserTranslateHintHtml() {
   if (!browserWantsPageTranslate()) return '';
   const code = browserPrimaryLang();
   const name = humanBrowserLangName(code);
-  const fallback = 'This page can be translated from English into any other language, including <strong>{lang}</strong> (<code>{code}</code>). Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).';
+  const fallback = 'Your browser may be able to translate this page from English into <strong>{lang}</strong> (<code>{code}</code>). In Chrome, Edge, Firefox or Safari, choose <strong>Translate this page</strong> in the address bar or in the browser menu. The list of languages depends on the browser.';
   const tpl = i18nHtmlOrFallback('ui.browserTranslateHint', fallback);
   return String(tpl).split('{lang}').join(name).split('{code}').join(code);
 }
@@ -24968,7 +24968,7 @@ function setWelcomeCopy() {
   setHtml('welcome-icon-hominin', t('welcomeIconHominin', 'Hominins') + '<span class="welcome-landmark-sub" id="welcome-icon-hominin-sub">' + t('welcomeIconHomininSub', '(The different human species)') + '</span>');
   setHtml('welcome-icon-art', t('welcomeIconArt', 'Artworks and traces'));
   setHtml('welcome-icon-tools', t('welcomeIconTools', 'Tools and objects'));
-  setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in less than a minute through the story of Homo sapiens.'));
+  setHtml('welcome-blurb', t('welcomeBlurb', 'Discover the application in about a minute through the story of Homo sapiens.'));
   setHtml('welcome-start-label', t('welcomeStart', 'Discover'));
 }
 
@@ -25515,7 +25515,7 @@ bootWelcome();
           </button>
           <button id="burger-story-short" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34h40M8 30v8M24 30v8M40 30v8"/><path class="tile-fill" d="M17 7v17l14-8.500z"/></svg>
-            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in 3 to 4 minutes</span>
+            <strong data-i18n="ui.tutoShort">Discovery</strong><span data-i18n="ui.tutoShortSub">The whole story in about 4 minutes</span>
           </button>
           <button id="burger-story-long" type="button" class="burger-tile">
             <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 13C19 9 12 8 5 9v28c7-1 14 0 19 4 5-4 12-5 19-4V9c-7-1-14 0-19 4zM24 13v28"/><path d="M10 17c3 0 6 .5 9 2M10 24c3 0 6 .5 9 2M38 17c-3 0-6 .5-9 2M38 24c-3 0-6 .5-9 2"/></svg>
@@ -25543,7 +25543,7 @@ bootWelcome();
             <span data-i18n="ui.themeLabel">Theme</span>
           </button>
         </div>
-        <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">This page can be translated from English into any other language. Use a browser such as Chrome or Edge, then click the <strong>Translate this page</strong> icon to the right of the menu bar, next to the star (bookmark).</p>
+        <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">Your browser can translate this page from English into many other languages. In Chrome, Edge, Firefox or Safari, choose <strong>Translate this page</strong> in the address bar or in the browser menu. The list of languages depends on the browser.</p>
       </div>
 
       <div class="burger-reading">
@@ -25559,9 +25559,9 @@ bootWelcome();
       <div>
         <div class="burger-section-title" data-i18n-text="aboutAppTitle">The project</div>
         <p class="burger-critics" data-i18n-text="criticsIntro">Experimental - Draft for comments</p>
-        <p class="burger-about-p" data-i18n-text="aboutAppBody">Hominines Origins is a revisable editorial synthesis, not a certified scientific database. Primary literature (DOI) remains the reference. The app is generated from a structured collection of data extracted from research papers with the help of AI. Claims stay traceable and linked to sources, with a DOI when one is available.</p>
-        <p class="burger-about-p" data-i18n-text="aboutAppShows">The map and timeline show where each group lived, when, how they moved, and what material traces say about appearance and technology. The app runs in the browser: no server, no login.</p>
-        <p class="burger-about-p" data-i18n-text="aboutAppData">Under the display, the catalogue is JSON-LD: that is what the app loads. You can read it here.</p>
+        <p class="burger-about-p" data-i18n-text="aboutAppBody">Hominines Origins is a revisable editorial synthesis, not a certified scientific database. Primary literature (DOI) remains the reference. The data and the texts were prepared from research papers with the help of AI. They have not been validated by scientific experts. Each species and each milestone cites at least one article with a DOI.</p>
+        <p class="burger-about-p" data-i18n-text="aboutAppShows">The map and the timeline show where and when each species lived, how it moved, and what it left behind. The app has three views. Discovery groups related species and tells a short story. Hominins shows each species on its own row. Homo sapiens shows how we peopled ten regions of the Earth. Each view has its own story, read aloud. The app runs in your browser, without an account.</p>
+        <p class="burger-about-p" data-i18n-text="aboutAppData">The app reads its data from open files, in the JSON-LD format. You can read them here.</p>
         <h3 class="burger-author-title" data-i18n-text="authorWordTitle">A word from the author.</h3>
         <p class="burger-about-p" data-testid="author-word"><em data-i18n-text="authorWordNote">This is an opinion, not a scientific result.</em> <span data-i18n-text="authorWordLong">Our story does not stop 2,000 years ago. Since then, we have burned coal, oil and gas. We have built factories, and then we created artificial intelligence. Today, there are very many of us, on one single Earth. This can be worrying. But we, Homo sapiens, have already changed our way of life many times, on every continent, and we learned from each other. I hope that we can do this again. We can live with less carbon. We can take care of plants, animals and each other.</span></p>
         <div class="burger-btn-row">
@@ -25632,7 +25632,7 @@ bootWelcome();
           <div class="welcome-landmark-label" id="welcome-icon-tools">Tools and objects</div>
         </div>
       </div>
-      <p class="welcome-blurb" id="welcome-blurb">Discover the application in less than a minute through the story of Homo sapiens.</p>
+      <p class="welcome-blurb" id="welcome-blurb">Discover the application in about a minute through the story of Homo sapiens.</p>
       <div class="welcome-lang-panel" id="welcome-lang-panel" translate="yes" hidden>
         <p id="welcome-translate-hint" translate="yes"></p>
       </div>

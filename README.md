@@ -31,19 +31,31 @@ The goal is to keep the data traceable, correctable, and reusable. Every factual
 
 ## What this project shows
 
-Hominines Origins is an interactive web application that visualises the full story of human evolution — from the oldest hominins in the catalogue (Miocene, ~7 Ma) to *Homo sapiens* about 2,000 years ago.
+Hominines Origins is an interactive web application that visualises the full story of human evolution — from the oldest hominins in the catalogue (Miocene, ~7 Ma) to us, *Homo sapiens*, about 2,000 years ago.
 
 - **Where** each hominine species was found (points), with a halo for probable presence nearby
 - **When** — a logarithmic timeline spanning 7.5 million years, the only scale that makes both timescales visible at once
 - **How they looked** — skin, eye and hair colour, from ancient DNA where it exists; for most species it is inferred, and the app says so
 - **How they moved** — dated arrows, drawn only when a peer-reviewed article supports the departure, the arrival and the date; dashed when the movement is debated
-- **What they invented** — fire, tools, symbolic art, intentional burial, agriculture
+- **What they made and did** — milestones for tools, fire, art, burials, journeys, farming, villages, cities and writing, with a filter by kind
+
+**Three views, three stories.** The same map and timeline can be read in three ways:
+
+| View | What it shows | Its story |
+|------|---------------|-----------|
+| **Discovery** (at the start) | Related species share a row | A short story, about 4 minutes |
+| **Hominins** | One row per species | The detailed story, species by species |
+| ***Homo sapiens*** | One row for each of ten regions of the world, from 315,000 years ago, under four periods shared by all regions | How we, *Homo sapiens*, peopled the Earth, region by region |
+
+The four periods are a choice of the application, not a scientific division. They overlap, and they never rank regions or ways of life. *Homo sapiens* has one card shared by all regions, and one card for each region.
 
 **Plain words first, science next.** Each species and milestone opens on a short text for beginners. The scientific description, the level of debate, the type of evidence and the articles come after it: further down the species panel, or behind a small arrow on a milestone card.
 
 The application runs entirely in the browser. No server, no database, no login. Download the file and the timeline, species panel and milestones work offline; the map needs a connection, and a message takes its place without one.
 
-During Play, the plain text of each species is read aloud as it appears, with the voices already installed in your browser or device. The sentence being read is shown at the bottom of the map. The introduction is read aloud too. The switch of the welcome panel and the **Voice** button of the timeline turn the voice off. On a page translated by the browser, the translated text is read, if the device has a voice for that language. Some browsers use online voices: the text is then sent to the maker of the browser.
+**Play** tells the story of the view, scene by scene: the timeline waits at a date, the voice tells the scene, and its arrows appear with the sentence. **Previous** and **Next** go from one scene to another. Each story ends with a word from the author, presented as an opinion and kept apart from the science. A click on a figure, a milestone or an arrow shows it in silence; the headphones button of a species card reads that card.
+
+The stories use the voices already installed in your browser or device. The sentence being read is shown at the bottom of the map. The introduction is read aloud too. The switch of the welcome panel and the **Voice** button of the timeline turn the voice off. On a page translated by the browser, the translated text is read, if the device has a voice for that language. Some browsers use online voices: the text is then sent to the maker of the browser.
 
 ---
 
@@ -97,7 +109,7 @@ When new research is published:
 5. Verify correspondence and the citation you added: `python scripts/check_md_json.py` then `python scripts/check_dois.py`
 6. Run `node tests/run-all.js` to verify nothing is broken
 
-Many JSON-LD narrative fields carry both `en` and `fr`, and the **interface is bundled in English and French** too. One burger **Language** control switches both together. A French browser starts in French, any other in English; `?lang=fr` or `?lang=en` in the address sets the starting language. The choice applies to the current view and is not stored. In English the page is marked `translate="yes"` so the browser’s **Translate this page** can localise it into any other language; in French it is marked `translate="no"` so a page translator does not rewrite the curated debates. Continent labels follow the selected language; country names use the browser’s `Intl.DisplayNames`.
+Many JSON-LD narrative fields carry both `en` and `fr`, and the **interface is bundled in English and French** too. One burger **Language** control switches both together. A French browser starts in French, any other in English; `?lang=fr` or `?lang=en` in the address sets the starting language. The choice applies to the current view and is not stored. In English the page is marked `translate="yes"` so the browser’s **Translate this page** can localise it into the other languages that the browser offers; in French it is marked `translate="no"` so a page translator does not rewrite the curated debates. Continent labels follow the selected language; country names use the browser’s `Intl.DisplayNames`.
 
 ---
 
@@ -175,7 +187,7 @@ A single HTML file: [`app/index.html`](app/index.html).
 
 The map needs WebGL2 and a recent browser: Safari / iOS 16.4, Chrome 94, Firefox 114 or later. In an older one a message replaces the map; the timeline and the species panel still work.
 
-The interface and the scientific catalogue are available in **English and French**, switched together by the burger **Language** control (see [above](#the-relationship-between-the-two)). For any other language, keep English and use the browser’s **Translate this page**. Editorial Markdown is English only and is read on GitHub; the app links to the repository.
+The interface and the scientific catalogue are available in **English and French**, switched together by the burger **Language** control (see [above](#the-relationship-between-the-two)). For another language, keep English and use **Translate this page** in Chrome, Edge, Firefox or Safari; the languages on offer depend on the browser. Editorial Markdown is English only and is read on GitHub; the app links to the repository.
 
 ---
 
@@ -249,6 +261,7 @@ The documentation index is [`docs/README.md`](docs/README.md). The data schema i
 - [x] Extract data into JSON-LD files (`app/data/species.json`, `app/data/events.json`)
 - [x] Scientific Uncertainty Framework — per-domain debate and evidence fields
 - [x] Plain-language texts for every species and milestone, in English and French
+- [x] Three views (Discovery, Hominins, *Homo sapiens* by region), each with a story read aloud
 - [ ] Ancient DNA mixing visualisation (Neanderthal % in modern populations by region)
 - [ ] Offline / PWA mode
 - [ ] Educator pack with lesson plans and printable materials
