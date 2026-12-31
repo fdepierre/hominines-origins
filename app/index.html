@@ -1186,12 +1186,17 @@ html[data-map-ready="1"] #map {
   transition: filter 0.15s;
 }
 
+/* Discovery and Hominins views: the band covers the species rows, and only its drawings catch the pointer */
+@media (min-width: 769px) {
+  .events-band { position: absolute; left: 0; right: 0; z-index: 27; pointer-events: none; }
+  .events-band .event-marker { pointer-events: auto; }
+}
 /* Homo sapiens view: milestones on the row of their region; their band is empty */
 html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 .timeline-species-track > .events-band-track { position: absolute; inset: 0; pointer-events: none; }
 .timeline-species-track > .events-band-track .event-marker { pointer-events: auto; font-size: 19px; }
 @media (pointer: coarse) { /* small drawings: a finger may land beside them */
-  .timeline-species-track > .events-band-track .event-marker::before { content: ''; position: absolute; inset: -5px; }
+  .events-band-track .event-marker::before { content: ''; position: absolute; inset: -5px; }
 }
 /* Filter of the milestones: a button beside the views, and the menu it opens */
 #category-filter {
@@ -6957,6 +6962,14 @@ function getLaneMetrics() {
     : timelineViewMode === 'sapiens' ? { h: 10, gap: 20 } : { h: 10, gap: 1 }; // the milestones of a region stand above its bar
 }
 
+const MILESTONE_W = 23; // room for one drawing on its row
+const MILESTONE_ROW_H = 25; // white row of drawings above and below the Homo sapiens bar
+
+/** Discovery and Hominins views: the milestones stand on two rows, around the Homo sapiens bar. A phone keeps one band. */
+function milestonesOnTwoRows() {
+  return timelineViewMode !== 'sapiens' && !isMobileViewport();
+}
+
 /** Pixel offset from the top of the track for a given row index. */
 function getLaneTop(laneIndex, totalRows, lm) {
   lm = lm || getLaneMetrics();
@@ -7007,11 +7020,13 @@ function layoutSpeciesLanesForCurrentTime() {
       return laneModelIsActive(row, ct) ? '1' : '0';
     })
     .join('');
-  const layoutKey = h0 + '/' + gap + '/' + timelineViewMode + '/' + n + '/' + activeSig;
+  const twoRows = milestonesOnTwoRows();
+  const sapiensIdx = laneModels.findIndex(function (row) { return row.id === 'grp-sapiens'; });
+  const layoutKey = twoRows + '/' + h0 + '/' + gap + '/' + timelineViewMode + '/' + n + '/' + activeSig;
   if (layoutKey === _lastLaneLayoutKey) return;
   _lastLaneLayoutKey = layoutKey;
   const compactLm = { h: h0, gap: gap };
-  const trackH = n * (h0 + gap) + (timelineViewMode === 'sapiens' ? 2 : gap);
+  const trackH = n * (h0 + gap) + (timelineViewMode === 'sapiens' ? 2 : gap) + (twoRows ? 2 * MILESTONE_ROW_H : 0);
   const track = document.getElementById('timeline-species-track');
   if (track) track.style.height = trackH + 'px';
   laneModels.forEach(function (row, laneIdx) {
@@ -7027,7 +7042,9 @@ function layoutSpeciesLanesForCurrentTime() {
     lane.classList.toggle('species-lane--group-subtle', isGroup && !isActive && !!selInside);
     var baseRowH = isGroup ? h0 + 1 : h0;
     const h = isActive ? h1 : baseRowH;
-    const topPx = gap + getLaneTop(laneIdx, n, compactLm) - (isActive ? 1 : 0);
+    /* Row 0 is at the bottom: white above the Homo sapiens bar, and again below it */
+    const white = !twoRows || laneIdx > sapiensIdx ? 0 : laneIdx === sapiensIdx ? MILESTONE_ROW_H : 2 * MILESTONE_ROW_H;
+    const topPx = gap + getLaneTop(laneIdx, n, compactLm) + white - (isActive ? 1 : 0);
     lane.style.height = h + 'px';
     lane.style.top = topPx + 'px';
     lane.dataset.row = n - 1 - laneIdx;
@@ -7482,6 +7499,7 @@ function syncTimelineBandsToSpeciesTrack() {
       const xAbs = tr.left + tLin * tr.width;
       el.style.left = (xAbs - (br.right - evTrack.offsetWidth)) + 'px'; // br.left would be off while the scale is animated
     });
+    layoutTwoMilestoneRows();
   }
   if (typeof refreshEventsPeekIfOpen === 'function') refreshEventsPeekIfOpen();
 }
@@ -8320,6 +8338,27 @@ function placeMilestonesOnRows(band, track) {
   if (track.parentNode !== home) home.appendChild(track);
 }
 
+/** Put each milestone above or below the Homo sapiens bar: on the row that leaves it the most room. The peek spreads the rest. */
+function layoutTwoMilestoneRows() {
+  const band = document.getElementById('events-band');
+  const track = document.getElementById('timeline-species-track');
+  const bar = document.getElementById('lane-grp-sapiens');
+  const twoRows = milestonesOnTwoRows() && !!bar;
+  band.style.top = twoRows ? track.offsetTop + 'px' : '';
+  band.style.height = twoRows ? track.style.height : '';
+  const barTop = twoRows ? parseFloat(bar.style.top) + (bar.classList.contains('active') ? 1 : 0) : 0;
+  const middles = [barTop - MILESTONE_ROW_H / 2, barTop + getLaneMetrics().h + 1 + MILESTONE_ROW_H / 2];
+  const lastX = [-Infinity, -Infinity];
+  Array.from(band.querySelectorAll('.event-marker')).map(function (el) {
+    return { el: el, x: parseFloat(el.style.left) };
+  }).sort(function (a, b) { return a.x - b.x; }).forEach(function (item) {
+    const above = item.x - lastX[0], below = item.x - lastX[1];
+    const row = above >= MILESTONE_W || above >= below ? 0 : 1;
+    lastX[row] = item.x;
+    item.el.style.top = twoRows ? middles[row] + 'px' : '';
+  });
+}
+
 // --- Filter of the milestones by kind, in every view ---
 
 /** Drawing of a kind, in its colour. */
@@ -8495,7 +8534,7 @@ const _eventsPeek = {
   ids: '',
   frozen: null,
   lastPinnedId: null,
-  rowY: 0, // Homo sapiens view: middle of the row of milestones under the pointer
+  rowY: 0, // middle of the row of milestones under the pointer
   dwell: 0,
   touch: false, // last pointer over the band was a finger
   held: null, // clicked card, set aside while the peek shows another milestone
@@ -8604,7 +8643,7 @@ function eventsPeekCollectMarkers() {
   return out;
 }
 
-/** Homo sapiens view: the milestones of one region, on the row at height y. */
+/** The milestones of the row at height y. */
 function eventsPeekRow(markers, y) {
   return markers.filter(function (item) { return Math.abs(item.y - y) <= EVENTS_PEEK_ROW_HALF; });
 }
@@ -8764,17 +8803,12 @@ function updateEventsPeekFrame() {
   if (eventsPeekRectContains(document.getElementById('play-btn'), x, y)) return hideEventsPeek();
   if (eventsPeekRectContains(document.getElementById('timeline-scrubber'), x, y)) return hideEventsPeek();
 
-  const onRows = timelineViewMode === 'sapiens';
   const overPeek = _eventsPeek.open && eventsPeekRectContains(peek, x, y);
   const overBridge = _eventsPeek.open && eventsPeekRectContains(document.getElementById('events-peek-bridge'), x, y);
   const insidePeek = overPeek || overBridge || (_eventsPeek.open && aimingAtCard());
   let markers = eventsPeekCollectMarkers();
-  if (onRows) {
-    const kept = insidePeek && _eventsPeek.frozen && markers.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
-    markers = eventsPeekRow(markers, kept ? kept.y : y);
-  }
-  const overTrack = onRows || eventsPeekRectContains(track, x, y);
-  if (!overTrack && !overPeek && !overBridge) return hideEventsPeek();
+  const kept = insidePeek && _eventsPeek.frozen && markers.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
+  markers = eventsPeekRow(markers, kept ? kept.y : y);
   if (!markers.length) return hideEventsPeek();
 
   const nearest = eventsPeekNearest(markers, x);
@@ -8792,8 +8826,8 @@ function updateEventsPeekFrame() {
   let xs;
   let touch;
   _eventsPeek.rowY = nearest.y;
-  /* Top of what the peek points at: the row of the region, or the band */
-  const stripTop = onRows ? nearest.y - EVENTS_PEEK_ROW_HALF : track.getBoundingClientRect().top;
+  /* Top of what the peek points at: the row of the pointer */
+  const stripTop = nearest.y - EVENTS_PEEK_ROW_HALF;
 
   if (insidePeek && _eventsPeek.frozen) {
     peekW = _eventsPeek.frozen.w;
@@ -8821,13 +8855,12 @@ function updateEventsPeekFrame() {
     const first = offsets[0];
     const last = offsets[offsets.length - 1];
     peekW = Math.min(Math.max(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, last - first + 2 * pad), window.innerWidth - 16);
-    const anchorTop = onRows ? stripTop : Math.min(document.getElementById('events-band').getBoundingClientRect().top, stripTop);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
     peekH = EVENTS_PEEK_H;
     /* Centred on the pointer, moved only as far as the outermost icons or the screen edges require */
     left = Math.min(Math.max(x - peekW / 2, x + last + pad - peekW), x + first - pad);
     left = Math.max(8, Math.min(window.innerWidth - peekW - 8, left));
-    top = anchorTop - peekH - attach;
+    top = stripTop - peekH - attach;
 
     const pinX = Math.max(pad - first, Math.min(peekW - pad - last, x - left));
     xs = offsets.map(function (offset) { return pinX + offset; });
@@ -8895,11 +8928,10 @@ function installEventsPeekTouch(track, peek) {
 
   function follow(touch) {
     const tr = track.getBoundingClientRect();
-    const onRows = timelineViewMode === 'sapiens';
-    const onBand = touch.clientY >= (onRows ? _eventsPeek.rowY - EVENTS_PEEK_ROW_HALF : tr.top);
-    /* The band touches the screen edge: a finger that drifts below or past its ends stays on it. A finger also keeps its row */
+    const onBand = touch.clientY >= _eventsPeek.rowY - EVENTS_PEEK_ROW_HALF;
+    /* A finger that drifts below its row or past its ends stays on it */
     _eventsPeek.x = onBand ? Math.max(tr.left, Math.min(tr.right, touch.clientX)) : touch.clientX;
-    _eventsPeek.y = !onBand ? touch.clientY : onRows ? _eventsPeek.rowY : Math.min(tr.bottom, touch.clientY);
+    _eventsPeek.y = onBand ? _eventsPeek.rowY : touch.clientY;
     _eventsPeek.touch = true;
   }
 
@@ -8913,8 +8945,8 @@ function installEventsPeekTouch(track, peek) {
     const x = e.touches[0].clientX;
     const markers = eventsPeekCollectMarkers();
     const onPeek = peek.contains(e.target);
-    const touched = timelineViewMode === 'sapiens' && e.target.closest('.event-marker');
-    if (touched) { // the row of the milestone under the finger
+    const touched = e.target.closest('.event-marker');
+    if (touched) { // its row
       const r = touched.getBoundingClientRect();
       _eventsPeek.rowY = r.top + r.height / 2;
     }
@@ -8977,7 +9009,7 @@ function installEventsPeekLayer() {
     _eventsPeek.y = e.clientY;
     clearTimeout(_eventsPeek.dwell);
     const open = function () { _eventsPeek.armed = true; scheduleEventsPeekFrame(); };
-    if (timelineViewMode === 'sapiens' && !_eventsPeek.open) _eventsPeek.dwell = setTimeout(open, EVENTS_PEEK_DWELL);
+    if (!_eventsPeek.open) _eventsPeek.dwell = setTimeout(open, EVENTS_PEEK_DWELL);
     else open();
   }
 
@@ -8991,7 +9023,7 @@ function installEventsPeekLayer() {
     if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && peek.contains(e.relatedTarget)) return;
     clearTimeout(_eventsPeek.dwell);
-    if (timelineViewMode === 'sapiens' && !_eventsPeek.open) return;
+    if (!_eventsPeek.open) return;
     scheduleEventsPeekFrame();
   });
   peek.addEventListener('pointerleave', function (e) {
