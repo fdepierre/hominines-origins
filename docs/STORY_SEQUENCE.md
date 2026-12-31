@@ -190,7 +190,8 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 Several scenes share a date: the needle waits, and the arrows come one sentence at a time. The arrows already told stay
 as thin lines without their dates, so the map stays readable near 3,000 years ago. The panel shows the scenes of a region
 as one text. During Play, Previous and Next go from one scene to the next; outside Play, from one period to the next.
-On a phone the map slides to the arrow, or to the region, being told.
+On a phone, in the three stories, the map slides to the arrow, the region or the finds being told, and comes closer when the
+arrow would be only a few pixels long. While the story plays, earlier arrows and the milestones are paler.
 
 ## Gaps to settle
 
