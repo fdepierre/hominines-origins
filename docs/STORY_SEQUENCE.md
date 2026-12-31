@@ -114,7 +114,7 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 2 | 300,000 | Africa | In North Africa, the oldest known Homo sapiens lived at Jebel… | none |
 | 3 | 300,000 | other regions | This application shows no trace of Homo sapiens in the other… | none |
 
-### Peopling the Earth
+### Settling the whole Earth
 
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
@@ -141,7 +141,7 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 21 | 13,500 | Americas | In North America, we, Homo sapiens, lived at least 13,500 years… | none |
 | 22 | 13,000 | Americas | Other groups reached eastern Brazil and southern Patagonia. | `sapiens-americas / 4`, `sapiens-americas / 5` |
 
-### Growing and herding
+### Farming and herding
 
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
@@ -161,7 +161,7 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 14 | 6,000 | East Asia | Farmers from the Yellow River region settled in the high valleys… | `sapiens-neolithic / 1` |
 | 15 | 5,500 | Central Asia | In northern Kazakhstan, we, Homo sapiens, lived at Botai about 5,500… | none |
 
-### Living in larger groups
+### Living in larger communities
 
 | # | Years ago | Region | Sentence begins | Arrow |
 |---|---|---|---|---|
@@ -194,7 +194,7 @@ On a phone the map slides to the arrow, or to the region, being told.
 
 ## Gaps to settle
 
-- **No sourced arrow** reaches Central Asia during "Peopling the Earth". Do not draw one without a peer-reviewed
+- **No sourced arrow** reaches Central Asia during "Settling the whole Earth". Do not draw one without a peer-reviewed
   article. For Southeast Asia, one 2026 article (Shipton, 10.1002/evan.70027) proposes a movement from South Asia as a
   new hypothesis. It is kept in reserve, like Taiwan to the Ryukyu Islands (Kaifu, 10.1126/sciadv.adv5507).
 - **The two routes to East Asia are told together**, the southern one, then the northern one. Neither is presented as
