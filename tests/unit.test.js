@@ -131,7 +131,7 @@ async function runUnitTests() {
     assert(frState.rootTranslate === 'no', 'French narrative is not re-translated');
     assert(frState.commonLang === 'fr', `French common name exposes lang=fr (got "${frState.commonLang}")`);
     assert(frState.scientificTranslate === 'no', 'Scientific taxon name stays protected in French catalogue');
-    assert(/homme debout/i.test(frState.commonText), `French common name still rendered (got "${frState.commonText}")`);
+    assert(/humain debout/i.test(frState.commonText), `French common name still rendered (got "${frState.commonText}")`);
     await page.evaluate(() => { if (typeof setCatalogueLang === 'function') setCatalogueLang('en'); });
   });
 
