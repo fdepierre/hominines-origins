@@ -1017,21 +1017,27 @@ html[data-map-ready="1"] #map {
   transform: translateX(-50%);
   width: 26px;
   height: 26px;
-  clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%);
-  background: var(--color-primary);
+  color: var(--color-primary);
   border: 0;
   cursor: grab;
   pointer-events: all;
-  z-index: 40;
+  z-index: 20; /* under the numbers of the time scale */
   touch-action: none;
+}
+/* Hollow arrow: the number under it can be read. The whole box stays draggable. */
+.timeline-needle-handle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 58%, 50% 100%, 0 58%, 0 0,
+    3px 3px, calc(100% - 3px) 3px, calc(100% - 3px) calc(58% - 1px), 50% calc(100% - 4px), 3px calc(58% - 1px), 3px 3px);
 }
 .timeline-needle-handle:active { cursor: grabbing; }
 .timeline-needle-handle:hover {
-  background: var(--color-primary-hover);
+  color: var(--color-primary-hover);
 }
-/* The arrow shape would clip the focus ring */
 .timeline-needle-handle:focus-visible {
-  clip-path: none;
   outline: 3px solid var(--color-text);
   outline-offset: 2px;
 }
@@ -1102,43 +1108,33 @@ html[data-map-ready="1"] #map {
   stroke-dasharray: 10 6;
 }
 
-/* === TIME SCALE — at the top: numbers, ticks, then the line where the needle slides === */
-/* The ticks rise above Play and the date, which sit on the line: the numbers are never covered. */
+/* === TIME SCALE — at the top: ticks hang from the line of the title bar, each number in the middle of its tick === */
+/* The ticks, the needle and Play have the same height. A number touched by Play or the date is hidden whole (syncTickTexts). */
 .timeline-ticks-row {
   position: relative;
   z-index: 21;
-  height: 56px;
-  --axis-y: 38px; /* middle of the line, from the top of the row */
-}
-.timeline-ticks-row::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(var(--axis-y) - 1px);
-  height: 2px;
-  background: var(--color-border);
-  pointer-events: none;
+  height: 36px;
 }
 .tl-tick {
   position: absolute;
   top: 0;
-  height: var(--axis-y);
+  height: 32px;
   transform: translateX(-50%);
   display: flex;
-  flex-direction: column-reverse; /* number above its tick */
   align-items: center;
-  gap: 2px;
 }
 .tl-tick-line {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  bottom: 0;
   width: 2px;
-  flex: 1;
-  background: var(--color-border);
-  border-radius: 0;
+  background: linear-gradient(var(--color-border) calc(50% - 8px), transparent 0 calc(50% + 8px), var(--color-border) 0); /* leaves room for the number */
 }
 .tl-tick-text {
   position: relative;
   left: var(--tick-dx, 0); /* keeps close neighbours and the last label readable */
+  text-shadow: 0 0 2px var(--color-surface), 0 0 2px var(--color-surface), 0 0 3px var(--color-surface), 0 0 4px var(--color-surface); /* over the outline of the needle */
   font-size: 12px;
   font-family: var(--font-body);
   color: var(--color-text);
@@ -1146,8 +1142,11 @@ html[data-map-ready="1"] #map {
   line-height: 16px;
   white-space: nowrap;
 }
+.tl-tick.is-covered .tl-tick-text { visibility: hidden; }
+.tl-tick.is-covered .tl-tick-line { background: var(--color-border); }
+.tl-tick.is-on-needle { pointer-events: none; } /* the needle under the number can still be dragged */
 /* Tablet: no room for the numbers of the close neighbours, their ticks stay */
-@media (min-width: 769px) and (max-width: 1024px) { .tl-tick.is-minor .tl-tick-text { visibility: hidden; } }
+@media (min-width: 769px) and (max-width: 1024px) { .tl-tick.is-minor .tl-tick-text { visibility: hidden; } .tl-tick.is-minor .tl-tick-line { background: var(--color-border); } }
 
 .timeline-band-label {
   font-size: 12px;
@@ -1186,17 +1185,12 @@ html[data-map-ready="1"] #map {
   transition: filter 0.15s;
 }
 
-/* Discovery and Hominins views: the band covers the species rows, and only its drawings catch the pointer */
-@media (min-width: 769px) {
-  .events-band { position: absolute; left: 0; right: 0; z-index: 27; pointer-events: none; }
-  .events-band .event-marker { pointer-events: auto; }
-}
 /* Homo sapiens view: milestones on the row of their region; their band is empty */
 html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 .timeline-species-track > .events-band-track { position: absolute; inset: 0; pointer-events: none; }
 .timeline-species-track > .events-band-track .event-marker { pointer-events: auto; font-size: 19px; }
 @media (pointer: coarse) { /* small drawings: a finger may land beside them */
-  .events-band-track .event-marker::before { content: ''; position: absolute; inset: -5px; }
+  .timeline-species-track > .events-band-track .event-marker::before { content: ''; position: absolute; inset: -5px; }
 }
 /* Filter of the milestones: a button beside the views, and the menu it opens */
 #category-filter {
@@ -2166,10 +2160,12 @@ html.demo-active .region-figure { visibility: hidden; }
   #tl-title-strip.timeline-header {
     padding: 6px 0;
   }
-  #needle-wrapper { margin-top: 6px; padding-top: 0; }
-  /* Centred on the line of the time scale; the shaft starts there, under the numbers */
-  .timeline-needle-handle { top: 38px; transform: translate(-50%, -50%); }
-  .timeline-full-needle { top: 38px; }
+  #tl-title-strip.timeline-header { border-bottom: 2px solid var(--color-border); }
+  #needle-wrapper { margin-top: 0; padding-top: 0; }
+  /* As tall as the ticks and Play, against the line of the title bar */
+  .timeline-needle-handle { top: 0; height: 32px; }
+  .timeline-full-needle { top: 32px; }
+  #play-btn { height: 32px; }
 }
 
 /* Play: position set by updatePlayButtonPosition() — same row as the needle round, left/right of handle */
@@ -2190,7 +2186,7 @@ html.demo-active .region-figure { visibility: hidden; }
   top: 0; /* overridden dynamically */
   pointer-events: none;
   white-space: nowrap;
-  transition: left 0.08s linear, top 0.08s linear;
+  /* No transition: the numbers it covers are read from its position */
   background: var(--color-surface);
   padding: 2px 6px;
   border-radius: 0;
@@ -3400,10 +3396,10 @@ html.demo-active .figure-meeting { visibility: hidden; }
   #play-btn #play-icon { width: 14px; height: 14px; }
   .timeline-current-label { font-size: 11px; padding: 2px 6px; }
   #timeline { padding: var(--space-1) var(--space-2) var(--space-1); }
-  .timeline-ticks-row { height: 28px; margin-bottom: 2px; --axis-y: 27px; }
+  .timeline-ticks-row { height: 28px; margin-bottom: 2px; border-top: 2px solid var(--color-border); }
+  .tl-tick { height: 24px; }
   .tl-tick-text {
     display: block !important;
-    left: 0;
     font-size: 8px !important;
     font-weight: 600;
     line-height: 1.1;
@@ -3526,8 +3522,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
     top: 58px !important;
     width: 14px !important;
     height: 12px !important;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
+  .timeline-needle-handle::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
 
   /* Folded: overview of the whole period */
   html:not([data-mobile-timeline="expanded"]) #category-filter,
@@ -3600,8 +3596,12 @@ html.demo-active .figure-meeting { visibility: hidden; }
     cursor: grab;
   }
   html[data-mobile-timeline="expanded"] #timeline-full-needle { top: 84px; }
-  /* Its tip rests on the line; the numbers slide by above it */
-  html[data-mobile-timeline="expanded"] .timeline-needle-handle { top: 73px !important; pointer-events: none; }
+  /* Against the line, as tall as the ticks, hollow as on a computer */
+  html[data-mobile-timeline="expanded"] .timeline-needle-handle { top: 60px !important; width: 22px !important; height: 24px !important; pointer-events: none; }
+  html[data-mobile-timeline="expanded"] .timeline-needle-handle::before {
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 55%, 50% 100%, 0 55%, 0 0,
+      2px 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(55% - 1px), 50% calc(100% - 3px), 2px calc(55% - 1px), 2px 2px);
+  }
   html[data-mobile-timeline="expanded"] #timeline-species-track,
   html[data-mobile-timeline="expanded"] #timeline-ticks-row,
   html[data-mobile-timeline="expanded"] #events-band {
@@ -4770,7 +4770,7 @@ function animateTimelineScale(from) {
     const el = document.getElementById(id);
     if (el && el.animate) {
       el.animate([{ transform: 'scaleX(' + ratio + ')', transformOrigin: 'right' }, { transform: 'none', transformOrigin: 'right' }],
-        { duration: 500, easing: 'ease-in-out' });
+        { duration: 500, easing: 'ease-in-out' }).onfinish = syncTickTexts; // measured while stretched
     }
   });
 }
@@ -6962,14 +6962,6 @@ function getLaneMetrics() {
     : timelineViewMode === 'sapiens' ? { h: 10, gap: 20 } : { h: 10, gap: 1 }; // the milestones of a region stand above its bar
 }
 
-const MILESTONE_W = 23; // room for one drawing on its row
-const MILESTONE_ROW_H = 25; // white row of drawings above and below the Homo sapiens bar
-
-/** Discovery and Hominins views: the milestones stand on two rows, around the Homo sapiens bar. A phone keeps one band. */
-function milestonesOnTwoRows() {
-  return timelineViewMode !== 'sapiens' && !isMobileViewport();
-}
-
 /** Pixel offset from the top of the track for a given row index. */
 function getLaneTop(laneIndex, totalRows, lm) {
   lm = lm || getLaneMetrics();
@@ -7020,13 +7012,11 @@ function layoutSpeciesLanesForCurrentTime() {
       return laneModelIsActive(row, ct) ? '1' : '0';
     })
     .join('');
-  const twoRows = milestonesOnTwoRows();
-  const sapiensIdx = laneModels.findIndex(function (row) { return row.id === 'grp-sapiens'; });
-  const layoutKey = twoRows + '/' + h0 + '/' + gap + '/' + timelineViewMode + '/' + n + '/' + activeSig;
+  const layoutKey = h0 + '/' + gap + '/' + timelineViewMode + '/' + n + '/' + activeSig;
   if (layoutKey === _lastLaneLayoutKey) return;
   _lastLaneLayoutKey = layoutKey;
   const compactLm = { h: h0, gap: gap };
-  const trackH = n * (h0 + gap) + (timelineViewMode === 'sapiens' ? 2 : gap) + (twoRows ? 2 * MILESTONE_ROW_H : 0);
+  const trackH = n * (h0 + gap) + (timelineViewMode === 'sapiens' ? 2 : gap);
   const track = document.getElementById('timeline-species-track');
   if (track) track.style.height = trackH + 'px';
   laneModels.forEach(function (row, laneIdx) {
@@ -7042,9 +7032,7 @@ function layoutSpeciesLanesForCurrentTime() {
     lane.classList.toggle('species-lane--group-subtle', isGroup && !isActive && !!selInside);
     var baseRowH = isGroup ? h0 + 1 : h0;
     const h = isActive ? h1 : baseRowH;
-    /* Row 0 is at the bottom: white above the Homo sapiens bar, and again below it */
-    const white = !twoRows || laneIdx > sapiensIdx ? 0 : laneIdx === sapiensIdx ? MILESTONE_ROW_H : 2 * MILESTONE_ROW_H;
-    const topPx = gap + getLaneTop(laneIdx, n, compactLm) + white - (isActive ? 1 : 0);
+    const topPx = gap + getLaneTop(laneIdx, n, compactLm) - (isActive ? 1 : 0);
     lane.style.height = h + 'px';
     lane.style.top = topPx + 'px';
     lane.dataset.row = n - 1 - laneIdx;
@@ -7168,10 +7156,8 @@ function initTimeline() {
       const tipEl = document.getElementById('band-tooltip');
       if (tipEl) tipEl.style.display = 'none';
     }
-    /* The bar between the two rows of an open peek: the card of the milestone stays */
-    const betweenPeekRows = function () { return _eventsPeek.open && milestonesOnTwoRows() && lane.id === 'lane-grp-sapiens'; };
-    lane.addEventListener('mouseenter', function () { if (!betweenPeekRows()) showLaneTip(); });
-    lane.addEventListener('mouseleave', function () { if (!betweenPeekRows()) hideLaneTip(); });
+    lane.addEventListener('mouseenter', showLaneTip);
+    lane.addEventListener('mouseleave', hideLaneTip);
     lane.addEventListener('focus', function () { if (lane.matches(':focus-visible')) showLaneTip(); });
     lane.addEventListener('blur', hideLaneTip);
 
@@ -7501,7 +7487,6 @@ function syncTimelineBandsToSpeciesTrack() {
       const xAbs = tr.left + tLin * tr.width;
       el.style.left = (xAbs - (br.right - evTrack.offsetWidth)) + 'px'; // br.left would be off while the scale is animated
     });
-    layoutTwoMilestoneRows();
   }
   if (typeof refreshEventsPeekIfOpen === 'function') refreshEventsPeekIfOpen();
 }
@@ -8340,27 +8325,6 @@ function placeMilestonesOnRows(band, track) {
   if (track.parentNode !== home) home.appendChild(track);
 }
 
-/** Put each milestone above or below the Homo sapiens bar: on the row that leaves it the most room. The peek spreads the rest. */
-function layoutTwoMilestoneRows() {
-  const band = document.getElementById('events-band');
-  const track = document.getElementById('timeline-species-track');
-  const bar = document.getElementById('lane-grp-sapiens');
-  const twoRows = milestonesOnTwoRows() && !!bar;
-  band.style.top = twoRows ? track.offsetTop + 'px' : '';
-  band.style.height = twoRows ? track.style.height : '';
-  const barTop = twoRows ? parseFloat(bar.style.top) + (bar.classList.contains('active') ? 1 : 0) : 0;
-  const middles = [barTop - MILESTONE_ROW_H / 2, barTop + getLaneMetrics().h + 1 + MILESTONE_ROW_H / 2];
-  const lastX = [-Infinity, -Infinity];
-  Array.from(band.querySelectorAll('.event-marker')).map(function (el) {
-    return { el: el, x: parseFloat(el.style.left) };
-  }).sort(function (a, b) { return a.x - b.x; }).forEach(function (item) {
-    const above = item.x - lastX[0], below = item.x - lastX[1];
-    const row = above >= MILESTONE_W || above >= below ? 0 : 1;
-    lastX[row] = item.x;
-    item.el.style.top = twoRows ? middles[row] + 'px' : '';
-  });
-}
-
 // --- Filter of the milestones by kind, in every view ---
 
 /** Drawing of a kind, in its colour. */
@@ -8509,7 +8473,6 @@ function layoutRegionMilestones() {
 
 const EVENTS_PEEK_W = 300; // minimum: the peek widens to hold all its icons
 const EVENTS_PEEK_H = 64;
-const EVENTS_PEEK_ROW_STEP = 52; // second row of the peek: 44px targets stay apart
 const EVENTS_PEEK_CARET = 8;
 const EVENTS_PEEK_BAND_GAP = 2;
 const EVENTS_PEEK_NEAR = 64;
@@ -8537,7 +8500,7 @@ const _eventsPeek = {
   ids: '',
   frozen: null,
   lastPinnedId: null,
-  rowY: 0, // middle of the row of milestones under the pointer
+  rowY: 0, // Homo sapiens view: middle of the row of milestones under the pointer
   dwell: 0,
   touch: false, // last pointer over the band was a finger
   held: null, // clicked card, set aside while the peek shows another milestone
@@ -8646,19 +8609,9 @@ function eventsPeekCollectMarkers() {
   return out;
 }
 
-/** The milestones of the row at height y. */
+/** Homo sapiens view: the milestones of one region, on the row at height y. */
 function eventsPeekRow(markers, y) {
   return markers.filter(function (item) { return Math.abs(item.y - y) <= EVENTS_PEEK_ROW_HALF; });
-}
-
-/** The milestones to show, row by row from the top: the row at height y, or both rows around the Homo sapiens bar. */
-function eventsPeekRows(markers, y) {
-  if (!milestonesOnTwoRows()) return [eventsPeekRow(markers, y)];
-  if (!markers.length) return [];
-  const ys = markers.map(function (item) { return item.y; });
-  const top = Math.min.apply(null, ys), bottom = Math.max.apply(null, ys);
-  if (y < top - EVENTS_PEEK_ROW_HALF || y > bottom + EVENTS_PEEK_ROW_HALF) return [];
-  return [eventsPeekRow(markers, top)].concat(bottom > top + EVENTS_PEEK_ROW_HALF ? [eventsPeekRow(markers, bottom)] : []);
 }
 
 /** Marker whose centre is closest to clientX. */
@@ -8742,8 +8695,8 @@ function bindEventsPeekItem(itemEl) {
   });
 }
 
-/** Render peek buttons at the resolved positions. */
-function renderEventsPeekItems(cluster, xs, ys, pinnedId) {
+/** Render peek buttons at the resolved X positions. */
+function renderEventsPeekItems(cluster, xs, pinnedId) {
   const host = document.getElementById('events-peek-items');
   if (!host) return;
   const nextIds = cluster.map(function (item) { return item.ev.id; }).join('|');
@@ -8769,7 +8722,6 @@ function renderEventsPeekItems(cluster, xs, ys, pinnedId) {
   host.querySelectorAll('.events-peek-item').forEach(function (node, i) {
     const localX = xs[i];
     node.style.left = localX + 'px';
-    node.style.top = ys[i] - 2 + 'px'; // inside the 2px border
     const pinned = node.getAttribute('data-event-id') === pinnedId;
     node.classList.toggle('is-pinned', pinned);
     const pin = node.querySelector('.events-peek-pin');
@@ -8817,21 +8769,20 @@ function updateEventsPeekFrame() {
   if (eventsPeekRectContains(document.getElementById('play-btn'), x, y)) return hideEventsPeek();
   if (eventsPeekRectContains(document.getElementById('timeline-scrubber'), x, y)) return hideEventsPeek();
 
+  const onRows = timelineViewMode === 'sapiens';
   const overPeek = _eventsPeek.open && eventsPeekRectContains(peek, x, y);
   const overBridge = _eventsPeek.open && eventsPeekRectContains(document.getElementById('events-peek-bridge'), x, y);
   const insidePeek = overPeek || overBridge || (_eventsPeek.open && aimingAtCard());
-  const all = eventsPeekCollectMarkers();
-  const kept = insidePeek && _eventsPeek.frozen && all.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
-  const rows = eventsPeekRows(all, kept ? kept.y : y);
-  const markers = rows.flat();
+  let markers = eventsPeekCollectMarkers();
+  if (onRows) {
+    const kept = insidePeek && _eventsPeek.frozen && markers.find(function (item) { return item.ev.id === _eventsPeek.frozen.ids[0]; });
+    markers = eventsPeekRow(markers, kept ? kept.y : y);
+  }
+  const overTrack = onRows || eventsPeekRectContains(track, x, y);
+  if (!overTrack && !overPeek && !overBridge) return hideEventsPeek();
   if (!markers.length) return hideEventsPeek();
 
-  /* The row of the pointer first; the other one when it has nothing here */
-  const closest = rows.map(function (row) { return eventsPeekNearest(row, x); }).sort(function (a, b) {
-    const farA = Math.abs(a.x - x) > EVENTS_PEEK_NEAR, farB = Math.abs(b.x - x) > EVENTS_PEEK_NEAR;
-    return farA - farB || Math.abs(a.y - y) - Math.abs(b.y - y);
-  });
-  const nearest = closest[0];
+  const nearest = eventsPeekNearest(markers, x);
   const nearestDist = Math.abs(nearest.x - x);
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
@@ -8844,11 +8795,10 @@ function updateEventsPeekFrame() {
   let left;
   let top;
   let xs;
-  let ys;
   let touch;
   _eventsPeek.rowY = nearest.y;
-  /* Top of what the peek points at: the row of the pointer, or the upper of the two rows */
-  const stripTop = rows[0][0].y - EVENTS_PEEK_ROW_HALF;
+  /* Top of what the peek points at: the row of the region, or the band */
+  const stripTop = onRows ? nearest.y - EVENTS_PEEK_ROW_HALF : track.getBoundingClientRect().top;
 
   if (insidePeek && _eventsPeek.frozen) {
     peekW = _eventsPeek.frozen.w;
@@ -8856,45 +8806,33 @@ function updateEventsPeekFrame() {
     left = _eventsPeek.frozen.left;
     top = _eventsPeek.frozen.top;
     xs = _eventsPeek.frozen.xs;
-    ys = _eventsPeek.frozen.ys;
     touch = _eventsPeek.frozen.touch;
     cluster = _eventsPeek.frozen.ids.map(function (id) {
       return markers.find(function (item) { return item.ev.id === id; });
     }).filter(Boolean);
     if (!cluster.length) return hideEventsPeek();
   } else {
-    const near = rows.map(function (row) {
-      return row
-        .filter(function (item) { return Math.abs(item.x - x) <= EVENTS_PEEK_WINDOW; })
-        .sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })
-        .slice(0, EVENTS_PEEK_CAP)
-        .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
-    }).filter(function (row) { return row.length; });
-    cluster = near.flat();
+    cluster = markers
+      .filter(function (item) { return Math.abs(item.x - x) <= EVENTS_PEEK_WINDOW; })
+      .sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })
+      .slice(0, EVENTS_PEEK_CAP)
+      .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
     if (!cluster.length) return hideEventsPeek();
 
     touch = _eventsPeek.touch;
     const pad = touch ? EVENTS_PEEK_TOUCH_PAD : EVENTS_PEEK_PAD;
-    const offsets = [];
-    ys = [];
-    near.forEach(function (row, i) {
-      const own = eventsPeekNearest(row, x);
-      /* Two rows: each stays above its own drawings, so that going from one to the other moves nothing */
-      const shift = milestonesOnTwoRows() ? own.x - x : 0;
-      eventsPeekSpread(row, row.indexOf(own), touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP).forEach(function (offset) {
-        offsets.push(offset + shift);
-        ys.push(EVENTS_PEEK_H / 2 + i * EVENTS_PEEK_ROW_STEP);
-      });
-    });
-    const first = Math.min.apply(null, offsets);
-    const last = Math.max.apply(null, offsets);
+    const pinForLayout = cluster.findIndex(function (item) { return item.ev.id === nearest.ev.id; });
+    const offsets = eventsPeekSpread(cluster, Math.max(0, pinForLayout), touch ? EVENTS_PEEK_TOUCH_GAP : EVENTS_PEEK_GAP);
+    const first = offsets[0];
+    const last = offsets[offsets.length - 1];
     peekW = Math.min(Math.max(touch ? EVENTS_PEEK_TOUCH_W : EVENTS_PEEK_W, last - first + 2 * pad), window.innerWidth - 16);
+    const anchorTop = onRows ? stripTop : Math.min(document.getElementById('events-band').getBoundingClientRect().top, stripTop);
     const attach = EVENTS_PEEK_CARET + EVENTS_PEEK_BAND_GAP;
-    peekH = EVENTS_PEEK_H + (near.length - 1) * EVENTS_PEEK_ROW_STEP;
+    peekH = EVENTS_PEEK_H;
     /* Centred on the pointer, moved only as far as the outermost icons or the screen edges require */
     left = Math.min(Math.max(x - peekW / 2, x + last + pad - peekW), x + first - pad);
     left = Math.max(8, Math.min(window.innerWidth - peekW - 8, left));
-    top = stripTop - peekH - attach;
+    top = anchorTop - peekH - attach;
 
     const pinX = Math.max(pad - first, Math.min(peekW - pad - last, x - left));
     xs = offsets.map(function (offset) { return pinX + offset; });
@@ -8904,7 +8842,6 @@ function updateEventsPeekFrame() {
       left: left,
       top: top,
       xs: xs,
-      ys: ys,
       touch: touch,
       ids: cluster.map(function (item) { return item.ev.id; }),
     };
@@ -8936,7 +8873,7 @@ function updateEventsPeekFrame() {
   pinnedId = cluster[pinIdx].ev.id;
   _eventsPeek.lastPinnedId = pinnedId;
 
-  renderEventsPeekItems(cluster, xs, ys, pinnedId);
+  renderEventsPeekItems(cluster, xs, pinnedId);
 
   const caret = document.getElementById('events-peek-caret');
   if (caret) {
@@ -8963,10 +8900,11 @@ function installEventsPeekTouch(track, peek) {
 
   function follow(touch) {
     const tr = track.getBoundingClientRect();
-    const onBand = touch.clientY >= _eventsPeek.rowY - EVENTS_PEEK_ROW_HALF;
-    /* A finger that drifts below its row or past its ends stays on it */
+    const onRows = timelineViewMode === 'sapiens';
+    const onBand = touch.clientY >= (onRows ? _eventsPeek.rowY - EVENTS_PEEK_ROW_HALF : tr.top);
+    /* The band touches the screen edge: a finger that drifts below or past its ends stays on it. A finger also keeps its row */
     _eventsPeek.x = onBand ? Math.max(tr.left, Math.min(tr.right, touch.clientX)) : touch.clientX;
-    _eventsPeek.y = onBand ? _eventsPeek.rowY : touch.clientY;
+    _eventsPeek.y = !onBand ? touch.clientY : onRows ? _eventsPeek.rowY : Math.min(tr.bottom, touch.clientY);
     _eventsPeek.touch = true;
   }
 
@@ -8980,8 +8918,8 @@ function installEventsPeekTouch(track, peek) {
     const x = e.touches[0].clientX;
     const markers = eventsPeekCollectMarkers();
     const onPeek = peek.contains(e.target);
-    const touched = e.target.closest('.event-marker');
-    if (touched) { // its row
+    const touched = timelineViewMode === 'sapiens' && e.target.closest('.event-marker');
+    if (touched) { // the row of the milestone under the finger
       const r = touched.getBoundingClientRect();
       _eventsPeek.rowY = r.top + r.height / 2;
     }
@@ -9044,7 +8982,7 @@ function installEventsPeekLayer() {
     _eventsPeek.y = e.clientY;
     clearTimeout(_eventsPeek.dwell);
     const open = function () { _eventsPeek.armed = true; scheduleEventsPeekFrame(); };
-    if (!_eventsPeek.open) _eventsPeek.dwell = setTimeout(open, EVENTS_PEEK_DWELL);
+    if (timelineViewMode === 'sapiens' && !_eventsPeek.open) _eventsPeek.dwell = setTimeout(open, EVENTS_PEEK_DWELL);
     else open();
   }
 
@@ -9058,7 +8996,7 @@ function installEventsPeekLayer() {
     if (e.pointerType === 'touch') return; // a lifted finger: see installEventsPeekTouch
     if (e.relatedTarget && peek.contains(e.relatedTarget)) return;
     clearTimeout(_eventsPeek.dwell);
-    if (!_eventsPeek.open) return;
+    if (timelineViewMode === 'sapiens' && !_eventsPeek.open) return;
     scheduleEventsPeekFrame();
   });
   peek.addEventListener('pointerleave', function (e) {
@@ -9096,7 +9034,7 @@ function updatePlayButtonPosition() {
   const btnH = btn.offsetHeight;
   const handleLeft = hRect.left - wRect.left;
   const handleCx = handleLeft + hRect.width / 2;
-  const gap = typeof isMobileViewport === 'function' && isMobileViewport() ? 12 : 10;
+  const gap = typeof isMobileViewport === 'function' && isMobileViewport() ? 12 : 24; // 24: room for the number under the needle
   /* Compare to the species track (same as the needle), not the full wrapper — avoids wrong side on wide layout */
   const trackEl = document.getElementById('timeline-species-track');
   const tr = trackEl ? trackEl.getBoundingClientRect() : null;
@@ -9188,6 +9126,22 @@ function updateTimelineValueLabelPosition() {
     const topPx = hRect.top - wrapperRect.top + hRect.height / 2 - labelH / 2;
     label.style.top = Math.round(topPx) + 'px';
   }
+}
+
+/** Play or the date over a number would leave a piece of it: hide the whole number. The hollow needle lets it show. */
+function syncTickTexts() {
+  const rect = function (id) { return document.getElementById(id).getBoundingClientRect(); };
+  const covers = [rect('play-btn'), rect('timeline-current-label')];
+  const needle = rect('timeline-scrubber');
+  const touches = function (r, c) { return c.left < r.right + 2 && c.right > r.left - 2 && c.top < r.bottom && c.bottom > r.top; };
+  const ticks = Array.from(document.querySelectorAll('.tl-tick'));
+  ticks.map(function (el) {
+    const r = el.lastElementChild.getBoundingClientRect();
+    return { covered: covers.some(function (c) { return touches(r, c); }), onNeedle: touches(r, needle) };
+  }).forEach(function (state, i) {
+    ticks[i].classList.toggle('is-covered', state.covered);
+    ticks[i].classList.toggle('is-on-needle', state.onNeedle);
+  });
 }
 
 /** Width of the unfolded mobile timeline, in screen widths. */
@@ -9360,6 +9314,7 @@ function updateNeedlePosition() {
       if (typeof updateTimelineValueLabelPosition === 'function') {
         updateTimelineValueLabelPosition();
       }
+      syncTickTexts();
     });
   }
 }
