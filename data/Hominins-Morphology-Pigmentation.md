@@ -75,6 +75,9 @@
 > line — 30 December 2026.
 >
 > **Movements added:** four movements in eastern Asia, all in active debate: Southeast Asia
+>
+> **Last *H. sapiens* card made worldwide:** section 7f now covers every region.
+> European heights stay here and leave the card — 31 December 2026.
 to East Asia, the Altai to Mongolia, Korea to Japan, and Taiwan to the Philippines.
 Sources were read as passages through an extraction tool — 31 December 2026.
 
@@ -472,9 +475,18 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ***
 ## 7f. *Homo sapiens* — Bronze and Iron Age — 5,000 to 2,000 years
 <!-- catalogue-id: sapiens-bronze -->
-**Phylogeny:** A period of large migrations and population replacements in Eurasia, documented by 101 ancient genomes.[^BR1]
+**Phylogeny:** A period of large migrations and population replacements in Eurasia, documented by 101 ancient genomes.[^BR1] The card covers all regions of the world, not Eurasia alone; movements in Africa and the Pacific are in "Movements shown on the map".
 
-**Biometrics:** Bronze Age means are ~167 cm for men[^UP3][^NL2] and ~156 cm for women.[^NL2] The Iron Age sample in the same study has only seven individuals (~166 and ~158 cm).[^NL2] These figures concern Europe.
+**Ways of life, by region:** the card shows one point per region where a place could be sourced. Dates are rounded and no region is "ahead" of another.
+
+- *Writing:* proto-cuneiform signs on clay at Uruk, southern Iraq, ~3350–3000 BC;[^BR2] inscribed bones at Yinxu, China, ~3.2 ka;[^BR3] painted signs at San Bartolo, Guatemala, 300–200 BC.[^BR4] These are not presented as the only or the first places of writing: the last article says that no single place of Mesoamerica can claim its origin.
+- *Metals:* gold beads at Jiskairumoko, Peru, ~4 ka;[^BR5] bronze in the graves of Ban Chiang, Thailand, ~3 ka, or ~4 ka for another team (chronology, `ban-chiang`, active debate).[^BR6]
+- *Cities and monuments:* Lothagam North, Kenya;[^PE12] Ur, Iraq;[^PE13] Mohenjo-daro, Pakistan;[^PE15] Caballete, Peru;[^PE19] Stonehenge, England (chronology, `stonehenge`). Limits: "Periods shared by all regions" and the chronology.
+- *Sea journeys:* arrival at Teouma, Vanuatu, ~3 ka.[^PE18]
+- *Trade:* proteins in dental tartar from Megiddo, southern Levant, 17th–15th centuries BC, point to turmeric and soya, foods from South or East Asia. One individual carries both; the banana from Tel Erani rests on two peptides.[^BR7]
+- *Herding, hunting and fishing:* wheat and millet of mobile herders in Kazakhstan;[^PE14] foragers of Lake Baikal until ~4 ka or later;[^PE3] possible reindeer harness at Ust'-Polui, Siberia (chronology, `ust-polui`). No coordinates were found for the Kazakh sites, so Central Asia has a region and no point.
+
+**Biometrics:** the card gives no height or weight, because no worldwide mean exists and the application does not compare regions. A study of 18,457 statures from 783 sites covers Europe and Asia only; it links better technology with denser populations, not with taller people (abstract read).[^BR8] Regional trends differ, and in some regions height fell before farming.[^BR9] For Europe alone, Bronze Age means are ~167 cm for men[^UP3][^NL2] and ~156 cm for women.[^NL2] The Iron Age sample in the same study has only seven individuals (~166 and ~158 cm).[^NL2] These figures concern Europe and are not shown in the application. The weight formerly shown (~65–70 kg) had no source and was removed.
 
 **Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world. A 2025 study with another method predicts dark skin more often: of 43 Bronze Age individuals from Europe and Asia, 22 are dark, 15 intermediate and 6 light; of 11 Iron Age individuals, 6, 3 and 2.[^17] In the same study, eyes are dark in 39 of 55 Bronze Age individuals and light in 16; hair is dark in 49 of 64.[^17] The two results are not reconciled here. The figure on the map uses dark, the most frequent colour in that study; its authors note that their category boundaries are partly arbitrary and that skin is predicted less surely than eyes or hair.
 
@@ -508,6 +520,7 @@ A figure stands for each inhabited region of the Homo sapiens view. Where no spe
 |---|---|---|---|---|---|
 | West Asia | from 55 ka | Dark | Neolithic individuals of Iran and Türkiye: only dark phenotypes predicted. | Predicted from DNA for these; inferred for other places and dates | [^17] |
 | Europe | 47.5–45 ka | Dark | Before the first card of the region. Almost all the 12 Palaeolithic individuals with a skin estimate (about 45–13 ka) are predicted dark. | Inferred | [^17] |
+| Europe | from 5 ka | Dark, lighter tone | The last card is worldwide and no longer stands for Europe. Dark is the most frequent of the predicted colours in 54 individuals of Europe and Asia; intermediate and light are present. The other study read gives a different picture (section 7f). | Predicted from DNA for these; inferred elsewhere | [^17] |
 | Central Asia | 45–6 ka | Dark | No ancient genome used. Almost all the 12 Palaeolithic individuals with a skin estimate, from Europe and Siberia, are predicted dark. | Inferred | [^17] |
 | Central Asia | from 6 ka | Intermediate | Kazakhstan: intermediate skin in the Copper Age, dark and intermediate in the Iron Age, in a few individuals. | Predicted from DNA for these; inferred elsewhere | [^17] |
 | North Asia (Siberia) | from 45 ka | Dark | Ust'-Ishim, one individual: dark to black. | Predicted from DNA for him; inferred afterwards | [^17] |
@@ -656,7 +669,7 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | sapiens-americas | *H. sapiens* — first peoples of the Americas | 23.5–2 ka | Not documented / ~149 (one skeleton, Hoyo Negro) | Not documented | Not documented | Intermediate to darker (predicted) | Brown or intermediate (predicted) | Black (predicted) | 🔬 Genetic prediction |
 | sapiens-mesolithic | *H. sapiens* Mesolithic — Europe, dark skin and light eyes | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
-| sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~167 / ~156 (Bronze Age) | ~65–70 / ~55–60 | ~1,400 | Europe and Asia, 54 individuals: dark 28, intermediate 18, light 8 | Dark in most, light in some | Dark in most, light in some | ✅ Direct DNA |
+| sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | Not documented / Not documented (no worldwide mean) | Not documented | ~1,400 | Europe and Asia, 54 individuals: dark 28, intermediate 18, light 8 | Dark in most, light in some | Dark in most, light in some | ✅ Direct DNA |
 | — | *H. sapiens* Present (global) | 0 ka | Highly variable (≈155–185 / ≈145–175) | Highly variable (≈50–90 / ≈40–80) | ~1,200–1,500 | Continuous spectrum, very dark to very light; dark skin is the ancestral state and remains the global majority; light skin = recent regional adaptations | Brown dominant globally; light eyes common mainly in Europe and parts of West Asia | Highly diverse (black, brown, blond, red; straight to curly), polygenic architecture | ✅ Modern genomics + multi-regional ancient DNA |
 
 The Present (global) row has no counterpart in `app/data/` (timeline ends at 2 ka). Treat its `id` of — as editorial-only.
@@ -693,7 +706,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sapiens-americas | AM1, AM2, AM3, AM4, AM5, AM6, AM7, AM8, AM9, AM10, AM11, AM12, MV10, MV11, MV15, MV16, MV17, MV18, MV19, MV20, MV21, MV22, MV23, MV24, MV25, MV26, MV27 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | sapiens-neolithic | 6, NL1, NL2, NL3, NL4, NL5, NL6, NL7, NL8, NL9, NL10, NL11, UP3, MV12, MV13, MV30 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-bronze | 6, 17, BR1, UP3, NL2, MV13, MV31, MV32, MV33, MV34, MV35, MV36, MV41, MV42, MV37, MV38, MV39, MV48, MV49 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-bronze | 6, 17, BR1, BR2, BR3, BR4, BR5, BR6, BR7, BR8, BR9, PE3, PE12, PE13, PE14, PE15, PE18, PE19, UP3, NL2, MV13, MV31, MV32, MV33, MV34, MV35, MV36, MV41, MV42, MV37, MV38, MV39, MV48, MV49 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
 ## Main active scientific conflicts (2026)
@@ -820,6 +833,14 @@ that verification over the whole repository.
 [^NL10]: Shinde V. et al., "An Ancient Harappan Genome Lacks Ancestry from Steppe Pastoralists or Iranian Farmers", *Cell* 179(3):729–735 (2019). DOI [10.1016/j.cell.2019.08.048](https://doi.org/10.1016/j.cell.2019.08.048)
 [^NL11]: Bollongino R. et al., "2000 Years of Parallel Societies in Stone Age Central Europe", *Science* 342:479–481 (2013), abstract only. DOI [10.1126/science.1245049](https://doi.org/10.1126/science.1245049)
 [^BR1]: Allentoft M.E. et al., "Population genomics of Bronze Age Eurasia", *Nature* 522 (2015). DOI [10.1038/nature14507](https://doi.org/10.1038/nature14507)
+[^BR2]: Kelley K. et al., "Seals and signs: tracing the origins of writing in ancient South-west Asia", *Antiquity* 99(403):64–82 (2025). DOI [10.15184/aqy.2024.165](https://doi.org/10.15184/aqy.2024.165) (relevant passages read through an extraction tool)
+[^BR3]: Liu K. et al., "Radiocarbon dating of oracle bones of Late Shang period in ancient China", *Radiocarbon* 63(1):155–175 (2021, online 2020). DOI [10.1017/RDC.2020.90](https://doi.org/10.1017/RDC.2020.90)
+[^BR4]: Stuart D. et al., "An early Maya calendar record from San Bartolo, Guatemala", *Science Advances* 8(15): eabl9290 (2022). DOI [10.1126/sciadv.abl9290](https://doi.org/10.1126/sciadv.abl9290) (relevant passages of the full text read)
+[^BR5]: Aldenderfer M. et al., "Four-thousand-year-old gold artifacts from the Lake Titicaca basin, southern Peru", *PNAS* 105(13):5002–5005 (2008). DOI [10.1073/pnas.0710937105](https://doi.org/10.1073/pnas.0710937105)
+[^BR6]: Higham C.F.W. et al., "A new chronology for the Bronze Age of northeastern Thailand and its implications for Southeast Asian prehistory", *PLoS ONE* 10(9): e0137542 (2015). DOI [10.1371/journal.pone.0137542](https://doi.org/10.1371/journal.pone.0137542)
+[^BR7]: Scott A. et al., "Exotic foods reveal contact between South Asia and the Near East during the second millennium BCE", *PNAS* 118(2): e2014956117 (2021). DOI [10.1073/pnas.2014956117](https://doi.org/10.1073/pnas.2014956117) (relevant passages read through an extraction tool)
+[^BR8]: Baten J. et al., "Stature reveals changing patterns of the biological standard of living in Europe and Asia over the past 7,000 y", *PNAS* 123(47): e2606828123 (2026). DOI [10.1073/pnas.2606828123](https://doi.org/10.1073/pnas.2606828123) (abstract only)
+[^BR9]: Stock J.T. et al., "Long-term trends in human body size track regional variation in subsistence transitions and growth acceleration linked to dairying", *PNAS* 120(4): e2209482119 (2023). DOI [10.1073/pnas.2209482119](https://doi.org/10.1073/pnas.2209482119) (relevant passages read through an extraction tool)
 [^OA1]: Hallett E.Y. et al., "Major expansion in the human niche preceded out of Africa dispersal", *Nature* 644:115–121 (2025). DOI [10.1038/s41586-025-09154-0](https://doi.org/10.1038/s41586-025-09154-0)
 [^OA2]: Martinón-Torres M. et al., "Earliest known human burial in Africa", *Nature* 593:95–100 (2021). DOI [10.1038/s41586-021-03457-8](https://doi.org/10.1038/s41586-021-03457-8)
 [^OA3]: Groucutt H.S. et al., "*Homo sapiens* in Arabia by 85,000 years ago", *Nature Ecology & Evolution* 2:800–809 (2018). DOI [10.1038/s41559-018-0518-2](https://doi.org/10.1038/s41559-018-0518-2) (abstract read)
