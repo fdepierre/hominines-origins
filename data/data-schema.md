@@ -176,6 +176,10 @@ Browsers translate the English text into every language other than French. This 
 | Growing plants | grow | cultivate |
 | Large settlement | city | town |
 | Today's name of a place | present-day | what is now |
+| Fire made by people | light a fire themselves | on purpose (read as arson in Chinese) |
+| Stone points | pointed stone tools | stone points (read as dots or engravings) |
+| Milk | the milk of their animals | used milk (read as milk given to the animals) |
+| Range of a measurement | 148–177 cm | 148–177 (a translator may add inches) |
 
 A simpler sentence must keep the reservation of the original: "may", "probably" and "about" are never dropped to save words.
 

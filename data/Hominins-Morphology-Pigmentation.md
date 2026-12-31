@@ -537,7 +537,7 @@ A figure stands for each inhabited region of the Homo sapiens view. Where no spe
 
 The Homo sapiens view tells one story in four periods, for all regions together (`SAPIENS_PERIODS` in `app/index.html`, copied by hand from these tables). The periods are a reading aid chosen for this application, not an established scientific division. Only a beginning is given: the earliest date kept here, in any region. They overlap, and farming began at very different dates. No region or way of life is "ahead" of another, and the names of European periods are not used.
 
-Each text names a subregion with some of today's countries, then the site and its country. These subregions are plain landmarks, without strict limits: Ranis and Blätterhöhle are placed in Western Europe, though Ranis is often said to be in Central Europe. "Etc." means that the list is not complete. For finds in the Levant, the texts of the application name the site and "the Levant", with the full list of today's countries and territories of the region, instead of a single country; this document keeps the precise location given by the articles. A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger groups" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
+Each text names a subregion with some of today's countries, then the site and its country. These subregions are plain landmarks, without strict limits: Ranis and Blätterhöhle are placed in Western Europe, though Ranis is often said to be in Central Europe. "Etc." means that the list is not complete. For finds in the Levant, the texts of the application name the site and "the Levant", with the full list of today's countries and territories of the region, instead of a single country; this document keeps the precise location given by the articles. A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger communities" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
 
 The common text says "we, *Homo sapiens*" and recalls the hominin species born before us. "We" means the species as a whole: it does not make the people of a site the ancestors of a reader. The species named and their dates are those of their own sections: *H. habilis* and *H. erectus* appear long before us, *H. naledi* (335–241 ka) and the Neanderthals (from 400 ka) live when the story begins, and the last other species known here disappear before the third period. "We had children with them" rests on ancient DNA (Neanderthal and Denisovan sections, and "Movements shown on the map").
 
@@ -545,9 +545,9 @@ Sentences that go with an arrow rest on the row of that movement in "Movements s
 
 **1. Born in Africa (from 315 ka).** Jebel Irhoud, then Omo Kibish and Herto (section 7). No trace is kept here for the other regions; Misliya and Fuyan are contested (see above).
 
-**2. Peopling the Earth (from 130 ka).** Dates, limits and levels are those of the table above. Africa: Blombos beads (chronology, `blombos-beads`).
+**2. Settling the whole Earth (from 130 ka).** Dates, limits and levels are those of the table above. Africa: Blombos beads (chronology, `blombos-beads`).
 
-**3. Growing and herding (from 11.7 ka).** At least 11 independent centres of domestication are recognised; the number varies with authors.[^NL3]
+**3. Farming and herding (from 11.7 ka).** At least 11 independent centres of domestication are recognised; the number varies with authors.[^NL3]
 
 | Region | Statement and limits | DebateLevel | EvidenceType | Sources |
 |---|---|---|---|---|
@@ -562,7 +562,7 @@ Sentences that go with an arrow rest on the row of that movement in "Movements s
 | Oceania | Kuk, New Guinea: growing on mounds is unequivocal from ~7–6.4 ka;[^PE8] yams and bananas are grown there from ~6.8 ka.[^PE9] An older phase, ~10 ka, is debated and not used. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE8][^PE9] |
 | Americas | Llanos de Moxos, Bolivia: phytoliths of manioc (~10.35 ka) and squash (~10.25 ka); local domestication is not shown. Balsas valley, Mexico: maize ~8.7 ka, from starch and phytoliths, not cobs. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE10][^PE11] |
 
-**4. Living in larger groups (from 5 ka).** Cities may begin earlier in Mesopotamia (6–5 ka, debated); 5 ka is a rounded reading aid.
+**4. Living in larger communities (from 5 ka).** Cities may begin earlier in Mesopotamia (6–5 ka, debated); 5 ka is a rounded reading aid.
 
 | Region | Statement and limits | DebateLevel | EvidenceType | Sources |
 |---|---|---|---|---|
