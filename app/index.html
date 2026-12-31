@@ -1737,6 +1737,11 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
   color: var(--color-primary);
   line-height: 1.4;
 }
+.burger-author-title {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: 13px;
+  font-weight: 700;
+}
 .burger-about-p:last-of-type {
   margin-bottom: var(--space-3);
 }
@@ -10730,7 +10735,7 @@ function startPlay() {
   const freshStart = currentTime >= TIMELINE_MAX - 100;
   const fromTheBeginning = freshStart || currentTime <= timelineStart;
   playbackArrivalCues = true;
-  if (fromTheBeginning) _sceneIndex = -1;
+  if (fromTheBeginning) { _sceneIndex = -1; _closingWordTold = false; }
   else if (!_storyArrowsOnly) _sceneIndex = sceneIndexAtNeedle();
   _storyArrowsOnly = true;
   updateMap();
@@ -10810,6 +10815,8 @@ function playScenes(speed) {
   const now = performance.now();
   const linear = timeToLinear(currentTime) + speed * Math.min(250, now - _sceneTickAt) / SCENES_TRAVEL_MS;
   _sceneTickAt = now;
+  // Told before the needle leaves the last scene, so that a pause can be resumed there.
+  if (!next && !_closingWordTold && narrationActive()) { tellClosingWord(); return; }
   if (linear < target) { moveNeedleForStory(linearToTime(linear)); return; }
   if (!next) { finishStory(); return; }
   if (n.blocked) clearNarration();
@@ -10818,6 +10825,7 @@ function playScenes(speed) {
 
 /** Go to a scene and tell it: its arrows appear now, with its first words, and those of the scene before become thin. */
 function beginScene(index) {
+  _closingWordTold = false;
   _sceneIndex = index;
   const scene = storyScenes()[index];
   moveNeedleForStory(scene.at);
@@ -11273,6 +11281,24 @@ function tellStoryWarning() {
   beginNarration(null, storyWarning());
 }
 
+let _closingWordTold = false;
+
+/** The author's hope, at the end of each story. An opinion, so it says so and is never mixed with the science. */
+function closingWord() {
+  return ['authorWordTitle', 'authorWordNote', 'authorWordShort'].map(function (k) { return _playUiT(k, ''); }).join(' ');
+}
+
+function tellClosingWord() {
+  clearNarration();
+  _closingWordTold = true;
+  beginNarration(null, closingWord());
+}
+
+/** What is told outside the scenes of a story: the warning first, the author's word at the end. */
+function storyNote() {
+  return _closingWordTold ? closingWord() : storyWarning();
+}
+
 /** The introduction keeps its bubble until the voice has finished. */
 function narrationIsSpeaking() {
   return _narration.on && _narration.busy && !_narration.blocked;
@@ -11366,7 +11392,7 @@ function retryNarration() {
 function restartNarrationInNewLanguage() {
   const n = _narration;
   if (!n.busy) return;
-  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyWarning() : n.text, n.movement, n.brief, n.period);
+  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyNote() : n.text, n.movement, n.brief, n.period);
   else n.parts = [];
 }
 
@@ -11389,7 +11415,8 @@ function toggleNarration() {
     else localStorage.setItem('ho_voice', 'off');
   } catch (e) { /* ignore */ }
   if (!n.on) {
-    if (warning) tellStoryWarning();
+    if (warning && _closingWordTold) tellClosingWord();
+    else if (warning) tellStoryWarning();
     else if (isPlaying) resumeNarration();
     else if (n.solo && selectedSpecies) narrateCard();
     return;
@@ -11399,7 +11426,7 @@ function toggleNarration() {
   n.sayBubble = demoController.isActive();
   beginNarration(null); // said at once: it confirms that the sound works
   if (n.sayBubble) return;
-  if (warning) n.queue.push({ text: storyWarning() });
+  if (warning) n.queue.push({ text: storyNote() });
   if (n.solo && selectedSpecies) queueNarration(selectedSpecies, null);
   else if (isPlaying) narrateFromNeedle();
 }
@@ -24262,6 +24289,10 @@ const TRANSLATIONS = {
         mapLayers: 'Map layers',
         displayBurgerSection: 'Display',
         aboutAppTitle: 'The project',
+        authorWordTitle: 'A word from the author.',
+        authorWordNote: 'This is an opinion, not a scientific result.',
+        authorWordShort: 'We are all Homo sapiens. In every region of the world, we invented, learned from each other and shared. Today, there are very many of us, on one single Earth. I hope that together we will learn to live without damaging it.',
+        authorWordLong: 'Our story does not stop 2,000 years ago. Since then, we have burned coal, oil and gas. We have built factories, and then we created artificial intelligence. Today, there are very many of us, on one single Earth. This can be worrying. But we, Homo sapiens, have already changed our way of life many times, on every continent, and we learned from each other. I hope that we can do this again. We can live with less carbon. We can take care of plants, animals and each other.',
         criticsIntro: 'Experimental - Draft for comments',
         aboutAppBody: 'Hominines Origins is a revisable editorial synthesis, not a certified scientific database. Primary literature (DOI) remains the reference. The app is generated from a structured collection of data extracted from research papers with the help of AI. Claims stay traceable and linked to sources, with a DOI when one is available.',
         aboutAppShows: 'The map and timeline show where each group lived, when, how they moved, and what material traces say about appearance and technology. The app runs in the browser: no server, no login.',
@@ -24505,6 +24536,10 @@ const TRANSLATIONS = {
         mapLayers: 'Couches de la carte',
         displayBurgerSection: 'Affichage',
         aboutAppTitle: 'Le projet',
+        authorWordTitle: 'Un mot de l’auteur.',
+        authorWordNote: 'C’est une opinion, pas un résultat scientifique.',
+        authorWordShort: 'Nous sommes tous des Homo sapiens. Dans toutes les régions du monde, nous avons inventé, appris les uns des autres et partagé. Nous sommes aujourd’hui très nombreux, sur une seule Terre. J’ai l’espoir que nous saurons, ensemble, vivre sans l’abîmer.',
+        authorWordLong: 'Notre histoire ne s’arrête pas il y a 2 000 ans. Depuis, nous avons brûlé du charbon, du pétrole et du gaz. Nous avons construit des usines, puis créé l’intelligence artificielle. Nous sommes aujourd’hui très nombreux, sur une seule Terre. Cela peut inquiéter. Mais nous, les Homo sapiens, avons déjà changé bien des fois de façon de vivre, sur tous les continents, en apprenant les uns des autres. J’ai l’espoir que nous saurons le faire encore : vivre avec moins de carbone, et prendre soin des plantes, des animaux et de chacun d’entre nous.',
         criticsIntro: 'Expérimental - Ébauche pour commentaires',
         aboutAppBody: 'Hominines Origins est une synthèse éditoriale révisable, non une base scientifique certifiée. La littérature primaire (DOI) reste la référence. L’application est générée à partir d’un corpus structuré extrait d’articles de recherche, avec l’aide de l’IA. Les affirmations restent traçables et liées aux sources, avec un DOI lorsqu’il existe.',
         aboutAppShows: 'La carte et la frise montrent où chaque groupe a vécu, quand, comment il s’est déplacé, et ce que les traces matérielles disent de l’apparence et des techniques. L’application tourne dans le navigateur : pas de serveur, pas de compte.',
@@ -25527,6 +25562,8 @@ bootWelcome();
         <p class="burger-about-p" data-i18n-text="aboutAppBody">Hominines Origins is a revisable editorial synthesis, not a certified scientific database. Primary literature (DOI) remains the reference. The app is generated from a structured collection of data extracted from research papers with the help of AI. Claims stay traceable and linked to sources, with a DOI when one is available.</p>
         <p class="burger-about-p" data-i18n-text="aboutAppShows">The map and timeline show where each group lived, when, how they moved, and what material traces say about appearance and technology. The app runs in the browser: no server, no login.</p>
         <p class="burger-about-p" data-i18n-text="aboutAppData">Under the display, the catalogue is JSON-LD: that is what the app loads. You can read it here.</p>
+        <h3 class="burger-author-title" data-i18n-text="authorWordTitle">A word from the author.</h3>
+        <p class="burger-about-p" data-testid="author-word"><em data-i18n-text="authorWordNote">This is an opinion, not a scientific result.</em> <span data-i18n-text="authorWordLong">Our story does not stop 2,000 years ago. Since then, we have burned coal, oil and gas. We have built factories, and then we created artificial intelligence. Today, there are very many of us, on one single Earth. This can be worrying. But we, Homo sapiens, have already changed our way of life many times, on every continent, and we learned from each other. I hope that we can do this again. We can live with less carbon. We can take care of plants, animals and each other.</span></p>
         <div class="burger-btn-row">
           <button id="btn-data-viewer" class="layer-btn" data-i18n-title="ui.dataViewerTitle" style="flex:1; justify-content:center;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
