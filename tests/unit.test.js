@@ -1310,6 +1310,37 @@ async function runUnitTests() {
     assert(st.before === 0 && st.after === 1 && st.told, `the arrow appears with its own text (${JSON.stringify(st)})`);
   });
 
+  await test('Each story ends with the word of the author, told once and presented as an opinion', async () => {
+    const st = await page.evaluate(() => {
+      const wasOn = _narration.on;
+      const out = {};
+      setNarration(false);
+      ['simple', 'detailed', 'sapiens'].forEach((view) => {
+        setTimelineViewMode(view);
+        setTime(timelineStart);
+        startPlay();
+        clearNarration();
+        beginScene(storyScenes().length - 1);
+        clearNarration();
+        playScenes(1);
+        const told = _narration.text;
+        clearNarration();
+        for (let i = 0; i < 3; i++) { _sceneTickAt = 0; playScenes(1); }
+        out[view] = { told, again: _narration.text };
+        stopPlay();
+        cancelStoryEnd();
+        clearNarration();
+      });
+      setNarration(wasOn);
+      setTimelineViewMode('simple');
+      return out;
+    });
+    Object.keys(st).forEach((view) => {
+      assert(/word from the author.*opinion.*I hope/.test(st[view].told), `the ${view} story ends with the author's word (${JSON.stringify(st[view])})`);
+      assert(!st[view].again, `it is told once in the ${view} story (${JSON.stringify(st[view])})`);
+    });
+  });
+
   await test('Previous and Next keep their place, and the text stays when Next is pressed several times', async () => {
     const st = await page.evaluate(() => {
       const real = Object.getOwnPropertyDescriptor(window, 'speechSynthesis');
