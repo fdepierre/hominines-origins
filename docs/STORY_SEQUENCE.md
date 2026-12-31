@@ -102,7 +102,7 @@ During Play, Previous and Next go from one scene to the next; outside Play, from
 
 The other *Homo sapiens* movements are told in the *Homo sapiens* view, region by region.
 
-## *Homo sapiens*: 57 scenes
+## *Homo sapiens*: 61 scenes
 
 Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period opens with its shared text, without an arrow.
 
@@ -131,12 +131,15 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 11 | 45,000 | Europe | Other groups arrive from Southwest Asia, about 45,000 to 38,000 years… | `sapiens-upper-paleo / 1` |
 | 12 | 45,000 | Central Asia | In eastern Kazakhstan, tools found at Ushbulak are about 45,000 years… | none |
 | 13 | 45,000 | Siberia | In western Siberia, Russia, a man lives at Ust’-Ishim about 45,000… | `sapiens-upper-paleo / 0` |
-| 14 | 40,000 | East Asia | In northern China, a person lives at Tianyuan, near Beijing, about… | none |
-| 15 | 23,000 | Americas | Groups go from Siberia to Alaska, when the sea is lower.… | `sapiens-americas / 0` |
-| 16 | 16,000 | Americas | They may go south along the Pacific coast.… | `sapiens-americas / 1` |
-| 17 | 15,000 | Americas | Then groups reach South America, about 15,500 to 14,000 years ago.… | `sapiens-americas / 3` |
-| 18 | 13,500 | Americas | In North America, we, Homo sapiens, live at least 13,500 years… | none |
-| 19 | 13,000 | Americas | Other groups reach eastern Brazil and southern Patagonia.… | `sapiens-americas / 4`, `sapiens-americas / 5` |
+| 14 | 45,000 | East Asia | We, Homo sapiens, may have reached East Asia from the south. DNA… | `sapiens-dispersal / 3` |
+| 15 | 45,000 | East Asia | Another route is possible, in the north, from the Altai, in… | `sapiens-upper-paleo / 2` |
+| 16 | 40,000 | East Asia | In northern China, a person lives at Tianyuan, near Beijing, about… | none |
+| 17 | 38,000 | East Asia | About 38,000 years ago, we, Homo sapiens, crossed the sea to… | `sapiens-upper-paleo / 3` |
+| 18 | 23,000 | Americas | Groups go from Siberia to Alaska, when the sea is lower.… | `sapiens-americas / 0` |
+| 19 | 16,000 | Americas | They may go south along the Pacific coast.… | `sapiens-americas / 1` |
+| 20 | 15,000 | Americas | Then groups reach South America, about 15,500 to 14,000 years ago.… | `sapiens-americas / 3` |
+| 21 | 13,500 | Americas | In North America, we, Homo sapiens, live at least 13,500 years… | none |
+| 22 | 13,000 | Americas | Other groups reach eastern Brazil and southern Patagonia.… | `sapiens-americas / 4`, `sapiens-americas / 5` |
 
 ### Growing and herding
 
@@ -174,14 +177,15 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 10 | 4,500 | Europe | In north-western Europe, we, Homo sapiens, build Stonehenge, England, in several… | none |
 | 11 | 4,500 | Europe | In central Europe, groups arrive from the steppe north of the… | `sapiens-bronze / 0` |
 | 12 | 4,500 | South Asia | In the Indus region, large cities grow, such as Mohenjo-daro, Pakistan,… | none |
-| 13 | 4,000 | West Asia | In Mesopotamia, Ur, in southern Iraq, is a wide city with… | none |
-| 14 | 4,000 | Central Asia | In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders… | none |
-| 15 | 4,000 | Central Asia | Further south, a few people linked to the herders of the… | `sapiens-bronze / 3` |
-| 16 | 4,000 | Southeast Asia | In mainland Southeast Asia, farmers from the north mix with hunter-gatherers… | `sapiens-bronze / 6` |
-| 17 | 3,800 | South Asia | In eastern India, some people also have ancestors from Southeast Asia.… | `sapiens-bronze / 7` |
-| 18 | 3,400 | Siberia | Near Lake Baikal, herders arrive about 3,400 years ago.… | none |
-| 19 | 3,000 | Oceania | In Melanesia, seafarers settle at Teouma, Vanuatu, about 3,000 years ago.… | `sapiens-bronze / 9` |
-| 20 | 2,200 | closing sentence | We are all Homo sapiens, one single species. We come from… | none |
+| 13 | 4,200 | Southeast Asia | In the islands of Southeast Asia, farmers sailed from Taiwan to… | `sapiens-bronze / 11` |
+| 14 | 4,000 | West Asia | In Mesopotamia, Ur, in southern Iraq, is a wide city with… | none |
+| 15 | 4,000 | Central Asia | In the mountains of eastern Kazakhstan, at Tasbas and Begash, herders… | none |
+| 16 | 4,000 | Central Asia | Further south, a few people linked to the herders of the… | `sapiens-bronze / 3` |
+| 17 | 4,000 | Southeast Asia | In mainland Southeast Asia, farmers from the north mix with hunter-gatherers… | `sapiens-bronze / 6` |
+| 18 | 3,800 | South Asia | In eastern India, some people also have ancestors from Southeast Asia.… | `sapiens-bronze / 7` |
+| 19 | 3,400 | Siberia | Near Lake Baikal, herders arrive about 3,400 years ago.… | none |
+| 20 | 3,000 | Oceania | In Melanesia, seafarers settle at Teouma, Vanuatu, about 3,000 years ago.… | `sapiens-bronze / 9` |
+| 21 | 2,200 | closing sentence | We are all Homo sapiens, one single species. We come from… | none |
 
 Several scenes share a date: the needle waits, and the arrows come one sentence at a time. The arrows already told stay
 as thin lines without their dates, so the map stays readable near 3,000 years ago. The panel shows the scenes of a region
@@ -190,8 +194,11 @@ On a phone the map slides to the arrow, or to the region, being told.
 
 ## Gaps to settle
 
-- **No sourced arrow** reaches Southeast, East or Central Asia during "Peopling the Earth". Do not draw one without
-  a peer-reviewed article.
+- **No sourced arrow** reaches Central Asia during "Peopling the Earth". Do not draw one without a peer-reviewed
+  article. For Southeast Asia, one 2026 article (Shipton, 10.1002/evan.70027) proposes a movement from South Asia as a
+  new hypothesis. It is kept in reserve, like Taiwan to the Ryukyu Islands (Kaifu, 10.1126/sciadv.adv5507).
+- **The two routes to East Asia are told together**, the southern one, then the northern one. Neither is presented as
+  the only one.
 - **Arrows left out of the stories**, visible when exploring: `sapiens-americas / 2` and `/ 7`,
   `sapiens-africa-later / 4`, `sapiens-bronze / 2`, `/ 4`, `/ 5`, `/ 8` and `/ 10`.
 - **Ranis is about 47,500 years old**, but the arrow to Europe starts at 45,000. The scene uses 45,000 so that the
