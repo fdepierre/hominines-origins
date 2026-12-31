@@ -1165,7 +1165,7 @@ html[data-map-ready="1"] #map {
 .events-band {
   position: relative;
   z-index: 21;
-  height: 36px;
+  height: 50px; /* two rows of milestones: layoutTwoMilestoneRows() */
   display: flex;
   align-items: center;
 }
@@ -7513,6 +7513,7 @@ function syncTimelineBandsToSpeciesTrack() {
       const xAbs = tr.left + tLin * tr.width;
       el.style.left = (xAbs - (br.right - evTrack.offsetWidth)) + 'px'; // br.left would be off while the scale is animated
     });
+    layoutTwoMilestoneRows(evTrack);
   }
   if (typeof refreshEventsPeekIfOpen === 'function') refreshEventsPeekIfOpen();
 }
@@ -8351,6 +8352,22 @@ function placeMilestonesOnRows(band, track) {
   if (track.parentNode !== home) home.appendChild(track);
 }
 
+const MILESTONE_W = 23; // room for one drawing on its row
+
+/** Discovery and Hominins views: two rows in the band. Each milestone goes to the first one with room, or the one with most. A phone keeps one row. */
+function layoutTwoMilestoneRows(track) {
+  const phone = isMobileViewport();
+  const lastX = [-Infinity, -Infinity];
+  Array.from(track.querySelectorAll('.event-marker')).map(function (el) {
+    return { el: el, x: parseFloat(el.style.left) };
+  }).sort(function (a, b) { return a.x - b.x; }).forEach(function (item) {
+    const upper = item.x - lastX[0], lower = item.x - lastX[1];
+    const row = upper >= MILESTONE_W || upper >= lower ? 0 : 1;
+    lastX[row] = item.x;
+    item.el.style.top = phone ? '' : row ? '75%' : '25%';
+  });
+}
+
 // --- Filter of the milestones by kind, in every view ---
 
 /** Drawing of a kind, in its colour. */
@@ -8808,7 +8825,9 @@ function updateEventsPeekFrame() {
   if (!overTrack && !overPeek && !overBridge) return hideEventsPeek();
   if (!markers.length) return hideEventsPeek();
 
-  const nearest = eventsPeekNearest(markers, x);
+  /* The drawing under the pointer, before a closer one on the other row of the band */
+  const under = eventsPeekRow(markers, y).filter(function (item) { return Math.abs(item.x - x) <= MILESTONE_W / 2; });
+  const nearest = eventsPeekNearest(under.length ? under : markers, x);
   const nearestDist = Math.abs(nearest.x - x);
   if (!insidePeek && nearestDist > EVENTS_PEEK_NEAR) return hideEventsPeek();
 
@@ -8840,7 +8859,7 @@ function updateEventsPeekFrame() {
   } else {
     cluster = markers
       .filter(function (item) { return Math.abs(item.x - x) <= EVENTS_PEEK_WINDOW; })
-      .sort(function (a, b) { return Math.abs(a.x - x) - Math.abs(b.x - x); })
+      .sort(function (a, b) { return (b === nearest) - (a === nearest) || Math.abs(a.x - x) - Math.abs(b.x - x); })
       .slice(0, EVENTS_PEEK_CAP)
       .sort(function (a, b) { return a.x - b.x || a.ev.time - b.ev.time; });
     if (!cluster.length) return hideEventsPeek();
