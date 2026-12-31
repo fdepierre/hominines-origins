@@ -2186,13 +2186,25 @@ html.demo-active .region-figure { visibility: hidden; }
   top: 0; /* overridden dynamically */
   pointer-events: none;
   white-space: nowrap;
-  /* No transition: the numbers it covers are read from its position */
+  transition: left 0.08s linear, top 0.08s linear;
   background: var(--color-surface);
   padding: 2px 6px;
   border-radius: 0;
   border: 1px solid var(--color-border);
   z-index: 24;
   line-height: 1.2;
+}
+/* Thin link between the needle, Play and the date (updateNeedleControlRailPosition); it stops at the edges of the hollow needle */
+#needle-control-rail {
+  position: absolute;
+  left: 0;
+  width: 0;
+  top: 15px;
+  height: 2px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.5;
+  background: linear-gradient(to right, var(--color-border) var(--needle-l, 0), transparent 0 var(--needle-r, 0), var(--color-border) 0);
 }
 /* needle-wrapper starts right after timeline padding — no extra padding needed */
 
@@ -3598,6 +3610,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
   html[data-mobile-timeline="expanded"] #timeline-full-needle { top: 84px; }
   /* Against the line, as tall as the ticks, hollow as on a computer */
   html[data-mobile-timeline="expanded"] .timeline-needle-handle { top: 60px !important; width: 22px !important; height: 24px !important; pointer-events: none; }
+  #needle-control-rail { display: none; }
   html[data-mobile-timeline="expanded"] .timeline-needle-handle::before {
     clip-path: polygon(evenodd, 0 0, 100% 0, 100% 55%, 50% 100%, 0 55%, 0 0,
       2px 2px, calc(100% - 2px) 2px, calc(100% - 2px) calc(55% - 1px), 50% calc(100% - 3px), 2px calc(55% - 1px), 2px 2px);
@@ -3825,6 +3838,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
 
     <!-- Needle wrapper — play btn + time label float inside as overlays -->
     <div id="needle-wrapper" data-testid="timeline-needle-row">
+      <div id="needle-control-rail" aria-hidden="true"></div>
       <!-- Play/pause button — overlays left of species track -->
       <button id="play-btn" type="button" data-testid="play-toggle" data-i18n-title="ui.playTitle">
         <svg id="play-icon" width="13" height="13" viewBox="0 0 14 14" fill="currentColor">
@@ -9034,7 +9048,7 @@ function updatePlayButtonPosition() {
   const btnH = btn.offsetHeight;
   const handleLeft = hRect.left - wRect.left;
   const handleCx = handleLeft + hRect.width / 2;
-  const gap = typeof isMobileViewport === 'function' && isMobileViewport() ? 12 : 24; // 24: room for the number under the needle
+  const gap = typeof isMobileViewport === 'function' && isMobileViewport() ? 12 : 10;
   /* Compare to the species track (same as the needle), not the full wrapper — avoids wrong side on wide layout */
   const trackEl = document.getElementById('timeline-species-track');
   const tr = trackEl ? trackEl.getBoundingClientRect() : null;
@@ -9128,10 +9142,33 @@ function updateTimelineValueLabelPosition() {
   }
 }
 
+/** Where the date label stands, or will stand once its short slide ends. */
+function dateLabelRect() {
+  const label = document.getElementById('timeline-current-label');
+  const r = label.getBoundingClientRect();
+  if (isMobileViewport()) return r;
+  const left = document.getElementById('needle-wrapper').getBoundingClientRect().left + parseFloat(label.style.left || 0);
+  return { left: left, right: left + r.width, top: r.top, bottom: r.bottom };
+}
+
+/** Thin link from the centre of the leftmost control to the centre of the rightmost one. */
+function updateNeedleControlRailPosition() {
+  const rail = document.getElementById('needle-control-rail');
+  const x0 = document.getElementById('needle-wrapper').getBoundingClientRect().left;
+  const needle = document.getElementById('timeline-scrubber').getBoundingClientRect();
+  const centres = [needle, document.getElementById('play-btn').getBoundingClientRect(), dateLabelRect()]
+    .map(function (r) { return (r.left + r.right) / 2; });
+  const from = Math.min.apply(null, centres);
+  rail.style.left = from - x0 + 'px';
+  rail.style.width = Math.max.apply(null, centres) - from + 'px';
+  rail.style.setProperty('--needle-l', Math.max(0, needle.left - from) + 'px');
+  rail.style.setProperty('--needle-r', Math.max(0, needle.right - from) + 'px');
+}
+
 /** Play or the date over a number would leave a piece of it: hide the whole number. The hollow needle lets it show. */
 function syncTickTexts() {
   const rect = function (id) { return document.getElementById(id).getBoundingClientRect(); };
-  const covers = [rect('play-btn'), rect('timeline-current-label')];
+  const covers = [rect('play-btn'), dateLabelRect()];
   const needle = rect('timeline-scrubber');
   const touches = function (r, c) { return c.left < r.right + 2 && c.right > r.left - 2 && c.top < r.bottom && c.bottom > r.top; };
   const ticks = Array.from(document.querySelectorAll('.tl-tick'));
@@ -9314,6 +9351,7 @@ function updateNeedlePosition() {
       if (typeof updateTimelineValueLabelPosition === 'function') {
         updateTimelineValueLabelPosition();
       }
+      updateNeedleControlRailPosition();
       syncTickTexts();
     });
   }
