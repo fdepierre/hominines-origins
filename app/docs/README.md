@@ -53,7 +53,7 @@ The four periods are a choice of the application, not a scientific division. The
 
 The application runs entirely in the browser. No server, no database, no login. Download the file and the timeline, species panel and milestones work offline; the map needs a connection, and a message takes its place without one.
 
-**Play** tells the story of the view, scene by scene: the timeline waits at a date, the voice tells the scene, and its arrows appear with the sentence. **Previous** and **Next** go from one scene to another. A click on a figure, a milestone or an arrow shows it in silence; the headphones button of a species card reads that card.
+**Play** tells the story of the view, scene by scene: the timeline waits at a date, the voice tells the scene, and its arrows appear with the sentence. **Previous** and **Next** go from one scene to another. Each story ends with a word from the author, presented as an opinion and kept apart from the science. A click on a figure, a milestone or an arrow shows it in silence; the headphones button of a species card reads that card.
 
 The stories use the voices already installed in your browser or device. The sentence being read is shown at the bottom of the map. The introduction is read aloud too. The switch of the welcome panel and the **Voice** button of the timeline turn the voice off. On a page translated by the browser, the translated text is read, if the device has a voice for that language. Some browsers use online voices: the text is then sent to the maker of the browser.
 

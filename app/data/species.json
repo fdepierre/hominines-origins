@@ -1400,7 +1400,7 @@
       "@id": "erectus",
       "taxon:scientificName": "Homo erectus",
       "name": {
-        "fr": "\"L'homme debout\" — 1er grand voyageur",
+        "fr": "\"L'humain debout\" — 1er grand voyageur",
         "en": "\"The human who stands upright\" — first great traveller"
       },
       "hominin:periodStart": -1800000,
@@ -1647,11 +1647,11 @@
         "en": "The name Homo erectus may cover several species. The skin of this species probably became dark about 1.2 million years ago. This is an estimate from the genes of living people."
       },
       "hominin:spokenText": {
-        "fr": "Voici l’homme debout, Homo erectus. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que notre espèce, jusqu’ici. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Il taillait des bifaces, des outils de pierre en forme d’amande. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes de personnes d’aujourd’hui. Et ce nom regroupe peut-être plusieurs espèces.",
+        "fr": "Voici l’humain debout, Homo erectus. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que notre espèce, jusqu’ici. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Il taillait des bifaces, des outils de pierre en forme d’amande. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes de personnes d’aujourd’hui. Et ce nom regroupe peut-être plusieurs espèces.",
         "en": "This is Homo erectus. Its name means “human who stands upright”. This species lived in Africa and Asia for more than one and a half million years. Our own species has existed for a much shorter time so far. The body of Homo erectus was similar to our body, and it could walk long distances. Its brain was smaller than our brain, and its forehead sloped back. Homo erectus was between 130 and 185 centimetres tall. This species made handaxes, which are stone tools with the shape of an almond. Its skin probably became dark more than a million years ago. This is an estimate from the genes of living people. The name Homo erectus may cover several species."
       },
       "hominin:storyText": {
-        "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. Il atteint même l’île de Java, à une date débattue.",
+        "fr": "Voici Homo erectus, l’humain debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. Il atteint même l’île de Java, à une date débattue.",
         "en": "Homo erectus lived in Africa and Asia for more than one and a half million years. This species even reached the island of Java. Researchers still debate the date of this arrival."
       }
     },

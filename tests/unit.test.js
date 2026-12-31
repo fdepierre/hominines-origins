@@ -131,7 +131,7 @@ async function runUnitTests() {
     assert(frState.rootTranslate === 'no', 'French narrative is not re-translated');
     assert(frState.commonLang === 'fr', `French common name exposes lang=fr (got "${frState.commonLang}")`);
     assert(frState.scientificTranslate === 'no', 'Scientific taxon name stays protected in French catalogue');
-    assert(/homme debout/i.test(frState.commonText), `French common name still rendered (got "${frState.commonText}")`);
+    assert(/humain debout/i.test(frState.commonText), `French common name still rendered (got "${frState.commonText}")`);
     await page.evaluate(() => { if (typeof setCatalogueLang === 'function') setCatalogueLang('en'); });
   });
 
@@ -1308,6 +1308,37 @@ async function runUnitTests() {
     assert(st.sorted && st.all && !st.early, `every species once, by date, before its movements (${JSON.stringify(st)})`);
     assert(!st.silent && st.sapiens === 7, `every movement scene has a text, seven for Homo sapiens (${JSON.stringify(st)})`);
     assert(st.before === 0 && st.after === 1 && st.told, `the arrow appears with its own text (${JSON.stringify(st)})`);
+  });
+
+  await test('Each story ends with the word of the author, told once and presented as an opinion', async () => {
+    const st = await page.evaluate(() => {
+      const wasOn = _narration.on;
+      const out = {};
+      setNarration(false);
+      ['simple', 'detailed', 'sapiens'].forEach((view) => {
+        setTimelineViewMode(view);
+        setTime(timelineStart);
+        startPlay();
+        clearNarration();
+        beginScene(storyScenes().length - 1);
+        clearNarration();
+        playScenes(1);
+        const told = _narration.text;
+        clearNarration();
+        for (let i = 0; i < 3; i++) { _sceneTickAt = 0; playScenes(1); }
+        out[view] = { told, again: _narration.text };
+        stopPlay();
+        cancelStoryEnd();
+        clearNarration();
+      });
+      setNarration(wasOn);
+      setTimelineViewMode('simple');
+      return out;
+    });
+    Object.keys(st).forEach((view) => {
+      assert(/word from the author.*opinion.*I hope/.test(st[view].told), `the ${view} story ends with the author's word (${JSON.stringify(st[view])})`);
+      assert(!st[view].again, `it is told once in the ${view} story (${JSON.stringify(st[view])})`);
+    });
   });
 
   await test('Previous and Next keep their place, and the text stays when Next is pressed several times', async () => {
