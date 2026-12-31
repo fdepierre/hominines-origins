@@ -122,7 +122,7 @@ async function runUnitTests() {
     assert(enState.scientificTranslate === 'no', 'Scientific taxon name is protected from browser translation');
     assert(enState.commonTranslate === 'yes', 'Common/descriptive species name is browser-translatable');
     assert(enState.commonLang === 'en', `English common name exposes source language (got "${enState.commonLang}")`);
-    assert(/upright man/i.test(enState.commonText), `English common name rendered as source (got "${enState.commonText}")`);
+    assert(/human who stands upright/i.test(enState.commonText), `English common name rendered as source (got "${enState.commonText}")`);
 
     const frState = await panelState('fr');
     assert(frState.panelLang === 'fr', `French catalogue exposes lang=fr (got "${frState.panelLang}")`);
