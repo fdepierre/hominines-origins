@@ -152,6 +152,33 @@ These texts live only in the JSON files, not in the Markdown documents.
 - For our own species, write "we, *Homo sapiens*" (« nous, les Homo sapiens »), not "humans" or "people". Keep "humans" for other species, or when the species is not established. "We" means the species: never the ancestors of the reader.
 - The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
 
+### English of the stories
+
+Browsers translate the English text into every language other than French. This rule covers the English of `hominin:storyText`, `hominin:spokenText`, `DISCOVERY_SCENES` and `SAPIENS_PERIODS`, and any new story text.
+
+- Write in simple British English that will be machine-translated.
+- Use one idea per sentence, under 25 words. The countries listed in brackets count.
+- Use active voice and subject-verb-object order. A place or a date may come first.
+- Always use the same word for the same concept (see the table).
+- Avoid idioms, humour, sentence fragments and unclear pronouns. Do not use "we" for researchers: "we" is *Homo sapiens*. Write statements, not questions.
+- Define each acronym at first use in each view. DNA: "the molecule that carries genes".
+- Use the past tense for past events, and the present for what is known or true today.
+
+| Concept | Write | Not |
+|---|---|---|
+| Opening of a species | This is… | Meet… |
+| Open question | Researchers still debate… | is discussed, do not agree |
+| Unknown | Researchers do not know… | nobody knows, we do not know |
+| Supposed colour or fur | is an assumption, because… | is assumed |
+| Comparison with *Homo sapiens* | our brain, our body | ours, like us |
+| Movement of a group | migrate, reach, arrive, journey | spread, set out |
+| Animals kept by people | raise animals; herders | keep, herd |
+| Growing plants | grow | cultivate |
+| Large settlement | city | town |
+| Today's name of a place | present-day | what is now |
+
+A simpler sentence must keep the reservation of the original: "may", "probably" and "about" are never dropped to save words.
+
 ### Spoken texts
 
 `hominin:spokenText` is read aloud during Play in the Hominins and Homo sapiens views, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
@@ -161,7 +188,7 @@ These texts live only in the JSON files, not in the Markdown documents.
 - The last movement of the last phase closes the detailed story, as the last `storyText` closes the short one. A movement whose arrow appears later (South America to the Caribbean) has no text, or it would be read after the end.
 - Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
 - One idea per sentence, short enough to be heard once.
-- An open question is said to be one that researchers are still discussing or studying, not that "it is debated".
+- An open question is said to be one that researchers are still discussing or studying, not that "it is debated". In English: "Researchers still debate…".
 - A study is named by its year and by what it changes or adds ("a 2026 study changes this idea"). The year is that of the article cited by DOI.
 - People migrate or move to new lands; they do not "spread" (in French: émigrer, se déployer, not se répandre).
 - An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
