@@ -88,7 +88,7 @@ Their sources are those of the milestones `art-sulawesi-fig`, `lake-mungo`, `yan
 `first-farming`, `balsas-maize`, `kuk-new-guinea` and `takarkori-milk`, and, for Tianyuan, Gobero and the crops of China, the
 regional tables and section 7b3 of `data/Hominins-Morphology-Pigmentation.md`. Skin colours keep the sources of their phase.
 
-## Hominins: 33 scenes
+## Hominins: 38 scenes
 
 Coded: `homininScenes()` builds them from `species.json`. One scene per species or phase of *Homo sapiens*, at the date it
 appears, with its `hominin:spokenText`; then one scene per movement, at its `hominin:dateFrom`, with the text and the arrow
@@ -99,10 +99,10 @@ of that movement. At the same date, the species comes first. A movement much lat
 | *Homo georgicus* | `georgicus / 0`, 1,850,000 |
 | *Homo erectus* | `erectus / 0`, 1,800,000 |
 | *Homo heidelbergensis* | `heidelbergensis / 0`, 700,000, told as a hypothesis |
-| *Homo sapiens* | five only (`HOMININS_SAPIENS_MOVEMENTS`): `sapiens-levant / 0`, 130,000; `sapiens-dispersal / 0`, 70,000, and `/ 1`, 65,000; `sapiens-upper-paleo / 1`, 45,000; `sapiens-americas / 0`, 23,000 |
+| *Homo sapiens* | seven only (`HOMININS_SAPIENS_MOVEMENTS`): `sapiens-levant / 0`, 130,000; `sapiens-dispersal / 0`, 70,000, `/ 1`, 65,000, and `/ 2` (South Asia) and `/ 3` (East Asia), 60,000; `sapiens-upper-paleo / 1`, 45,000; `sapiens-americas / 0`, 23,000 |
 | Neanderthals | `neanderthal / 0`, 59,000 |
 
-About 20 minutes in French, estimated from the length of the texts, not measured.
+About 21 minutes in French, estimated from the length of the texts, not measured.
 During Play, Previous and Next go from one scene to the next; outside Play, from one species to the next.
 
 The other *Homo sapiens* movements are told in the *Homo sapiens* view, region by region.
