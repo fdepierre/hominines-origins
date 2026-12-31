@@ -6571,7 +6571,7 @@ let _storyArrowsOnly = false;
 let _sceneIndex = -1;
 
 /** Homo sapiens movements told in the Hominins view; the others are told region by region in the Homo sapiens view. */
-const HOMININS_SAPIENS_MOVEMENTS = { 'sapiens-levant': [0], 'sapiens-dispersal': [0, 1], 'sapiens-upper-paleo': [1], 'sapiens-americas': [0] };
+const HOMININS_SAPIENS_MOVEMENTS = { 'sapiens-levant': [0], 'sapiens-dispersal': [0, 1, 2, 3], 'sapiens-upper-paleo': [1], 'sapiens-americas': [0] };
 let _homininScenes = null;
 
 /** Hominins story: each species as it appears, then each of its movements at the date of its arrow. */
@@ -15298,6 +15298,10 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Selon une équipe, des groupes venus d’Afrique de l’Est ont suivi les côtes jusqu’en Asie du Sud (Inde, Pakistan et Sri Lanka actuels) il y a environ 60 000 à 50 000 ans. D’autres chercheurs pensent que notre espèce était peut-être à Dhaba, en Inde, dès 80 000 ans environ. On n’a pas de restes humains de cette période en Inde.",
             "en": "One team argues that groups from East Africa followed the coasts to South Asia (present-day India, Pakistan and Sri Lanka) about 60,000 to 50,000 years ago. Other researchers think that our species may have been at Dhaba, in India, from about 80,000 years ago. No human remains from this period are known in India."
+          },
+          "hominin:spokenText": {
+            "fr": "La flèche va de l’Afrique de l’Est à l’Asie du Sud. En 2013, une équipe a proposé que des groupes ont suivi les côtes il y a environ 60 000 à 50 000 ans. Une étude de 2020 suggère une présence plus ancienne à Dhaba, en Inde, il y a environ 80 000 ans. Mais on n’a pas de restes humains de cette période en Inde. Les chercheurs discutent encore de la date et de la route.",
+            "en": "This arrow goes from East Africa to South Asia. In 2013, one team argued that groups followed the coasts about 60,000 to 50,000 years ago. A 2020 study suggests an older presence at Dhaba, in India, about 80,000 years ago. However, researchers know of no human remains from this period in India. Researchers still debate the date and the route."
           }
         },
         {
@@ -15326,6 +15330,10 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "La date est très incertaine. Une étude de l’ADN d’hommes actuels propose une expansion vers le nord il y a environ 60 000 ans. L’ADN d’une personne qui vivait au Japon il y a 2 500 ans soutient aussi une route par le sud, sans la dater. Une autre route, par le nord, est étudiée ; les deux ont pu servir.",
             "en": "The date is very uncertain. A study of the DNA of present-day men proposes a northward expansion about 60,000 years ago. The DNA of a person who lived in Japan 2,500 years ago also supports a southern route, without dating it. Researchers also study a northern route. Both routes may have been used."
+          },
+          "hominin:spokenText": {
+            "fr": "Cette flèche va de l’Asie du Sud-Est à l’Asie de l’Est. L’ADN soutient cette route par le sud, il y a environ 60 000 à 40 000 ans. Mais sa date est très incertaine. Une autre route, par le nord, est possible. Nous avons peut-être suivi les deux.",
+            "en": "This arrow goes from Southeast Asia to East Asia. DNA supports this southern route, about 60,000 to 40,000 years ago. However, its date is very uncertain. Another route, in the north, is possible. We may have followed both routes."
           }
         }
       ],
@@ -22427,7 +22435,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'b89595b8569c';
+const DATA_VERSION = 'fa5bf229475c';
 async function loadData() {
   let sj, ej;
   try {

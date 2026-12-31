@@ -1306,7 +1306,7 @@ async function runUnitTests() {
       return out;
     });
     assert(st.sorted && st.all && !st.early, `every species once, by date, before its movements (${JSON.stringify(st)})`);
-    assert(!st.silent && st.sapiens === 5, `every movement scene has a text, five for Homo sapiens (${JSON.stringify(st)})`);
+    assert(!st.silent && st.sapiens === 7, `every movement scene has a text, seven for Homo sapiens (${JSON.stringify(st)})`);
     assert(st.before === 0 && st.after === 1 && st.told, `the arrow appears with its own text (${JSON.stringify(st)})`);
   });
 
