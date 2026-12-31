@@ -4386,9 +4386,18 @@ const SAPIENS_PERIODS = [
       { region: 'reg-north-asia', at: -45000, arrows: [['sapiens-upper-paleo', 0]],
         fr: 'Dans l’ouest de la Sibérie, en Russie, un homme vit à Ust’-Ishim il y a environ 45 000 ans. Son ADN a été lu. Son groupe est venu d’Asie du Sud-Ouest à ce moment-là, ou avant.',
         en: 'In western Siberia, Russia, a man lived at Ust’-Ishim about 45,000 years ago. Researchers read his DNA, the molecule that carries genes. His group came from Southwest Asia at that time, or earlier.' },
+      { region: 'reg-east-asia', at: -45000, arrows: [['sapiens-dispersal', 3]],
+        fr: 'Nous, les Homo sapiens, sommes peut-être arrivés en Asie de l’Est (Chine, Mongolie, Corée, Japon, etc.) par le sud. L’ADN soutient cette route, mais sa date est très incertaine : il y a environ 60 000 à 40 000 ans.',
+        en: 'We, Homo sapiens, may have reached East Asia (China, Mongolia, Korea, Japan, etc.) from the south. DNA supports this route. Its date is very uncertain, about 60,000 to 40,000 years ago.' },
+      { region: 'reg-east-asia', at: -45000, arrows: [['sapiens-upper-paleo', 2]],
+        fr: 'Une autre route est possible, par le nord, de l’Altaï, en Russie, à la Mongolie. Des outils semblables la suggèrent à Tolbor, en Mongolie, il y a environ 45 000 ans. On ne sait pas avec certitude qui les a faits.',
+        en: 'Another route is possible, in the north, from the Altai Mountains, in Russia, to Mongolia. Similar tools suggest this route at Tolbor, Mongolia, about 45,000 years ago. Researchers do not know for certain who made these tools.' },
       { region: 'reg-east-asia', at: -40000,
         fr: 'Dans le nord de la Chine, une personne vit à Tianyuan, près de Pékin, il y a environ 40 000 ans.',
         en: 'In northern China, a person lived at Tianyuan, near Beijing, about 40,000 years ago.' },
+      { region: 'reg-east-asia', at: -38000, arrows: [['sapiens-upper-paleo', 3]],
+        fr: 'Il y a environ 38 000 ans, nous, les Homo sapiens, traversons la mer jusqu’au Japon, probablement depuis la Corée. Le point de départ est encore débattu.',
+        en: 'About 38,000 years ago, we, Homo sapiens, crossed the sea to Japan. We probably came from Korea. Researchers still debate the starting point.' },
       { region: 'reg-americas', at: -23000, arrows: [['sapiens-americas', 0]],
         fr: 'Des groupes passent de la Sibérie à l’Alaska, quand la mer est plus basse. La date est encore discutée.',
         en: 'Groups went from Siberia to Alaska, when the sea was lower. Researchers still debate the date.' },
@@ -4503,6 +4512,9 @@ const SAPIENS_PERIODS = [
       { region: 'reg-south-asia', at: -4500,
         fr: 'Dans la région de l’Indus (Pakistan, nord-ouest de l’Inde), de grandes villes se développent, comme Mohenjo-daro, au Pakistan, et Rakhigarhi, en Inde. On n’y connaît ni palais ni tombe royale.',
         en: 'In the Indus region (Pakistan, northwestern India), large cities grew. Two examples are Mohenjo-daro, Pakistan, and Rakhigarhi, India. Researchers know of no palace or royal tomb there.' },
+      { region: 'reg-southeast-asia', at: -4200, arrows: [['sapiens-bronze', 11]],
+        fr: 'Dans les îles d’Asie du Sud-Est, des agriculteurs naviguent de Taïwan au nord des Philippines, il y a environ 4 200 à 4 000 ans. D’autres groupes y vivent déjà. L’ADN suggère aussi des arrivées plus anciennes.',
+        en: 'In the islands of Southeast Asia, farmers sailed from Taiwan to the northern Philippines about 4,200 to 4,000 years ago. Other groups already lived there. DNA also suggests older arrivals.' },
       { region: 'reg-west-asia', at: -4000,
         fr: 'En Mésopotamie (Irak, Syrie, etc.), Our, dans le sud de l’Irak, est une ville étendue, avec des faubourgs.',
         en: 'In Mesopotamia (Iraq, Syria, etc.), the city of Ur, in southern Iraq, was large and had suburbs.' },
@@ -14398,6 +14410,34 @@ const _EMBEDDED_SPECIES = {
             "fr": "Selon une équipe, des groupes venus d’Afrique de l’Est ont suivi les côtes jusqu’en Asie du Sud (Inde, Pakistan et Sri Lanka actuels) il y a environ 60 000 à 50 000 ans. D’autres chercheurs pensent que notre espèce était peut-être à Dhaba, en Inde, dès 80 000 ans environ. On n’a pas de restes humains de cette période en Inde.",
             "en": "One team argues that groups from East Africa followed the coasts to South Asia (present-day India, Pakistan and Sri Lanka) about 60,000 to 50,000 years ago. Other researchers think that our species may have been at Dhaba, in India, from about 80,000 years ago. No human remains from this period are known in India."
           }
+        },
+        {
+          "from": [
+            19,
+            103
+          ],
+          "to": [
+            30,
+            112
+          ],
+          "bend": -0.16,
+          "label": {
+            "fr": "De l’Asie du Sud-Est à l’Asie de l’Est",
+            "en": "Southeast Asia to East Asia"
+          },
+          "hominin:dateFrom": -60000,
+          "hominin:dateTo": -40000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "EVOLUTIONARY_INFERENCE",
+          "hominin:sources": [
+            "Shi et al. (2008) 10.1186/1741-7007-6-45",
+            "Gakuhari et al. (2020) 10.1038/s42003-020-01162-2",
+            "Zwyns et al. (2019) 10.1038/s41598-019-47972-1"
+          ],
+          "note": {
+            "fr": "La date est très incertaine. Une étude de l’ADN d’hommes actuels propose une expansion vers le nord il y a environ 60 000 ans. L’ADN d’une personne qui vivait au Japon il y a 2 500 ans soutient aussi une route par le sud, sans la dater. Une autre route, par le nord, est étudiée ; les deux ont pu servir.",
+            "en": "The date is very uncertain. A study of the DNA of present-day men proposes a northward expansion about 60,000 years ago. The DNA of a person who lived in Japan 2,500 years ago also supports a southern route, without dating it. Researchers also study a northern route. Both routes may have been used."
+          }
         }
       ],
       "hominin:taxonomyDebateLevel": "STRONG_CONSENSUS",
@@ -15535,6 +15575,60 @@ const _EMBEDDED_SPECIES = {
           "hominin:spokenText": {
             "fr": "Une autre flèche va vers l’Europe, il y a environ 45 000 à 38 000 ans. Une étude de 2022, sur l’ADN et les outils, propose au moins deux vagues. Leur lieu de départ n’est pas connu avec précision.",
             "en": "This arrow goes to Europe, about 45,000 to 38,000 years ago. A 2022 study of DNA and tools suggests at least two waves of migration. Researchers do not know exactly where these journeys began."
+          }
+        },
+        {
+          "from": [
+            51,
+            86
+          ],
+          "to": [
+            49.23,
+            102.92
+          ],
+          "bend": 0.16,
+          "label": {
+            "fr": "De l’Altaï à la Mongolie",
+            "en": "Altai to Mongolia"
+          },
+          "hominin:dateFrom": -45000,
+          "hominin:dateTo": -42500,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Zwyns et al. (2019) 10.1038/s41598-019-47972-1",
+            "Zwyns et al. (2024) 10.1007/s41982-024-00182-2"
+          ],
+          "note": {
+            "fr": "Des outils de pierre semblables sont connus dans l’Altaï et à Tolbor-16, en Mongolie. Aucun reste humain ne les accompagne à Tolbor-16 : les auteurs jugent Homo sapiens plus probable, sans exclure d’autres espèces. Les mêmes techniques ont aussi pu être inventées séparément. Cette route n’exclut pas celle du sud.",
+            "en": "Similar stone tools are known in the Altai and at Tolbor-16, in Mongolia. No human remains were found with them at Tolbor-16. The authors consider Homo sapiens more likely, but they do not exclude other species. The same techniques may also have been invented separately. This route does not exclude the southern one."
+          }
+        },
+        {
+          "from": [
+            36.5,
+            128
+          ],
+          "to": [
+            33,
+            131
+          ],
+          "bend": 0.2,
+          "label": {
+            "fr": "De la Corée au Japon",
+            "en": "Korea to Japan"
+          },
+          "hominin:dateFrom": -38000,
+          "hominin:dateTo": -38000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Totsuka et al. (2026) 10.1038/s41467-026-73880-w",
+            "Nakazawa (2017) 10.1086/694447"
+          ],
+          "note": {
+            "fr": "Les plus anciens sites retenus au Japon ont environ 38 000 ans. Un passage par la péninsule coréenne est jugé probable ; un départ de l’est de la Chine reste possible. Les outils du Japon diffèrent de ceux de la Corée, et aucun reste humain n’est connu dans ces sites.",
+            "en": "The oldest sites accepted in Japan are about 38,000 years old. A crossing from the Korean Peninsula is considered likely. A departure from eastern China remains possible. The tools of Japan differ from those of Korea, and no human remains are known at these sites."
           }
         }
       ],
@@ -17077,6 +17171,33 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "D’autres navigateurs arrivent au Vanuatu depuis l’archipel Bismarck, en Papouasie-Nouvelle-Guinée, et se mêlent aux premiers habitants. L’ADN de cette époque vient d’une seule personne. On ne sait pas s’il y eut une seule arrivée ou plusieurs.",
             "en": "Other seafarers reach Vanuatu from the Bismarck Archipelago, in Papua New Guinea, and mix with the first inhabitants. The DNA from that time comes from a single person. It is not known whether there was one arrival or several."
+          }
+        },
+        {
+          "from": [
+            22.7,
+            121.1
+          ],
+          "to": [
+            18.2,
+            121.7
+          ],
+          "bend": -0.2,
+          "label": {
+            "fr": "De Taïwan au nord des Philippines",
+            "en": "Taiwan to the northern Philippines"
+          },
+          "hominin:dateFrom": -4200,
+          "hominin:dateTo": -4000,
+          "hominin:debateLevel": "ACTIVE_DEBATE",
+          "hominin:evidenceType": "INDIRECT_DATA",
+          "hominin:sources": [
+            "Hung et al. (2022) 10.15184/aqy.2022.65",
+            "Larena et al. (2021) 10.1073/pnas.2026132118"
+          ],
+          "note": {
+            "fr": "Des poteries et du jade de Taïwan soutiennent l’arrivée d’agriculteurs il y a environ 4 200 à 4 000 ans. L’ADN de personnes actuelles suggère des arrivées plus anciennes, il y a au moins 7 000 à 8 000 ans, depuis la région du sud de la Chine et de Taïwan. Les Philippines étaient déjà habitées depuis très longtemps.",
+            "en": "Pottery and jade from Taiwan support an arrival of farmers about 4,200 to 4,000 years ago. The DNA of present-day people suggests older arrivals, at least 7,000 to 8,000 years ago, from the area of southern China and Taiwan. People had already lived in the Philippines for a very long time."
           }
         }
       ],
@@ -21264,7 +21385,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'e6355e949df5';
+const DATA_VERSION = 'f7135b6b74b4';
 async function loadData() {
   let sj, ej;
   try {

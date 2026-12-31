@@ -1427,7 +1427,7 @@ async function runUnitTests() {
     assert(!st.bad.length, `each scene has its species on stage, its text and dated arrows (${st.bad})`);
     assert(st.first === '0' && st.told, `Play tells the scene at the needle and draws only its arrow (${JSON.stringify(st)})`);
     assert(st.at && st.second === '0,1,2' && st.thin, 'the next scene adds its arrows, the earlier one becomes thin');
-    assert(st.paused === st.second && st.exploring === '0,1,2' && st.after === st.exploring, 'a pause keeps them, moving the needle shows every arrow of the date');
+    assert(st.paused === st.second && st.exploring === '0,1,2,3' && st.after === st.exploring, 'a pause keeps them, moving the needle shows every arrow of the date');
   });
 
   // ─── close ────────────────────────────────────────────────────────────────
