@@ -1818,8 +1818,8 @@
       "@id": "longi",
       "taxon:scientificName": "Homo longi",
       "name": {
-        "fr": "Le clade asiatique — H. longi ou H. juluensis ?",
-        "en": "The Asian clade — H. longi or H. juluensis?"
+        "fr": "Des crânes anciens en Chine : H. longi ou H. juluensis ?",
+        "en": "Ancient skulls in China: H. longi or H. juluensis?"
       },
       "hominin:periodStart": -1000000,
       "hominin:periodEnd": -50000,
