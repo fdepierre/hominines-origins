@@ -2989,6 +2989,12 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   white-space: nowrap;
 }
 
+/* Phone, story in progress: what the voice does not speak about steps back. */
+@media (max-width: 768px) {
+  html.story-playing .maplibre-migration-cue .is-past { opacity: 0.4; }
+  html.story-playing .maplibre-event-marker:not(.event-map-marker-pulse) .maplibre-event-marker-inner { opacity: 0.35; }
+}
+
 /* Key of the map signs */
 .map-key {
   position: absolute;
@@ -3604,7 +3610,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
   /* On each side of the handle, so under the middle of the text. Only the arrows. */
   #tl-title-strip.timeline-header > #story-steps { top: -27px; left: 50%; gap: 48px; pointer-events: none; }
   #story-steps .story-step { position: relative; width: 44px; height: 24px; min-height: 0; padding: 0; }
-  html:not([data-mobile-timeline="expanded"]) #story-steps .story-step { height: 36px; }
+  html:not([data-mobile-timeline="expanded"]) #story-steps .story-step { height: 29px; } /* the date is just below */
   #story-steps .story-step::after { content: ''; position: absolute; width: 44px; height: 40px; }
   @media (max-width: 374px) { #story-steps .story-step { width: 38px; } }
   html[data-mobile-timeline="expanded"] #needle-wrapper {
@@ -5839,7 +5845,11 @@ function movementDateText(mig, short) {
 function paintMigrationLines() {
   const width = isPlaying ? 4 : 2.5;
   [['hominine-migrations', width], ['hominine-migrations-debated', width], ['hominine-migrations-casing', width + 3]].forEach(function (pair) {
-    if (mapLibreMap.getLayer(pair[0])) mapLibreMap.setPaintProperty(pair[0], 'line-width', ['case', ['==', ['get', 'past'], true], pair[1] - 2, pair[1]]);
+    if (!mapLibreMap.getLayer(pair[0])) return;
+    const past = ['==', ['get', 'past'], true];
+    mapLibreMap.setPaintProperty(pair[0], 'line-width', ['case', past, pair[1] - 2, pair[1]]);
+    const full = pair[0] === 'hominine-migrations-casing' ? 0.8 : 1;
+    mapLibreMap.setPaintProperty(pair[0], 'line-opacity', isPlaying && isMobileViewport() ? ['case', past, 0.4 * full, full] : full);
   });
 }
 
@@ -6351,9 +6361,9 @@ function updateMapLibreLabels() {
 function mapLibreMigrationCueHtml(item) {
   const color = item.kind === 'date' || item.kind === 'dot' ? mapPointColor(item.species) : mapArrowColor(item.species);
   if (item.kind === 'date') return '<span class="maplibre-migration-cue-date" style="--cue-color:' + color + '">' + bandTipEscapeHtml(item.text) + '</span>';
-  if (item.kind === 'dot') return '<span class="maplibre-migration-cue-dot" style="--cue-color:' + color + '"></span>';
+  if (item.kind === 'dot') return '<span class="maplibre-migration-cue-dot' + (item.past ? ' is-past' : '') + '" style="--cue-color:' + color + '"></span>';
   const size = isPlaying ? 22 : 18;
-  return '<svg class="maplibre-migration-cue-arrow" width="' + size + '" height="' + size + '" viewBox="0 0 12 12" aria-hidden="true" style="' +
+  return '<svg class="maplibre-migration-cue-arrow' + (item.past ? ' is-past' : '') + '" width="' + size + '" height="' + size + '" viewBox="0 0 12 12" aria-hidden="true" style="' +
     '--cue-color:' + color + (isSapiensCard(item.species) ? ';--cue-edge:#0a1720' : '') + ';transform:rotate(' + Number(item.bearing || 0) + 'deg)">' +
     '<path d="M6 1.2 10.3 10.2 6 8.1 1.7 10.2Z"/></svg>';
 }
@@ -6376,6 +6386,7 @@ function syncMapLibreMigrationCues(visible) {
               species: species,
               bearing: spot.bearing,
               bend: mig.bend,
+              past: past,
               text: kind === 'date' ? movementDateText(mig, true) : '',
               lngLat: [spot.at[1], spot.at[0]],
             });
@@ -9495,7 +9506,18 @@ function letMapSettleBeforeWalks() {
   _walksWaitUntil = performance.now() + MAP_MOVE_MS + 500;
 }
 
-/** A phone cannot show the whole world: slide the same view towards a walk that would happen off screen (the Americas). */
+/** Phone, an arrow of a few pixels (Taiwan to the Philippines): come closer, with the arrow above the text. */
+function closeCameraOn(from, to, camera) {
+  const a = maplibregl.MercatorCoordinate.fromLngLat(from), b = maplibregl.MercatorCoordinate.fromLngLat(to);
+  const length = Math.hypot(a.x - b.x, a.y - b.y) * 512 * Math.pow(2, camera.zoom);
+  if (length >= 40) return null;
+  const zoom = camera.zoom + Math.min(2.6, Math.log2(90 / Math.max(1, length)));
+  const lift = mapLibreMap.getContainer().clientHeight * 0.1 / (512 * Math.pow(2, zoom));
+  const center = new maplibregl.MercatorCoordinate((a.x + b.x) / 2, (a.y + b.y) / 2 + lift).toLngLat();
+  return { center: [center.lng, center.lat], zoom: zoom };
+}
+
+/** A phone cannot show the whole world: slide the same view towards what the voice tells, or towards a walk that would happen off screen (the Americas). */
 function phoneStoryCamera(camera) {
   const walks = { fresh: [], running: [] };
   getVisibleSpecies().forEach(function (s) {
@@ -9510,19 +9532,31 @@ function phoneStoryCamera(camera) {
   });
   let legs = walks.fresh.length ? walks.fresh : walks.running;
   const lngs = [];
-  const scene = timelineViewMode === 'sapiens' && _storyArrowsOnly ? SAPIENS_SCENES[_sceneIndex] : null;
+  const scene = _storyArrowsOnly ? storyScenes()[_sceneIndex] : null;
   if (scene) {
-    // The voice names a region: show its arrows, or the region itself when nobody moves.
-    legs = (scene.arrows || []).map(function (a) { return migrationDisplayLegs(speciesRecordByCatalogueId(a[0]).migrations[a[1]]).pop(); });
-    const lane = REGIONAL_LANES.find(function (l) { return l.id === scene.region; });
-    if (!legs.length && !lane) return camera;
-    if (!legs.length) lngs.push(lane.bounds[0][0], lane.bounds[1][0]);
+    // The voice names a place: show its arrows, or the region or the finds themselves when nobody moves.
+    legs = (scene.arrows || []).map(function (a) {
+      const arrow = Array.isArray(a) ? a : [scene.id, a];
+      return migrationDisplayLegs(speciesRecordByCatalogueId(arrow[0]).migrations[arrow[1]]).pop();
+    });
+    if (legs.length === 1) {
+      const close = closeCameraOn([legs[0].from[1], legs[0].from[0]], [legs[0].to[1], legs[0].to[0]], camera);
+      if (close) return close;
+    }
+    if (!legs.length) {
+      const lane = REGIONAL_LANES.find(function (l) { return l.id === scene.region; });
+      const species = scene.id && speciesRecordByCatalogueId(scene.id);
+      if (lane) lngs.push(lane.bounds[0][0], lane.bounds[1][0]);
+      else if (species) species.sites.forEach(function (site) { lngs.push(site.lng); });
+      if (!lngs.length) return camera;
+    }
   } else if (!legs.length) return camera;
   legs.forEach(function (leg) { leg.path.forEach(function (p) { lngs.push(p[1]); }); });
   const west = Math.min.apply(null, lngs), east = Math.max.apply(null, lngs);
   const span = mapLibreMap.getContainer().clientWidth / (512 * Math.pow(2, camera.zoom)) * 360;
   const margin = span * 0.06;
   const center = new maplibregl.LngLat(camera.center[0], camera.center[1]);
+  if (scene && !legs.length && east - west > span) return camera; // finds all over the world
   if (west >= center.lng - span / 2 + margin && east <= center.lng + span / 2 - margin) return camera;
   // The world is not repeated: the view stops at its edges.
   const limit = Math.max(0, 180 - span / 2);
@@ -9879,6 +9913,7 @@ function startPlay() {
   const btn = document.getElementById('play-btn');
   const icon = document.getElementById('play-icon');
   btn.classList.add('playing');
+  document.documentElement.classList.add('story-playing');
   icon.innerHTML = '<rect x="3" y="2" width="3" height="10"/><rect x="8" y="2" width="3" height="10"/>';
   syncMobilePlayBarState();
 
@@ -10007,6 +10042,8 @@ function stopPlay() {
   const btn = document.getElementById('play-btn');
   const icon = document.getElementById('play-icon');
   btn.classList.remove('playing');
+  document.documentElement.classList.remove('story-playing');
+  if (mapLibreMap) paintMigrationLines();
   icon.innerHTML = '<polygon points="3,1 13,7 3,13"/>';
   syncMobilePlayBarState();
 }
