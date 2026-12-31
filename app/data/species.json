@@ -17,7 +17,7 @@
       "taxon:scientificName": "Sahelanthropus tchadensis",
       "name": {
         "fr": "Toumaï — peut-être le plus ancien préhumain",
-        "en": "Toumaï — possibly the earliest known prehuman"
+        "en": "Toumaï — possibly the oldest known member of our family"
       },
       "hominin:periodStart": -7200000,
       "hominin:periodEnd": -6800000,
@@ -887,7 +887,7 @@
       "taxon:scientificName": "Homo habilis",
       "name": {
         "fr": "\"L'homme habile\" — 1er genre Homo",
-        "en": "\"Handy Man\" — first Homo genus"
+        "en": "\"Handy Human\" — one of the first species of our genus"
       },
       "hominin:periodStart": -2400000,
       "hominin:periodEnd": -1400000,
@@ -1044,7 +1044,7 @@
       ],
       "hominin:plainText": {
         "fr": "Homo habilis, « l’homme habile », est l’un des premiers membres du genre Homo, le nôtre. Il a vécu en Afrique. Il avait un cerveau un peu plus gros que celui des australopithèques et de longs bras. On l’associe à des outils de pierre simples.",
-        "en": "Homo habilis is one of the first members of the genus Homo, our own genus. Its name means “handy man”. This species lived in Africa. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools."
+        "en": "Homo habilis is one of the first members of the genus Homo, our own genus. Its name means “handy human”. This species lived in Africa. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools."
       },
       "hominin:plainOpen": {
         "fr": "Certains pensent que ce nom regroupe en fait plusieurs espèces. Aucun reste ne montre sa peau ni son pelage : leur couleur est supposée.",
@@ -1056,7 +1056,7 @@
       },
       "hominin:spokenText": {
         "fr": "Voici l’homme habile, Homo habilis. C’est l’un des premiers membres du genre Homo, le nôtre. Il vivait en Afrique, il y a environ 2,4 à 1,4 millions d’années. Il avait de longs bras, et un cerveau un peu plus gros que celui des australopithèques. On l’associe à des outils simples, des galets taillés et des éclats de pierre. Les hommes mesuraient environ un mètre trente, et les femmes entre un mètre et un mètre vingt. On lui suppose un reste de pelage, sur une peau claire. Ce nom regroupe peut-être plusieurs espèces.",
-        "en": "This is Homo habilis. Its name means “handy man”. Homo habilis is one of the first members of the genus Homo, our own genus. This species lived in Africa, about 2.4 to 1.4 million years ago. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools, such as chipped pebbles and stone flakes. Men were about 130 centimetres tall, and women were between 100 and 120 centimetres tall. Its light skin under some remaining fur is an assumption. The name Homo habilis may cover several species."
+        "en": "This is Homo habilis. Its name means “handy human”. Homo habilis is one of the first members of the genus Homo, our own genus. This species lived in Africa, about 2.4 to 1.4 million years ago. It had long arms. Its brain was a little larger than the brain of the australopiths. Researchers associate this species with simple stone tools, such as chipped pebbles and stone flakes. Men were about 130 centimetres tall, and women were between 100 and 120 centimetres tall. Its light skin under some remaining fur is an assumption. The name Homo habilis may cover several species."
       }
     },
     {
@@ -1648,7 +1648,7 @@
       },
       "hominin:spokenText": {
         "fr": "Voici l’homme debout, Homo erectus. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. C’est bien plus longtemps que notre espèce, jusqu’ici. Son corps ressemblait au nôtre, fait pour marcher longtemps. Mais son cerveau était plus petit, et son front fuyant. Il mesurait d’un mètre trente à un mètre quatre-vingt-cinq. Il taillait des bifaces, des outils de pierre en forme d’amande. Sa peau est sans doute devenue foncée il y a plus d’un million d’années. C’est une estimation, tirée des gènes de personnes d’aujourd’hui. Et ce nom regroupe peut-être plusieurs espèces.",
-        "en": "This is Homo erectus. Its name means “upright man”. This species lived in Africa and Asia for more than one and a half million years. Our own species has existed for a much shorter time so far. The body of Homo erectus was similar to our body, and it could walk long distances. Its brain was smaller than our brain, and its forehead sloped back. Homo erectus was between 130 and 185 centimetres tall. This species made handaxes, which are stone tools with the shape of an almond. Its skin probably became dark more than a million years ago. This is an estimate from the genes of living people. The name Homo erectus may cover several species."
+        "en": "This is Homo erectus. Its name means “human who stands upright”. This species lived in Africa and Asia for more than one and a half million years. Our own species has existed for a much shorter time so far. The body of Homo erectus was similar to our body, and it could walk long distances. Its brain was smaller than our brain, and its forehead sloped back. Homo erectus was between 130 and 185 centimetres tall. This species made handaxes, which are stone tools with the shape of an almond. Its skin probably became dark more than a million years ago. This is an estimate from the genes of living people. The name Homo erectus may cover several species."
       },
       "hominin:storyText": {
         "fr": "Voici Homo erectus, l’homme debout. Il a vécu en Afrique et en Asie pendant plus d’un million et demi d’années. Il atteint même l’île de Java, à une date débattue.",
@@ -2255,7 +2255,7 @@
       "hominin:lane": 3,
       "hominin:heightM": {
         "fr": "~164 cm (148–177)",
-        "en": "~164 cm (148–177)"
+        "en": "~164 cm (148–177 cm)"
       },
       "hominin:heightF": {
         "fr": "~155 cm",
@@ -2984,7 +2984,7 @@
       "hominin:tools": [
         {
           "fr": "Pointes et éclats de pierre",
-          "en": "Stone points and flakes"
+          "en": "Pointed stone tools and flakes"
         },
         {
           "fr": "Pointes en forme de feuille",
@@ -3169,7 +3169,7 @@
       "hominin:tools": [
         {
           "fr": "Pointes et éclats de pierre",
-          "en": "Stone points and flakes"
+          "en": "Pointed stone tools and flakes"
         },
         {
           "fr": "Ocre utilisée",
@@ -3376,7 +3376,7 @@
       "hominin:tools": [
         {
           "fr": "Pointes et éclats de pierre",
-          "en": "Stone points and flakes"
+          "en": "Pointed stone tools and flakes"
         },
         {
           "fr": "Nouveaux outils, dont des pointes en os, dès ~44 ka en Afrique du Sud",
@@ -3694,7 +3694,7 @@
       "taxon:scientificName": "Homo floresiensis",
       "name": {
         "fr": "\"Le Hobbit\" de Flores",
-        "en": "The Flores \"Hobbit\""
+        "en": "The \"Hobbit\" of Flores"
       },
       "hominin:periodStart": -100000,
       "hominin:periodEnd": -60000,
@@ -4498,7 +4498,7 @@
       },
       "hominin:spokenText": {
         "fr": "Restons en Afrique. Des groupes différents y vivaient de chasse, de pêche et de cueillette. En Afrique du Sud, dans la grotte de Border Cave, ils ont laissé des perles en œuf d’autruche, des pointes en os et un bâton à fouir, vieux d’environ 40 000 ans. Au Sahara, alors plus humide, des pêcheurs vivaient au bord d’un lac. Plus tard, des éleveurs y utilisaient du lait. D’autres groupes ont cultivé le sorgho et le mil. Des éleveurs, puis des agriculteurs, se sont déplacés vers l’est et le sud. En Afrique australe, l’ADN de sept personnes suggère une peau foncée et des yeux bruns, mais cette prédiction est peu sûre. Ailleurs, on le suppose.",
-        "en": "In Africa, different groups of Homo sapiens lived by hunting, fishing and gathering. Some groups lived in Border Cave, in South Africa, about 40,000 years ago. They left ostrich eggshell beads, bone points and a stick for digging. In the Sahara, which was wetter then, fishers lived beside a lake. Later, herders used milk there. Other groups grew sorghum and pearl millet. Herders, then farmers, moved east and south. In southern Africa, the DNA of seven people suggests dark skin and brown eyes. This prediction is uncertain. In the rest of Africa, these colours are an assumption."
+        "en": "In Africa, different groups of Homo sapiens lived by hunting, fishing and gathering. Some groups lived in Border Cave, in South Africa, about 40,000 years ago. They left ostrich eggshell beads, bone points and a stick for digging. In the Sahara, which was wetter then, fishers lived beside a lake. Later, herders used the milk of their animals there. Other groups grew sorghum and pearl millet. Herders, then farmers, moved east and south. In southern Africa, the DNA of seven people suggests dark skin and brown eyes. This prediction is uncertain. In the rest of Africa, these colours are an assumption."
       }
     },
     {
