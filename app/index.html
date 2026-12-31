@@ -2122,6 +2122,19 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
 .period-band-btn + .period-band-btn { background: linear-gradient(to right, transparent, var(--period-fill) 28px); }
 .period-band-btn[aria-pressed="false"] { --period-fill: color-mix(in srgb, var(--color-border) 35%, var(--color-surface)); }
 @media (min-width: 769px) { .period-steps { display: none; } }
+.sapiens-card .period-steps { display: grid; margin: var(--space-4) 0; }
+.period-panel.sapiens-card h3 { margin: var(--space-6) 0 var(--space-2); font-size: 1.0625rem; line-height: 1.3; }
+.period-panel.sapiens-card h4 { margin: 0 0 4px; font-size: 1rem; }
+.sapiens-card .region-panel-text { padding: 0; }
+.sapiens-card .card-facts { margin: 0; padding: 0; list-style: none; }
+.sapiens-card .card-facts > li { padding: var(--space-3) 0; border-top: 1px solid var(--color-border); }
+.sapiens-card .card-facts ul { margin: 4px 0 0; padding-left: var(--space-4); font-size: 14px; overflow-wrap: anywhere; }
+.common-card-figure { margin-bottom: var(--space-3); }
+.common-card-figure > .human-figure-svg { width: 72px; }
+.common-card-figure .human-figure-spectrum-wrap--stacked { flex-flow: row wrap; justify-content: flex-start; gap: var(--space-2) var(--space-4); max-width: none; }
+.common-card-told { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.period-panel .common-card-told h3, .period-panel .common-card-told .period-panel-date { margin: 0; }
+.card-region-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 @media (max-width: 768px) { #period-band { display: none; } }
 .region-figure { padding: 0; background: none; border: 0; cursor: pointer; z-index: 1; }
 .region-figure svg { display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.72)); }
@@ -4595,6 +4608,148 @@ const SAPIENS_SCENES = SAPIENS_PERIODS.flatMap(function (period) {
 });
 
 
+/**
+ * Common Homo sapiens card, opened in the Discovery and Hominins views: one card for our whole species, never the card
+ * of one region. Its text is the story shared by all regions (SAPIENS_PERIODS) at the current date. `skin`: a catalogue
+ * entry whose colours are drawn, or a range of tones when they already vary. `facts`: what is known, its debate level,
+ * its evidence and its articles. Source of every fact: "Common card" in data/Hominins-Morphology-Pigmentation.md.
+ */
+const COMMON_SAPIENS_CARD = {
+  birth: {
+    skinOf: 'sapiens-africa',
+    skin: {
+      fr: 'Très foncée, supposée : nous n’avons pas d’ADN de cette époque.',
+      en: 'Very dark. This is an assumption, because researchers have no DNA from that time.',
+    },
+    facts: [
+      { fr: 'Les plus anciens fossiles connus de notre espèce viennent d’Afrique : Jebel Irhoud, au Maroc, et Omo Kibish, en Éthiopie.',
+        en: 'The oldest known fossils of our species come from Africa. The sites are Jebel Irhoud, Morocco, and Omo Kibish, Ethiopia.',
+        level: 'STRONG_CONSENSUS', evidence: 'INDIRECT_DATA',
+        sources: ['Hublin et al. (2017) 10.1038/nature22336', 'Vidal et al. (2022) 10.1038/s41586-021-04275-8'] },
+      { fr: 'La peau très foncée est déduite du fort soleil d’Afrique.',
+        en: 'Researchers infer very dark skin from the strong sunlight of Africa.',
+        level: 'MODERATE_CONSENSUS', evidence: 'EVOLUTIONARY_INFERENCE',
+        sources: ['Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403'] },
+    ],
+  },
+  peopling: {
+    skinOf: 'sapiens-dispersal',
+    skin: {
+      fr: 'Très foncée au départ d’Afrique, supposée. Elle change ensuite peu à peu, à des moments différents selon les régions.',
+      en: 'Very dark when groups left Africa. This is an assumption. Skin colour then changed gradually, at different times in different regions.',
+    },
+    facts: [
+      { fr: 'La date du principal départ d’Afrique est débattue. L’ADN indique environ 50 000 ans. Des traces plus anciennes existent en Asie et en Australie, mais leur âge est discuté.',
+        en: 'Researchers still debate the date of the main journey out of Africa. DNA suggests about 50,000 years ago. Older traces exist in Asia and Australia, but their age is debated.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA',
+        sources: ['Hallett et al. (2025) 10.1038/s41586-025-09154-0', 'Clarkson et al. (2017) 10.1038/nature22968', 'O’Connell et al. (2018) 10.1073/pnas.1808385115'] },
+    ],
+  },
+  farming: {
+    skin: {
+      fr: 'Variée. L’ADN ancien étudié vient surtout d’Europe et d’Asie : il ne décrit pas le monde entier. En Afrique, les couleurs de peau sont aujourd’hui les plus variées.',
+      en: 'Varied. The ancient DNA studied comes mostly from Europe and Asia, so it does not describe the whole world. Today, skin colours vary most in Africa.',
+    },
+    facts: [
+      { fr: 'L’agriculture est née séparément dans plusieurs régions : au moins onze foyers sont reconnus. Leur nombre varie selon les auteurs.',
+        en: 'Farming began separately in several regions. Researchers recognise at least eleven centres. The number varies between authors.',
+        level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
+        sources: ['Larson et al. (2014) 10.1073/pnas.1323964111'] },
+      { fr: 'Les couleurs de peau varient dans toute notre espèce, et le plus en Afrique.',
+        en: 'Skin colours vary throughout our species, and most of all in Africa.',
+        level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA',
+        sources: ['Martin et al. (2017) 10.1016/j.cell.2017.11.015', 'Crawford et al. (2017) 10.1126/science.aan8433', 'Perretti et al. (2025) 10.1073/pnas.2502158122'] },
+    ],
+  },
+  villages: {
+    skin: {
+      fr: 'Variée. L’ADN ancien étudié vient surtout d’Europe et d’Asie : il ne décrit pas le monde entier. En Afrique, les couleurs de peau sont aujourd’hui les plus variées.',
+      en: 'Varied. The ancient DNA studied comes mostly from Europe and Asia, so it does not describe the whole world. Today, skin colours vary most in Africa.',
+    },
+    facts: [
+      { fr: 'De grandes villes ou de grands monuments sont connus dans plusieurs régions, par exemple en Irak, au Pakistan, en Chine et au Pérou.',
+        en: 'Large cities or large monuments are known in several regions. Examples exist in Iraq, Pakistan, China and Peru.',
+        level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA',
+        sources: ['Hammer & Di Michele (2023) 10.1086/725907', 'Green (2021) 10.1007/s10814-020-09147-9', 'Liu et al. (2017) 10.1073/pnas.1710516114', 'Haas et al. (2013) 10.1073/pnas.1219425110'] },
+      { fr: 'La taille a changé avec le temps dans plusieurs régions. L’agriculture n’en est pas la seule cause, et les raisons sont débattues.',
+        en: 'Height changed over time in several regions. Farming is not the only cause. Researchers still debate the reasons.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA',
+        sources: ['Stock et al. (2023) 10.1073/pnas.2209482119', 'Baten et al. (2026) 10.1073/pnas.2606828123'] },
+    ],
+  },
+};
+/** Tones of the common card once skin colours vary: a drawing choice, without light eyes or fair hair as a sign of light skin. */
+const COMMON_SKIN_TONES = ['#2a1000', '#5a2e10', '#8a5028', '#b87848', '#d4a878'];
+
+/**
+ * Region cards of the Homo sapiens view, all built in the same way: first traces, life in the four shared periods, then what
+ * is known and what is debated. `life`: text of a period, or `more`, added to the text of the region in SAPIENS_PERIODS.
+ * `missing`: what this application lacks, so that a gap in our research is never read as an absence of people.
+ * Never compare a region with another one. Source of every fact: "Region cards" in data/Hominins-Morphology-Pigmentation.md.
+ */
+const REGION_CARDS = {
+  'reg-east-asia': {
+    places: { fr: 'Chine, Mongolie, Corée, Japon, etc.', en: 'China, Mongolia, Korea, Japan, etc.' },
+    first: {
+      fr: 'Un squelette d’Homo sapiens vient de Tianyuan, près de Pékin, en Chine. Il a environ 40 000 ans. Des outils plus anciens, d’environ 45 000 ans, sont connus à Tolbor, en Mongolie. On ne sait pas avec certitude qui les a faits.',
+      en: 'A skeleton of Homo sapiens comes from Tianyuan, near Beijing, China. The skeleton is about 40,000 years old. Older tools, about 45,000 years old, come from Tolbor, Mongolia. Researchers do not know for certain who made these tools.',
+    },
+    life: {
+      birth: {
+        fr: 'Cette application ne retient aucune trace de nous, les Homo sapiens, en Asie de l’Est à cette époque. Des fossiles y ont été proposés, mais leur âge est contesté. D’autres hominines y vivent, comme les Dénisoviens.',
+        en: 'This application shows no trace of us, Homo sapiens, in East Asia at that time. Some researchers have proposed fossils, but other researchers contest their age. Other hominins lived there, such as the Denisovans.',
+      },
+      peopling: {
+        fr: 'Nous, les Homo sapiens, arrivons par le sud, par le nord, ou par les deux routes : c’est encore débattu. Il y a environ 38 000 ans, nous traversons la mer jusqu’au Japon. Nous vivons de chasse, de pêche et de cueillette. Au Japon, nous fabriquons des poteries il y a environ 14 500 ans, bien avant l’agriculture. Beaucoup servaient à préparer du poisson ou d’autres aliments venus de l’eau.',
+        en: 'We, Homo sapiens, arrived from the south, from the north, or by both routes. Researchers still debate this. About 38,000 years ago, we crossed the sea to Japan. We lived by hunting, fishing and gathering. In Japan, we made pottery about 14,500 years ago, long before farming. We used many of these pots to prepare fish or other food from the water.',
+      },
+      farming: { more: {
+        fr: 'En Corée, nous cultivons du millet il y a plus de 5 000 ans, et nous continuons à chasser, à pêcher et à cueillir. Au Japon, la chasse, la pêche et la cueillette restent notre mode de vie principal pendant encore plus de 2 000 ans.',
+        en: 'In Korea, we grew millet more than 5,000 years ago, and we continued to hunt, fish and gather. In Japan, we still lived mostly by hunting, fishing and gathering for more than 2,000 years after that.',
+      } },
+      villages: { more: {
+        fr: 'En Mongolie, des éleveurs consomment du lait il y a environ 5 000 ans. Dans le nord de la Chine, nous bâtissons Shimao, une grande ville de pierre, il y a 4 200 à 3 700 ans. À Yinxu, en Chine, nous gravons des questions sur des os il y a environ 3 200 ans : c’est la plus ancienne écriture chinoise connue. Des personnes venues surtout de Corée s’installent dans l’ouest du Japon, où la culture du riz se développe.',
+        en: 'In Mongolia, herders consumed milk about 5,000 years ago. In northern China, we built Shimao, a large stone city, about 4,200 to 3,700 years ago. At Yinxu, China, we carved questions on bones about 3,200 years ago. These signs are the earliest known Chinese writing. People who came mostly from Korea settled in western Japan, where rice farming was developing.',
+      } },
+    },
+    facts: [
+      { fr: 'Le squelette de Tianyuan est celui d’un Homo sapiens d’environ 40 000 ans. L’os a été daté directement.',
+        en: 'The Tianyuan skeleton belongs to a Homo sapiens who lived about 40,000 years ago. Researchers dated the bone directly.',
+        level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA', sources: ['Shang et al. (2007) 10.1073/pnas.0702169104'] },
+      { fr: 'Notre route d’arrivée est débattue. L’ADN soutient une route par le sud, sans bien la dater. Des outils semblables suggèrent une route par le nord, sans restes humains.',
+        en: 'Researchers still debate our route of arrival. DNA supports a southern route, but its date is uncertain. Similar tools suggest a northern route, but researchers found no human remains with these tools.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA',
+        sources: ['Shi et al. (2008) 10.1186/1741-7007-6-45', 'Gakuhari et al. (2020) 10.1038/s42003-020-01162-2', 'Zwyns et al. (2019) 10.1038/s41598-019-47972-1', 'Zwyns et al. (2024) 10.1007/s41982-024-00182-2'] },
+      { fr: 'L’arrivée au Japon vers 38 000 ans est bien datée. Le point de départ est débattu : la Corée est probable, l’est de la Chine est possible.',
+        en: 'The arrival in Japan about 38,000 years ago is well dated. Researchers still debate the starting point. Korea is likely, and eastern China is possible.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA', sources: ['Totsuka et al. (2026) 10.1038/s41467-026-73880-w', 'Nakazawa (2017) 10.1086/694447'] },
+      { fr: 'Au Japon, des restes de graisses dans les poteries indiquent surtout des aliments venus de l’eau. Des plantes ont pu y être cuites aussi : cette méthode les voit mal.',
+        en: 'In Japan, traces of fat in the pots come mostly from food from the water. We may also have cooked plants in these pots. This method does not detect plants well.',
+        level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA', sources: ['Lucquin et al. (2018) 10.1073/pnas.1803782115'] },
+      { fr: 'Les dates des débuts de la culture du riz et du millet en Chine sont débattues. Les plantes ont changé peu à peu.',
+        en: 'Researchers still debate when rice and millet farming began in China. The plants changed gradually.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA', sources: ['Zuo et al. (2017) 10.1073/pnas.1704304114', 'Stevens et al. (2024) 10.1017/ehs.2024.31'] },
+      { fr: 'Le millet arrive en Corée il y a plus de 5 000 ans. On ne sait pas si des agriculteurs l’ont apporté, ou si les habitants l’ont adopté.',
+        en: 'Millet reached Korea more than 5,000 years ago. Researchers still debate whether farmers brought this millet, or whether the inhabitants adopted it.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA', sources: ['Hudson & Robbeets (2020) 10.1017/ehs.2020.49'] },
+      { fr: 'En Mongolie, des traces de lait sont conservées sur les dents d’une personne qui vivait il y a environ 5 000 ans. Des personnes plus anciennes restent à étudier.',
+        en: 'In Mongolia, traces of milk remain on the teeth of a person who lived about 5,000 years ago. Researchers have not yet studied older individuals.',
+        level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA', sources: ['Wilkin et al. (2020) 10.1038/s41559-020-1120-y'] },
+      { fr: 'Les âges de Liangzhu, de Shimao et des os gravés de Yinxu sont bien établis. L’organisation de ces villes est encore étudiée.',
+        en: 'The ages of Liangzhu, Shimao and the carved bones of Yinxu are well established. Researchers still study how these cities were organised.',
+        level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA',
+        sources: ['Liu et al. (2017) 10.1073/pnas.1710516114', 'Fung et al. (2025) 10.1007/s10963-025-09195-3', 'Liu et al. (2020) 10.1017/RDC.2020.90'] },
+      { fr: 'L’ADN relie les nouveaux habitants de l’ouest du Japon à la Corée. Ce lien repose surtout sur une seule personne. Le nombre d’arrivées est discuté.',
+        en: 'DNA links the new inhabitants of western Japan to Korea. This link rests mostly on one person. Researchers still debate the number of arrivals.',
+        level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA', sources: ['Kim et al. (2025) 10.1038/s10038-024-01295-w', 'Cooke et al. (2021) 10.1126/sciadv.abh2419'] },
+    ],
+    missing: {
+      fr: 'Les cinq repères de cette région sont tous en Chine. Nous n’en avons pas encore ajouté en Corée, au Japon ni en Mongolie. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
+      en: 'The five milestones of this region are all in China. This application has no milestone yet in Korea, Japan or Mongolia. This gap comes from our research: Homo sapiens lived there.',
+    },
+  },
+};
+
 /** Period begun last at date t. */
 function sapiensPeriodAt(t) {
   return SAPIENS_PERIODS.filter(function (p) { return p.start <= t; }).pop() || SAPIENS_PERIODS[0];
@@ -4613,6 +4768,7 @@ function showSapiensPeriod(period) {
   if (_zoomedRegionId) zoomToRegion(null);
   moveNeedleTo(period.at);
   if (periodPanelIsOn()) renderPeriodPanel();
+  if (timelineViewMode !== 'sapiens') selectSpecies(getVisibleSpecies().filter(function (s) { return /^sapiens-/.test(s.id); }).pop());
 }
 
 /** "Begins about 11,700 years ago": no end, periods overlap. */
@@ -4684,6 +4840,10 @@ function buildPeriodBand() {
 function syncSapiensPeriod() {
   const id = sapiensPeriodAt(currentTime).id;
   document.querySelectorAll('[data-period]').forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.dataset.period === id)); });
+  document.querySelectorAll('[data-card-period]').forEach(function (li) {
+    li.classList.toggle('is-told', li.dataset.cardPeriod === id);
+    if (li.dataset.cardPeriod === id) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+  });
 }
 
 /** Row models of REGIONAL_LANES, bottom row first like the other rows. */
@@ -4760,6 +4920,12 @@ function zoomToRegion(id) {
 
 /** Card of the region at the current date; otherwise what is known of its first inhabitants, never the card of another region. */
 function showRegionPanel(lane) {
+  if (REGION_CARDS[lane.id]) {
+    selectedSpecies = null;
+    updateMap();
+    renderRegionCard(lane);
+    return;
+  }
   const card = (lane.memberIds || []).map(speciesRecordByCatalogueId)
     .find(function (s) { return s && s.start <= currentTime && s.end >= currentTime; });
   if (card) { selectSpecies(card); return; }
@@ -4782,6 +4948,98 @@ function regionSkinHtml(lane) {
   return '<h3 class="period-label region-panel-text">' + bandTipEscapeHtml(uiT('regionFigureSkin', 'Colour of the figure')) + '</h3>' +
     '<p class="region-panel-text">' + bandTipEscapeHtml(pickLang(skin, '')) + ' <a href="https://doi.org/' + skin.source[1] +
     '" target="_blank" rel="noopener">' + bandTipEscapeHtml(skin.source[0]) + '</a></p>';
+}
+
+/** Statements of a Homo sapiens card, each with its debate level, its evidence and its articles. */
+function cardFactsHtml(facts) {
+  const E = bandTipEscapeHtml;
+  return facts.map(function (f) {
+    return '<li><p>' + E(pickLang(f, '')) + '</p>' +
+      '<p class="evidence-level"><span class="' + certaintyDebateLevelSwatchClass(f.level) + '" aria-hidden="true"></span> ' + E(capitalise(certaintyDebateLevelLabel(f.level, uiT))) + '</p>' +
+      '<p>' + E(uiT('evidenceType', 'Type of evidence') + uiT('colon', ': ') + certaintyEvidShortLabel(f.evidence, uiT)) + '</p>' + sourceLinksHtml(f.sources) + '</li>';
+  }).join('');
+}
+
+/** Fill the panel with a Homo sapiens card, in the language of the catalogue. */
+function fillSapiensCard(name, inner) {
+  const lang = currentDataLang();
+  const panel = document.getElementById('panel-content');
+  panel.innerHTML = '<div class="period-panel sapiens-card" data-card="' + name + '" lang="' + lang + '" translate="' + (lang === 'fr' ? 'no' : 'yes') + '">' + inner + '</div>';
+  document.getElementById('side-panel').scrollTop = 0;
+  return panel;
+}
+
+/** Text of a period in a region card. */
+function regionLifeText(lane, period) {
+  const own = REGION_CARDS[lane.id].life[period.id];
+  const told = period.regions[lane.id];
+  if (own && !own.more) return pickLang(own, '');
+  return (told ? pickLang(told, '') : '') + (own ? ' ' + pickLang(own.more, '') : '');
+}
+
+/** Card of one region: the whole story of the region, whatever the date, with the current period marked. */
+function renderRegionCard(lane) {
+  const card = REGION_CARDS[lane.id], E = bandTipEscapeHtml;
+  const h = function (t) { return '<h3>' + E(t) + '</h3>'; };
+  fillSapiensCard(lane.id,
+    '<p class="period-panel-date" translate="no">Homo sapiens</p>' +
+    '<h2 class="period-panel-title">' + E(groupLaneTimelineLabel(lane)) + '</h2>' +
+    '<p class="period-panel-note">' + E(pickLang(card.places, '')) + '</p>' +
+    h(uiT('cardFirst', 'The first traces of Homo sapiens')) + '<p>' + E(pickLang(card.first, '')) + '</p>' +
+    h(uiT('cardLife', 'Life in the region')) +
+    '<ul class="period-regions">' + SAPIENS_PERIODS.map(function (period) {
+      return '<li data-card-period="' + period.id + '"><h4>' + E(pickLang(period.name, '')) + '</h4><p>' + E(regionLifeText(lane, period)) + '</p></li>';
+    }).join('') + '</ul>' +
+    '<p class="period-panel-note">' + E(uiT('periodOverlap', 'Periods overlap: they do not begin everywhere at the same time.')) + '</p>' +
+    h(uiT('cardFacts', 'What is known, and what is still debated')) + '<ul class="card-facts">' + cardFactsHtml(card.facts) + '</ul>' +
+    regionSkinHtml(lane) +
+    h(uiT('cardMissing', 'What this application still lacks')) + '<p>' + E(pickLang(card.missing, '')) + '</p>');
+  syncSapiensPeriod();
+}
+
+/** The common card replaces the cards of the Homo sapiens phases, outside the view by region. */
+function usesCommonCard(species) {
+  return timelineViewMode !== 'sapiens' && !!species && /^sapiens-/.test(species.id);
+}
+
+/** Common card: one species, the story shared by every region at the current date, then the way to each region. */
+function renderCommonSapiensCard() {
+  const period = sapiensPeriodAt(currentTime), card = COMMON_SAPIENS_CARD[period.id], E = bandTipEscapeHtml;
+  const drawn = card.skinOf && speciesRecordByCatalogueId(card.skinOf);
+  const pig = drawn ? drawn.pigmentation : {
+    skin: { variant: 'spectrum', color: COMMON_SKIN_TONES[0], spectrumColors: COMMON_SKIN_TONES },
+    eyes: { color: '#2a1400', variantColor: '#4a2a10' }, hair: { color: '#080400', variantColor: '#1a0a00' },
+  };
+  const h = function (t) { return '<h3>' + E(t) + '</h3>'; };
+  const panel = fillSapiensCard('common-' + period.id,
+    '<h2 class="species-name" translate="no">Homo sapiens</h2>' +
+    '<p class="period-panel-note">' + E(uiT('commonCardSub', 'Our species, in every region of the world')) + '</p>' +
+    '<div class="period-steps" role="group" aria-label="' + escapeHtmlAttr(uiT('periodChoose', 'Periods shared by all regions')) + '"></div>' +
+    '<div class="common-card-told">' + tellButtonHtml() + '<div><h3>' + E(pickLang(period.name, '')) + '</h3>' +
+    '<p class="period-panel-date">' + E(periodStartText(period)) + '</p></div></div>' +
+    '<p class="period-panel-story">' + E(pickLang(period.story, '')) + '</p>' +
+    h(uiT('skinLabel', 'Skin colour')) + '<div class="common-card-figure">' + drawHumanFigure(pig) + '</div><p>' + E(pickLang(card.skin, '')) + '</p>' +
+    h(uiT('cardFacts', 'What is known, and what is still debated')) + '<ul class="card-facts">' + cardFactsHtml(card.facts) + '</ul>' +
+    h(uiT('cardRegions', 'See the story of a region')) +
+    '<div class="card-region-links">' + REGIONAL_LANES.map(function (lane) {
+      return '<button type="button" class="period-step" data-open-region="' + lane.id + '">' + E(groupLaneTimelineLabel(lane)) + '</button>';
+    }).join('') + '</div>');
+  periodButtons('period-step').forEach(function (btn) { panel.querySelector('.period-steps').appendChild(btn); });
+  panel.querySelectorAll('[data-open-region]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setTimelineViewMode('sapiens');
+      zoomToRegion(btn.dataset.openRegion);
+    });
+  });
+  syncSapiensPeriod();
+}
+
+/** Card of the selected species: the region on screen, the common Homo sapiens card, or the card of the species. */
+function renderCard(species) {
+  const lane = timelineViewMode === 'sapiens' && _periodPanelWanted && REGIONAL_LANES.find(function (r) { return r.id === _zoomedRegionId; });
+  if (lane && REGION_CARDS[lane.id]) renderRegionCard(lane);
+  else if (usesCommonCard(species)) renderCommonSapiensCard();
+  else renderPanel(species);
 }
 
 /** Mark the framed region on the timeline and the map, and show the way back. */
@@ -4883,7 +5141,7 @@ function setTimelineViewMode(mode) {
   } else {
     setTime(currentTime); // a species may have entered or left the map and the card
   }
-  if (selectedSpecies) renderPanel(selectedSpecies); // the member list only shows in simple view
+  if (selectedSpecies) renderCard(selectedSpecies); // the member list only shows in simple view
   if (isPlaying && !_narration.text) {
     // The view chooses the story: go on with its scene at this date.
     clearNarration();
@@ -6850,7 +7108,7 @@ function bioTableHtml(bio, T) {
 /** Set the selected species, render the panel, highlight it on the map. */
 function selectSpecies(species) {
   selectedSpecies = species;
-  renderPanel(species);
+  renderCard(species);
   updateMap();
   document.dispatchEvent(new CustomEvent('speciesSelected', { detail: species }));
 }
@@ -9668,6 +9926,7 @@ function setTime(time) {
     syncSapiensPeriod();
     if (periodPanelIsOn() && sapiensPeriodAt(prevTime) !== sapiensPeriodAt(currentTime)) renderPeriodPanel();
   }
+  if (usesCommonCard(selectedSpecies) && sapiensPeriodAt(prevTime) !== sapiensPeriodAt(currentTime)) renderCard(selectedSpecies);
   if (_demoLockSelection) return;
   const visible = getVisibleSpecies();
 
@@ -10507,7 +10766,10 @@ function narrateCard() {
   const n = _narration;
   clearNarration();
   n.solo = true;
-  queueNarration(selectedSpecies, null);
+  if (usesCommonCard(selectedSpecies)) {
+    n.queue.push({ period: sapiensPeriodAt(currentTime).id, region: null, shared: true });
+    speakNextInQueue();
+  } else queueNarration(selectedSpecies, null);
 }
 
 /** The needle was moved during Play: wait until it settles, then tell the species there from its beginning. */
@@ -21857,7 +22119,7 @@ function relocaliseData() {
     const next = SPECIES_DATA.find(s => s.id === selectedSpecies.id);
     if (next) {
       selectedSpecies = next;
-      if (typeof renderPanel === 'function') renderPanel(next);
+      if (typeof renderCard === 'function') renderCard(next);
     }
   }
   // Timeline lanes contain language-sensitive aria-labels and tooltips.
@@ -23624,6 +23886,12 @@ const TRANSLATIONS = {
         regionFirstPresence: 'First known presence',
         regionFigureSkin: 'Colour of the figure',
         regionNoCard: 'There is no card yet for this region at this date.',
+        cardFirst: 'The first traces of Homo sapiens',
+        cardLife: 'Life in the region',
+        cardFacts: 'What is known, and what is still debated',
+        cardMissing: 'What this application still lacks',
+        cardRegions: 'See the story of a region',
+        commonCardSub: 'Our species, in every region of the world',
         regionZoomHint: 'Click to bring the map closer.',
         timelineViewDetailed: 'Hominins',
         mobileTimelineExpand: 'Show full timeline',
@@ -23857,6 +24125,12 @@ const TRANSLATIONS = {
         regionFirstPresence: 'Première présence connue',
         regionFigureSkin: 'Couleur du bonhomme',
         regionNoCard: 'Pas encore de fiche pour cette région à cette date.',
+        cardFirst: 'Les premières traces d’Homo sapiens',
+        cardLife: 'La vie dans la région',
+        cardFacts: 'Ce que l’on sait, et ce qui reste débattu',
+        cardMissing: 'Ce qui manque encore ici',
+        cardRegions: 'Voir l’histoire d’une région',
+        commonCardSub: 'Notre espèce, dans toutes les régions du monde',
         regionZoomHint: 'Cliquer pour rapprocher la carte.',
         timelineViewDetailed: 'Hominines',
         mobileTimelineExpand: 'Afficher la frise complète',
@@ -24220,7 +24494,7 @@ function applyTranslations() {
 
   // Re-render open species panel so detail labels update immediately
   if (typeof selectedSpecies !== 'undefined' && selectedSpecies) {
-    renderPanel(selectedSpecies);
+    renderCard(selectedSpecies);
   }
 
   if (typeof syncMobilePlayBarState === 'function') syncMobilePlayBarState();
@@ -24384,7 +24658,7 @@ window.addEventListener('load', initDataViewer);
       main.classList.remove('view-map', 'view-detail');
       main.classList.add('view-' + view);
       if (view === 'detail' && typeof selectedSpecies !== 'undefined' && selectedSpecies && typeof renderPanel === 'function') {
-        renderPanel(selectedSpecies);
+        renderCard(selectedSpecies);
       }
       if (view === 'map' && mapLibreMap) {
         setTimeout(function() { mapLibreMap.resize(); }, 310);

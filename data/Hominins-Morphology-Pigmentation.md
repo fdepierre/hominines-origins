@@ -578,6 +578,45 @@ Sentences that go with an arrow rest on the row of that movement in "Movements s
 | Americas | Caral and the Norte Chico, Peru, ~4.6–3.9 ka: large monuments. The role of maize is debated. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE19] |
 
 ***
+## Homo sapiens cards
+
+Two kinds of card describe our species, copied by hand from this section into `app/index.html`. The catalogue entries `sapiens-*` keep their sites, movements, measurements and articles: they feed the map and the stories.
+
+**No region stands for all of us.** The common card never uses a height, a skin colour or a date that comes from one region only. A region card never compares the region with another. A card says what this application lacks, so that a gap in our research is not read as an absence of people.
+
+### Common card
+
+Shown in the Discovery and Hominins views (`COMMON_SAPIENS_CARD`). Its text is that of "Periods shared by all regions", at the current date.
+
+| Period | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Born in Africa | The oldest known fossils are at Jebel Irhoud and Omo Kibish (section 7). | STRONG_CONSENSUS | INDIRECT_DATA | [^15][^16] |
+| Born in Africa | Very dark skin, inferred from ultraviolet radiation, without DNA. | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE | [^2] |
+| Peopling the Earth | Date of the main journey out of Africa: ~50 ka from genetics, with older traces whose age is debated (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA1][^OA11][^OA12] |
+| Growing and herding | At least 11 independent centres of domestication; the number varies with authors. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL3] |
+| Growing and herding | Skin colours vary throughout the species, most of all in Africa today. Ancient DNA used here comes mostly from Europe and Asia and does not describe the world. The three figures are a drawing choice, not a measured distribution. | MODERATE_CONSENSUS | DIRECT_DATA | [^AF12][^SK1][^17] |
+| Living in larger groups | Large cities or monuments in several regions: Ur, Mohenjo-daro, Liangzhu, Caral. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE13][^PE15][^PE16][^PE19] |
+| Living in larger groups | Height changed over time in several regions; farming is not the only cause (section 7f). No height is given, because no worldwide mean exists. | ACTIVE_DEBATE | INDIRECT_DATA | [^BR8][^BR9] |
+
+### Region cards
+
+Shown in the Homo sapiens view (`REGION_CARDS`), all with the same parts: first traces, life in the four shared periods, what is known and what is debated, what is missing. A region not listed here has no card yet.
+
+**East Asia.** Statements already in "Periods shared by all regions", "Movements shown on the map" and the chronology (`shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`) keep their levels and limits. The five milestones of the region are all in China; three statements were added so that Japan, Korea and Mongolia are told too.
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Tianyuan, China: skeleton dated directly to ~40 ka. | MODERATE_CONSENSUS | DIRECT_DATA | [^RP7] |
+| Route of arrival, from the south or the north; both may have been used. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV43][^MV44][^RP6][^MV45] |
+| Arrival in Japan at ~38 ka; the starting point is debated. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV46][^MV47] |
+| Japan: pottery of hunter-gatherers from ~14.5 ka, strongly associated with aquatic foods; use broadly unchanged when the climate warmed. The share of aquatic residues is a minimum, and plants cannot be ruled out. | MODERATE_CONSENSUS | INDIRECT_DATA | [^EA1] |
+| Beginnings of rice and millet growing in China. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE5][^PE6] |
+| Korea: millet by the fourth millennium BC, beside hunting, gathering and fishing. Farming reached Kyushu, Japan, more than 2,500 years later. The level concerns how millet arrived, brought by farmers or adopted by the inhabitants. The language hypothesis of this article is not used. | ACTIVE_DEBATE | INDIRECT_DATA | [^EA2] |
+| Mongolia: milk proteins on the teeth of a person of Shatar Chuluu, 3316–2918 cal BC. One study; nobody older was analysed, so the beginning may be earlier. Hesitation with a less affirmative level. | MODERATE_CONSENSUS | DIRECT_DATA | [^EA3] |
+| Ages of Liangzhu, Shimao and the carved bones of Yinxu. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE16][^EA4][^BR3] |
+| Arrival from Korea in western Japan, ~3–2.3 ka. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV34][^MV35] |
+
+***
 ## Movements shown on the map
 
 The map uses three signs, with the same rule for every species. A **point** is a place where remains or traces were found. The **halo** around a point suggests probable presence nearby; it is a drawing convention, not a measured range. An **arrow** is drawn only when a peer-reviewed article with a DOI supports its departure, its arrival and its date. The line is solid for `STRONG_CONSENSUS` and `MODERATE_CONSENSUS`, dashed for `ACTIVE_DEBATE` and `SPECULATIVE_HYPOTHESIS`. A species without a row below has no documented movement in this catalogue.
@@ -964,3 +1003,7 @@ that verification over the whole repository.
 [^PE17]: Lipson M. et al., "Ancient genomes document multiple waves of migration in Southeast Asian prehistory", *Science* 361:92 (2018). DOI [10.1126/science.aat3188](https://doi.org/10.1126/science.aat3188)
 [^PE18]: Kinaston R. et al., "Lapita diet in Remote Oceania: new stable isotope evidence from the 3000-year-old Teouma site, Efate Island, Vanuatu", *PLoS ONE* 9(3):e90376 (2014). DOI [10.1371/journal.pone.0090376](https://doi.org/10.1371/journal.pone.0090376)
 [^PE19]: Haas J. et al., "Evidence for maize (*Zea mays*) in the Late Archaic (3000–1800 B.C.) in the Norte Chico region of Peru", *PNAS* 110(13):4945–4949 (2013). DOI [10.1073/pnas.1219425110](https://doi.org/10.1073/pnas.1219425110)
+[^EA1]: Lucquin A. et al., "The impact of environmental change on the use of early pottery by East Asian hunter-gatherers", *PNAS* 115 (2018). DOI [10.1073/pnas.1803782115](https://doi.org/10.1073/pnas.1803782115) (relevant passages read through an extraction tool)
+[^EA2]: Hudson M.J. & Robbeets M., "Archaeolinguistic evidence for the farming/language dispersal of Koreanic", *Evolutionary Human Sciences* 2:e52 (2020). DOI [10.1017/ehs.2020.49](https://doi.org/10.1017/ehs.2020.49) (relevant passages read, not in full)
+[^EA3]: Wilkin S. et al., "Dairy pastoralism sustained eastern Eurasian steppe populations for 5,000 years", *Nature Ecology & Evolution* 4 (2020). DOI [10.1038/s41559-020-1120-y](https://doi.org/10.1038/s41559-020-1120-y) (relevant passages of the author manuscript read, not in full)
+[^EA4]: Fung et al., *Journal of World Prehistory* 38 (2025). DOI [10.1007/s10963-025-09195-3](https://doi.org/10.1007/s10963-025-09195-3) (cited from the chronology file)
