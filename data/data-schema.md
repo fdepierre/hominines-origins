@@ -29,7 +29,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:eyesDesc`, … | → `pigmentation.eyes` |
 | `hominin:hairDesc`, … | → `pigmentation.hair` |
 | `hominin:pigmentationCertainty`, `hominin:pigmentationCertLabel` | → `pigmentation.certainty`, `pigmentation.certLabel` |
-| `hominin:heightM`, `hominin:heightF`, `hominin:weightM`, `hominin:brain`, `hominin:dimorphism` | → `biometrics.*` |
+| `hominin:heightM`, `hominin:heightF`, `hominin:weightM`, `hominin:weightF` (left out when the sexes are not separated: the label then shows no sex sign), `hominin:brain`, `hominin:dimorphism` | → `biometrics.*` |
 | `hominin:tools`, `hominin:debate` | Array / string → same names on runtime object |
 | `hominin:migrations` | Documented movements only: `{from, to, bend, label, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. `bend` only shapes the drawn curve: its height as a share of the distance, positive to the right of the direction of travel, 0 for a straight line. Dates are negative years. Each `hominin:sources` entry is `"Author et al. (year) DOI"`. Must match the table “Movements shown on the map” of the morphology document. An empty array means that no movement is documented → `migrations` |
 | `hominin:taxonomyDebateLevel`, `hominin:taxonomyEvidenceType`, `hominin:behaviorDebateLevel`, `hominin:behaviorEvidenceType`, `hominin:pigmentationDebateLevel`, `hominin:pigmentationEvidenceType` | Uncertainty axes → copied onto runtime object by `adaptSpecies()` (`HOMININ_CERTAINTY_KEYS`) |
@@ -68,7 +68,7 @@ count, this document does not. Shape:
     certLabel: String,  // short UI label from JSON
   },
   biometrics: {
-    heightM: String, heightF: String, weightM: String,
+    heightM: String, heightF: String, weightM: String, weightF: String | undefined,
     brain: String, dimorphism: String,
   },
   tools:      Array[String],
@@ -136,7 +136,7 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 | `location.geo` | `latitude` / `longitude` → `lat`, `lng` |
 | `hominin:dateYearsBP` | Years BP (negative) → `time` |
 | `hominin:dateReference` | Display citation **and** DOI, with the first-author surname on the same line |
-| `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. Such a milestone is left out of the Discovery view (`eventsInView()`). |
+| `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. Such a milestone is shown in every view, and its card says that it is not assessed yet. Never give it a level only to make it look complete. |
 | `hominin:lastReviewed` | Optional ISO date. Copied by `adaptEvent()`. |
 | `hominin:uncertaintyNote` | Optional `{en,fr}` note (e.g. date vs phylogeny). Shown in the scientific part of the card; does **not** replace `description`. `adaptEvent()` unwraps it with `pickLang()`. |
 | `hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: title, short summary, what is still unsettled. See *Plain texts* below. Copied by `adaptEvent()` as `plainTitle`, `plainText`, `plainOpen`. |
