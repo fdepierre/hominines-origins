@@ -1021,6 +1021,35 @@ async function runUnitTests() {
     assert(st.left, 'the other views get their band back');
   });
 
+  await test('Homo sapiens view: regions follow the alphabetical order of the language', async () => {
+    const st = await page.evaluate(async () => {
+      const before = { view: timelineViewMode, lang: currentDataLang() };
+      setTimelineViewMode('sapiens');
+      const out = {};
+      for (const lang of ['fr', 'en']) {
+        setCatalogueLang(lang);
+        await new Promise((r) => setTimeout(r, 100));
+        await Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})));
+        const names = REGIONAL_LANES.map(groupLaneTimelineLabel);
+        const rowTop = (id) => document.getElementById('lane-' + id).getBoundingClientRect().top;
+        const rows = [...REGIONAL_LANES].sort((a, b) => rowTop(a.id) - rowTop(b.id)).map(groupLaneTimelineLabel);
+        const astray = [...document.querySelectorAll('#events-band-track .event-marker')].filter((el) => {
+          const r = el.getBoundingClientRect();
+          const gap = rowTop(EVENTS_DATA.find((e) => e.id === el.dataset.eventId).region) - (r.top + r.height / 2);
+          return gap < 0 || gap > 20;
+        }).length;
+        out[lang] = { rows: rows.join(), wanted: names.sort((a, b) => a.localeCompare(b, lang)).join(), astray };
+      }
+      setCatalogueLang(before.lang);
+      setTimelineViewMode(before.view);
+      return out;
+    });
+    for (const lang of ['fr', 'en']) {
+      assert(st[lang].rows === st[lang].wanted, `rows from top to bottom in ${lang} (${st[lang].rows})`);
+      assert(!st[lang].astray, `milestones follow their region in ${lang} (${st[lang].astray} astray)`);
+    }
+  });
+
   await test('Homo sapiens view: the peek spreads the milestones of one region', async () => {
     await page.evaluate(() => { window._viewBefore = timelineViewMode; setTimelineViewMode('sapiens'); });
     // Wait for the states themselves, not for a fixed time: a slow machine needs longer. A state that
