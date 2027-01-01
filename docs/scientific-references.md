@@ -238,6 +238,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Moreno et al. (2019) — A late Pleistocene human footprint from the Pilauco archaeological site, northern Patagonia, Chile | 10.1371/journal.pone.0213572 | Pilauco footprint, ~15.6 ka |
 | Rasmussen et al. (2014) — The genome of a Late Pleistocene human from a Clovis burial site in western Montana | 10.1038/nature13025 | Genome of the Anzick child |
 | Hofmanová et al. (2016) — Early farmers from across Europe directly descended from Neolithic Aegeans | 10.1073/pnas.1523951113 | Early European farmers from the Aegean |
+| Allbrook & McGrath (2015) — Collaborative Histories of the Willandra Lakes, in Long History, Deep Time | 10.22459/LHDT.05.2015.14 | Traditional owners of the Lake Mungo area |
 
 ---
 

@@ -925,8 +925,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -1103,8 +1103,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -1276,8 +1276,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, likely tightly coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "inference",
@@ -1447,8 +1447,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Noirs, probablement crépus",
-        "en": "Black, probably coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#0a0500",
       "hominin:pigmentationCertainty": "genetic",
@@ -2809,8 +2809,8 @@
       },
       "hominin:eyesColor": "#4b2e19",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, probably coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#120800",
       "hominin:pigmentationCertainty": "inference",
@@ -2961,8 +2961,8 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (déduit)",
-        "en": "Very dark/black (inferred)"
+        "fr": "Très foncée (déduit)",
+        "en": "Very dark (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
@@ -2972,8 +2972,8 @@
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
-        "fr": "Noirs crépus",
-        "en": "Black coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#080400",
       "hominin:pigmentationCertainty": "inference",

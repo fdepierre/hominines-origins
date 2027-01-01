@@ -156,7 +156,7 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 2 | 11,000 | West Asia | In the Levant, we, Homo sapiens, grew cereals that were still… | none |
 | 3 | 10,000 | Americas | In Amazonia, we, Homo sapiens, grew manioc and squash in the… | none |
 | 4 | 9,000 | Europe | Farmers arrived in Europe from Anatolia (Turkey). | `sapiens-neolithic / 0` |
-| 5 | 9,000 | Europe | In Western Europe, hunter-gatherers still lived near these farmers thousands of… | none |
+| 5 | 9,000 | Europe | Thousands of years later, in Western Europe, hunter-gatherers and farmers were neighbours. | none |
 | 6 | 8,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, hunted deer and fished… | none |
 | 7 | 8,000 | East Asia | In northern China, we, Homo sapiens, grew millet. In eastern China,… | none |
 | 8 | 8,000 | Southeast Asia | In the islands of Southeast Asia, hunter-gatherers lived on Timor and… | none |
