@@ -51,7 +51,7 @@ Consequences:
 
 Arrows are written below as `species id / index` in `hominin:migrations`.
 
-## Discovery: 20 scenes
+## Discovery: 22 scenes
 
 Coded. "Own" means the `hominin:storyText` of the species; the other texts are in `DISCOVERY_SCENES`.
 
@@ -76,7 +76,9 @@ Coded. "Own" means the `hominin:storyText` of the species; the other texts are i
 | 17 | 23,000 | From Siberia to America | own | `sapiens-americas / 0` |
 | 18 | 13,000 | Then south, to Patagonia | scene | `sapiens-americas / 3`, `/ 5` |
 | 19 | 9,000 | Farming begins separately in several regions | own | `sapiens-neolithic / 0` |
-| 20 | 4,500 | One single species, all over the Earth | own | none |
+| 20 | 5,500 | Farmers also move in China | scene | `sapiens-neolithic / 1` |
+| 21 | 5,000 | Herders and other groups move in Africa | scene | `sapiens-africa-later / 0`, `/ 1` |
+| 22 | 4,500 | One single species, all over the Earth | own | none |
 
 The arrows drawn are those of the scenes already told.
 The arrows of a scene appear together, with its first words. Those of *Homo sapiens* stay to the end as thin lines;
@@ -154,7 +156,7 @@ Coded: `scenes` in `SAPIENS_PERIODS`, played as `SAPIENS_SCENES`. Each period op
 | 2 | 11,000 | West Asia | In the Levant, we, Homo sapiens, grew cereals that were still… | none |
 | 3 | 10,000 | Americas | In Amazonia, we, Homo sapiens, grew manioc and squash in the… | none |
 | 4 | 9,000 | Europe | Farmers arrived in Europe from Anatolia (Turkey). | `sapiens-neolithic / 0` |
-| 5 | 9,000 | Europe | In Western Europe, hunter-gatherers still lived near these farmers thousands of… | none |
+| 5 | 9,000 | Europe | Thousands of years later, in Western Europe, hunter-gatherers and farmers were neighbours. | none |
 | 6 | 8,000 | Siberia | In southern Siberia, Russia, we, Homo sapiens, hunted deer and fished… | none |
 | 7 | 8,000 | East Asia | In northern China, we, Homo sapiens, grew millet. In eastern China,… | none |
 | 8 | 8,000 | Southeast Asia | In the islands of Southeast Asia, hunter-gatherers lived on Timor and… | none |

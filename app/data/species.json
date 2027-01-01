@@ -950,8 +950,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -1137,8 +1137,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -1310,8 +1310,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, likely tightly coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "inference",
@@ -1485,8 +1485,8 @@
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Noirs, probablement crépus",
-        "en": "Black, probably coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#0a0500",
       "hominin:pigmentationCertainty": "genetic",
@@ -2872,8 +2872,8 @@
       },
       "hominin:eyesColor": "#4b2e19",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, probably coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#120800",
       "hominin:pigmentationCertainty": "inference",
@@ -3028,8 +3028,8 @@
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (déduit)",
-        "en": "Very dark/black (inferred)"
+        "fr": "Très foncée (déduit)",
+        "en": "Very dark (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
@@ -3039,8 +3039,8 @@
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
-        "fr": "Noirs crépus",
-        "en": "Black coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#080400",
       "hominin:pigmentationCertainty": "inference",
@@ -3220,7 +3220,7 @@
         "fr": "Très sombre (continuité africaine)",
         "en": "Very dark (African continuity)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns foncés",
@@ -4139,7 +4139,7 @@
         "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
         "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns (prédits par l’ADN en Afrique australe)",
@@ -4187,8 +4187,8 @@
         }
       ],
       "hominin:debate": {
-        "fr": "La date du mode de vie proche de celui des San est discutée : ~44 ka d’après les objets de Border Cave (d’Errico et al. 2012), alors qu’on le plaçait plutôt vers 20 ka. Les liens entre régions aussi : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
-        "en": "The date of a way of life close to that of the San is discussed: ~44 ka from the Border Cave objects (d’Errico et al. 2012), whereas it was usually placed at about 20 ka. So are the links between regions: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
+        "fr": "Le lien entre les objets de Border Cave (~44 ka) et la culture des San, un peuple d’aujourd’hui, est contesté : d’Errico et al. (2012) y voient son origine, alors qu’on la plaçait plutôt vers 20 ka ; Pargeter et al. (2016) répondent que des peuples d’autres continents ont utilisé des objets semblables et que ces objets sont rares pendant les 30 000 ans qui suivent. Les liens entre régions sont aussi discutés : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
+        "en": "The link between the Border Cave objects (~44 ka) and the culture of the San, a people of today, is contested: d’Errico et al. (2012) see its origin there, whereas it was usually placed at about 20 ka; Pargeter et al. (2016) answer that peoples of other continents used similar objects, and that these objects are rare during the next 30,000 years. The links between regions are also discussed: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
       },
       "hominin:regions": [
         {
@@ -4530,6 +4530,11 @@
           "hominin:supports": "behavior"
         },
         {
+          "name": "Pargeter et al. (2016) 10.15184/aqy.2016.100",
+          "identifier": "10.15184/aqy.2016.100",
+          "hominin:supports": "behavior"
+        },
+        {
           "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
           "identifier": "10.1073/pnas.1202629109",
           "hominin:supports": "behavior"
@@ -4632,7 +4637,7 @@
         "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
         "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
-      "hominin:skinColor": "#4a2800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Sombres (majorité) ; pic yeux clairs vers 14–4 ka",
