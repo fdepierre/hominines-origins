@@ -4171,16 +4171,14 @@ const SIMPLE_TIMELINE_GROUPS = [
  * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
  * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
-// Known or inferred skin of the regions without a card: the tones of the sapiens-upper-paleo and sapiens-americas cards.
+// Known or inferred skin of the regions without a card: the tones of the Homo sapiens cards.
 // Basis and limits: "Skin colour of the region figures" in data/Hominins-Morphology-Pigmentation.md.
-const REGION_SKIN_DARK = '#4a2800';
+const REGION_SKIN_DARK = '#2a1000'; // one tone for "dark", in Africa as elsewhere: no source says that one region was darker
 const REGION_SKIN_MEDIUM = '#7a4a2a';
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
     memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
-    // The figure of this card walks out of Africa, where people still live: another one stays there, in the same colours.
-    figureLeaves: 'sapiens-dispersal',
     laneLabel: { fr: 'Afrique', en: 'Africa' },
     label: [5, 20],
     bounds: [[-19, -35], [52, 37]],
@@ -4230,7 +4228,7 @@ const REGIONAL_LANES = [
       },
       {
         from: -5000,
-        color: '#5a2e10', // same tone as the sapiens-bronze card
+        color: REGION_SKIN_DARK,
         source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
         fr: 'Peau foncée : la couleur la plus fréquente chez 54 personnes étudiées en Europe et en Asie. D’autres avaient la peau intermédiaire ou claire.',
         en: 'Dark skin: the most common colour in 54 people studied in Europe and Asia. Others had intermediate or light skin.',
@@ -4507,8 +4505,8 @@ const SAPIENS_PERIODS = [
         fr: 'Des agriculteurs arrivent en Europe depuis l’Anatolie (Turquie).',
         en: 'Farmers arrived in Europe from Anatolia (Turkey).' },
       { region: 'reg-europe', at: -9000,
-        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard, à Blätterhöhle, en Allemagne.',
-        en: 'In Western Europe (Germany, France, Belgium, etc.), hunter-gatherers still lived near these farmers thousands of years later. One example is Blätterhöhle, Germany.' },
+        fr: 'Des milliers d’années plus tard, en Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs et des agriculteurs sont voisins. Un exemple est Blätterhöhle, en Allemagne.',
+        en: 'Thousands of years later, in Western Europe (Germany, France, Belgium, etc.), hunter-gatherers and farmers were neighbours. One example is Blätterhöhle, Germany.' },
       { region: 'reg-north-asia', at: -8000,
         fr: 'Dans le sud de la Sibérie, en Russie, nous, les Homo sapiens, chassons le cerf et pêchons près du lac Baïkal, sans agriculture.',
         en: 'In southern Siberia, Russia, we, Homo sapiens, hunted deer and fished near Lake Baikal. We did not farm there.' },
@@ -4745,10 +4743,10 @@ const REGION_CARDS = {
         en: 'We wore pierced shells, probably as beads, at Blombos, South Africa, and at Taforalt, Morocco. Researchers do not know what these shells meant.',
         level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA',
         sources: ['d’Errico et al. (2005) 10.1016/j.jhevol.2004.09.002', 'Bouzouggar et al. (2007) 10.1073/pnas.0703877104'] },
-      { fr: 'Les objets de Border Cave ressemblent à ceux des San, un peuple d’Afrique australe. Cette façon de vivre aurait environ 44 000 ans, au lieu de 20 000 : sa date est encore discutée.',
-        en: 'The objects of Border Cave are like those of the San, a people of southern Africa. This way of life may be about 44,000 years old, not 20,000. Researchers still debate this date.',
-        level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
-        sources: ['d’Errico et al. (2012) 10.1073/pnas.1204213109', 'Villa et al. (2012) 10.1073/pnas.1202629109'] },
+      { fr: 'À Border Cave, des objets, dont des pointes en os d’environ 44 000 ans, ressemblent à ceux que des San, un peuple d’Afrique australe, ont utilisés récemment. Une équipe y voit l’origine de la culture des San. D’autres chercheurs le contestent : des peuples d’autres continents ont fabriqué des objets semblables.',
+        en: 'At Border Cave, some objects, such as bone points about 44,000 years old, are like objects that the San, a people of southern Africa, used recently. One team sees the origin of San culture in these objects. Other researchers contest this link, because peoples of other continents made similar objects.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA',
+        sources: ['d’Errico et al. (2012) 10.1073/pnas.1204213109', 'Pargeter et al. (2016) 10.15184/aqy.2016.100', 'Villa et al. (2012) 10.1073/pnas.1202629109'] },
       { fr: 'L’ADN montre plusieurs groupes régionaux, avec peu de voyages lointains à la fin de la dernière période glaciaire. Les perles suggèrent des liens entre l’est et le sud, il y a 50 000 à 33 000 ans. L’ADN ancien reste rare, surtout à l’ouest et au centre.',
         en: 'DNA shows several regional groups, with few long journeys at the end of the last ice age. Beads suggest links between the east and the south, about 50,000 to 33,000 years ago. Ancient DNA remains rare, mostly in the west and the centre.',
         level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
@@ -4790,8 +4788,8 @@ const REGION_CARDS = {
         level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
         sources: ['Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403', 'Jakobsson et al. (2025) 10.1038/s41586-025-09811-4', 'Martin et al. (2017) 10.1016/j.cell.2017.11.015', 'Lin et al. (2018) 10.1073/pnas.1801948115', 'Quillen et al. (2018) 10.1002/ajpa.23737'] },
     ],
-    missing: { fr: 'Un seul de nos onze repères se trouve en Afrique de l’Ouest hors du Sahara, un seul en Afrique centrale et un seul en Afrique australe. Rien n’apparaît sur la frise entre 75 000 et 8 000 ans. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
-      en: 'Only one of our eleven milestones is in West Africa outside the Sahara. Only one is in Central Africa, and only one is in southern Africa. The timeline shows no milestone between 75,000 and 8,000 years ago. This gap comes from our research: Homo sapiens lived there.' },
+    missing: { fr: 'Sur nos quatorze repères, deux se trouvent en Afrique de l’Ouest hors du Sahara, un en Afrique centrale et deux en Afrique australe. Trois seulement se placent entre 75 000 et 8 000 ans. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
+      en: 'Of our fourteen milestones, two are in West Africa outside the Sahara. One is in Central Africa, and two are in southern Africa. Only three milestones are between 75,000 and 8,000 years ago. This gap comes from our research: Homo sapiens lived there.' },
   },
   'reg-west-asia': {
     places: { fr: 'Levant, Turquie, Irak, Iran, Arabie saoudite, etc.',
@@ -4854,8 +4852,8 @@ const REGION_CARDS = {
         level: 'MODERATE_CONSENSUS', evidence: 'EVOLUTIONARY_INFERENCE',
         sources: ['Jablonski & Chaplin (2000) 10.1006/jhev.2000.0403'] },
     ],
-    missing: { fr: 'Nos sept repères sont dans le Levant, en Turquie, en Syrie et en Irak. Nous n’en avons encore aucun en Iran, dans la péninsule Arabique ni dans le Caucase. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
-      en: 'Our seven milestones are in the Levant, Turkey, Syria and Iraq. This application has no milestone yet in Iran, the Arabian Peninsula or the Caucasus. This gap comes from our research: Homo sapiens lived there.' },
+    missing: { fr: 'Nos huit repères sont dans le Levant, en Turquie, en Syrie, en Irak et en Iran. Nous n’en avons encore aucun dans la péninsule Arabique ni dans le Caucase. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
+      en: 'Our eight milestones are in the Levant, Turkey, Syria, Iraq and Iran. This application has no milestone yet in the Arabian Peninsula or the Caucasus. This gap comes from our research: Homo sapiens lived there.' },
   },
   'reg-europe': {
     places: { fr: 'Allemagne, France, Espagne, Italie, Royaume-Uni, Ukraine, etc.',
@@ -5127,8 +5125,8 @@ const REGION_CARDS = {
         level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA', sources: ['Kim et al. (2025) 10.1038/s10038-024-01295-w', 'Cooke et al. (2021) 10.1126/sciadv.abh2419'] },
     ],
     missing: {
-      fr: 'Les cinq repères de cette région sont tous en Chine. Nous n’en avons pas encore ajouté en Corée, au Japon ni en Mongolie. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
-      en: 'The five milestones of this region are all in China. This application has no milestone yet in Korea, Japan or Mongolia. This gap comes from our research: Homo sapiens lived there.',
+      fr: 'Sur les sept repères de cette région, cinq sont en Chine, un en Corée du Sud et un au Japon. Nous n’en avons pas encore ajouté en Mongolie. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
+      en: 'Of the seven milestones of this region, five are in China, one is in South Korea and one is in Japan. This application has no milestone yet in Mongolia. This gap comes from our research: Homo sapiens lived there.',
     },
   },
   'reg-southeast-asia': {
@@ -5178,8 +5176,8 @@ const REGION_CARDS = {
         level: 'UNASSESSED', evidence: 'UNASSESSED',
         sources: ['Shewan et al. (2021) 10.1371/journal.pone.0247167', 'Kim et al. (2023) 10.1484/J.JUA.5.133450'] },
     ],
-    missing: { fr: 'Nous n’avons encore aucun repère aux Philippines, en Malaisie, au Cambodge ni en Birmanie. Rien n’apparaît sur la frise entre 51 200 et 4 000 ans. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
-      en: 'This application has no milestone yet in the Philippines, Malaysia, Cambodia or Myanmar. The timeline shows no milestone between 51,200 and 4,000 years ago. This gap comes from our research: Homo sapiens lived there.' },
+    missing: { fr: 'Nous n’avons encore aucun repère en Malaisie, au Cambodge ni en Birmanie. Un seul repère, aux Philippines, se place entre 51 200 et 4 000 ans. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
+      en: 'This application has no milestone yet in Malaysia, Cambodia or Myanmar. Only one milestone, in the Philippines, is between 51,200 and 4,000 years ago. This gap comes from our research: Homo sapiens lived there.' },
   },
   'reg-oceania': {
     places: { fr: 'Australie, Papouasie-Nouvelle-Guinée, Vanuatu, Fidji, Guam, etc.',
@@ -5234,8 +5232,8 @@ const REGION_CARDS = {
         level: 'UNASSESSED', evidence: 'UNASSESSED',
         sources: ['White et al. (2010) 10.1073/pnas.1005780107'] },
     ],
-    missing: { fr: 'Nous n’avons encore aucun repère en Australie après 40 000 ans, ni en Polynésie, ni dans les îles Salomon. Nous n’avons pas d’exemple des façons de vivre des Homo sapiens d’Australie dans les périodes récentes. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
-      en: 'This application has no milestone yet in Australia after 40,000 years ago, in Polynesia or in the Solomon Islands. This application gives no example of how Homo sapiens lived in Australia in recent periods. This gap comes from our research: Homo sapiens lived there.' },
+    missing: { fr: 'Nous n’avons qu’un repère en Australie après 40 000 ans, et encore aucun en Polynésie ni dans les îles Salomon. Nous disons trop peu des façons de vivre des Homo sapiens d’Australie dans les périodes récentes. Ce manque vient de nos recherches : des Homo sapiens y vivaient.',
+      en: 'This application has only one milestone in Australia after 40,000 years ago. It has no milestone yet in Polynesia or in the Solomon Islands. It says too little about how Homo sapiens lived in Australia in recent periods. This gap comes from our research: Homo sapiens lived there.' },
   },
   'reg-americas': {
     places: { fr: 'Canada, États-Unis, Mexique, Honduras, Pérou, Brésil, Chili, etc.',
@@ -5302,8 +5300,8 @@ const REGION_CARDS = {
         level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
         sources: ['Carratto et al. (2020) 10.1016/j.fsigen.2020.102335'] },
     ],
-    missing: { fr: 'Nous n’avons encore aucun repère en Amazonie, en Argentine, ni dans l’est des États-Unis et du Canada. Ce manque vient de nos recherches : des Homo sapiens y vivaient. Leurs descendants, les peuples autochtones d’Amérique, y vivent aujourd’hui.',
-      en: 'This application has no milestone yet in Amazonia, in Argentina, or in the eastern United States and Canada. This gap comes from our research: Homo sapiens lived there. Their descendants, the Indigenous peoples of the Americas, live there today.' },
+    missing: { fr: 'Nous n’avons qu’un repère en Amazonie, et encore aucun en Argentine ni dans l’est des États-Unis et du Canada. Ce manque vient de nos recherches : des Homo sapiens y vivaient. Leurs descendants, les peuples autochtones d’Amérique, y vivent aujourd’hui.',
+      en: 'This application has only one milestone in Amazonia. It has no milestone yet in Argentina, or in the eastern United States and Canada. This gap comes from our research: Homo sapiens lived there. Their descendants, the Indigenous peoples of the Americas, live there today.' },
   },
 };
 
@@ -5436,11 +5434,11 @@ function buildRegionalLaneModels() {
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
 const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
 
-/** Milestones the current view can show. Discovery leaves out those whose debate level is not assessed yet. */
+/**
+ * Milestones the current view can show. A milestone whose debate level is not assessed yet stays visible and says so:
+ * hiding it in Discovery would leave out a larger share of Africa, South and Southeast Asia, and Oceania than of Europe.
+ */
 function eventsInView() {
-  if (timelineViewMode === 'simple') {
-    return EVENTS_DATA.filter(function (ev) { return ev['hominin:debateLevel'] !== 'UNASSESSED'; });
-  }
   return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
     return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
   });
@@ -7632,7 +7630,7 @@ function drawHumanFigure(pigmentation) {
   if (skin.variant === 'spectrum' && skin.spectrumColors) {
     const sc = skin.spectrumColors;
     const dark = sc[0], mid = sc[Math.floor(sc.length/2)], light = sc[sc.length-1];
-    // Eye variants: dark eyes for dark/mid figure, light for third
+    // Never from dark to light: that order is the one of the pictures that show evolution as a march towards light skin.
     const eyeLight = pigmentation.eyes.variantColor || '#6ea0c8';
     const hairLight = pigmentation.hair.variantColor || '#d4b050';
     const oneSpeciesLbl = (typeof i18next !== 'undefined' && i18next.isInitialized)
@@ -7643,15 +7641,15 @@ function drawHumanFigure(pigmentation) {
       'aria-label="' + escapeHtmlAttr(uiT('figureSpectrumAria', 'Diversity of the species Homo sapiens')) + '">' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
-      '</svg></div>' +
-      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
-      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(mid, '#5c3317', '#4a2000', 60) +
       '</svg></div>' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(light, eyeLight, hairLight, 60) +
+      '</svg></div>' +
+      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
+      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
       '</svg></div>' +
       '<div class="human-figure-one-species-label" translate="yes">' + bandTipEscapeHtml(oneSpeciesLbl) + '</div>' +
       '</div>'
@@ -7672,7 +7670,9 @@ function bioTableHtml(bio, T) {
   return '<table class="figure-bio-table"><tbody>' + [
     [T('heightM', 'Height ♂'), bio.heightM],
     [T('heightF', 'Height ♀'), bio.heightF],
-    [T('weightM', 'Weight ♂'), bio.weightM],
+    // One weight only: the sexes are not separated, so the label carries no sex sign.
+    [bio.weightF === undefined ? T('weightBoth', 'Weight') : T('weightM', 'Weight ♂'), bio.weightM],
+    [T('weightF', 'Weight ♀'), bio.weightF],
     [T('brainVol', 'Brain'), bio.brain],
   ].filter(function (pair) { return pair[1] !== undefined; }).map(function (pair) {
     const lab = bandTipEscapeHtml(String(pair[0]));
@@ -8589,6 +8589,15 @@ const EVENT_PICTOGRAMS = {
   // socketed bronze axe
   'ban-chiang': '<path d="M17 3H31V19C32 26 37 32 42 36 34 46 14 46 6 36 11 32 16 26 17 19Z"/><path d="M15 3H33V9H15Z" opacity=".55"/>',
   // stone jars on a hill
+  'panga-ya-saidi': '<path d="M6 12C8 30 40 30 42 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" opacity=".6"/><circle cx="8" cy="17" r="4"/><circle cx="15" cy="23.500" r="4"/><circle cx="24" cy="26" r="4.600"/><circle cx="33" cy="23.500" r="4"/><circle cx="40" cy="17" r="4"/><path d="M8 37H40V44H8Z" opacity=".55"/><path d="M14 37V44M20 37V44M28 37V44M34 37V44" fill="none" stroke="currentColor" stroke-width="2"/>',
+  'hofmeyr': '<path fill-rule="evenodd" d="M6 20C6 9 15 3 26 3c10 0 16 6 16 14l2 8-3 1 .5 5-4 2-8 1-5-4c-4 1-7 1-10 0C9 28 6 25 6 20Zm29-2a3.600 3.600 0 1 0 0 7.200 3.600 3.600 0 0 0 0-7.200Z"/><path d="M3 40c7-3 12 3 20 0s14-3 22 0M3 46c7-3 12 3 20 0s14-3 22 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.600" opacity=".55"/>',
+  'iho-eleru': '<path d="M3 20C10 6 30 3 45 12L42 20C30 14 16 16 9 25V44H3Z" opacity=".55"/><path d="M17 31C14 25 20 20 25 22 28 16 38 18 38 24 44 25 44 33 38 33 33 36 21 36 17 31Z"/><path d="M30 33V41C30 43 27 45 24 45.500M30 41C30 43 33 45 36 45.500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3.400"/>',
+  'suyanggae': '<path d="M15 3 23 18 19 27 18 36H12L11 27 7 18Z"/><path d="M34 11 42 26 38 34 37 43H31L30 34 26 26Z" opacity=".6"/><path d="M15 6V33M34 14V40" fill="none" stroke="currentColor" stroke-width="1.600" opacity=".5"/>',
+  'sakitari': '<path d="M30 5V27A10 10 0 1 1 11 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5"/><path d="M8 27 11 17 18 24Z"/><path d="M30 5C36 8 41 6 45 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" opacity=".6"/><path d="M4 44c7-3 13 2 20 0s13-3 20 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.800" opacity=".55"/>',
+  'tabon': '<path d="M6 21H42L37 44H11Z" opacity=".5"/><path d="M6 21H42M8 29H40M10 37H38M15 21 17 44M24 21V44M33 21 31 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.600"/><path d="M12 20C12 2 36 2 36 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/>',
+  'juukan-2': '<path d="M3 17 9 24 3 31M11 17 17 24 11 31M19 17 25 24 19 31M27 17 33 24 27 31M35 17 41 24 35 31" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/><path d="M41 24 46 18M41 24H47M41 24 46 30" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.400" opacity=".6"/>',
+  'la-lindosa': '<path d="M24 20C23 30 22 38 20 46H28C26 38 25 30 24 20Z" opacity=".6"/><path d="M24 20C18 8 8 8 3 16 11 13 18 15 24 20 15 18 9 23 8 31 13 25 18 22 24 20 30 8 40 8 45 16 37 13 30 15 24 20 33 18 39 23 40 31 35 25 30 22 24 20Z"/><circle cx="21" cy="24" r="2.600"/><circle cx="27.500" cy="24" r="2.600"/>',
+  'ganj-dareh': '<path d="M13 21 21 15C13 14 9 8 10 2 15 9 22 9 27 13L33 18 41 21 43 26 38 30 31 29 29 44H13Z"/><path d="M30 30 32 39 27 33Z" opacity=".55"/><path d="M4 45H44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.600" opacity=".55"/>',
   'plain-of-jars': '<path d="M7 14H25V19H23C27 27 26 36 23 41H9C6 36 5 27 9 19H7Z"/><path d="M29 22H43V26H42C45 32 44 38 42 42H30C28 38 27 32 30 26H29Z" opacity=".65"/><path d="M2 44H46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" opacity=".6"/>',
   // rings of ramparts around a gate
   'co-loa': '<path d="M24 3C39 3 46 13 45 25S36 45 24 45 3 37 3 25 9 3 24 3Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/><path d="M24 11C34 11 38 17 37 25S32 37 24 37 11 32 11 25 14 11 24 11Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="5 4" opacity=".65"/><path d="M17 18H31V30H27V25H21V30H17Z"/>',
@@ -10696,6 +10705,14 @@ const DISCOVERY_SCENES = [
     en: 'Their descendants migrated south, as far as Patagonia.',
   } },
   { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
+  { id: 'sapiens-neolithic', at: -5500, arrows: [1], text: {
+    fr: 'En Chine aussi, des agriculteurs se déplacent, du fleuve Jaune vers le plateau tibétain.',
+    en: 'Farmers also moved in China, from the Yellow River towards the Tibetan Plateau.',
+  } },
+  { id: 'sapiens-africa-later', at: -5000, arrows: [0, 1], text: {
+    fr: 'En Afrique, des éleveurs gagnent l’est du continent, et d’autres groupes s’étendent vers le sud.',
+    en: 'In Africa, herders reached the east of the continent, and other groups spread towards the south.',
+  } },
   { id: 'sapiens-bronze', at: -4500 },
 ];
 
@@ -11822,8 +11839,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~35 kg (estimé)",
-        "en": "~35 kg (estimated)"
+        "fr": "~35 kg (estimé), sexes non séparés",
+        "en": "~35 kg (estimated), sexes not separated"
       },
       "hominin:brain": {
         "fr": "320–380 cm³",
@@ -12109,8 +12126,12 @@ const _EMBEDDED_SPECIES = {
         "en": "~120 cm (Ardi)"
       },
       "hominin:weightM": {
-        "fr": "~50 kg (Ardi, femme ; ~32 kg selon une étude de 2016)",
-        "en": "~50 kg (Ardi, female; ~32 kg in a 2016 study)"
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
+        "fr": "~50 kg (Ardi ; ~32 kg selon une étude de 2016)",
+        "en": "~50 kg (Ardi; ~32 kg in a 2016 study)"
       },
       "hominin:brain": {
         "fr": "300–350 cm³",
@@ -12256,6 +12277,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~42 kg",
         "en": "~42 kg"
       },
+      "hominin:weightF": {
+        "fr": "~29 kg",
+        "en": "~29 kg"
+      },
       "hominin:brain": {
         "fr": "385–550 cm³",
         "en": "385–550 cm³"
@@ -12391,6 +12416,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Johanson & Taieb (1976) 10.1038/260293a0",
           "identifier": "10.1038/260293a0",
           "hominin:supports": "taxonomy"
@@ -12444,6 +12474,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented — skeleton > 90% complete, estimates under discussion"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -12576,6 +12610,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté — aucun crâne associé",
         "en": "Not documented — no associated cranium"
@@ -12695,6 +12733,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~37 kg",
         "en": "~37 kg"
       },
+      "hominin:weightF": {
+        "fr": "~32 kg",
+        "en": "~32 kg"
+      },
       "hominin:brain": {
         "fr": "500–900 cm³",
         "en": "500–900 cm³"
@@ -12715,8 +12757,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -12812,6 +12854,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Wood & Collard (1999) 10.1126/science.284.5411.65",
           "identifier": "10.1126/science.284.5411.65",
           "hominin:supports": "taxonomy"
@@ -12873,6 +12920,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~750 cm³ (un seul crâne)",
         "en": "~750 cm³ (a single skull)"
@@ -12893,8 +12944,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -13043,8 +13094,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~40–50 kg",
-        "en": "~40–50 kg"
+        "fr": "~40–50 kg, sexe non attribué",
+        "en": "~40–50 kg, sex not assigned"
       },
       "hominin:brain": {
         "fr": "546–775 cm³ (D4500 : 546)",
@@ -13066,8 +13117,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, likely tightly coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "inference",
@@ -13209,6 +13260,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "40–68 kg",
         "en": "40–68 kg"
       },
+      "hominin:weightF": {
+        "fr": "52–55 kg (estimation de 1994)",
+        "en": "52–55 kg (1994 estimate)"
+      },
       "hominin:brain": {
         "fr": "600–1 100 cm³ (moy. ~900)",
         "en": "600–1,100 cm³ (avg. ~900)"
@@ -13237,8 +13292,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Noirs, probablement crépus",
-        "en": "Black, probably coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#0a0500",
       "hominin:pigmentationCertainty": "genetic",
@@ -13408,6 +13463,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "INDIRECT_DATA",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Brown et al. (1985) 10.1038/316788a0",
           "identifier": "10.1038/316788a0",
           "hominin:supports": "taxonomy"
@@ -13466,6 +13526,10 @@ const _EMBEDDED_SPECIES = {
         "en": "~168 cm (minimum; female formula, same bone)"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13624,6 +13688,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13826,6 +13894,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~62 kg",
         "en": "~62 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 100–1 400 cm³",
@@ -14054,6 +14126,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~65 kg",
         "en": "~65 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 200–1 750 cm³",
@@ -14368,6 +14444,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~100 kg (estimé)",
         "en": "~100 kg (estimated)"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "≥ H. sapiens (estimé)",
         "en": "≥ H. sapiens (estimated)"
@@ -14599,8 +14679,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#4b2e19",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, probably coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#120800",
       "hominin:pigmentationCertainty": "inference",
@@ -14742,6 +14822,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "1 200–1 600 cm³",
         "en": "1,200–1,600 cm³"
@@ -14751,8 +14835,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (déduit)",
-        "en": "Very dark/black (inferred)"
+        "fr": "Très foncée (déduit)",
+        "en": "Very dark (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
@@ -14762,8 +14846,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
-        "fr": "Noirs crépus",
-        "en": "Black coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#080400",
       "hominin:pigmentationCertainty": "inference",
@@ -14927,6 +15011,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "1 363–1 524 cm³ (trois crânes)",
         "en": "1,363–1,524 cm³ (three crania)"
@@ -14939,7 +15027,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Très sombre (continuité africaine)",
         "en": "Very dark (African continuity)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns foncés",
@@ -15131,6 +15219,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -15683,6 +15775,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté",
         "en": "Not documented"
@@ -15834,6 +15930,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté",
         "en": "Not documented"
@@ -15846,7 +15946,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
         "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns (prédits par l’ADN en Afrique australe)",
@@ -15894,8 +15994,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "La date du mode de vie proche de celui des San est discutée : ~44 ka d’après les objets de Border Cave (d’Errico et al. 2012), alors qu’on le plaçait plutôt vers 20 ka. Les liens entre régions aussi : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
-        "en": "The date of a way of life close to that of the San is discussed: ~44 ka from the Border Cave objects (d’Errico et al. 2012), whereas it was usually placed at about 20 ka. So are the links between regions: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
+        "fr": "Le lien entre les objets de Border Cave (~44 ka) et la culture des San, un peuple d’aujourd’hui, est contesté : d’Errico et al. (2012) y voient son origine, alors qu’on la plaçait plutôt vers 20 ka ; Pargeter et al. (2016) répondent que des peuples d’autres continents ont utilisé des objets semblables et que ces objets sont rares pendant les 30 000 ans qui suivent. Les liens entre régions sont aussi discutés : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
+        "en": "The link between the Border Cave objects (~44 ka) and the culture of the San, a people of today, is contested: d’Errico et al. (2012) see its origin there, whereas it was usually placed at about 20 ka; Pargeter et al. (2016) answer that peoples of other continents used similar objects, and that these objects are rare during the next 30,000 years. The links between regions are also discussed: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
       },
       "hominin:regions": [
         {
@@ -16237,6 +16337,11 @@ const _EMBEDDED_SPECIES = {
           "hominin:supports": "behavior"
         },
         {
+          "name": "Pargeter et al. (2016) 10.15184/aqy.2016.100",
+          "identifier": "10.15184/aqy.2016.100",
+          "hominin:supports": "behavior"
+        },
+        {
           "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
           "identifier": "10.1073/pnas.1202629109",
           "hominin:supports": "behavior"
@@ -16323,6 +16428,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~1 460 ± 140 cm³ (moyenne de H. sapiens au Pléistocène)",
         "en": "~1,460 ± 140 cm³ (Pleistocene H. sapiens mean)"
@@ -16335,7 +16444,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
         "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
-      "hominin:skinColor": "#4a2800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Sombres (majorité) ; pic yeux clairs vers 14–4 ka",
@@ -16639,6 +16748,10 @@ const _EMBEDDED_SPECIES = {
         "en": "~149 cm (one skeleton, Hoyo Negro)"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -17225,6 +17338,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~65 kg",
         "en": "~65 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~1 400 cm³",
         "en": "~1,400 cm³"
@@ -17409,6 +17526,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~60–65 kg",
         "en": "~60–65 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "~1 400 cm³",
@@ -17705,6 +17826,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -19911,6 +20036,51 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "suyanggae",
+      "name": {
+        "fr": "Pointes de pierre de Suyanggae, Corée du Sud (~42 000–39 000 ans)",
+        "en": "Stone points at Suyanggae, South Korea (~42,000–39,000 years)"
+      },
+      "hominin:icon": "🔪",
+      "hominin:dateYearsBP": -41000,
+      "hominin:category": "tools",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Seong et al., Radiocarbon (2025) 10.1017/rdc.2024.138",
+      "description": {
+        "fr": "Niveau 4 de Hajin-ri (Suyanggae, lieu VI), au bord de la rivière Namhan : plus de 80 pointes à pédoncule, datées de ~42 à 39 ka.",
+        "en": "Layer 4 of Hajin-ri (Suyanggae, Locality VI), beside the Namhan River: more than 80 tanged points, dated to ~42–39 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Suyanggae, Danyang, South Korea",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 36.96,
+          "longitude": 128.33
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Plusieurs dates ont été écartées par les auteurs. Aucun os humain ne dit qui a fait ces outils. Les premières pointes sont peut-être un peu plus anciennes.",
+        "en": "The authors set several dates aside. No human bone tells who made these tools. The first points may be a little older."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Des pointes à fixer sur un manche",
+        "en": "Points made to fit a handle"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, dans l’actuelle Corée du Sud, des humains ont taillé des pointes de pierre au bord d’une rivière il y a environ 42 000 à 39 000 ans. À Suyanggae, la base de ces pointes est étroite : elle servait sans doute à les fixer sur un manche.",
+        "en": "In East Asia, in present-day South Korea, humans made stone points beside a river about 42,000 to 39,000 years ago. At Suyanggae, these points have a narrow base. This base probably held the point on a handle."
+      },
+      "hominin:plainOpen": {
+        "fr": "Aucun os humain n’a été trouvé avec ces pointes. Nous, les Homo sapiens, les avons sans doute faites, mais ce n’est pas prouvé.",
+        "en": "Researchers found no human bone with these points. We, Homo sapiens, probably made them, but this is not proven."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "lake-mungo",
       "name": {
         "fr": "Tombes du lac Mungo, Australie (~40 000 ans)",
@@ -19922,10 +20092,10 @@ const _EMBEDDED_EVENTS = {
       "hominin:region": "reg-oceania",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
-      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
+      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383; Allbrook & McGrath, in Long History, Deep Time, ANU Press (2015) 10.22459/LHDT.05.2015.14",
       "description": {
-        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka.",
-        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka."
+        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka. Les peuples propriétaires traditionnels de ce lieu sont les Paakantyi (Barkandji), les Mutthi Mutthi et les Ngiyampaa.",
+        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka. The traditional owners of this place are the Paakantyi (Barkandji), Mutthi Mutthi and Ngiyampaa peoples."
       },
       "location": {
         "@type": "Place",
@@ -19946,8 +20116,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Two graves beside a lake"
       },
       "hominin:plainText": {
-        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge.",
-        "en": "In southeastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, we burned the body of one person before the burial. We placed ochre, a red earth, with another body."
+        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge. Aujourd’hui, trois peuples aborigènes sont les gardiens de ce lieu : les Paakantyi, les Mutthi Mutthi et les Ngiyampaa.",
+        "en": "In southeastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, we burned the body of one person before the burial. We placed ochre, a red earth, with another body. Today, three Aboriginal peoples are the custodians of this place: the Paakantyi, the Mutthi Mutthi and the Ngiyampaa."
       },
       "hominin:plainOpen": {
         "fr": "Une étude plus ancienne donnait environ 62 000 ans à l’une des tombes. De nouvelles mesures, en 2003, ont ramené les deux à environ 40 000 ans.",
@@ -19996,6 +20166,96 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "hofmeyr",
+      "name": {
+        "fr": "Crâne de Hofmeyr, Afrique du Sud (~36 000 ans)",
+        "en": "Hofmeyr skull, South Africa (~36,000 years)"
+      },
+      "hominin:icon": "💀",
+      "hominin:dateYearsBP": -36000,
+      "hominin:category": "phylo",
+      "hominin:region": "reg-africa",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Grine et al., Science 315:226 (2007) 10.1126/science.1136294",
+      "description": {
+        "fr": "Crâne d’Homo sapiens trouvé dans le lit d’une rivière à sec. Le sédiment qui remplissait le crâne est daté de 36,2 ± 3,3 ka.",
+        "en": "Skull of Homo sapiens found in a dry river bed. The sediment inside the skull is dated to 36.2 ± 3.3 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Hofmeyr, Eastern Cape, South Africa",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -31.65,
+          "longitude": 25.8
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge est celui du sédiment, pas de l’os. Le crâne n’a pas été trouvé dans une fouille. Sa ressemblance avec des crânes d’Europe et d’Asie de la même époque repose sur quatre ou cinq crânes seulement.",
+        "en": "The age is that of the sediment, not of the bone. The skull was not found in an excavation. Its likeness to skulls of the same time from Europe and Asia rests on only four or five skulls."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Un crâne dans le lit d’une rivière",
+        "en": "A skull in a river bed"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique australe, dans l’actuelle Afrique du Sud, une personne de notre espèce vivait près de Hofmeyr il y a environ 36 000 ans. Son crâne est l’un des rares témoins de nous, les Homo sapiens, dans cette région à cette époque.",
+        "en": "In southern Africa, in present-day South Africa, a person of our species lived near Hofmeyr about 36,000 years ago. Researchers have very few remains of us, Homo sapiens, from this region and this period. This skull is one of them."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les chercheurs ont daté le sable trouvé dans le crâne, et non l’os. L’âge peut varier d’environ 3 000 ans.",
+        "en": "Researchers dated the sand inside the skull, not the bone. The age may be wrong by about 3,000 years."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "tabon",
+      "name": {
+        "fr": "Travail des fibres à la grotte de Tabon, Philippines (~39 000–33 000 ans)",
+        "en": "Plant fibre work at Tabon Cave, Philippines (~39,000–33,000 years)"
+      },
+      "hominin:icon": "🧺",
+      "hominin:dateYearsBP": -36000,
+      "hominin:category": "tools",
+      "hominin:region": "reg-southeast-asia",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Xhauflair et al., PLOS ONE 18 (2023) 10.1371/journal.pone.0281415",
+      "description": {
+        "fr": "Trois outils de pierre sur 43 portent des traces d’usure semblables à celles d’outils qui amincissent des tiges pour faire des liens et des paniers. Niveaux datés de ~39 à 33 ka.",
+        "en": "Three of 43 stone tools have wear marks like those of tools used to thin plant strips for ties and baskets. Layers dated to ~39–33 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Tabon Cave, Palawan, Philippines",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 9.28,
+          "longitude": 117.98
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La preuve est indirecte : aucun panier ni aucune corde n’a été retrouvé. Les auteurs ont comparé ces traces avec celles d’outils d’essai, à partir de gestes observés chez des Pala’wan d’aujourd’hui. Niveau non évalué.",
+        "en": "The evidence is indirect: no basket and no rope was found. The authors compared these marks with those of test tools, using gestures seen among Pala’wan people today. Level not assessed."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Des outils pour travailler les plantes",
+        "en": "Tools to work plants"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie du Sud-Est, sur l’île de Palawan, dans les actuelles Philippines, des humains travaillaient des plantes dans la grotte de Tabon il y a environ 39 000 à 33 000 ans. Les marques sur leurs outils font penser à la fabrication de liens ou de paniers.",
+        "en": "In Southeast Asia, on Palawan Island, in the present-day Philippines, humans worked plants in Tabon Cave about 39,000 to 33,000 years ago. The marks on their tools suggest that they made ties or baskets."
+      },
+      "hominin:plainOpen": {
+        "fr": "Les plantes pourrissent vite : aucun panier n’a été retrouvé. Les chercheurs lisent seulement les marques sur trois outils de pierre.",
+        "en": "Plants rot quickly, so researchers found no basket. They read only the marks on three stone tools."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "art-altamira",
       "name": {
         "fr": "Altamira (≥ 35,6 ka)",
@@ -20032,6 +20292,51 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "L’âge du signe est un minimum, et quelques mesures sur les bisons ne concordent pas tout à fait.",
         "en": "The age of the sign is a minimum age. A few measurements on the bison do not agree completely."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "panga-ya-saidi",
+      "name": {
+        "fr": "Parures et os gravés de Panga ya Saidi, Kenya (~48 000–25 000 ans)",
+        "en": "Ornaments and carved bone at Panga ya Saidi, Kenya (~48,000–25,000 years)"
+      },
+      "hominin:icon": "📿",
+      "hominin:dateYearsBP": -33000,
+      "hominin:category": "art",
+      "hominin:region": "reg-africa",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Shipton et al., Nature Communications 9 (2018) 10.1038/s41467-018-04057-3",
+      "description": {
+        "fr": "Niveaux 8 à 10, ~48–25 ka : fragments d’ocre travaillés, os et défense taillés, tube en os décoré, petite pointe en os. Perles de coquillage vers 33 ka, perles en œuf d’autruche vers 25 ka. La grotte a été utilisée par intermittence depuis ~78 ka.",
+        "en": "Layers 8 to 10, ~48–25 ka: worked ochre fragments, carved bone and tusk, a decorated bone tube and a small bone point. Shell beads at about 33 ka, ostrich eggshell beads at about 25 ka. The cave was used at intervals from ~78 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Panga ya Saidi, Kilifi County, Kenya",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -3.68,
+          "longitude": 39.74
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les changements ne suivent pas une ligne droite : des objets apparaissent, disparaissent puis reviennent. Certaines dates sont des âges minimaux. Une équipe principale : niveau non évalué.",
+        "en": "Change does not follow a straight line: objects appear, disappear and come back. Some dates are minimum ages. One main team: level not assessed."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Des perles et des os décorés",
+        "en": "Beads and decorated bones"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Est, près de la côte de l’actuel Kenya, nous, les Homo sapiens, sommes revenus dans la grotte de Panga ya Saidi pendant des dizaines de milliers d’années. Entre 48 000 et 25 000 ans, nous y avons laissé des perles, de l’ocre et des os décorés.",
+        "en": "In East Africa, near the coast of present-day Kenya, we, Homo sapiens, used the cave of Panga ya Saidi many times. We used this cave at intervals for tens of thousands of years. Between 48,000 and 25,000 years ago, we left beads, ochre and decorated bones there. Ochre is a red earth."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces objets n’arrivent pas tous en même temps. Les chercheurs y voient des essais et des retours, pas un progrès régulier.",
+        "en": "These objects did not all appear at the same time. Researchers see changes in both directions, not steady progress."
       }
     },
     {
@@ -20249,6 +20554,51 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "Des chercheurs ont contesté ces dates en 2022, puis d’autres mesures les ont appuyées. Les recherches continuent : des milliers de traces n’ont pas encore été étudiées.",
         "en": "In 2022, some researchers contested these dates. Other measurements then supported these dates. Researchers have not studied thousands of other footprints yet."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "sakitari",
+      "name": {
+        "fr": "Hameçons de la grotte de Sakitari, Okinawa, Japon (~23 000 ans)",
+        "en": "Fish hooks at Sakitari Cave, Okinawa, Japan (~23,000 years)"
+      },
+      "hominin:icon": "🪝",
+      "hominin:dateYearsBP": -23000,
+      "hominin:category": "tools",
+      "hominin:region": "reg-east-asia",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Fujita et al., PNAS 113:11184 (2016) 10.1073/pnas.1607857113",
+      "description": {
+        "fr": "Hameçons d’une seule pièce en coquillage, ~23 ka, avec des outils et des perles en coquillage. Crabes et escargots de rivière dominent les restes de repas. La grotte a été utilisée entre ~35 et 13 ka.",
+        "en": "One-piece fish hooks made of shell, ~23 ka, with shell tools and beads. River crabs and snails are most of the food remains. The cave was used between ~35 and 13 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Sakitari Cave, Okinawa Island, Japan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 26.14,
+          "longitude": 127.75
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Une petite surface a été fouillée. Le charbon daté peut être un peu plus ancien que les repas. On ne sait pas si la grotte a été habitée sans interruption. Une équipe principale : niveau non évalué.",
+        "en": "A small area was excavated. The dated charcoal may be a little older than the meals. Researchers do not know if the cave was lived in without a break. One main team: level not assessed."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Des hameçons en coquillage",
+        "en": "Fish hooks made of shell"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Est, sur l’île d’Okinawa, dans l’actuel Japon, des humains pêchaient avec des hameçons en coquillage il y a environ 23 000 ans. Dans la grotte de Sakitari, ils mangeaient surtout des crabes de rivière, souvent en automne.",
+        "en": "In East Asia, on Okinawa Island, in present-day Japan, humans fished with shell hooks about 23,000 years ago. In Sakitari Cave, they ate mainly river crabs, often in autumn."
+      },
+      "hominin:plainOpen": {
+        "fr": "La fouille couvre une petite partie de la grotte. Ses habitants y sont peut-être restés longtemps, ou revenus plusieurs fois.",
+        "en": "Researchers excavated only a small part of the cave. Humans perhaps lived there for a long time, or came back several times."
       }
     },
     {
@@ -20506,6 +20856,51 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "iho-eleru",
+      "name": {
+        "fr": "Abri d’Iho Eleru, Nigeria (~13 000 ans)",
+        "en": "Iho Eleru rock shelter, Nigeria (~13,000 years)"
+      },
+      "hominin:icon": "🌳",
+      "hominin:dateYearsBP": -13000,
+      "hominin:category": "tools",
+      "hominin:region": "reg-africa",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Cerasoni et al., iScience 26 (2023) 10.1016/j.isci.2023.106153; Harvati et al., PLOS ONE 6 (2011) 10.1371/journal.pone.0024024",
+      "description": {
+        "fr": "Abri occupé depuis ~13 ka dans un îlot de forêt : environ 500 000 outils de pierre, fruits d’arbres brûlés vers 11 ka. Une personne y a été enterrée, avec un crâne au contour peu courant aujourd’hui ; âge entre 11,7 et 16,3 ka.",
+        "en": "Shelter used from ~13 ka in an island of forest: about 500,000 stone tools, burnt tree fruit at about 11 ka. A person was buried there, with a skull shape that is rare today; age between 11.7 and 16.3 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Iho Eleru, Ondo State, Nigeria",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 7.44,
+          "longitude": 5.12
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge de la tombe repose sur un charbon voisin et un seul os. Les chercheurs ne savent pas expliquer la forme du crâne. Elle montre la diversité des Homo sapiens, pas un retard. Niveau non évalué.",
+        "en": "The age of the grave rests on charcoal nearby and on a single bone. Researchers cannot explain the shape of the skull yet. It shows how diverse Homo sapiens were, not a delay. Level not assessed."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Un abri dans la forêt",
+        "en": "A shelter in the forest"
+      },
+      "hominin:plainText": {
+        "fr": "En Afrique de l’Ouest, dans le sud-ouest de l’actuel Nigeria, nous, les Homo sapiens, vivions dans un abri rocheux entouré de forêt il y a environ 13 000 ans. Nous y avons taillé la pierre et mangé des fruits d’arbres. En yoruba, Iho Eleru veut dire « grotte des cendres ».",
+        "en": "In West Africa, in the southwest of present-day Nigeria, we, Homo sapiens, lived in a rock shelter about 13,000 years ago. Forest surrounded this shelter. We made stone tools there, and we ate fruit from trees. In the Yoruba language, Iho Eleru means “cave of ashes”."
+      },
+      "hominin:plainOpen": {
+        "fr": "Une personne enterrée ici avait un crâne d’une forme rare aujourd’hui. Les chercheurs en cherchent encore la raison.",
+        "en": "One person buried here had a skull shape that is rare today. Researchers still look for the reason."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "anzick",
       "name": {
         "fr": "L’enfant d’Anzick (~12 800 ans)",
@@ -20543,6 +20938,51 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "L’âge de l’enfant a longtemps varié selon les mesures ; une étude de 2018 le fait correspondre à celui des outils.",
         "en": "For a long time, different measurements gave different ages for the child. A 2018 study suggests that the child and the tools have the same age."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "la-lindosa",
+      "name": {
+        "fr": "La Lindosa, Amazonie colombienne (~12 600 ans)",
+        "en": "La Lindosa, Colombian Amazon (~12,600 years)"
+      },
+      "hominin:icon": "🌴",
+      "hominin:dateYearsBP": -12600,
+      "hominin:category": "migration",
+      "hominin:region": "reg-americas",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Aceituno et al., Quaternary Science Reviews (2024) 10.1016/j.quascirev.2024.108522; Morcote-Ríos et al., Quaternary International 578:5 (2021) 10.1016/j.quaint.2020.04.026",
+      "description": {
+        "fr": "Trois abris occupés depuis ~12,6 ka. Repas de fruits de palmier, de poissons, de petits mammifères et de reptiles. Un éclat de paroi peinte à l’ocre est tombé il y a ~10,2 ka au moins.",
+        "en": "Three rock shelters used from ~12.6 ka. Meals of palm fruit, fish, small mammals and reptiles. A flake of wall painted with ochre had fallen by ~10.2 ka."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Serranía La Lindosa, Guaviare, Colombia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 2.53,
+          "longitude": -72.87
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Les peintures ne sont pas datées directement. Le dessin d’animaux disparus est contesté. Des dates de ~20 ka ne sont pas retenues par les auteurs. Une équipe principale : niveau non évalué.",
+        "en": "The paintings are not dated directly. Some researchers contest that they show extinct animals. The authors do not accept dates of ~20 ka. One main team: level not assessed."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Des fruits de palmier en Amazonie",
+        "en": "Palm fruit in Amazonia"
+      },
+      "hominin:plainText": {
+        "fr": "En Amazonie, dans le sud de l’actuelle Colombie, nous, les Homo sapiens, vivions sous les abris rocheux de La Lindosa il y a environ 12 600 ans. Nous mangions des fruits de palmier, des poissons et des petits animaux. Les parois portent de grandes peintures rouges.",
+        "en": "In Amazonia, in the south of present-day Colombia, we, Homo sapiens, lived in the rock shelters of La Lindosa about 12,600 years ago. We ate palm fruit, fish and small animals. The walls have large red paintings."
+      },
+      "hominin:plainOpen": {
+        "fr": "L’âge des peintures n’est pas connu avec certitude. Un morceau de paroi peinte est tombé il y a au moins 10 200 ans.",
+        "en": "Researchers are not sure of the age of the paintings. A piece of painted wall fell at least 10,200 years ago."
       }
     },
     {
@@ -20714,6 +21154,51 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "D’autres régions ont pu apprivoiser ces animaux de leur côté. Les chercheurs discutent encore du rôle de chacune.",
         "en": "Other regions may have domesticated these animals separately. Researchers still debate the role of each region."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "ganj-dareh",
+      "name": {
+        "fr": "Élevage de chèvres à Ganj Dareh, Iran (~10 200–9 600 ans)",
+        "en": "Goat herding at Ganj Dareh, Iran (~10,200–9,600 years)"
+      },
+      "hominin:icon": "🐐",
+      "hominin:dateYearsBP": -10000,
+      "hominin:category": "neolithic",
+      "hominin:region": "reg-west-asia",
+      "hominin:debateLevel": "MODERATE_CONSENSUS",
+      "hominin:evidenceType": "DIRECT_DATA",
+      "hominin:dateReference": "Daly et al., PNAS 118 (2021) 10.1073/pnas.2100901118",
+      "description": {
+        "fr": "Village du Zagros occupé vers 8200–7600 av. J.-C. Les jeunes mâles étaient abattus et les femelles gardées, comme dans un troupeau. L’ADN distingue la plupart de ces chèvres des chèvres sauvages.",
+        "en": "Village in the Zagros, lived in about 8200–7600 BC. Young males were killed and females were kept, as in a herd. DNA separates most of these goats from wild goats."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Ganj Dareh, Kermanshah, Iran",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 34.27,
+          "longitude": 47.48
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "Ces chèvres ressemblaient encore à des chèvres sauvages. Deux animaux plus proches des sauvages ont sans doute été chassés. L’élevage des chèvres a peut-être commencé dans plusieurs régions.",
+        "en": "These goats still looked like wild goats. Two animals closer to wild goats were probably hunted. Goat herding may have begun in several regions."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Des troupeaux de chèvres dans la montagne",
+        "en": "Herds of goats in the mountains"
+      },
+      "hominin:plainText": {
+        "fr": "En Asie de l’Ouest, dans les montagnes du Zagros, dans l’actuel Iran, nous, les Homo sapiens, élevions des chèvres il y a environ 10 000 ans. À Ganj Dareh, nous gardions les femelles et mangions surtout les jeunes mâles. Nous chassions aussi des chèvres sauvages.",
+        "en": "In West Asia, in the Zagros Mountains of present-day Iran, we, Homo sapiens, raised goats about 10,000 years ago. At Ganj Dareh, we kept the females and ate mainly the young males. We probably also hunted wild goats."
+      },
+      "hominin:plainOpen": {
+        "fr": "Ces chèvres avaient encore l’allure de chèvres sauvages. On ne sait pas si leur élevage a commencé ici ou ailleurs.",
+        "en": "These goats still looked like wild goats. Researchers do not know if goat herding began here or in another place."
       }
     },
     {
@@ -22113,6 +22598,51 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "juukan-2",
+      "name": {
+        "fr": "Cheveux tressés de Juukan 2, Australie (~3 500 ans)",
+        "en": "Plaited hair at Juukan 2, Australia (~3,500 years)"
+      },
+      "hominin:icon": "🧶",
+      "hominin:dateYearsBP": -3500,
+      "hominin:category": "tools",
+      "hominin:region": "reg-oceania",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Slack et al., Quaternary Science Reviews (2024) 10.1016/j.quascirev.2024.108823",
+      "description": {
+        "fr": "Petite tresse d’environ 30 cheveux, ~3,5 ka, reconnue par les propriétaires traditionnels comme un morceau de ceinture. L’abri était déjà occupé il y a 47 à 42 ka. Il a été détruit en mai 2020 pour agrandir une mine.",
+        "en": "Small plait of about 30 hairs, ~3.5 ka, recognised by the traditional owners as part of a belt. The shelter was already in use 47 to 42 ka ago. It was destroyed in May 2020 to extend a mine."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Juukan 2, Pilbara, Western Australia",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -22.6,
+          "longitude": 117.2
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’ADN de la tresse est très abîmé : un lien avec des familles de la région est possible, pas prouvé. Les dates les plus anciennes viennent d’un modèle. Une équipe principale : niveau non évalué. Position approximative sur la carte.",
+        "en": "The DNA of the plait is in very poor condition: a link with families of the region is possible, not proven. The oldest dates come from a model. One main team: level not assessed. Position on the map approximate."
+      },
+      "hominin:lastReviewed": "2027-01-01",
+      "hominin:plainTitle": {
+        "fr": "Une ceinture en cheveux tressés",
+        "en": "A belt of plaited hair"
+      },
+      "hominin:plainText": {
+        "fr": "Dans l’ouest de l’Australie, nous, les Homo sapiens, nous abritions déjà à Juukan 2 il y a plus de 40 000 ans. Il y a environ 3 500 ans, une personne y a laissé une tresse de cheveux. Ce lieu est sur les terres des peuples Puutu Kunti Kurrama et Pinikura. Ils ont participé à son étude.",
+        "en": "In Western Australia, we, Homo sapiens, already used the Juukan 2 rock shelter more than 40,000 years ago. About 3,500 years ago, a person left plaited hair there. This place is on the land of the Puutu Kunti Kurrama and Pinikura peoples. These peoples took part in the study."
+      },
+      "hominin:plainOpen": {
+        "fr": "En 2020, une entreprise minière a détruit cet abri pour agrandir une mine. Une partie de cette histoire est perdue.",
+        "en": "In 2020, a mining company destroyed this shelter to extend a mine. Part of this history is lost."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "ban-non-wat",
       "name": {
         "fr": "Poules de Ban Non Wat (~3 400 ans)",
@@ -22484,7 +23014,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'fa5bf229475c';
+const DATA_VERSION = '8b16f51a136c';
 async function loadData() {
   let sj, ej;
   try {
@@ -22633,6 +23163,7 @@ function adaptSpecies(item) {
       heightM:    pickLang(item['hominin:heightM']),
       heightF:    pickLang(item['hominin:heightF']),
       weightM:    pickLang(item['hominin:weightM']),
+      weightF:    item['hominin:weightF'] ? pickLang(item['hominin:weightF']) : undefined,
       brain:      pickLang(item['hominin:brain']),
       dimorphism: pickLang(item['hominin:dimorphism']),
     },
@@ -22934,27 +23465,52 @@ function regionSkinNow(lane) {
   return (lane.skin || []).filter(function (x) { return !x.from || x.from <= currentTime; }).pop();
 }
 
-/** People live in this region at the date of the needle, and no card puts a figure there. */
-function regionNeedsFigure(lane) {
-  const now = function (span) { return span && span.start <= currentTime && span.end >= currentTime; };
-  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId).find(now);
-  return timelineViewMode === 'sapiens' && lane.presence.some(now) &&
-    (!card || (card.id === lane.figureLeaves && movementsAtTime(card).length > 0));
+/** Where the figure of a card stands once its movements so far are done, [lat, lng]. */
+function figureRestsAt(species) {
+  const done = movementsAtTime(species);
+  if (done.length) { const end = migrationEnd(done[done.length - 1]); return [end[0], wrapLng(end[1])]; }
+  const p = (species.sites && species.sites[0]) || (species.regions && species.regions[0]);
+  return p && typeof p.lat === 'number' ? [p.lat, p.lng] : null;
 }
 
-/** Homo sapiens view: one figure above the name of each inhabited region without a card. A click does the same as its name. */
+/** Region of a point of the map. The frames overlap at their edges: the nearest name wins. */
+function regionAtPoint(at) {
+  const away = function (l) { return Math.hypot(l.label[0] - at[0], l.label[1] - at[1]); };
+  return REGIONAL_LANES.filter(function (l) {
+    return at[1] >= l.bounds[0][0] && at[0] >= l.bounds[0][1] && at[1] <= l.bounds[1][0] && at[0] <= l.bounds[1][1];
+  }).sort(function (a, b) { return away(a) - away(b); })[0];
+}
+
+/** Card of this region alone at the date of the needle, if there is one. */
+function regionCardNow(lane) {
+  return (lane.memberIds || []).map(speciesRecordByCatalogueId)
+    .find(function (s) { return s && s.start <= currentTime && s.end >= currentTime; });
+}
+
+/** In every view: people live in this region at the date of the needle, and the figure of no Homo sapiens card stands there. */
+function regionNeedsFigure(lane) {
+  const now = function (span) { return span.start <= currentTime && span.end >= currentTime; };
+  return lane.presence.some(now) && !getVisibleSpecies().some(function (s) {
+    const at = /^sapiens-/.test(s.id) && figureRestsAt(s);
+    return at && regionAtPoint(at) === lane;
+  });
+}
+
+/** One figure in each inhabited region where no card puts one. A click frames the region in the Homo sapiens view, and opens the common card in the others. */
 function syncRegionFigures() {
   if (!mapLibreMap) return;
   REGIONAL_LANES.forEach(function (lane) {
     const shown = regionFigures.get(lane.id);
-    const card = lane.figureLeaves && speciesRecordByCatalogueId(lane.figureLeaves);
     const at = lane.figureAt || lane.label;
     if (!regionNeedsFigure(lane)) {
       if (shown) { shown.remove(); regionFigures.delete(lane.id); }
       return;
     }
-    const name = groupLaneTimelineLabel(lane) ;
-    const skin = card ? null : regionSkinNow(lane);
+    // Beside other species, the name of ours comes first.
+    const name = (timelineViewMode === 'sapiens' ? '' : 'Homo sapiens, ') + groupLaneTimelineLabel(lane);
+    const skin = regionSkinNow(lane);
+    // Without a colour of its own, the region takes that of its card, whose figure is away.
+    const card = skin ? null : regionCardNow(lane);
     const color = card ? mapWalkingSkinColor(card) : skin.color;
     const title = skin ? name + '\n' + pickLang(skin, '') : name;
     const paint = function (el) {
@@ -22970,7 +23526,14 @@ function syncRegionFigures() {
     el.type = 'button';
     el.className = 'region-figure';
     el.dataset.regionId = lane.id;
-    el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (timelineViewMode === 'sapiens') { zoomToRegion(lane.id); return; }
+      const species = !isPlaying && getVisibleSpecies().filter(usesCommonCard).pop();
+      if (!species) return;
+      selectSpecies(species);
+      if (isMobileViewport()) document.getElementById('tab-detail').click();
+    });
     regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
       .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
     paint(el); // after MapLibre, which sets its own label
@@ -24351,7 +24914,7 @@ const TRANSLATIONS = {
         splitVariant: 'Split swatches (☯) indicate variability within the species.',
         biometricsTitle: 'Biometrics',
         heightM: 'Height (♂)', heightF: 'Height (♀)',
-        weightM: 'Weight (♂)', brainVol: 'Brain volume',
+        weightM: 'Weight (♂)', weightF: 'Weight (♀)', weightBoth: 'Weight', brainVol: 'Brain volume',
         toolsTitle: 'Technologies & Behaviours',
         debateSection: 'Active scientific debates',
         periodTo: 'to',
@@ -24477,6 +25040,8 @@ const TRANSLATIONS = {
         knowTracesBody: 'Tools, hearths, paintings and graves show skills. But we do not always know who left them.',
         knowColours: 'Colours',
         knowColoursBody: 'For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.',
+        knowMap: 'Sizes on the map',
+        knowMapBody: 'This type of map makes lands near the poles look larger than they are. Africa, South America and the south of Asia look too small. For example, Africa is about fourteen times larger than Greenland.',
         knowDebate: '“Active debate”',
         knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
         tutorial: 'Tutorial',
@@ -24576,7 +25141,7 @@ const TRANSLATIONS = {
         mapKeyHalo: 'Présence probable autour',
         mapKeySolid: 'Déplacement documenté, largement admis',
         mapKeyDashed: 'Déplacement documenté, encore débattu',
-        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts. Frontières et noms actuels : simples repères, sans position politique.',
+        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts. Frontières et noms actuels : simples repères, sans position politique.',
         movementYears: 'il y a {n} ans',
         movementMillionYears: 'il y a {n} million d’années',
         movementsTitle: 'Ses déplacements documentés',
@@ -24597,7 +25162,7 @@ const TRANSLATIONS = {
         splitVariant: 'Les pastilles partagées (☯) signalent une variabilité au sein de l’espèce.',
         biometricsTitle: 'Biométrie',
         heightM: 'Taille (♂)', heightF: 'Taille (♀)',
-        weightM: 'Poids (♂)', brainVol: 'Volume cérébral',
+        weightM: 'Poids (♂)', weightF: 'Poids (♀)', weightBoth: 'Poids', brainVol: 'Volume cérébral',
         toolsTitle: 'Techniques et comportements',
         debateSection: 'Débats scientifiques ouverts',
         periodTo: 'à',
@@ -24721,6 +25286,8 @@ const TRANSLATIONS = {
         knowTracesBody: 'Les outils, les foyers, les peintures et les tombes montrent des savoir-faire. Mais on ne sait pas toujours qui les a laissés.',
         knowColours: 'Les couleurs',
         knowColoursBody: 'Pour les espèces les plus anciennes, aucun reste ne montre la peau, le pelage ou les yeux. Leur couleur est supposée, à partir des espèces actuelles et de la génétique.',
+        knowMap: 'Les tailles sur la carte',
+        knowMapBody: 'Ce type de carte agrandit les terres proches des pôles. L’Afrique, l’Amérique du Sud et le sud de l’Asie y paraissent trop petits. Par exemple, l’Afrique est environ quatorze fois plus grande que le Groenland.',
         knowDebate: '« Débat actif »',
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         tutorial: 'Tutoriel',
@@ -25574,6 +26141,7 @@ bootWelcome();
         <details><summary data-i18n="ui.knowDna">DNA</summary><p data-i18n="ui.knowDnaBody">Ancient DNA survives only in some remains, mostly recent ones. It tells us about family ties, and sometimes about the colour of skin, eyes and hair.</p></details>
         <details><summary data-i18n="ui.knowTraces">Tools and traces</summary><p data-i18n="ui.knowTracesBody">Tools, hearths, paintings and graves show skills. But we do not always know who left them.</p></details>
         <details><summary data-i18n="ui.knowColours">Colours</summary><p data-i18n="ui.knowColoursBody">For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.</p></details>
+        <details><summary data-i18n="ui.knowMap">Sizes on the map</summary><p data-i18n="ui.knowMapBody">This type of map makes lands near the poles look larger than they are. Africa, South America and the south of Asia look too small. For example, Africa is about fourteen times larger than Greenland.</p></details>
         <details><summary data-i18n="ui.knowDebate">“Active debate”</summary><p data-i18n="ui.knowDebateBody">Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.</p></details>
       </div>
 

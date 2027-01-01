@@ -14,6 +14,19 @@ This is enforced, not merely stated. `python scripts/check_dois.py` resolves eve
 
 ---
 
+## The non-racist goal
+
+**The app must contain no racist or colonial bias: not in its words, images, colours or map, and not in the choice of sites.** This rule applies to every contribution, by a person or an AI assistant. A pull request that breaks it is not merged.
+
+- We, *Homo sapiens*, are one species that came from Africa. Never rank peoples or regions. Never suggest "progress" from one skin colour, region or way of life to another
+- Give each region a fair place. Where data are missing, say so. Do not let readers think that the region was empty
+- Do not invent a skin colour, a hair type or any other physical feature. Say what is assumed and what is unknown
+- Name the peoples of today with respect. Do not present them as remains of the past
+
+Before you change a text, an image, a colour, an arrow, a filter, the map or the data, go through the checklist of [`docs/RESPECTFUL_REPRESENTATION.md`](docs/RESPECTFUL_REPRESENTATION.md). It also lists the texts on racism and good practice that it comes from. If you have a doubt, say so in the pull request.
+
+---
+
 ## Types of contribution
 
 ### 1. Scientific data updates
@@ -97,6 +110,8 @@ This project is explicitly non-political and inclusive.
 - All peoples, all regions of the world deserve equal representation in the data
 - The framing is always: we are one species, shaped by migration, adaptation and mixing
 
+See also [The non-racist goal](#the-non-racist-goal).
+
 If you see content that violates these values, open an issue.
 
 ---
@@ -133,6 +148,7 @@ French stays in the bundled French text of the app (see [Translations](#2-transl
 - [ ] Citations verified: `python scripts/check_dois.py`
 - [ ] New data has DOI references
 - [ ] No claims about "racial" biology
+- [ ] No racist or colonial bias: checked against [`docs/RESPECTFUL_REPRESENTATION.md`](docs/RESPECTFUL_REPRESENTATION.md)
 - [ ] If layout changed: snapshots updated
 - [ ] Description explains what changed and why
 - [ ] Title, description, commits and branch name are in English
