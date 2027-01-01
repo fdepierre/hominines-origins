@@ -4171,16 +4171,14 @@ const SIMPLE_TIMELINE_GROUPS = [
  * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
  * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
-// Known or inferred skin of the regions without a card: the tones of the sapiens-upper-paleo and sapiens-americas cards.
+// Known or inferred skin of the regions without a card: the tones of the Homo sapiens cards.
 // Basis and limits: "Skin colour of the region figures" in data/Hominins-Morphology-Pigmentation.md.
-const REGION_SKIN_DARK = '#4a2800';
+const REGION_SKIN_DARK = '#2a1000'; // one tone for "dark", in Africa as elsewhere: no source says that one region was darker
 const REGION_SKIN_MEDIUM = '#7a4a2a';
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
     memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
-    // The figure of this card walks out of Africa, where people still live: another one stays there, in the same colours.
-    figureLeaves: 'sapiens-dispersal',
     laneLabel: { fr: 'Afrique', en: 'Africa' },
     label: [5, 20],
     bounds: [[-19, -35], [52, 37]],
@@ -4230,7 +4228,7 @@ const REGIONAL_LANES = [
       },
       {
         from: -5000,
-        color: '#5a2e10', // same tone as the sapiens-bronze card
+        color: REGION_SKIN_DARK,
         source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
         fr: 'Peau foncée : la couleur la plus fréquente chez 54 personnes étudiées en Europe et en Asie. D’autres avaient la peau intermédiaire ou claire.',
         en: 'Dark skin: the most common colour in 54 people studied in Europe and Asia. Others had intermediate or light skin.',
@@ -4507,8 +4505,8 @@ const SAPIENS_PERIODS = [
         fr: 'Des agriculteurs arrivent en Europe depuis l’Anatolie (Turquie).',
         en: 'Farmers arrived in Europe from Anatolia (Turkey).' },
       { region: 'reg-europe', at: -9000,
-        fr: 'En Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs vivent encore près d’eux des milliers d’années plus tard, à Blätterhöhle, en Allemagne.',
-        en: 'In Western Europe (Germany, France, Belgium, etc.), hunter-gatherers still lived near these farmers thousands of years later. One example is Blätterhöhle, Germany.' },
+        fr: 'Des milliers d’années plus tard, en Europe de l’Ouest (Allemagne, France, Belgique, etc.), des chasseurs-cueilleurs et des agriculteurs sont voisins. Un exemple est Blätterhöhle, en Allemagne.',
+        en: 'Thousands of years later, in Western Europe (Germany, France, Belgium, etc.), hunter-gatherers and farmers were neighbours. One example is Blätterhöhle, Germany.' },
       { region: 'reg-north-asia', at: -8000,
         fr: 'Dans le sud de la Sibérie, en Russie, nous, les Homo sapiens, chassons le cerf et pêchons près du lac Baïkal, sans agriculture.',
         en: 'In southern Siberia, Russia, we, Homo sapiens, hunted deer and fished near Lake Baikal. We did not farm there.' },
@@ -4745,10 +4743,10 @@ const REGION_CARDS = {
         en: 'We wore pierced shells, probably as beads, at Blombos, South Africa, and at Taforalt, Morocco. Researchers do not know what these shells meant.',
         level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA',
         sources: ['d’Errico et al. (2005) 10.1016/j.jhevol.2004.09.002', 'Bouzouggar et al. (2007) 10.1073/pnas.0703877104'] },
-      { fr: 'Les objets de Border Cave ressemblent à ceux des San, un peuple d’Afrique australe. Cette façon de vivre aurait environ 44 000 ans, au lieu de 20 000 : sa date est encore discutée.',
-        en: 'The objects of Border Cave are like those of the San, a people of southern Africa. This way of life may be about 44,000 years old, not 20,000. Researchers still debate this date.',
-        level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
-        sources: ['d’Errico et al. (2012) 10.1073/pnas.1204213109', 'Villa et al. (2012) 10.1073/pnas.1202629109'] },
+      { fr: 'À Border Cave, des objets, dont des pointes en os d’environ 44 000 ans, ressemblent à ceux que des San, un peuple d’Afrique australe, ont utilisés récemment. Une équipe y voit l’origine de la culture des San. D’autres chercheurs le contestent : des peuples d’autres continents ont fabriqué des objets semblables.',
+        en: 'At Border Cave, some objects, such as bone points about 44,000 years old, are like objects that the San, a people of southern Africa, used recently. One team sees the origin of San culture in these objects. Other researchers contest this link, because peoples of other continents made similar objects.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA',
+        sources: ['d’Errico et al. (2012) 10.1073/pnas.1204213109', 'Pargeter et al. (2016) 10.15184/aqy.2016.100', 'Villa et al. (2012) 10.1073/pnas.1202629109'] },
       { fr: 'L’ADN montre plusieurs groupes régionaux, avec peu de voyages lointains à la fin de la dernière période glaciaire. Les perles suggèrent des liens entre l’est et le sud, il y a 50 000 à 33 000 ans. L’ADN ancien reste rare, surtout à l’ouest et au centre.',
         en: 'DNA shows several regional groups, with few long journeys at the end of the last ice age. Beads suggest links between the east and the south, about 50,000 to 33,000 years ago. Ancient DNA remains rare, mostly in the west and the centre.',
         level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
@@ -5436,11 +5434,11 @@ function buildRegionalLaneModels() {
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
 const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
 
-/** Milestones the current view can show. Discovery leaves out those whose debate level is not assessed yet. */
+/**
+ * Milestones the current view can show. A milestone whose debate level is not assessed yet stays visible and says so:
+ * hiding it in Discovery would leave out a larger share of Africa, South and Southeast Asia, and Oceania than of Europe.
+ */
 function eventsInView() {
-  if (timelineViewMode === 'simple') {
-    return EVENTS_DATA.filter(function (ev) { return ev['hominin:debateLevel'] !== 'UNASSESSED'; });
-  }
   return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
     return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
   });
@@ -7632,7 +7630,7 @@ function drawHumanFigure(pigmentation) {
   if (skin.variant === 'spectrum' && skin.spectrumColors) {
     const sc = skin.spectrumColors;
     const dark = sc[0], mid = sc[Math.floor(sc.length/2)], light = sc[sc.length-1];
-    // Eye variants: dark eyes for dark/mid figure, light for third
+    // Never from dark to light: that order is the one of the pictures that show evolution as a march towards light skin.
     const eyeLight = pigmentation.eyes.variantColor || '#6ea0c8';
     const hairLight = pigmentation.hair.variantColor || '#d4b050';
     const oneSpeciesLbl = (typeof i18next !== 'undefined' && i18next.isInitialized)
@@ -7643,15 +7641,15 @@ function drawHumanFigure(pigmentation) {
       'aria-label="' + escapeHtmlAttr(uiT('figureSpectrumAria', 'Diversity of the species Homo sapiens')) + '">' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
-      '</svg></div>' +
-      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
-      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(mid, '#5c3317', '#4a2000', 60) +
       '</svg></div>' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(light, eyeLight, hairLight, 60) +
+      '</svg></div>' +
+      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
+      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
       '</svg></div>' +
       '<div class="human-figure-one-species-label" translate="yes">' + bandTipEscapeHtml(oneSpeciesLbl) + '</div>' +
       '</div>'
@@ -7672,7 +7670,9 @@ function bioTableHtml(bio, T) {
   return '<table class="figure-bio-table"><tbody>' + [
     [T('heightM', 'Height ♂'), bio.heightM],
     [T('heightF', 'Height ♀'), bio.heightF],
-    [T('weightM', 'Weight ♂'), bio.weightM],
+    // One weight only: the sexes are not separated, so the label carries no sex sign.
+    [bio.weightF === undefined ? T('weightBoth', 'Weight') : T('weightM', 'Weight ♂'), bio.weightM],
+    [T('weightF', 'Weight ♀'), bio.weightF],
     [T('brainVol', 'Brain'), bio.brain],
   ].filter(function (pair) { return pair[1] !== undefined; }).map(function (pair) {
     const lab = bandTipEscapeHtml(String(pair[0]));
@@ -10705,6 +10705,14 @@ const DISCOVERY_SCENES = [
     en: 'Their descendants migrated south, as far as Patagonia.',
   } },
   { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
+  { id: 'sapiens-neolithic', at: -5500, arrows: [1], text: {
+    fr: 'En Chine aussi, des agriculteurs se déplacent, du fleuve Jaune vers le plateau tibétain.',
+    en: 'Farmers also moved in China, from the Yellow River towards the Tibetan Plateau.',
+  } },
+  { id: 'sapiens-africa-later', at: -5000, arrows: [0, 1], text: {
+    fr: 'En Afrique, des éleveurs gagnent l’est du continent, et d’autres groupes s’étendent vers le sud.',
+    en: 'In Africa, herders reached the east of the continent, and other groups spread towards the south.',
+  } },
   { id: 'sapiens-bronze', at: -4500 },
 ];
 
@@ -11831,8 +11839,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~35 kg (estimé)",
-        "en": "~35 kg (estimated)"
+        "fr": "~35 kg (estimé), sexes non séparés",
+        "en": "~35 kg (estimated), sexes not separated"
       },
       "hominin:brain": {
         "fr": "320–380 cm³",
@@ -12118,8 +12126,12 @@ const _EMBEDDED_SPECIES = {
         "en": "~120 cm (Ardi)"
       },
       "hominin:weightM": {
-        "fr": "~50 kg (Ardi, femme ; ~32 kg selon une étude de 2016)",
-        "en": "~50 kg (Ardi, female; ~32 kg in a 2016 study)"
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
+        "fr": "~50 kg (Ardi ; ~32 kg selon une étude de 2016)",
+        "en": "~50 kg (Ardi; ~32 kg in a 2016 study)"
       },
       "hominin:brain": {
         "fr": "300–350 cm³",
@@ -12265,6 +12277,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~42 kg",
         "en": "~42 kg"
       },
+      "hominin:weightF": {
+        "fr": "~29 kg",
+        "en": "~29 kg"
+      },
       "hominin:brain": {
         "fr": "385–550 cm³",
         "en": "385–550 cm³"
@@ -12400,6 +12416,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Johanson & Taieb (1976) 10.1038/260293a0",
           "identifier": "10.1038/260293a0",
           "hominin:supports": "taxonomy"
@@ -12453,6 +12474,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented — skeleton > 90% complete, estimates under discussion"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -12585,6 +12610,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté — aucun crâne associé",
         "en": "Not documented — no associated cranium"
@@ -12704,6 +12733,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~37 kg",
         "en": "~37 kg"
       },
+      "hominin:weightF": {
+        "fr": "~32 kg",
+        "en": "~32 kg"
+      },
       "hominin:brain": {
         "fr": "500–900 cm³",
         "en": "500–900 cm³"
@@ -12724,8 +12757,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -12821,6 +12854,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Wood & Collard (1999) 10.1126/science.284.5411.65",
           "identifier": "10.1126/science.284.5411.65",
           "hominin:supports": "taxonomy"
@@ -12882,6 +12920,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~750 cm³ (un seul crâne)",
         "en": "~750 cm³ (a single skull)"
@@ -12902,8 +12944,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Transition vers cheveux crépus sombres",
-        "en": "Transition to dark coiled hair"
+        "fr": "Transition vers des cheveux sombres (supposés) ; forme inconnue",
+        "en": "Transition to dark hair (assumed); shape unknown"
       },
       "hominin:hairColor": "#2a1200",
       "hominin:pigmentationCertainty": "inference",
@@ -13052,8 +13094,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~40–50 kg",
-        "en": "~40–50 kg"
+        "fr": "~40–50 kg, sexe non attribué",
+        "en": "~40–50 kg, sex not assigned"
       },
       "hominin:brain": {
         "fr": "546–775 cm³ (D4500 : 546)",
@@ -13075,8 +13117,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, likely tightly coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#1a0800",
       "hominin:pigmentationCertainty": "inference",
@@ -13218,6 +13260,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "40–68 kg",
         "en": "40–68 kg"
       },
+      "hominin:weightF": {
+        "fr": "52–55 kg (estimation de 1994)",
+        "en": "52–55 kg (1994 estimate)"
+      },
       "hominin:brain": {
         "fr": "600–1 100 cm³ (moy. ~900)",
         "en": "600–1,100 cm³ (avg. ~900)"
@@ -13246,8 +13292,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#5c3317",
       "hominin:hairDesc": {
-        "fr": "Noirs, probablement crépus",
-        "en": "Black, probably coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#0a0500",
       "hominin:pigmentationCertainty": "genetic",
@@ -13417,6 +13463,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "INDIRECT_DATA",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Brown et al. (1985) 10.1038/316788a0",
           "identifier": "10.1038/316788a0",
           "hominin:supports": "taxonomy"
@@ -13475,6 +13526,10 @@ const _EMBEDDED_SPECIES = {
         "en": "~168 cm (minimum; female formula, same bone)"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13633,6 +13688,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13835,6 +13894,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~62 kg",
         "en": "~62 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 100–1 400 cm³",
@@ -14063,6 +14126,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~65 kg",
         "en": "~65 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 200–1 750 cm³",
@@ -14377,6 +14444,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~100 kg (estimé)",
         "en": "~100 kg (estimated)"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "≥ H. sapiens (estimé)",
         "en": "≥ H. sapiens (estimated)"
@@ -14608,8 +14679,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#4b2e19",
       "hominin:hairDesc": {
-        "fr": "Sombres, probablement crépus",
-        "en": "Dark, probably coiled"
+        "fr": "Sombres (supposés) ; forme inconnue",
+        "en": "Dark (assumed); shape unknown"
       },
       "hominin:hairColor": "#120800",
       "hominin:pigmentationCertainty": "inference",
@@ -14751,6 +14822,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "1 200–1 600 cm³",
         "en": "1,200–1,600 cm³"
@@ -14760,8 +14835,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Low"
       },
       "hominin:skinDesc": {
-        "fr": "Très sombre / noire (déduit)",
-        "en": "Very dark/black (inferred)"
+        "fr": "Très foncée (déduit)",
+        "en": "Very dark (inferred)"
       },
       "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
@@ -14771,8 +14846,8 @@ const _EMBEDDED_SPECIES = {
       },
       "hominin:eyesColor": "#2a1400",
       "hominin:hairDesc": {
-        "fr": "Noirs crépus",
-        "en": "Black coiled"
+        "fr": "Noirs (supposés) ; forme inconnue",
+        "en": "Black (assumed); shape unknown"
       },
       "hominin:hairColor": "#080400",
       "hominin:pigmentationCertainty": "inference",
@@ -14936,6 +15011,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "1 363–1 524 cm³ (trois crânes)",
         "en": "1,363–1,524 cm³ (three crania)"
@@ -14948,7 +15027,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Très sombre (continuité africaine)",
         "en": "Very dark (African continuity)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns foncés",
@@ -15140,6 +15219,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -15692,6 +15775,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté",
         "en": "Not documented"
@@ -15843,6 +15930,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté",
         "en": "Not documented"
@@ -15855,7 +15946,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
         "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns (prédits par l’ADN en Afrique australe)",
@@ -15903,8 +15994,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "La date du mode de vie proche de celui des San est discutée : ~44 ka d’après les objets de Border Cave (d’Errico et al. 2012), alors qu’on le plaçait plutôt vers 20 ka. Les liens entre régions aussi : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
-        "en": "The date of a way of life close to that of the San is discussed: ~44 ka from the Border Cave objects (d’Errico et al. 2012), whereas it was usually placed at about 20 ka. So are the links between regions: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
+        "fr": "Le lien entre les objets de Border Cave (~44 ka) et la culture des San, un peuple d’aujourd’hui, est contesté : d’Errico et al. (2012) y voient son origine, alors qu’on la plaçait plutôt vers 20 ka ; Pargeter et al. (2016) répondent que des peuples d’autres continents ont utilisé des objets semblables et que ces objets sont rares pendant les 30 000 ans qui suivent. Les liens entre régions sont aussi discutés : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
+        "en": "The link between the Border Cave objects (~44 ka) and the culture of the San, a people of today, is contested: d’Errico et al. (2012) see its origin there, whereas it was usually placed at about 20 ka; Pargeter et al. (2016) answer that peoples of other continents used similar objects, and that these objects are rare during the next 30,000 years. The links between regions are also discussed: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
       },
       "hominin:regions": [
         {
@@ -16246,6 +16337,11 @@ const _EMBEDDED_SPECIES = {
           "hominin:supports": "behavior"
         },
         {
+          "name": "Pargeter et al. (2016) 10.15184/aqy.2016.100",
+          "identifier": "10.15184/aqy.2016.100",
+          "hominin:supports": "behavior"
+        },
+        {
           "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
           "identifier": "10.1073/pnas.1202629109",
           "hominin:supports": "behavior"
@@ -16332,6 +16428,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~1 460 ± 140 cm³ (moyenne de H. sapiens au Pléistocène)",
         "en": "~1,460 ± 140 cm³ (Pleistocene H. sapiens mean)"
@@ -16344,7 +16444,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
         "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
-      "hominin:skinColor": "#4a2800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Sombres (majorité) ; pic yeux clairs vers 14–4 ka",
@@ -16648,6 +16748,10 @@ const _EMBEDDED_SPECIES = {
         "en": "~149 cm (one skeleton, Hoyo Negro)"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -17234,6 +17338,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~65 kg",
         "en": "~65 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~1 400 cm³",
         "en": "~1,400 cm³"
@@ -17418,6 +17526,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~60–65 kg",
         "en": "~60–65 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "~1 400 cm³",
@@ -17714,6 +17826,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -19976,10 +20092,10 @@ const _EMBEDDED_EVENTS = {
       "hominin:region": "reg-oceania",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
-      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
+      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383; Allbrook & McGrath, in Long History, Deep Time, ANU Press (2015) 10.22459/LHDT.05.2015.14",
       "description": {
-        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka.",
-        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka."
+        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka. Les peuples propriétaires traditionnels de ce lieu sont les Paakantyi (Barkandji), les Mutthi Mutthi et les Ngiyampaa.",
+        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka. The traditional owners of this place are the Paakantyi (Barkandji), Mutthi Mutthi and Ngiyampaa peoples."
       },
       "location": {
         "@type": "Place",
@@ -20000,8 +20116,8 @@ const _EMBEDDED_EVENTS = {
         "en": "Two graves beside a lake"
       },
       "hominin:plainText": {
-        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge.",
-        "en": "In southeastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, we burned the body of one person before the burial. We placed ochre, a red earth, with another body."
+        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge. Aujourd’hui, trois peuples aborigènes sont les gardiens de ce lieu : les Paakantyi, les Mutthi Mutthi et les Ngiyampaa.",
+        "en": "In southeastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, we burned the body of one person before the burial. We placed ochre, a red earth, with another body. Today, three Aboriginal peoples are the custodians of this place: the Paakantyi, the Mutthi Mutthi and the Ngiyampaa."
       },
       "hominin:plainOpen": {
         "fr": "Une étude plus ancienne donnait environ 62 000 ans à l’une des tombes. De nouvelles mesures, en 2003, ont ramené les deux à environ 40 000 ans.",
@@ -22898,7 +23014,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'e707e82c7f80';
+const DATA_VERSION = '8b16f51a136c';
 async function loadData() {
   let sj, ej;
   try {
@@ -23047,6 +23163,7 @@ function adaptSpecies(item) {
       heightM:    pickLang(item['hominin:heightM']),
       heightF:    pickLang(item['hominin:heightF']),
       weightM:    pickLang(item['hominin:weightM']),
+      weightF:    item['hominin:weightF'] ? pickLang(item['hominin:weightF']) : undefined,
       brain:      pickLang(item['hominin:brain']),
       dimorphism: pickLang(item['hominin:dimorphism']),
     },
@@ -23348,27 +23465,52 @@ function regionSkinNow(lane) {
   return (lane.skin || []).filter(function (x) { return !x.from || x.from <= currentTime; }).pop();
 }
 
-/** People live in this region at the date of the needle, and no card puts a figure there. */
-function regionNeedsFigure(lane) {
-  const now = function (span) { return span && span.start <= currentTime && span.end >= currentTime; };
-  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId).find(now);
-  return timelineViewMode === 'sapiens' && lane.presence.some(now) &&
-    (!card || (card.id === lane.figureLeaves && movementsAtTime(card).length > 0));
+/** Where the figure of a card stands once its movements so far are done, [lat, lng]. */
+function figureRestsAt(species) {
+  const done = movementsAtTime(species);
+  if (done.length) { const end = migrationEnd(done[done.length - 1]); return [end[0], wrapLng(end[1])]; }
+  const p = (species.sites && species.sites[0]) || (species.regions && species.regions[0]);
+  return p && typeof p.lat === 'number' ? [p.lat, p.lng] : null;
 }
 
-/** Homo sapiens view: one figure above the name of each inhabited region without a card. A click does the same as its name. */
+/** Region of a point of the map. The frames overlap at their edges: the nearest name wins. */
+function regionAtPoint(at) {
+  const away = function (l) { return Math.hypot(l.label[0] - at[0], l.label[1] - at[1]); };
+  return REGIONAL_LANES.filter(function (l) {
+    return at[1] >= l.bounds[0][0] && at[0] >= l.bounds[0][1] && at[1] <= l.bounds[1][0] && at[0] <= l.bounds[1][1];
+  }).sort(function (a, b) { return away(a) - away(b); })[0];
+}
+
+/** Card of this region alone at the date of the needle, if there is one. */
+function regionCardNow(lane) {
+  return (lane.memberIds || []).map(speciesRecordByCatalogueId)
+    .find(function (s) { return s && s.start <= currentTime && s.end >= currentTime; });
+}
+
+/** In every view: people live in this region at the date of the needle, and the figure of no Homo sapiens card stands there. */
+function regionNeedsFigure(lane) {
+  const now = function (span) { return span.start <= currentTime && span.end >= currentTime; };
+  return lane.presence.some(now) && !getVisibleSpecies().some(function (s) {
+    const at = /^sapiens-/.test(s.id) && figureRestsAt(s);
+    return at && regionAtPoint(at) === lane;
+  });
+}
+
+/** One figure in each inhabited region where no card puts one. A click frames the region in the Homo sapiens view, and opens the common card in the others. */
 function syncRegionFigures() {
   if (!mapLibreMap) return;
   REGIONAL_LANES.forEach(function (lane) {
     const shown = regionFigures.get(lane.id);
-    const card = lane.figureLeaves && speciesRecordByCatalogueId(lane.figureLeaves);
     const at = lane.figureAt || lane.label;
     if (!regionNeedsFigure(lane)) {
       if (shown) { shown.remove(); regionFigures.delete(lane.id); }
       return;
     }
-    const name = groupLaneTimelineLabel(lane) ;
-    const skin = card ? null : regionSkinNow(lane);
+    // Beside other species, the name of ours comes first.
+    const name = (timelineViewMode === 'sapiens' ? '' : 'Homo sapiens, ') + groupLaneTimelineLabel(lane);
+    const skin = regionSkinNow(lane);
+    // Without a colour of its own, the region takes that of its card, whose figure is away.
+    const card = skin ? null : regionCardNow(lane);
     const color = card ? mapWalkingSkinColor(card) : skin.color;
     const title = skin ? name + '\n' + pickLang(skin, '') : name;
     const paint = function (el) {
@@ -23384,7 +23526,14 @@ function syncRegionFigures() {
     el.type = 'button';
     el.className = 'region-figure';
     el.dataset.regionId = lane.id;
-    el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (timelineViewMode === 'sapiens') { zoomToRegion(lane.id); return; }
+      const species = !isPlaying && getVisibleSpecies().filter(usesCommonCard).pop();
+      if (!species) return;
+      selectSpecies(species);
+      if (isMobileViewport()) document.getElementById('tab-detail').click();
+    });
     regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
       .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
     paint(el); // after MapLibre, which sets its own label
@@ -24765,7 +24914,7 @@ const TRANSLATIONS = {
         splitVariant: 'Split swatches (☯) indicate variability within the species.',
         biometricsTitle: 'Biometrics',
         heightM: 'Height (♂)', heightF: 'Height (♀)',
-        weightM: 'Weight (♂)', brainVol: 'Brain volume',
+        weightM: 'Weight (♂)', weightF: 'Weight (♀)', weightBoth: 'Weight', brainVol: 'Brain volume',
         toolsTitle: 'Technologies & Behaviours',
         debateSection: 'Active scientific debates',
         periodTo: 'to',
@@ -24891,6 +25040,8 @@ const TRANSLATIONS = {
         knowTracesBody: 'Tools, hearths, paintings and graves show skills. But we do not always know who left them.',
         knowColours: 'Colours',
         knowColoursBody: 'For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.',
+        knowMap: 'Sizes on the map',
+        knowMapBody: 'This type of map makes lands near the poles look larger than they are. Africa, South America and the south of Asia look too small. For example, Africa is about fourteen times larger than Greenland.',
         knowDebate: '“Active debate”',
         knowDebateBody: 'Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.',
         tutorial: 'Tutorial',
@@ -24990,7 +25141,7 @@ const TRANSLATIONS = {
         mapKeyHalo: 'Présence probable autour',
         mapKeySolid: 'Déplacement documenté, largement admis',
         mapKeyDashed: 'Déplacement documenté, encore débattu',
-        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts. Frontières et noms actuels : simples repères, sans position politique.',
+        mapKeyNote: 'Les courbes sont schématiques, pas des itinéraires exacts. Frontières et noms actuels : simples repères, sans position politique.',
         movementYears: 'il y a {n} ans',
         movementMillionYears: 'il y a {n} million d’années',
         movementsTitle: 'Ses déplacements documentés',
@@ -25011,7 +25162,7 @@ const TRANSLATIONS = {
         splitVariant: 'Les pastilles partagées (☯) signalent une variabilité au sein de l’espèce.',
         biometricsTitle: 'Biométrie',
         heightM: 'Taille (♂)', heightF: 'Taille (♀)',
-        weightM: 'Poids (♂)', brainVol: 'Volume cérébral',
+        weightM: 'Poids (♂)', weightF: 'Poids (♀)', weightBoth: 'Poids', brainVol: 'Volume cérébral',
         toolsTitle: 'Techniques et comportements',
         debateSection: 'Débats scientifiques ouverts',
         periodTo: 'à',
@@ -25135,6 +25286,8 @@ const TRANSLATIONS = {
         knowTracesBody: 'Les outils, les foyers, les peintures et les tombes montrent des savoir-faire. Mais on ne sait pas toujours qui les a laissés.',
         knowColours: 'Les couleurs',
         knowColoursBody: 'Pour les espèces les plus anciennes, aucun reste ne montre la peau, le pelage ou les yeux. Leur couleur est supposée, à partir des espèces actuelles et de la génétique.',
+        knowMap: 'Les tailles sur la carte',
+        knowMapBody: 'Ce type de carte agrandit les terres proches des pôles. L’Afrique, l’Amérique du Sud et le sud de l’Asie y paraissent trop petits. Par exemple, l’Afrique est environ quatorze fois plus grande que le Groenland.',
         knowDebate: '« Débat actif »',
         knowDebateBody: 'Des équipes publient des explications opposées et argumentées, et aucune ne s’est imposée. Ce n’est pas la même chose qu’une preuve manquante.',
         tutorial: 'Tutoriel',
@@ -25988,6 +26141,7 @@ bootWelcome();
         <details><summary data-i18n="ui.knowDna">DNA</summary><p data-i18n="ui.knowDnaBody">Ancient DNA survives only in some remains, mostly recent ones. It tells us about family ties, and sometimes about the colour of skin, eyes and hair.</p></details>
         <details><summary data-i18n="ui.knowTraces">Tools and traces</summary><p data-i18n="ui.knowTracesBody">Tools, hearths, paintings and graves show skills. But we do not always know who left them.</p></details>
         <details><summary data-i18n="ui.knowColours">Colours</summary><p data-i18n="ui.knowColoursBody">For the oldest species, no remains show skin, fur or eyes. Their colour is assumed, from living species and genetics.</p></details>
+        <details><summary data-i18n="ui.knowMap">Sizes on the map</summary><p data-i18n="ui.knowMapBody">This type of map makes lands near the poles look larger than they are. Africa, South America and the south of Asia look too small. For example, Africa is about fourteen times larger than Greenland.</p></details>
         <details><summary data-i18n="ui.knowDebate">“Active debate”</summary><p data-i18n="ui.knowDebateBody">Teams publish opposing, well-argued explanations, and none has prevailed. This is not the same as missing evidence.</p></details>
       </div>
 

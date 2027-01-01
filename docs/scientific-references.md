@@ -103,6 +103,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Kubo et al. (2013) — Brain size of Homo floresiensis and its evolutionary implications | 10.1098/rspb.2013.0338 | LB1 brain volume |
 | Montgomery (2013) — Primate brains, the 'island rule' and the evolution of Homo floresiensis | 10.1016/j.jhevol.2013.08.006 | LB1 body mass range |
 | Jungers et al. (2016) — The evolution of body size and shape in the human career | 10.1098/rstb.2015.0247 | Body size comparisons |
+| McHenry (1994) — Tempo and mode in human evolution | 10.1073/pnas.91.15.6780 | Weights of women, *A. afarensis*, *H. habilis*, *H. erectus* |
 | Will & Stock (2015) — Spatial and temporal variation of body size among early Homo | 10.1016/j.jhevol.2015.02.009 | Dmanisi height |
 | Pablos et al. (2012) — New foot remains from the Gran Dolina-TD6 Early Pleistocene site | 10.1016/j.jhevol.2012.06.008 | H. antecessor height |
 | Robbins et al. (2021) — Providing context to the Homo naledi fossils | 10.1016/j.chemgeo.2021.120108 | H. naledi minimum age, ~241 ka |
@@ -249,6 +250,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Daly et al. (2021) — Herded and hunted goat genomes from the dawn of domestication in the Zagros Mountains | 10.1073/pnas.2100901118 | Ganj Dareh, goats |
 | Seong et al. (2025) — review of the early Upper Palaeolithic dates of Korea | 10.1017/rdc.2024.138 | Suyanggae, tanged points |
 | Slack et al. (2024) — excavations at Juukan 2 | 10.1016/j.quascirev.2024.108823 | Juukan 2, Pilbara |
+| Allbrook & McGrath (2015) — Collaborative Histories of the Willandra Lakes, in Long History, Deep Time | 10.22459/LHDT.05.2015.14 | Traditional owners of the Lake Mungo area |
 
 ---
 

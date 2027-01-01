@@ -1616,10 +1616,10 @@
       "hominin:region": "reg-oceania",
       "hominin:debateLevel": "MODERATE_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
-      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383",
+      "hominin:dateReference": "Bowler et al., Nature 421:837 (2003) 10.1038/nature01383; Allbrook & McGrath, in Long History, Deep Time, ANU Press (2015) 10.22459/LHDT.05.2015.14",
       "description": {
-        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka.",
-        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka."
+        "fr": "Deux sépultures datées de 40 ± 2 ka par luminescence des sédiments : une crémation (Mungo I) et un corps déposé avec de l’ocre (Mungo III). Homo sapiens est présent au lac Mungo dès 50 à 46 ka. Les peuples propriétaires traditionnels de ce lieu sont les Paakantyi (Barkandji), les Mutthi Mutthi et les Ngiyampaa.",
+        "en": "Two burials dated to 40 ± 2 ka by luminescence of the sediments: a cremation (Mungo I) and a body laid with ochre (Mungo III). Homo sapiens was present at Lake Mungo by 50 to 46 ka. The traditional owners of this place are the Paakantyi (Barkandji), Mutthi Mutthi and Ngiyampaa peoples."
       },
       "location": {
         "@type": "Place",
@@ -1640,8 +1640,8 @@
         "en": "Two graves beside a lake"
       },
       "hominin:plainText": {
-        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge.",
-        "en": "In southeastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, we burned the body of one person before the burial. We placed ochre, a red earth, with another body."
+        "fr": "Dans le sud-est de l’Australie, nous, les Homo sapiens, enterrons nos morts avec soin il y a environ 40 000 ans. Au lac Mungo, le corps d’une personne a été brûlé avant d’être enterré. Un autre corps a été déposé avec de l’ocre, une terre rouge. Aujourd’hui, trois peuples aborigènes sont les gardiens de ce lieu : les Paakantyi, les Mutthi Mutthi et les Ngiyampaa.",
+        "en": "In southeastern Australia, we, Homo sapiens, buried our dead with care about 40,000 years ago. At Lake Mungo, we burned the body of one person before the burial. We placed ochre, a red earth, with another body. Today, three Aboriginal peoples are the custodians of this place: the Paakantyi, the Mutthi Mutthi and the Ngiyampaa."
       },
       "hominin:plainOpen": {
         "fr": "Une étude plus ancienne donnait environ 62 000 ans à l’une des tombes. De nouvelles mesures, en 2003, ont ramené les deux à environ 40 000 ans.",
