@@ -97,6 +97,8 @@ This project is explicitly non-political and inclusive.
 - All peoples, all regions of the world deserve equal representation in the data
 - The framing is always: we are one species, shaped by migration, adaptation and mixing
 
+Before you change a text, a figure, a colour, an arrow, a filter or the map, go through the checklist of [`docs/RESPECTFUL_REPRESENTATION.md`](docs/RESPECTFUL_REPRESENTATION.md). It also lists the texts on racism and good practice that it comes from.
+
 If you see content that violates these values, open an issue.
 
 ---
@@ -133,6 +135,7 @@ French stays in the bundled French text of the app (see [Translations](#2-transl
 - [ ] Citations verified: `python scripts/check_dois.py`
 - [ ] New data has DOI references
 - [ ] No claims about "racial" biology
+- [ ] Checked against [`docs/RESPECTFUL_REPRESENTATION.md`](docs/RESPECTFUL_REPRESENTATION.md)
 - [ ] If layout changed: snapshots updated
 - [ ] Description explains what changed and why
 - [ ] Title, description, commits and branch name are in English
