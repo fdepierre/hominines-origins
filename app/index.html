@@ -5434,11 +5434,11 @@ function buildRegionalLaneModels() {
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
 const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
 
-/** Milestones the current view can show. Discovery leaves out those whose debate level is not assessed yet. */
+/**
+ * Milestones the current view can show. A milestone whose debate level is not assessed yet stays visible and says so:
+ * hiding it in Discovery would leave out a larger share of Africa, South and Southeast Asia, and Oceania than of Europe.
+ */
 function eventsInView() {
-  if (timelineViewMode === 'simple') {
-    return EVENTS_DATA.filter(function (ev) { return ev['hominin:debateLevel'] !== 'UNASSESSED'; });
-  }
   return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
     return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
   });
