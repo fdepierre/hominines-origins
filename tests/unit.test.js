@@ -1206,32 +1206,47 @@ async function runUnitTests() {
     assert(st.gone, 'the periods stay in the Homo sapiens view');
   });
 
-  await test('Every inhabited region has a figure in the Homo sapiens view, from a card or of its own', async () => {
+  await test('Every inhabited region has a figure in the three views, from a card or of its own', async () => {
     const st = await page.evaluate(() => {
-      const at = (t) => { moveNeedleTo(t); return REGIONAL_LANES.filter(regionNeedsFigure).map((l) => l.id); };
-      setTimelineViewMode('sapiens');
-      const out = { birth: at(-300000), leaving: at(-60000), farming: at(-8000) };
-      const carded = REGIONAL_LANES.filter((l) => (l.memberIds || []).map(speciesRecordByCatalogueId).some((s) => s.start <= -8000 && s.end >= -8000)).map((l) => l.id);
-      out.all = REGIONAL_LANES.every((l) => carded.includes(l.id) !== out.farming.includes(l.id));
-      out.skins = REGIONAL_LANES.every((l) => l.presence.every((x) => [x.start, x.end].every((t) => {
+      const own = () => REGIONAL_LANES.filter(regionNeedsFigure).map((l) => l.id);
+      const standing = () => getVisibleSpecies().filter((s) => /^sapiens-/.test(s.id)).map(figureRestsAt).map(regionAtPoint).filter(Boolean).map((l) => l.id);
+      const at = (t) => { moveNeedleTo(t); return own(); };
+      const out = { birth: [], empty: [], twice: [], drawn: true, skins: true };
+      ['simple', 'detailed', 'sapiens'].forEach((view) => {
+        setTimelineViewMode(view);
+        out.birth.push(...at(-300000));
+        [-120000, -60000, -46000, -30000, -8000, -3000].forEach((t) => {
+          const mine = at(t), cards = standing();
+          REGIONAL_LANES.forEach((l) => {
+            const inhabited = l.presence.some((x) => x.start <= t && x.end >= t);
+            if (inhabited && !mine.includes(l.id) && !cards.includes(l.id)) out.empty.push(view + t + l.id);
+            if (mine.includes(l.id) && cards.includes(l.id)) out.twice.push(view + t + l.id);
+          });
+          out.drawn = out.drawn && document.querySelectorAll('.region-figure').length === mine.length;
+        });
+      });
+      REGIONAL_LANES.forEach((l) => l.presence.forEach((x) => [x.start, x.end].forEach((t) => {
         moveNeedleTo(t);
-        return !regionNeedsFigure(l) || l.figureLeaves || (regionSkinNow(l) && regionSkinNow(l).source[1]);
+        if (regionNeedsFigure(l)) out.skins = out.skins && !!(regionCardNow(l) || (regionSkinNow(l) && regionSkinNow(l).source[1]));
       })));
+      setTimelineViewMode('simple');
+      moveNeedleTo(-60000);
+      document.querySelector('.region-figure[data-region-id="reg-africa"]').click();
+      out.common = usesCommonCard(selectedSpecies) && !_zoomedRegionId;
+      setTimelineViewMode('sapiens');
       moveNeedleTo(-8000);
       zoomToRegion('reg-east-asia');
       out.basis = !!document.querySelector('#panel-content a[href*="doi.org/10.1093/molbev/msw003"]');
       out.panel = document.getElementById('panel-content').textContent.includes(pickLang(SAPIENS_PERIODS[2].regions['reg-east-asia'], ''));
       zoomToRegion(null);
       setTimelineViewMode('simple');
-      out.gone = !REGIONAL_LANES.some(regionNeedsFigure);
       return out;
     });
     assert(!st.birth.length, `no figure outside Africa at the beginning (${st.birth})`);
-    assert(st.leaving.includes('reg-africa'), 'someone stays in Africa when others leave');
-    assert(st.all && st.farming.includes('reg-oceania'), `a card or a figure for each region (${st.farming})`);
+    assert(!st.empty.length && !st.twice.length, `one figure for each inhabited region (${st.empty.concat(st.twice)})`);
+    assert(st.drawn && st.common, 'the figures are on the map, and open the common card outside the Homo sapiens view');
     assert(st.skins && st.basis, 'the skin colour of each figure rests on an article, named in the panel');
     assert(st.panel, 'a region without a card shows its text of the period');
-    assert(st.gone, 'these figures stay in the Homo sapiens view');
   });
 
   await test('The story of the Homo sapiens view opens each period with the shared text, then tells its scenes', async () => {

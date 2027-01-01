@@ -4179,8 +4179,6 @@ const REGIONAL_LANES = [
   {
     id: 'reg-africa',
     memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
-    // The figure of this card walks out of Africa, where people still live: another one stays there, in the same colours.
-    figureLeaves: 'sapiens-dispersal',
     laneLabel: { fr: 'Afrique', en: 'Africa' },
     label: [5, 20],
     bounds: [[-19, -35], [52, 37]],
@@ -5436,11 +5434,11 @@ function buildRegionalLaneModels() {
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
 const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
 
-/** Milestones the current view can show. Discovery leaves out those whose debate level is not assessed yet. */
+/**
+ * Milestones the current view can show. A milestone whose debate level is not assessed yet stays visible and says so:
+ * hiding it in Discovery would leave out a larger share of Africa, South and Southeast Asia, and Oceania than of Europe.
+ */
 function eventsInView() {
-  if (timelineViewMode === 'simple') {
-    return EVENTS_DATA.filter(function (ev) { return ev['hominin:debateLevel'] !== 'UNASSESSED'; });
-  }
   return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
     return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
   });
@@ -22942,27 +22940,52 @@ function regionSkinNow(lane) {
   return (lane.skin || []).filter(function (x) { return !x.from || x.from <= currentTime; }).pop();
 }
 
-/** People live in this region at the date of the needle, and no card puts a figure there. */
-function regionNeedsFigure(lane) {
-  const now = function (span) { return span && span.start <= currentTime && span.end >= currentTime; };
-  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId).find(now);
-  return timelineViewMode === 'sapiens' && lane.presence.some(now) &&
-    (!card || (card.id === lane.figureLeaves && movementsAtTime(card).length > 0));
+/** Where the figure of a card stands once its movements so far are done, [lat, lng]. */
+function figureRestsAt(species) {
+  const done = movementsAtTime(species);
+  if (done.length) { const end = migrationEnd(done[done.length - 1]); return [end[0], wrapLng(end[1])]; }
+  const p = (species.sites && species.sites[0]) || (species.regions && species.regions[0]);
+  return p && typeof p.lat === 'number' ? [p.lat, p.lng] : null;
 }
 
-/** Homo sapiens view: one figure above the name of each inhabited region without a card. A click does the same as its name. */
+/** Region of a point of the map. The frames overlap at their edges: the nearest name wins. */
+function regionAtPoint(at) {
+  const away = function (l) { return Math.hypot(l.label[0] - at[0], l.label[1] - at[1]); };
+  return REGIONAL_LANES.filter(function (l) {
+    return at[1] >= l.bounds[0][0] && at[0] >= l.bounds[0][1] && at[1] <= l.bounds[1][0] && at[0] <= l.bounds[1][1];
+  }).sort(function (a, b) { return away(a) - away(b); })[0];
+}
+
+/** Card of this region alone at the date of the needle, if there is one. */
+function regionCardNow(lane) {
+  return (lane.memberIds || []).map(speciesRecordByCatalogueId)
+    .find(function (s) { return s && s.start <= currentTime && s.end >= currentTime; });
+}
+
+/** In every view: people live in this region at the date of the needle, and the figure of no Homo sapiens card stands there. */
+function regionNeedsFigure(lane) {
+  const now = function (span) { return span.start <= currentTime && span.end >= currentTime; };
+  return lane.presence.some(now) && !getVisibleSpecies().some(function (s) {
+    const at = /^sapiens-/.test(s.id) && figureRestsAt(s);
+    return at && regionAtPoint(at) === lane;
+  });
+}
+
+/** One figure in each inhabited region where no card puts one. A click frames the region in the Homo sapiens view, and opens the common card in the others. */
 function syncRegionFigures() {
   if (!mapLibreMap) return;
   REGIONAL_LANES.forEach(function (lane) {
     const shown = regionFigures.get(lane.id);
-    const card = lane.figureLeaves && speciesRecordByCatalogueId(lane.figureLeaves);
     const at = lane.figureAt || lane.label;
     if (!regionNeedsFigure(lane)) {
       if (shown) { shown.remove(); regionFigures.delete(lane.id); }
       return;
     }
-    const name = groupLaneTimelineLabel(lane) ;
-    const skin = card ? null : regionSkinNow(lane);
+    // Beside other species, the name of ours comes first.
+    const name = (timelineViewMode === 'sapiens' ? '' : 'Homo sapiens, ') + groupLaneTimelineLabel(lane);
+    const skin = regionSkinNow(lane);
+    // Without a colour of its own, the region takes that of its card, whose figure is away.
+    const card = skin ? null : regionCardNow(lane);
     const color = card ? mapWalkingSkinColor(card) : skin.color;
     const title = skin ? name + '\n' + pickLang(skin, '') : name;
     const paint = function (el) {
@@ -22978,7 +23001,14 @@ function syncRegionFigures() {
     el.type = 'button';
     el.className = 'region-figure';
     el.dataset.regionId = lane.id;
-    el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (timelineViewMode === 'sapiens') { zoomToRegion(lane.id); return; }
+      const species = !isPlaying && getVisibleSpecies().filter(usesCommonCard).pop();
+      if (!species) return;
+      selectSpecies(species);
+      if (isMobileViewport()) document.getElementById('tab-detail').click();
+    });
     regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
       .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
     paint(el); // after MapLibre, which sets its own label
