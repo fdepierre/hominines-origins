@@ -103,7 +103,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: sahelanthropus -->
 **Phylogeny:** Possibly the oldest known pre-human (its hominin status is debated), discovered in 2001 at Toros-Menalla (Djourab Desert, Chad) by the French–Chadian MPFT mission led by Michel Brunet.[^T1]
 
-**Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm, sexes not separated; estimated weight ~35 kg (inferred from femur TM 266-01-063).
+**Biometrics:** cranial volume 320–380 cm³; estimated height ~110–120 cm, sexes not separated; estimated weight ~35 kg, sexes not separated (inferred from femur TM 266-01-063).
 
 **Morphology:** short, flat face (rare for this antiquity), very pronounced brow ridges, canines reduced compared to contemporary great apes. The centred foramen magnum suggests habitual bipedalism, but the position of the later-discovered femur remains contested and is the subject of competing peer-reviewed analyses (2025–2026).[^T1][^T2][^T2b][^T2c]
 
@@ -146,7 +146,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: afarensis -->
 **Phylogeny:** Pre-*Homo* hominid, probable ancestor of the genus *Homo*. Notably described via the "Lucy" skeleton (AL 288-1, Hadar, Ethiopia).[^1]
 
-**Biometrics:** male height ~150 cm; female height ~105–110 cm; male weight ~42 kg; female weight ~29 kg; brain volume 385–550 cm³; marked sexual dimorphism (~40%).
+**Biometrics:** male height ~150 cm; female height ~105–110 cm; male weight ~42 kg; female weight ~29 kg;[^MH1] brain volume 385–550 cm³; marked sexual dimorphism (~40%).
 
 **Morphology:** habitual biped retaining substantial arboreal capacity. Very prognathic face; conical rib cage as in great apes; arched feet; proportionally long arms. No chin.
 
@@ -187,7 +187,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Chronology:** the ~2.4 Ma start follows the A.L. 666-1 maxilla from Hadar (2.33 ± 0.07 Ma), described as *Homo* aff. *H. habilis*.[^HB1] Spoor et al. (2015) separate that maxilla from *H. habilis*, but infer that the *H. habilis* lineage originated before 2.3 Ma.[^HB2] The older *Homo* teeth from Ledi-Geraru (~2.78 Ma) are shown as *Homo* sp., not as *H. habilis*.[^LG1]
 
-**Biometrics:** male height ~130–135 cm; female height ~100–120 cm; male weight ~37 kg; brain volume 500–900 cm³.
+**Biometrics:** male height ~130–135 cm; female height ~100–120 cm; male weight ~37 kg and female weight ~32 kg, for *H. habilis* in the strict sense.[^MH1] Brain volume 500–900 cm³.
 
 **Morphology:** rounder skull than australopiths; reduced brow ridge; dentition closer to modern humans. Proportionally long arms; mixed locomotion. Associated with the Oldowan industry (Olduvai Gorge).
 
@@ -198,7 +198,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: erectus -->
 **Phylogeny:** First hominin with body proportions genuinely comparable to modern humans. Present in Africa, Europe and Asia. The "Turkana Boy" specimen (KNM-WT 15000) is one of the most complete skeletons in the entire human evolutionary record.[^5]
 
-**Biometrics:** male height 145–185 cm; female height 130–160 cm; male weight 40–68 kg; brain volume 600–1,100 cm³ (mean ~900 cm³).
+**Biometrics:** male height 145–185 cm; female height 130–160 cm; male weight 40–68 kg; female weight ~52 kg (early) to ~55 kg (late), a 1994 estimate;[^MH1] no source was found for the 30–50 kg given here earlier. A 2016 study gives a mean of ~49 kg (29–64) for five African specimens, sexes not separated.[^T3b] Brain volume 600–1,100 cm³ (mean ~900 cm³).
 
 **Morphology:** low, elongated skull, very pronounced brow ridge (double supraorbital torus), sloping forehead, no chin. Slender body adapted for running; long lower limbs; barrel-shaped rib cage. Marked geographic variation: more gracile African forms, more robust Asian forms.
 
@@ -213,7 +213,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 <!-- catalogue-id: georgicus -->
 **Phylogeny:** Archaic *Homo erectus* population found at Dmanisi (Georgia). Oldest known hominins outside Africa. Five skulls described by Lordkipanidze et al. (2013) show exceptionally wide morphological variability within a single synchronous population.[^T4]
 
-**Biometrics:** height ~147–153 cm (two individuals, sex not assigned);[^T4b] a 2016 study gives ~139 cm for one Dmanisi individual.[^T3b] The earlier 145–166 cm range could not be confirmed in an accessible source (26 December 2026). Weight ~40–50 kg; cranial volume 546–775 cm³ (skull D4500: 546 cm³).
+**Biometrics:** height ~147–153 cm (two individuals, sex not assigned);[^T4b] a 2016 study gives ~139 cm for one Dmanisi individual.[^T3b] The earlier 145–166 cm range could not be confirmed in an accessible source (26 December 2026). Weight ~40–50 kg, sex not assigned; cranial volume 546–775 cm³ (skull D4500: 546 cm³).
 
 **Morphology:** skull D4500 ("Skull 5"): a very small neurocranium combined with a massive, prognathic face — an unmatched combination. Gracile stature, modern-like limb proportions. No chin, brow ridge marked but variable.
 
@@ -818,7 +818,7 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 ## Consolidated summary table
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
-| sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~110–120, sexes not separated | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
+| sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~110–120, sexes not separated | ~35, sexes not separated | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
 | orrorin-tugenensis | *Orrorin tugenensis* | 6–5.7 Ma | Not documented | ~36 (30–42.5), sexes not separated | Not documented | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | Not documented / ~120 | Not documented / ~50 (~32 in a 2016 study) | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | afarensis | *A. afarensis* | 4.1–2.7 Ma | 150 / 105 | 42 / 29 | 385–550 | Fur + lightly pigmented skin | Brown | Fur | ⚠️ |
@@ -826,24 +826,24 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | australopithecus-ledi-geraru | *Australopithecus* sp., Ledi-Geraru (unnamed) | 2.8–2.6 Ma | Not documented (13 teeth only) | Not documented | Not documented — no associated cranium | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxon not formally named |
 | habilis | *H. habilis* | 2.4–1.4 Ma | 130–135 / 100–120 | 37 / 32 | 500–900 | Pelage → dark transition | Brown | Transitional | ⚠️ |
 | rudolfensis | *H. rudolfensis* | 2.03–1.78 Ma | Not documented | Not documented | ~750 (one skull) | Pelage → dark transition | Brown | Transitional | ⚠️ |
-| erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Very dark** since ~1.2 Ma | Brown | Black (assumed); shape unknown | 🔬 MC1R |
-| georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50 / n/a | 546–775 | Dark | Brown | Dark (assumed); shape unknown | ⚠️ |
+| erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 52–55 | 600–1,100 | **Very dark** since ~1.2 Ma | Brown | Black (assumed); shape unknown | 🔬 MC1R |
+| georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50, sex not assigned | 546–775 | Dark | Brown | Dark (assumed); shape unknown | ⚠️ |
 | antecessor | *H. antecessor* | 1.2 Ma–770 ka | ~173 / ~168 (minimum; two formulas, same bone) | Not documented | ~1,000 | Dark | Brown | Dark | ⚠️ |
-| heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / 51 | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
+| heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / Not documented (51 earlier, no source found) | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
 | naledi | *H. naledi* | 335–241 ka | ~144 (139–156), sexes not separated | ~37 (34–44), sexes not separated | 465–610 | Dark | Brown | Dark | ⚠️ |
 | floresiensis | *H. floresiensis* | 100–60 ka (attributed stone tools: 190–50 ka) | Not documented / ~106 | ~28 (16–41 depending on method), sexes not separated | ~426 | Dark | Brown | Dark | ⚠️ |
 | homo-luzonensis | *H. luzonensis* | 134–50 ka (minimum ages of the fossils) | Not documented | Not documented | Not documented | Dark | Brown | Dark | ⚠️ |
-| neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / ~54 | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
+| neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / Not documented (~54 earlier, no source found) | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
-| sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark** | **Dark brown** | Black (assumed); shape unknown | ⚠️ Evolutionary inference |
+| sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / Not documented (~60 earlier, no source found) | 1,200–1,600 | **Very dark** | **Dark brown** | Black (assumed); shape unknown | ⚠️ Evolutionary inference |
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
 | sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
 | sapiens-africa-later | *H. sapiens* Africa after the main dispersal | 45–2 ka | Not documented | Not documented | Not documented | Dark (predicted in southern Africa, assumed elsewhere) | Brown (predicted in southern Africa) | Black (assumed) | 🔬 Genetic prediction, uncertain (seven genomes) |
-| sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** in almost all of 12 individuals | Dark; light-eye peak ~14–4 ka | Dark | ✅ Direct DNA (12 Palaeolithic genomes) |
+| sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / Not documented (~57 earlier, no source found) | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** in almost all of 12 individuals | Dark; light-eye peak ~14–4 ka | Dark | ✅ Direct DNA (12 Palaeolithic genomes) |
 | sapiens-americas | *H. sapiens* — first peoples of the Americas | 23.5–2 ka | Not documented / ~149 (one skeleton, Hoyo Negro) | Not documented | Not documented | Intermediate to darker (predicted) | Brown or intermediate (predicted) | Black (predicted) | 🔬 Genetic prediction |
 | sapiens-mesolithic | *H. sapiens* Mesolithic — Europe, dark skin and light eyes | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
-| sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
+| sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / Not documented (~50–55 earlier, no source found) | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
 | sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | Not documented / Not documented (no worldwide mean) | Not documented | ~1,400 | Europe and Asia, 54 individuals: dark 28, intermediate 18, light 8 | Dark in most, light in some | Dark in most, light in some | ✅ Direct DNA |
 | — | *H. sapiens* Present (global) | 0 ka | Highly variable (≈155–185 / ≈145–175) | Highly variable (≈50–90 / ≈40–80) | ~1,200–1,500 | Continuous spectrum, very dark to very light; dark skin is the ancestral state and remains the global majority; light skin = recent regional adaptations | Brown dominant globally; light eyes common mainly in Europe and parts of West Asia | Highly diverse (black, brown, blond, red; straight to curly), polygenic architecture | ✅ Modern genomics + multi-regional ancient DNA |
 
@@ -858,12 +858,12 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | sahelanthropus | T1, T2, T2b, T2c | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | orrorin-tugenensis | OR1, OR2, T3b | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | ardipithecus | T3, T3b | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
-| afarensis | 1, 2, 3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| afarensis | 1, 2, 3, MH1 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | stw573 | LF1, LF2, LF3, LF4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
-| habilis | 4, 2, 3, HB1, HB2, LG1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| habilis | 4, 2, 3, HB1, HB2, LG1, MH1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | rudolfensis | RU1, RU2, RU3, RU4, HB2, T3b | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
-| erectus | 5, 3, E1, E2, MV2, MV3 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
+| erectus | 5, 3, E1, E2, MV2, MV3, MH1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | georgicus | T4, T4b, T3b, MV1 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6, MV4 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
@@ -961,6 +961,7 @@ that verification over the whole repository.
 [^HB1]: Kimbel W.H., Johanson D.C. & Rak Y., "Systematic assessment of a maxilla of *Homo* from Hadar, Ethiopia", *American Journal of Physical Anthropology* 103:235–262 (1997). PMID [9209580](https://pubmed.ncbi.nlm.nih.gov/9209580/). Its DOI, `10.1002/(SICI)1096-8644(199706)103:2<235::AID-AJPA8>3.0.CO;2-S`, uses an old format that `scripts/check_dois.py` cannot parse; it was checked by hand on Crossref on 26 December 2026.
 [^HB2]: Spoor F. et al., "Reconstructed *Homo habilis* type OH 7 suggests deep-rooted species diversity in early *Homo*", *Nature* 519:83–86 (2015). DOI [10.1038/nature14224](https://doi.org/10.1038/nature14224)
 [^T3b]: Jungers W.L. et al., "The evolution of body size and shape in the human career", *Philosophical Transactions of the Royal Society B* (2016). DOI [10.1098/rstb.2015.0247](https://doi.org/10.1098/rstb.2015.0247)
+[^MH1]: McHenry H.M., "Tempo and mode in human evolution", *Proceedings of the National Academy of Sciences* 91:6780–6786 (1994). DOI [10.1073/pnas.91.15.6780](https://doi.org/10.1073/pnas.91.15.6780) (Table 1 and its notes read in the 1995 National Academies reprint, through an extraction tool). The author says that these weights are inexact; the article does not say how the sexes were separated.
 [^T4b]: Will M. & Stock J.T., "Spatial and temporal variation of body size among early *Homo*", *Journal of Human Evolution* 82:15–33 (2015). DOI [10.1016/j.jhevol.2015.02.009](https://doi.org/10.1016/j.jhevol.2015.02.009)
 [^T5b]: Pablos A. et al., "New foot remains from the Gran Dolina-TD6 Early Pleistocene site (Sierra de Atapuerca, Burgos, Spain)", *Journal of Human Evolution* (2012). DOI [10.1016/j.jhevol.2012.06.008](https://doi.org/10.1016/j.jhevol.2012.06.008)
 [^T8d]: Robbins J.L. et al., "Providing context to the *Homo naledi* fossils", *Chemical Geology* (2021). DOI [10.1016/j.chemgeo.2021.120108](https://doi.org/10.1016/j.chemgeo.2021.120108)

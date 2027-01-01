@@ -29,7 +29,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:eyesDesc`, … | → `pigmentation.eyes` |
 | `hominin:hairDesc`, … | → `pigmentation.hair` |
 | `hominin:pigmentationCertainty`, `hominin:pigmentationCertLabel` | → `pigmentation.certainty`, `pigmentation.certLabel` |
-| `hominin:heightM`, `hominin:heightF`, `hominin:weightM`, `hominin:brain`, `hominin:dimorphism` | → `biometrics.*` |
+| `hominin:heightM`, `hominin:heightF`, `hominin:weightM`, `hominin:weightF` (left out when the sexes are not separated: the label then shows no sex sign), `hominin:brain`, `hominin:dimorphism` | → `biometrics.*` |
 | `hominin:tools`, `hominin:debate` | Array / string → same names on runtime object |
 | `hominin:migrations` | Documented movements only: `{from, to, bend, label, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. `bend` only shapes the drawn curve: its height as a share of the distance, positive to the right of the direction of travel, 0 for a straight line. Dates are negative years. Each `hominin:sources` entry is `"Author et al. (year) DOI"`. Must match the table “Movements shown on the map” of the morphology document. An empty array means that no movement is documented → `migrations` |
 | `hominin:taxonomyDebateLevel`, `hominin:taxonomyEvidenceType`, `hominin:behaviorDebateLevel`, `hominin:behaviorEvidenceType`, `hominin:pigmentationDebateLevel`, `hominin:pigmentationEvidenceType` | Uncertainty axes → copied onto runtime object by `adaptSpecies()` (`HOMININ_CERTAINTY_KEYS`) |
@@ -68,7 +68,7 @@ count, this document does not. Shape:
     certLabel: String,  // short UI label from JSON
   },
   biometrics: {
-    heightM: String, heightF: String, weightM: String,
+    heightM: String, heightF: String, weightM: String, weightF: String | undefined,
     brain: String, dimorphism: String,
   },
   tools:      Array[String],

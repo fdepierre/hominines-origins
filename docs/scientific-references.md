@@ -103,6 +103,7 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Kubo et al. (2013) — Brain size of Homo floresiensis and its evolutionary implications | 10.1098/rspb.2013.0338 | LB1 brain volume |
 | Montgomery (2013) — Primate brains, the 'island rule' and the evolution of Homo floresiensis | 10.1016/j.jhevol.2013.08.006 | LB1 body mass range |
 | Jungers et al. (2016) — The evolution of body size and shape in the human career | 10.1098/rstb.2015.0247 | Body size comparisons |
+| McHenry (1994) — Tempo and mode in human evolution | 10.1073/pnas.91.15.6780 | Weights of women, *A. afarensis*, *H. habilis*, *H. erectus* |
 | Will & Stock (2015) — Spatial and temporal variation of body size among early Homo | 10.1016/j.jhevol.2015.02.009 | Dmanisi height |
 | Pablos et al. (2012) — New foot remains from the Gran Dolina-TD6 Early Pleistocene site | 10.1016/j.jhevol.2012.06.008 | H. antecessor height |
 | Robbins et al. (2021) — Providing context to the Homo naledi fossils | 10.1016/j.chemgeo.2021.120108 | H. naledi minimum age, ~241 ka |

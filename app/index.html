@@ -7670,7 +7670,9 @@ function bioTableHtml(bio, T) {
   return '<table class="figure-bio-table"><tbody>' + [
     [T('heightM', 'Height ♂'), bio.heightM],
     [T('heightF', 'Height ♀'), bio.heightF],
-    [T('weightM', 'Weight ♂'), bio.weightM],
+    // One weight only: the sexes are not separated, so the label carries no sex sign.
+    [bio.weightF === undefined ? T('weightBoth', 'Weight') : T('weightM', 'Weight ♂'), bio.weightM],
+    [T('weightF', 'Weight ♀'), bio.weightF],
     [T('brainVol', 'Brain'), bio.brain],
   ].filter(function (pair) { return pair[1] !== undefined; }).map(function (pair) {
     const lab = bandTipEscapeHtml(String(pair[0]));
@@ -11828,8 +11830,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~35 kg (estimé)",
-        "en": "~35 kg (estimated)"
+        "fr": "~35 kg (estimé), sexes non séparés",
+        "en": "~35 kg (estimated), sexes not separated"
       },
       "hominin:brain": {
         "fr": "320–380 cm³",
@@ -12115,8 +12117,12 @@ const _EMBEDDED_SPECIES = {
         "en": "~120 cm (Ardi)"
       },
       "hominin:weightM": {
-        "fr": "~50 kg (Ardi, femme ; ~32 kg selon une étude de 2016)",
-        "en": "~50 kg (Ardi, female; ~32 kg in a 2016 study)"
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
+        "fr": "~50 kg (Ardi ; ~32 kg selon une étude de 2016)",
+        "en": "~50 kg (Ardi; ~32 kg in a 2016 study)"
       },
       "hominin:brain": {
         "fr": "300–350 cm³",
@@ -12262,6 +12268,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~42 kg",
         "en": "~42 kg"
       },
+      "hominin:weightF": {
+        "fr": "~29 kg",
+        "en": "~29 kg"
+      },
       "hominin:brain": {
         "fr": "385–550 cm³",
         "en": "385–550 cm³"
@@ -12397,6 +12407,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Johanson & Taieb (1976) 10.1038/260293a0",
           "identifier": "10.1038/260293a0",
           "hominin:supports": "taxonomy"
@@ -12450,6 +12465,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented — skeleton > 90% complete, estimates under discussion"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -12582,6 +12601,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté — aucun crâne associé",
         "en": "Not documented — no associated cranium"
@@ -12701,6 +12724,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~37 kg",
         "en": "~37 kg"
       },
+      "hominin:weightF": {
+        "fr": "~32 kg",
+        "en": "~32 kg"
+      },
       "hominin:brain": {
         "fr": "500–900 cm³",
         "en": "500–900 cm³"
@@ -12818,6 +12845,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "EVOLUTIONARY_INFERENCE",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Wood & Collard (1999) 10.1126/science.284.5411.65",
           "identifier": "10.1126/science.284.5411.65",
           "hominin:supports": "taxonomy"
@@ -12876,6 +12908,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13049,8 +13085,8 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented separately"
       },
       "hominin:weightM": {
-        "fr": "~40–50 kg",
-        "en": "~40–50 kg"
+        "fr": "~40–50 kg, sexe non attribué",
+        "en": "~40–50 kg, sex not assigned"
       },
       "hominin:brain": {
         "fr": "546–775 cm³ (D4500 : 546)",
@@ -13214,6 +13250,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "40–68 kg",
         "en": "40–68 kg"
+      },
+      "hominin:weightF": {
+        "fr": "52–55 kg (estimation de 1994)",
+        "en": "52–55 kg (1994 estimate)"
       },
       "hominin:brain": {
         "fr": "600–1 100 cm³ (moy. ~900)",
@@ -13414,6 +13454,11 @@ const _EMBEDDED_SPECIES = {
       "hominin:pigmentationEvidenceType": "INDIRECT_DATA",
       "hominin:references": [
         {
+          "name": "McHenry (1994) 10.1073/pnas.91.15.6780",
+          "identifier": "10.1073/pnas.91.15.6780",
+          "hominin:supports": "biometrics"
+        },
+        {
           "name": "Brown et al. (1985) 10.1038/316788a0",
           "identifier": "10.1038/316788a0",
           "hominin:supports": "taxonomy"
@@ -13472,6 +13517,10 @@ const _EMBEDDED_SPECIES = {
         "en": "~168 cm (minimum; female formula, same bone)"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13630,6 +13679,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -13832,6 +13885,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~62 kg",
         "en": "~62 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 100–1 400 cm³",
@@ -14060,6 +14117,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~65 kg",
         "en": "~65 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 200–1 750 cm³",
@@ -14373,6 +14434,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~100 kg (estimé)",
         "en": "~100 kg (estimated)"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "≥ H. sapiens (estimé)",
@@ -14748,6 +14813,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "1 200–1 600 cm³",
         "en": "1,200–1,600 cm³"
@@ -14932,6 +15001,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~70 kg",
         "en": "~70 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "1 363–1 524 cm³ (trois crânes)",
@@ -15137,6 +15210,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -15689,6 +15766,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "Non documenté",
         "en": "Not documented"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "Non documenté",
         "en": "Not documented"
@@ -15837,6 +15918,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -16334,6 +16419,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~70 kg",
         "en": "~70 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~1 460 ± 140 cm³ (moyenne de H. sapiens au Pléistocène)",
         "en": "~1,460 ± 140 cm³ (Pleistocene H. sapiens mean)"
@@ -16650,6 +16739,10 @@ const _EMBEDDED_SPECIES = {
         "en": "~149 cm (one skeleton, Hoyo Negro)"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -17236,6 +17329,10 @@ const _EMBEDDED_SPECIES = {
         "fr": "~65 kg",
         "en": "~65 kg"
       },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
       "hominin:brain": {
         "fr": "~1 400 cm³",
         "en": "~1,400 cm³"
@@ -17420,6 +17517,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:weightM": {
         "fr": "~60–65 kg",
         "en": "~60–65 kg"
+      },
+      "hominin:weightF": {
+        "fr": "Non documenté",
+        "en": "Not documented"
       },
       "hominin:brain": {
         "fr": "~1 400 cm³",
@@ -17716,6 +17817,10 @@ const _EMBEDDED_SPECIES = {
         "en": "Not documented"
       },
       "hominin:weightM": {
+        "fr": "Non documenté",
+        "en": "Not documented"
+      },
+      "hominin:weightF": {
         "fr": "Non documenté",
         "en": "Not documented"
       },
@@ -22495,7 +22600,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '1dd5a569c6f7';
+const DATA_VERSION = 'c4c2c38b43b9';
 async function loadData() {
   let sj, ej;
   try {
@@ -22644,6 +22749,7 @@ function adaptSpecies(item) {
       heightM:    pickLang(item['hominin:heightM']),
       heightF:    pickLang(item['hominin:heightF']),
       weightM:    pickLang(item['hominin:weightM']),
+      weightF:    item['hominin:weightF'] ? pickLang(item['hominin:weightF']) : undefined,
       brain:      pickLang(item['hominin:brain']),
       dimorphism: pickLang(item['hominin:dimorphism']),
     },
@@ -24394,7 +24500,7 @@ const TRANSLATIONS = {
         splitVariant: 'Split swatches (☯) indicate variability within the species.',
         biometricsTitle: 'Biometrics',
         heightM: 'Height (♂)', heightF: 'Height (♀)',
-        weightM: 'Weight (♂)', brainVol: 'Brain volume',
+        weightM: 'Weight (♂)', weightF: 'Weight (♀)', weightBoth: 'Weight', brainVol: 'Brain volume',
         toolsTitle: 'Technologies & Behaviours',
         debateSection: 'Active scientific debates',
         periodTo: 'to',
@@ -24642,7 +24748,7 @@ const TRANSLATIONS = {
         splitVariant: 'Les pastilles partagées (☯) signalent une variabilité au sein de l’espèce.',
         biometricsTitle: 'Biométrie',
         heightM: 'Taille (♂)', heightF: 'Taille (♀)',
-        weightM: 'Poids (♂)', brainVol: 'Volume cérébral',
+        weightM: 'Poids (♂)', weightF: 'Poids (♀)', weightBoth: 'Poids', brainVol: 'Volume cérébral',
         toolsTitle: 'Techniques et comportements',
         debateSection: 'Débats scientifiques ouverts',
         periodTo: 'à',

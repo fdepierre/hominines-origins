@@ -18,9 +18,9 @@ Compares:
   same movements in the same order, coordinates, dates, tokens and DOIs
 
 Measurements are compared on their main figures. Text in parentheses (spread,
-method, specimen) is not compared and stays a matter for review. The
-catalogue has one weight field: it must match the male value, or the other value
-when the male one is not documented.
+method, specimen) is not compared and stays a matter for review. A weight
+without a slash in the table means that the sexes are not separated: the entry
+then has no ``hominin:weightF``.
 
 Editorial-only rows (id ``—`` or empty) are ignored. ``UNASSESSED`` is allowed
 on events only when the Markdown row says so.
@@ -239,16 +239,20 @@ def check_measurements(item: dict, row: dict[str, str]) -> list[str]:
     problems: list[str] = []
     male_h, _, female_h = without_parentheses(row[MEASURE_COLS[0]]).partition(" / ")
     male_w, _, female_w = without_parentheses(row[MEASURE_COLS[1]]).partition(" / ")
-    if measure(male_w) is None and female_w:
-        male_w = female_w
     expected = {
         "hominin:heightM": male_h,
         # one value without a slash means that the sexes are not separated
         "hominin:heightF": female_h or "Not documented",
         "hominin:weightM": male_w,
+        "hominin:weightF": female_w or "Not documented",
         "hominin:brain": row[MEASURE_COLS[2]],
     }
+    pooled = not female_w and measure(male_w) is not None
+    if pooled == ("hominin:weightF" in item):
+        problems.append(f"species {sid}: hominin:weightF must exist only when the table separates the sexes")
     for key, cell in expected.items():
+        if key not in item and key == "hominin:weightF":
+            continue
         want = measure("n/a" if cell.strip() in EDITORIAL_IDS else cell)
         for lang, missing in JSON_MISSING.items():
             shown = (item.get(key) or {}).get(lang, "")
