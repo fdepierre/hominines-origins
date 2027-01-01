@@ -826,8 +826,8 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | australopithecus-ledi-geraru | *Australopithecus* sp., Ledi-Geraru (unnamed) | 2.8–2.6 Ma | Not documented (13 teeth only) | Not documented | Not documented — no associated cranium | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxon not formally named |
 | habilis | *H. habilis* | 2.4–1.4 Ma | 130–135 / 100–120 | 37 / 32 | 500–900 | Pelage → dark transition | Brown | Transitional | ⚠️ |
 | rudolfensis | *H. rudolfensis* | 2.03–1.78 Ma | Not documented | Not documented | ~750 (one skull) | Pelage → dark transition | Brown | Transitional | ⚠️ |
-| erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Black/very dark** since ~1.2 Ma | Brown | Black, curly | 🔬 MC1R |
-| georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50 / n/a | 546–775 | Dark | Brown | Dark, curly | ⚠️ |
+| erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Very dark** since ~1.2 Ma | Brown | Black (assumed); shape unknown | 🔬 MC1R |
+| georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50 / n/a | 546–775 | Dark | Brown | Dark (assumed); shape unknown | ⚠️ |
 | antecessor | *H. antecessor* | 1.2 Ma–770 ka | ~173 / ~168 (minimum; two formulas, same bone) | Not documented | ~1,000 | Dark | Brown | Dark | ⚠️ |
 | heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / 51 | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
 | naledi | *H. naledi* | 335–241 ka | ~144 (139–156), sexes not separated | ~37 (34–44), sexes not separated | 465–610 | Dark | Brown | Dark | ⚠️ |
@@ -836,7 +836,7 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / ~54 | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
-| sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ⚠️ Evolutionary inference |
+| sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark** | **Dark brown** | Black (assumed); shape unknown | ⚠️ Evolutionary inference |
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
 | sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
 | sapiens-africa-later | *H. sapiens* Africa after the main dispersal | 45–2 ka | Not documented | Not documented | Not documented | Dark (predicted in southern Africa, assumed elsewhere) | Brown (predicted in southern Africa) | Black (assumed) | 🔬 Genetic prediction, uncertain (seven genomes) |
