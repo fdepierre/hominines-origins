@@ -495,7 +495,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ***
 ## First known presence of *Homo sapiens* by region
 
-The Homo sapiens view of the timeline has one row per region (`REGIONAL_LANES` in `app/index.html`, copied by hand from this table). Regions are geographic zones, not countries. In the application they follow a geographic path that starts in Africa, not a ranking of dates or importance: Türkiye, Cyprus, the Caucasus and Iran are in West Asia, Mongolia in East Asia, and the whole island of New Guinea in Oceania. This choice is practical and takes no political position.
+The Homo sapiens view of the timeline has one row per region (`REGIONAL_LANES` in `app/index.html`, copied by hand from this table). Regions are geographic zones, not countries. In the application they follow the alphabetical order of their names, not a ranking of dates or importance: Türkiye, Cyprus, the Caucasus and Iran are in West Asia, Mongolia in East Asia, and the whole island of New Guinea in Oceania. This choice is practical and takes no political position.
 
 A date shows that humans were there. It does not show that they are the ancestors of the people who live there now. "Uncertain" (paler on the timeline) means that the date is still discussed, or that the makers of the tools are not known for certain.
 

@@ -4163,7 +4163,7 @@ const SIMPLE_TIMELINE_GROUPS = [
 ];
 
 /**
- * Homo sapiens view: one row per region. The rows follow a geographic path that starts in Africa, not a
+ * Homo sapiens view: one row per region, shown in the alphabetical order of the names (regionalLanesByName), not a
  * ranking of dates: the story is common to all of them. Regions are geographic zones, not countries.
  * `presence`: stretches of the bar. `uncertain` ones are paler: the date is still discussed, or
  * the makers of the tools are not known for certain. No stretch means no trace kept for that period. Sources of every date: section "First known presence
@@ -5362,7 +5362,7 @@ function renderPeriodPanel() {
     '<h2 class="period-panel-title">' + esc(pickLang(period.name, '')) + '</h2>' +
     '<p class="period-panel-date">' + esc(periodStartText(period)) + '</p>' +
     '<p class="period-panel-story">' + esc(pickLang(period.story, '')) + '</p>' +
-    '<ul class="period-regions">' + REGIONAL_LANES.filter(function (lane) { return period.regions[lane.id]; }).map(function (lane) {
+    '<ul class="period-regions">' + regionalLanesByName().filter(function (lane) { return period.regions[lane.id]; }).map(function (lane) {
       return '<li data-region-text="' + lane.id + '"><button type="button" data-region="' + lane.id + '">' + esc(groupLaneTimelineLabel(lane)) + '</button><p>' +
         esc(pickLang(period.regions[lane.id], '')) + '</p></li>';
     }).join('') + '</ul>' +
@@ -5403,10 +5403,20 @@ function syncSapiensPeriod() {
   });
 }
 
-/** Row models of REGIONAL_LANES, bottom row first like the other rows. */
+/**
+ * REGIONAL_LANES in the alphabetical order of the names, in the language of the app (English or French).
+ * A page translated by the browser keeps the English order: its names change after the rows are built.
+ */
+function regionalLanesByName() {
+  return REGIONAL_LANES.slice().sort(function (a, b) {
+    return groupLaneTimelineLabel(a).localeCompare(groupLaneTimelineLabel(b), currentDataLang());
+  });
+}
+
+/** Row models of the regions, bottom row first like the other rows. */
 function buildRegionalLaneModels() {
   var sapiens = SIMPLE_TIMELINE_GROUPS.find(function (g) { return g.id === 'grp-sapiens'; });
-  return REGIONAL_LANES.map(function (lane) {
+  return regionalLanesByName().map(function (lane) {
     return {
       kind: 'group',
       id: lane.id,
@@ -5581,7 +5591,7 @@ function renderCommonSapiensCard() {
     h(uiT('skinLabel', 'Skin colour')) + '<div class="common-card-figure">' + drawHumanFigure(pig) + '</div><p>' + E(pickLang(card.skin, '')) + '</p>' +
     h(uiT('cardFacts', 'What is known, and what is still debated')) + '<ul class="card-facts">' + cardFactsHtml(card.facts) + '</ul>' +
     h(uiT('cardRegions', 'See the story of a region')) +
-    '<div class="card-region-links">' + REGIONAL_LANES.map(function (lane) {
+    '<div class="card-region-links">' + regionalLanesByName().map(function (lane) {
       return '<button type="button" class="period-step" data-open-region="' + lane.id + '">' + E(groupLaneTimelineLabel(lane)) + '</button>';
     }).join('') + '</div>');
   periodButtons('period-step').forEach(function (btn) { panel.querySelector('.period-steps').appendChild(btn); });
