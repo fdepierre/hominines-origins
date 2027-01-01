@@ -4171,16 +4171,14 @@ const SIMPLE_TIMELINE_GROUPS = [
  * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
  * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
-// Known or inferred skin of the regions without a card: the tones of the sapiens-upper-paleo and sapiens-americas cards.
+// Known or inferred skin of the regions without a card: the tones of the Homo sapiens cards.
 // Basis and limits: "Skin colour of the region figures" in data/Hominins-Morphology-Pigmentation.md.
-const REGION_SKIN_DARK = '#4a2800';
+const REGION_SKIN_DARK = '#2a1000'; // one tone for "dark", in Africa as elsewhere: no source says that one region was darker
 const REGION_SKIN_MEDIUM = '#7a4a2a';
 const REGIONAL_LANES = [
   {
     id: 'reg-africa',
     memberIds: ['sapiens-africa', 'sapiens-dispersal', 'sapiens-africa-later'],
-    // The figure of this card walks out of Africa, where people still live: another one stays there, in the same colours.
-    figureLeaves: 'sapiens-dispersal',
     laneLabel: { fr: 'Afrique', en: 'Africa' },
     label: [5, 20],
     bounds: [[-19, -35], [52, 37]],
@@ -4230,7 +4228,7 @@ const REGIONAL_LANES = [
       },
       {
         from: -5000,
-        color: '#5a2e10', // same tone as the sapiens-bronze card
+        color: REGION_SKIN_DARK,
         source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
         fr: 'Peau foncée : la couleur la plus fréquente chez 54 personnes étudiées en Europe et en Asie. D’autres avaient la peau intermédiaire ou claire.',
         en: 'Dark skin: the most common colour in 54 people studied in Europe and Asia. Others had intermediate or light skin.',
@@ -4745,10 +4743,10 @@ const REGION_CARDS = {
         en: 'We wore pierced shells, probably as beads, at Blombos, South Africa, and at Taforalt, Morocco. Researchers do not know what these shells meant.',
         level: 'MODERATE_CONSENSUS', evidence: 'DIRECT_DATA',
         sources: ['d’Errico et al. (2005) 10.1016/j.jhevol.2004.09.002', 'Bouzouggar et al. (2007) 10.1073/pnas.0703877104'] },
-      { fr: 'Les objets de Border Cave ressemblent à ceux des San, un peuple d’Afrique australe. Cette façon de vivre aurait environ 44 000 ans, au lieu de 20 000 : sa date est encore discutée.',
-        en: 'The objects of Border Cave are like those of the San, a people of southern Africa. This way of life may be about 44,000 years old, not 20,000. Researchers still debate this date.',
-        level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
-        sources: ['d’Errico et al. (2012) 10.1073/pnas.1204213109', 'Villa et al. (2012) 10.1073/pnas.1202629109'] },
+      { fr: 'À Border Cave, des objets, dont des pointes en os d’environ 44 000 ans, ressemblent à ceux que des San, un peuple d’Afrique australe, ont utilisés récemment. Une équipe y voit l’origine de la culture des San. D’autres chercheurs le contestent : des peuples d’autres continents ont fabriqué des objets semblables.',
+        en: 'At Border Cave, some objects, such as bone points about 44,000 years old, are like objects that the San, a people of southern Africa, used recently. One team sees the origin of San culture in these objects. Other researchers contest this link, because peoples of other continents made similar objects.',
+        level: 'ACTIVE_DEBATE', evidence: 'INDIRECT_DATA',
+        sources: ['d’Errico et al. (2012) 10.1073/pnas.1204213109', 'Pargeter et al. (2016) 10.15184/aqy.2016.100', 'Villa et al. (2012) 10.1073/pnas.1202629109'] },
       { fr: 'L’ADN montre plusieurs groupes régionaux, avec peu de voyages lointains à la fin de la dernière période glaciaire. Les perles suggèrent des liens entre l’est et le sud, il y a 50 000 à 33 000 ans. L’ADN ancien reste rare, surtout à l’ouest et au centre.',
         en: 'DNA shows several regional groups, with few long journeys at the end of the last ice age. Beads suggest links between the east and the south, about 50,000 to 33,000 years ago. Ancient DNA remains rare, mostly in the west and the centre.',
         level: 'MODERATE_CONSENSUS', evidence: 'INDIRECT_DATA',
@@ -5436,11 +5434,11 @@ function buildRegionalLaneModels() {
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
 const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
 
-/** Milestones the current view can show. Discovery leaves out those whose debate level is not assessed yet. */
+/**
+ * Milestones the current view can show. A milestone whose debate level is not assessed yet stays visible and says so:
+ * hiding it in Discovery would leave out a larger share of Africa, South and Southeast Asia, and Oceania than of Europe.
+ */
 function eventsInView() {
-  if (timelineViewMode === 'simple') {
-    return EVENTS_DATA.filter(function (ev) { return ev['hominin:debateLevel'] !== 'UNASSESSED'; });
-  }
   return timelineViewMode !== 'sapiens' ? EVENTS_DATA : EVENTS_DATA.filter(function (ev) {
     return ev.time >= SAPIENS_VIEW_START && OTHER_SPECIES_EVENT_IDS.indexOf(ev.id) < 0;
   });
@@ -7632,7 +7630,7 @@ function drawHumanFigure(pigmentation) {
   if (skin.variant === 'spectrum' && skin.spectrumColors) {
     const sc = skin.spectrumColors;
     const dark = sc[0], mid = sc[Math.floor(sc.length/2)], light = sc[sc.length-1];
-    // Eye variants: dark eyes for dark/mid figure, light for third
+    // Never from dark to light: that order is the one of the pictures that show evolution as a march towards light skin.
     const eyeLight = pigmentation.eyes.variantColor || '#6ea0c8';
     const hairLight = pigmentation.hair.variantColor || '#d4b050';
     const oneSpeciesLbl = (typeof i18next !== 'undefined' && i18next.isInitialized)
@@ -7643,15 +7641,15 @@ function drawHumanFigure(pigmentation) {
       'aria-label="' + escapeHtmlAttr(uiT('figureSpectrumAria', 'Diversity of the species Homo sapiens')) + '">' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
-      '</svg></div>' +
-      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
-      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(mid, '#5c3317', '#4a2000', 60) +
       '</svg></div>' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(light, eyeLight, hairLight, 60) +
+      '</svg></div>' +
+      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
+      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
       '</svg></div>' +
       '<div class="human-figure-one-species-label" translate="yes">' + bandTipEscapeHtml(oneSpeciesLbl) + '</div>' +
       '</div>'
@@ -10696,6 +10694,14 @@ const DISCOVERY_SCENES = [
     en: 'Their descendants migrated south, as far as Patagonia.',
   } },
   { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
+  { id: 'sapiens-neolithic', at: -5500, arrows: [1], text: {
+    fr: 'En Chine aussi, des agriculteurs se déplacent, du fleuve Jaune vers le plateau tibétain.',
+    en: 'Farmers also moved in China, from the Yellow River towards the Tibetan Plateau.',
+  } },
+  { id: 'sapiens-africa-later', at: -5000, arrows: [0, 1], text: {
+    fr: 'En Afrique, des éleveurs gagnent l’est du continent, et d’autres groupes s’étendent vers le sud.',
+    en: 'In Africa, herders reached the east of the continent, and other groups spread towards the south.',
+  } },
   { id: 'sapiens-bronze', at: -4500 },
 ];
 
@@ -14939,7 +14945,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Très sombre (continuité africaine)",
         "en": "Very dark (African continuity)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns foncés",
@@ -15846,7 +15852,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
         "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns (prédits par l’ADN en Afrique australe)",
@@ -15894,8 +15900,8 @@ const _EMBEDDED_SPECIES = {
         }
       ],
       "hominin:debate": {
-        "fr": "La date du mode de vie proche de celui des San est discutée : ~44 ka d’après les objets de Border Cave (d’Errico et al. 2012), alors qu’on le plaçait plutôt vers 20 ka. Les liens entre régions aussi : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
-        "en": "The date of a way of life close to that of the San is discussed: ~44 ka from the Border Cave objects (d’Errico et al. 2012), whereas it was usually placed at about 20 ka. So are the links between regions: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
+        "fr": "Le lien entre les objets de Border Cave (~44 ka) et la culture des San, un peuple d’aujourd’hui, est contesté : d’Errico et al. (2012) y voient son origine, alors qu’on la plaçait plutôt vers 20 ka ; Pargeter et al. (2016) répondent que des peuples d’autres continents ont utilisé des objets semblables et que ces objets sont rares pendant les 30 000 ans qui suivent. Les liens entre régions sont aussi discutés : les perles suggèrent un réseau entre l’est et le sud de 50 à 33 ka, puis une rupture (Miller & Wang 2022). L’ADN montre des groupes régionaux stables, avec peu de déplacements lointains à la fin du Pléistocène (Lipson et al. 2022). Pour les cultures, on ne sait ni où ni quand le sorgho a d’abord été cultivé : à KG23 (Soudan), il est déjà en grande partie domestique (Barron et al. 2020). Au nord du Mali, le mil domestique est daté de ~5 à 3,9 ka, plutôt vers la fin, sur peu de tessons (Fuller et al. 2021). La route de l’expansion bantoue reste débattue.",
+        "en": "The link between the Border Cave objects (~44 ka) and the culture of the San, a people of today, is contested: d’Errico et al. (2012) see its origin there, whereas it was usually placed at about 20 ka; Pargeter et al. (2016) answer that peoples of other continents used similar objects, and that these objects are rare during the next 30,000 years. The links between regions are also discussed: beads suggest a network between east and south from 50 to 33 ka, then a break (Miller & Wang 2022). DNA shows stable regional groups, with little long-distance movement at the end of the Pleistocene (Lipson et al. 2022). For crops, neither the place nor the date of the first sorghum cultivation is known: at KG23 (Sudan) it is already largely domesticated (Barron et al. 2020). In northern Mali, domesticated millet is dated to ~5 to 3.9 ka, probably towards the end, from few sherds (Fuller et al. 2021). The route of the Bantu expansion is still debated."
       },
       "hominin:regions": [
         {
@@ -16237,6 +16243,11 @@ const _EMBEDDED_SPECIES = {
           "hominin:supports": "behavior"
         },
         {
+          "name": "Pargeter et al. (2016) 10.15184/aqy.2016.100",
+          "identifier": "10.15184/aqy.2016.100",
+          "hominin:supports": "behavior"
+        },
+        {
           "name": "Villa et al. (2012) 10.1073/pnas.1202629109",
           "identifier": "10.1073/pnas.1202629109",
           "hominin:supports": "behavior"
@@ -16335,7 +16346,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
         "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
-      "hominin:skinColor": "#4a2800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Sombres (majorité) ; pic yeux clairs vers 14–4 ka",
@@ -22484,7 +22495,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'be39e364877e';
+const DATA_VERSION = '1dd5a569c6f7';
 async function loadData() {
   let sj, ej;
   try {
@@ -22934,27 +22945,52 @@ function regionSkinNow(lane) {
   return (lane.skin || []).filter(function (x) { return !x.from || x.from <= currentTime; }).pop();
 }
 
-/** People live in this region at the date of the needle, and no card puts a figure there. */
-function regionNeedsFigure(lane) {
-  const now = function (span) { return span && span.start <= currentTime && span.end >= currentTime; };
-  const card = (lane.memberIds || []).map(speciesRecordByCatalogueId).find(now);
-  return timelineViewMode === 'sapiens' && lane.presence.some(now) &&
-    (!card || (card.id === lane.figureLeaves && movementsAtTime(card).length > 0));
+/** Where the figure of a card stands once its movements so far are done, [lat, lng]. */
+function figureRestsAt(species) {
+  const done = movementsAtTime(species);
+  if (done.length) { const end = migrationEnd(done[done.length - 1]); return [end[0], wrapLng(end[1])]; }
+  const p = (species.sites && species.sites[0]) || (species.regions && species.regions[0]);
+  return p && typeof p.lat === 'number' ? [p.lat, p.lng] : null;
 }
 
-/** Homo sapiens view: one figure above the name of each inhabited region without a card. A click does the same as its name. */
+/** Region of a point of the map. The frames overlap at their edges: the nearest name wins. */
+function regionAtPoint(at) {
+  const away = function (l) { return Math.hypot(l.label[0] - at[0], l.label[1] - at[1]); };
+  return REGIONAL_LANES.filter(function (l) {
+    return at[1] >= l.bounds[0][0] && at[0] >= l.bounds[0][1] && at[1] <= l.bounds[1][0] && at[0] <= l.bounds[1][1];
+  }).sort(function (a, b) { return away(a) - away(b); })[0];
+}
+
+/** Card of this region alone at the date of the needle, if there is one. */
+function regionCardNow(lane) {
+  return (lane.memberIds || []).map(speciesRecordByCatalogueId)
+    .find(function (s) { return s && s.start <= currentTime && s.end >= currentTime; });
+}
+
+/** In every view: people live in this region at the date of the needle, and the figure of no Homo sapiens card stands there. */
+function regionNeedsFigure(lane) {
+  const now = function (span) { return span.start <= currentTime && span.end >= currentTime; };
+  return lane.presence.some(now) && !getVisibleSpecies().some(function (s) {
+    const at = /^sapiens-/.test(s.id) && figureRestsAt(s);
+    return at && regionAtPoint(at) === lane;
+  });
+}
+
+/** One figure in each inhabited region where no card puts one. A click frames the region in the Homo sapiens view, and opens the common card in the others. */
 function syncRegionFigures() {
   if (!mapLibreMap) return;
   REGIONAL_LANES.forEach(function (lane) {
     const shown = regionFigures.get(lane.id);
-    const card = lane.figureLeaves && speciesRecordByCatalogueId(lane.figureLeaves);
     const at = lane.figureAt || lane.label;
     if (!regionNeedsFigure(lane)) {
       if (shown) { shown.remove(); regionFigures.delete(lane.id); }
       return;
     }
-    const name = groupLaneTimelineLabel(lane) ;
-    const skin = card ? null : regionSkinNow(lane);
+    // Beside other species, the name of ours comes first.
+    const name = (timelineViewMode === 'sapiens' ? '' : 'Homo sapiens, ') + groupLaneTimelineLabel(lane);
+    const skin = regionSkinNow(lane);
+    // Without a colour of its own, the region takes that of its card, whose figure is away.
+    const card = skin ? null : regionCardNow(lane);
     const color = card ? mapWalkingSkinColor(card) : skin.color;
     const title = skin ? name + '\n' + pickLang(skin, '') : name;
     const paint = function (el) {
@@ -22970,7 +23006,14 @@ function syncRegionFigures() {
     el.type = 'button';
     el.className = 'region-figure';
     el.dataset.regionId = lane.id;
-    el.addEventListener('click', function (e) { e.stopPropagation(); zoomToRegion(lane.id); });
+    el.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (timelineViewMode === 'sapiens') { zoomToRegion(lane.id); return; }
+      const species = !isPlaying && getVisibleSpecies().filter(usesCommonCard).pop();
+      if (!species) return;
+      selectSpecies(species);
+      if (isMobileViewport()) document.getElementById('tab-detail').click();
+    });
     regionFigures.set(lane.id, new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, -12] })
       .setLngLat([at[1], at[0]]).addTo(mapLibreMap));
     paint(el); // after MapLibre, which sets its own label

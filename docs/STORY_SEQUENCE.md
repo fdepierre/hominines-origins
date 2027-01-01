@@ -51,7 +51,7 @@ Consequences:
 
 Arrows are written below as `species id / index` in `hominin:migrations`.
 
-## Discovery: 20 scenes
+## Discovery: 22 scenes
 
 Coded. "Own" means the `hominin:storyText` of the species; the other texts are in `DISCOVERY_SCENES`.
 
@@ -76,7 +76,9 @@ Coded. "Own" means the `hominin:storyText` of the species; the other texts are i
 | 17 | 23,000 | From Siberia to America | own | `sapiens-americas / 0` |
 | 18 | 13,000 | Then south, to Patagonia | scene | `sapiens-americas / 3`, `/ 5` |
 | 19 | 9,000 | Farming begins separately in several regions | own | `sapiens-neolithic / 0` |
-| 20 | 4,500 | One single species, all over the Earth | own | none |
+| 20 | 5,500 | Farmers also move in China | scene | `sapiens-neolithic / 1` |
+| 21 | 5,000 | Herders and other groups move in Africa | scene | `sapiens-africa-later / 0`, `/ 1` |
+| 22 | 4,500 | One single species, all over the Earth | own | none |
 
 The arrows drawn are those of the scenes already told.
 The arrows of a scene appear together, with its first words. Those of *Homo sapiens* stay to the end as thin lines;
