@@ -238,6 +238,17 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Moreno et al. (2019) — A late Pleistocene human footprint from the Pilauco archaeological site, northern Patagonia, Chile | 10.1371/journal.pone.0213572 | Pilauco footprint, ~15.6 ka |
 | Rasmussen et al. (2014) — The genome of a Late Pleistocene human from a Clovis burial site in western Montana | 10.1038/nature13025 | Genome of the Anzick child |
 | Hofmanová et al. (2016) — Early farmers from across Europe directly descended from Neolithic Aegeans | 10.1073/pnas.1523951113 | Early European farmers from the Aegean |
+| Shipton et al. (2018) — 78,000-year-old record of Middle and Later Stone Age innovation in an East African tropical forest | 10.1038/s41467-018-04057-3 | Panga ya Saidi, ornaments |
+| Grine et al. (2007) — Late Pleistocene human skull from Hofmeyr, South Africa, and modern human origins | 10.1126/science.1136294 | Hofmeyr skull |
+| Cerasoni et al. (2023) — Human interactions with tropical environments over the last 14,000 years at Iho Eleru, Nigeria | 10.1016/j.isci.2023.106153 | Iho Eleru, life in the forest |
+| Harvati et al. (2011) — The Later Stone Age Calvaria from Iwo Eleru, Nigeria: Morphology and Chronology | 10.1371/journal.pone.0024024 | Iho Eleru, burial |
+| Fujita et al. (2016) — Advanced maritime adaptation in the western Pacific coastal region extends back to 35,000–30,000 years before present | 10.1073/pnas.1607857113 | Sakitari Cave, fish hooks |
+| Xhauflair et al. (2023) — The invisible plant technology of Prehistoric Southeast Asia | 10.1371/journal.pone.0281415 | Tabon Cave, plant fibres |
+| Aceituno et al. (2024) — The peopling of Amazonia: Chrono-stratigraphic evidence from Serranía La Lindosa | 10.1016/j.quascirev.2024.108522 | La Lindosa, dates |
+| Morcote-Ríos et al. (2021) — Colonisation and early peopling of the Colombian Amazon during the Late Pleistocene and the Early Holocene | 10.1016/j.quaint.2020.04.026 | La Lindosa, food |
+| Daly et al. (2021) — Herded and hunted goat genomes from the dawn of domestication in the Zagros Mountains | 10.1073/pnas.2100901118 | Ganj Dareh, goats |
+| Seong et al. (2025) — review of the early Upper Palaeolithic dates of Korea | 10.1017/rdc.2024.138 | Suyanggae, tanged points |
+| Slack et al. (2024) — excavations at Juukan 2 | 10.1016/j.quascirev.2024.108823 | Juukan 2, Pilbara |
 
 ---
 
