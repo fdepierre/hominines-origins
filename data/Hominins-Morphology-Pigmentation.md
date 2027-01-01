@@ -45,6 +45,18 @@
 > Upper Palaeolithic section. Many sources were read as abstracts or through an
 > extraction tool (marked in the references) — 28 December 2026.
 >
+> **Map figures:** the skin colour of a figure follows the date for *H. erectus* (dark from
+> ~1.2 Ma) and, for the Bronze and Iron Ages, the most frequent colour in the article
+> cited.[^17] The mixing of Neanderthals and *H. sapiens* is shown on the map with its
+> exact place given as unknown (section “Meeting shown on the map”). Debate levels are
+> unchanged — 28 December 2026.
+>
+> **Section added:** 7b3 covers Africa between 45 and 2 ka, a period the catalogue left
+> empty, with two sourced movements. Sources were read as abstracts or through an
+> extraction tool, not in full (marked in the references) — 28 December 2026.
+> **Completed on 30 December 2026:** beginnings of food production, limit of the skin
+> colour prediction, dates of the Bantu expansion.
+>
 > **Section added:** 7b2 covers *H. sapiens* between 100 and 45 ka, a period that the
 > catalogue left empty after the Levant section. Several sources were read as abstracts
 > only (marked in the references) — 26 December 2026.
@@ -58,7 +70,18 @@
 > is by Ju & Mathieson, not Ju & Kelleher; the 2025 one is now cited by its first
 > author, Perretti, instead of Ghirotto (checked against Crossref) — 27 December 2026.
 >
-> **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
+> **Movements added:** fifteen sourced movements in Africa, Asia and Oceania, two of them
+> in active debate. Sources were read as passages through an extraction tool, not line by
+> line — 30 December 2026.
+>
+> **Movements added:** four movements in eastern Asia, all in active debate: Southeast Asia
+>
+> **Last *H. sapiens* card made worldwide:** section 7f now covers every region.
+> European heights stay here and leave the card — 31 December 2026.
+to East Asia, the Altai to Mongolia, Korea to Japan, and Taiwan to the Philippines.
+Sources were read as passages through an extraction tool — 31 December 2026.
+
+**Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
 > DOI 10.1073/pnas.2502158122) — 23 September 2026.
@@ -89,6 +112,21 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Debate:** Truly bipedal hominin status contested (Wolpoff et al. 2002; Macchiarelli et al. 2020). Exact phylogenetic position undecided — pre-hominin or simple Miocene great ape?
 
 **2026 update — two competing analyses of the same femur (TM 266-01-063):** Williams et al. (*Science Advances*, 2026)[^T2b] applied morphometric analysis to the femur and identified three features — a femoral tubercle at the iliofemoral ligament attachment, strong femoral antetorsion, and a derived gluteal complex morphology — which the authors argue are found exclusively in bipedal hominins. They interpret TM 266-01-063 as consistent with non-obligatory terrestrial bipedalism. An earlier peer-reviewed analysis by Cazenave and co-workers, including Macchiarelli and Wood (*Journal of Human Evolution*, 2025),[^T2c] replying to Daver et al. (2022), concluded that the postcranial evidence does not support habitual bipedalism. It predates Williams et al. and therefore does not answer that study. The two studies examine the same specimen and reach opposing conclusions; no consensus has emerged. Status: ACTIVE_DEBATE / INDIRECT_DATA (tokens unchanged).
+
+***
+## 0a2. *Orrorin tugenensis* — ~6 to 5.7 million years
+<!-- catalogue-id: orrorin-tugenensis -->
+**Phylogeny:** Known from the Lukeino Formation, Tugen Hills, Kenya: three incomplete femora, a curved finger bone, other limb remains, teeth and jaw fragments. Richmond & Jungers read it as a basal hominin, no closer to *Homo* than *Australopithecus*.[^OR1]
+
+**Chronology:** the formation is dated to ~6.0–5.7 Ma.[^OR1]
+
+**Biometrics:** weight ~36 kg (30–42.5) from two specimens, with a human (bipedal) reference sample; an ape reference would give more.[^T3b] Height and brain volume are not documented here.
+
+**Morphology:** the shape of femur BAR 1002'00 resembles *Australopithecus* and *Paranthropus* and supports bipedalism.[^OR1] A later shape analysis places it between Miocene apes and australopiths.[^OR2]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Same assumption as for Toumaï: fur over lightly pigmented skin.
+
+**Debate:** how often it walked upright, and how it is related to later hominins.
 
 ***
 ## 0b. *Ardipithecus ramidus* — ~4.4 million years
@@ -212,6 +250,21 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **2026 behaviour updates:** iron-oxide residues on three bone smoothers from Salzgitter-Lebenstedt (Germany, >51 ka) are interpreted as ochre-assisted hide processing.[^NE1] A new individual from Shanidar Cave (~75 ka) is interpreted as supporting complex mortuary behaviour; the wooden-spear origin of its scapula injury is indirect evidence only.[^NE2]
 
 ***
+## 2b. *Homo rudolfensis* — ~2.03 to 1.78 million years
+<!-- catalogue-id: rudolfensis -->
+**Phylogeny:** Built around skull KNM-ER 1470 (Koobi Fora, Kenya). Leakey et al. link KNM-ER 62000, 62003 and 60000 to it, but urge caution on the name until OH 7, the type of *H. habilis*, is better understood.[^RU1] Spoor et al. (2015) find the OH 7 jaw incompatible with *H. rudolfensis* (abstract only read).[^HB2] Antón prefers "1470 group".[^RU2]
+
+**Chronology:** KNM-ER 1470 is ~2.03 Ma; KNM-ER 62000 and 62003 are 1.95–1.90 Ma; KNM-ER 60000 is 1.87–1.78 Ma.[^RU1] The Uraha jaw (UR 501, Malawi), attributed to the species by some,[^RU3] would extend it to ~2.5–2.3 Ma; its species is disputed[^RU4] and it may be as young as 1.9 Ma.[^RU2] The timeline bar keeps the Koobi Fora fossils only.
+
+**Biometrics:** brain volume ~750 cm³, from one skull.[^RU2] Height and weight are not documented: no limb bone is definitively associated.[^T3b]
+
+**Morphology:** flat face, cheekbones set forward.[^RU1][^RU2]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Same assumption as for *H. habilis*, its contemporary.
+
+**Debate:** separate species, or variation within one species of early *Homo*.
+
+***
 ## 5b. *Homo antecessor* — ~1.2 million to 770,000 years
 <!-- catalogue-id: antecessor -->
 **Phylogeny:** Discovered 1994–1997 at Atapuerca (Spain; Sima del Elefante and Gran Dolina TD6). Long considered a candidate for the common ancestor of Neanderthals and *Sapiens*. This interpretation is **revised in 2026** by Hublin et al. in light of the Thomas Quarry I fossils (Morocco, 773 ka), which now occupy this basal position.[^T5][^T6]
@@ -251,13 +304,28 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Debate:** the distinct-species reading now dominates over a pathology of *H. sapiens*.[^FL1] The exact ancestor, an insular *H. erectus* or an older lineage, is still discussed.
 
 ***
+## 5e. *Homo luzonensis* — minimum ages ~134,000 to ~50,000 years
+<!-- catalogue-id: homo-luzonensis -->
+**Phylogeny:** Named in 2019 from thirteen remains of at least three individuals, Callao Cave, Luzon, Philippines.[^LZ1] Dental and cladistic studies favour descent from Asian *H. erectus*;[^LZ3][^LZ4] a link with *Australopithecus* or early *Homo* is not excluded, as the fossils are too few to conclude.[^LZ4]
+
+**Chronology:** minimum uranium-series ages of 134 ± 14 ka (tooth CCH9), 66.7 ± 1 ka (CCH1) and 49.2 ± 1.8 ka (CCH6a). Grün & Stringer consider that all the remains are probably of similar age.[^LZ2] The timeline bar covers these minimum ages, not the lifespan of the species.
+
+**Biometrics:** height, weight and brain volume are not documented.
+
+**Morphology:** very small molars with simplified crowns; hand and foot bones recall *Australopithecus*.[^LZ4]
+
+**Pigmentation ⚠️ Evolutionary inference:** No DNA. Dark skin and brown eyes are inferred for a tropical island hominin.
+
+**Debate:** its ancestry and its real age.
+
+***
 ## 6. Denisovans — ~400,000 to ~30,000 years
 <!-- catalogue-id: denisovan -->
 **Phylogeny:** Sister species of the Neanderthals; 3–5% Denisovan DNA persists in present-day Asian and Oceanian populations. Until 2025, known only from tiny fragments (a finger bone, teeth). In **June 2025**, Fu Qiaomei et al. (*Science* and *Cell*, Beijing) identified the "Dragon Man" skull (Harbin, China, ~146,000 years) as Denisovan via ancient proteomics and mitochondrial DNA.[^11][^12][^13][^14]
 
 **Biometrics:** estimated male height >180 cm; estimated lean mass ~100 kg (Bence Viola, University of Toronto, 2025); brain volume high, estimated ≥ *H. sapiens*.
 
-**Morphology (Dragon Man, 2025):** large, massive skull; prominent brow ridges; rounded nose; flat cheekbones; large mouth; unusually large molars, distinct from Neanderthals. The Xiahe (Tibet) and Penghu (Taiwan) jaws: very robust, chinless.
+**Morphology (Dragon Man, 2025):** large, massive skull; prominent brow ridges; rounded nose; flat cheekbones; large mouth; unusually large molars, distinct from Neanderthals. The Xiahe (Tibetan Plateau) and Penghu (Taiwan) jaws: very robust, chinless.
 
 **Pigmentation ✅ Direct DNA:** dark skin, dark eyes, dark hair — all directly supported by ancient DNA.[^12]
 
@@ -320,6 +388,23 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 **Pigmentation ⚠️ Evolutionary inference:** No genome from this period. Dark skin is inferred from African continuity.[^2] Two high-coverage *H. sapiens* genomes from Europe, dated to about its end (~45 ka), carry no variant linked to light skin or light hair.[^OA10]
 
 **Debate:** when the main dispersal began. Genetic and ecological work places the expansion ancestral to living non-Africans at ~50 ka,[^OA1] and the shared Neanderthal admixture at 45–49 ka; older remains outside Africa would then belong to other populations.[^OA10] The sites above, and artefacts at Madjedbebe (Australia) dated to ~65 ka,[^OA11] point to earlier arrivals. O’Connell et al. (2018) judge the evidence for *H. sapiens* in Southeast Asia and Sahul before 50 ka not compelling: possible displacement of artefacts at Madjedbebe, uncertain original position of the Lida Ajer teeth, and questions about the first Tam Pà Ling skull.[^OA12] That critique predates the 2023 Tam Pà Ling study. If the early dates hold, these groups left little or no detectable ancestry in living people.[^OA1][^OA4] Status: ACTIVE_DEBATE / INDIRECT_DATA.
+
+***
+## 7b3. *Homo sapiens* — Africa after the main dispersal — 45,000 to 2,000 years
+<!-- catalogue-id: sapiens-africa-later -->
+**Phylogeny:** *H. sapiens* only, in several regional populations. Ancient DNA from eastern and south-central Africa describes three deep ancestries (eastern, central and southern) that had met by about 80–20 ka, then a stable structure with little long-distance gene flow. Individuals from Mlambalasi (Tanzania, ~20–17 ka) and Hora 1 (Malawi, ~17–14 ka) are dated indirectly.[^AF2] Southern Africa was a long-standing refugium: 28 individuals dated 10,200 to 150 years ago show admixture from eastern and western Africa only from about 1.3 ka.[^AF1] At Taforalt (Morocco, ~15 ka) ancestry is about two-thirds related to the Levant and one-third to sub-Saharan Africa; no known African group, ancient or present-day, is a good match for the second part.[^AF4] Four young people of Shum Laka (Cameroon, ~8 and ~3 ka, about 4 to 15 years old) are closest to present-day hunter-gatherers of western Central Africa. Today's western Cameroonians and Bantu speakers do not descend substantially from the population they represent, and the study neither supports nor contradicts a Bantu homeland in that area.[^AF3] The Hofmeyr skull (South Africa, 36.2 ± 3.3 ka, measured on the sediment inside it) is modern with some archaic traits. In shape and measurements it is closest to Upper Palaeolithic Eurasians, a comparison with only four or five skulls; this is a resemblance, not proof of descent.[^AF7]
+
+**Chronology:** the two limits are catalogue conventions. Africa was occupied without interruption; 45 ka is the end of section 7b2 and 2 ka the end of the catalogue.
+
+**Behaviour:** the Later Stone Age appears at Border Cave at 44–42 ka.[^OA7] Its organic objects (bone points, digging stick, beads) recall those of the San, about 44 ka ago instead of the 20 ka usually proposed.[^AF6] Ostrich eggshell beads suggest a network between eastern and southern Africa from about 50 to 33 ka, then a break.[^AF5] At Gobero (Niger), about 200 burials record fishers and hunters beside a Saharan lake (~9.7–8.2 ka), then a second population (~7.2–4.5 ka) with some cattle.[^AF8]
+
+**Food production:** it starts at different dates and in different ways. In northern Morocco, the first farmers of Kaf Taht el-Ghar (~7.4 ka) had mostly European Neolithic ancestry, most likely from southern Iberia, mixed with local ancestry (15–27%); at Ifri n'Amr o'Moussa, local groups took up some of these practices without mixing.[^AF17] At Takarkori (Libya), fat residues show that herders processed milk in pottery at ~7.2–5.8 ka;[^AF13] this shows the use of milk, not that it was drunk fresh. At KG23 (eastern Sudan, ~5.7–4.9 ka, perhaps less because the dates are on wood charcoal), about 73% of the identified sorghum spikelets are of the domesticated type, beside wild ones, in 12 sherds.[^AF14] An earlier study of impressions found fewer.[^AF15] The place and date of the first cultivation are unknown, and KG23 is not claimed as the origin.[^AF14] In northern Mali (MK36), domesticated pearl millet is dated to ~5–3.9 ka, probably in the later part, from few sherds and beside wild forms.[^AF16]
+
+**Biometrics:** no mean for the continent. One site is not a mean: the first people of Gobero were tall, approaching two metres.[^AF8]
+
+**Pigmentation 🔬 Genetic prediction:** variants for high skin pigmentation and for brown eyes were fixed in the seven complete ancient genomes of southern Africa.[^AF1] The main text of that study does not say which variants were used; its supplementary data were not read. This prediction is uncertain: a review reports that models built on European populations were entirely ineffective for the present-day southern African populations studied.[^AF18] Hair is not reported. Elsewhere on the continent dark skin is assumed. This does not describe one African colour: skin colour varies more in Africa than on any other continent today, and KhoeSan groups have lighter skin than equatorial Africans.[^AF12] One skin-lightening allele of *SLC24A5* reached them only within the last 2,000 years.[^AF11]
+
+**Debate:** date of the San-like way of life, links between regions, first cultivation of sorghum and millet, route of the Bantu expansion. Ancient DNA is scarce, most of all in western and central Africa. Status: MODERATE_CONSENSUS / INDIRECT_DATA.
 
 ***
 ## 7c. *Homo sapiens* — Upper Palaeolithic — 45,000 to 14,000 years
@@ -390,13 +475,282 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ***
 ## 7f. *Homo sapiens* — Bronze and Iron Age — 5,000 to 2,000 years
 <!-- catalogue-id: sapiens-bronze -->
-**Phylogeny:** A period of large migrations and population replacements in Eurasia, documented by 101 ancient genomes.[^BR1]
+**Phylogeny:** A period of large migrations and population replacements in Eurasia, documented by 101 ancient genomes.[^BR1] The card covers all regions of the world, not Eurasia alone; movements in Africa and the Pacific are in "Movements shown on the map".
 
-**Biometrics:** Bronze Age means are ~167 cm for men[^UP3][^NL2] and ~156 cm for women.[^NL2] The Iron Age sample in the same study has only seven individuals (~166 and ~158 cm).[^NL2] These figures concern Europe.
+**Ways of life, by region:** the card shows one point per region where a place could be sourced. Dates are rounded and no region is "ahead" of another.
 
-**Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world.
+- *Writing:* proto-cuneiform signs on clay at Uruk, southern Iraq, ~3350–3000 BC;[^BR2] inscribed bones at Yinxu, China, ~3.2 ka;[^BR3] painted signs at San Bartolo, Guatemala, 300–200 BC.[^BR4] These are not presented as the only or the first places of writing: the last article says that no single place of Mesoamerica can claim its origin.
+- *Metals:* gold beads at Jiskairumoko, Peru, ~4 ka;[^BR5] bronze in the graves of Ban Chiang, Thailand, ~3 ka, or ~4 ka for another team (chronology, `ban-chiang`, active debate).[^BR6]
+- *Cities and monuments:* Lothagam North, Kenya;[^PE12] Ur, Iraq;[^PE13] Mohenjo-daro, Pakistan;[^PE15] Caballete, Peru;[^PE19] Stonehenge, England (chronology, `stonehenge`). Limits: "Periods shared by all regions" and the chronology.
+- *Sea journeys:* arrival at Teouma, Vanuatu, ~3 ka.[^PE18]
+- *Trade:* proteins in dental tartar from Megiddo, southern Levant, 17th–15th centuries BC, point to turmeric and soya, foods from South or East Asia. One individual carries both; the banana from Tel Erani rests on two peptides.[^BR7]
+- *Herding, hunting and fishing:* wheat and millet of mobile herders in Kazakhstan;[^PE14] foragers of Lake Baikal until ~4 ka or later;[^PE3] possible reindeer harness at Ust'-Polui, Siberia (chronology, `ust-polui`). No coordinates were found for the Kazakh sites, so Central Asia has a region and no point.
 
-**Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed.
+**Biometrics:** the card gives no height or weight, because no worldwide mean exists and the application does not compare regions. A study of 18,457 statures from 783 sites covers Europe and Asia only; it links better technology with denser populations, not with taller people (abstract read).[^BR8] Regional trends differ, and in some regions height fell before farming.[^BR9] For Europe alone, Bronze Age means are ~167 cm for men[^UP3][^NL2] and ~156 cm for women.[^NL2] The Iron Age sample in the same study has only seven individuals (~166 and ~158 cm).[^NL2] These figures concern Europe and are not shown in the application. The weight formerly shown (~65–70 kg) had no source and was removed.
+
+**Pigmentation ✅ Direct DNA:** in Europe, the light-skin variant of *SLC24A5* was close to fixation by the Bronze Age. The blue-eye variant was at intermediate frequency there and absent from the Pontic-Caspian steppe groups studied.[^BR1] These results concern Europe and the steppe, not the whole world. A 2025 study with another method predicts dark skin more often: of 43 Bronze Age individuals from Europe and Asia, 22 are dark, 15 intermediate and 6 light; of 11 Iron Age individuals, 6, 3 and 2.[^17] In the same study, eyes are dark in 39 of 55 Bronze Age individuals and light in 16; hair is dark in 49 of 64.[^17] The two results are not reconciled here. The figure on the map uses dark, the most frequent colour in that study; its authors note that their category boundaries are partly arbitrary and that skin is predicted less surely than eyes or hair.
+
+**Debate:** the respective roles of selection, drift and migration in skin lightening are still discussed. The 2025 study gives gene flow the main role and sees a possible adaptive value.[^17]
+
+***
+## First known presence of *Homo sapiens* by region
+
+The Homo sapiens view of the timeline has one row per region (`REGIONAL_LANES` in `app/index.html`, copied by hand from this table). Regions are geographic zones, not countries. In the application they follow a geographic path that starts in Africa, not a ranking of dates or importance: Türkiye, Cyprus, the Caucasus and Iran are in West Asia, Mongolia in East Asia, and the whole island of New Guinea in Oceania. This choice is practical and takes no political position.
+
+A date shows that humans were there. It does not show that they are the ancestors of the people who live there now. "Uncertain" (paler on the timeline) means that the date is still discussed, or that the makers of the tools are not known for certain.
+
+| Region | Uncertain | Known from | Basis and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|---|---|
+| Africa | — | 315 ka | Jebel Irhoud, Morocco (section 7). | See section 7 | See section 7 | Section 7 |
+| West Asia | 55–43 ka | 130–90 ka, then 43 ka | Skhul and Qafzeh (section 7b). Manot, Israel: one skull, 54.7 ± 5.5 ka from its calcite crust. This is a minimum age: the skull may be older. It lay on the cave surface, with no artefacts.[^RP8][^RP9] Ksâr ‘Akil, Lebanon: the "Egbert" skeleton, modern human, 43.2–42.9 ka from shells of its layer; the fossil is lost. An older maxilla there ("Ethelruda") would be above 45.9 ka. Another team finds ages 3,000 to 4,000 years younger for these layers. No trace is kept here between 90 and 55 ka. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA6][^RP1][^RP8][^RP9] |
+| Southeast Asia | 86–50 ka | 50 ka | Tam Pà Ling and Lida Ajer. A critique finds the evidence before 50 ka not compelling (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA4][^OA5][^OA12] |
+| South Asia | 80–48 ka | 48 ka | Dhaba, India: tools from ~80 ka, no human remains; "likely" *H. sapiens* for the authors. Fa-Hien Lena, Sri Lanka: occupation from ~48 ka; the human remains found there are more recent (~30.6 ka, uncalibrated radiocarbon) and dated indirectly. | Not evaluated: one study for each date | INDIRECT_DATA | [^RP2][^RP3] |
+| Oceania | 65–50 ka | 50 ka | Madjedbebe, Australia, ~65 ka, contested (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA11][^OA12] |
+| Europe | — | 47.5 ka | Ranis, Germany: chronology row `sapiens-europe`. | See chronology | See chronology | Chronology, `sapiens-europe` |
+| Central Asia | 45–11 ka | 11 ka | Ushbulak, Kazakhstan: Initial Upper Palaeolithic tools, ~45–35 ka in the 2017 report, since dated to ~45–39 ka (chronology: `ushbulak`), no human remains reported and no species named. Obishir-5, Kyrgyzstan: a child's milk tooth in layer 2, placed at ~13–7 ka by comparison with other sites; 11 ka is a rounded value within that range. | Not evaluated: short field reports | INDIRECT_DATA | [^RP4][^RP5] |
+| East Asia | 45–40 ka | 40 ka | Tolbor-16, Mongolia: tools at 45.6–42.5 ka, no human remains; *H. sapiens* is the more likely maker for the authors, who do not exclude others. Tianyuan, China: skeleton, bone dated directly to 40.3 ± 0.8 ka (~42–39 ka for the layer). | MODERATE_CONSENSUS from 40 ka | DIRECT_DATA from 40 ka | [^RP6][^RP7] |
+| North Asia (Siberia) | — | 45 ka | Ust'-Ishim: femur dated directly, genome read. | MODERATE_CONSENSUS | DIRECT_DATA | [^UP2] |
+| Americas | 23.5–13.5 ka | 13.5 ka | Section 7c2. | See section 7c2 | See section 7c2 | Section 7c2 |
+
+### Skin colour of the region figures
+
+A figure stands for each inhabited region of the Homo sapiens view. Where no species card gives its colours, it takes the colour below (`skin` in `REGIONAL_LANES`). There are only two tones: dark, and intermediate. A tone is a drawing choice, not a measurement, and one figure cannot show the diversity of a region. The colour describes past people; it says nothing about the ancestry of the people who live there now. No debate level is given: these inferences are ours, and no synthesis evaluates them region by region.
+
+| Region | Dates | Tone | Basis | Known or inferred | Sources |
+|---|---|---|---|---|---|
+| West Asia | from 55 ka | Dark | Neolithic individuals of Iran and Türkiye: only dark phenotypes predicted. | Predicted from DNA for these; inferred for other places and dates | [^17] |
+| Europe | 47.5–45 ka | Dark | Before the first card of the region. Almost all the 12 Palaeolithic individuals with a skin estimate (about 45–13 ka) are predicted dark. | Inferred | [^17] |
+| Europe | from 5 ka | Dark, lighter tone | The last card is worldwide and no longer stands for Europe. Dark is the most frequent of the predicted colours in 54 individuals of Europe and Asia; intermediate and light are present. The other study read gives a different picture (section 7f). | Predicted from DNA for these; inferred elsewhere | [^17] |
+| Central Asia | 45–6 ka | Dark | No ancient genome used. Almost all the 12 Palaeolithic individuals with a skin estimate, from Europe and Siberia, are predicted dark. | Inferred | [^17] |
+| Central Asia | from 6 ka | Intermediate | Kazakhstan: intermediate skin in the Copper Age, dark and intermediate in the Iron Age, in a few individuals. | Predicted from DNA for these; inferred elsewhere | [^17] |
+| North Asia (Siberia) | from 45 ka | Dark | Ust'-Ishim, one individual: dark to black. | Predicted from DNA for him; inferred afterwards | [^17] |
+| South Asia | from 80 ka | Dark | Alleles associated with dark skin in South Asians today lie on haplotypes closely related or identical to those of Africa. The authors also consider that selection kept them. | Inferred | [^SK1] |
+| East Asia | 45–15 ka | Dark | The start of selection for the *OCA2* His615Arg variant, which lightens skin, is estimated at 15.2 ka (95% CI 12.8–18.8 ka). Another method gives 10.7 ka (8.1–15.8 ka). Both use the DNA of living people. | Inferred | [^SK2] |
+| East Asia | from 15 ka | Intermediate | The same variant then becomes more frequent. The change was gradual and its pace is not known. | Inferred | [^SK2] |
+| Southeast Asia | from 86 ka | Dark | The same variant is much rarer in Austro-Asiatic groups (21.3% in a sample from Cambodia). The authors suggest that their skin type may be that of the first modern humans of eastern Asia. Among the least certain rows. | Inferred | [^SK2] |
+| Oceania | from 65 ka | Dark | Same finding as for South Asia, in Australo-Melanesian populations. Another study finds high frequencies of ancestral alleles in Island Melanesians, but draws no strong conclusion about dark pigmentation. | Inferred | [^SK1][^SK3] |
+
+**Older claims not drawn:** fossils from Misliya (West Asia) and Fuyan (East Asia) have been presented as older and their age is contested. They are not evaluated here.
+
+***
+## Periods shared by all regions
+
+The Homo sapiens view tells one story in four periods, for all regions together (`SAPIENS_PERIODS` in `app/index.html`, copied by hand from these tables). The periods are a reading aid chosen for this application, not an established scientific division. Only a beginning is given: the earliest date kept here, in any region. They overlap, and farming began at very different dates. No region or way of life is "ahead" of another, and the names of European periods are not used.
+
+Each text names a subregion with some of today's countries, then the site and its country. These subregions are plain landmarks, without strict limits: Ranis and Blätterhöhle are placed in Western Europe, though Ranis is often said to be in Central Europe. "Etc." means that the list is not complete. For finds in the Levant, the texts of the application name the site and "the Levant", with the full list of today's countries and territories of the region, instead of a single country; this document keeps the precise location given by the articles. A region without a source kept here says so. Living in a place does not make people the ancestors of those who live there now. "Living in larger communities" describes the growth of settlements; it is not an estimate of population. The articles below were read in the relevant passages of the full text, not in full, unless stated.
+
+The common text says "we, *Homo sapiens*" and recalls the hominin species born before us. "We" means the species as a whole: it does not make the people of a site the ancestors of a reader. The species named and their dates are those of their own sections: *H. habilis* and *H. erectus* appear long before us, *H. naledi* (335–241 ka) and the Neanderthals (from 400 ka) live when the story begins, and the last other species known here disappear before the third period. "We had children with them" rests on ancient DNA (Neanderthal and Denisovan sections, and "Movements shown on the map").
+
+Sentences that go with an arrow rest on the row of that movement in "Movements shown on the map": its date, level and reservation apply. The order of the scenes is in `docs/STORY_SEQUENCE.md`.
+
+**1. Born in Africa (from 315 ka).** Jebel Irhoud, then Omo Kibish and Herto (section 7). No trace is kept here for the other regions; Misliya and Fuyan are contested (see above).
+
+**2. Settling the whole Earth (from 130 ka).** Dates, limits and levels are those of the table above. Africa: Blombos beads (chronology, `blombos-beads`).
+
+**3. Farming and herding (from 11.7 ka).** At least 11 independent centres of domestication are recognised; the number varies with authors.[^NL3]
+
+| Region | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Africa | Takarkori, Libya: milk used by herders in the fifth millennium BC, processed in pots; not proof that it was drunk. KG23, Sudan, ~5.7–4.9 ka: domestic and wild sorghum together; not proof of a place of origin. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF13][^AF14][^AF15] |
+| West Asia | Still-wild cereals grown at 11.7–10.7 ka; goats and sheep managed at Aşıklı Höyük from ~10.4 ka. | See chronology | See chronology | Chronology, `first-farming`, `domestication` |
+| Europe | Farmers related to those of Anatolia arrive from ~9 ka; hunter-gatherers and farmers share Blätterhöhle ~6–5 ka. | See chronology | See chronology | Chronology, `blatterhohle`; section "Movements shown on the map" |
+| Central Asia | Botai, Kazakhstan, ~5.5 ka: an economy based on horses. Whether they were herded or hunted is debated. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE1][^PE2] |
+| North Asia (Siberia) | Lake Baikal, ~8–4 ka: foragers live on deer, fish and seal; no agriculture. Dates on humans and dogs may be too old, because of old carbon in the fish. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE3] |
+| South Asia | Mehrgarh, Pakistan: the cemetery begins at 5200–4900 BC, not ~8000 BC. The date is that of a cemetery, not of all South Asia; a local invention is not excluded. | ACTIVE_DEBATE | DIRECT_DATA | [^PE4] |
+| East Asia | Millet grown in northern China from at least 8300 BC, before full domestication. Rice in the lower Yangtze: ~9.4 ka for this team; other teams give ~11 ka or ~6 ka. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE5][^PE6] |
+| Southeast Asia | Timor and Alor: diets move from the coast to the forest after ~20 ka. 26 individuals, only one for the earliest date. A correction to this article concerns a supplementary figure. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE7] |
+| Oceania | Kuk, New Guinea: growing on mounds is unequivocal from ~7–6.4 ka;[^PE8] yams and bananas are grown there from ~6.8 ka.[^PE9] An older phase, ~10 ka, is debated and not used. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE8][^PE9] |
+| Americas | Llanos de Moxos, Bolivia: phytoliths of manioc (~10.35 ka) and squash (~10.25 ka); local domestication is not shown. Balsas valley, Mexico: maize ~8.7 ka, from starch and phytoliths, not cobs. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE10][^PE11] |
+
+**4. Living in larger communities (from 5 ka).** Cities may begin earlier in Mesopotamia (6–5 ka, debated); 5 ka is a rounded reading aid.
+
+| Region | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Africa | Lothagam North, Kenya, ~5 ka: a large cemetery built by herders, without signs of hierarchy (one main study). Northern Mali, ~4.5 ka, approximate: pearl millet becomes domestic. | Not evaluated (Lothagam); MODERATE_CONSENSUS (millet) | DIRECT_DATA | [^PE12][^AF16] |
+| West Asia | Ur, Iraq: suburbs from ~5 ka, widest at ~4–3.8 ka. Areas come mostly from sherds collected on the surface (read in full). | Not evaluated: one main study | INDIRECT_DATA | [^PE13] |
+| Europe | Stonehenge. | See chronology | See chronology | Chronology, `stonehenge` |
+| Central Asia | Tasbas and Begash, Kazakhstan, 2840–2100 BC: wheat and millet used by mobile herders. Few grains; use is shown, local growing is not certain. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE14] |
+| North Asia (Siberia) | Lake Baikal: foragers until ~4 ka or later; pastoralists arrive ~3.4 ka. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE3] |
+| South Asia | Indus cities, ~4.6–3.9 ka: no palace or royal tomb is known. Absence of discovery is not proof of absence. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE15] |
+| East Asia | Liangzhu, ~5.3–4.3 ka: dams and levees near a rice-growing city. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE16] |
+| Southeast Asia | Man Bac, Vietnam, ~4.1–3.6 ka: farmers related to southern China, mixed with local hunter-gatherers. Mixing is inferred from ancient DNA; where it took place is not settled. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE17] |
+| Oceania | Teouma, Vanuatu, ~3–2.9 ka: marine foods, wild animals and some husbandry. One cemetery, 49 adults; grown plants are hard to see with this method. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE18] |
+| Americas | Caral and the Norte Chico, Peru, ~4.6–3.9 ka: large monuments. The role of maize is debated. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE19] |
+
+***
+## Homo sapiens cards
+
+Two kinds of card describe our species, copied by hand from this section into `app/index.html`. The catalogue entries `sapiens-*` keep their sites, movements, measurements and articles: they feed the map and the stories.
+
+**No region stands for all of us.** The common card never uses a height, a skin colour or a date that comes from one region only. A region card never compares the region with another. A card says what this application lacks, so that a gap in our research is not read as an absence of people.
+
+### Common card
+
+Shown in the Discovery and Hominins views (`COMMON_SAPIENS_CARD`). Its text is that of "Periods shared by all regions", at the current date.
+
+| Period | Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|---|
+| Born in Africa | The oldest known fossils are at Jebel Irhoud and Omo Kibish (section 7). | STRONG_CONSENSUS | INDIRECT_DATA | [^15][^16] |
+| Born in Africa | Very dark skin, inferred from ultraviolet radiation, without DNA. | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE | [^2] |
+| Peopling the Earth | Date of the main journey out of Africa: ~50 ka from genetics, with older traces whose age is debated (section 7b2). | ACTIVE_DEBATE | INDIRECT_DATA | [^OA1][^OA11][^OA12] |
+| Growing and herding | At least 11 independent centres of domestication; the number varies with authors. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL3] |
+| Growing and herding | Skin colours vary throughout the species, most of all in Africa today. Ancient DNA used here comes mostly from Europe and Asia and does not describe the world. The three figures are a drawing choice, not a measured distribution. | MODERATE_CONSENSUS | DIRECT_DATA | [^AF12][^SK1][^17] |
+| Living in larger groups | Large cities or monuments in several regions: Ur, Mohenjo-daro, Liangzhu, Caral. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE13][^PE15][^PE16][^PE19] |
+| Living in larger groups | Height changed over time in several regions; farming is not the only cause (section 7f). No height is given, because no worldwide mean exists. | ACTIVE_DEBATE | INDIRECT_DATA | [^BR8][^BR9] |
+
+### Region cards
+
+Shown in the Homo sapiens view (`REGION_CARDS`), all with the same parts: first traces, life in the four shared periods, what is known and what is debated, what is missing. The ten regions have a card.
+
+Levels come from the chronology, from the tables above and from the catalogue entries `sapiens-*`. "Not evaluated" is kept where a statement rests mostly on one study, as in the chronology. The cards replace those of the phases of *Homo sapiens* on screen, so their statements, limits and articles were shared out between the regions. Left out on purpose: heights, weights and brain volumes (Carretero et al. 2012, Cameron et al. 2021, Cox et al. 2019, DeSilva et al. 2023). They were measured in a few places, mostly in Europe, and would invite a comparison between regions. They stay in the sections above. For the same reason, the card of a map figure gives no height or weight for *Homo sapiens*.
+
+**Africa.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| The oldest known fossils of our species come from Africa. Researchers still debate the exact role of each region of the continent. | MODERATE_CONSENSUS | DIRECT_DATA | [^15][^16], chronology: `jebel-irhoud` |
+| The forest site of Bété I rests mostly on one study. Researchers link this site to our species because of its age and tools. | Not evaluated | Not evaluated | chronology: `bete-i` |
+| A group buried the child of Panga ya Saidi, Kenya, about 78,000 years ago. The bones are like ours, but some features of the teeth are older. | Not evaluated | Not evaluated | [^OA2] |
+| We wore pierced shells, probably as beads, at Blombos, South Africa, and at Taforalt, Morocco. Researchers do not know what these shells meant. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `blombos-beads`, `beads-nassarius` |
+| The objects of Border Cave are like those of the San, a people of southern Africa. This way of life may be about 44,000 years old, not 20,000. Researchers still debate this date. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF6][^OA7] |
+| DNA shows several regional groups, with few long journeys at the end of the last ice age. Beads suggest links between the east and the south, about 50,000 to 33,000 years ago. Ancient DNA remains rare, mostly in the west and the centre. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF2][^AF5][^AF1][^AF4] |
+| The Hofmeyr skull, South Africa, is about 36,000 years old. This skull is like some ancient skulls from Europe and Asia. The comparison uses only four or five skulls, so it does not prove a family link. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF7] |
+| Ways of life changed at different dates. In Senegal, old ways of making stone tools lasted until about 11,000 years ago. At Gobero, Niger, two groups lived beside the lake, one after the other. | MODERATE_CONSENSUS | INDIRECT_DATA | [^OA8][^AF8] |
+| At Shum Laka, Cameroon, the DNA of four young people does not tell the story of a whole region. Most inhabitants today have mainly other ancestors. | Not evaluated | Not evaluated | [^AF3] |
+| Herding and farming began at different dates and in different ways. Researchers do not know where or when people first grew sorghum and pearl millet. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF13][^AF14][^AF15][^AF16] |
+| In northern Morocco, DNA shows farmers from the Iberian Peninsula, then people with links to the Levant. Researchers studied few people. At Ifri n’Amr o’Moussa, the local inhabitants began to farm without mixing with these farmers. | MODERATE_CONSENSUS | DIRECT_DATA | [^AF17] |
+| Herders, and groups who spoke Bantu languages, moved east and south, in several steps. Researchers still debate their exact routes. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF9][^AF10][^MV28][^MV29] |
+| At Giza, a branch of the Nile probably helped to bring materials by boat. This branch no longer exists. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `giza` |
+| At Lothagam North, Kenya, researchers see no sign of leaders. At Hierakonpolis, Egypt, researchers see a centre of power. These are interpretations of the remains, from few studies. | Not evaluated | Not evaluated | [^PE12], chronology: `hierakonpolis` |
+| Very dark skin is an assumption for the first Homo sapiens, because researchers do not have their DNA. Later, the DNA of seven people from southern Africa suggests dark skin and brown eyes. This prediction is uncertain. There is no single African colour: skin colours vary widely on the continent. | MODERATE_CONSENSUS | INDIRECT_DATA | [^2][^AF1][^AF12][^AF11][^AF18] |
+
+**West Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Homo sapiens lived in the region about 130,000 to 90,000 years ago. They do not seem to be the ancestors of people today. In Saudi Arabia, researchers link the footprints to us from their size and place, without bones. | MODERATE_CONSENSUS | INDIRECT_DATA | [^SL1][^SL3][^SL4][^MV6][^SL5][^OA3] |
+| Researchers think that a group buried the dead of Tinshemet on purpose. Researchers do not know for certain which human group these dead belonged to. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `burial-tinshemet` |
+| Between 90,000 and 55,000 years ago, this application shows no trace. The age of the Manot skull is a minimum. The dates of Ksar Akil differ by 3,000 to 4,000 years between teams. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA6][^RP1][^RP8][^RP9] |
+| After the journey out of Africa, groups perhaps stayed for a long time on the Persian plateau, in present-day Iran. This is one proposal among others. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV7] |
+| Farming and herding began slowly, in several parts of the region and in several groups. Researchers still debate the reasons for this change. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL4][^NL5], chronology: `domestication` |
+| At Göbekli Tepe, Turkey, researchers accept the general age. Researchers still debate the use of the buildings. The place was perhaps for ceremonies, or a village, or both. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `gobekli-tepe` |
+| At Çatalhöyük, Turkey, cereals were the main food. The teeth of almost all inhabitants show marks of difficult growth, but signs of infection became less common over time. So health did not decline everywhere. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL7][^NL6] |
+| Researchers still debate the roles of northern and southern Mesopotamia in the beginning of cities. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `tell-brak` |
+| At Ur, Iraq, researchers estimate the size of the city mostly from pottery on the surface. | Not evaluated | Not evaluated | [^PE13] |
+| The signs of Uruk are about 5,350 to 5,000 years old. At Megiddo, in the Levant, traces on teeth suggest turmeric and soya. Only one person carries both traces. | MODERATE_CONSENSUS | INDIRECT_DATA | [^BR2][^BR7] |
+| Very dark skin is an assumption for the inhabitants of Skhul and Qafzeh, because researchers do not have their DNA. | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE | [^2] |
+
+**Europe.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| The bones of Ranis show that we lived north of the Alps before the Neanderthals disappeared. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `sapiens-europe` |
+| Researchers propose at least two waves of arrival. Researchers do not know exactly where these waves began. Similar objects, called Aurignacian, do not mean one single people. | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9], chronology: `aurignacian` |
+| At Altamira, Spain, a painted sign is at least 35,600 years old. The bison paintings are much more recent. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `art-altamira` |
+| Researchers still debate the age of the paintings of Chauvet and Lascaux, France. Researchers also debate which groups made these paintings. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `art-chauvet`, `art-lascaux` |
+| DNA links the first farmers of Europe to Anatolia and the shores of the Aegean Sea. | STRONG_CONSENSUS | DIRECT_DATA | [^MV12][^MV13] |
+| In Germany, hunter-gatherers and farmers lived side by side for a long time. Four people from one cave do not tell the story of all Europe. | MODERATE_CONSENSUS | DIRECT_DATA | [^NL11][^NL9] |
+| In central Europe, the skulls of many early farmers have marks. A poor diet or illness may explain these marks. The marks differ from one village to another. | MODERATE_CONSENSUS | INDIRECT_DATA | [^NL8][^NL2] |
+| Farmers built Stonehenge, England, in several stages. Researchers still debate the order of the work and the role of cereals. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `stonehenge` |
+| About 4,500 years ago, DNA shows a large arrival from the steppe. The link between this arrival and languages is a separate question. | STRONG_CONSENSUS | DIRECT_DATA | [^MV13][^BR1] |
+| During the last ice age, DNA predicts dark skin in almost all the people studied. Later, colours varied. One man in Spain had dark skin and light eyes, and some people in Scandinavia had light skin. A colour prediction from such old DNA remains uncertain. | MODERATE_CONSENSUS | DIRECT_DATA | [^17][^ME2][^ME1][^UP4][^OA10] |
+| Two studies give different pictures of when light skin became common. Researchers still debate the causes. Ötzi, the Iceman, probably had darker skin than Europeans today. | ACTIVE_DEBATE | DIRECT_DATA | [^BR1][^17][^NL1][^6] |
+
+**Central Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Only one team has published the dates of Ushbulak. This team reported no human remains there. | Not evaluated | Not evaluated | [^RP4], chronology: `ushbulak` |
+| Researchers dated the Obishir tooth by comparison with other sites. The tooth is between 13,000 and 7,000 years old. | Not evaluated | Not evaluated | [^RP5] |
+| Some teams think that the people of Botai raised horses. Other teams think that these people hunted horses. These horses are not the direct ancestors of domestic horses today. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE1][^PE2], chronology: `botai` |
+| At Tasbas and Begash, Kazakhstan, herders used wheat and millet. Researchers found few grains, and do not know whether people grew these cereals there. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE14] |
+| In the oases of Turkmenistan and Uzbekistan, a few people had ancestors from the steppe about 4,100 years ago. Most inhabitants did not have these ancestors. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] |
+
+**North Asia (Siberia).**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| The man of Ust’-Ishim is a Homo sapiens who lived about 45,000 years ago. Researchers did not find his camp. | MODERATE_CONSENSUS | DIRECT_DATA | [^UP2] |
+| At Yana, the DNA comes from milk teeth. Only traces of the DNA of these inhabitants remain in people today. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `yana` |
+| At Mal’ta, a group carefully buried a child. Researchers do not know the purpose of the figurines. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `malta` |
+| People used the pottery of the Amur River to prepare fish, probably often salmon. Other groups also made pottery, in China and Japan. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `amur-pottery` |
+| At Zhokhov, dogs probably pulled the sledges. Researchers infer this from the objects and the bones. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `zhokhov` |
+| Near Lake Baikal, we lived by hunting and fishing for a long time. Some dates may be too old. Researchers do not know whether new groups brought herding, or whether the inhabitants adopted it. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE3], chronology: `baikal-seals` |
+| Researchers do not know why the inhabitants of Amnya built ditches and wooden walls around their village. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `amnya` |
+| DNA links the herders who reached the Altai Mountains about 5,000 years ago to the steppe, further west. Researchers know little about their exchanges with the inhabitants. | MODERATE_CONSENSUS | DIRECT_DATA | [^BR1][^MV31] |
+| A DNA study shows a movement from Yakutia to the west, about 4,200 to 4,000 years ago. This is the only study used here. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV32] |
+| At Ust’-Polui, some objects look like parts of a harness. Researchers do not know when or where people first trained reindeer. | Not evaluated | Not evaluated | chronology: `ust-polui` |
+
+**South Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate the date and the route of our arrival. One team argues for a journey along the coasts about 60,000 to 50,000 years ago. Researchers know of no human remains from this time in India. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV40][^RP2] |
+| At Fa-Hien, Sri Lanka, we perhaps used the bone points to hunt with a bow. Researchers did not find a bow. | Not evaluated | Not evaluated | [^RP3], chronology: `fa-hien-lena` |
+| Researchers still debate whether the rice of Lahuradewa, India, was wild or grown by people. Researchers found very few grains. | ACTIVE_DEBATE | INDIRECT_DATA | chronology: `lahuradewa` |
+| Researchers still debate the age of Mehrgarh, Pakistan. The new date is the date of a cemetery. Farming may have come from other regions nearby, or may have begun partly in the region. | ACTIVE_DEBATE | DIRECT_DATA | [^PE4][^NL5][^NL10] |
+| At Masudpur, India, domesticated forms of rice gradually replaced wild forms. Researchers found few remains. | Not evaluated | Not evaluated | chronology: `masudpur` |
+| Researchers know of no palace or royal tomb in the Indus cities. This does not prove that there were none. Researchers do not know who led these cities. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE15] |
+| In the Swat valley, DNA dates the mixing with groups from the steppe to about 3,900 to 3,500 years ago. The link with languages is an interpretation. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] |
+| In eastern India, researchers estimate an arrival from Southeast Asia from the DNA of people today. Another team contests this sequence of events. | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE | [^MV41][^MV42] |
+
+**East Asia.** Statements already in "Periods shared by all regions", "Movements shown on the map" and the chronology (`shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`) keep their levels and limits. The five milestones of the region are all in China; three statements were added so that Japan, Korea and Mongolia are told too.
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Tianyuan, China: skeleton dated directly to ~40 ka. | MODERATE_CONSENSUS | DIRECT_DATA | [^RP7] |
+| Route of arrival, from the south or the north; both may have been used. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV43][^MV44][^RP6][^MV45] |
+| Arrival in Japan at ~38 ka; the starting point is debated. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV46][^MV47] |
+| Japan: pottery of hunter-gatherers from ~14.5 ka, strongly associated with aquatic foods; use broadly unchanged when the climate warmed. The share of aquatic residues is a minimum, and plants cannot be ruled out. | MODERATE_CONSENSUS | INDIRECT_DATA | [^EA1] |
+| Beginnings of rice and millet growing in China. | ACTIVE_DEBATE | INDIRECT_DATA | [^PE5][^PE6] |
+| Korea: millet by the fourth millennium BC, beside hunting, gathering and fishing. Farming reached Kyushu, Japan, more than 2,500 years later. The level concerns how millet arrived, brought by farmers or adopted by the inhabitants. The language hypothesis of this article is not used. | ACTIVE_DEBATE | INDIRECT_DATA | [^EA2] |
+| Mongolia: milk proteins on the teeth of a person of Shatar Chuluu, 3316–2918 cal BC. One study; nobody older was analysed, so the beginning may be earlier. Hesitation with a less affirmative level. | MODERATE_CONSENSUS | DIRECT_DATA | [^EA3] |
+| Ages of Liangzhu, Shimao and the carved bones of Yinxu. | MODERATE_CONSENSUS | DIRECT_DATA | [^PE16][^EA4][^BR3] |
+| Arrival from Korea in western Japan, ~3–2.3 ka. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV34][^MV35] |
+
+**Southeast Asia.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate our presence before 50,000 years ago. A 2018 study finds the evidence weak. This study is older than the new dates from Laos, published in 2023. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA4][^OA5][^OA12] |
+| The ages of the hand and of the painting in Indonesia are minimum ages. The idea that the painting tells a story is an interpretation. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `art-sulawesi-old`, `art-sulawesi-fig` |
+| On Timor and Alor, food came less from the coast and more from the forest after about 20,000 years ago. Only one person represents the oldest date. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE7] |
+| Researchers still debate the arrival of farmers from Taiwan in the Philippines. Pottery and jade support this arrival. DNA also suggests older arrivals. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV48][^MV49] |
+| At Man Bac, Vietnam, DNA shows that farmers and hunter-gatherers had children together. Researchers studied few people. | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV36] |
+| The bones of Ban Non Wat, Thailand, are not enough to separate chickens from wild birds. | Not evaluated | Not evaluated | chronology: `ban-non-wat` |
+| Researchers still debate the date of bronze at Ban Chiang, Thailand. The date is about 3,000 years ago, or 4,000 years ago for another team. | ACTIVE_DEBATE | INDIRECT_DATA | [^BR6] |
+| Researchers do not know who made the jars of Laos, or why. At Co Loa, Vietnam, the role of political centre is an interpretation. | Not evaluated | Not evaluated | chronology: `plain-of-jars`, `co-loa` |
+
+**Oceania.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate the date of our arrival in Australia. One site suggests about 65,000 years ago, and DNA suggests about 60,000 years ago. Another team argues for less than 50,000 years ago. DNA suggests at least two routes. | ACTIVE_DEBATE | INDIRECT_DATA | [^OA11][^OA12][^MV8] |
+| In the Ivane valley, no fossil shows which species lived there. The oldest date comes from one site, and is not precise. | MODERATE_CONSENSUS | INDIRECT_DATA | chronology: `ivane-valley` |
+| At Lake Mungo, a group burned one body before the burial, and buried another body with ochre. An older study gave about 62,000 years. New measurements give about 40,000 years. | MODERATE_CONSENSUS | DIRECT_DATA | chronology: `lake-mungo` |
+| At Kuk, farming is well established about 7,000 to 6,400 years ago. Researchers still debate older traces, from about 10,000 years ago. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE8][^PE9] |
+| At Waim, people crushed plants. Researchers do not know whether these plants were wild or grown by people. The site rests mostly on one study. | Not evaluated | Not evaluated | [^PE9] |
+| DNA links the arrival in Guam to the Philippines. This DNA comes from two people who lived much later. Researchers have proposed other starting points. | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV37] |
+| In Vanuatu, the DNA of a few people shows an arrival from the region of Taiwan and the Philippines. DNA then shows another arrival from the Bismarck Archipelago, Papua New Guinea. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV38][^MV39] |
+| At Teouma, Vanuatu, food came mostly from the sea and from wild animals. This method does not detect grown plants well. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE18] |
+| Giant tortoises disappeared from the island of Teouma in less than 300 years. Hunting and pigs are probable causes, but this is not proven. | Not evaluated | Not evaluated | chronology: `teouma` |
+
+**Americas.**
+
+| Statement and limits | DebateLevel | EvidenceType | Sources |
+|---|---|---|---|
+| Researchers still debate the date of our arrival. A DNA study dates the entry to 23,000 years ago at the earliest. This does not fit well with the footprints of White Sands. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV10][^MV11][^AM5][^MV15], chronology: `white-sands` |
+| Researchers still debate the route. We went along the Pacific coast, through the interior between the glaciers, or by both routes. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV16][^MV17][^MV19][^MV18][^AM11], chronology: `coopers-ferry` |
+| Some researchers propose older sites in Mexico, Brazil and Chile. Other researchers contest their age, or the human origin of their traces. | ACTIVE_DEBATE | INDIRECT_DATA | [^AM9][^AM10][^AM6][^AM7], chronology: `chiquihuite`, `pedra-furada`, `pilauco-footprint` |
+| We reached South America about 15,500 years ago, according to the sites, or about 14,000 years ago, according to DNA. DNA shows at least three arrivals. | ACTIVE_DEBATE | INDIRECT_DATA | [^MV20][^MV21][^AM3][^AM8][^MV22][^MV23][^MV24] |
+| DNA links the Anzick child and the girl of Hoyo Negro to the Indigenous peoples of the Americas today. | MODERATE_CONSENSUS | DIRECT_DATA | [^AM2][^AM12][^AM4], chronology: `anzick` |
+| Researchers know early manioc, squash and maize from very small plant remains, not from cobs. Researchers do not know whether maize changed in one valley only. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE10][^PE11] |
+| The cobs of El Gigante, Honduras, do not prove that all the inhabitants lived mostly on maize. | Not evaluated | Not evaluated | chronology: `el-gigante` |
+| In the Caribbean, people who made pottery and farmed arrived from northeastern South America about 2,500 to 2,300 years ago. Other groups already lived there. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV27], chronology: `banwari-trace` |
+| In the far north, DNA shows that the Paleo-Inuit arrived much later than the first inhabitants, and separately. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV25][^MV26] |
+| In Peru, researchers still debate the role of maize for the builders of the large platforms. At Chavín, the role of the ceremonies is an interpretation. | MODERATE_CONSENSUS | INDIRECT_DATA | [^PE19], chronology: `chavin` |
+| The gold beads come from Jiskairumoko, Peru. This application does not present the signs of San Bartolo as the first writing of the region. | MODERATE_CONSENSUS | INDIRECT_DATA | [^BR5][^BR4] |
+| A DNA study predicts intermediate to darker skin, brown eyes and black hair. Its summary does not separate ancient people from people today. | MODERATE_CONSENSUS | INDIRECT_DATA | [^AM1] |
 
 ***
 ## Movements shown on the map
@@ -414,8 +768,17 @@ Arrows join two regions with a schematic curve: they are not routes, and the ben
 | sapiens-levant | northeast Africa [16, 34] | Skhul, Levant [32.67, 35.07] | 130–75 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV6][^SL1] | Several dispersals into Southwest Asia are possible in this period. The route is schematic. |
 | sapiens-dispersal | Africa [12, 38] | Persian plateau [32, 53] | 70–50 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV7][^OA1] | The date is debated: about 70,000 to 60,000 years ago for some studies, about 50,000 for others. The Persian plateau is one proposed place of stay. |
 | sapiens-dispersal | Southeast Asia [5, 102] | Madjedbebe, Australia [-12.55, 132.97] | 65–47 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV8][^OA11][^OA12] | The date is debated: about 65,000 years ago at Madjedbebe, about 60,000 from DNA, and less than 50,000 for critics. DNA suggests at least two routes; only one is drawn. |
+| sapiens-dispersal | East Africa [6, 44] | South Asia [15, 75] | 60–50 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV40][^RP2] | The date and the route are debated. Mellars et al. argue for a coastal movement 60,000 to 50,000 years ago; tools at Dhaba (India) suggest an occupation from about 80,000 years ago, by makers who are not known for certain. No human remains of this period are known in India. |
+| sapiens-dispersal | mainland Southeast Asia [19, 103] | central China [30, 112] | 60–40 ka | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE | [^MV43][^MV44][^RP6] | The date is the weakest point. The start comes from Y-chromosome lineages of present-day men (northward expansion ~60 ka); the end is a rounded value, the age of Tianyuan, which does not prove this route. The genome of one person from Japan, ~2.5 ka, supports a southern route without dating it. A northern route is also argued; both may have been used. |
+| sapiens-africa-later | northeast Africa [16, 33] | Lake Turkana, Kenya [3.5, 36] | 5–3.3 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF9] | DNA shows mixing, in several steps, between groups related to northeastern Africa and eastern foragers. Herding reached Lake Turkana about 5,000 years ago, then Kenya and Tanzania after 3,300 years ago. The route along the White Nile is likely, not certain. |
+| sapiens-africa-later | west-central Africa [6, 11] | Zambia [-14, 27] | 6–2 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^AF10][^AF1] | Groups speaking Bantu languages left west-central Africa about 6,000 to 4,000 years ago. The DNA of their descendants supports a movement in steps, through the Congo rainforest, then to the east and south. Farmers are known in southern Africa from about 2,000 years ago. The exact route is still debated. |
+| sapiens-africa-later | Iberian Peninsula [38, -4] | Kaf Taht el-Ghar, Morocco [35.5, -5.35] | 7.4–7 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^AF17] | DNA of the first farmers of the site is mostly of European Neolithic origin, with a local share. At Ifri n’Amr o’Moussa, local people farm without such ancestry. Few individuals. The departure point is schematic. |
+| sapiens-africa-later | the Levant [33, 36] | Skhirat-Rouazi, Morocco [33.85, -7.05] | 6.7–6.1 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^AF17] | One study, three individuals, with about three quarters of Levantine and one quarter of local ancestry. The stages between the Levant and Morocco are not known. Level chosen with hesitation. |
+| sapiens-africa-later | East Africa [-3, 36] | southern Africa [-29, 21] | 2 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV28][^MV29] | DNA links herders of southern Africa to eastern Africa, but the genetic dates are younger than the first livestock. One author argues for several small arrivals on two fronts, not one large movement. Level chosen with hesitation about the scale. |
 | sapiens-upper-paleo | Southwest Asia [32, 53] | Ust’-Ishim, Siberia [57.3, 69] | 45 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9][^UP2] | The man of Ust’-Ishim lived about 45,000 years ago, so the movement took place at that time or before. |
 | sapiens-upper-paleo | Southwest Asia [32, 53] | Europe [47, 14] | 45–38 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV9] | At least two successive waves are proposed from DNA and stone tools. The place of departure is not located precisely. |
+| sapiens-upper-paleo | Altai, Siberia [51, 86] | Tolbor-16, Mongolia [49.23, 102.92] | 45–42.5 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^RP6][^MV45] | Inferred from similar stone tools. No human remains at Tolbor-16; the authors find *H. sapiens* more likely and do not exclude others. The same techniques may have been invented separately. Tools of the Altai are dated from ~47–45 ka; the arrow starts at 45 ka, the date of the arrival in Siberia shown on the map. It does not exclude the southern route. |
+| sapiens-upper-paleo | Korean Peninsula [36.5, 128] | Kyushu, Japan [33, 131] | 38 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV46][^MV47] | The arrival at ~38 ka is well dated; the departure is debated. Korea is judged likely, eastern China possible. The tools differ from those of Korea, and no human remains are known at these sites. Hesitation with a moderate consensus. |
 | sapiens-americas | Siberia [60, 105] | Swan Point, Alaska [64.3, -146] | 23–14.2 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV10][^MV11][^MV15] | DNA points to an entry no earlier than 23,000 years ago, after a stay in Beringia, the land then exposed between Siberia and Alaska. The oldest known camp in Alaska, Swan Point, is about 14,200 years old. Footprints at White Sands (New Mexico), dated to 23,500 to 21,700 years ago, fit poorly with a late entry. |
 | sapiens-americas | Gulf of Alaska [59, -152] | Cooper’s Ferry, Idaho [45.9, -116.4] | 16–13.5 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV16][^MV17][^MV18] | A proposed route along the coast. Tools at Cooper’s Ferry (Idaho) are dated to about 16,000 years ago, when ice still closed the interior of Canada. But no secure site older than about 13,300 years has been found on the northwest coast, part of which is now under the sea. |
 | sapiens-americas | interior Alaska [64.3, -146] | Montana [46, -110.7] | 13.8–13 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV19][^MV18] | A passage opened through the interior of Canada as the ice melted. A 2022 study dates its full opening to about 13,800 years ago, too late for the first arrivals. A 2018 study considers that both routes, interior and coast, remain possible. |
@@ -425,9 +788,29 @@ Arrows join two regions with a schematic curve: they are not routes, and the ben
 | sapiens-americas | Bering Strait [66, -172] | Canadian Arctic [72, -85] | 5 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV25][^MV26] | Much later, another group from Siberia, the Paleo-Inuit, settled the far north about 5,000 years ago. DNA shows an arrival separate from that of the first Americans. |
 | sapiens-americas | northeastern South America [8.5, -62] | Puerto Rico [18.2, -66.5] | 2.5–2.3 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV27] | DNA links these potters and farmers to northeastern South America. People had already lived on the islands since about 6,000 years ago; whether they came from Central or South America is not known, so no arrow shows them. |
 | sapiens-neolithic | Aegean and Anatolia [39, 30] | central Europe [48, 16] | 9–7 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV12][^MV13] | The DNA of the first farmers of Europe links them to the Aegean and Anatolia. The route is schematic. |
+| sapiens-neolithic | Wei River valley [35, 105.8] | north-west Sichuan [32, 102.5] | 6–5 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV30] | Inferred from pottery and residues, not from DNA. Mixing with local hunter-gatherers is only possible. The link with languages proposed by the authors is not shown. One main study: level chosen with hesitation. |
 | sapiens-bronze | Pontic steppe [48, 40] | central Europe [51, 12] | 4.5 ka | STRONG_CONSENSUS | DIRECT_DATA | [^MV13][^BR1] | DNA shows a large arrival from the steppe. Its link with the spread of languages is a separate question. |
+| sapiens-bronze | Pontic steppe [48, 40] | Altai, Siberia [50.8, 87] | 5 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^BR1][^MV31] | The DNA of the Afanasievo people of the Altai cannot be told apart from that of Yamnaya herders. Hunter-gatherers lived in the Altai before them. Hesitation with a strong consensus. |
+| sapiens-bronze | Lena basin, Yakutia [63, 125] | Krasnoyarsk area, Siberia [56, 93] | 4.2–4 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV32] | A single recent study, based on ancient DNA. The authors link this movement to languages, tentatively; the map does not. Level chosen with hesitation. |
+| sapiens-bronze | Central Asian steppe [49, 68] | oases of Turkmenistan and Uzbekistan [38.2, 62] | 4.1–3.7 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] | Steppe ancestry appears in a few individuals from about 2100 BC; the main population of the oases carries none. It may be a stage of the movement towards Swat. |
+| sapiens-bronze | Central Asian steppe [49, 68] | Swat valley, Pakistan [34.8, 72.4] | 3.9–3.5 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] | The date is that of the mixing, estimated from DNA (about 1900–1500 BC). The link with the spread of languages is an interpretation and is not shown. |
+| sapiens-bronze | Korean Peninsula [36.5, 128] | Doigahama, western Japan [34.3, 130.9] | 3–2.3 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV34][^MV35] | The Korean origin rests on one ancient individual, about 2.3 ka old. Another team proposes two arrivals, the first from north-eastern Asia, the second later. The number of arrivals is discussed. |
+| sapiens-bronze | southern China [24, 110] | Man Bac, Vietnam [20.1, 106] | 4.5–4 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV36] | The date is that of the start of rice farming in the region; the people of Man Bac lived about 4,100 to 3,600 years ago. The departure point is not located precisely. |
+| sapiens-bronze | mainland Southeast Asia [18, 104] | eastern India [21, 85] | 4.5–3.2 ka | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE | [^MV41][^MV42] | Estimated from the DNA of present-day people (midpoint 3,846 years, 3,235–4,457). Another team disputes the model of an expansion of farmers. No ancient DNA; departure and route are not known precisely. |
+| sapiens-bronze | Philippines [14, 122] | Guam, Mariana Islands [13.4, 144.8] | 3.5 ka | MODERATE_CONSENSUS | INDIRECT_DATA | [^MV37] | The DNA comes from two people about 2,200 years old, long after the first arrival. Other departures have been proposed: Indonesia, New Guinea or the Bismarck Archipelago. |
+| sapiens-bronze | Taiwan and Philippines region [18, 121.5] | Teouma, Vanuatu [-17.8, 168.4] | 3.1–2.7 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV38] | Four ancient individuals, three of them from Vanuatu. DNA fits a route from Taiwan to the Philippines and on to the Pacific, which the authors call speculative in its details. |
+| sapiens-bronze | Bismarck Archipelago [-4.5, 151.5] | Vanuatu [-17.8, 168.4] | 2.5–2.3 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^MV39] | A person of almost entirely Papuan ancestry lived in Vanuatu about 2,300 years ago; the authors place the movement a few centuries earlier. One or several arrivals: not settled. |
+| sapiens-bronze | south-eastern Taiwan [22.7, 121.1] | northern Luzon, Philippines [18.2, 121.7] | 4.2–4 ka | ACTIVE_DEBATE | INDIRECT_DATA | [^MV48][^MV49] | Supported by pottery, Taiwan jade and dates. DNA of present-day people points to arrivals at least ~8–7 ka, from the area of southern China and Taiwan, and contradicts a single movement of farmers out of Taiwan. It is not the first arrival in the Philippines. |
 
 Removed for lack of a source for the departure or direction: *H. erectus* to China at ~0.78 Ma (older remains are known there[^TU1]), Neanderthals to the Near East, and Denisovans to Xiahe and Harbin (find places only).
+
+### Meeting shown on the map
+
+Two figures stand side by side while the needle is in the dates below. The place is a drawing choice, not a finding.
+
+| ids | Drawn at | Date | DebateLevel | EvidenceType | Articles | Reservation |
+|---|---|---|---|---|---|---|
+| neanderthal, sapiens-dispersal | Zagros [35, 47] | 49–45 ka | MODERATE_CONSENSUS | DIRECT_DATA | [^OA10][^10][^MT1] | DNA dates the mixing shared by all non-Africans to about 49,000 to 45,000 years ago.[^OA10] The exact place is unknown. A habitat model proposes the Zagros, but for an earlier mixing, about 120,000 to 80,000 years ago.[^MT1] The level applies to the mixing and its date, not to the place. |
 
 Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA does not tell a Central American origin from a South American one, so its departure is unknown.[^MV27] The later dispersals from Mesoamerica into South America are described in section 7c2; their dates are too broad for an arrow.
 
@@ -436,28 +819,32 @@ Not drawn: the first settlement of the Caribbean, about 6,000 years ago. DNA doe
 | id | Taxon | Period | Height M/F (cm) | Weight M/F (kg) | Brain (cm³) | Skin | Eyes | Hair | Confidence |
 |---|---|---|---|---|---|---|---|---|---|
 | sahelanthropus | *S. tchadensis* (Toumaï) | ~7 Ma | ~110–120, sexes not separated | ~35 / n/a | 320–380 | Under fur: lightly pigmented | Brown | Dense fur | ⚠️ |
+| orrorin-tugenensis | *Orrorin tugenensis* | 6–5.7 Ma | Not documented | ~36 (30–42.5), sexes not separated | Not documented | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | ardipithecus | *Ardipithecus ramidus* | 5.8–4.4 Ma | Not documented / ~120 | Not documented / ~50 (~32 in a 2016 study) | 300–350 | Under fur: lightly pigmented | Brown | Fur | ⚠️ |
 | afarensis | *A. afarensis* | 4.1–2.7 Ma | 150 / 105 | 42 / 29 | 385–550 | Fur + lightly pigmented skin | Brown | Fur | ⚠️ |
 | stw573 | *Australopithecus* sp., StW 573 ("Little Foot") | 3.83–3.51 Ma | Not documented | Not documented | ≥ 408 (minimum; endocast crushed) | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxonomy and chronology both disputed |
 | australopithecus-ledi-geraru | *Australopithecus* sp., Ledi-Geraru (unnamed) | 2.8–2.6 Ma | Not documented (13 teeth only) | Not documented | Not documented — no associated cranium | Fur + lightly pigmented skin | Brown | Dark fur | ❓ Taxon not formally named |
 | habilis | *H. habilis* | 2.4–1.4 Ma | 130–135 / 100–120 | 37 / 32 | 500–900 | Pelage → dark transition | Brown | Transitional | ⚠️ |
+| rudolfensis | *H. rudolfensis* | 2.03–1.78 Ma | Not documented | Not documented | ~750 (one skull) | Pelage → dark transition | Brown | Transitional | ⚠️ |
 | erectus | *H. erectus* | 1.8 Ma–184 ka | 145–185 / 130–160 | 40–68 / 30–50 | 600–1,100 | **Black/very dark** since ~1.2 Ma | Brown | Black, curly | 🔬 MC1R |
 | georgicus | *H. e. georgicus* (Dmanisi) | ~1.77 Ma | ~147–153 (sex not assigned) | 40–50 / n/a | 546–775 | Dark | Brown | Dark, curly | ⚠️ |
 | antecessor | *H. antecessor* | 1.2 Ma–770 ka | ~173 / ~168 (minimum; two formulas, same bone) | Not documented | ~1,000 | Dark | Brown | Dark | ⚠️ |
 | heidelbergensis | *H. heidelbergensis* | 700–200 ka | 175 / 157 | 62 / 51 | 1,100–1,400 | Dark | Brown | Dark | ⚠️ |
 | naledi | *H. naledi* | 335–241 ka | ~144 (139–156), sexes not separated | ~37 (34–44), sexes not separated | 465–610 | Dark | Brown | Dark | ⚠️ |
 | floresiensis | *H. floresiensis* | 100–60 ka (attributed stone tools: 190–50 ka) | Not documented / ~106 | ~28 (16–41 depending on method), sexes not separated | ~426 | Dark | Brown | Dark | ⚠️ |
+| homo-luzonensis | *H. luzonensis* | 134–50 ka (minimum ages of the fossils) | Not documented | Not documented | Not documented | Dark | Brown | Dark | ⚠️ |
 | neanderthal | *H. neanderthalensis* | 400–28 ka | ~164 / ~155 | ~65 / ~54 | 1,200–1,750 | **Variable**: dark majority; pale/red ~1% | Brown; blue possible (minority) | Brown-chestnut; red (minority) | ✅ DNA + ❓ debate |
 | denisovan | Denisovans | ~400–30 ka | >180 / n/a | ~100 / n/a | ≥ *H. sap.* (estimated) | **Dark** | **Dark** | **Dark** | ✅ DNA |
 | longi | *H. longi* / *H. juluensis* (debated) | ~1 Ma–50 ka | n/a | n/a | >1,000 (Xujiayao) | Unknown — dark by inference | Brown (probable) | Dark (probable) | ❓ Taxonomy unresolved |
 | sapiens-africa | *H. sapiens* Africa | 315–100 ka | ~185 / ~170 | ~70 / ~60 | 1,200–1,600 | **Very dark/black** | **Dark brown** | Black, curly | ⚠️ Evolutionary inference |
 | sapiens-levant | *H. sapiens* Levant — first documented Out-of-Africa | 130–90 ka | ~185 / ~170 | ~70 / n/a | 1,363–1,524 (three crania) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from genomic continuity |
 | sapiens-dispersal | *H. sapiens* Africa and Out of Africa | 100–45 ka | Not documented | Not documented | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | Very dark (African continuity) | Dark brown | Black | ⚠️ Inference from African continuity |
+| sapiens-africa-later | *H. sapiens* Africa after the main dispersal | 45–2 ka | Not documented | Not documented | Not documented | Dark (predicted in southern Africa, assumed elsewhere) | Brown (predicted in southern Africa) | Black (assumed) | 🔬 Genetic prediction, uncertain (seven genomes) |
 | sapiens-upper-paleo | *H. sapiens* Upper Palaeolithic | 45–14 ka | ~170–185 / ~158–168 | ~70 / ~57 | ~1,460 ± 140 (Pleistocene *H. sapiens* mean) | **Dark** in almost all of 12 individuals | Dark; light-eye peak ~14–4 ka | Dark | ✅ Direct DNA (12 Palaeolithic genomes) |
 | sapiens-americas | *H. sapiens* — first peoples of the Americas | 23.5–2 ka | Not documented / ~149 (one skeleton, Hoyo Negro) | Not documented | Not documented | Intermediate to darker (predicted) | Brown or intermediate (predicted) | Black (predicted) | 🔬 Genetic prediction |
-| sapiens-mesolithic | *H. sapiens* Mesolithic — the European pigmentation paradox | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
+| sapiens-mesolithic | *H. sapiens* Mesolithic — Europe, dark skin and light eyes | 14–7 ka | ~164 / ~157 (mean including the Upper Palaeolithic) | ~65 / n/a | ~1,400 | Dark to intermediate (transition under way); light in Scandinavian hunter-gatherers (Günther et al. 2018) | Light-eye peak: 11/35 individuals | Dark (near-unanimous) | ✅ Direct DNA |
 | sapiens-neolithic | *H. sapiens* Neolithic | 10–5 ka | ~163–168 / ~151 | ~60–65 / ~50–55 | ~1,400 | Intermediate → lightening | Variable | Ötzi: alleles linked to black hair (direct DNA) | ✅ Direct DNA |
-| sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | ~167 / ~156 (Bronze Age) | ~65–70 / ~55–60 | ~1,400 | **Widespread light skin in N. Europe**; still variable in the South | Light N/NW; brown S | Variable | ✅ Direct DNA |
+| sapiens-bronze | *H. sapiens* Bronze/Iron Age | 5–2 ka | Not documented / Not documented (no worldwide mean) | Not documented | ~1,400 | Europe and Asia, 54 individuals: dark 28, intermediate 18, light 8 | Dark in most, light in some | Dark in most, light in some | ✅ Direct DNA |
 | — | *H. sapiens* Present (global) | 0 ka | Highly variable (≈155–185 / ≈145–175) | Highly variable (≈50–90 / ≈40–80) | ~1,200–1,500 | Continuous spectrum, very dark to very light; dark skin is the ancestral state and remains the global majority; light skin = recent regional adaptations | Brown dominant globally; light eyes common mainly in Europe and parts of West Asia | Highly diverse (black, brown, blond, red; straight to curly), polygenic architecture | ✅ Modern genomics + multi-regional ancient DNA |
 
 The Present (global) row has no counterpart in `app/data/` (timeline ends at 2 ka). Treat its `id` of — as editorial-only.
@@ -469,28 +856,32 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | id | Footnotes | TaxonomyDebateLevel | TaxonomyEvidenceType | BehaviorDebateLevel | BehaviorEvidenceType | PigmentationDebateLevel | PigmentationEvidenceType |
 |---|---|---|---|---|---|---|---|
 | sahelanthropus | T1, T2, T2b, T2c | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| orrorin-tugenensis | OR1, OR2, T3b | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | ardipithecus | T3, T3b | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | afarensis | 1, 2, 3 | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | stw573 | LF1, LF2, LF3, LF4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | australopithecus-ledi-geraru | LG1 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | habilis | 4, 2, 3, HB1, HB2, LG1 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
+| rudolfensis | RU1, RU2, RU3, RU4, HB2, T3b | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | erectus | 5, 3, E1, E2, MV2, MV3 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | georgicus | T4, T4b, T3b, MV1 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6, MV4 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14, OA10, MT1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
 | denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| homo-luzonensis | LZ1, LZ2, LZ3, LZ4 | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | sapiens-africa | 15, 16, 2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | sapiens-levant | 2, SL1, SL2, SL3, SL4, SL5, MV6 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-dispersal | 2, UP1, OA1, OA2, OA3, OA4, OA5, OA6, OA7, OA8, OA9, OA10, OA11, OA12, MV7, MV8, MV40, RP2, MV43, MV44, RP6 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
+| sapiens-africa-later | AF1, AF2, AF3, AF4, AF5, AF6, AF7, AF8, AF9, AF10, AF11, AF12, AF13, AF14, AF15, AF16, AF17, AF18, OA7, MV28, MV29 | STRONG_CONSENSUS | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
+| sapiens-upper-paleo | 17, UP1, UP2, UP3, UP4, SL3, MV9, RP6, MV45, MV46, MV47 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | sapiens-americas | AM1, AM2, AM3, AM4, AM5, AM6, AM7, AM8, AM9, AM10, AM11, AM12, MV10, MV11, MV15, MV16, MV17, MV18, MV19, MV20, MV21, MV22, MV23, MV24, MV25, MV26, MV27 | STRONG_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA |
 | sapiens-mesolithic | 6, ME1, ME2, UP3, NL2 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-neolithic | 6, NL1, NL2, NL3, NL4, NL5, NL6, NL7, NL8, NL9, NL10, NL11, UP3, MV12, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| sapiens-bronze | 6, BR1, UP3, NL2, MV13 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| sapiens-neolithic | 6, NL1, NL2, NL3, NL4, NL5, NL6, NL7, NL8, NL9, NL10, NL11, UP3, MV12, MV13, MV30 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| sapiens-bronze | 6, 17, BR1, BR2, BR3, BR4, BR5, BR6, BR7, BR8, BR9, PE3, PE12, PE13, PE14, PE15, PE18, PE19, UP3, NL2, MV13, MV31, MV32, MV33, MV34, MV35, MV36, MV41, MV42, MV37, MV38, MV39, MV48, MV49 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 
 ***
 ## Main active scientific conflicts (2026)
@@ -579,6 +970,16 @@ that verification over the whole repository.
 [^FL4]: Brown P. et al., "A new small-bodied hominin from the Late Pleistocene of Flores, Indonesia", *Nature* (2004). DOI [10.1038/nature02999](https://doi.org/10.1038/nature02999)
 [^FL5]: Kubo D. et al., "Brain size of *Homo floresiensis* and its evolutionary implications", *Proceedings of the Royal Society B* (2013). DOI [10.1098/rspb.2013.0338](https://doi.org/10.1098/rspb.2013.0338)
 [^FL6]: Montgomery S.H., "Primate brains, the 'island rule' and the evolution of *Homo floresiensis*", *Journal of Human Evolution* (2013). DOI [10.1016/j.jhevol.2013.08.006](https://doi.org/10.1016/j.jhevol.2013.08.006)
+[^OR1]: Richmond B.G. & Jungers W.L., "*Orrorin tugenensis* femoral morphology and the evolution of hominin bipedalism", *Science* 319 (2008). DOI [10.1126/science.1154197](https://doi.org/10.1126/science.1154197)
+[^OR2]: Almécija S. et al., "The femur of *Orrorin tugenensis* exhibits morphometric affinities with both Miocene apes and later hominins", *Nature Communications* 4 (2013). DOI [10.1038/ncomms3888](https://doi.org/10.1038/ncomms3888)
+[^RU1]: Leakey M.G. et al., "New fossils from Koobi Fora in northern Kenya confirm taxonomic diversity in early *Homo*", *Nature* 488:201–204 (2012). DOI [10.1038/nature11322](https://doi.org/10.1038/nature11322)
+[^RU2]: Antón S.C., "Early *Homo*: Who, When, and Where", *Current Anthropology* 53 (2012). DOI [10.1086/667695](https://doi.org/10.1086/667695)
+[^RU3]: Lüdecke T. et al., *PNAS* 115 (2018). DOI [10.1073/pnas.1809439115](https://doi.org/10.1073/pnas.1809439115)
+[^RU4]: Zanolli C. et al., *Frontiers in Ecology and Evolution* 8 (2020). DOI [10.3389/fevo.2020.00042](https://doi.org/10.3389/fevo.2020.00042)
+[^LZ1]: Détroit F. et al., "A new species of *Homo* from the Late Pleistocene of the Philippines", *Nature* 568 (2019). DOI [10.1038/s41586-019-1067-9](https://doi.org/10.1038/s41586-019-1067-9)
+[^LZ2]: Grün R. & Stringer C., *Quaternary Science Reviews* 322 (2023). DOI [10.1016/j.quascirev.2023.108379](https://doi.org/10.1016/j.quascirev.2023.108379)
+[^LZ3]: Zanolli C. et al., *Journal of Human Evolution* (2022). DOI [10.1016/j.jhevol.2021.103124](https://doi.org/10.1016/j.jhevol.2021.103124)
+[^LZ4]: Gousset et al., *Cladistics* (2026). DOI [10.1111/cla.70027](https://doi.org/10.1111/cla.70027)
 [^UP1]: DeSilva J. et al., "Human brains have shrunk: the questions are when and why", *Frontiers in Ecology and Evolution* (2023). DOI [10.3389/fevo.2023.1191274](https://doi.org/10.3389/fevo.2023.1191274)
 [^ME1]: Günther T. et al., "Population genomics of Mesolithic Scandinavia: Investigating early postglacial migration routes and high-latitude adaptation", *PLOS Biology* (2018). DOI [10.1371/journal.pbio.2003703](https://doi.org/10.1371/journal.pbio.2003703)
 [^LF3]: Beaudet A. et al., "The endocast of StW 573 ('Little Foot') and hominin brain evolution", *Journal of Human Evolution* 126 (2019). DOI [10.1016/j.jhevol.2018.11.009](https://doi.org/10.1016/j.jhevol.2018.11.009)
@@ -607,18 +1008,27 @@ that verification over the whole repository.
 [^NL10]: Shinde V. et al., "An Ancient Harappan Genome Lacks Ancestry from Steppe Pastoralists or Iranian Farmers", *Cell* 179(3):729–735 (2019). DOI [10.1016/j.cell.2019.08.048](https://doi.org/10.1016/j.cell.2019.08.048)
 [^NL11]: Bollongino R. et al., "2000 Years of Parallel Societies in Stone Age Central Europe", *Science* 342:479–481 (2013), abstract only. DOI [10.1126/science.1245049](https://doi.org/10.1126/science.1245049)
 [^BR1]: Allentoft M.E. et al., "Population genomics of Bronze Age Eurasia", *Nature* 522 (2015). DOI [10.1038/nature14507](https://doi.org/10.1038/nature14507)
+[^BR2]: Kelley K. et al., "Seals and signs: tracing the origins of writing in ancient South-west Asia", *Antiquity* 99(403):64–82 (2025). DOI [10.15184/aqy.2024.165](https://doi.org/10.15184/aqy.2024.165) (relevant passages read through an extraction tool)
+[^BR3]: Liu K. et al., "Radiocarbon dating of oracle bones of Late Shang period in ancient China", *Radiocarbon* 63(1):155–175 (2021, online 2020). DOI [10.1017/RDC.2020.90](https://doi.org/10.1017/RDC.2020.90)
+[^BR4]: Stuart D. et al., "An early Maya calendar record from San Bartolo, Guatemala", *Science Advances* 8(15): eabl9290 (2022). DOI [10.1126/sciadv.abl9290](https://doi.org/10.1126/sciadv.abl9290) (relevant passages of the full text read)
+[^BR5]: Aldenderfer M. et al., "Four-thousand-year-old gold artifacts from the Lake Titicaca basin, southern Peru", *PNAS* 105(13):5002–5005 (2008). DOI [10.1073/pnas.0710937105](https://doi.org/10.1073/pnas.0710937105)
+[^BR6]: Higham C.F.W. et al., "A new chronology for the Bronze Age of northeastern Thailand and its implications for Southeast Asian prehistory", *PLoS ONE* 10(9): e0137542 (2015). DOI [10.1371/journal.pone.0137542](https://doi.org/10.1371/journal.pone.0137542)
+[^BR7]: Scott A. et al., "Exotic foods reveal contact between South Asia and the Near East during the second millennium BCE", *PNAS* 118(2): e2014956117 (2021). DOI [10.1073/pnas.2014956117](https://doi.org/10.1073/pnas.2014956117) (relevant passages read through an extraction tool)
+[^BR8]: Baten J. et al., "Stature reveals changing patterns of the biological standard of living in Europe and Asia over the past 7,000 y", *PNAS* 123(47): e2606828123 (2026). DOI [10.1073/pnas.2606828123](https://doi.org/10.1073/pnas.2606828123) (abstract only)
+[^BR9]: Stock J.T. et al., "Long-term trends in human body size track regional variation in subsistence transitions and growth acceleration linked to dairying", *PNAS* 120(4): e2209482119 (2023). DOI [10.1073/pnas.2209482119](https://doi.org/10.1073/pnas.2209482119) (relevant passages read through an extraction tool)
 [^OA1]: Hallett E.Y. et al., "Major expansion in the human niche preceded out of Africa dispersal", *Nature* 644:115–121 (2025). DOI [10.1038/s41586-025-09154-0](https://doi.org/10.1038/s41586-025-09154-0)
 [^OA2]: Martinón-Torres M. et al., "Earliest known human burial in Africa", *Nature* 593:95–100 (2021). DOI [10.1038/s41586-021-03457-8](https://doi.org/10.1038/s41586-021-03457-8)
 [^OA3]: Groucutt H.S. et al., "*Homo sapiens* in Arabia by 85,000 years ago", *Nature Ecology & Evolution* 2:800–809 (2018). DOI [10.1038/s41559-018-0518-2](https://doi.org/10.1038/s41559-018-0518-2) (abstract read)
 [^OA4]: Freidline S.E. et al., "Early presence of *Homo sapiens* in Southeast Asia by 86–68 kyr at Tam Pà Ling, Northern Laos", *Nature Communications* 14:3193 (2023). DOI [10.1038/s41467-023-38715-y](https://doi.org/10.1038/s41467-023-38715-y)
-[^OA5]: Westaway K.E. et al., "An early modern human presence in Sumatra 73,000–63,000 years ago", *Nature* 548:322–325 (2017). DOI [10.1038/nature23452](https://doi.org/10.1038/nature23452) (abstract read)
-[^OA6]: Hershkovitz I. et al., "Levantine cranium from Manot Cave (Israel) foreshadows the first European modern humans", *Nature* 520:216–219 (2015). DOI [10.1038/nature14134](https://doi.org/10.1038/nature14134) (abstract and figure captions read)
+[^OA5]: Westaway K.E. et al., "An early modern human presence in Sumatra 73,000–63,000 years ago", *Nature* 548:322–325 (2017). DOI [10.1038/nature23452](https://doi.org/10.1038/nature23452) (relevant passages read through an extraction tool)
+[^OA6]: Hershkovitz I. et al., "Levantine cranium from Manot Cave (Israel) foreshadows the first European modern humans", *Nature* 520:216–219 (2015). DOI [10.1038/nature14134](https://doi.org/10.1038/nature14134) (abstract and figure captions read; its dating is discussed in RP8 and RP9, read in the full text)
 [^OA7]: Villa P. et al., "Border Cave and the beginning of the Later Stone Age in South Africa", *Proceedings of the National Academy of Sciences* 109:13208–13213 (2012). DOI [10.1073/pnas.1202629109](https://doi.org/10.1073/pnas.1202629109)
 [^OA8]: Scerri E.M.L. et al., "Continuity of the Middle Stone Age into the Holocene", *Scientific Reports* 11:70 (2021). DOI [10.1038/s41598-020-79418-4](https://doi.org/10.1038/s41598-020-79418-4)
 [^OA9]: Cameron M.E., Pfeiffer S. & Stock J., "Small body size phenotypes among Middle and Later Stone Age Southern Africans", *Journal of Human Evolution* 152:102943 (2021). DOI [10.1016/j.jhevol.2020.102943](https://doi.org/10.1016/j.jhevol.2020.102943) (abstract read)
 [^OA10]: Sümer A.P. et al., "Earliest modern human genomes constrain timing of Neanderthal admixture", *Nature* 638:711–717 (2025). DOI [10.1038/s41586-024-08420-x](https://doi.org/10.1038/s41586-024-08420-x)
 [^OA11]: Clarkson C. et al., "Human occupation of northern Australia by 65,000 years ago", *Nature* 547:306–310 (2017). DOI [10.1038/nature22968](https://doi.org/10.1038/nature22968) (cited from the chronology file)
 [^OA12]: O’Connell J.F. et al., "When did *Homo sapiens* first reach Southeast Asia and Sahul?", *Proceedings of the National Academy of Sciences* 115:8482–8490 (2018). DOI [10.1073/pnas.1808385115](https://doi.org/10.1073/pnas.1808385115)
+[^MT1]: Guran S.H. et al., "Reconstructing contact and a potential interbreeding geographical zone between Neanderthals and anatomically modern humans", *Scientific Reports* 14:20475 (2024). DOI [10.1038/s41598-024-70206-y](https://doi.org/10.1038/s41598-024-70206-y) (consulted with an extraction tool)
 [^MV1]: Ferring R., Oms O., Agustí J. et al., "Earliest human occupations at Dmanisi (Georgian Caucasus) dated to 1.85–1.78 Ma", *Proceedings of the National Academy of Sciences* 108:10432–10436 (2011). DOI [10.1073/pnas.1106638108](https://doi.org/10.1073/pnas.1106638108)
 [^MV2]: Husson L. et al., "Javanese *Homo erectus* on the move in SE Asia circa 1.8 Ma", *Scientific Reports* 12:19012 (2022). DOI [10.1038/s41598-022-23206-9](https://doi.org/10.1038/s41598-022-23206-9)
 [^MV3]: Matsu’ura S. et al., "Age control of the first appearance datum for Javanese *Homo erectus* in the Sangiran area", *Science* 367:210–214 (2020). DOI [10.1126/science.aau8556](https://doi.org/10.1126/science.aau8556)
@@ -658,3 +1068,78 @@ that verification over the whole repository.
 [^MV25]: Flegontov P. et al., "Palaeo-Eskimo genetic ancestry and the peopling of Chukotka and North America", *Nature* 570:236–240 (2019). DOI [10.1038/s41586-019-1251-y](https://doi.org/10.1038/s41586-019-1251-y) (abstract read)
 [^MV26]: Raghavan M. et al., "The genetic prehistory of the New World Arctic", *Science* 345 (2014). DOI [10.1126/science.1255832](https://doi.org/10.1126/science.1255832) (abstract read)
 [^MV27]: Fernandes D.M. et al., "A genetic history of the pre-contact Caribbean", *Nature* 590:103–110 (2021). DOI [10.1038/s41586-020-03053-2](https://doi.org/10.1038/s41586-020-03053-2)
+[^MV28]: Vicente M. et al., "Male-biased migration from East Africa introduced pastoralism into southern Africa", *BMC Biology* 19:259 (2021). DOI [10.1186/s12915-021-01193-z](https://doi.org/10.1186/s12915-021-01193-z) (relevant passages read through an extraction tool)
+[^MV29]: Sadr K., "Livestock First Reached Southern Africa in Two Separate Events", *PLOS ONE* 10:e0134215 (2015). DOI [10.1371/journal.pone.0134215](https://doi.org/10.1371/journal.pone.0134215) (relevant passages read through an extraction tool)
+[^MV30]: Liu L. et al., "Archaeological evidence for initial migration of Neolithic Proto Sino-Tibetan speakers from Yellow River valley to Tibetan Plateau", *PNAS* 119 (2022). DOI [10.1073/pnas.2212006119](https://doi.org/10.1073/pnas.2212006119) (relevant passages read through an extraction tool)
+[^MV31]: Wang K. et al., "Middle Holocene Siberian genomes reveal highly connected gene pools throughout North Asia", *Current Biology* 33:423–433 (2023). DOI [10.1016/j.cub.2022.11.062](https://doi.org/10.1016/j.cub.2022.11.062) (relevant passages read through an extraction tool)
+[^MV32]: Zeng T.C. et al., "Ancient DNA reveals the prehistory of the Uralic and Yeniseian peoples", *Nature* 644 (2025). DOI [10.1038/s41586-025-09189-3](https://doi.org/10.1038/s41586-025-09189-3) (relevant passages read through an extraction tool)
+[^MV33]: Narasimhan V.M. et al., "The formation of human populations in South and Central Asia", *Science* 365 (2019). DOI [10.1126/science.aat7487](https://doi.org/10.1126/science.aat7487) (relevant passages read through an extraction tool)
+[^MV34]: Kim J. et al., "Genetic analysis of a Yayoi individual from the Doigahama site provides insights into the origins of immigrants to the Japanese Archipelago", *Journal of Human Genetics* (2025). DOI [10.1038/s10038-024-01295-w](https://doi.org/10.1038/s10038-024-01295-w) (relevant passages read through an extraction tool)
+[^MV35]: Cooke N.P. et al., "Ancient genomics reveals tripartite origins of Japanese populations", *Science Advances* 7 (2021). DOI [10.1126/sciadv.abh2419](https://doi.org/10.1126/sciadv.abh2419) (relevant passages read through an extraction tool)
+[^MV36]: Lipson M. et al., "Ancient genomes document multiple waves of migration in Southeast Asian prehistory", *Science* 361 (2018). DOI [10.1126/science.aat3188](https://doi.org/10.1126/science.aat3188) (relevant passages read through an extraction tool)
+[^MV37]: Pugach I. et al., "Ancient DNA from Guam and the peopling of the Pacific", *PNAS* 118 (2021). DOI [10.1073/pnas.2022112118](https://doi.org/10.1073/pnas.2022112118) (relevant passages read through an extraction tool)
+[^MV38]: Skoglund P. et al., "Genomic insights into the peopling of the Southwest Pacific", *Nature* 538 (2016). DOI [10.1038/nature19844](https://doi.org/10.1038/nature19844) (relevant passages read through an extraction tool)
+[^MV39]: Lipson M. et al., "Population Turnover in Remote Oceania Shortly after Initial Settlement", *Current Biology* 28 (2018). DOI [10.1016/j.cub.2018.02.051](https://doi.org/10.1016/j.cub.2018.02.051) (relevant passages read through an extraction tool)
+[^MV40]: Mellars P. et al., "Genetic and archaeological perspectives on the initial modern human colonization of southern Asia", *PNAS* 110 (2013). DOI [10.1073/pnas.1306043110](https://doi.org/10.1073/pnas.1306043110) (relevant passages read through an extraction tool)
+[^MV41]: Tätte K. et al., "The genetic legacy of continental scale admixture in Indian Austroasiatic speakers", *Scientific Reports* 9 (2019). DOI [10.1038/s41598-019-40399-8](https://doi.org/10.1038/s41598-019-40399-8) (relevant passages read through an extraction tool)
+[^MV42]: Tagore D. et al., "Insights into the demographic history of Asia from common ancestry and admixture in the genomic landscape of present-day Austroasiatic speakers", *BMC Biology* 19 (2021). DOI [10.1186/s12915-021-00981-x](https://doi.org/10.1186/s12915-021-00981-x) (relevant passages read through an extraction tool)
+[^MV43]: Shi H. et al., "Y chromosome evidence of earliest modern human settlement in East Asia and multiple origins of Tibetan and Japanese populations", *BMC Biology* 6 (2008). DOI [10.1186/1741-7007-6-45](https://doi.org/10.1186/1741-7007-6-45) (relevant passages read through an extraction tool)
+[^MV44]: Gakuhari T. et al., "Ancient Jomon genome sequence analysis sheds light on migration patterns of early East Asian populations", *Communications Biology* 3 (2020). DOI [10.1038/s42003-020-01162-2](https://doi.org/10.1038/s42003-020-01162-2) (relevant passages read through an extraction tool)
+[^MV45]: Zwyns N. et al., "The Initial Upper Paleolithic from Tolbor-16, Mongolia: Characteristics of the Lithic Assemblage and Their Evolutionary Implications", *Journal of Paleolithic Archaeology* 7 (2024). DOI [10.1007/s41982-024-00182-2](https://doi.org/10.1007/s41982-024-00182-2) (relevant passages read through an extraction tool)
+[^MV46]: Totsuka S. et al., "Population expansion of early Upper Palaeolithic hunter-gatherers triggered cultural complexity on Paleo-Honshu Island, Japan", *Nature Communications* (2026). DOI [10.1038/s41467-026-73880-w](https://doi.org/10.1038/s41467-026-73880-w) (relevant passages read through an extraction tool)
+[^MV47]: Nakazawa Y., "On the Pleistocene Population History in the Japanese Archipelago", *Current Anthropology* 58 (2017). DOI [10.1086/694447](https://doi.org/10.1086/694447) (relevant passages read through an extraction tool)
+[^MV48]: Hung H.-c. et al., "Preceramic riverside hunter-gatherers and the arrival of Neolithic farmers in northern Luzon", *Antiquity* 96:848–867 (2022). DOI [10.15184/aqy.2022.65](https://doi.org/10.15184/aqy.2022.65) (relevant passages read through an extraction tool)
+[^MV49]: Larena M. et al., "Multiple migrations to the Philippines during the last 50,000 years", *PNAS* 118 (2021). DOI [10.1073/pnas.2026132118](https://doi.org/10.1073/pnas.2026132118) (relevant passages read through an extraction tool)
+[^AF1]: Jakobsson M. et al., "Homo sapiens-specific evolution unveiled by ancient southern African genomes", *Nature* 650:156–163 (2025). DOI [10.1038/s41586-025-09811-4](https://doi.org/10.1038/s41586-025-09811-4) (read through an extraction tool, not in full)
+[^AF2]: Lipson M. et al., "Ancient DNA and deep population structure in sub-Saharan African foragers", *Nature* (2022). DOI [10.1038/s41586-022-04430-9](https://doi.org/10.1038/s41586-022-04430-9) (read through an extraction tool, not in full)
+[^AF3]: Lipson M. et al., "Ancient West African foragers in the context of African population history", *Nature* (2020). DOI [10.1038/s41586-020-1929-1](https://doi.org/10.1038/s41586-020-1929-1) (relevant passages read through an extraction tool)
+[^AF4]: van de Loosdrecht M. et al., "Pleistocene North African genomes link Near Eastern and sub-Saharan African human populations", *Science* 360:548 (2018). DOI [10.1126/science.aar8380](https://doi.org/10.1126/science.aar8380) (relevant passages read through an extraction tool)
+[^AF5]: Miller J.M. & Wang Y.V., "Ostrich eggshell beads reveal 50,000-year-old social network in Africa", *Nature* 601 (2022). DOI [10.1038/s41586-021-04227-2](https://doi.org/10.1038/s41586-021-04227-2) (read through an extraction tool, not in full)
+[^AF6]: d'Errico F. et al., "Early evidence of San material culture represented by organic artifacts from Border Cave, South Africa", *Proceedings of the National Academy of Sciences* 109:13214–13219 (2012). DOI [10.1073/pnas.1204213109](https://doi.org/10.1073/pnas.1204213109) (read through an extraction tool, not in full)
+[^AF7]: Grine F.E. et al., "Late Pleistocene human skull from Hofmeyr, South Africa, and modern human origins", *Science* (2007). DOI [10.1126/science.1136294](https://doi.org/10.1126/science.1136294) (abstract, and supplementary material with the dating and the comparisons, read in full; main text not read)
+[^AF8]: Sereno P.C. et al., "Lakeside cemeteries in the Sahara: 5000 years of Holocene population and environmental change", *PLoS ONE* (2008). DOI [10.1371/journal.pone.0002995](https://doi.org/10.1371/journal.pone.0002995) (read through an extraction tool, not in full)
+[^AF9]: Prendergast M.E. et al., "Ancient DNA reveals a multistep spread of the first herders into sub-Saharan Africa", *Science* 365 (2019). DOI [10.1126/science.aaw6275](https://doi.org/10.1126/science.aaw6275) (read through an extraction tool, not in full)
+[^AF10]: Fortes-Lima C.A. et al., "The genetic legacy of the expansion of Bantu-speaking peoples in Africa", *Nature* 625 (2024). DOI [10.1038/s41586-023-06770-6](https://doi.org/10.1038/s41586-023-06770-6) (read through an extraction tool, not in full)
+[^AF11]: Lin M. et al., "Rapid evolution of a skin-lightening allele in southern African KhoeSan", *Proceedings of the National Academy of Sciences* 115:13324–13329 (2018). DOI [10.1073/pnas.1801948115](https://doi.org/10.1073/pnas.1801948115) (read through an extraction tool, not in full)
+[^AF12]: Martin A.R. et al., "An unexpectedly complex architecture for skin pigmentation in Africans", *Cell* 171 (2017). DOI [10.1016/j.cell.2017.11.015](https://doi.org/10.1016/j.cell.2017.11.015) (read through an extraction tool, not in full)
+[^AF13]: Dunne J. et al., "First dairying in green Saharan Africa in the fifth millennium BC", *Nature* 486:390–394 (2012). DOI [10.1038/nature11186](https://doi.org/10.1038/nature11186) (main text read)
+[^AF14]: Barron A. et al., "Snapshots in time: MicroCT scanning of pottery sherds determines early domestication of sorghum (Sorghum bicolor) in East Africa", *Journal of Archaeological Science* 123:105259 (2020). DOI [10.1016/j.jas.2020.105259](https://doi.org/10.1016/j.jas.2020.105259) (accepted manuscript, read through an extraction tool, not in full)
+[^AF15]: Winchell F. et al., "Evidence for sorghum domestication in fourth millennium BC eastern Sudan: spikelet morphology from ceramic impressions of the Butana Group", *Current Anthropology* 58(5):673–683 (2017). DOI [10.1086/693898](https://doi.org/10.1086/693898) (read through an extraction tool, not in full)
+[^AF16]: Fuller D.Q. et al., "Transition from wild to domesticated pearl millet (Pennisetum glaucum) revealed in ceramic temper at three Middle Holocene sites in northern Mali", *African Archaeological Review* 38 (2021). DOI [10.1007/s10437-021-09428-8](https://doi.org/10.1007/s10437-021-09428-8) (read through an extraction tool, not in full)
+[^AF17]: Simões L.G. et al., "Northwest African Neolithic initiated by migrants from Iberia and Levant", *Nature* 618 (2023). DOI [10.1038/s41586-023-06166-6](https://doi.org/10.1038/s41586-023-06166-6) (main text read)
+[^AF18]: Quillen E.E. et al., "Shades of complexity: New perspectives on the evolution and genetic architecture of human skin", *American Journal of Physical Anthropology* (2018). DOI [10.1002/ajpa.23737](https://doi.org/10.1002/ajpa.23737) (main text read)
+[^RP1]: Bosch M.D. et al., "New chronology for Ksâr ‘Akil (Lebanon) supports Levantine route of modern human dispersal into Europe", *PNAS* 112 (2015). DOI [10.1073/pnas.1501529112](https://doi.org/10.1073/pnas.1501529112) (relevant passages read through an extraction tool)
+[^RP2]: Clarkson C. et al., "Human occupation of northern India spans the Toba super-eruption ~74,000 years ago", *Nature Communications* 11 (2020). DOI [10.1038/s41467-020-14668-4](https://doi.org/10.1038/s41467-020-14668-4) (relevant passages read through an extraction tool)
+[^RP3]: Wedage O. et al., "Specialized rainforest hunting by *Homo sapiens* ~45,000 years ago", *Nature Communications* 10 (2019). DOI [10.1038/s41467-019-08623-1](https://doi.org/10.1038/s41467-019-08623-1) (relevant passages read through an extraction tool)
+[^RP4]: Shunkov M. et al., "Ushbulak-1: new Initial Upper Palaeolithic evidence from Central Asia", *Antiquity* 91(360):e1 (2017). DOI [10.15184/aqy.2017.208](https://doi.org/10.15184/aqy.2017.208) (short field report, read through an extraction tool)
+[^RP5]: Shnaider S.V. et al., "New investigations of the Epipalaeolithic in western Central Asia: Obishir-5", *Antiquity* 91(360) (2017). DOI [10.15184/aqy.2017.213](https://doi.org/10.15184/aqy.2017.213) (short field report, read through an extraction tool)
+[^RP6]: Zwyns N. et al., "The Northern Route for Human dispersal in Central and Northeast Asia: New evidence from the site of Tolbor-16, Mongolia", *Scientific Reports* 9 (2019). DOI [10.1038/s41598-019-47972-1](https://doi.org/10.1038/s41598-019-47972-1) (relevant passages read through an extraction tool)
+[^SK1]: Crawford N.G. et al., "Loci associated with skin pigmentation identified in African populations", *Science* 358: eaan8433 (2017). DOI [10.1126/science.aan8433](https://doi.org/10.1126/science.aan8433) (relevant passages read through an extraction tool)
+[^SK2]: Yang Z. et al., "A Genetic Mechanism for Convergent Skin Lightening during Recent Human Evolution", *Molecular Biology and Evolution* 33(5): 1177–1187 (2016). DOI [10.1093/molbev/msw003](https://doi.org/10.1093/molbev/msw003) (relevant passages read through an extraction tool)
+[^SK3]: Norton H.L. et al., "Genetic Evidence for the Convergent Evolution of Light Skin in Europeans and East Asians", *Molecular Biology and Evolution* 24(3): 710–722 (2007). DOI [10.1093/molbev/msl203](https://doi.org/10.1093/molbev/msl203) (relevant passages read through an extraction tool)
+[^RP7]: Shang H. et al., "An early modern human from Tianyuan Cave, Zhoukoudian, China", *PNAS* 104 (2007). DOI [10.1073/pnas.0702169104](https://doi.org/10.1073/pnas.0702169104) (relevant passages read through an extraction tool)
+[^RP8]: Groucutt H.S. et al., "Rethinking the dispersal of *Homo sapiens* out of Africa", *Evolutionary Anthropology* 24:149–164 (2015). DOI [10.1002/evan.21455](https://doi.org/10.1002/evan.21455) (accepted manuscript, relevant passages read through an extraction tool)
+[^RP9]: Alex B. et al., "Radiocarbon chronology of Manot Cave, Israel and Upper Paleolithic dispersals", *Science Advances* 3:e1701450 (2017). DOI [10.1126/sciadv.1701450](https://doi.org/10.1126/sciadv.1701450) (relevant passages read through an extraction tool)
+[^PE1]: Gaunitz C. et al., "Ancient genomes revisit the ancestry of domestic and Przewalski's horses", *Science* 360:111–114 (2018). DOI [10.1126/science.aao3297](https://doi.org/10.1126/science.aao3297)
+[^PE2]: Taylor W.T.T. & Barrón-Ortiz C.I., "Rethinking the evidence for early horse domestication at Botai", *Scientific Reports* 11:7440 (2021). DOI [10.1038/s41598-021-86832-9](https://doi.org/10.1038/s41598-021-86832-9)
+[^PE3]: Losey R.J. et al., "Burying dogs in ancient Cis-Baikal, Siberia: temporal trends and relationships with human diet and subsistence practices", *PLoS ONE* 8(5):e63740 (2013). DOI [10.1371/journal.pone.0063740](https://doi.org/10.1371/journal.pone.0063740)
+[^PE4]: Mutin B. et al., "New radiocarbon dates of human tooth enamel reveal a late appearance of farming life in the Indus Valley", *Scientific Reports* 15:11345 (2025). DOI [10.1038/s41598-025-92621-5](https://doi.org/10.1038/s41598-025-92621-5)
+[^PE5]: Stevens C.J. et al., "Millets, dogs, pigs and permanent settlement: productivity transitions in Neolithic northern China", *Evolutionary Human Sciences* (2024). DOI [10.1017/ehs.2024.31](https://doi.org/10.1017/ehs.2024.31)
+[^PE6]: Zuo X. et al., "Dating rice remains through phytolith carbon-14 study reveals domestication at the beginning of the Holocene", *PNAS* 114(25):6486–6491 (2017). DOI [10.1073/pnas.1704304114](https://doi.org/10.1073/pnas.1704304114)
+[^PE7]: Roberts P. et al., "Isotopic evidence for initial coastal colonization and subsequent diversification in the human occupation of Wallacea", *Nature Communications* 11:2068 (2020). DOI [10.1038/s41467-020-15969-4](https://doi.org/10.1038/s41467-020-15969-4)
+[^PE8]: Denham T. et al., "Clarifying ambiguity: a reassessment of the multi-disciplinary evidence for a 10,000 year-old palaeosurface at Kuk Swamp, highlands of Papua New Guinea", *Frontiers in Environmental Archaeology* 5:1818722 (2026). DOI [10.3389/fearc.2026.1818722](https://doi.org/10.3389/fearc.2026.1818722)
+[^PE9]: Shaw B. et al., "Emergence of a Neolithic in highland New Guinea by 5000 to 4000 years ago", *Science Advances* 6(13):eaay4573 (2020). DOI [10.1126/sciadv.aay4573](https://doi.org/10.1126/sciadv.aay4573)
+[^PE10]: Lombardo U. et al., "Early Holocene crop cultivation and landscape modification in Amazonia", *Nature* 581 (2020). DOI [10.1038/s41586-020-2162-7](https://doi.org/10.1038/s41586-020-2162-7)
+[^PE11]: Piperno D.R. et al., "Starch grain and phytolith evidence for early ninth millennium B.P. maize from the Central Balsas River Valley, Mexico", *PNAS* 106(13):5019–5024 (2009). DOI [10.1073/pnas.0812525106](https://doi.org/10.1073/pnas.0812525106)
+[^PE12]: Hildebrand E.A. et al., "A monumental cemetery built by eastern Africa's first herders near Lake Turkana, Kenya", *PNAS* 115(36):8942–8947 (2018). DOI [10.1073/pnas.1721975115](https://doi.org/10.1073/pnas.1721975115)
+[^PE13]: Hammer E. & Di Michele A., "The suburbs of the early Mesopotamian city of Ur (Tell al-Muqayyar, Iraq)", *American Journal of Archaeology* 127(4):449–479 (2023). DOI [10.1086/725907](https://doi.org/10.1086/725907)
+[^PE14]: Spengler R. et al., "Early agriculture and crop transmission among Bronze Age mobile pastoralists of Central Eurasia", *Proceedings of the Royal Society B* 281 (2014). DOI [10.1098/rspb.2013.3382](https://doi.org/10.1098/rspb.2013.3382)
+[^PE15]: Green A.S., "Killing the Priest-King: addressing egalitarianism in the Indus civilization", *Journal of Archaeological Research* 29(2):153–202 (2021). DOI [10.1007/s10814-020-09147-9](https://doi.org/10.1007/s10814-020-09147-9)
+[^PE16]: Liu B. et al., "Earliest hydraulic enterprise in China, 5,100 years ago", *PNAS* 114(52):13637–13642 (2017). DOI [10.1073/pnas.1710516114](https://doi.org/10.1073/pnas.1710516114)
+[^PE17]: Lipson M. et al., "Ancient genomes document multiple waves of migration in Southeast Asian prehistory", *Science* 361:92 (2018). DOI [10.1126/science.aat3188](https://doi.org/10.1126/science.aat3188)
+[^PE18]: Kinaston R. et al., "Lapita diet in Remote Oceania: new stable isotope evidence from the 3000-year-old Teouma site, Efate Island, Vanuatu", *PLoS ONE* 9(3):e90376 (2014). DOI [10.1371/journal.pone.0090376](https://doi.org/10.1371/journal.pone.0090376)
+[^PE19]: Haas J. et al., "Evidence for maize (*Zea mays*) in the Late Archaic (3000–1800 B.C.) in the Norte Chico region of Peru", *PNAS* 110(13):4945–4949 (2013). DOI [10.1073/pnas.1219425110](https://doi.org/10.1073/pnas.1219425110)
+[^EA1]: Lucquin A. et al., "The impact of environmental change on the use of early pottery by East Asian hunter-gatherers", *PNAS* 115 (2018). DOI [10.1073/pnas.1803782115](https://doi.org/10.1073/pnas.1803782115) (relevant passages read through an extraction tool)
+[^EA2]: Hudson M.J. & Robbeets M., "Archaeolinguistic evidence for the farming/language dispersal of Koreanic", *Evolutionary Human Sciences* 2:e52 (2020). DOI [10.1017/ehs.2020.49](https://doi.org/10.1017/ehs.2020.49) (relevant passages read, not in full)
+[^EA3]: Wilkin S. et al., "Dairy pastoralism sustained eastern Eurasian steppe populations for 5,000 years", *Nature Ecology & Evolution* 4 (2020). DOI [10.1038/s41559-020-1120-y](https://doi.org/10.1038/s41559-020-1120-y) (relevant passages of the author manuscript read, not in full)
+[^EA4]: Fung et al., *Journal of World Prehistory* 38 (2025). DOI [10.1007/s10963-025-09195-3](https://doi.org/10.1007/s10963-025-09195-3) (cited from the chronology file)

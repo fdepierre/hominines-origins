@@ -574,7 +574,7 @@ async function runA11yTests(options = {}) {
         assert(st.selectorValue === 'en', `Selector stays English (got "${st.selectorValue}")`);
         assert(st.i18n === 'en', `i18n stays English (got "${st.i18n}")`);
         assert(/african origins/i.test(st.tagline), `Welcome stays English (got "${st.tagline}")`);
-        assert(/simple view/i.test(st.simple), `Chrome stays English (got "${st.simple}")`);
+        assert(/discovery/i.test(st.simple), `Chrome stays English (got "${st.simple}")`);
       } finally {
         await bStale.close();
       }
@@ -865,8 +865,9 @@ async function runA11yTests(options = {}) {
         assert(await message.isVisible(), 'a visible message says the map could not load');
         assert(/timeline/i.test(await message.innerText()), 'the message says the timeline still works');
         // A real click fails if anything still covers the button.
-        await p4.click('#play-btn', { timeout: 5000 });
+        // Read the date first: the story moves the needle at once, then waits there while the first scene is told.
         const before = await p4.evaluate(() => currentTime);
+        await p4.click('#play-btn', { timeout: 5000 });
         await p4.waitForFunction((t) => currentTime > t, before, { timeout: 5000 });
         assert(true, 'Play moves the timeline without a map');
       } finally {

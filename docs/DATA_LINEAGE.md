@@ -47,8 +47,6 @@ app/index.html            ← derived embedded mirror
 - **Plain texts for beginners** (`hominin:plainTitle`, `hominin:plainText`,
   `hominin:plainOpen`) exist only in `app/data/*.json`. No script compares them with
   the Markdown: when a claim changes, review them by hand, in English and French.
-- **The skin band** of the timeline (`SKIN_PERIODS` in `app/index.html`) is also written
-  by hand and is not checked against the Markdown.
 
 ---
 

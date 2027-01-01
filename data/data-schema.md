@@ -23,6 +23,9 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:regions` | Broad regions → `regions`. Used to frame the map, not drawn |
 | `hominin:fossilSites` | Sites (`lat`/`lng`; note: no `age` in JSON) → `sites` |
 | `hominin:skinDesc`, `hominin:skinColor`, `hominin:skinVariant`, optional `hominin:skinVariantColor`, `hominin:skinSpectrumColors` | Pigmentation → nested `pigmentation.skin` |
+| `hominin:skinLater` | Optional `{hominin:from, hominin:color, hominin:desc}`: skin from a date (years BP, negative) to the end of the period, without fur. The panel, the map figure and its card follow the needle (`pigmentationNow()`). → `pigmentation.skin.later` |
+| `hominin:mapSkin` | Optional `{hominin:color, hominin:desc}`: colour of the map figure and its text, when `skinVariant` is `spectrum` and one figure cannot show the range. Use the most frequent colour in the cited article. → `pigmentation.skin.onMap` |
+| `hominin:meeting` | Optional documented mixing with another species: `{hominin:with, lat, lng, hominin:dateFrom, hominin:dateTo, hominin:debateLevel, hominin:evidenceType, hominin:sources, note}`. Both figures are drawn side by side between the two dates. The note must say whether the place is known. → `meeting` |
 | `hominin:eyesDesc`, … | → `pigmentation.eyes` |
 | `hominin:hairDesc`, … | → `pigmentation.hair` |
 | `hominin:pigmentationCertainty`, `hominin:pigmentationCertLabel` | → `pigmentation.certainty`, `pigmentation.certLabel` |
@@ -34,7 +37,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:taxonomyUncertaintyNote`, `hominin:behaviorUncertaintyNote` | Optional `{en,fr}` notes where two theses coexist. Shown in the matching section of the scientific part of the panel; they **do not** replace `hominin:debate`. `adaptSpecies()` unwraps them with `pickLang()`. |
 | `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: a short summary, then what is still unsettled. See *Plain texts* below. Copied by `adaptSpecies()` as `plainText`, `plainOpen`. |
 | `hominin:spokenText` | Optional `{en,fr}` text written to be heard: what the voice says for the species instead of `plainText`. A movement of `hominin:migrations` may have its own, told once its arrow is on the map. See *Spoken texts* below. Copied by `adaptSpecies()` as `spokenText`. |
-| `hominin:storyText` | Optional `{en,fr}` text of the short story told in simple view: one to three short sentences, a little more for the last one, which closes the story. A species without it is not told there. Copied by `adaptSpecies()` as `storyText`. |
+| `hominin:storyText` | Optional `{en,fr}` text of the short story told in the Discovery view: one to three short sentences, a little more for the last one, which closes the story. It is said in the scenes of `DISCOVERY_SCENES` (`docs/STORY_SEQUENCE.md`) that have no text of their own; a species without a scene is not told there. Copied by `adaptSpecies()` as `storyText`. |
 | `hominin:references` | Array of `{name, identifier, hominin:supports}`. `identifier` is a DOI; `name` must include the first-author surname on the **same JSON line** as the DOI (`check_dois.py`). `hominin:supports` is `taxonomy` \| `behavior` \| `pigmentation` \| `debate` \| `chronology` \| `biometrics`. The panel lists the first three under their own topic, and all the others after the open debates. Copied by `adaptSpecies()`. |
 | `hominin:lane` | **Present in JSON only** — not copied by `adaptSpecies()`; timeline rows come from `buildTimelineLaneModels()` (see *Timeline layout*) |
 
@@ -127,12 +130,13 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 |-----|------|
 | `@id` | Slug used as runtime `id` |
 | `name`, `description` | `{en,fr}` scientific title and description → `label`, `desc` |
-| `hominin:category` | One of the categories below → `category` |
-| `hominin:icon`, `hominin:color` | Fallback emoji and hex colour of the pictogram → `icon`, `color` |
+| `hominin:category` | One of the categories below, after the claim shown on the card → `category`. It gives the colour. |
+| `hominin:region` | Row of the milestone in the Homo sapiens view: an `id` of `REGIONAL_LANES` → `region`. Required on every milestone that view shows. |
+| `hominin:icon` | Fallback emoji of the pictogram → `icon` |
 | `location.geo` | `latitude` / `longitude` → `lat`, `lng` |
 | `hominin:dateYearsBP` | Years BP (negative) → `time` |
 | `hominin:dateReference` | Display citation **and** DOI, with the first-author surname on the same line |
-| `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. |
+| `hominin:debateLevel`, `hominin:evidenceType` | Uncertainty axes for the displayed claim. Required on every event. Copied by `adaptEvent()`. `UNASSESSED` only when the chronology Markdown has no synthesis yet. Such a milestone is left out of the Discovery view (`eventsInView()`). |
 | `hominin:lastReviewed` | Optional ISO date. Copied by `adaptEvent()`. |
 | `hominin:uncertaintyNote` | Optional `{en,fr}` note (e.g. date vs phylogeny). Shown in the scientific part of the card; does **not** replace `description`. `adaptEvent()` unwraps it with `pickLang()`. |
 | `hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen` | `{en,fr}` texts for beginners: title, short summary, what is still unsettled. See *Plain texts* below. Copied by `adaptEvent()` as `plainTitle`, `plainText`, `plainOpen`. |
@@ -142,21 +146,54 @@ Each `itemListElement` is an `Event` with `hominin:*` fields and `location.geo` 
 Every species and milestone opens on a text written for beginners; the scientific description comes after it.
 These texts live only in the JSON files, not in the Markdown documents.
 
-- Two to four short sentences, in both languages: no acronym, no unexplained technical term, dates in years.
+- A few short sentences, in both languages: no acronym except DNA, no unexplained technical term, dates in years.
 - They say nothing more certain than the scientific description. When that description changes, review them too.
 - `plainOpen` keeps the main reservation or debate. An inferred skin, eye or hair colour is said to be inferred.
+- For our own species, write "we, *Homo sapiens*" (« nous, les Homo sapiens »), not "humans" or "people". Keep "humans" for other species, or when the species is not established. "We" means the species: never the ancestors of the reader.
 - The sentence about agreement between specialists is not written by hand: the app derives it from the debate level.
+
+### English to be translated
+
+Browsers translate the English text into every language other than French. This rule covers the English of the stories (`hominin:storyText`, `hominin:spokenText`, `DISCOVERY_SCENES`, `SAPIENS_PERIODS`) and of the plain texts (`hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen`), and any new one.
+
+- Write in simple British English that will be machine-translated.
+- Use one idea per sentence, under 25 words. The countries listed in brackets count.
+- Use active voice and subject-verb-object order. A place or a date may come first.
+- Always use the same word for the same concept (see the table).
+- Avoid idioms, humour, sentence fragments and unclear pronouns. Do not use "we" for researchers: "we" is *Homo sapiens*. Write statements, not questions; only a title or `plainOpen` may ask a short, complete question. A title may be a short phrase without a verb.
+- Define each acronym at first use: in each view for a story, in each `plainText` for a card. DNA: "the molecule that carries genes".
+- Use the past tense for past events, and the present for what is known or true today.
+
+| Concept | Write | Not |
+|---|---|---|
+| Opening of a species | This is… | Meet… |
+| Open question | Researchers still debate… | is discussed, do not agree |
+| Unknown | Researchers do not know… | nobody knows, we do not know |
+| Supposed colour or fur | is an assumption, because… | is assumed |
+| Comparison with *Homo sapiens* | our brain, our body | ours, like us |
+| Movement of a group | migrate, reach, arrive, journey | spread, set out |
+| Animals kept by people | raise animals; herders | keep, herd |
+| Growing plants | grow | cultivate |
+| Large settlement | city | town |
+| Today's name of a place | present-day | what is now |
+| Fire made by people | light a fire themselves | on purpose (read as arson in Chinese) |
+| Stone points | pointed stone tools | stone points (read as dots or engravings) |
+| Milk | the milk of their animals | used milk (read as milk given to the animals) |
+| Range of a measurement | 148–177 cm | 148–177 (a translator may add inches) |
+
+A simpler sentence must keep the reservation of the original: "may", "probably" and "about" are never dropped to save words.
 
 ### Spoken texts
 
-`hominin:spokenText` is read aloud during Play in detailed view, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
+`hominin:spokenText` is read aloud during Play in the Hominins and Homo sapiens views, with the sentence being read shown as a subtitle. It follows the rules of the plain texts, and:
 
 - Every species, every phase of *Homo sapiens* and every movement has one, with one exception below. It tells more than `storyText`.
-- About 35 seconds for a species and 15 for a movement (500 and 220 characters). The arrival of farming and its movement are longer: they also tell how farmers and hunter-gatherers met.
+- About 35 seconds for a species and 15 for a movement (500 and 220 characters). The arrival of farming and its movement are longer: the first names several regions, the second tells how farmers and hunter-gatherers met.
 - The last movement of the last phase closes the detailed story, as the last `storyText` closes the short one. A movement whose arrow appears later (South America to the Caribbean) has no text, or it would be read after the end.
 - Fixed order: nickname, scientific name, remarkable traits, height, colours. A point that is not known is left out.
+- A phase of *Homo sapiens* gives no height, because those we have come mostly from Europe. It names places in several regions of the world, so that no region stands for all of us.
 - One idea per sentence, short enough to be heard once.
-- An open question is said to be one that researchers are still discussing or studying, not that "it is debated".
+- An open question is said to be one that researchers are still discussing or studying, not that "it is debated". In English: "Researchers still debate…".
 - A study is named by its year and by what it changes or adds ("a 2026 study changes this idea"). The year is that of the article cited by DOI.
 - People migrate or move to new lands; they do not "spread" (in French: émigrer, se déployer, not se répandre).
 - An assumed colour is said to be assumed. Eyes are mentioned only when DNA informs on them.
@@ -174,9 +211,10 @@ One object per milestone in `app/data/events.json`. Shape:
   time:     Number,   // hominin:dateYearsBP (negative)
   label:    String,   // name, en or fr per the selected language
   icon:     String,   // emoji; fallback when no pictogram is drawn for the event
-  color:    String,   // hex, chosen per milestone (may differ from CATEGORY_COLORS)
+  color:    String,   // hex, CATEGORY_COLORS of its category
   desc:     String,   // description, en or fr per the selected language
-  category: String,   // tools | fire | phylo | symbolic | art | migration | neolithic
+  category: String,   // neolithic | building | tools | art | burial | migration | phylo
+  region:   String,   // hominin:region
   lat:      Number,
   lng:      Number,
   source:   String,   // hominin:dateReference (DOI / citation)
@@ -192,48 +230,33 @@ One object per milestone in `app/data/events.json`. Shape:
 
 ### Categories
 
-| Category | Colour | Examples |
-|----------|--------|---------|
-| `tools` | #A07820 | Lomekwi tools, Acheulean biface |
-| `fire` | #E06020 | Fire use >1 Ma, intentional fire-making |
-| `phylo` | #805090 | Phylogenetic divergence events |
-| `symbolic` | #C0A000 | Ochre, beads, burial |
-| `art` | #8050C0 | Cave art, Sulawesi stencils |
-| `migration` | #208060 | Out of Africa, peopling |
-| `neolithic` | #60A040 | Domestication, agriculture |
+Each milestone has one category, and each category one colour (`CATEGORY_COLORS`), the same on the timeline, the map and the cards. The card also gives the category in words, so that nothing depends on colour alone. The button beside the views (`initCategoryFilter`) shows one category at a time, on the timeline and on the map, in every view.
+
+| Category | Colour | Shown as | Examples |
+|----------|--------|----------|---------|
+| `neolithic` | #2e7d32 | Farming and herding | Lahuradewa rice, Altai herders |
+| `building` | #b23a1c | Villages, cities and monuments | Indus cities, Stonehenge, Amnya |
+| `tools` | #836300 | Tools and skills | Handaxe, fire, pottery, sledges |
+| `art` | #7b3fb5 | Art, ornaments and writing | Shell beads, Sulawesi stencils |
+| `burial` | #4a5560 | Burials | Tinshemet, Lake Mungo |
+| `migration` | #00788a | Journeys and first traces | Footprints, first settlements |
+| `phylo` | #b52a68 | Fossils and DNA | Lucy, Jebel Irhoud |
 
 ---
 
-## SKIN_PERIODS — const array in `app/index.html`
-
-Skin tone band segments for the timeline strip (not loaded from JSON):
-
-```js
-{
-  start:    Number,   // years BP (negative)
-  end:      Number,   // must be > start
-  color:    String,   // CSS hex or rgb
-  cssClass: String,   // optional: "fur" | "partial-fur"
-  gradientColors: Array[String],  // optional: replaces the flat colour
-  label:    { fr, en },
-  tip:      { fr, en },   // tooltip + source
-}
-```
-
-Sorted ascending by `start` (oldest / most negative first). The labels and tips repeat claims
-from the catalogue: when a pigmentation claim changes in `data/`, update them by hand, in both languages.
-
----
-
-## Timeline layout — simple and detailed views
+## Timeline layout — Discovery, Hominins and Homo sapiens views
 
 `buildTimelineLaneModels()` returns the rows for the current view:
 
-- **Simple view** (default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Asian clade) each take one row; every other species keeps its own. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
-- **Detailed view**: one row per species.
+- **Discovery** (`simple`, default): the groups of `SIMPLE_TIMELINE_GROUPS` (early hominins, *H. erectus* s.l., *H. sapiens*, Denisovans and *H. longi*) each take one row; every other species keeps its own, except those of `NOT_IN_DISCOVERY_IDS` (*H. antecessor*, *O. tugenensis*, *H. rudolfensis*, *H. luzonensis*), shown in the Hominins view only. A group is a reading aid, not a lineage. New `sapiens-*` entries join the *H. sapiens* group automatically.
+- The *H. sapiens* row has one colour (`laneColor`), which is not a skin tone, and its tooltip does not list the catalogue entries. Skin colour is shown by the figures and the species card, not by the timeline.
+- A species whose fur ends on the way (`hominin:skinLater`, *H. erectus*) has its fur drawn up to that date, then its own colour.
+- **Hominins** (`detailed`): one row per species. The *H. sapiens* entries are periods and regions of one species, so they share the same single row as in Discovery.
+- **Homo sapiens** (`sapiens`): ten rows, one per region (`REGIONAL_LANES`), in a geographic order that starts in Africa. The timeline then runs from `SAPIENS_VIEW_START` (315 ka) to 2 ka, and the other species and their milestones (`OTHER_SPECIES_EVENT_IDS`) are left out. `presence` gives the stretches of the bar; an `uncertain` stretch is paler. The dates and their sources are in *First known presence of Homo sapiens by region* (`data/Hominins-Morphology-Pigmentation.md`): change both together. A click on a region, on its row or its name on the map, frames it on the map (`zoomToRegion`) without moving the date; the panel then shows a card of `memberIds`, or says that there is none. A new regional card goes in `REGION_CARDS`, which replaces `memberIds` for its region. In Discovery and Hominins, every `sapiens-*` entry opens the same common card (`COMMON_SAPIENS_CARD`, `renderCard()`). Sources of both: *Homo sapiens cards*, in the same document. The milestones stand on the row of their region (`hominin:region`, `layoutRegionMilestones`); the peek spreads those that overlap. The milestones band is then left out. Above the rows and in the panel, four periods shared by all regions (`SAPIENS_PERIODS`) tell the story once for everyone; the panel shows the period of the current date until a card, a region or Play is chosen. Their texts and sources are in *Periods shared by all regions*, in the same document: change both together.
 
-- **`buildRowOrder(speciesList)`** returns a copy of `speciesList` sorted by **`start` descending** (oldest species gets the **bottom** row in the track).
-- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, and `SPECIES_DATA.length` in the detailed view (see unit tests).
+- In Discovery and Hominins, the milestones stand in a band under the species rows, on two rows (`layoutTwoMilestoneRows`). Each goes to the row that has room for it, so its row says nothing about the species or the kind of milestone. A phone keeps a single row.
+- Rows are sorted by **`start` descending**: the oldest species gets the **bottom** row in the track.
+- The number of `.species-lane` rows must match `buildTimelineLaneModels()`, in every view (see unit tests).
 - The view is kept for the browser session (`sessionStorage` `ho_timeline_view_mode`).
 
 ---

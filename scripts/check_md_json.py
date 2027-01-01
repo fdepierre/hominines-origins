@@ -363,7 +363,7 @@ def json_species_dois(item: dict) -> set[str]:
             dois |= dois_in(json.dumps(ref, ensure_ascii=False))
         else:
             dois |= dois_in(str(ref))
-    for move in item.get("hominin:migrations") or []:
+    for move in (item.get("hominin:migrations") or []) + [item.get("hominin:meeting") or {}]:
         dois |= dois_in(" ".join(move.get("hominin:sources") or []))
     return dois
 

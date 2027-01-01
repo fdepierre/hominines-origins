@@ -51,6 +51,21 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Olalde et al. (2018) — The Beaker phenomenon and the genomic transformation of northwest Europe | 10.1038/nature25738 | Population change in Britain after 2450 BC |
 | Lipson et al. (2017) — Parallel palaeogenomic transects reveal complex genetic history of early European farmers | 10.1038/nature24476 | Mixing of farmers and hunter-gatherers |
 
+## First presence of Homo sapiens by region
+
+| Publication | DOI | Relevance |
+|-------------|-----|-----------|
+| Bosch et al. (2015) — New chronology for Ksâr 'Akil (Lebanon) supports Levantine route of modern human dispersal into Europe | 10.1073/pnas.1501529112 | West Asia, ~43 ka |
+| Clarkson et al. (2020) — Human occupation of northern India spans the Toba super-eruption ~74,000 years ago | 10.1038/s41467-020-14668-4 | South Asia, tools from ~80 ka |
+| Wedage et al. (2019) — Specialized rainforest hunting by Homo sapiens ~45,000 years ago | 10.1038/s41467-019-08623-1 | South Asia, from ~48 ka |
+| Shunkov et al. (2017) — Ushbulak-1: new Initial Upper Palaeolithic evidence from Central Asia | 10.15184/aqy.2017.208 | Central Asia, tools from ~45 ka |
+| Shnaider et al. (2017) — New investigations of the Epipalaeolithic in western Central Asia: Obishir-5 | 10.15184/aqy.2017.213 | Central Asia, child's tooth |
+| Zwyns et al. (2019) — The Northern Route for Human dispersal in Central and Northeast Asia: New evidence from the site of Tolbor-16, Mongolia | 10.1038/s41598-019-47972-1 | East Asia, tools at ~45 ka |
+| Shang et al. (2007) — An early modern human from Tianyuan Cave, Zhoukoudian, China | 10.1073/pnas.0702169104 | East Asia, ~40 ka |
+| Lucquin et al. (2018) — The impact of environmental change on the use of early pottery by East Asian hunter-gatherers | 10.1073/pnas.1803782115 | East Asia card, Japan |
+| Hudson & Robbeets (2020) — Archaeolinguistic evidence for the farming/language dispersal of Koreanic | 10.1017/ehs.2020.49 | East Asia card, millet in Korea |
+| Wilkin et al. (2020) — Dairy pastoralism sustained eastern Eurasian steppe populations for 5,000 years | 10.1038/s41559-020-1120-y | East Asia card, milk in Mongolia |
+
 ## Hominine fossil record
 
 | Publication | DOI | Relevance |
@@ -108,6 +123,11 @@ documents in [`data/`](../data/README.md), last reviewed on 25 December 2026.
 | Wang et al. (2023) — High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry | 10.1016/j.xgen.2023.100377 | Ötzi genome and pigmentation |
 | Marciniak et al. (2022) — An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers | 10.1073/pnas.2106743119 | Height of early farmers |
 | Allentoft et al. (2015) — Population genomics of Bronze Age Eurasia | 10.1038/nature14507 | Bronze Age genomes and pigmentation |
+| Richmond & Jungers (2008) — Orrorin tugenensis femoral morphology and the evolution of hominin bipedalism | 10.1126/science.1154197 | Orrorin femur and relationships |
+| Almécija et al. (2013) — The femur of Orrorin tugenensis exhibits morphometric affinities with both Miocene apes and later hominins | 10.1038/ncomms3888 | Orrorin femur, later shape analysis |
+| Leakey et al. (2012) — New fossils from Koobi Fora in northern Kenya confirm taxonomic diversity in early Homo | 10.1038/nature11322 | H. rudolfensis face, jaws and dates |
+| Antón (2012) — Early Homo: Who, When, and Where | 10.1086/667695 | H. rudolfensis ("1470 group") brain volume and limits |
+| Grün & Stringer (2023) — Direct dating of human fossils and the ever-changing story of human evolution | 10.1016/j.quascirev.2023.108379 | H. luzonensis minimum ages |
 
 ## Key cultural milestones
 

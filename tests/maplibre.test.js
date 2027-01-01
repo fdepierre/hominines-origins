@@ -88,7 +88,7 @@ async function runMapLibreTests() {
     }
   });
 
-  await test('Returning visitors skip the welcome panel and the timeline starts', async () => {
+  await test('Returning visitors skip the welcome panel, find the menu open, and nothing plays by itself', async () => {
     const { browser: returningBrowser, page: returningPage } = await launch({ width: 1440, height: 900 });
     try {
       await returningPage.addInitScript(() => {
@@ -118,7 +118,7 @@ async function runMapLibreTests() {
         const filter = map ? getComputedStyle(map).filter : '';
         const overlayHidden = !overlay || overlay.classList.contains('hidden') || getComputedStyle(overlay).display === 'none';
         return overlayHidden
-          && typeof isPlaying !== 'undefined' && isPlaying
+          && document.getElementById('burger-panel').classList.contains('open')
           && Number(getComputedStyle(map).opacity) === 1
           && (filter === 'none' || filter === '');
       }, null, { timeout: 8000 });
@@ -134,12 +134,62 @@ async function runMapLibreTests() {
         };
       });
       assert(!afterReady.shown, 'Welcome panel stays hidden after the map is ready');
-      assert(afterReady.playing, 'Timeline playback starts on its own for a returning visitor');
-      assert(afterReady.time < -6000000, `Playback starts at the beginning of the timeline (time ${afterReady.time})`);
+      assert(!afterReady.playing, 'No story starts on its own for a returning visitor');
+      await returningPage.mouse.click(900, 300);
+      assert(await returningPage.evaluate(() => !document.getElementById('burger-panel').classList.contains('open') && !isPlaying),
+        'A click on the map closes the menu and starts nothing');
       assert(!/blur\(/i.test(String(afterReady.mapFilter)), 'Map blur is removed after the readable style is ready');
       assert(Number(afterReady.mapOpacity) === 1, 'Map is visible after the readable style is ready');
     } finally {
       await returningBrowser.close();
+    }
+  });
+
+  await test('A click stops the story, moving the needle or the map does not, and the card reads itself only', async () => {
+    const { browser: storyBrowser, page: p } = await launch({ width: 1440, height: 900 });
+    try {
+      await loadMapLibreApp(p);
+      const state = () => p.evaluate(() => ({ playing: isPlaying, told: _narration.id, time: currentTime }));
+      const goTo = (time) => p.evaluate((t) => { stopPlay(); setNarration(false); setTimelineViewMode('simple'); moveNeedleTo(t); }, time);
+      const play = async (time) => {
+        await goTo(time);
+        await p.click('#play-btn');
+      };
+      const drag = async (x, y, dx) => {
+        await p.mouse.move(x, y);
+        await p.mouse.down();
+        await p.mouse.move(x + dx / 2, y, { steps: 4 });
+        await p.mouse.move(x + dx, y, { steps: 4 });
+        await p.mouse.up();
+      };
+
+      await goTo(-1500000);
+      await p.click('[data-tell-story]');
+      let s = await state();
+      assert(!s.playing && s.time === -1500000 && s.told === 'erectus', `The card reads itself, without the story or the needle moving (${JSON.stringify(s)})`);
+
+      await play(-1500000);
+      s = await state();
+      assert(s.playing && s.time >= -1500000, `Play tells the whole story from the needle (${JSON.stringify(s)})`);
+      await drag(300, 480, 60);
+      assert((await state()).playing, 'Moving the map does not stop the story');
+      const knob = await p.locator('#timeline-scrubber').boundingBox();
+      const x = await p.evaluate(() => {
+        const r = document.getElementById('timeline-species-track').getBoundingClientRect();
+        return r.left + timeToLinear(-200000) * r.width;
+      });
+      await drag(knob.x + knob.width / 2, knob.y + 6, x - knob.x - knob.width / 2);
+      await p.waitForFunction(() => !!_narration.id, null, { timeout: 4000 });
+      s = await state();
+      assert(s.playing && s.time > -230000 && s.time < -150000, `Moving the needle keeps the story going from there (${JSON.stringify(s)})`);
+      await p.mouse.click(300, 480);
+      assert(!(await state()).playing, 'A click on the map stops the story');
+
+      await play(-1500000);
+      await p.locator('.tl-tick').nth(3).click();
+      assert(!(await state()).playing, 'A click on the timeline stops the story');
+    } finally {
+      await storyBrowser.close();
     }
   });
 
@@ -310,6 +360,55 @@ async function runMapLibreTests() {
     assert(result.moved, 'At least one MapLibre figure moves along a migration path during play');
     assert(result.captionsOk, 'Walking figures show a timeline-coloured label above the silhouette');
     assert(result.switchedOk, 'Figure labels follow the simple or detailed timeline name');
+  });
+
+  await test('Map figures use the colour of their card, and a hover shows their data outside Play', async () => {
+    const r = await page.evaluate(async () => {
+      const LEVELS = { STRONG_CONSENSUS: 'strong', MODERATE_CONSENSUS: 'moderate', ACTIVE_DEBATE: 'active-debate', SPECULATIVE_HYPOTHESIS: 'speculative' };
+      const tip = document.getElementById('band-tooltip');
+      const bad = [];
+      stopPlay();
+      const hover = (el, type) => el.querySelector('.maplibre-walking-figure-body').dispatchEvent(new MouseEvent(type));
+      SPECIES_DATA.forEach(sp => {
+        setTime(sp.start);
+        const skin = sp.pigmentation.skin;
+        const wanted = (skin.onMap || skin).color;
+        const el = makeMapLibreFigureElement(sp);
+        document.body.appendChild(el);
+        if (!el.innerHTML.includes(wanted)) bad.push(sp.id + ' colour');
+        const inferred = sp['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE';
+        hover(el, 'mouseenter');
+        const level = tip.querySelector('.certainty-swatch--' + LEVELS[sp['hominin:pigmentationDebateLevel']]);
+        if (tip.style.display !== 'block' || !level || tip.querySelectorAll('.figure-tip .pig-swatch').length !== 3
+          || !tip.textContent.includes(sp.biometrics.brain)) bad.push(sp.id + ' card');
+        const label = uiT(inferred ? 'figureSkinInferred' : 'skinLabel');
+        if (tip.querySelector('.figure-tip .pig-label').textContent !== label) bad.push(sp.id + ' inferred');
+        hover(el, 'mouseleave');
+        if (tip.style.display !== 'none') bad.push(sp.id + ' stays open');
+        el.remove();
+      });
+      const erectus = SPECIES_DATA.find(s => s.id === 'erectus');
+      setTime(-1300000); const early = mapWalkingSkinColor(erectus);
+      setTime(-1100000); const late = mapWalkingSkinColor(erectus);
+      const el = makeMapLibreFigureElement(erectus);
+      document.body.appendChild(el);
+      startPlay();
+      hover(el, 'mouseenter');
+      const duringPlay = !!tip.querySelector('.figure-tip') && tip.style.display === 'block';
+      stopPlay();
+      el.remove();
+      moveNeedleTo(-47000);
+      const pair = [...document.querySelectorAll('.figure-meeting .maplibre-walking-figure')].map(f => f.dataset.speciesId);
+      moveNeedleTo(-40000);
+      const pairLater = document.querySelectorAll('.figure-meeting').length;
+      stopPlay();
+      clearAllWalkingFigures();
+      return { bad, n: SPECIES_DATA.length, early, late, duringPlay, pair, pairLater, skin: erectus.pigmentation.skin };
+    });
+    assert(r.n > 0 && r.bad.length === 0, `Every figure matches its card (issues: ${r.bad.join('; ') || 'none'})`);
+    assert(r.early === r.skin.color && r.late === r.skin.later.color, 'H. erectus turns dark at the date given in its card');
+    assert(!r.duringPlay, 'No figure card during Play');
+    assert(r.pair.join() === 'neanderthal,sapiens-dispersal' && r.pairLater === 0, `Neanderthal and H. sapiens stand side by side only at the dates of their mixing (${r.pair.join()})`);
   });
 
   await test('Map hover popup stays in the map and does not scroll the layout', async () => {
