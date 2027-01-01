@@ -20,6 +20,7 @@ An interactive single-page web application that visualises human evolution from 
 hominines-origins/
 ├── app/
 │   ├── index.html              ← THE ENTIRE APPLICATION (single file; JS/CSS/HTML inline)
+│   ├── link-preview.png        ← Image shown when the site is shared (og:image in index.html); not loaded by the app
 │   ├── docs/                   ← copies of editorial Markdown for GitHub Pages (scripts/sync_docs.py)
 │   └── data/
 │       ├── species.json        ← JSON-LD ItemList → runtime SPECIES_DATA (six hominin certainty keys per species)
