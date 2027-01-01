@@ -514,13 +514,13 @@ A date shows that humans were there. It does not show that they are the ancestor
 
 ### Skin colour of the region figures
 
-A figure stands for each inhabited region of the Homo sapiens view. Where no species card gives its colours, it takes the colour below (`skin` in `REGIONAL_LANES`). There are only two tones: dark, and intermediate. A tone is a drawing choice, not a measurement, and one figure cannot show the diversity of a region. The colour describes past people; it says nothing about the ancestry of the people who live there now. No debate level is given: these inferences are ours, and no synthesis evaluates them region by region.
+A figure stands for each inhabited region of the Homo sapiens view. Where no species card gives its colours, it takes the colour below (`skin` in `REGIONAL_LANES`). There are only two tones: dark, and intermediate. "Dark" is drawn in the same colour everywhere, on the cards as on the map, whether it is known or inferred: no source read here says that one region was darker than another. A tone is a drawing choice, not a measurement, and one figure cannot show the diversity of a region. The colour describes past people; it says nothing about the ancestry of the people who live there now. No debate level is given: these inferences are ours, and no synthesis evaluates them region by region.
 
 | Region | Dates | Tone | Basis | Known or inferred | Sources |
 |---|---|---|---|---|---|
 | West Asia | from 55 ka | Dark | Neolithic individuals of Iran and Türkiye: only dark phenotypes predicted. | Predicted from DNA for these; inferred for other places and dates | [^17] |
 | Europe | 47.5–45 ka | Dark | Before the first card of the region. Almost all the 12 Palaeolithic individuals with a skin estimate (about 45–13 ka) are predicted dark. | Inferred | [^17] |
-| Europe | from 5 ka | Dark, lighter tone | The last card is worldwide and no longer stands for Europe. Dark is the most frequent of the predicted colours in 54 individuals of Europe and Asia; intermediate and light are present. The other study read gives a different picture (section 7f). | Predicted from DNA for these; inferred elsewhere | [^17] |
+| Europe | from 5 ka | Dark | The last card is worldwide and no longer stands for Europe. Dark is the most frequent of the predicted colours in 54 individuals of Europe and Asia; intermediate and light are present. The other study read gives a different picture (section 7f). | Predicted from DNA for these; inferred elsewhere | [^17] |
 | Central Asia | 45–6 ka | Dark | No ancient genome used. Almost all the 12 Palaeolithic individuals with a skin estimate, from Europe and Siberia, are predicted dark. | Inferred | [^17] |
 | Central Asia | from 6 ka | Intermediate | Kazakhstan: intermediate skin in the Copper Age, dark and intermediate in the Iron Age, in a few individuals. | Predicted from DNA for these; inferred elsewhere | [^17] |
 | North Asia (Siberia) | from 45 ka | Dark | Ust'-Ishim, one individual: dark to black. | Predicted from DNA for him; inferred afterwards | [^17] |
