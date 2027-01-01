@@ -3149,7 +3149,7 @@
         "fr": "Très sombre (continuité africaine)",
         "en": "Very dark (African continuity)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns foncés",
@@ -4056,7 +4056,7 @@
         "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
         "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns (prédits par l’ADN en Afrique australe)",
@@ -4545,7 +4545,7 @@
         "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
         "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
-      "hominin:skinColor": "#4a2800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Sombres (majorité) ; pic yeux clairs vers 14–4 ka",

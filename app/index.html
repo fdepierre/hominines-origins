@@ -4171,9 +4171,9 @@ const SIMPLE_TIMELINE_GROUPS = [
  * `memberIds`: cards about this region alone, one of which opens with it. Without a card for the date, the panel says so.
  * `label`: [lat, lng] of the name on the map. `bounds`: [[west, south], [east, north]] framed by a click; a drawing choice.
  */
-// Known or inferred skin of the regions without a card: the tones of the sapiens-upper-paleo and sapiens-americas cards.
+// Known or inferred skin of the regions without a card: the tones of the Homo sapiens cards.
 // Basis and limits: "Skin colour of the region figures" in data/Hominins-Morphology-Pigmentation.md.
-const REGION_SKIN_DARK = '#4a2800';
+const REGION_SKIN_DARK = '#2a1000'; // one tone for "dark", in Africa as elsewhere: no source says that one region was darker
 const REGION_SKIN_MEDIUM = '#7a4a2a';
 const REGIONAL_LANES = [
   {
@@ -4230,7 +4230,7 @@ const REGIONAL_LANES = [
       },
       {
         from: -5000,
-        color: '#5a2e10', // same tone as the sapiens-bronze card
+        color: REGION_SKIN_DARK,
         source: ['Perretti et al. (2025)', '10.1073/pnas.2502158122'],
         fr: 'Peau foncée : la couleur la plus fréquente chez 54 personnes étudiées en Europe et en Asie. D’autres avaient la peau intermédiaire ou claire.',
         en: 'Dark skin: the most common colour in 54 people studied in Europe and Asia. Others had intermediate or light skin.',
@@ -7632,7 +7632,7 @@ function drawHumanFigure(pigmentation) {
   if (skin.variant === 'spectrum' && skin.spectrumColors) {
     const sc = skin.spectrumColors;
     const dark = sc[0], mid = sc[Math.floor(sc.length/2)], light = sc[sc.length-1];
-    // Eye variants: dark eyes for dark/mid figure, light for third
+    // Never from dark to light: that order is the one of the pictures that show evolution as a march towards light skin.
     const eyeLight = pigmentation.eyes.variantColor || '#6ea0c8';
     const hairLight = pigmentation.hair.variantColor || '#d4b050';
     const oneSpeciesLbl = (typeof i18next !== 'undefined' && i18next.isInitialized)
@@ -7643,15 +7643,15 @@ function drawHumanFigure(pigmentation) {
       'aria-label="' + escapeHtmlAttr(uiT('figureSpectrumAria', 'Diversity of the species Homo sapiens')) + '">' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
-      '</svg></div>' +
-      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
-      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(mid, '#5c3317', '#4a2000', 60) +
       '</svg></div>' +
       '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
       'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
       humanFigureSVG(light, eyeLight, hairLight, 60) +
+      '</svg></div>' +
+      '<div class="human-figure-stack-cell"><svg class="human-figure-svg human-figure-svg--stack-slot" ' +
+      'viewBox="0 0 120 172" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      humanFigureSVG(dark, '#2a1400', '#080400', 60) +
       '</svg></div>' +
       '<div class="human-figure-one-species-label" translate="yes">' + bandTipEscapeHtml(oneSpeciesLbl) + '</div>' +
       '</div>'
@@ -10696,6 +10696,14 @@ const DISCOVERY_SCENES = [
     en: 'Their descendants migrated south, as far as Patagonia.',
   } },
   { id: 'sapiens-neolithic', at: -9000, arrows: [0] },
+  { id: 'sapiens-neolithic', at: -5500, arrows: [1], text: {
+    fr: 'En Chine aussi, des agriculteurs se déplacent, du fleuve Jaune vers le plateau tibétain.',
+    en: 'Farmers also moved in China, from the Yellow River towards the Tibetan Plateau.',
+  } },
+  { id: 'sapiens-africa-later', at: -5000, arrows: [0, 1], text: {
+    fr: 'En Afrique, des éleveurs gagnent l’est du continent, et d’autres groupes s’étendent vers le sud.',
+    en: 'In Africa, herders reached the east of the continent, and other groups spread towards the south.',
+  } },
   { id: 'sapiens-bronze', at: -4500 },
 ];
 
@@ -14939,7 +14947,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Très sombre (continuité africaine)",
         "en": "Very dark (African continuity)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns foncés",
@@ -15846,7 +15854,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Foncée (prédite par l’ADN en Afrique australe, supposée ailleurs)",
         "en": "Dark (predicted from DNA in southern Africa, assumed elsewhere)"
       },
-      "hominin:skinColor": "#3a1800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Bruns (prédits par l’ADN en Afrique australe)",
@@ -16335,7 +16343,7 @@ const _EMBEDDED_SPECIES = {
         "fr": "Sombre chez presque tous les individus étudiés (12 génomes anciens)",
         "en": "Dark in almost all individuals studied (12 ancient genomes)"
       },
-      "hominin:skinColor": "#4a2800",
+      "hominin:skinColor": "#2a1000",
       "hominin:skinVariant": null,
       "hominin:eyesDesc": {
         "fr": "Sombres (majorité) ; pic yeux clairs vers 14–4 ka",
@@ -22484,7 +22492,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'fa5bf229475c';
+const DATA_VERSION = '958569135bc9';
 async function loadData() {
   let sj, ej;
   try {
