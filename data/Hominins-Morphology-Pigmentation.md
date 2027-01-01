@@ -694,7 +694,7 @@ Levels come from the chronology, from the tables above and from the catalogue en
 | In the Swat valley, DNA dates the mixing with groups from the steppe to about 3,900 to 3,500 years ago. The link with languages is an interpretation. | MODERATE_CONSENSUS | DIRECT_DATA | [^MV33] |
 | In eastern India, researchers estimate an arrival from Southeast Asia from the DNA of people today. Another team contests this sequence of events. | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE | [^MV41][^MV42] |
 
-**East Asia.** Statements already in "Periods shared by all regions", "Movements shown on the map" and the chronology (`shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`) keep their levels and limits. The five milestones of the region are all in China; three statements were added so that Japan, Korea and Mongolia are told too.
+**East Asia.** Statements already in "Periods shared by all regions", "Movements shown on the map" and the chronology (`shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`) keep their levels and limits. Five of the seven milestones of the region are in China; three statements were added so that Japan, Korea and Mongolia are told too.
 
 | Statement and limits | DebateLevel | EvidenceType | Sources |
 |---|---|---|---|

@@ -62,7 +62,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Mali | In the references | Chronology: `mali-pearl-millet`. Species reference: section 7b3 (MK36). |
 | Mauritania | Found, not yet added | Candidate articles to be read in full. |
 | Niger | In the references | Species reference: section 7b3 (Gobero). |
-| Nigeria | Found, not yet added | Candidate articles to be read in full. |
+| Nigeria | In the references | Chronology: `iho-eleru`. |
 | Senegal | In the references | Species reference: section 7b2 (Senegal). |
 | Sierra Leone | Found, not yet added | Candidate articles to be read in full. |
 | Togo | Found, not yet added | Candidate articles to be read in full. |
@@ -90,7 +90,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Djibouti | Found, not yet added | Candidate articles to be read in full. |
 | Eritrea | Found, not yet added | Candidate articles to be read in full. |
 | Ethiopia | In the references | Chronology: “*Ardipithecus ramidus*”, `lucy` (Hadar), `ledi-geraru`, `omo-kibish`. |
-| Kenya | In the references | Chronology: `orrorin`, `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`. Species reference: sections 0a2, 2b and 7b2 (Panga ya Saidi). |
+| Kenya | In the references | Chronology: `orrorin`, `lomekwi`, `oldowayen`, `acheulean`, `lothagam-north`, `panga-ya-saidi`. Species reference: sections 0a2, 2b and 7b2 (Panga ya Saidi). |
 | Madagascar | Found, not yet added | Candidate articles to be read in full. |
 | Malawi | In the references | Chronology: `uraha-jaw`. Species reference: section 7b3 (Hora 1). |
 | Mauritius | After 2 ka only | Gosling et al., *Biotropica* (2017). [10.1111/btp.12490](https://doi.org/10.1111/btp.12490). |
@@ -112,7 +112,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Eswatini | Found, not yet added | Candidate articles to be read in full. |
 | Lesotho | Found, not yet added | Candidate articles to be read in full. |
 | Namibia | Found, not yet added | Candidate articles to be read in full. |
-| South Africa | In the references | Chronology: `little-foot`, `fire-use`, `blombos-beads`, `naledi-burial`. Species reference: section 7b2 (Border Cave), section 7b3 (Hofmeyr, Matjes River). |
+| South Africa | In the references | Chronology: `little-foot`, `fire-use`, `blombos-beads`, `naledi-burial`, `hofmeyr`. Species reference: section 7b2 (Border Cave), section 7b3 (Hofmeyr, Matjes River). |
 
 ### West Asia and the Caucasus
 
@@ -123,7 +123,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Bahrain | Found, not yet added | Candidate articles to be read in full. |
 | Cyprus | Found, not yet added | Candidate articles to be read in full. |
 | Georgia | In the references | Chronology: `out-of-africa-1`. |
-| Iran | In the references | Species reference: section 7e (Zagros). |
+| Iran | In the references | Chronology: `ganj-dareh`. Species reference: section 7e (Zagros). |
 | Iraq | In the references | Chronology: `ur`. Species reference: section 5 (Shanidar). |
 | Israel | In the references | Chronology: `burial-tinshemet`. Species reference: section 7b (Skhul, Qafzeh); section 7b2 (Manot). |
 | Jordan | Found, not yet added | Candidate articles to be read in full. |
@@ -166,10 +166,10 @@ When a milestone or a site is added to a reference document, change the status o
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
 | China | In the references | Chronology: `shangchen`, `yunxian-longi`, `shangshan`, `cishan`, `liangzhu`, `shimao`, `yinxu`. Species reference: section 6 (Harbin, Xiahe); section 6b (Xujiayao); “First known presence of *Homo sapiens* by region” (Tianyuan). |
-| Japan | Found, not yet added | Candidate articles to be read in full. |
+| Japan | In the references | Chronology: `sakitari`. |
 | Mongolia | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Tolbor-16). |
 | North Korea | Found, not yet added | Candidate articles to be read in full. |
-| South Korea | Found, not yet added | Candidate articles to be read in full. |
+| South Korea | In the references | Chronology: `suyanggae`. |
 | Taiwan | In the references | Chronology: “*Homo juluensis* proposal”. Species reference: section 6 (Penghu). |
 
 ### Southeast Asia
@@ -182,7 +182,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Laos | In the references | Chronology: `plain-of-jars`. Species reference: section 7b2 (Tam Pà Ling). |
 | Malaysia | Found, not yet added | Candidate articles to be read in full. |
 | Myanmar | Found, not yet added | Candidate articles to be read in full. |
-| Philippines | In the references | Chronology: `luzonensis`. Species reference: section 5e. |
+| Philippines | In the references | Chronology: `luzonensis`, `tabon`. Species reference: section 5e. |
 | Singapore | Nothing found yet | No verified source found yet. |
 | Thailand | In the references | Chronology: `ban-non-wat`, `ban-chiang`. |
 | Timor-Leste | Found, not yet added | Candidate articles to be read in full. |
@@ -192,7 +192,7 @@ When a milestone or a site is added to a reference document, change the status o
 
 | Country or territory | Status | Where to look, or what is known |
 |---|---|---|
-| Australia | In the references | Chronology: `peuplement-australie`, `lake-mungo`. |
+| Australia | In the references | Chronology: `peuplement-australie`, `lake-mungo`, `juukan-2`. |
 | Fiji | Found, not yet added | Candidate articles to be read in full. |
 | Kiribati | After 2 ka only | Larena et al., *Genome Biology and Evolution* (2025). [10.1093/gbe/evaf046](https://doi.org/10.1093/gbe/evaf046). One island only (Kiritimati); nothing found for the other atolls. |
 | Marshall Islands | Found, not yet added | The settlement date found is close to 2 ka. Candidate articles to be read in full. |
@@ -312,7 +312,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Bolivia | Found, not yet added | Candidate articles to be read in full. |
 | Brazil | In the references | Chronology: `pedra-furada`. Species reference: section 7c2 (Santa Elina); “Movements shown on the map” (Lagoa Santa). |
 | Chile | In the references | Chronology: `pilauco-footprint`, `americas`. Species reference: “Movements shown on the map” (Cueva del Medio). |
-| Colombia | Found, not yet added | Candidate articles to be read in full. |
+| Colombia | In the references | Chronology: `la-lindosa`. |
 | Ecuador | Found, not yet added | Candidate articles to be read in full. |
 | Guyana | Found, not yet added | Candidate articles to be read in full. |
 | Paraguay | Found, not yet added | Candidate articles to be read in full. |
