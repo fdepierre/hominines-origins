@@ -464,6 +464,34 @@ async function runMapLibreTests() {
     assert(result.popupH > 0 && result.popupH <= 240, `popup stays compact (height ${result.popupH}px)`);
   });
 
+  await test('Map cards open above the map key, and the figures stay below it', async () => {
+    const r = await page.evaluate(() => {
+      const key = document.getElementById('map-key');
+      const k = key.getBoundingClientRect();
+      const map = mapLibreMap.getContainer().getBoundingClientRect();
+      const x = k.left + k.width / 2, y = k.top + k.height / 2;
+      const at = mapLibreMap.unproject([x - map.left, y - map.top]);
+      const onTop = () => document.elementFromPoint(x, y);
+      const keyAlone = key.contains(onTop());
+      const figure = document.createElement('div');
+      figure.style.cssText = 'width:20px;height:20px';
+      figure.style.setProperty('z-index', '1700', 'important'); // as the walking figures
+      const marker = new maplibregl.Marker({ element: figure }).setLngLat(at).addTo(mapLibreMap);
+      const keyOverFigure = key.contains(onTop());
+      marker.remove();
+      const popup = new maplibregl.Popup({ ...mapLibreHoverPopupOptions(0), anchor: 'center' }).setLngLat(at).setHTML('<p>Card</p>').addTo(mapLibreMap);
+      // Hover cards let the mouse through: make this one solid, or elementFromPoint ignores it.
+      const box = popup.getElement().querySelector('.maplibregl-popup-content');
+      box.style.setProperty('pointer-events', 'auto', 'important');
+      const cardOverKey = box.contains(onTop());
+      popup.remove();
+      return { keyAlone, keyOverFigure, cardOverKey };
+    });
+    assert(r.keyAlone, 'The key is visible on the map');
+    assert(r.keyOverFigure, 'The key stays above the figures');
+    assert(r.cardOverKey, 'A card opens above the key');
+  });
+
   await test('Hovering a clustered event leaves the neighbouring icon reachable', async () => {
     const result = await page.evaluate(async () => {
       if (typeof setTime === 'function') setTime(-743000);
