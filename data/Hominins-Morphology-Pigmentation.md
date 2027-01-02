@@ -376,7 +376,7 @@ Several popularisation sources present *Homo juluensis* as a "newly discovered h
 ***
 ## 7. *Homo sapiens* — Early Africa — 315,000 to 100,000 years
 <!-- catalogue-id: sapiens-africa -->
-**Phylogeny:** Jebel Irhoud fossils (315,000 years): a mosaic of modern (flat face) and archaic (elongated neurocranium) traits. Omo Kibish (195,000 years, revised to 233,000) and Herto (160,000 years) fossils: closer to present-day humans.[^15][^16]
+**Phylogeny:** Jebel Irhoud fossils (315,000 years): a mosaic of modern (flat face) and archaic (elongated neurocranium) traits. Omo Kibish (long given as 195,000 years; Omo I now has a minimum age of 233,000 ± 22,000) and Herto (160,000 years) fossils: closer to present-day humans.[^15][^16]
 
 **Pigmentation ⚠️ Evolutionary inference:** skin colour is inferred from adaptation to ultraviolet radiation.[^2] No DNA from this phase (315–100 ka) is cited here. *Nature* (2025, Jakobsson & Schlebusch, Uppsala/Cape Town): 28 ancient genomes from southern Africa (10,200 to 150 years BP) show that alleles for strong pigmentation, brown eyes, and lactose non-persistence are fixed in these much more recent individuals. They support dark skin as the ancestral condition for *H. sapiens*, but do not observe it directly at 315–100 ka.
 
