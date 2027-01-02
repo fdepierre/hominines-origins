@@ -258,16 +258,14 @@ The documentation index is [`docs/README.md`](docs/README.md). The data schema i
 
 ## Roadmap
 
-- [x] Extract data into JSON-LD files (`app/data/species.json`, `app/data/events.json`)
-- [x] Scientific Uncertainty Framework — per-domain debate and evidence fields
-- [x] Plain-language texts for every species and milestone, in English and French
 - [x] Three views (Discovery, Hominins, *Homo sapiens* by region), each with a story read aloud
-- [ ] Ancient DNA mixing visualisation (Neanderthal % in modern populations by region)
-- [ ] Offline / PWA mode
-- [ ] Educator pack with lesson plans and printable materials
-- [ ] Full screen reader support
+- [x] Plain-language texts for every species and milestone, in English and French
+- [x] Debate level and evidence type shown separately for every species and milestone
+- [x] Review against racist and colonial bias, with a checklist for every contribution
+- [ ] What was found for each country, shown in the app
+- [ ] Browser translations read by native speakers
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list.
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list, the known gaps and the ideas not decided yet.
 
 ---
 
