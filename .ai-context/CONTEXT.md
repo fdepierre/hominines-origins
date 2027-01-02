@@ -23,6 +23,7 @@ hominines-origins/
 │   ├── link-preview.png        ← Image shown when the site is shared (og:image in index.html); not loaded by the app
 │   ├── robots.txt              ← Lets every search engine read the site and gives the address of the sitemap
 │   ├── sitemap.xml             ← The address of the English page, for search engines; same as rel="canonical" in index.html
+│   ├── BingSiteAuth.xml        ← Proves to Bing Webmaster Tools who owns the site; not loaded by the app; keep its name and content
 │   ├── docs/                   ← copies of editorial Markdown for GitHub Pages (scripts/sync_docs.py)
 │   └── data/
 │       ├── species.json        ← JSON-LD ItemList → runtime SPECIES_DATA (six hominin certainty keys per species)
