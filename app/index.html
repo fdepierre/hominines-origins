@@ -8540,6 +8540,8 @@ const EVENT_PICTOGRAMS = {
   'indus-cities': '<path fill-rule="evenodd" d="M3 3H20V20H3ZM8 8V15H15V8ZM28 3H45V20H28ZM33 8V15H40V8ZM3 28H20V45H3ZM8 33V40H15V33ZM28 28H45V45H28ZM33 33V40H40V33Z"/><path d="M24 2V46M2 24H46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.200" stroke-dasharray="3 4" opacity=".6"/>',
   // round pot with a band of stamped patterns
   'teouma': '<path fill-rule="evenodd" d="M13 5H35L33 12C41 16 45 22 45 29 45 39 36 45 24 45S3 39 3 29C3 22 7 16 15 12ZM8 24V31H40V24Z"/><path d="M9.500 30 13.500 25 17.500 30 21.500 25 25.500 30 29.500 25 33.500 30 37.500 25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>',
+  // worked pebble and flake above river water
+  'zarqa-valley': '<path d="M4 20C4 10 13 4 22 6L30 14 25 30C14 33 4 29 4 20Z" opacity=".55"/><path d="M22 6 30 14 25 30 20 23 23 17 17 13Z"/><path d="M36 9 45 20 40 31 33 24Z"/><path d="M4 39c7-2 13 2 20 0s13-2 20 0M4 45.500c7-2 13 2 20 0s13-2 20 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.800"/>',
   // long bone with cut marks beside a stone flake
   'ain-boucherit': '<path d="M4 12C2 8 6 4 9.500 6 11 2 17 3 17 8L36 27C41 26 44 31 41 34 43 38 38 42 34.500 39.500 31 41 28 37 29 34L10 15C7 16.500 4.500 15 4 12Z" opacity=".5"/><path d="M23 11 15 19M28 16 20 24M33 21 25 29" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.400"/><path d="M4 45 8 30 14 27 19 36 16 45Z"/>',
   // single molar, seen from above
@@ -18741,6 +18743,50 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "zarqa-valley",
+      "name": {
+        "fr": "Pierres taillées de la vallée du Zarqa, Jordanie (~2,5 à 2 millions d’années)",
+        "en": "Worked stones in the Zarqa Valley, Jordan (~2.5 to 2 million years)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:dateYearsBP": -2480000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Scardia et al., Quaternary Science Reviews 219 (2019) 10.1016/j.quascirev.2019.06.007; Curran et al., Nature Communications 16 (2025) 10.1038/s41467-025-56154-9",
+      "description": {
+        "fr": "Galets taillés, blocs et éclats de pierre dans cinq niveaux d’anciens dépôts de rivière, estimés entre ~2,48 et ~1,95 Ma. Le niveau le plus ancien a livré 101 pierres, dont beaucoup sont usées par le transport.",
+        "en": "Worked pebbles, cores and flakes in five levels of ancient river deposits, estimated at between ~2.48 and ~1.95 Ma. The oldest level yielded 101 stones, many of them worn by transport."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Zarqa Valley, Jordan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.146,
+          "longitude": 36.064
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge de chaque niveau est estimé entre deux repères datés, pas mesuré directement. Des pierres ont pu être déplacées d’un niveau plus ancien. Une seule équipe. Une étude de 2025 rappelle que l’origine humaine de certains sites d’Eurasie de plus de 2 millions d’années est débattue.",
+        "en": "The age of each level is estimated between two dated markers, not measured directly. Some stones may have been moved from an older level. A single team. A 2025 study recalls that the human origin of some Eurasian sites older than 2 million years is debated."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des pierres taillées dans une vallée du Levant",
+        "en": "Worked stones in a valley of the Levant"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Levant, dans l’actuelle Jordanie, des pierres taillées ont été trouvées dans la vallée du Zarqa. Les plus anciennes auraient environ 2,5 millions d’années. Si cet âge est juste, des hominines vivaient déjà hors d’Afrique à cette époque.",
+        "en": "In the Levant, in present-day Jordan, researchers found worked stones in the Zarqa Valley. The oldest stones may be about 2.5 million years old. If this age is right, hominins already lived outside Africa at that time."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a taillé ces pierres : aucun os d’hominine n’a été trouvé avec elles. Leur âge est estimé, et une seule équipe les a étudiées.",
+        "en": "Researchers do not know which species shaped these stones. They found no hominin bones with the stones. The age of the stones is an estimate. Only one team has studied them."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "ain-boucherit",
       "name": {
         "fr": "Aïn Boucherit, Algérie (~2,4 millions d’années)",
@@ -23018,7 +23064,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '8b16f51a136c';
+const DATA_VERSION = 'd3053022e7e1';
 async function loadData() {
   let sj, ej;
   try {

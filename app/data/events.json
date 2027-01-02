@@ -261,6 +261,50 @@
     },
     {
       "@type": "Event",
+      "@id": "zarqa-valley",
+      "name": {
+        "fr": "Pierres taillées de la vallée du Zarqa, Jordanie (~2,5 à 2 millions d’années)",
+        "en": "Worked stones in the Zarqa Valley, Jordan (~2.5 to 2 million years)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:dateYearsBP": -2480000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Scardia et al., Quaternary Science Reviews 219 (2019) 10.1016/j.quascirev.2019.06.007; Curran et al., Nature Communications 16 (2025) 10.1038/s41467-025-56154-9",
+      "description": {
+        "fr": "Galets taillés, blocs et éclats de pierre dans cinq niveaux d’anciens dépôts de rivière, estimés entre ~2,48 et ~1,95 Ma. Le niveau le plus ancien a livré 101 pierres, dont beaucoup sont usées par le transport.",
+        "en": "Worked pebbles, cores and flakes in five levels of ancient river deposits, estimated at between ~2.48 and ~1.95 Ma. The oldest level yielded 101 stones, many of them worn by transport."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Zarqa Valley, Jordan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.146,
+          "longitude": 36.064
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge de chaque niveau est estimé entre deux repères datés, pas mesuré directement. Des pierres ont pu être déplacées d’un niveau plus ancien. Une seule équipe. Une étude de 2025 rappelle que l’origine humaine de certains sites d’Eurasie de plus de 2 millions d’années est débattue.",
+        "en": "The age of each level is estimated between two dated markers, not measured directly. Some stones may have been moved from an older level. A single team. A 2025 study recalls that the human origin of some Eurasian sites older than 2 million years is debated."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des pierres taillées dans une vallée du Levant",
+        "en": "Worked stones in a valley of the Levant"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Levant, dans l’actuelle Jordanie, des pierres taillées ont été trouvées dans la vallée du Zarqa. Les plus anciennes auraient environ 2,5 millions d’années. Si cet âge est juste, des hominines vivaient déjà hors d’Afrique à cette époque.",
+        "en": "In the Levant, in present-day Jordan, researchers found worked stones in the Zarqa Valley. The oldest stones may be about 2.5 million years old. If this age is right, hominins already lived outside Africa at that time."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a taillé ces pierres : aucun os d’hominine n’a été trouvé avec elles. Leur âge est estimé, et une seule équipe les a étudiées.",
+        "en": "Researchers do not know which species shaped these stones. They found no hominin bones with the stones. The age of the stones is an estimate. Only one team has studied them."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "ain-boucherit",
       "name": {
         "fr": "Aïn Boucherit, Algérie (~2,4 millions d’années)",
