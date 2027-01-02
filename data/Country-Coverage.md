@@ -16,7 +16,7 @@ It does not repeat dates, debate levels or sources of milestones and species. Th
 | Status | Meaning |
 |---|---|
 | **In the references** | At least one site in this country is described in the chronology or in the species reference. Go there for its date, its sources and its debates. A name in `code` is the catalogue `id` of a milestone. |
-| **Found, not yet added** | The search found at least one publication with a DOI about traces in this country, but nothing has been added to the reference documents yet. Most were read only as an abstract or an extract, and some are book chapters that will need a peer-reviewed article. This status is not a scientific claim. |
+| **Found, not yet added** | The search found at least one publication with a DOI about traces in this country, but nothing has been added to the reference documents yet. Most were read only as an abstract or an extract, and some are book chapters that will need a peer-reviewed article. This status is not a scientific claim. The articles are listed in [`research/Country-Findings.md`](research/Country-Findings.md). |
 | **After 2 ka only** | The only dated traces found are less than 2,000 years old. The application stops at 2 ka, so nothing is shown. |
 | **Nothing found yet** | The search found no source that could be verified. |
 

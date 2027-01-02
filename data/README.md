@@ -19,6 +19,7 @@ catalogue is organised, this page is the entry point.
 | [`Hominins-Morphology-Pigmentation.md`](Hominins-Morphology-Pigmentation.md) | What a taxon looked like: biometrics, morphology, skin / eye / hair pigmentation, the confidence attached to each claim, and the debates that are still open. |
 | [`Prehistoric-Chronology-Scientific-Reference.md`](Prehistoric-Chronology-Scientific-Reference.md) | When something happened: tools, fire, art, burials, dispersals, farming, domestication, monuments — each with its evidential basis and its disputes. |
 | [`Country-Coverage.md`](Country-Coverage.md) | Whether your country has been searched: where to read about it, or why nothing is shown yet. An index only, with no date or debate level of its own for milestones and species. |
+| [`research/`](research/README.md) | What the research found beyond these documents: leads by country, food and body, sites and movements, and every source consulted. Unreviewed notes prepared by an AI, **not** a source of record. |
 
 The first two files carry a **Last reviewed** date in their header and a reading
 convention for their confidence symbols. Neither is a peer-reviewed publication
