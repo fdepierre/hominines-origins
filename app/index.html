@@ -2817,6 +2817,44 @@ html[data-returning="1"] #welcome-modal-overlay { display: none !important; }
   line-height: 1.55;
 }
 
+/* ===== TRANSLATE BUTTON ===== */
+.translate-help { font-size: var(--text-sm); line-height: 1.5; color: var(--color-text); }
+.translate-help p { margin: 0; }
+.translate-help progress { display: block; width: 100%; margin-top: var(--space-2); accent-color: var(--color-primary); }
+.translate-icon {
+  width: 1.5em; height: 1.5em; flex: none; vertical-align: -0.4em;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.translate-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 44px; padding: var(--space-2) var(--space-4);
+  background: var(--color-primary); color: var(--color-text-inverse);
+  border: 2px solid var(--color-primary); border-radius: var(--radius-md);
+  font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer;
+}
+.translate-btn:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+.translate-btn:disabled { cursor: progress; }
+.translate-btn[hidden] { display: none; }
+.translate-btn--back { margin-top: var(--space-3); background: var(--color-surface); color: var(--color-text); border-color: var(--color-text); }
+.welcome-lang-panel .translate-btn { width: 100%; }
+#burger-panel .translate-help:not(:empty) { margin-top: var(--space-3); }
+/* The button or the arrow is enough: no English sentence under it. */
+html:is([data-translate-help="button"], [data-translate-help="firefox"]) .translate-help-en { display: none; }
+#translate-arrow {
+  position: fixed; top: 0; z-index: 3100; transform: translateX(-50%); pointer-events: none;
+  display: flex; flex-direction: column; align-items: center;
+  color: var(--color-primary);
+}
+#translate-arrow[hidden], html.demo-active #translate-arrow { display: none; }
+#translate-arrow > svg { width: 44px; height: 72px; animation: translateArrow 1.2s ease-in-out 5; }
+#translate-arrow > svg path { fill: currentColor; stroke: var(--color-surface); stroke-width: 3; stroke-linejoin: round; }
+#translate-arrow span {
+  display: flex; padding: 4px 8px; font-size: 20px;
+  background: var(--color-surface); border: 2px solid currentColor;
+}
+@keyframes translateArrow { 50% { transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { #translate-arrow > svg { animation: none; } }
+
 /* ===== GUIDED DEMO ===== */
 #demo-overlay {
   position: fixed;
@@ -3845,7 +3883,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
         <span aria-hidden="true">☰</span>
       </button>
       <aside id="page-translate-banner" data-testid="page-translate-banner" hidden translate="yes">
-        <div id="page-translate-banner-text" class="page-translate-banner-text"></div>
+        <div><div class="translate-help"></div><div id="page-translate-banner-text" class="page-translate-banner-text translate-help-en"></div></div>
         <button type="button" id="page-translate-banner-dismiss" aria-label="Dismiss">×</button>
       </aside>
 
@@ -11587,7 +11625,7 @@ function beginNarration(id, text, movement, brief, period) {
     if (text !== last) { last = text; since = now; }
     if (text && text !== source && now - since >= 300) { read(text, narrationLang()); return; }
     // The translator gave up: the panel shows the original too, so read that, in its own language.
-    if (now - start > 6000) { read(source, currentDataLang() === 'fr' ? 'fr' : 'en'); return; }
+    if (now - start > (window.pageTranslator.active() ? 20000 : 6000)) { read(source, currentDataLang() === 'fr' ? 'fr' : 'en'); return; }
     n.timer = setTimeout(look, 100);
   };
   n.timer = setTimeout(look, 100);
@@ -23681,6 +23719,7 @@ function currentDataLang() {
 
 function setCatalogueLang(lng) {
   const next = lng === 'fr' ? 'fr' : 'en';
+  window.pageTranslator.stop(); // the bundled texts replace the translation
   _userLangOverride = next;
   try {
     localStorage.removeItem('ho_lang_override');
@@ -26159,7 +26198,7 @@ function browserPrimaryLang() {
 function browserWantsPageTranslate() {
   const ui = (typeof currentDataLang === 'function') ? currentDataLang() : 'en';
   if (ui === 'fr') return false;
-  return browserPrimaryLang() !== 'en';
+  return !/^(en|fr)$/.test(browserPrimaryLang()); // a French browser has the French version in the menu
 }
 
 function humanBrowserLangName(code) {
@@ -26209,8 +26248,19 @@ function syncBrowserTranslateHint() {
   }
   if (burgerHint && !pageTranslateActive()) {
     burgerHint.innerHTML = pageTranslateDesignedHtml();
-    burgerHint.hidden = false;
   }
+  if (burgerHint) burgerHint.hidden = pageTranslator.active();
+  const stop = document.getElementById('burger-translate-stop');
+  if (stop) stop.hidden = !pageTranslator.active();
+  const offer = !!html && !pageTranslateActive();
+  // In the visitor's language. The English sentence stays where the browser menu is the only way.
+  const help = offer ? translateHelpHtml() : '';
+  document.querySelectorAll('.translate-help').forEach(function (el) {
+    if (el._help === help) return; // rebuilt only when it changes, or the button would lose the focus
+    el._help = help;
+    el.innerHTML = help;
+  });
+  document.documentElement.setAttribute('data-translate-help', offer ? translateHelpMode : '');
   if (banner) {
     let dismissed = false;
     try { dismissed = sessionStorage.getItem('ho_translate_banner_dismissed') === '1'; } catch (e) { /* ignore */ }
@@ -26220,8 +26270,328 @@ function syncBrowserTranslateHint() {
       if (bannerText) bannerText.innerHTML = html;
       banner.hidden = false;
     }
+    const arrow = document.getElementById('translate-arrow');
+    if (arrow) {
+      arrow.hidden = banner.hidden || translateHelpMode !== 'firefox';
+      placeTranslateArrow();
+    }
   }
 }
+
+// =====================================================================
+// TRANSLATE BUTTON — browsers set to a language other than English or French
+// =====================================================================
+// Three cases (translateHelpMode):
+//   button  — the browser has the Translator API (Chrome, Edge) for this language: pageTranslator translates the page here
+//   firefox — Firefox on a computer: a sentence, and an arrow towards the translation icon of the address bar
+//   menu    — any other browser or language: a sentence that sends to the browser menu
+
+/** In the visitor's language: [button, sentence for Firefox, sentence for the other browsers]. */
+const TRANSLATE_HELP = {
+  'en': ["Translate this page", "To read this page in your language, click this icon {icon} in the address bar. If you do not see it, look in the Firefox menu ☰.", "To read this page in your language, open the browser menu and choose to translate the page."],
+  'ar': ["ترجمة هذه الصفحة", "لقراءة هذه الصفحة بلغتك، انقر على هذا الرمز {icon} في شريط العنوان. إذا لم تجده، فابحث في قائمة Firefox ‏☰.", "لقراءة هذه الصفحة بلغتك، افتح قائمة المتصفح واختر ترجمة الصفحة."],
+  'bg': ["Превод на тази страница", "За да прочетете страницата на своя език, щракнете върху тази икона {icon} в адресната лента. Ако не я виждате, потърсете в менюто ☰ на Firefox.", "За да прочетете страницата на своя език, отворете менюто на браузъра и изберете превод на страницата."],
+  'bn': ["এই পৃষ্ঠাটি অনুবাদ করুন", "পৃষ্ঠাটি আপনার ভাষায় পড়তে ঠিকানা বারের এই আইকনে {icon} ক্লিক করুন। আইকনটি না দেখলে Firefox-এর মেনুতে ☰ খুঁজুন।", "পৃষ্ঠাটি আপনার ভাষায় পড়তে ব্রাউজারের মেনু খুলে পৃষ্ঠা অনুবাদের বিকল্পটি বেছে নিন।"],
+  'ca': ["Tradueix aquesta pàgina", "Per llegir aquesta pàgina en la vostra llengua, feu clic en aquesta icona {icon} de la barra d’adreces. Si no la veieu, busqueu-la al menú ☰ del Firefox.", "Per llegir aquesta pàgina en la vostra llengua, obriu el menú del navegador i trieu l’opció de traduir la pàgina."],
+  'cs': ["Přeložit tuto stránku", "Chcete-li stránku číst ve svém jazyce, klikněte na tuto ikonu {icon} v adresním řádku. Pokud ji nevidíte, podívejte se do nabídky ☰ Firefoxu.", "Chcete-li stránku číst ve svém jazyce, otevřete nabídku prohlížeče a zvolte překlad stránky."],
+  'da': ["Oversæt denne side", "Klik på dette ikon {icon} i adresselinjen for at læse siden på dit sprog. Hvis du ikke kan se det, så kig i Firefox-menuen ☰.", "Åbn browserens menu, og vælg at oversætte siden for at læse den på dit sprog."],
+  'de': ["Diese Seite übersetzen", "Um diese Seite in Ihrer Sprache zu lesen, klicken Sie auf dieses Symbol {icon} in der Adressleiste. Falls Sie es nicht sehen, schauen Sie im Firefox-Menü ☰ nach.", "Um diese Seite in Ihrer Sprache zu lesen, öffnen Sie das Menü des Browsers und wählen Sie die Übersetzung der Seite."],
+  'el': ["Μετάφραση αυτής της σελίδας", "Για να διαβάσετε τη σελίδα στη γλώσσα σας, κάντε κλικ σε αυτό το εικονίδιο {icon} στη γραμμή διευθύνσεων. Αν δεν το βλέπετε, αναζητήστε το στο μενού ☰ του Firefox.", "Για να διαβάσετε τη σελίδα στη γλώσσα σας, ανοίξτε το μενού του προγράμματος περιήγησης και επιλέξτε τη μετάφραση της σελίδας."],
+  'es': ["Traducir esta página", "Para leer esta página en su idioma, haga clic en este icono {icon} de la barra de direcciones. Si no lo ve, búsquelo en el menú ☰ de Firefox.", "Para leer esta página en su idioma, abra el menú del navegador y elija la opción de traducir la página."],
+  'fa': ["ترجمهٔ این صفحه", "برای خواندن این صفحه به زبان خود، روی این نماد {icon} در نوار نشانی کلیک کنید. اگر آن را نمی‌بینید، در منوی ☰ فایرفاکس بگردید.", "برای خواندن این صفحه به زبان خود، منوی مرورگر را باز کنید و ترجمهٔ صفحه را انتخاب کنید."],
+  'fi': ["Käännä tämä sivu", "Jos haluat lukea sivun omalla kielelläsi, napsauta tätä kuvaketta {icon} osoiterivillä. Jos et näe sitä, katso Firefoxin valikosta ☰.", "Jos haluat lukea sivun omalla kielelläsi, avaa selaimen valikko ja valitse sivun kääntäminen."],
+  'fil': ["Isalin ang pahinang ito", "Para mabasa ang pahinang ito sa iyong wika, i-click ang icon na ito {icon} sa address bar. Kung hindi mo ito makita, hanapin sa menu ☰ ng Firefox.", "Para mabasa ang pahinang ito sa iyong wika, buksan ang menu ng browser at piliin ang pagsasalin ng pahina."],
+  'he': ["תרגום הדף הזה", "כדי לקרוא את הדף בשפה שלך, יש ללחוץ על הסמל הזה {icon} בשורת הכתובת. אם הוא לא מופיע, יש לחפש בתפריט ☰ של Firefox.", "כדי לקרוא את הדף בשפה שלך, יש לפתוח את תפריט הדפדפן ולבחור בתרגום הדף."],
+  'hi': ["इस पेज का अनुवाद करें", "यह पेज अपनी भाषा में पढ़ने के लिए पता बार में इस आइकन {icon} पर क्लिक करें। अगर यह न दिखे, तो Firefox के मेन्यू ☰ में देखें।", "यह पेज अपनी भाषा में पढ़ने के लिए ब्राउज़र का मेन्यू खोलें और पेज का अनुवाद करने का विकल्प चुनें।"],
+  'hr': ["Prevedi ovu stranicu", "Da biste stranicu čitali na svojem jeziku, kliknite ovu ikonu {icon} u adresnoj traci. Ako je ne vidite, potražite je u izborniku ☰ Firefoxa.", "Da biste stranicu čitali na svojem jeziku, otvorite izbornik preglednika i odaberite prijevod stranice."],
+  'hu': ["Az oldal lefordítása", "Ha a saját nyelvén szeretné olvasni az oldalt, kattintson erre az ikonra {icon} a címsorban. Ha nem látja, keresse a Firefox menüjében ☰.", "Ha a saját nyelvén szeretné olvasni az oldalt, nyissa meg a böngésző menüjét, és válassza az oldal fordítását."],
+  'id': ["Terjemahkan halaman ini", "Untuk membaca halaman ini dalam bahasa Anda, klik ikon ini {icon} di bilah alamat. Jika tidak terlihat, cari di menu ☰ Firefox.", "Untuk membaca halaman ini dalam bahasa Anda, buka menu browser lalu pilih opsi terjemahkan halaman."],
+  'it': ["Traduci questa pagina", "Per leggere questa pagina nella sua lingua, faccia clic su questa icona {icon} nella barra degli indirizzi. Se non la vede, la cerchi nel menu ☰ di Firefox.", "Per leggere questa pagina nella sua lingua, apra il menu del browser e scelga di tradurre la pagina."],
+  'ja': ["このページを翻訳", "このページをあなたの言語で読むには、アドレスバーのこのアイコン {icon} をクリックしてください。見当たらない場合は、Firefox のメニュー ☰ を確認してください。", "このページをあなたの言語で読むには、ブラウザーのメニューを開き、ページの翻訳を選んでください。"],
+  'kn': ["ಈ ಪುಟವನ್ನು ಅನುವಾದಿಸಿ", "ಈ ಪುಟವನ್ನು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಓದಲು ವಿಳಾಸ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಈ ಐಕಾನ್ {icon} ಕ್ಲಿಕ್ ಮಾಡಿ. ಅದು ಕಾಣಿಸದಿದ್ದರೆ Firefox ಮೆನು ☰ ನಲ್ಲಿ ಹುಡುಕಿ.", "ಈ ಪುಟವನ್ನು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಓದಲು ಬ್ರೌಸರ್ ಮೆನು ತೆರೆದು ಪುಟವನ್ನು ಅನುವಾದಿಸುವ ಆಯ್ಕೆಯನ್ನು ಆರಿಸಿ."],
+  'ko': ["이 페이지 번역", "이 페이지를 사용자의 언어로 읽으려면 주소 표시줄에서 이 아이콘 {icon}을 클릭하세요. 보이지 않으면 Firefox 메뉴 ☰에서 찾아보세요.", "이 페이지를 사용자의 언어로 읽으려면 브라우저 메뉴를 열고 페이지 번역을 선택하세요."],
+  'lt': ["Išversti šį puslapį", "Norėdami skaityti šį puslapį savo kalba, spustelėkite šią piktogramą {icon} adreso juostoje. Jei jos nematote, ieškokite „Firefox“ meniu ☰.", "Norėdami skaityti šį puslapį savo kalba, atverkite naršyklės meniu ir pasirinkite puslapio vertimą."],
+  'mr': ["या पृष्ठाचे भाषांतर करा", "हे पृष्ठ तुमच्या भाषेत वाचण्यासाठी अ‍ॅड्रेस बारमधील या चिन्हावर {icon} क्लिक करा. ते दिसत नसल्यास Firefox च्या मेनूमध्ये ☰ शोधा.", "हे पृष्ठ तुमच्या भाषेत वाचण्यासाठी ब्राउझरचा मेनू उघडा आणि पृष्ठाचे भाषांतर करण्याचा पर्याय निवडा."],
+  'ms': ["Terjemahkan halaman ini", "Untuk membaca halaman ini dalam bahasa anda, klik ikon ini {icon} di bar alamat. Jika tidak kelihatan, cari dalam menu ☰ Firefox.", "Untuk membaca halaman ini dalam bahasa anda, buka menu pelayar dan pilih terjemahan halaman."],
+  'nl': ["Deze pagina vertalen", "Klik op dit pictogram {icon} in de adresbalk om deze pagina in uw taal te lezen. Ziet u het niet, kijk dan in het Firefox-menu ☰.", "Open het menu van de browser en kies voor het vertalen van de pagina om deze in uw taal te lezen."],
+  'no': ["Oversett denne siden", "For å lese siden på ditt språk, klikk på dette ikonet {icon} i adressefeltet. Hvis du ikke ser det, se i Firefox-menyen ☰.", "For å lese siden på ditt språk, åpne nettleserens meny og velg å oversette siden."],
+  'pl': ["Przetłumacz tę stronę", "Aby przeczytać tę stronę w swoim języku, kliknij tę ikonę {icon} na pasku adresu. Jeśli jej nie widzisz, poszukaj w menu ☰ Firefoksa.", "Aby przeczytać tę stronę w swoim języku, otwórz menu przeglądarki i wybierz tłumaczenie strony."],
+  'pt': ["Traduzir esta página", "Para ler esta página no seu idioma, clique neste ícone {icon} na barra de endereço. Se ele não aparecer, procure no menu ☰ do Firefox.", "Para ler esta página no seu idioma, abra o menu do navegador e escolha a opção de traduzir a página."],
+  'ro': ["Traduceți această pagină", "Pentru a citi această pagină în limba dvs., faceți clic pe această pictogramă {icon} din bara de adrese. Dacă nu o vedeți, căutați în meniul ☰ Firefox.", "Pentru a citi această pagină în limba dvs., deschideți meniul browserului și alegeți traducerea paginii."],
+  'ru': ["Перевести эту страницу", "Чтобы прочитать эту страницу на своём языке, нажмите на этот значок {icon} в адресной строке. Если его не видно, поищите в меню ☰ Firefox.", "Чтобы прочитать эту страницу на своём языке, откройте меню браузера и выберите перевод страницы."],
+  'sk': ["Preložiť túto stránku", "Ak chcete stránku čítať vo svojom jazyku, kliknite na túto ikonu {icon} v paneli s adresou. Ak ju nevidíte, pozrite sa do ponuky ☰ Firefoxu.", "Ak chcete stránku čítať vo svojom jazyku, otvorte ponuku prehliadača a zvoľte preklad stránky."],
+  'sl': ["Prevedi to stran", "Če želite stran brati v svojem jeziku, kliknite to ikono {icon} v naslovni vrstici. Če je ne vidite, poglejte v meni ☰ Firefoxa.", "Če želite stran brati v svojem jeziku, odprite meni brskalnika in izberite prevod strani."],
+  'sv': ["Översätt den här sidan", "Klicka på den här ikonen {icon} i adressfältet för att läsa sidan på ditt språk. Om du inte ser den, titta i Firefox-menyn ☰.", "Öppna webbläsarens meny och välj att översätta sidan för att läsa den på ditt språk."],
+  'sw': ["Tafsiri ukurasa huu", "Ili kusoma ukurasa huu kwa lugha yako, bofya ikoni hii {icon} kwenye sehemu ya anwani. Usipoiona, tafuta kwenye menyu ☰ ya Firefox.", "Ili kusoma ukurasa huu kwa lugha yako, fungua menyu ya kivinjari kisha uchague kutafsiri ukurasa."],
+  'ta': ["இந்தப் பக்கத்தை மொழிபெயர்", "இந்தப் பக்கத்தை உங்கள் மொழியில் படிக்க, முகவரிப் பட்டியில் உள்ள இந்த ஐகானைக் {icon} கிளிக் செய்யவும். அது தெரியவில்லை என்றால் Firefox மெனுவில் ☰ தேடவும்.", "இந்தப் பக்கத்தை உங்கள் மொழியில் படிக்க, உலாவியின் மெனுவைத் திறந்து பக்கத்தை மொழிபெயர்க்கும் விருப்பத்தைத் தேர்ந்தெடுக்கவும்."],
+  'te': ["ఈ పేజీని అనువదించండి", "ఈ పేజీని మీ భాషలో చదవడానికి చిరునామా పట్టీలోని ఈ చిహ్నాన్ని {icon} క్లిక్ చేయండి. అది కనిపించకపోతే Firefox మెనూలో ☰ వెతకండి.", "ఈ పేజీని మీ భాషలో చదవడానికి బ్రౌజర్ మెనూను తెరిచి పేజీని అనువదించే ఎంపికను ఎంచుకోండి."],
+  'th': ["แปลหน้านี้", "หากต้องการอ่านหน้านี้ในภาษาของคุณ ให้คลิกไอคอนนี้ {icon} ในแถบที่อยู่ หากไม่เห็น ให้ดูในเมนู ☰ ของ Firefox", "หากต้องการอ่านหน้านี้ในภาษาของคุณ ให้เปิดเมนูของเบราว์เซอร์แล้วเลือกแปลหน้าเว็บ"],
+  'tr': ["Bu sayfayı çevir", "Bu sayfayı kendi dilinizde okumak için adres çubuğundaki bu simgeye {icon} tıklayın. Simgeyi görmüyorsanız Firefox menüsüne ☰ bakın.", "Bu sayfayı kendi dilinizde okumak için tarayıcı menüsünü açın ve sayfayı çevirme seçeneğini seçin."],
+  'uk': ["Перекласти цю сторінку", "Щоб прочитати цю сторінку своєю мовою, натисніть цей значок {icon} в адресному рядку. Якщо його не видно, пошукайте в меню ☰ Firefox.", "Щоб прочитати цю сторінку своєю мовою, відкрийте меню браузера й виберіть переклад сторінки."],
+  'ur': ["اس صفحے کا ترجمہ کریں", "یہ صفحہ اپنی زبان میں پڑھنے کے لیے ایڈریس بار میں اس نشان {icon} پر کلک کریں۔ اگر یہ نظر نہ آئے تو Firefox کے مینو ☰ میں دیکھیں۔", "یہ صفحہ اپنی زبان میں پڑھنے کے لیے براؤزر کا مینو کھولیں اور صفحے کا ترجمہ منتخب کریں۔"],
+  'vi': ["Dịch trang này", "Để đọc trang này bằng ngôn ngữ của bạn, hãy nhấp vào biểu tượng này {icon} trên thanh địa chỉ. Nếu không thấy, hãy tìm trong menu ☰ của Firefox.", "Để đọc trang này bằng ngôn ngữ của bạn, hãy mở menu của trình duyệt và chọn dịch trang."],
+  'zh': ["翻译此页面", "要用您的语言阅读此页面，请点击地址栏中的这个图标 {icon}。如果没有看到，请在 Firefox 菜单 ☰ 中查找。", "要用您的语言阅读此页面，请打开浏览器菜单，选择翻译页面。"],
+  'zh-Hant': ["翻譯此頁面", "要用您的語言閱讀此頁面，請點選網址列中的這個圖示 {icon}。如果沒有看到，請在 Firefox 選單 ☰ 中尋找。", "要用您的語言閱讀此頁面，請開啟瀏覽器選單，選擇翻譯頁面。"]
+};
+
+const TRANSLATE_ICON = '<svg class="translate-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+  '<path d="M2 5h12M8 2.500V5M4 5c1 4 4 7 8 8.500M12 5c-1 4-4 7-9 8.500M11.500 22 16.500 10.500 21.500 22M13.300 18.500h6.400"/></svg>';
+
+/** Code of the visitor's language, as the Translator API and TRANSLATE_HELP write it. */
+function translateTargetLang() {
+  const tag = String(navigator.language || 'en').toLowerCase();
+  const base = tag.split('-')[0];
+  if (base === 'zh') return /-(hant|tw|hk|mo)\b/.test(tag) ? 'zh-Hant' : 'zh';
+  return { nb: 'no', nn: 'no', iw: 'he', tl: 'fil', 'in': 'id' }[base] || base;
+}
+
+/**
+ * Translates the page inside the browser with the Translator API, which only knows texts:
+ * this finds them, replaces them, and does the same for whatever the application writes later.
+ * It sets <html lang>, like the browsers' own translators, so pageIsTranslated(), the voice
+ * and the date follow. translate="no" and .notranslate are respected.
+ */
+const pageTranslator = (function () {
+  const STORE = 'ho_translate';
+  const ATTRS = ['aria-label', 'title'];
+  const WATCH = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS };
+  const cache = new Map();   // source text → translation
+  let shown = new WeakMap(); // text node → { source, text, nodes }, element → { attribute: { source, text } }
+  let queue = [];
+  let api = null;
+  let target = '';
+  let busy = false;
+
+  const isText = function (s) { return /\p{L}/u.test(s); };
+  const allowed = function (el) {
+    const near = el.closest('[translate], .notranslate');
+    return !near || !(near.classList.contains('notranslate') || near.getAttribute('translate') === 'no');
+  };
+  /** A sentence cut by bold or italics only: translated whole, because its pieces make no sense alone. */
+  const isCutSentence = function (el) {
+    const inner = el.querySelectorAll('*');
+    return inner.length > 0 &&
+      Array.from(inner).every(function (x) { return /^(B|STRONG|I|EM)$/.test(x.tagName) && !x.attributes.length; }) &&
+      Array.from(el.childNodes).some(function (x) { return x.nodeType === 3 && isText(x.data); });
+  };
+
+  // One unit of work: where the text is, how to read it and how to replace it.
+  function textUnit(node) {
+    return {
+      now: function () { return node.isConnected ? node.data : null; },
+      done: function () { const d = shown.get(node); return !!d && d.text === node.data; },
+      put: function (source, text) { shown.set(node, { source: source, text: text }); if (node.data !== text) node.data = text; },
+    };
+  }
+  function sentenceUnit(el) {
+    return {
+      now: function () { return el.isConnected && isCutSentence(el) ? el.textContent : null; },
+      done: function () { return false; },
+      put: function (source, text) {
+        const node = document.createTextNode(text);
+        shown.set(node, { source: source, text: text, nodes: Array.from(el.childNodes) });
+        el.replaceChildren(node);
+      },
+    };
+  }
+  function attributeUnit(el, name) {
+    return {
+      now: function () { return el.isConnected ? el.getAttribute(name) : null; },
+      done: function () { const d = (shown.get(el) || {})[name]; return !!d && d.text === el.getAttribute(name); },
+      put: function (source, text) {
+        const d = shown.get(el) || {};
+        d[name] = { source: source, text: text };
+        shown.set(el, d);
+        if (el.getAttribute(name) !== text) el.setAttribute(name, text);
+      },
+    };
+  }
+
+  function add(unit, first) {
+    const source = unit.now();
+    if (!source || !isText(source) || unit.done()) return;
+    if (cache.has(source)) { unit.put(source, cache.get(source)); return; }
+    unit.source = source;
+    if (first) queue.unshift(unit); else queue.push(unit);
+  }
+
+  function collect(node, ok) {
+    if (node.nodeType === 3) {
+      if (ok) add(textUnit(node), node.parentNode.id === 'voice-text'); // the voice is waiting
+      return;
+    }
+    if (node.nodeType !== 1 || /^(script|style|code|pre|textarea|select|noscript)$/i.test(node.tagName)) return;
+    if (node.hasAttribute('translate') || node.classList.contains('notranslate')) ok = allowed(node);
+    if (ok) {
+      if (node.getAttribute('lang') === 'en') attributeUnit(node, 'lang').put('en', document.documentElement.lang);
+      ATTRS.forEach(function (name) { if (node.hasAttribute(name)) add(attributeUnit(node, name)); });
+      if (isCutSentence(node)) { add(sentenceUnit(node), node.id === 'voice-text'); return; }
+    }
+    Array.from(node.childNodes).forEach(function (child) { collect(child, ok); });
+  }
+
+  const observer = new MutationObserver(function (records) {
+    const changed = new Set();
+    records.forEach(function (r) {
+      if (r.type === 'attributes') {
+        if (allowed(r.target)) add(attributeUnit(r.target, r.attributeName));
+      } else {
+        changed.add(r.type === 'childList' ? r.target : r.target.parentNode);
+      }
+    });
+    changed.forEach(function (el) { if (el && el.isConnected) collect(el, allowed(el)); });
+    work();
+  });
+
+  /** One text at a time: the API does not do more. A text replaced in the meantime is dropped. */
+  async function work() {
+    if (busy) return;
+    busy = true;
+    const mine = api;
+    while (api && api === mine && queue.length) {
+      const unit = queue.shift();
+      const source = unit.source;
+      if (unit.now() !== source) continue;
+      if (!cache.has(source)) {
+        const edges = /^(\s*)([\s\S]*?)(\s*)$/.exec(source);
+        let text = source;
+        try { text = edges[1] + await mine.translate(edges[2].replace(/\s+/g, ' ')) + edges[3]; } catch (e) { /* keep the English */ }
+        if (api !== mine) break;
+        cache.set(source, text);
+      }
+      if (unit.now() === source) unit.put(source, cache.get(source));
+    }
+    busy = false;
+    if (api && queue.length) work();
+  }
+
+  function restore(node) {
+    const d = shown.get(node);
+    if (node.nodeType === 3) {
+      if (d && d.text === node.data) {
+        if (d.nodes) node.replaceWith.apply(node, d.nodes); else node.data = d.source;
+      }
+      return;
+    }
+    if (d) {
+      Object.keys(d).forEach(function (name) {
+        if (node.getAttribute(name) === d[name].text) node.setAttribute(name, d[name].source);
+      });
+    }
+    Array.from(node.childNodes).forEach(restore);
+  }
+
+  return {
+    /** 'unavailable', or whether the language still has to be downloaded. */
+    availability: async function (lang) {
+      try {
+        if (!('Translator' in self)) return 'unavailable';
+        return await self.Translator.availability({ sourceLanguage: 'en', targetLanguage: lang });
+      } catch (e) { return 'unavailable'; }
+    },
+    /** From a click, because the browser may have to download the language. Rejects if it cannot. */
+    start: async function (lang, onProgress) {
+      const made = await self.Translator.create({
+        sourceLanguage: 'en',
+        targetLanguage: lang,
+        monitor: function (m) { m.addEventListener('downloadprogress', function (e) { onProgress(e.loaded); }); },
+      });
+      // The visitor chose French, or the browser translated the page, during the download.
+      if (currentDataLang() !== 'en' || pageIsTranslated()) { if (made.destroy) made.destroy(); return; }
+      if (target !== lang) cache.clear();
+      api = made;
+      target = lang;
+      try { localStorage.setItem(STORE, lang); } catch (e) { /* ignore */ }
+      document.documentElement.lang = navigator.language;
+      observer.observe(document.body, WATCH);
+      collect(document.body, true);
+      work();
+    },
+    /** Back to English. */
+    stop: function () {
+      if (!api) return;
+      observer.disconnect();
+      if (api.destroy) api.destroy();
+      api = null;
+      queue = [];
+      try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ }
+      restore(document.body);
+      shown = new WeakMap();
+      document.documentElement.lang = document.documentElement.getAttribute('data-source-lang');
+      syncBrowserTranslateHint();
+      updateTimeLabel();
+    },
+    active: function () { return !!api; },
+    /** The visitor already translated into this language on an earlier visit. */
+    wanted: function (lang) { try { return localStorage.getItem(STORE) === lang; } catch (e) { return false; } },
+  };
+})();
+window.pageTranslator = pageTranslator; // for the voice and the language selector, in the first script
+
+let translateHelpMode = /\bFirefox\//.test(navigator.userAgent) && !/Android|Mobile|Tablet/.test(navigator.userAgent) ? 'firefox' : 'menu';
+let _translateProgress = null; // null, or 0 to 1 while the browser prepares the language
+
+function startPageTranslation() {
+  if (_translateProgress !== null || pageTranslator.active()) return;
+  const lang = translateTargetLang();
+  const show = function (part) {
+    _translateProgress = part;
+    document.querySelectorAll('.translate-help progress').forEach(function (bar) { if (part > 0) bar.value = part; });
+  };
+  show(0);
+  syncBrowserTranslateHint();
+  pageTranslator.start(lang, show).catch(function () {
+    translateHelpMode = 'menu'; // refused or failed: the browser menu is left
+  }).then(function () {
+    _translateProgress = null;
+    syncBrowserTranslateHint();
+  });
+}
+
+/** Is there a button on this browser? Translate at once if the visitor did so on an earlier visit. */
+async function initTranslateHelp() {
+  if (!browserWantsPageTranslate()) return;
+  const lang = translateTargetLang();
+  const state = await pageTranslator.availability(lang);
+  if (state === 'unavailable') return;
+  translateHelpMode = 'button';
+  if (state === 'available' && pageTranslator.wanted(lang) && !pageIsTranslated()) startPageTranslation();
+  else syncBrowserTranslateHint();
+}
+
+function translateHelpHtml() {
+  const lang = translateTargetLang();
+  const known = Object.prototype.hasOwnProperty.call(TRANSLATE_HELP, lang);
+  const words = TRANSLATE_HELP[known ? lang : 'en'];
+  let html;
+  if (translateHelpMode === 'button') {
+    html = '<button type="button" class="translate-btn"' + (_translateProgress === null ? '' : ' disabled') + '>' +
+      TRANSLATE_ICON + '<span>' + words[0] + '</span></button>' +
+      (_translateProgress === null ? '' : '<progress max="1" aria-label="' + words[0] + '"></progress>');
+  } else if (translateHelpMode === 'firefox') {
+    html = '<p>' + words[1].replace('{icon}', TRANSLATE_ICON) + '</p>';
+  } else {
+    if (!known) return ''; // the English sentence under it says the same
+    html = '<p>' + words[2] + '</p>';
+  }
+  return '<div class="notranslate" translate="no" dir="auto" lang="' + (known ? lang : 'en') + '">' + html + '</div>';
+}
+
+/**
+ * Arrow under the translation icon of Firefox. A page cannot know where the icon is: this is its place
+ * in the default toolbar, measured in Firefox 162 (right to left: mirrored).
+ */
+function placeTranslateArrow() {
+  const arrow = document.getElementById('translate-arrow');
+  const w = window.innerWidth;
+  const x = w < 1365 ? w * 0.8325 - 36 : w - 267;
+  arrow.style.left = (/^(ar|fa|he|ur)$/.test(translateTargetLang()) ? w - x : x) + 'px';
+}
+window.addEventListener('resize', placeTranslateArrow);
+document.addEventListener('click', function (e) {
+  if (e.target.closest('#burger-translate-stop')) pageTranslator.stop();
+  else if (e.target.closest('.translate-btn')) startPageTranslation();
+});
 
 function applyDocumentSourceLang() {
   if (pageTranslateActive()) return;
@@ -26413,6 +26783,7 @@ function getLangFromBrowser() {
 
 /** Init chrome strings (en/fr) and bind the language selector. */
 function initI18n() {
+  initTranslateHelp();
   const startLng = (typeof currentDataLang === 'function') ? currentDataLang() : 'en';
   i18next.on('languageChanged', function () {
     applyTranslations();
@@ -26719,6 +27090,14 @@ function initWelcome() {
     if (!window.isBurgerMenuOpen() && !isPlaying) window.openBurgerMenu(true);
   }
 
+  var bannerDismiss = document.getElementById('page-translate-banner-dismiss');
+  if (bannerDismiss) {
+    bannerDismiss.addEventListener('click', function () {
+      try { sessionStorage.setItem('ho_translate_banner_dismissed', '1'); } catch (e) { /* ignore */ }
+      syncBrowserTranslateHint();
+    });
+  }
+
   var alreadyWelcomed = !!storedGet();
 
   if (alreadyWelcomed) {
@@ -26737,15 +27116,6 @@ function initWelcome() {
       setTimeout(syncBrowserTranslateHint, 0);
     }
   } catch (e) { /* overlay hide must not depend on copy */ }
-
-  var bannerDismiss = document.getElementById('page-translate-banner-dismiss');
-  if (bannerDismiss) {
-    bannerDismiss.addEventListener('click', function () {
-      try { sessionStorage.setItem('ho_translate_banner_dismissed', '1'); } catch (e) { /* ignore */ }
-      var banner = document.getElementById('page-translate-banner');
-      if (banner) banner.hidden = true;
-    });
-  }
 
   var btn = document.getElementById('welcome-start-btn');
   if (btn) {
@@ -26842,6 +27212,8 @@ bootWelcome();
             <span data-i18n="ui.themeLabel">Theme</span>
           </button>
         </div>
+        <div class="translate-help"></div>
+        <button type="button" id="burger-translate-stop" class="translate-btn translate-btn--back" hidden>Show the page in English</button>
         <p id="burger-translate-hint" data-testid="burger-translate-hint" translate="yes">Your browser can translate this page from English into many other languages. In Chrome, Edge, Firefox or Safari, choose <strong>Translate this page</strong> in the address bar or in the browser menu. The list of languages depends on the browser.</p>
       </div>
 
@@ -26884,6 +27256,12 @@ bootWelcome();
     </div>
   </div>
 
+  <!-- Firefox: points at the translation icon of the address bar (placeTranslateArrow) -->
+  <div id="translate-arrow" class="notranslate" translate="no" aria-hidden="true" hidden>
+    <svg viewBox="0 0 44 72"><path d="M22 4 40 28H29V68H15V28H4Z"/></svg>
+    <span><svg class="translate-icon" viewBox="0 0 24 24"><path d="M2 5h12M8 2.500V5M4 5c1 4 4 7 8 8.500M12 5c-1 4-4 7-9 8.500M11.500 22 16.500 10.500 21.500 22M13.300 18.500h6.400"/></svg></span>
+  </div>
+
   <!-- ===== WELCOME MODAL ===== -->
   <div id="welcome-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
     <div id="welcome-modal" tabindex="-1">
@@ -26891,6 +27269,10 @@ bootWelcome();
         <div class="welcome-logo notranslate" id="welcome-title" translate="no">Hominin<span>es</span> Origins</div>
         <div class="welcome-tagline" id="welcome-tagline">From African origins to the peopling of the world</div>
         <p class="welcome-critics" id="welcome-critics-note">Experimental - Draft for comments</p>
+      </div>
+      <div class="welcome-lang-panel" id="welcome-lang-panel" translate="yes" hidden>
+        <div class="translate-help" aria-live="polite"></div>
+        <p id="welcome-translate-hint" class="translate-help-en" translate="yes"></p>
       </div>
       <div class="welcome-landmarks" id="welcome-landmarks">
         <div class="welcome-landmark">
@@ -26934,9 +27316,6 @@ bootWelcome();
         </div>
       </div>
       <p class="welcome-blurb" id="welcome-blurb">Discover the application in about a minute through the story of Homo sapiens.</p>
-      <div class="welcome-lang-panel" id="welcome-lang-panel" translate="yes" hidden>
-        <p id="welcome-translate-hint" translate="yes"></p>
-      </div>
       <div class="welcome-voice" id="welcome-voice" hidden>
         <button type="button" id="welcome-voice-btn" role="switch" aria-checked="true" data-i18n-aria="ui.voiceAria">
           <svg class="welcome-voice-off" viewBox="0 0 24 24" aria-hidden="true"><path class="voice-speaker" d="M3 9v6h4l6 5V4L7 9z"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5"/></svg>

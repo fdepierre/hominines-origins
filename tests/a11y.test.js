@@ -686,6 +686,67 @@ async function runA11yTests(options = {}) {
       });
     }
 
+    await test('Translate button: translates the page here, follows later texts, and goes back to English', async () => {
+      const { browser: bTr, page: pTr } = await launch({ locale: 'es-ES' });
+      try {
+        await pTr.addInitScript(() => {
+          window.Translator = {
+            availability: async () => 'downloadable',
+            create: async () => ({ destroy() {}, translate: async (text) => `[es] ${text}` }),
+          };
+        });
+        await loadApp(pTr, { dismissWelcome: false });
+        await pTr.click('#welcome-lang-panel .translate-btn');
+        await pTr.waitForFunction(() => document.getElementById('welcome-start-label').textContent === '[es] Discover');
+        const on = await pTr.evaluate(async () => {
+          document.getElementById('welcome-blurb').innerHTML = 'A sentence with <strong>bold words</strong> inside.';
+          await new Promise((r) => setTimeout(r, 500));
+          return {
+            lang: document.documentElement.lang,
+            panelHidden: document.getElementById('welcome-lang-panel').hidden,
+            title: document.getElementById('welcome-title').textContent,
+            later: document.getElementById('welcome-blurb').textContent,
+          };
+        });
+        assert(on.lang === 'es-ES', `Page language follows the translation (got "${on.lang}")`);
+        assert(on.panelHidden, 'The offer to translate disappears once translated');
+        assert(!on.title.includes('[es]'), 'Text marked translate="no" is kept');
+        assert(on.later === '[es] A sentence with bold words inside.', `A later sentence is translated whole (got "${on.later}")`);
+        const off = await pTr.evaluate(() => {
+          document.getElementById('burger-translate-stop').click();
+          return {
+            lang: document.documentElement.lang,
+            left: document.body.innerHTML.includes('[es]'),
+            blurb: document.getElementById('welcome-blurb').innerHTML,
+          };
+        });
+        assert(off.lang === 'en' && !off.left, 'The page is entirely back in English');
+        assert(off.blurb.includes('<strong>bold words</strong>'), 'Bold words are back');
+      } finally {
+        await bTr.close();
+      }
+    });
+
+    await test('Firefox: an arrow points at the translation icon, for visitors who need it only', async () => {
+      for (const [locale, wanted] of [['pt-BR', true], ['en-GB', false], ['fr-FR', false]]) {
+        const { browser: bFx, page: pFx } = await launch({ locale });
+        try {
+          await pFx.addInitScript(() => {
+            Object.defineProperty(navigator, 'userAgent', { get: () => 'Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0' });
+          });
+          await loadApp(pFx, { dismissWelcome: false });
+          const st = await pFx.evaluate(() => ({
+            arrow: !document.getElementById('translate-arrow').hidden,
+            help: document.querySelector('#welcome-lang-panel .translate-help').textContent,
+          }));
+          assert(st.arrow === wanted, `${locale}: arrow ${wanted ? 'shown' : 'hidden'}`);
+          assert(st.help.includes('barra de endereço') === wanted, `${locale}: sentence in the visitor's language only when needed`);
+        } finally {
+          await bFx.close();
+        }
+      }
+    });
+
     await test('Language selector overrides ?lang= for both chrome and catalogue', async () => {
       const { browser: bLang, page: pLang } = await launch();
       try {
