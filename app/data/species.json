@@ -3119,8 +3119,8 @@
             "fr": "Jebel Irhoud (Maroc)",
             "en": "Jebel Irhoud (Morocco)"
           },
-          "lat": 32.12,
-          "lng": -8.27,
+          "lat": 31.85,
+          "lng": -8.87,
           "note": {
             "fr": "Plus anciens H. sapiens — 315 ka",
             "en": "Oldest H. sapiens — 315 ka"
@@ -3131,11 +3131,11 @@
             "fr": "Omo Kibish (Éthiopie)",
             "en": "Omo Kibish (Ethiopia)"
           },
-          "lat": 5.15,
-          "lng": 35.87,
+          "lat": 5.4,
+          "lng": 35.9,
           "note": {
-            "fr": "Omo I et II — 195 ka",
-            "en": "Omo I and II — 195 ka"
+            "fr": "Omo I et II — Omo I a au moins ~233 ka (± 22 ka)",
+            "en": "Omo I and II — Omo I is at least ~233 ka old (± 22 ka)"
           }
         },
         {
