@@ -89,6 +89,9 @@ Sources were read as passages through an extraction tool — 31 December 2026.
 > now sit beside the claim they support: Chen 2019 (Xiahe jaw), Wilde 2014 and Mathieson 2015
 > (skin lightening in Europe). Read as passages through an extraction tool — 2 January 2027.
 
+> **Ornaments of Neanderthals and Denisovans:** one paragraph each in sections 5 and 6, from a
+> search by Perplexity checked by Claude. No debate level changes — 2 January 2027.
+
 **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -257,6 +260,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **2026 behaviour updates:** iron-oxide residues on three bone smoothers from Salzgitter-Lebenstedt (Germany, >51 ka) are interpreted as ochre-assisted hide processing.[^NE1] A new individual from Shanidar Cave (~75 ka) is interpreted as supporting complex mortuary behaviour; the wooden-spear origin of its scapula injury is indirect evidence only.[^NE2]
 
+**Ornaments and pigments:** Cueva de los Aviones (south-eastern Spain) yielded shells and red and yellow pigments under a flowstone dated to ~115 ka by uranium-thorium, a minimum age.[^NE4] The holes in the shells are natural. The authors argue that Neanderthals chose shells with holes of a suitable size, as ornaments.[^NE3] This use is an interpretation, and the attribution rests on tools and date, with no fossil. The paintings of three Spanish caves and the finger marks of La Roche-Cotard are in the chronology (`art-iberia-red`, `roche-cotard`).
+
 ***
 ## 2b. *Homo rudolfensis* — ~2.03 to 1.78 million years
 <!-- catalogue-id: rudolfensis -->
@@ -340,6 +345,8 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 **Debate:** Dragon Man = Denisovan identification confirmed by proteomics + mtDNA (2025); nuclear DNA is not yet available — several palaeoanthropologists await this confirmation before concluding definitively.
 
 **2026 updates:** proteins from two Xujiayao specimens (~199–138 ka) support Denisovan affiliation.[^DV1] Bianfu Cave (Yunnan, ~167–134 ka) yielded Denisovan remains, including a partial radius,[^DV2] and an associated archaeological record attributed to Denisovans by parsimony (abstract only, paywalled).[^DV3] In Guangxi, teeth from one cave show Denisovan affinity while another lineage remains an unresolved archaic *Homo*.[^DV4]
+
+**Ornaments:** no ornament or art object can be attributed to the Denisovans so far. Denisova Cave sediments hold DNA of Denisovans, Neanderthals and *H. sapiens*, and who made the ornaments of its Initial Upper Palaeolithic layers is debated.[^DV7] One tooth pendant (~19–25 ka) carries the DNA of a *H. sapiens* woman.[^DV6] Very few Denisovan sites are known: this absence does not show that they created nothing.
 
 ***
 ## 6b. *Homo longi* / *Homo juluensis* — Chinese Middle Pleistocene — ~1 million to ~50,000 years
@@ -934,8 +941,8 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | georgicus | T4, T4b, T3b, MV1 | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6, MV4 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
-| neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14, OA10, MT1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4, DV5 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| neanderthal | 7, 8, 9, 10, NE1, NE2, NE3, NE4, MV5, MV14, OA10, MT1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
+| denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4, DV5, DV6, DV7 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
@@ -1020,11 +1027,15 @@ that verification over the whole repository.
 [^E2]: Westaway K.E. et al., "Rainforest adaptation in late *Homo erectus* from southern China", *Nature* (2026). DOI [10.1038/s41586-026-11155-6](https://doi.org/10.1038/s41586-026-11155-6)
 [^NE1]: Robitaille J. et al., "Direct evidence for ochre-assisted hide processing by northern Neanderthals", *Science Advances* (2026). DOI [10.1126/sciadv.aej0132](https://doi.org/10.1126/sciadv.aej0132)
 [^NE2]: Pomeroy E. et al., "Evidence for funerary behaviour and lethal trauma in a new Neanderthal individual from Shanidar Cave", *Scientific Reports* (2026). DOI [10.1038/s41598-026-69193-z](https://doi.org/10.1038/s41598-026-69193-z)
+[^NE3]: Zilhão J. et al., "Symbolic use of marine shells and mineral pigments by Iberian Neandertals", *Proceedings of the National Academy of Sciences* 107:1023–1028 (2010). DOI [10.1073/pnas.0914088107](https://doi.org/10.1073/pnas.0914088107) (relevant passages read through an extraction tool)
+[^NE4]: Hoffmann D.L. et al., "Symbolic use of marine shells and mineral pigments by Iberian Neandertals 115,000 years ago", *Science Advances* 4(2) (2018). DOI [10.1126/sciadv.aar5255](https://doi.org/10.1126/sciadv.aar5255) (relevant passages read through an extraction tool)
 [^DV1]: Xing S. et al., "The proteome of Middle Pleistocene Xujiayao and common Denisovan morphology", *Nature* (2026). DOI [10.1038/s41586-026-11132-z](https://doi.org/10.1038/s41586-026-11132-z)
 [^DV2]: Rao H. et al., "Ancient proteins identify various Denisovan remains from Southwest China", *Nature* (2026). DOI [10.1038/s41586-026-10976-9](https://doi.org/10.1038/s41586-026-10976-9)
 [^DV3]: Ruan Q.-J. et al., "Denisovans from southwestern China and their subsistence strategies", *Nature* (2026). DOI [10.1038/s41586-026-10997-4](https://doi.org/10.1038/s41586-026-10997-4)
 [^DV4]: Xing S. et al., "Middle–Late Pleistocene Denisovans and unresolved *Homo* in southern China", *Nature* (2026). DOI [10.1038/s41586-026-11341-6](https://doi.org/10.1038/s41586-026-11341-6)
 [^DV5]: Chen F. et al., "A late Middle Pleistocene Denisovan mandible from the Tibetan Plateau", *Nature* 569:409–412 (2019). DOI [10.1038/s41586-019-1139-x](https://doi.org/10.1038/s41586-019-1139-x) (relevant passages read through an extraction tool)
+[^DV6]: Essel E. et al., "Ancient human DNA recovered from a Palaeolithic pendant", *Nature* 618:328–332 (2023). DOI [10.1038/s41586-023-06035-2](https://doi.org/10.1038/s41586-023-06035-2) (relevant passages read through an extraction tool)
+[^DV7]: Zavala E.I. et al., "Pleistocene sediment DNA reveals hominin and faunal turnovers at Denisova Cave", *Nature* 595:399–403 (2021). DOI [10.1038/s41586-021-03675-0](https://doi.org/10.1038/s41586-021-03675-0) (relevant passages read through an extraction tool)
 [^TU1]: Tu H. et al., "The oldest in situ *Homo erectus* crania in eastern Asia: The Yunxian site dates to ~1.77 Ma", *Science Advances* 12(8) (2026). DOI [10.1126/sciadv.ady2270](https://doi.org/10.1126/sciadv.ady2270)
 [^HB1]: Kimbel W.H., Johanson D.C. & Rak Y., "Systematic assessment of a maxilla of *Homo* from Hadar, Ethiopia", *American Journal of Physical Anthropology* 103:235–262 (1997). PMID [9209580](https://pubmed.ncbi.nlm.nih.gov/9209580/). Its DOI, `10.1002/(SICI)1096-8644(199706)103:2<235::AID-AJPA8>3.0.CO;2-S`, uses an old format that `scripts/check_dois.py` cannot parse; it was checked by hand on Crossref on 26 December 2026.
 [^HB2]: Spoor F. et al., "Reconstructed *Homo habilis* type OH 7 suggests deep-rooted species diversity in early *Homo*", *Nature* 519:83–86 (2015). DOI [10.1038/nature14224](https://doi.org/10.1038/nature14224)

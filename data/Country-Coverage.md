@@ -220,7 +220,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Denmark | Found, not yet added | To read: Jels: Pedersen et al. 2022, [10.1080/00934690.2022.2086346](https://doi.org/10.1080/00934690.2022.2086346); Hasselø: Mortensen et al. 2014, [10.1080/21662282.2014.994281](https://doi.org/10.1080/21662282.2014.994281); Egtved Girl: Frei et al. 2015, [10.1038/srep10431](https://doi.org/10.1038/srep10431). |
 | Estonia | Found, not yet added | To read: Pulli: Khrustaleva et al. 2025, [10.12697/bjah.2025.28.02](https://doi.org/10.12697/bjah.2025.28.02); Kunda: Rimkus et al. 2023, [10.1017/rdc.2023.97](https://doi.org/10.1017/rdc.2023.97). |
 | Finland | Found, not yet added | To read: Nielsen et al. 2018, [10.1017/eaa.2018.12](https://doi.org/10.1017/eaa.2018.12); Manninen et al. 2021, [10.15184/aqy.2020.252](https://doi.org/10.15184/aqy.2020.252); Majoonsuo: Kirkinen et al. 2022, [10.1371/journal.pone.0274849](https://doi.org/10.1371/journal.pone.0274849). |
-| France | In the references | Chronology: `bruniquel`, `art-chauvet`, `art-lascaux`. |
+| France | In the references | Chronology: `bruniquel`, `roche-cotard`, `art-chauvet`, `art-lascaux`. |
 | Germany | In the references | Chronology: `sapiens-europe`, `blatterhohle`. |
 | Iceland | After 2 ka only | Plomp et al., *PLOS ONE* (2021). [10.1371/journal.pone.0246059](https://doi.org/10.1371/journal.pone.0246059). |
 | Ireland | Found, not yet added | To read: Alice and Gwendoline: Dowd et al. 2021, [10.3318/priac.2021.121.07](https://doi.org/10.3318/priac.2021.121.07); Newgrange: Graham 2021, [10.20935/al2963](https://doi.org/10.20935/al2963). |
@@ -261,7 +261,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Serbia | Found, not yet added | To read: Balanica: Rink et al. 2013, [10.1371/journal.pone.0054608](https://doi.org/10.1371/journal.pone.0054608); Crvenka-At: Nett et al. 2021, [10.3389/feart.2021.599986](https://doi.org/10.3389/feart.2021.599986); Lepenski Vir: Borić et al. 2018, [10.1038/s41598-018-31884-7](https://doi.org/10.1038/s41598-018-31884-7). |
 | Slovakia | Found, not yet added | To read: Vráble: Furholt et al. 2026, [10.1017/ppr.2026.10082](https://doi.org/10.1017/ppr.2026.10082). |
 | Slovenia | Found, not yet added | To read: Divje Babe: Turk et al. 2020, [10.3390/app10041226](https://doi.org/10.3390/app10041226); Ljubljana Marshes: Alacoque et al. 2024, [10.1098/rsos.240373](https://doi.org/10.1098/rsos.240373). |
-| Spain | In the references | Chronology: “Early European hominins”, `art-altamira`. Species reference: section 5 (El Sidrón). |
+| Spain | In the references | Chronology: “Early European hominins”, `art-iberia-red`, `art-altamira`. Species reference: section 5 (El Sidrón, Cueva de los Aviones). |
 | Ukraine | Found, not yet added | To read: Korolevo: E. Demidenko 2024, [10.23898/litikuma0041](https://doi.org/10.23898/litikuma0041); Buran-Kaya: Prat et al. 2018, [10.3166/bmsap-2018-0032](https://doi.org/10.3166/bmsap-2018-0032); Mezhyrich: Chu et al. 2025, [10.12688/openreseurope.20112.1](https://doi.org/10.12688/openreseurope.20112.1); Trypillia: Gaydarska et al. 2019, [10.1017/s0959774319000301](https://doi.org/10.1017/s0959774319000301). |
 | Vatican City | Found, not yet added | To read: Saccopastore: Marra et al. 2017, [10.1371/journal.pone.0170434](https://doi.org/10.1371/journal.pone.0170434). |
 
