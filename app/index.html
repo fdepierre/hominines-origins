@@ -5557,24 +5557,29 @@ function regionLifeText(lane, period) {
 }
 
 /**
- * Teachers: request for an AI assistant, copied with the texts of one region. The assistant has no page to open: it
- * often reads only the beginning of a long one. The words in brackets are for the teacher to complete.
+ * Teachers: request for an AI assistant, copied with the texts of one region. The assistant does not need to open a page: it
+ * often reads only the beginning of a long one. The
+ * request also names the text version and the data on GitHub, for an assistant that can open them. The words in brackets are for the teacher to complete.
  */
 const TEACHER_PROMPT = {
   fr: [
-    'Je suis enseignant(e) à [ville, pays]. Mes élèves ont [âge]. Prépare une séance complète de [durée] sur les origines de l’humanité, à partir des textes ci-dessous seulement. Écris toute ta réponse en [langue].',
-    'Cherche d’abord ce que ces textes disent de mon pays. S’ils en disent peu ou rien, écris-le, puis prends les lieux les plus proches, avec leur pays et leur date. Donne toujours la séance complète.',
+    'Je suis enseignant(e) à [ville, pays]. Mes élèves ont [âge]. Prépare une séance complète de [durée] sur les origines de l’humanité, à partir des données de l’application Hominines Origins. Écris toute ta réponse en [langue].',
+    'Appuie-toi d’abord sur les textes de ma région, copiés ci-dessous depuis l’application.',
+    'Si tu peux ouvrir des pages web, complète avec les données du projet : la version texte de l’application, https://ho.lookingforanswers.eu/text.html ; la liste des pays étudiés, https://github.com/fdepierre/hominines-origins/blob/main/data/Country-Coverage.md ; les données scientifiques, https://github.com/fdepierre/hominines-origins/tree/main/data. Dis quelles pages tu as lues, et lesquelles tu n’as pas pu lire en entier. Un article noté « To read » est une piste à vérifier, pas un fait.',
+    'Cherche d’abord ce que ces données disent de mon pays. Si elles en disent peu ou rien, écris-le, puis prends les lieux les plus proches, avec leur pays et leur date. Donne toujours la séance complète.',
     'Dis que nous, les Homo sapiens, formons une seule espèce, et que nos plus anciennes traces connues viennent d’Afrique. Ne classe jamais les peuples, les régions ou les couleurs de peau.',
-    'Ne dis pas qu’un lieu était vide parce que les textes n’en parlent pas. Ne dis pas que les personnes d’un site sont les ancêtres des habitants actuels.',
-    'Pour chaque fait, donne sa date et l’article cité (DOI). Recopie son niveau de débat sans le changer. N’ajoute aucun autre fait ni article.',
+    'Ne dis pas qu’un lieu était vide parce que les données n’en parlent pas. Ne dis pas que les personnes d’un site sont les ancêtres des habitants actuels.',
+    'Pour chaque fait, donne sa date et l’article cité (DOI). Recopie son niveau de débat sans le changer. N’ajoute aucun fait ni article venu d’ailleurs.',
     'Donne : un objectif, un déroulé minuté dont le total fait exactement la durée, une activité sans matériel coûteux, cinq questions avec leurs réponses, et les points que je dois vérifier.',
   ],
   en: [
-    'I am a teacher in [town, country]. My pupils are [age]. Prepare a complete lesson of [length] on the origins of humanity, from the texts below only. Write your whole answer in [language].',
-    'First look for what these texts say about my country. If they say little or nothing, write it, then take the nearest places, with their country and their date. Always give the complete lesson.',
+    'I am a teacher in [town, country]. My pupils are [age]. Prepare a complete lesson of [length] on the origins of humanity, from the data of the application Hominines Origins. Write your whole answer in [language].',
+    'Start from the texts of my region, copied below from the application.',
+    'If you can open web pages, add what the data of the project say: the text version of the application, https://ho.lookingforanswers.eu/text.html; the list of countries studied, https://github.com/fdepierre/hominines-origins/blob/main/data/Country-Coverage.md; the scientific data, https://github.com/fdepierre/hominines-origins/tree/main/data. Say which pages you read, and which ones you could not read to the end. An article marked "To read" is a lead to check, not a fact.',
+    'First look for what these data say about my country. If they say little or nothing, write it, then take the nearest places, with their country and their date. Always give the complete lesson.',
     'Say that we, Homo sapiens, are one species, and that our oldest known traces come from Africa. Never rank peoples, regions or skin colours.',
-    'Do not say that a place was empty because the texts do not mention it. Do not say that the people of a site are the ancestors of the people who live there today.',
-    'For each fact, give its date and the article cited (DOI). Copy its level of debate without changing it. Do not add any other fact or article.',
+    'Do not say that a place was empty because the data do not mention it. Do not say that the people of a site are the ancestors of the people who live there today.',
+    'For each fact, give its date and the article cited (DOI). Copy its level of debate without changing it. Do not add any fact or article from elsewhere.',
     'Give: an aim, a timed plan whose total is exactly the length of the lesson, an activity without costly material, five questions with their answers, and the points that I must check.',
   ],
 };
