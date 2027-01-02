@@ -155,6 +155,8 @@ The `TRANSLATIONS` object holds the interface strings in **English and French**;
 
 **Search engines:** only the English pages are listed, `index.html` and `text.html` (`rel="canonical"` and `sitemap.xml`), because browsers translate from it. Do not add `hreflang` links or a French address to the sitemap.
 
+**Help for teachers:** every *Homo sapiens* card ends with "Do you teach?" (`teacherHelpHtml()`). Its button copies a request for an AI assistant (`TEACHER_PROMPT`) together with the texts of one region (`teacherText()`), because an assistant often reads only the beginning of a long page. The request must keep its limits: one species, no ranking of peoples, debate levels copied as they are, no fact or article added.
+
 **Text version:** AI assistants and some search tools read a page without running JavaScript, so the cards are also written as plain English HTML in `app/text.html`, a separate page that keeps `index.html` light. The menu, a `<noscript>` at the top of `index.html` and the sitemap link to it. `scripts/sync_text_version.js` writes it from the JSON files and from the texts in `app/index.html` (`REGIONAL_LANES`, `SAPIENS_PERIODS`, `COMMON_SAPIENS_CARD`, `REGION_CARDS`, English `TRANSLATIONS`): run it after changing any of them, and never edit the page by hand. It tells *Homo sapiens* with the common card and the region cards, not with the `sapiens-*` entries.
 
 Any HTML built from JSON for MapLibre popups/markers or `#band-tooltip` must go through **`bandTipEscapeHtml()`**; roster names use **`scientificNameHtml()`** (`translate="no"`).
