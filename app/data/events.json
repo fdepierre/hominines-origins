@@ -261,6 +261,50 @@
     },
     {
       "@type": "Event",
+      "@id": "zarqa-valley",
+      "name": {
+        "fr": "Pierres taillées de la vallée du Zarqa, Jordanie (~2,5 à 2 millions d’années)",
+        "en": "Worked stones in the Zarqa Valley, Jordan (~2.5 to 2 million years)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:dateYearsBP": -2480000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Scardia et al., Quaternary Science Reviews 219 (2019) 10.1016/j.quascirev.2019.06.007; Curran et al., Nature Communications 16 (2025) 10.1038/s41467-025-56154-9",
+      "description": {
+        "fr": "Galets taillés, blocs et éclats de pierre dans cinq niveaux d’anciens dépôts de rivière, estimés entre ~2,48 et ~1,95 Ma. Le niveau le plus ancien a livré 101 pierres, dont beaucoup sont usées par le transport.",
+        "en": "Worked pebbles, cores and flakes in five levels of ancient river deposits, estimated at between ~2.48 and ~1.95 Ma. The oldest level yielded 101 stones, many of them worn by transport."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Zarqa Valley, Jordan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.146,
+          "longitude": 36.064
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge de chaque niveau est estimé entre deux repères datés, pas mesuré directement. Des pierres ont pu être déplacées d’un niveau plus ancien. Une seule équipe. Une étude de 2025 rappelle que l’origine humaine de certains sites d’Eurasie de plus de 2 millions d’années est débattue.",
+        "en": "The age of each level is estimated between two dated markers, not measured directly. Some stones may have been moved from an older level. A single team. A 2025 study recalls that the human origin of some Eurasian sites older than 2 million years is debated."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des pierres taillées dans une vallée du Levant",
+        "en": "Worked stones in a valley of the Levant"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Levant, dans l’actuelle Jordanie, des pierres taillées ont été trouvées dans la vallée du Zarqa. Les plus anciennes auraient environ 2,5 millions d’années. Si cet âge est juste, des hominines vivaient déjà hors d’Afrique à cette époque.",
+        "en": "In the Levant, in present-day Jordan, researchers found worked stones in the Zarqa Valley. The oldest stones may be about 2.5 million years old. If this age is right, hominins already lived outside Africa at that time."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a taillé ces pierres : aucun os d’hominine n’a été trouvé avec elles. Leur âge est estimé, et une seule équipe les a étudiées.",
+        "en": "Researchers do not know which species shaped these stones. They found no hominin bones with the stones. The age of the stones is an estimate. Only one team has studied them."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "ain-boucherit",
       "name": {
         "fr": "Aïn Boucherit, Algérie (~2,4 millions d’années)",
@@ -1251,6 +1295,94 @@
       "hominin:plainOpen": {
         "fr": "Les deux méthodes ne donnent pas la même date, et on ne sait pas encore pourquoi.",
         "en": "The two methods do not give the same date. Researchers do not know why."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "art-iberia-red",
+      "name": {
+        "fr": "Peintures rouges d’Espagne (≥ 64 800 ans, auteur débattu)",
+        "en": "Red paintings in Spain (≥64,800 years, maker debated)"
+      },
+      "hominin:icon": "🎨",
+      "hominin:dateYearsBP": -64800,
+      "hominin:category": "art",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Hoffmann et al., Science 359:912 (2018) 10.1126/science.aap7778; White et al., J. Hum. Evol. 144 (2020) 10.1016/j.jhevol.2019.102640",
+      "description": {
+        "fr": "La Pasiega, Maltravieso et Ardales, Espagne. Un signe rouge en forme d’échelle, une main en négatif et de la peinture rouge sur une concrétion, sous des croûtes de calcite datées par uranium-thorium. Âges minimums : 64,8, 66,7 et 65,5 ka. Les auteurs les attribuent aux Néandertaliens, d’après l’âge seul.",
+        "en": "La Pasiega, Maltravieso and Ardales, Spain. A red ladder-shaped sign, a hand stencil and red paint on a cave formation, under calcite crusts dated by uranium-thorium. Minimum ages: 64.8, 66.7 and 65.5 ka. The authors attribute them to Neanderthals, from the age alone."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "La Pasiega, Cantabria, Spain",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 43.29,
+          "longitude": -3.97
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La date est celle de la calcite, pas de la peinture. White et al. (2020) jugent que l’uranium a pu être lessivé, ce qui vieillirait les âges, et que rien en archéologie ne confirme ces auteurs. Hoffmann et al. ont répondu. Le point sur la carte est celui de La Pasiega, position approximative.",
+        "en": "The date is that of the calcite, not of the paint. White et al. (2020) argue that uranium may have leached out, which would make the ages too old, and that no archaeological evidence supports this authorship. Hoffmann et al. have replied. The point on the map is La Pasiega, in an approximate position."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des peintures rouges dans trois grottes",
+        "en": "Red paintings in three caves"
+      },
+      "hominin:plainText": {
+        "fr": "En Europe de l’Ouest, dans trois grottes de l’Espagne actuelle, on voit un signe en forme d’échelle, la trace d’une main et des taches de peinture rouge. Une équipe estime qu’elles ont plus de 64 000 ans. Des Néandertaliens en seraient alors les auteurs.",
+        "en": "In western Europe, three caves in present-day Spain contain red paintings. They show a sign like a ladder, the outline of a hand, and areas of red paint. One team estimates that the paintings are more than 64,000 years old. In that case, Neanderthals probably made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres chercheurs contestent la méthode qui donne cet âge. Si les peintures sont plus récentes, nous, les Homo sapiens, pourrions en être les auteurs.",
+        "en": "Other researchers dispute the method that gives this age. If the paintings are more recent, we, Homo sapiens, may have made them."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "roche-cotard",
+      "name": {
+        "fr": "Tracés de La Roche-Cotard, France (~57 000 ans ou plus)",
+        "en": "Finger marks at La Roche-Cotard, France (~57,000 years or more)"
+      },
+      "hominin:icon": "🎨",
+      "hominin:dateYearsBP": -57000,
+      "hominin:category": "art",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Marquet et al., PLoS ONE 18:e0286568 (2023) 10.1371/journal.pone.0286568",
+      "description": {
+        "fr": "Tracés faits aux doigts sur une paroi tendre, sans figure reconnaissable. Des sédiments ont fermé la grotte il y a 57 ± 3 ka (plus de 51 ka à 95 %), d’après 50 âges par luminescence. Les outils trouvés dans la grotte sont moustériens, un type attribué aux Néandertaliens en Europe de l’Ouest.",
+        "en": "Finger marks on a soft cave wall, with no recognisable figure. Sediment closed the cave 57 ± 3 ka ago (more than 51 ka at 95%), based on 50 luminescence ages. The tools found in the cave are Mousterian, a type attributed to Neanderthals in western Europe."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "La Roche-Cotard, Langeais, France",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 47.337,
+          "longitude": 0.431
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge est celui de la fermeture de la grotte, pas des tracés, qui sont donc plus anciens. Le lien avec les Néandertaliens vient des outils et de la date : aucun fossile ni ADN. Une seule étude principale.",
+        "en": "The age is that of the closing of the cave, not of the marks, which are therefore older. The link to Neanderthals comes from the tools and the date: no fossil and no DNA. One main study."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des traces de doigts sur la paroi d’une grotte",
+        "en": "Finger marks on a cave wall"
+      },
+      "hominin:plainText": {
+        "fr": "En Europe de l’Ouest, dans l’actuelle France, des doigts ont tracé des lignes et des points sur la paroi tendre de la grotte de La Roche-Cotard. La terre a fermé la grotte il y a environ 57 000 ans. Selon les chercheurs, ce sont des Néandertaliens qui ont fait ces tracés.",
+        "en": "In western Europe, in present-day France, fingers drew lines and dots on the soft wall of La Roche-Cotard cave. Earth closed the cave about 57,000 years ago. According to the researchers, Neanderthals made these marks."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne connaît pas le sens de ces tracés. Une seule équipe les a étudiés, et aucun os de Néandertalien ne les accompagne.",
+        "en": "Researchers do not know the meaning of these marks. Only one team has studied them. The team found no Neanderthal bones with the marks."
       }
     },
     {
