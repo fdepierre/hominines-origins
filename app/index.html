@@ -1475,12 +1475,15 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 .plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
 .plain-text { display: block; }
 .tip-site { display: block; margin-top: 8px; }
-.tip-species-link {
+.places-list { margin: 0; padding: 0; list-style: none; }
+.places-list > li { padding: 6px 0; border-top: 1px solid var(--color-divider); }
+.place-note { display: block; color: var(--color-text-muted); font-size: 0.875rem; line-height: 1.4; }
+.tip-species-link, .place-link {
   display: block; min-height: 28px; padding: 0; border: 0; background: none;
   color: var(--color-primary); font: inherit; text-align: left; text-decoration: underline; cursor: pointer;
 }
-@media (pointer: coarse) { .tip-species-link { min-height: 44px; } }
-.tip-species-link:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+@media (pointer: coarse) { .tip-species-link, .place-link { min-height: 44px; } }
+.tip-species-link:focus-visible, .place-link:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 .plain-agree { display: block; margin: 0; padding: 8px 0 4px; border-top: 1px solid var(--color-border); font-size: 0.9375rem; }
 .evidence-body .plain-agree { margin: 0; }
 /* A chevron alone says "there is more"; the whole strip is clickable, its name is spoken and shown on hover */
@@ -5705,10 +5708,41 @@ function bindTeacherHelp(panel, lane) {
   });
 }
 
+/**
+ * Places of discovery in words: the map draws them on a canvas, where neither the keyboard nor a screen reader can go.
+ * A place that has its own milestone is a button that opens its card.
+ */
+function placesListHtml(sites) {
+  return '<ul class="places-list">' + sites.map(function (x) {
+    const name = bandTipEscapeHtml(x.name);
+    return '<li>' + (x.milestone ? '<button type="button" class="place-link" data-place-milestone="' + bandTipEscapeHtml(x.milestone) + '">' + name + '</button>' : '<span>' + name + '</span>') +
+      (x.note ? '<span class="place-note">' + bandTipEscapeHtml(x.note) + '</span>' : '') + '</li>';
+  }).join('') + '</ul>';
+}
+
+/** What the map shows of one region: its milestones by date, then the places that have no milestone yet. */
+function regionPlaces(lane) {
+  const told = EVENTS_DATA.filter(function (ev) { return ev.region === lane.id; })
+    .sort(function (a, b) { return a.time - b.time; })
+    .map(function (ev) { return { name: ev.plainTitle || ev.label, note: plainDate(ev.time), milestone: ev.id }; });
+  const seen = {};
+  return SPECIES_DATA.filter(function (sp) { return /^sapiens-/.test(sp.id); })
+    .sort(function (a, b) { return a.start - b.start; })
+    .reduce(function (all, sp) { return all.concat(sp.sites); }, [])
+    .filter(function (x) {
+      const key = x.name + x.note; // one place can hold two finds
+      if (x.milestone || seen[key]) return false;
+      const own = x.region || (regionAtPoint([x.lat, x.lng]) || {}).id;
+      return own === lane.id && (seen[key] = true);
+    })
+    .reduce(function (all, x) { return all.concat(x); }, told);
+}
+
 /** Card of one region: the whole story of the region, whatever the date, with the current period marked. */
 function renderRegionCard(lane) {
   const card = REGION_CARDS[lane.id], E = bandTipEscapeHtml;
   const h = function (t) { return '<h3>' + E(t) + '</h3>'; };
+  const places = regionPlaces(lane);
   const panel = fillSapiensCard(lane.id,
     '<p class="period-panel-date" translate="no">Homo sapiens</p>' +
     '<h2 class="region-card-title">' + E(groupLaneTimelineLabel(lane)) + '</h2>' +
@@ -5720,6 +5754,7 @@ function renderRegionCard(lane) {
     }).join('') + '</ul>' +
     '<p class="period-panel-note">' + E(uiT('periodOverlap', 'Periods overlap: they do not begin everywhere at the same time.')) + '</p>' +
     h(uiT('cardFacts', 'What is known, and what is still debated')) + '<ul class="card-facts">' + cardFactsHtml(card.facts) + '</ul>' +
+    (places.length ? h(uiT('cardPlaces', 'Discoveries shown on the map')) + placesListHtml(places) : '') +
     regionSkinHtml(lane) +
     h(uiT('cardMissing', 'What this application still lacks')) + '<p>' + E(pickLang(card.missing, '')) + '</p>' + teacherHelpHtml(lane));
   bindTeacherHelp(panel, lane);
@@ -6924,6 +6959,10 @@ function ensureMapLibreSitesLayer() {
       },
     });
   }
+  if (!mapLibreMap.getLayer('hominine-sites-hit')) { // a finger needs more room than the drawing
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    mapLibreMap.addLayer({ id: 'hominine-sites-hit', type: 'circle', source: 'hominine-sites', paint: { 'circle-radius': coarse ? 16 : 12, 'circle-opacity': 0 } });
+  }
   if (!mapLibreMap.getSource('hominine-events')) {
     mapLibreMap.addSource('hominine-events', {
       type: 'geojson',
@@ -6949,9 +6988,9 @@ function ensureMapLibreSitesLayer() {
   if (!mapLibreSiteHandlersReady) {
     mapLibreSitePopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
     mapLibreMovementPopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
-    mapLibreMap.on('mouseenter', 'hominine-sites', function (e) {
+    mapLibreMap.on('mouseenter', 'hominine-sites-hit', function (e) {
       mapLibreMap.getCanvas().style.cursor = 'pointer';
-      const f = e.features && e.features[0];
+      const f = nearestSite(e);
       if (!f) return;
       // A milestone marker often sits on a site: show one card, not two stacked.
       if (mapLibreEventPopup && mapLibreEventPopup.isOpen()) return;
@@ -6969,11 +7008,11 @@ function ensureMapLibreSitesLayer() {
         .addTo(mapLibreMap);
       pinMapLibrePopupInMap(mapLibreSitePopup);
     });
-    mapLibreMap.on('mouseleave', 'hominine-sites', function () {
+    mapLibreMap.on('mouseleave', 'hominine-sites-hit', function () {
       mapLibreMap.getCanvas().style.cursor = '';
       if (mapLibreSitePopup) mapLibreSitePopup.remove();
     });
-    const onSite = function (e) { return mapLibreMap.queryRenderedFeatures(e.point, { layers: ['hominine-sites'] }).length > 0; };
+    const onSite = function (e) { return mapLibreMap.queryRenderedFeatures(e.point, { layers: ['hominine-sites-hit'] }).length > 0; };
     mapLibreMap.on('mousemove', 'hominine-migrations-hit', function (e) {
       if (onSite(e) || (mapLibreEventPopup && mapLibreEventPopup.isOpen())) {
         mapLibreMovementPopup.remove();
@@ -7000,8 +7039,8 @@ function ensureMapLibreSitesLayer() {
       _periodPanelWanted = false;
       selectSpecies(species);
     });
-    mapLibreMap.on('click', 'hominine-sites', function (e) {
-      const f = e.features && e.features[0];
+    mapLibreMap.on('click', 'hominine-sites-hit', function (e) {
+      const f = nearestSite(e);
       const species = f ? SPECIES_DATA.find(s => s.id === f.properties.speciesId) : null;
       if (!species) return;
       const ev = f.properties.milestone && EVENTS_DATA.find(x => x.id === f.properties.milestone);
@@ -7015,6 +7054,12 @@ function ensureMapLibreSitesLayer() {
     mapLibreSiteHandlersReady = true;
   }
   return true;
+}
+
+/** Site closest to the pointer: the areas around the sites overlap. */
+function nearestSite(e) {
+  const away = function (f) { const p = mapLibreMap.project(f.geometry.coordinates); return Math.hypot(p.x - e.point.x, p.y - e.point.y); };
+  return (e.features || []).slice().sort(function (a, b) { return away(a) - away(b); })[0];
 }
 
 /** A site that has its own milestone opens the card of that milestone, where the pointer is: the needle and the map do not move. */
@@ -9133,6 +9178,12 @@ document.addEventListener('click', function (e) {
     if (tab) tab.click();
     return;
   }
+  const place = e.target.closest && e.target.closest('.place-link');
+  if (place) {
+    const ev = EVENTS_DATA.find(function (x) { return x.id === place.dataset.placeMilestone; });
+    if (ev) pinMilestoneCard(ev, place.getBoundingClientRect());
+    return;
+  }
   if (e.target.closest && e.target.closest('.tip-close')) closePinnedTip();
 });
 document.addEventListener('keydown', function (e) {
@@ -9238,7 +9289,7 @@ function speciesEvidenceHtml(species, T) {
       list([T('certaintySkin', 'Skin') + T('colon', ': ') + pig.skin.desc, T('certaintyEyes', 'Eyes') + T('colon', ': ') + pig.eyes.desc, T('certaintyHair', 'Hair / coat') + T('colon', ': ') + pig.hair.desc]) +
       (dna.length ? h5(T('certaintySites', 'Places of discovery')) + list(dna.map(site)) : '')],
     ['taxonomy', T('plainTopicTaxonomy', 'Its name and classification'), T('certaintyDomainTax', 'Taxonomy'),
-      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Places of discovery')) + list(sites.map(site)) : '')],
+      p(species['hominin:taxonomyUncertaintyNote']) + (sites.length ? h5(T('certaintySites', 'Places of discovery')) + placesListHtml(sites) : '')],
     ['behavior', T('plainTopicBehavior', 'How it lived'), T('certaintyDomainBehavior', 'Behaviour'),
       p(species['hominin:behaviorUncertaintyNote']) + h5(T('toolsTitle', 'Technologies & behaviours'), 'section-title') + list(species.tools)]
   ];
@@ -16439,7 +16490,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Premiers agriculteurs du nord du Maroc — ~7,4 ka ; ascendance surtout européenne (sud de l’Ibérie probable), mêlée à celle de groupes locaux",
             "en": "First farmers of northern Morocco — ~7.4 ka; mostly European ancestry (southern Iberia likely), mixed with that of local groups"
-          }
+          },
+          "hominin:region": "reg-africa"
         },
         {
           "name": {
@@ -17170,7 +17222,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Campement, foyers et défense de mammouth — ~14,2 ka",
             "en": "Camp, hearths and mammoth tusk — ~14.2 ka"
-          }
+          },
+          "hominin:region": "reg-americas"
         },
         {
           "name": {
@@ -23488,7 +23541,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '032fa3c43d74';
+const DATA_VERSION = '8ab6477f9eb3';
 async function loadData() {
   let sj, ej;
   try {
@@ -23628,6 +23681,7 @@ function adaptSpecies(item) {
       lng:  s.lng,
       note: pickLang(s.note),
       milestone: s['hominin:milestone'] || null,
+      region: s['hominin:region'] || null,
     })),
     pigmentation: {
       skin, eyes, hair,
@@ -25546,6 +25600,7 @@ const TRANSLATIONS = {
         cardFirst: 'The first traces of Homo sapiens',
         cardLife: 'Life in the region',
         cardFacts: 'What is known, and what is still debated',
+        cardPlaces: 'Discoveries shown on the map',
         cardMissing: 'What this application still lacks',
         teacherTitle: 'Do you teach?',
         teacherText: 'Copy the request and the texts of your region. Paste them into an AI assistant. It will prepare a lesson for your class. Check the lesson before you use it: an AI assistant can make mistakes.',
@@ -25722,7 +25777,7 @@ const TRANSLATIONS = {
         certaintySkin: 'Peau',
         certaintyEyes: 'Yeux',
         certaintyHair: 'Cheveux / pelage',
-        certaintySites: 'Sites',
+        certaintySites: 'Lieux de découverte',
         plainMillionYears: '{n} millions d’années',
         plainMillionYearsOne: '{n} million d’années',
         plainYears: '{n} ans',
@@ -25806,6 +25861,7 @@ const TRANSLATIONS = {
         cardFirst: 'Les premières traces d’Homo sapiens',
         cardLife: 'La vie dans la région',
         cardFacts: 'Ce que l’on sait, et ce qui reste débattu',
+        cardPlaces: 'Découvertes à voir sur la carte',
         cardMissing: 'Ce qui manque encore ici',
         teacherTitle: 'Vous enseignez ?',
         teacherText: 'Copiez la demande et les textes de votre région. Collez-les dans un assistant IA. Il préparera un cours pour votre classe. Relisez ce cours avant de l’utiliser : un assistant IA peut se tromper.',
