@@ -504,6 +504,39 @@ async function runMapLibreTests() {
     assert(result.switchedToLittleFoot, 'Moving to the bone shows the Little Foot popup');
   });
 
+  await test('A click on a map site opens the milestone it is linked to, otherwise the species card', async () => {
+    await page.evaluate(() => { stopPlay(); closePinnedTip(); setTime(-20000); updateMap(); });
+    const clickSite = async (name) => {
+      const at = await page.evaluate(async (name) => {
+        const map = window.__mapLibreMap;
+        const site = SPECIES_DATA.flatMap(s => s.sites).find(s => s.name.startsWith(name));
+        map.jumpTo({ center: [site.lng, site.lat], zoom: 4 });
+        await new Promise(resolve => map.once('idle', resolve));
+        const r = map.getContainer().getBoundingClientRect(), p = map.project([site.lng, site.lat]);
+        return [r.left + p.x, r.top + p.y];
+      }, name);
+      await page.mouse.click(at[0], at[1]);
+      await page.waitForTimeout(200);
+      return page.evaluate(() => ({
+        pinned: isCardPinned(),
+        text: document.getElementById('band-tooltip').textContent,
+        doi: !!document.querySelector('#event-evidence a[href^="https://doi.org/"]'),
+        species: selectedSpecies && selectedSpecies.id,
+        time: currentTime,
+      }));
+    };
+    const linked = await clickSite('Shum Laka');
+    assert(linked.pinned && /Shum Laka \(Cameroon\)/.test(linked.text), 'Shum Laka opens its milestone card, with the name of the site');
+    assert(linked.doi, 'The card holds the cited article');
+    assert(linked.time === -20000, `The needle does not move (${linked.time})`);
+    await page.click('#band-tooltip .tip-species-link');
+    const card = await page.evaluate(() => ({ pinned: isCardPinned(), species: selectedSpecies && selectedSpecies.id }));
+    assert(!card.pinned && card.species === 'sapiens-africa-later', `The button opens the species card (${card.species})`);
+    await page.evaluate(() => { selectedSpecies = null; });
+    const plain = await clickSite('Gobero');
+    assert(!plain.pinned && plain.species === 'sapiens-africa-later', `A site without a milestone opens the species card (${plain.species})`);
+  });
+
   await test('Timeline event click creates an immediately pulsing MapLibre marker', async () => {
     const result = await page.evaluate(async () => {
       mapLibreEventMarkers.forEach(marker => marker.remove());

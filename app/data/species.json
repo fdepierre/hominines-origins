@@ -249,7 +249,8 @@
           "note": {
             "fr": "Fémur BAR 1002'00 et autres restes — couches de 6 à 5,7 Ma",
             "en": "Femur BAR 1002'00 and other remains — layers 6 to 5.7 Ma"
-          }
+          },
+          "hominin:milestone": "orrorin"
         }
       ],
       "hominin:migrations": [],
@@ -573,7 +574,8 @@
           "note": {
             "fr": "\"Lucy\" AL 288-1 — 3,2 Ma",
             "en": "\"Lucy\" AL 288-1 — 3.2 Ma"
-          }
+          },
+          "hominin:milestone": "lucy"
         },
         {
           "name": {
@@ -739,7 +741,8 @@
           "note": {
             "fr": "StW 573, Member 2 — squelette > 90 % complet, seul hominine de la grotte",
             "en": "StW 573, Member 2 — skeleton > 90% complete, only hominin from the grotto"
-          }
+          },
+          "hominin:milestone": "little-foot"
         }
       ],
       "hominin:migrations": [],
@@ -872,7 +875,8 @@
           "note": {
             "fr": "Dents d’Australopithecus non nommé, 2,6–2,8 Ma — même gisement que les dents Homo (fiche habilis)",
             "en": "Unnamed Australopithecus teeth, 2.6–2.8 Ma — same locality as the Homo teeth (see habilis entry)"
-          }
+          },
+          "hominin:milestone": "ledi-geraru"
         }
       ],
       "hominin:migrations": [],
@@ -1035,7 +1039,8 @@
           "note": {
             "fr": "Homo sp. — dents ~2,78 Ma, espèce non précisée (Villmoare et al. 2025)",
             "en": "Homo sp. — teeth ~2.78 Ma, species not specified (Villmoare et al. 2025)"
-          }
+          },
+          "hominin:milestone": "ledi-geraru"
         }
       ],
       "hominin:migrations": [],
@@ -1202,7 +1207,8 @@
           "note": {
             "fr": "Mâchoire UR 501 — attribution et âge discutés",
             "en": "Jaw UR 501 — attribution and age debated"
-          }
+          },
+          "hominin:milestone": "uraha-jaw"
         }
       ],
       "hominin:migrations": [],
@@ -1363,7 +1369,8 @@
           "note": {
             "fr": "5 crânes (D2280, D2282, D3444, D4500, D2700) — 1,77 Ma",
             "en": "5 skulls (D2280, D2282, D3444, D4500, D2700) — 1.77 Ma"
-          }
+          },
+          "hominin:milestone": "out-of-africa-1"
         }
       ],
       "hominin:migrations": [
@@ -1576,7 +1583,8 @@
           "note": {
             "fr": "Plus ancien hors Afrique — 1,8 Ma",
             "en": "Oldest outside Africa — 1.8 Ma"
-          }
+          },
+          "hominin:milestone": "out-of-africa-1"
         },
         {
           "name": {
@@ -1957,7 +1965,8 @@
           "note": {
             "fr": "Yunxian 2, ~1 ou ~1,77 Ma (débattu) — membre précoce du clade H. longi (Science 2025) ou H. erectus",
             "en": "Yunxian 2, ~1 or ~1.77 Ma (debated) — early member of the H. longi clade (Science 2025) or H. erectus"
-          }
+          },
+          "hominin:milestone": "yunxian-longi"
         },
         {
           "name": {
@@ -2190,7 +2199,8 @@
           "note": {
             "fr": "Thomas Quarry I — ~773 ka",
             "en": "Thomas Quarry I — ~773 ka"
-          }
+          },
+          "hominin:milestone": "thomas-quarry"
         },
         {
           "name": {
@@ -2949,7 +2959,8 @@
           "note": {
             "fr": "Dinaledi Chamber — espèce décrite en 2015, datée ~335–241 ka",
             "en": "Dinaledi Chamber — species described in 2015, dated ~335–241 ka"
-          }
+          },
+          "hominin:milestone": "naledi-burial"
         },
         {
           "name": {
@@ -2961,7 +2972,8 @@
           "note": {
             "fr": "Matériel supplémentaire attribué à H. naledi",
             "en": "Additional material attributed to H. naledi"
-          }
+          },
+          "hominin:milestone": "naledi-burial"
         }
       ],
       "hominin:migrations": [],
@@ -3119,24 +3131,26 @@
             "fr": "Jebel Irhoud (Maroc)",
             "en": "Jebel Irhoud (Morocco)"
           },
-          "lat": 32.12,
-          "lng": -8.27,
+          "lat": 31.85,
+          "lng": -8.87,
           "note": {
             "fr": "Plus anciens H. sapiens — 315 ka",
             "en": "Oldest H. sapiens — 315 ka"
-          }
+          },
+          "hominin:milestone": "jebel-irhoud"
         },
         {
           "name": {
             "fr": "Omo Kibish (Éthiopie)",
             "en": "Omo Kibish (Ethiopia)"
           },
-          "lat": 5.15,
-          "lng": 35.87,
+          "lat": 5.4,
+          "lng": 35.9,
           "note": {
-            "fr": "Omo I et II — 195 ka",
-            "en": "Omo I and II — 195 ka"
-          }
+            "fr": "Omo I et II — Omo I a au moins ~233 ka (± 22 ka)",
+            "en": "Omo I and II — Omo I is at least ~233 ka old (± 22 ka)"
+          },
+          "hominin:milestone": "omo-kibish"
         },
         {
           "name": {
@@ -3309,7 +3323,8 @@
           "note": {
             "fr": "Sépultures — ~100–130 ka",
             "en": "Burials — ~100–130 ka"
-          }
+          },
+          "hominin:milestone": "beads-nassarius"
         },
         {
           "name": {
@@ -3333,7 +3348,8 @@
           "note": {
             "fr": "5 sépultures H. sapiens — ~110 ka (2025)",
             "en": "5 H. sapiens burials — ~110 ka (2025)"
-          }
+          },
+          "hominin:milestone": "burial-tinshemet"
         }
       ],
       "hominin:migrations": [
@@ -3892,7 +3908,8 @@
           "note": {
             "fr": "LB1 et autres fossiles — ~100 à 60 ka ; outils attribués : ~190 à 50 ka",
             "en": "LB1 and other fossils — ~100 to 60 ka; attributed stone tools: ~190 to 50 ka"
-          }
+          },
+          "hominin:milestone": "floresiensis-endemic"
         },
         {
           "name": {
@@ -4069,7 +4086,8 @@
           "note": {
             "fr": "13 restes d’au moins trois individus — âges minimums de ~134 à ~50 ka",
             "en": "13 remains of at least three individuals — minimum ages ~134 to ~50 ka"
-          }
+          },
+          "hominin:milestone": "luzonensis"
         }
       ],
       "hominin:migrations": [],
@@ -4252,7 +4270,8 @@
           "note": {
             "fr": "Crâne — ~36 ka, âge du sédiment trouvé à l’intérieur",
             "en": "Skull — ~36 ka, age of the sediment found inside"
-          }
+          },
+          "hominin:milestone": "hofmeyr"
         },
         {
           "name": {
@@ -4324,7 +4343,8 @@
           "note": {
             "fr": "ADN de quatre jeunes, de 4 à 15 ans environ — ~8 et ~3 ka",
             "en": "DNA of four young people, about 4 to 15 years old — ~8 and ~3 ka"
-          }
+          },
+          "hominin:milestone": "shum-laka"
         },
         {
           "name": {
@@ -4348,7 +4368,8 @@
           "note": {
             "fr": "Lait transformé dans des poteries par des éleveurs — ~7,2 à 5,8 ka",
             "en": "Milk processed in pottery by herders — ~7.2 to 5.8 ka"
-          }
+          },
+          "hominin:milestone": "takarkori-milk"
         },
         {
           "name": {
@@ -4360,7 +4381,8 @@
           "note": {
             "fr": "Sorgho en grande partie domestique, à côté du sauvage — ~5,7 à 4,9 ka ; pas un lieu d’origine établi",
             "en": "Sorghum largely domesticated, beside the wild form — ~5.7 to 4.9 ka; not an established place of origin"
-          }
+          },
+          "hominin:milestone": "kg23-sorghum"
         }
       ],
       "hominin:migrations": [
@@ -4736,7 +4758,8 @@
           "note": {
             "fr": "Plus ancien génome H. sapiens connu hors d’Afrique — 45 ka",
             "en": "Oldest H. sapiens genome known outside Africa — 45 ka"
-          }
+          },
+          "hominin:milestone": "ust-ishim"
         },
         {
           "name": {
@@ -4748,7 +4771,8 @@
           "note": {
             "fr": "Peintures rupestres — ~21 ka (âge des vestiges associés)",
             "en": "Cave paintings — ~21 ka (age of associated remains)"
-          }
+          },
+          "hominin:milestone": "art-lascaux"
         },
         {
           "name": {
@@ -4760,7 +4784,8 @@
           "note": {
             "fr": "Art pariétal — au moins 35,6 ka ; bisons ~18–16,5 ka",
             "en": "Cave art — at least 35.6 ka; bison ~18–16.5 ka"
-          }
+          },
+          "hominin:milestone": "art-altamira"
         },
         {
           "name": {
@@ -5074,7 +5099,8 @@
           "note": {
             "fr": "29 empreintes de pas — 13,3 à 12,6 ka",
             "en": "29 human footprints — 13.3 to 12.6 ka"
-          }
+          },
+          "hominin:milestone": "calvert-footprints"
         },
         {
           "name": {
@@ -5086,7 +5112,8 @@
           "note": {
             "fr": "14 pointes de pierre — ~16 ka, âge discuté",
             "en": "14 stone points — ~16 ka, age discussed"
-          }
+          },
+          "hominin:milestone": "coopers-ferry"
         },
         {
           "name": {
@@ -5098,7 +5125,8 @@
           "note": {
             "fr": "Enfant enterré, génome étudié — ~12,8 ka",
             "en": "Buried child, genome studied — ~12.8 ka"
-          }
+          },
+          "hominin:milestone": "anzick"
         },
         {
           "name": {
@@ -5110,7 +5138,8 @@
           "note": {
             "fr": "Empreintes de pas — 23,5 à 21,7 ka, âge débattu ; recherches en cours",
             "en": "Human footprints — 23.5 to 21.7 ka, age debated; research under way"
-          }
+          },
+          "hominin:milestone": "white-sands"
         },
         {
           "name": {
@@ -5122,7 +5151,8 @@
           "note": {
             "fr": "Pierres taillées ? 26,5 à 19 ka — très contesté",
             "en": "Worked stones? 26.5 to 19 ka — strongly contested"
-          }
+          },
+          "hominin:milestone": "chiquihuite"
         },
         {
           "name": {
@@ -5134,7 +5164,8 @@
           "note": {
             "fr": "Squelette d’une adolescente, grotte noyée — 13 à 12 ka",
             "en": "Skeleton of a teenage girl, flooded cave — 13 to 12 ka"
-          }
+          },
+          "hominin:milestone": "hoyo-negro"
         },
         {
           "name": {
@@ -5182,7 +5213,8 @@
           "note": {
             "fr": "Campement — ~14,5 ka ou bien plus récent, débattu",
             "en": "Camp — ~14.5 ka or much younger, debated"
-          }
+          },
+          "hominin:milestone": "americas"
         },
         {
           "name": {
@@ -5875,7 +5907,8 @@
           "note": {
             "fr": "Bâtisseurs éleveurs, ~4 500 ans ; peau foncée à intermédiaire déduite d’un autre individu, plus ancien",
             "en": "Built by herders, ~4,500 years ago; dark to intermediate skin inferred from another, older individual"
-          }
+          },
+          "hominin:milestone": "stonehenge"
         }
       ],
       "hominin:migrations": [
@@ -6150,7 +6183,8 @@
           "note": {
             "fr": "Grand cimetière construit par des éleveurs — ~5 à 4,1 ka",
             "en": "Large cemetery built by herders — ~5 to 4.1 ka"
-          }
+          },
+          "hominin:milestone": "lothagam-north"
         },
         {
           "name": {
@@ -6162,7 +6196,8 @@
           "note": {
             "fr": "Ville habitée aussi hors de ses murs — ~5 à 3,8 ka",
             "en": "City also inhabited outside its walls — ~5 to 3.8 ka"
-          }
+          },
+          "hominin:milestone": "ur"
         },
         {
           "name": {
@@ -6174,7 +6209,8 @@
           "note": {
             "fr": "Monument construit en plusieurs étapes par des agriculteurs — ~5 à 3,5 ka",
             "en": "Monument built in several stages by farmers — ~5 to 3.5 ka"
-          }
+          },
+          "hominin:milestone": "stonehenge"
         },
         {
           "name": {
@@ -6186,7 +6222,8 @@
           "note": {
             "fr": "Six grandes plateformes — ~5 à 3,8 ka",
             "en": "Six large platforms — ~5 to 3.8 ka"
-          }
+          },
+          "hominin:milestone": "norte-chico"
         },
         {
           "name": {
@@ -6198,7 +6235,8 @@
           "note": {
             "fr": "Ville avec un réseau pour évacuer l’eau — ~4,6 à 3,9 ka",
             "en": "City with a network that carried water away — ~4.6 to 3.9 ka"
-          }
+          },
+          "hominin:milestone": "indus-cities"
         },
         {
           "name": {
@@ -6210,7 +6248,8 @@
           "note": {
             "fr": "Signes gravés sur des os, plus ancienne écriture chinoise connue — ~3,2 ka",
             "en": "Signs carved on bones, the earliest known Chinese writing — ~3.2 ka"
-          }
+          },
+          "hominin:milestone": "yinxu"
         },
         {
           "name": {
@@ -6222,7 +6261,8 @@
           "note": {
             "fr": "Objets en bronze dans des tombes — ~3 ka, ou ~4 ka selon une autre équipe",
             "en": "Bronze objects in graves — ~3 ka, or ~4 ka for another team"
-          }
+          },
+          "hominin:milestone": "ban-chiang"
         },
         {
           "name": {
@@ -6234,7 +6274,8 @@
           "note": {
             "fr": "Cimetière des premiers habitants connus, arrivés par la mer — ~3 ka",
             "en": "Cemetery of the first known inhabitants, who arrived by sea — ~3 ka"
-          }
+          },
+          "hominin:milestone": "teouma"
         },
         {
           "name": {
@@ -6246,7 +6287,8 @@
           "note": {
             "fr": "Objets qui ressemblent à des pièces de harnais pour rennes — ~2,2 à 1,8 ka",
             "en": "Objects that look like parts of reindeer harness — ~2.2 to 1.8 ka"
-          }
+          },
+          "hominin:milestone": "ust-polui"
         }
       ],
       "hominin:migrations": [

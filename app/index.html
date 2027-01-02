@@ -1473,6 +1473,13 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 #band-tooltip.is-pinned .tip-scroll { margin-right: -14px; padding-right: 14px; overflow: hidden auto; -webkit-overflow-scrolling: touch; }
 .plain-date { display: block; margin-bottom: 6px; color: var(--color-text-muted); }
 .plain-text { display: block; }
+.tip-site { display: block; margin-top: 8px; }
+.tip-species-link {
+  display: block; min-height: 28px; padding: 0; border: 0; background: none;
+  color: var(--color-primary); font: inherit; text-align: left; text-decoration: underline; cursor: pointer;
+}
+@media (pointer: coarse) { .tip-species-link { min-height: 44px; } }
+.tip-species-link:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
 .plain-agree { display: block; margin: 0; padding: 8px 0 4px; border-top: 1px solid var(--color-border); font-size: 15px; }
 .evidence-body .plain-agree { margin: 0; }
 /* A chevron alone says "there is more"; the whole strip is clickable, its name is spoken and shown on hover */
@@ -6915,6 +6922,7 @@ function ensureMapLibreSitesLayer() {
           '<strong class="tip-title" style="--tip-color:' + bandTipEscapeHtml(p.color || '#d2a45f') + '">' + bandTipEscapeHtml(p.siteName || '') + '</strong>' +
           '<em class="tip-sub">' + scientificNameHtml(p.speciesName || '') + '</em>' +
           bandTipEscapeHtml(p.siteNote || '') +
+          (p.milestone ? '<span class="tip-meta">' + bandTipEscapeHtml(uiT('siteReadMore', 'Click to read the explanation and see the articles')) + '</span>' : '') +
           '</div>'
         )
         .addTo(mapLibreMap);
@@ -6955,12 +6963,27 @@ function ensureMapLibreSitesLayer() {
       const f = e.features && e.features[0];
       const species = f ? SPECIES_DATA.find(s => s.id === f.properties.speciesId) : null;
       if (!species) return;
+      const ev = f.properties.milestone && EVENTS_DATA.find(x => x.id === f.properties.milestone);
+      if (ev) {
+        openMilestoneFromSite(ev, species, f.properties.siteName, e.point);
+        return;
+      }
       _periodPanelWanted = false;
       selectSpecies(species);
     });
     mapLibreSiteHandlersReady = true;
   }
   return true;
+}
+
+/** A site that has its own milestone opens the card of that milestone, where the pointer is: the needle and the map do not move. */
+function openMilestoneFromSite(ev, species, siteName, point) {
+  const popup = mapLibreSitePopup.isOpen() && mapLibreSitePopup.getElement().querySelector('.maplibregl-popup-content');
+  const map = mapLibreMap.getContainer().getBoundingClientRect();
+  const x = map.left + point.x, y = map.top + point.y;
+  const rect = popup ? popup.getBoundingClientRect() : { left: x - 150, top: y + 16, bottom: y - 16 };
+  mapLibreSitePopup.remove();
+  pinMilestoneCard(ev, rect, { species: species, name: siteName });
 }
 
 /** Look up a bundled ui.* string; safe before the i18n shim has inited. */
@@ -7424,6 +7447,7 @@ function updateMapLibre() {
         speciesName: species.name,
         siteName: site.name,
         siteNote: site.note,
+        milestone: site.milestone || '',
         color: mapPointColor(species),
         selected: !!(selectedSpecies && selectedSpecies.id === species.id),
       },
@@ -9012,13 +9036,25 @@ function openEvidenceFromHover(btn) {
   const popup = btn.closest('.maplibregl-popup-content');
   const rect = (popup || document.getElementById('band-tooltip')).getBoundingClientRect();
   if (!ev) return;
-  stopPlay();
   _evidenceFor = ev.id;
+  if (popup && mapLibreEventPopup) mapLibreEventPopup.remove();
+  pinMilestoneCard(ev, rect);
+}
+
+/** Open a milestone card at a given place of the screen. `site`: the map point that was clicked, if any. */
+function pinMilestoneCard(ev, rect, site) {
+  stopPlay();
   _eventsPeek.ownsTip = true;
   _eventsPeek.pinnedTipId = ev.id;
   if (isMobileViewport()) _bandTipPinKey = 'event:' + ev.id;
-  if (popup && mapLibreEventPopup) mapLibreEventPopup.remove();
-  showEventTooltipPinned(ev, null, rect);
+  showEventTooltipPinned(ev, null, rect, site);
+}
+
+/** Name of the clicked site, and the way to the card of its species. */
+function milestoneSiteHtml(site) {
+  const label = bandTipEscapeHtml(uiT('siteSpeciesCard', 'Open the {name} card')).replace('{name}', function () { return scientificNameHtml(site.species.name); });
+  return '<span class="tip-site"><strong>' + bandTipEscapeHtml(site.name) + '</strong> ' +
+    '<button type="button" class="tip-species-link" data-open-species="' + bandTipEscapeHtml(site.species.id) + '">' + label + '</button></span>';
 }
 
 document.addEventListener('click', function (e) {
@@ -9030,6 +9066,16 @@ document.addEventListener('click', function (e) {
     btn.setAttribute('aria-expanded', String(open));
     document.getElementById(btn.getAttribute('aria-controls')).hidden = !open;
     if (btn.closest('#band-tooltip')) fitPinnedTip();
+    return;
+  }
+  const link = e.target.closest && e.target.closest('.tip-species-link');
+  if (link) {
+    closePinnedTip();
+    _periodPanelWanted = false;
+    selectSpecies(SPECIES_DATA.find(function (s) { return s.id === link.dataset.openSpecies; }));
+    // Phone: the card is in the other tab
+    const tab = isMobileViewport() && document.querySelector('.mobile-tab[data-view="detail"]');
+    if (tab) tab.click();
     return;
   }
   if (e.target.closest && e.target.closest('.tip-close')) closePinnedTip();
@@ -9159,12 +9205,12 @@ function speciesEvidenceHtml(species, T) {
 }
 
 /** HTML for an events-band tooltip (same fields as the map popup). */
-function eventTooltipHtml(ev, pinned) {
+function eventTooltipHtml(ev, pinned, site) {
   if (ev.plainText) {
     if (!pinned) return '<span class="tip-close" aria-hidden="true"></span>' + eventCardPictogramHtml(ev) + eventPlainHtml(ev) +
       evidenceOpenerHtml(ev);
     return '<div class="tip-scroll"><button type="button" class="tip-close" aria-label="' + bandTipEscapeHtml(uiT('plainClose', 'Close')) + '">×</button>' + eventCardPictogramHtml(ev) +
-      eventPlainHtml(ev) + evidenceBlockHtml(ev.id, eventEvidenceHtml(ev)) + '</div>';
+      eventPlainHtml(ev) + (site ? milestoneSiteHtml(site) : '') + evidenceBlockHtml(ev.id, eventEvidenceHtml(ev)) + '</div>';
   }
   const catLabel = getCategoryLabel(ev.category);
   const srcHtml  = ev.source
@@ -9195,13 +9241,13 @@ function positionBandTipAtCursor(cx, cy) {
 }
 
 /** Pin the events tooltip next to a band marker (touch / click). */
-function showEventTooltipPinned(ev, markerEl, atRect) {
+function showEventTooltipPinned(ev, markerEl, atRect, site) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !ev) return;
   _eventsPeek.held = null;
   tip._pinId = ev.id;
   tip.classList.remove('band-tooltip--species');
-  tip.innerHTML = eventTooltipHtml(ev, true);
+  tip.innerHTML = eventTooltipHtml(ev, true, site);
   tip.classList.toggle('is-pinned', !!ev.plainText);
   tip.classList.remove('is-reachable');
   tip._pinBottom = 0;
@@ -12176,7 +12222,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Fémur BAR 1002'00 et autres restes — couches de 6 à 5,7 Ma",
             "en": "Femur BAR 1002'00 and other remains — layers 6 to 5.7 Ma"
-          }
+          },
+          "hominin:milestone": "orrorin"
         }
       ],
       "hominin:migrations": [],
@@ -12500,7 +12547,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "\"Lucy\" AL 288-1 — 3,2 Ma",
             "en": "\"Lucy\" AL 288-1 — 3.2 Ma"
-          }
+          },
+          "hominin:milestone": "lucy"
         },
         {
           "name": {
@@ -12666,7 +12714,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "StW 573, Member 2 — squelette > 90 % complet, seul hominine de la grotte",
             "en": "StW 573, Member 2 — skeleton > 90% complete, only hominin from the grotto"
-          }
+          },
+          "hominin:milestone": "little-foot"
         }
       ],
       "hominin:migrations": [],
@@ -12799,7 +12848,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Dents d’Australopithecus non nommé, 2,6–2,8 Ma — même gisement que les dents Homo (fiche habilis)",
             "en": "Unnamed Australopithecus teeth, 2.6–2.8 Ma — same locality as the Homo teeth (see habilis entry)"
-          }
+          },
+          "hominin:milestone": "ledi-geraru"
         }
       ],
       "hominin:migrations": [],
@@ -12962,7 +13012,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Homo sp. — dents ~2,78 Ma, espèce non précisée (Villmoare et al. 2025)",
             "en": "Homo sp. — teeth ~2.78 Ma, species not specified (Villmoare et al. 2025)"
-          }
+          },
+          "hominin:milestone": "ledi-geraru"
         }
       ],
       "hominin:migrations": [],
@@ -13129,7 +13180,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Mâchoire UR 501 — attribution et âge discutés",
             "en": "Jaw UR 501 — attribution and age debated"
-          }
+          },
+          "hominin:milestone": "uraha-jaw"
         }
       ],
       "hominin:migrations": [],
@@ -13290,7 +13342,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "5 crânes (D2280, D2282, D3444, D4500, D2700) — 1,77 Ma",
             "en": "5 skulls (D2280, D2282, D3444, D4500, D2700) — 1.77 Ma"
-          }
+          },
+          "hominin:milestone": "out-of-africa-1"
         }
       ],
       "hominin:migrations": [
@@ -13503,7 +13556,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Plus ancien hors Afrique — 1,8 Ma",
             "en": "Oldest outside Africa — 1.8 Ma"
-          }
+          },
+          "hominin:milestone": "out-of-africa-1"
         },
         {
           "name": {
@@ -13884,7 +13938,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Yunxian 2, ~1 ou ~1,77 Ma (débattu) — membre précoce du clade H. longi (Science 2025) ou H. erectus",
             "en": "Yunxian 2, ~1 or ~1.77 Ma (debated) — early member of the H. longi clade (Science 2025) or H. erectus"
-          }
+          },
+          "hominin:milestone": "yunxian-longi"
         },
         {
           "name": {
@@ -14117,7 +14172,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Thomas Quarry I — ~773 ka",
             "en": "Thomas Quarry I — ~773 ka"
-          }
+          },
+          "hominin:milestone": "thomas-quarry"
         },
         {
           "name": {
@@ -14876,7 +14932,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Dinaledi Chamber — espèce décrite en 2015, datée ~335–241 ka",
             "en": "Dinaledi Chamber — species described in 2015, dated ~335–241 ka"
-          }
+          },
+          "hominin:milestone": "naledi-burial"
         },
         {
           "name": {
@@ -14888,7 +14945,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Matériel supplémentaire attribué à H. naledi",
             "en": "Additional material attributed to H. naledi"
-          }
+          },
+          "hominin:milestone": "naledi-burial"
         }
       ],
       "hominin:migrations": [],
@@ -15046,24 +15104,26 @@ const _EMBEDDED_SPECIES = {
             "fr": "Jebel Irhoud (Maroc)",
             "en": "Jebel Irhoud (Morocco)"
           },
-          "lat": 32.12,
-          "lng": -8.27,
+          "lat": 31.85,
+          "lng": -8.87,
           "note": {
             "fr": "Plus anciens H. sapiens — 315 ka",
             "en": "Oldest H. sapiens — 315 ka"
-          }
+          },
+          "hominin:milestone": "jebel-irhoud"
         },
         {
           "name": {
             "fr": "Omo Kibish (Éthiopie)",
             "en": "Omo Kibish (Ethiopia)"
           },
-          "lat": 5.15,
-          "lng": 35.87,
+          "lat": 5.4,
+          "lng": 35.9,
           "note": {
-            "fr": "Omo I et II — 195 ka",
-            "en": "Omo I and II — 195 ka"
-          }
+            "fr": "Omo I et II — Omo I a au moins ~233 ka (± 22 ka)",
+            "en": "Omo I and II — Omo I is at least ~233 ka old (± 22 ka)"
+          },
+          "hominin:milestone": "omo-kibish"
         },
         {
           "name": {
@@ -15236,7 +15296,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Sépultures — ~100–130 ka",
             "en": "Burials — ~100–130 ka"
-          }
+          },
+          "hominin:milestone": "beads-nassarius"
         },
         {
           "name": {
@@ -15260,7 +15321,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "5 sépultures H. sapiens — ~110 ka (2025)",
             "en": "5 H. sapiens burials — ~110 ka (2025)"
-          }
+          },
+          "hominin:milestone": "burial-tinshemet"
         }
       ],
       "hominin:migrations": [
@@ -15819,7 +15881,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "LB1 et autres fossiles — ~100 à 60 ka ; outils attribués : ~190 à 50 ka",
             "en": "LB1 and other fossils — ~100 to 60 ka; attributed stone tools: ~190 to 50 ka"
-          }
+          },
+          "hominin:milestone": "floresiensis-endemic"
         },
         {
           "name": {
@@ -15996,7 +16059,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "13 restes d’au moins trois individus — âges minimums de ~134 à ~50 ka",
             "en": "13 remains of at least three individuals — minimum ages ~134 to ~50 ka"
-          }
+          },
+          "hominin:milestone": "luzonensis"
         }
       ],
       "hominin:migrations": [],
@@ -16179,7 +16243,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Crâne — ~36 ka, âge du sédiment trouvé à l’intérieur",
             "en": "Skull — ~36 ka, age of the sediment found inside"
-          }
+          },
+          "hominin:milestone": "hofmeyr"
         },
         {
           "name": {
@@ -16251,7 +16316,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "ADN de quatre jeunes, de 4 à 15 ans environ — ~8 et ~3 ka",
             "en": "DNA of four young people, about 4 to 15 years old — ~8 and ~3 ka"
-          }
+          },
+          "hominin:milestone": "shum-laka"
         },
         {
           "name": {
@@ -16275,7 +16341,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Lait transformé dans des poteries par des éleveurs — ~7,2 à 5,8 ka",
             "en": "Milk processed in pottery by herders — ~7.2 to 5.8 ka"
-          }
+          },
+          "hominin:milestone": "takarkori-milk"
         },
         {
           "name": {
@@ -16287,7 +16354,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Sorgho en grande partie domestique, à côté du sauvage — ~5,7 à 4,9 ka ; pas un lieu d’origine établi",
             "en": "Sorghum largely domesticated, beside the wild form — ~5.7 to 4.9 ka; not an established place of origin"
-          }
+          },
+          "hominin:milestone": "kg23-sorghum"
         }
       ],
       "hominin:migrations": [
@@ -16663,7 +16731,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Plus ancien génome H. sapiens connu hors d’Afrique — 45 ka",
             "en": "Oldest H. sapiens genome known outside Africa — 45 ka"
-          }
+          },
+          "hominin:milestone": "ust-ishim"
         },
         {
           "name": {
@@ -16675,7 +16744,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Peintures rupestres — ~21 ka (âge des vestiges associés)",
             "en": "Cave paintings — ~21 ka (age of associated remains)"
-          }
+          },
+          "hominin:milestone": "art-lascaux"
         },
         {
           "name": {
@@ -16687,7 +16757,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Art pariétal — au moins 35,6 ka ; bisons ~18–16,5 ka",
             "en": "Cave art — at least 35.6 ka; bison ~18–16.5 ka"
-          }
+          },
+          "hominin:milestone": "art-altamira"
         },
         {
           "name": {
@@ -17001,7 +17072,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "29 empreintes de pas — 13,3 à 12,6 ka",
             "en": "29 human footprints — 13.3 to 12.6 ka"
-          }
+          },
+          "hominin:milestone": "calvert-footprints"
         },
         {
           "name": {
@@ -17013,7 +17085,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "14 pointes de pierre — ~16 ka, âge discuté",
             "en": "14 stone points — ~16 ka, age discussed"
-          }
+          },
+          "hominin:milestone": "coopers-ferry"
         },
         {
           "name": {
@@ -17025,7 +17098,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Enfant enterré, génome étudié — ~12,8 ka",
             "en": "Buried child, genome studied — ~12.8 ka"
-          }
+          },
+          "hominin:milestone": "anzick"
         },
         {
           "name": {
@@ -17037,7 +17111,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Empreintes de pas — 23,5 à 21,7 ka, âge débattu ; recherches en cours",
             "en": "Human footprints — 23.5 to 21.7 ka, age debated; research under way"
-          }
+          },
+          "hominin:milestone": "white-sands"
         },
         {
           "name": {
@@ -17049,7 +17124,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Pierres taillées ? 26,5 à 19 ka — très contesté",
             "en": "Worked stones? 26.5 to 19 ka — strongly contested"
-          }
+          },
+          "hominin:milestone": "chiquihuite"
         },
         {
           "name": {
@@ -17061,7 +17137,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Squelette d’une adolescente, grotte noyée — 13 à 12 ka",
             "en": "Skeleton of a teenage girl, flooded cave — 13 to 12 ka"
-          }
+          },
+          "hominin:milestone": "hoyo-negro"
         },
         {
           "name": {
@@ -17109,7 +17186,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Campement — ~14,5 ka ou bien plus récent, débattu",
             "en": "Camp — ~14.5 ka or much younger, debated"
-          }
+          },
+          "hominin:milestone": "americas"
         },
         {
           "name": {
@@ -17802,7 +17880,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Bâtisseurs éleveurs, ~4 500 ans ; peau foncée à intermédiaire déduite d’un autre individu, plus ancien",
             "en": "Built by herders, ~4,500 years ago; dark to intermediate skin inferred from another, older individual"
-          }
+          },
+          "hominin:milestone": "stonehenge"
         }
       ],
       "hominin:migrations": [
@@ -18077,7 +18156,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Grand cimetière construit par des éleveurs — ~5 à 4,1 ka",
             "en": "Large cemetery built by herders — ~5 to 4.1 ka"
-          }
+          },
+          "hominin:milestone": "lothagam-north"
         },
         {
           "name": {
@@ -18089,7 +18169,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Ville habitée aussi hors de ses murs — ~5 à 3,8 ka",
             "en": "City also inhabited outside its walls — ~5 to 3.8 ka"
-          }
+          },
+          "hominin:milestone": "ur"
         },
         {
           "name": {
@@ -18101,7 +18182,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Monument construit en plusieurs étapes par des agriculteurs — ~5 à 3,5 ka",
             "en": "Monument built in several stages by farmers — ~5 to 3.5 ka"
-          }
+          },
+          "hominin:milestone": "stonehenge"
         },
         {
           "name": {
@@ -18113,7 +18195,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Six grandes plateformes — ~5 à 3,8 ka",
             "en": "Six large platforms — ~5 to 3.8 ka"
-          }
+          },
+          "hominin:milestone": "norte-chico"
         },
         {
           "name": {
@@ -18125,7 +18208,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Ville avec un réseau pour évacuer l’eau — ~4,6 à 3,9 ka",
             "en": "City with a network that carried water away — ~4.6 to 3.9 ka"
-          }
+          },
+          "hominin:milestone": "indus-cities"
         },
         {
           "name": {
@@ -18137,7 +18221,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Signes gravés sur des os, plus ancienne écriture chinoise connue — ~3,2 ka",
             "en": "Signs carved on bones, the earliest known Chinese writing — ~3.2 ka"
-          }
+          },
+          "hominin:milestone": "yinxu"
         },
         {
           "name": {
@@ -18149,7 +18234,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Objets en bronze dans des tombes — ~3 ka, ou ~4 ka selon une autre équipe",
             "en": "Bronze objects in graves — ~3 ka, or ~4 ka for another team"
-          }
+          },
+          "hominin:milestone": "ban-chiang"
         },
         {
           "name": {
@@ -18161,7 +18247,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Cimetière des premiers habitants connus, arrivés par la mer — ~3 ka",
             "en": "Cemetery of the first known inhabitants, who arrived by sea — ~3 ka"
-          }
+          },
+          "hominin:milestone": "teouma"
         },
         {
           "name": {
@@ -18173,7 +18260,8 @@ const _EMBEDDED_SPECIES = {
           "note": {
             "fr": "Objets qui ressemblent à des pièces de harnais pour rennes — ~2,2 à 1,8 ka",
             "en": "Objects that look like parts of reindeer harness — ~2.2 to 1.8 ka"
-          }
+          },
+          "hominin:milestone": "ust-polui"
         }
       ],
       "hominin:migrations": [
@@ -23290,7 +23378,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = 'a2341a4a0601';
+const DATA_VERSION = '095734a44ffb';
 async function loadData() {
   let sj, ej;
   try {
@@ -23429,6 +23517,7 @@ function adaptSpecies(item) {
       lat:  s.lat,
       lng:  s.lng,
       note: pickLang(s.note),
+      milestone: s['hominin:milestone'] || null,
     })),
     pigmentation: {
       skin, eyes, hair,
@@ -25278,6 +25367,8 @@ const TRANSLATIONS = {
         plainTopicPigmentation: 'Skin, eyes and hair',
         plainOpenTitle: 'What is still unsettled.',
         plainClose: 'Close',
+        siteReadMore: 'Click to read the explanation and see the articles',
+        siteSpeciesCard: 'Open the {name} card',
         evidenceTitle: 'The scientific evidence',
         plainAssumed: '(assumed)',
         colon: ': ',
@@ -25535,6 +25626,8 @@ const TRANSLATIONS = {
         plainTopicPigmentation: 'Peau, yeux et cheveux',
         plainOpenTitle: 'Ce qu’on ne sait pas encore.',
         plainClose: 'Fermer',
+        siteReadMore: 'Cliquez pour lire l’explication et voir les articles',
+        siteSpeciesCard: 'Ouvrir la fiche {name}',
         evidenceTitle: 'Les preuves scientifiques',
         plainAssumed: '(supposée)',
         colon: ' : ',
