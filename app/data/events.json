@@ -842,8 +842,8 @@
         "en": "In Morocco, we, Homo sapiens, already lived about 315,000 years ago. Researchers found the remains of at least five people there. Their faces were very similar to our faces today, but their skulls were longer. The researchers think that the whole of Africa contributed to the beginning of our species, not a single region."
       },
       "hominin:plainOpen": {
-        "fr": "Le rôle exact de chaque région d’Afrique reste discuté.",
-        "en": "Researchers still debate the exact role of each region of Africa."
+        "fr": "Les chercheurs s’accordent sur un point : les plus anciens fossiles connus de notre espèce viennent d’Afrique. Le rôle exact de chaque région d’Afrique reste discuté. Le niveau de débat de ce repère tient compte de cette question.",
+        "en": "Researchers agree on one point: the oldest known fossils of our species come from Africa. They still debate the exact role of each region of Africa. The level of debate of this milestone takes this question into account."
       }
     },
     {
@@ -1062,7 +1062,7 @@
         "en": "Endemic dwarf hominins of Flores"
       },
       "hominin:icon": "🏝️",
-      "hominin:dateYearsBP": -120000,
+      "hominin:dateYearsBP": -100000,
       "hominin:category": "phylo",
       "hominin:debateLevel": "STRONG_CONSENSUS",
       "hominin:evidenceType": "DIRECT_DATA",
@@ -1085,8 +1085,8 @@
         "en": "Very short humans on an island"
       },
       "hominin:plainText": {
-        "fr": "Sur l’île de Flores, en Indonésie, vivaient des humains hauts d’environ un mètre, avec un cerveau à peu près trois fois plus petit que le nôtre. Sur une île, certaines espèces deviennent plus petites au fil des générations. C’est l’explication la plus souvent donnée.",
-        "en": "On the island of Flores, in Indonesia, lived humans who were about one metre tall. Their brain was about three times smaller than our brain. On an island, some species become smaller over many generations. Most researchers give this explanation."
+        "fr": "Sur l’île de Flores, en Indonésie, vivaient des humains hauts d’environ un mètre, avec un cerveau à peu près trois fois plus petit que le nôtre. Sur une île, certaines espèces deviennent plus petites au fil des générations. C’est l’explication la plus souvent donnée. Leurs os ont environ 100 000 à 60 000 ans.",
+        "en": "On the island of Flores, in Indonesia, lived humans who were about one metre tall. Their brain was about three times smaller than our brain. On an island, some species become smaller over many generations. Most researchers give this explanation. Their bones are about 100,000 to 60,000 years old."
       },
       "hominin:plainOpen": {
         "fr": "On ne sait pas encore de quelle espèce plus ancienne ils descendaient, ni quand ils ont disparu.",
