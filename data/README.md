@@ -25,30 +25,21 @@ convention for their confidence symbols. Neither is a peer-reviewed publication
 nor a certified scientific database; both are revisable editorial syntheses
 that point at the primary sources.
 
-For the bibliography behind them, see
-[`../docs/scientific-references.md`](../docs/scientific-references.md).
+There is no separate bibliography: each reference sits beside the claim it supports,
+in the notes or the table rows of these files.
 
 ---
 
 ## How the three data layers relate
 
-```
-primary literature (journals, DOI)
-        │  manual
-        ▼
-data/*.md                 ← you are here: editorial source of record
-        │  manual mirror (no automated generator)
-        ▼
-app/data/*.json           ← executable source of truth: what the app loads
-        │  scripts/sync_embedded.py (one-way)
-        ▼
-app/index.html            ← derived offline mirror, never authoritative
-```
+The research articles feed the Markdown files here, which are mirrored by hand in
+`app/data/*.json`, which the app loads. The diagram of the full path is in
+[`../docs/DATA_LINEAGE.md`](../docs/DATA_LINEAGE.md#layers).
 
 **Which layer wins when they disagree?** `app/data/*.json` — it is what the
 application and the test suite actually consume. The Markdown here wins on
 *interpretation*: evidence type, debate status, wording of a caveat. The full
-policy is in [`../docs/DATA_LINEAGE.md`](../docs/DATA_LINEAGE.md).
+policy is in the same document.
 
 There is deliberately **no generator** from Markdown to JSON. A converter that
 had to preserve epistemic status without ever strengthening or flattening it

@@ -7,7 +7,6 @@ Read in this order. Every document below describes the project as it is, except 
 | Document | What it is for |
 |----------|----------------|
 | [`DATA_LINEAGE.md`](DATA_LINEAGE.md) | How scientific knowledge travels through the repository: the three data layers, which one is authoritative for what, the sync commands, and the safeguards in place. Start here for anything about data flow. |
-| [`scientific-references.md`](scientific-references.md) | Curated bibliography grouped by topic. Every DOI resolves and matches its stated author and title. |
 | [`STORY_SEQUENCE.md`](STORY_SEQUENCE.md) | The three timelines, what each one shows, and the order of the scenes in its story: date, region, sentence, arrow. |
 | [`RESPECTFUL_REPRESENTATION.md`](RESPECTFUL_REPRESENTATION.md) | Checklist against racist and colonial bias, and the texts it comes from. Read it before changing a text, a figure, a colour, an arrow, a filter or the map. |
 | [`ROADMAP.md`](ROADMAP.md) | Planned and completed work. |
