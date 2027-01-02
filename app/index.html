@@ -6656,6 +6656,29 @@ function localiseMapControls() {
   });
 }
 
+const MAP_MIN_ZOOM = 0.5;
+const MAP_MAX_ZOOM = 7;
+
+/** Right edge of the unfolded map key; 0 when it hides nothing of the map (phone, key folded). */
+function mapKeyRight() {
+  const key = document.getElementById('map-key');
+  return key.open && !isMobileViewport() ? key.offsetLeft + key.offsetWidth : 0;
+}
+
+/**
+ * MapLibre keeps the view inside the world, which glues Alaska to the left edge of the map, under the map key. Same rule
+ * here, except that the left edge of the world may come as far as the right of the key.
+ */
+function keepMapInWorld(lngLat, zoom) {
+  const map = document.getElementById('map'), width = map.clientWidth, height = map.clientHeight;
+  const size = Math.max(512 * Math.pow(2, Math.max(MAP_MIN_ZOOM, Math.min(MAP_MAX_ZOOM, zoom))), width, height);
+  const inside = function (c, length, slack) { return Math.max(length / 2 - slack, Math.min(size - length / 2, c * size)) / size; };
+  const c = maplibregl.MercatorCoordinate.fromLngLat(lngLat);
+  const slack = Math.min(mapKeyRight(), width / 2);
+  const center = new maplibregl.MercatorCoordinate(inside(c.x, width, slack), inside(c.y, height, 0)).toLngLat();
+  return { center: center, zoom: Math.log2(size / 512) };
+}
+
 /** Create the MapLibre map, apply the neutral style, then draw app layers. */
 function initMapLibre() {
   if (typeof maplibregl === 'undefined') return;
@@ -6665,8 +6688,9 @@ function initMapLibre() {
     style: 'https://demotiles.maplibre.org/style.json',
     center: mapWorldCenter(),
     zoom: mapWorldZoom(),
-    minZoom: 0.5,
-    maxZoom: 7,
+    minZoom: MAP_MIN_ZOOM,
+    maxZoom: MAP_MAX_ZOOM,
+    transformConstrain: keepMapInWorld,
     attributionControl: false,
     renderWorldCopies: false,
     dragRotate: false,
@@ -10732,17 +10756,79 @@ function wholeStoryCamera() {
   return fitted && fitted.zoom < camera.zoom ? { center: fitted.center, zoom: fitted.zoom } : camera;
 }
 
+/** Region or species of the scene for which the map was moved; null in the world view. */
+let _framedScenePlace = null;
+
+/**
+ * Large screens, story in progress: when the map key, the text or an edge of the map would hide the arrows of this scene
+ * (the Americas), bring them, and the figure that walks there, into the free part of the map. Null when nothing is hidden.
+ */
+function sceneCamera(camera) {
+  if (isMobileViewport() || !isPlaying || !sceneArrowsOnly()) return null;
+  const scene = storyScenes()[_sceneIndex];
+  const points = [];
+  ((scene && scene.arrows) || []).forEach(function (a) {
+    const arrow = Array.isArray(a) ? a : [scene.id, a];
+    migrationDisplayLegs(speciesRecordByCatalogueId(arrow[0]).migrations[arrow[1]]).pop().path.forEach(function (p) {
+      points.push(maplibregl.MercatorCoordinate.fromLngLat([p[1], p[0]]));
+    });
+  });
+  if (!points.length) return null;
+  const map = mapLibreMap.getContainer(), width = map.clientWidth, height = map.clientHeight;
+  const key = document.getElementById('map-key');
+  const keyRight = mapKeyRight();
+  // Around the arrow: the figure and its name above, the text of the story below, the buttons of the map on the right.
+  const free = { top: 75, bottom: 95, left: keyRight + 20, right: 60 };
+
+  const hides = function (view) {
+    const center = maplibregl.MercatorCoordinate.fromLngLat(view.center);
+    const size = 512 * Math.pow(2, view.zoom);
+    return points.some(function (p) {
+      const x = (p.x - center.x) * size + width / 2, y = (p.y - center.y) * size + height / 2;
+      return x < 0 || x > width || y < 10 || y > height - free.bottom || (x < keyRight + 15 && y > key.offsetTop);
+    });
+  };
+  const world = keepMapInWorld(maplibregl.LngLat.convert(camera.center), camera.zoom);
+  if (!hides(world)) return null;
+
+  const xs = points.map(function (p) { return p.x; }), ys = points.map(function (p) { return p.y; });
+  const west = Math.min.apply(null, xs), east = Math.max.apply(null, xs);
+  const north = Math.min.apply(null, ys), south = Math.max.apply(null, ys);
+  const fit = Math.min((width - free.left - free.right) / (east - west), (height - free.top - free.bottom) / (south - north));
+  const size = Math.min(512 * Math.pow(2, world.zoom), Math.max(1, fit));
+  // The middle of the free part is not the middle of the map.
+  const x = (west + east) / 2 - (free.left - free.right) / 2 / size;
+  const y = (north + south) / 2 - (free.top - free.bottom) / 2 / size;
+  const at = function (x) { return keepMapInWorld(new maplibregl.MercatorCoordinate(x, y).toLngLat(), Math.log2(size / 512)); };
+  // North or south is enough when it uncovers everything: the departure from Siberia stays in view.
+  const upOrDown = at(maplibregl.MercatorCoordinate.fromLngLat(world.center).x);
+  // Left of the world, a longitude under -180 would come back on the other side.
+  return hides(upOrDown) ? at(Math.max(0, x)) : upOrDown;
+}
+
 /** Zoom out so that every arrow on the map is in view. Does nothing when the map is already there. */
 function showWholeStory() {
   if (!mapLibreMap || demoController.isActive() || _zoomedRegionId) return;
   try {
-    const camera = wholeStoryCamera();
+    const world = wholeStoryCamera();
+    const framed = sceneCamera(world);
+    const camera = framed || world;
+    const scene = storyScenes()[_sceneIndex];
+    _framedScenePlace = framed ? scene.region || scene.id : null;
     const to = mapLibreMap.project(camera.center);
     const now = mapLibreMap.project(mapLibreMap.getCenter());
     if (Math.abs(mapLibreMap.getZoom() - camera.zoom) < 0.05 && Math.hypot(to.x - now.x, to.y - now.y) < 12) return;
     letMapSettleBeforeWalks();
     mapLibreMap.easeTo({ center: camera.center, zoom: camera.zoom, duration: MAP_MOVE_MS });
   } catch (e) { /* ignore */ }
+}
+
+/** A scene begins: uncover its arrows, even if the figure has already walked them, or leave the place of the scene before. */
+function frameScene(scene) {
+  if (isMobileViewport() || _mapFocusSpeciesIds || performance.now() < _keepMapViewUntil) return;
+  const arrows = (scene.arrows || []).length > 0;
+  if (!arrows && _framedScenePlace === (scene.region || scene.id)) return; // the voice is still there
+  if (_framedScenePlace || (arrows && sceneCamera(wholeStoryCamera()))) showWholeStory();
 }
 
 /** A species was picked during Play: show its movements, then go back to everyone. */
@@ -11178,6 +11264,7 @@ function beginScene(index) {
   const scene = storyScenes()[index];
   moveNeedleForStory(scene.at);
   updateMap();
+  frameScene(scene); // large screens only
   scheduleFitMapToVisibleNarrative(); // phone only
   narrateScene(scene);
 }

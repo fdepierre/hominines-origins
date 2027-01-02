@@ -464,6 +464,47 @@ async function runMapLibreTests() {
     assert(result.popupH > 0 && result.popupH <= 240, `popup stays compact (height ${result.popupH}px)`);
   });
 
+  await test('In the Homo sapiens story, the map key does not hide the walks in the Americas', async () => {
+    const { browser: storyBrowser, page: p } = await launch({ width: 1420, height: 800 });
+    try {
+      await loadMapLibreApp(p);
+      const scenes = await p.evaluate(() => {
+        playStory('sapiens');
+        clearInterval(playInterval); // the test goes from scene to scene itself
+        const all = storyScenes();
+        const walks = all.map((s, i) => i).filter((i) => (all[i].arrows || []).some((a) => a[0] === 'sapiens-americas' && a[1] > 0));
+        const after = all.findIndex((s, i) => i > walks[0] && s.region !== 'reg-americas');
+        return { walks, after };
+      });
+      assert(scenes.walks.length >= 3, `The story walks through the Americas (${JSON.stringify(scenes)})`);
+      const view = async (index) => {
+        await p.evaluate((i) => { clearNarration(); beginScene(i); }, index);
+        await p.waitForTimeout(700); // the move of the map, before the figure walks
+        return p.evaluate((i) => {
+          const map = mapLibreMap.getContainer();
+          const key = document.getElementById('map-key');
+          const hidden = [];
+          (storyScenes()[i].arrows || []).forEach((a) => {
+            migrationDisplayLegs(speciesRecordByCatalogueId(a[0]).migrations[a[1]]).pop().path.forEach((q) => {
+              const at = mapLibreMap.project([q[1], q[0]]);
+              const underKey = at.x < key.offsetLeft + key.offsetWidth && at.y > key.offsetTop;
+              if (underKey || at.x < 0 || at.y < 0 || at.x > map.clientWidth || at.y > map.clientHeight) hidden.push([a[1], Math.round(at.x), Math.round(at.y)]);
+            });
+          });
+          return { hidden, lng: mapLibreMap.getCenter().lng };
+        }, index);
+      };
+      for (const i of scenes.walks) {
+        const v = await view(i);
+        assert(!v.hidden.length, `Scene ${i}: every arrow is in the free part of the map (${JSON.stringify(v)})`);
+      }
+      const back = await view(scenes.after);
+      assert(back.lng > -10, `The map comes back when the voice leaves the Americas (${JSON.stringify(back)})`);
+    } finally {
+      await storyBrowser.close();
+    }
+  });
+
   await test('Map cards open above the map key, and the figures stay below it', async () => {
     const r = await page.evaluate(() => {
       const key = document.getElementById('map-key');
