@@ -464,6 +464,61 @@ async function runMapLibreTests() {
     assert(result.popupH > 0 && result.popupH <= 240, `popup stays compact (height ${result.popupH}px)`);
   });
 
+  await test('In the Homo sapiens story, the map shows the walks from Siberia to Patagonia, clear of the map key', async () => {
+    const { browser: storyBrowser, page: p } = await launch({ width: 1420, height: 800 });
+    try {
+      await loadMapLibreApp(p);
+      const scenes = await p.evaluate(() => {
+        playStory('sapiens');
+        clearInterval(playInterval); // the test goes from scene to scene itself
+        const all = storyScenes();
+        const walks = all.map((s, i) => i).filter((i) => (all[i].arrows || []).some((a) => a[0] === 'sapiens-americas'));
+        const after = all.findIndex((s, i) => i > walks[0] && s.region !== 'reg-americas');
+        return { walks, after };
+      });
+      assert(scenes.walks.length >= 3, `The story walks through the Americas (${JSON.stringify(scenes)})`);
+      const view = async (index) => {
+        await p.evaluate((i) => { clearNarration(); beginScene(i); }, index);
+        await p.waitForTimeout(700); // the move of the map, before the figure walks
+        return p.evaluate((i) => {
+          const map = mapLibreMap.getContainer();
+          const key = document.getElementById('map-key');
+          const hidden = [];
+          (storyScenes()[i].arrows || []).forEach((a) => {
+            const path = movementPath(speciesRecordByCatalogueId(a[0]).migrations[a[1]]);
+            const turn = 512 * 2 ** mapLibreMap.getZoom(); // once round the Earth, in pixels
+            path.forEach((q) => {
+              const at = mapLibreMap.project([q[1], q[0]]);
+              at.x = ((at.x % turn) + turn) % turn;
+              const underKey = at.x < key.offsetLeft + key.offsetWidth && at.y > key.offsetTop;
+              if (underKey || at.x < 0 || at.y < 0 || at.x > map.clientWidth || at.y > map.clientHeight) hidden.push([a[1], Math.round(at.x), Math.round(at.y)]);
+            });
+          });
+          return { hidden, lng: mapLibreMap.getCenter().lng };
+        }, index);
+      };
+      for (const i of scenes.walks) {
+        const v = await view(i);
+        assert(!v.hidden.length, `Scene ${i}: every arrow is in the free part of the map (${JSON.stringify(v)})`);
+      }
+      const whole = await p.evaluate(() => {
+        clearNarration();
+        beginScene(storyScenes().findIndex((s) => (s.arrows || []).some((a) => a[0] === 'sapiens-americas' && a[1] === 0)));
+        return new Promise((done) => setTimeout(() => {
+          const path = movementPath(speciesRecordByCatalogueId('sapiens-americas').migrations[0]);
+          const x = (q) => mapLibreMap.project(mapLibreMap.getCenter()).x
+            + normaliseLngDelta(wrapLng(q[1]) - wrapLng(mapLibreMap.getCenter().lng)) / 360 * 512 * 2 ** mapLibreMap.getZoom();
+          done({ siberia: Math.round(x(path[0])), alaska: Math.round(x(path[path.length - 1])) });
+        }, 700));
+      });
+      assert(whole.siberia < whole.alaska, `Siberia is on the left of Alaska, in one piece (${JSON.stringify(whole)})`);
+      const back = await view(scenes.after);
+      assert(back.lng > -10, `The map comes back when the voice leaves the Americas (${JSON.stringify(back)})`);
+    } finally {
+      await storyBrowser.close();
+    }
+  });
+
   await test('Map cards open above the map key, and the figures stay below it', async () => {
     const r = await page.evaluate(() => {
       const key = document.getElementById('map-key');

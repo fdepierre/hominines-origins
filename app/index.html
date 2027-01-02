@@ -6354,7 +6354,12 @@ function mapWorldZoom() {
 
 /** World-view centre: Africa–Europe on desktop, Eurasia-biased on phone. */
 function mapWorldCenter() {
-  return isMobileViewport() ? MAP_WORLD_CENTER_MOBILE.slice() : MAP_WORLD_CENTER.slice();
+  const center = (isMobileViewport() ? MAP_WORLD_CENTER_MOBILE : MAP_WORLD_CENTER).slice();
+  // No further east than the date line: Alaska stays on the left of the world view.
+  const width = document.getElementById('map').clientWidth;
+  const size = Math.max(512 * Math.pow(2, mapWorldZoom()), width);
+  center[0] = Math.min(center[0], 180 - width / size * 180);
+  return center;
 }
 
 // MapLibre (~large) loads after the document and i18n; timeline + shell paint first on slow links.
@@ -6656,6 +6661,27 @@ function localiseMapControls() {
   });
 }
 
+const MAP_MIN_ZOOM = 0.5;
+const MAP_MAX_ZOOM = 7;
+
+/** Right edge of the unfolded map key; 0 when it hides nothing of the map (phone, key folded). */
+function mapKeyRight() {
+  const key = document.getElementById('map-key');
+  return key.open && !isMobileViewport() ? key.offsetLeft + key.offsetWidth : 0;
+}
+
+/**
+ * The map goes round the Earth, so that Siberia is seen next to Alaska, but never shows the same place twice: the world is
+ * at least as wide as the map. It stops at the top and at the bottom.
+ */
+function keepMapInWorld(lngLat, zoom) {
+  const map = document.getElementById('map'), width = map.clientWidth, height = map.clientHeight;
+  const size = Math.max(512 * Math.pow(2, Math.max(MAP_MIN_ZOOM, Math.min(MAP_MAX_ZOOM, zoom))), width, height);
+  const c = maplibregl.MercatorCoordinate.fromLngLat(lngLat);
+  const y = Math.max(height / 2, Math.min(size - height / 2, c.y * size)) / size;
+  return { center: new maplibregl.MercatorCoordinate(c.x, y).toLngLat(), zoom: Math.log2(size / 512) };
+}
+
 /** Create the MapLibre map, apply the neutral style, then draw app layers. */
 function initMapLibre() {
   if (typeof maplibregl === 'undefined') return;
@@ -6665,10 +6691,11 @@ function initMapLibre() {
     style: 'https://demotiles.maplibre.org/style.json',
     center: mapWorldCenter(),
     zoom: mapWorldZoom(),
-    minZoom: 0.5,
-    maxZoom: 7,
+    minZoom: MAP_MIN_ZOOM,
+    maxZoom: MAP_MAX_ZOOM,
+    transformConstrain: keepMapInWorld,
     attributionControl: false,
-    renderWorldCopies: false,
+    renderWorldCopies: true,
     dragRotate: false,
     pitchWithRotate: false,
     touchPitch: false,
@@ -7069,7 +7096,7 @@ function ensureMapLibreSitesLayer() {
 
 /** Site closest to the pointer: the areas around the sites overlap. */
 function nearestSite(e) {
-  const away = function (f) { const p = mapLibreMap.project(f.geometry.coordinates); return Math.hypot(p.x - e.point.x, p.y - e.point.y); };
+  const away = function (f) { const p = mapLibreMap.project([e.lngLat.lng + normaliseLngDelta(f.geometry.coordinates[0] - e.lngLat.lng), f.geometry.coordinates[1]]); return Math.hypot(p.x - e.point.x, p.y - e.point.y); };
   return (e.features || []).slice().sort(function (a, b) { return away(a) - away(b); })[0];
 }
 
@@ -7443,26 +7470,24 @@ function syncMapLibreMigrationCues(visible) {
       movementsAtTime(species).forEach(function (mig) {
         const past = isArrowOfPastScene(species, species.migrations.indexOf(mig));
         const idBase = species.id + '-migration-' + species.migrations.indexOf(mig) + '-';
-        migrationDisplayLegs(mig).forEach(function (leg, legIdx) {
-          const add = function (kind, t) {
-            const spot = pointOnPath(leg.path, t);
-            cueItems.push({
-              id: idBase + legIdx + '-' + kind,
-              kind: kind,
-              species: species,
-              bearing: spot.bearing,
-              bend: mig.bend,
-              past: past,
-              text: kind === 'date' ? movementDateText(mig, true) : '',
-              lngLat: [spot.at[1], spot.at[0]],
-            });
-          };
-          // The arrowhead stops just short of the arrival, where a find is often drawn.
-          add('arrow', 0.92);
-          if (legIdx > 0) return; // same path, back from the other edge of the map
-          add('dot', 0);
-          if (!past) add('date', 0.52);
-        });
+        const path = movementPath(mig);
+        const add = function (kind, t) {
+          const spot = pointOnPath(path, t);
+          cueItems.push({
+            id: idBase + kind,
+            kind: kind,
+            species: species,
+            bearing: spot.bearing,
+            bend: mig.bend,
+            past: past,
+            text: kind === 'date' ? movementDateText(mig, true) : '',
+            lngLat: [spot.at[1], spot.at[0]],
+          });
+        };
+        // The arrowhead stops just short of the arrival, where a find is often drawn.
+        add('arrow', 0.92);
+        add('dot', 0);
+        if (!past) add('date', 0.52);
       });
     });
   }
@@ -7520,11 +7545,11 @@ function updateMapLibre() {
     }))
   ) : [];
   const migrationFeatures = layerStates.migrations ? speciesWithArrows(visible).flatMap(species =>
-    movementsAtTime(species).flatMap(mig => migrationDisplayLegs(mig).map((leg, legIdx) => ({
+    movementsAtTime(species).map(mig => ({
       type: 'Feature',
-      geometry: { type: 'LineString', coordinates: leg.path.map(p => [p[1], p[0]]) },
+      geometry: { type: 'LineString', coordinates: movementPath(mig).map(p => [p[1], p[0]]) },
       properties: {
-        id: species.id + '-migration-' + species.migrations.indexOf(mig) + '-' + legIdx,
+        id: species.id + '-migration-' + species.migrations.indexOf(mig),
         speciesId: species.id,
         index: species.migrations.indexOf(mig),
         past: isArrowOfPastScene(species, species.migrations.indexOf(mig)),
@@ -7532,7 +7557,7 @@ function updateMapLibre() {
         color: mapArrowColor(species),
         darkEdge: isSapiensCard(species),
       },
-    })))
+    }))
   ) : [];
   const siteFeatures = layerStates.sites ? visible.flatMap(species =>
     species.sites.map((site, idx) => ({
@@ -10676,11 +10701,10 @@ function phoneStoryCamera(camera) {
     const e = speciesFigures[s.id];
     movementsAtTime(s).forEach(function (m) {
       if (e && e.walked.has(s.migrations.indexOf(m))) return;
-      // Across the date line, the two halves are at opposite edges: the arrival is the one to see.
-      walks.fresh.push(migrationDisplayLegs(m).pop());
+      walks.fresh.push(migrationLeg(m));
     });
-    if (e && e.walkState && !e.walkState.mig.hop) walks.running.push(e.walkState.mig);
-    if (e) e.migQueue.forEach(function (leg) { if (!leg.hop) walks.running.push(leg); });
+    if (e && e.walkState) walks.running.push(e.walkState.mig);
+    if (e) walks.running.push.apply(walks.running, e.migQueue);
   });
   let legs = walks.fresh.length ? walks.fresh : walks.running;
   const lngs = [];
@@ -10689,7 +10713,7 @@ function phoneStoryCamera(camera) {
     // The voice names a place: show its arrows, or the region or the finds themselves when nobody moves.
     legs = (scene.arrows || []).map(function (a) {
       const arrow = Array.isArray(a) ? a : [scene.id, a];
-      return migrationDisplayLegs(speciesRecordByCatalogueId(arrow[0]).migrations[arrow[1]]).pop();
+      return migrationLeg(speciesRecordByCatalogueId(arrow[0]).migrations[arrow[1]]);
     });
     if (legs.length === 1) {
       const close = closeCameraOn([legs[0].from[1], legs[0].from[0]], [legs[0].to[1], legs[0].to[0]], camera);
@@ -10710,9 +10734,7 @@ function phoneStoryCamera(camera) {
   const center = new maplibregl.LngLat(camera.center[0], camera.center[1]);
   if (scene && !legs.length && east - west > span) return camera; // finds all over the world
   if (west >= center.lng - span / 2 + margin && east <= center.lng + span / 2 - margin) return camera;
-  // The world is not repeated: the view stops at its edges.
-  const limit = Math.max(0, 180 - span / 2);
-  return { center: [Math.max(-limit, Math.min(limit, (west + east) / 2)), center.lat], zoom: camera.zoom };
+  return { center: [(west + east) / 2, center.lat], zoom: camera.zoom };
 }
 
 /** The world view, or a wider one when an arrow on the map would be cut (Siberia to America on a tablet). */
@@ -10722,9 +10744,7 @@ function wholeStoryCamera() {
   const bounds = new maplibregl.LngLatBounds();
   getVisibleSpecies().forEach(function (s) {
     movementsAtTime(s).forEach(function (m) {
-      migrationDisplayLegs(m).forEach(function (leg) {
-        leg.path.forEach(function (p) { bounds.extend([p[1], p[0]]); });
-      });
+      movementPath(m).forEach(function (p) { bounds.extend([wrapLng(p[1]), p[0]]); });
     });
   });
   if (bounds.isEmpty()) return camera;
@@ -10732,17 +10752,85 @@ function wholeStoryCamera() {
   return fitted && fitted.zoom < camera.zoom ? { center: fitted.center, zoom: fitted.zoom } : camera;
 }
 
+/** Region or species of the scene for which the map was moved; null in the world view. */
+let _framedScenePlace = null;
+
+/**
+ * Large screens, story in progress: when the map key, the text or an edge of the map would hide the arrows of this scene
+ * (the Americas), bring them, and the figure that walks there, into the free part of the map. Null when nothing is hidden.
+ */
+function sceneCamera(camera) {
+  if (isMobileViewport() || !isPlaying || !sceneArrowsOnly()) return null;
+  const scene = storyScenes()[_sceneIndex];
+  const points = [];
+  ((scene && scene.arrows) || []).forEach(function (a) {
+    const arrow = Array.isArray(a) ? a : [scene.id, a];
+    const path = movementPath(speciesRecordByCatalogueId(arrow[0]).migrations[arrow[1]]);
+    const shift = path[path.length - 1][1] > 180 ? 360 : 0; // from Siberia to Alaska: seen on the left of America
+    path.forEach(function (p) { points.push(maplibregl.MercatorCoordinate.fromLngLat([p[1] - shift, p[0]])); });
+  });
+  if (!points.length) return null;
+  const map = mapLibreMap.getContainer(), width = map.clientWidth, height = map.clientHeight;
+  const key = document.getElementById('map-key');
+  const keyRight = mapKeyRight();
+  // Around the arrow: the figure and its name above, the text of the story below, the buttons of the map on the right.
+  const free = { top: 75, bottom: 95, left: keyRight + 20, right: 60 };
+
+  const hides = function (view) {
+    const center = maplibregl.MercatorCoordinate.fromLngLat(view.center);
+    const size = 512 * Math.pow(2, view.zoom);
+    return points.some(function (p) {
+      const x = (p.x - center.x) * size + width / 2, y = (p.y - center.y) * size + height / 2;
+      return x < 0 || x > width || y < 10 || y > height - free.bottom || (x < keyRight + 15 && y > key.offsetTop);
+    });
+  };
+  const world = keepMapInWorld(maplibregl.LngLat.convert(camera.center), camera.zoom);
+  if (!hides(world)) return null;
+
+  const xs = points.map(function (p) { return p.x; }), ys = points.map(function (p) { return p.y; });
+  const west = Math.min.apply(null, xs), east = Math.max.apply(null, xs);
+  const north = Math.min.apply(null, ys), south = Math.max.apply(null, ys);
+  const fit = Math.min((width - free.left - free.right) / (east - west), (height - free.top - free.bottom) / (south - north));
+  const size = Math.min(512 * Math.pow(2, world.zoom), Math.max(1, fit));
+  // The middle of the free part is not the middle of the map.
+  const y = (north + south) / 2 - (free.top - free.bottom) / 2 / size;
+  const at = function (x) { return keepMapInWorld(new maplibregl.MercatorCoordinate(x, y).toLngLat(), Math.log2(size / 512)); };
+  // When one place has to be that many pixels from the left edge of the map: the middle of the map.
+  const centerWith = function (x, pixels) { return x + (width / 2 - pixels) / size; };
+  if (east < 0.42) {
+    // The Americas: Alaska is on the right of the key, and Siberia, where the first groups came from, is seen on its left.
+    const beside = at(centerWith(Math.min(0, west), keyRight));
+    if (west >= 0) return beside;
+    const whole = at(centerWith(west, 30));
+    return hides(whole) ? at(centerWith(west, free.left)) : hides(beside) ? whole : beside;
+  }
+  const upOrDown = at(maplibregl.MercatorCoordinate.fromLngLat(world.center).x);
+  return hides(upOrDown) ? at((west + east) / 2 - (free.left - free.right) / 2 / size) : upOrDown;
+}
+
 /** Zoom out so that every arrow on the map is in view. Does nothing when the map is already there. */
 function showWholeStory() {
   if (!mapLibreMap || demoController.isActive() || _zoomedRegionId) return;
   try {
-    const camera = wholeStoryCamera();
-    const to = mapLibreMap.project(camera.center);
+    const world = wholeStoryCamera();
+    const framed = sceneCamera(world);
+    const camera = framed || world;
+    const scene = storyScenes()[_sceneIndex];
+    _framedScenePlace = framed ? scene.region || scene.id : null;
+    const to = mapLibreMap.project(maplibregl.LngLat.convert(camera.center).wrap());
     const now = mapLibreMap.project(mapLibreMap.getCenter());
     if (Math.abs(mapLibreMap.getZoom() - camera.zoom) < 0.05 && Math.hypot(to.x - now.x, to.y - now.y) < 12) return;
     letMapSettleBeforeWalks();
     mapLibreMap.easeTo({ center: camera.center, zoom: camera.zoom, duration: MAP_MOVE_MS });
   } catch (e) { /* ignore */ }
+}
+
+/** A scene begins: uncover its arrows, even if the figure has already walked them, or leave the place of the scene before. */
+function frameScene(scene) {
+  if (isMobileViewport() || _mapFocusSpeciesIds || performance.now() < _keepMapViewUntil) return;
+  const arrows = (scene.arrows || []).length > 0;
+  if (!arrows && _framedScenePlace === (scene.region || scene.id)) return; // the voice is still there
+  if (_framedScenePlace || (arrows && sceneCamera(wholeStoryCamera()))) showWholeStory();
 }
 
 /** A species was picked during Play: show its movements, then go back to everyone. */
@@ -11178,6 +11266,7 @@ function beginScene(index) {
   const scene = storyScenes()[index];
   moveNeedleForStory(scene.at);
   updateMap();
+  frameScene(scene); // large screens only
   scheduleFitMapToVisibleNarrative(); // phone only
   narrateScene(scene);
 }
@@ -12071,30 +12160,10 @@ function wrapLng(lng) {
   return x;
 }
 
-/**
- * Short path, drawn as pieces that stay well inside [-180, 180].
- * A point on the date line (±180) is redrawn by MapLibre the long way,
- * so Siberia → Alaska became a stroke across the North Atlantic.
- * Leave by one edge of the map and come back by the other, just short of ±180.
- */
-function migrationDisplayLegs(mig) {
+/** What a figure walks. The longitude of the arrival may go past 180: the map goes round, from Siberia to Alaska. */
+function migrationLeg(mig) {
   const path = movementPath(mig);
-  const end = path[path.length - 1];
-  const leg = function (pts, extra) {
-    return Object.assign({ from: pts[0], to: pts[pts.length - 1], path: pts, label: mig.label }, extra);
-  };
-  if (end[1] <= 180 && end[1] >= -180) return [leg(path)];
-  const eastward = end[1] > mig.from[1];
-  const edge = eastward ? 179.9 : -179.9;
-  const k = path.findIndex(function (p) { return eastward ? p[1] > edge : p[1] < edge; });
-  const a = path[k - 1], b = path[k];
-  const latB = a[0] + (b[0] - a[0]) * (edge - a[1]) / (b[1] - a[1]);
-  const beyond = path.slice(k).map(function (p) { return [p[0], wrapLng(p[1])]; })
-    .filter(function (p) { return Math.abs(p[1]) < 179.9; });
-  return [
-    leg(path.slice(0, k).concat([[latB, edge]]), { hop: true }),
-    leg([[latB, -edge]].concat(beyond), { resumesHop: true })
-  ];
+  return { from: path[0], to: path[path.length - 1], path: path, label: mig.label };
 }
 
 /**
@@ -24179,7 +24248,7 @@ function takeNewMovementLegs(species, walked) {
     const index = species.migrations.indexOf(m);
     if (walked.has(index)) return;
     walked.add(index);
-    migrationDisplayLegs(m).forEach(function (leg) { legs.push(leg); });
+    legs.push(migrationLeg(m));
   });
   return legs;
 }
@@ -24280,7 +24349,7 @@ function startWalkFigure(id, mig, resumeElapsed, resumeDur) {
     // The departure is often far from where the figure stands: show it arrive there, or the jump goes unnoticed.
     const at = e.marker.getLngLat();
     const body = e.marker.getElement().querySelector('.maplibre-walking-figure-body');
-    if (body && !mig.resumesHop && Math.hypot(at.lat - from[0], at.lng - from[1]) > 3) body.classList.add('is-arriving');
+    if (body && Math.hypot(at.lat - from[0], normaliseLngDelta(at.lng - from[1])) > 3) body.classList.add('is-arriving');
   }
   const t0   = performance.now() - resumeElapsed;
   e.marker.setOffset([0, 0]);
@@ -24303,12 +24372,10 @@ function startWalkFigure(id, mig, resumeElapsed, resumeDur) {
       entry.raf = requestAnimationFrame(step);
     } else {
       setFigureMarkerPosition(entry.marker, to);  // stay at destination
-      if (!mig.hop) standBesideNeighbour(id);
+      standBesideNeighbour(id);
       entry.raf       = null;
       entry.walkState = null;
-      // Date-line hop: continue at once on the far side (Alaska), don't pause in the Pacific.
-      const gap = mig.hop ? 0 : 600;
-      setTimeout(function(){ advanceFigure(id); }, gap);
+      setTimeout(function(){ advanceFigure(id); }, 600);
     }
   }
   e.raf = requestAnimationFrame(step);
