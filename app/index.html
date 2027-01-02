@@ -2998,6 +2998,7 @@ html.demo-active .timeline-view-switch {
   pointer-events: none;
 }
 html.demo-active.demo-all-lanes .timeline-view-switch,
+html.demo-active #category-filter.demo-btn-spotlight,
 html.demo-active.demo-all-lanes .species-lane.species-lane { opacity: 1 !important; filter: none; }
 html.demo-active .timeline-segmented { overflow: visible; }
 /* One figure at a time: the others would hide what the arrow points at. */
@@ -24534,6 +24535,7 @@ var demoController = (function () {
     timers: [],
     interval: null,
     snapshot: null,
+    beforeFilter: null, // date and map layers to give back after stepFilter
     currentTip: '',
     arrowTargets: [],
     wired: false
@@ -24608,6 +24610,7 @@ var demoController = (function () {
   var HIGHLIGHTS = ['demo-lane-spotlight', 'demo-artifact-spotlight', 'demo-figure-spotlight', 'demo-panel-spotlight', 'demo-event-keep', 'demo-btn-spotlight', 'demo-tab-spotlight'];
 
   function clearHighlights() {
+    endFilterExample();
     document.querySelectorAll('.' + HIGHLIGHTS.join(', .')).forEach(function (n) {
       n.classList.remove.apply(n.classList, HIGHLIGHTS);
     });
@@ -25079,6 +25082,33 @@ var demoController = (function () {
     stepView('sapiens', 'demoStepViewSapiens', 'The Homo sapiens view will follow our own species, region by region.');
   }
 
+  /** The filter at work: only the milestones about farming, on the timeline and on the whole map, without circles or arrows. */
+  function stepFilter() {
+    var text = say('demoStepFilter', 'This button will filter the milestones. For example, “Farming and herding” will help you see where farming began.');
+    document.documentElement.classList.add('demo-all-lanes');
+    setTimelineViewMode('sapiens');
+    state.beforeFilter = { time: currentTime, layers: layerStates };
+    layerStates = { sites: false, migrations: false, range: false };
+    pickCategory('neolithic');
+    setTime(isMobileViewport() ? -4000 : TIMELINE_MAX); // a phone centres the date: stay near the milestones
+    _demoEventAllow = null;
+    updateMap();
+    updateEvents();
+    resetMapToWorldView();
+    placeTooltip(text, [spotlight(document.getElementById('category-filter'), 'demo-btn-spotlight')], 'header');
+  }
+
+  /** Every milestone kind again, at the date of the other steps. */
+  function endFilterExample() {
+    var before = state.beforeFilter;
+    if (!before) return;
+    state.beforeFilter = null;
+    layerStates = before.layers;
+    pickCategory(null);
+    setTime(before.time);
+    showOnlyMilestone(null);
+  }
+
   function stepVoice() {
     var btn = document.getElementById('voice-btn');
     if (!btn || btn.hidden) return false;
@@ -25252,7 +25282,7 @@ var demoController = (function () {
     state.snapshot = snapshotApp();
     state.active = true;
     state.phase = 'steps';
-    state.steps = [stepSpecies, stepTravel, stepObject, stepCard, stepPanel, stepViewDiscovery, stepViewHominins, stepViewSapiens, stepVoice, stepMenu];
+    state.steps = [stepSpecies, stepTravel, stepObject, stepCard, stepPanel, stepViewDiscovery, stepViewHominins, stepViewSapiens, stepFilter, stepVoice, stepMenu];
     var ov = overlay();
     if (ov) ov.hidden = false;
     var fin = finaleEl();
@@ -25832,6 +25862,7 @@ const TRANSLATIONS = {
         demoStepViewSimple: 'The Discovery view will tell a short story.',
         demoStepViewDetailed: 'The Hominins view will tell the story of each species.',
         demoStepViewSapiens: 'The Homo sapiens view will follow our own species, region by region.',
+        demoStepFilter: 'This button will filter the milestones. For example, “Farming and herding” will help you see where farming began.',
         demoStepVoice: 'This button will turn the voice on or off.',
         demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play one of the three stories.',
         demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story. On the map, the circles show where researchers found its traces.',
@@ -26096,6 +26127,7 @@ const TRANSLATIONS = {
         demoStepViewSimple: 'La vue Découverte fera un récit court.',
         demoStepViewDetailed: 'La vue Hominines racontera chaque espèce.',
         demoStepViewSapiens: 'La vue Homo sapiens suivra notre espèce, région par région.',
+        demoStepFilter: 'Ce bouton filtrera les repères. Par exemple, « Agriculture et élevage » vous aidera à voir où l’agriculture a commencé.',
         demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
         demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette introduction, ou lancer l’un des trois récits.',
         demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire. Sur la carte, les ronds montrent où les chercheurs ont retrouvé ses traces.',
