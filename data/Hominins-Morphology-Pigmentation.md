@@ -89,7 +89,7 @@ Sources were read as passages through an extraction tool — 31 December 2026.
 > now sit beside the claim they support: Chen 2019 (Xiahe jaw), Wilde 2014 and Mathieson 2015
 > (skin lightening in Europe). Read as passages through an extraction tool — 2 January 2027.
 
-> **Ornaments of Neanderthals and Denisovans:** one paragraph each in sections 2 and 6, from a
+> **Ornaments of Neanderthals and Denisovans:** one paragraph each in sections 5 and 6, from a
 > search by Perplexity checked by Claude. No debate level changes — 2 January 2027.
 
 **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
