@@ -21,7 +21,7 @@ Each `itemListElement` entry is a `Species`-shaped node (custom `hominin:` and `
 | `hominin:periodStart`, `hominin:periodEnd` | Years BP (negative integers) → `start`, `end` |
 | `hominin:color` | Hex lane colour → `color` |
 | `hominin:regions` | Broad regions → `regions`. Used to frame the map, not drawn |
-| `hominin:fossilSites` | Sites (`lat`/`lng`; note: no `age` in JSON) → `sites` |
+| `hominin:fossilSites` | Sites (`lat`/`lng`; note: no `age` in JSON) → `sites`. Optional `hominin:milestone`: `@id` of the milestone of `events.json` about the same find, or the same occupation of the same place. A click on the point then opens the card of that milestone. Two finds of different periods in one place are not linked. → `sites[].milestone` |
 | `hominin:skinDesc`, `hominin:skinColor`, `hominin:skinVariant`, optional `hominin:skinVariantColor`, `hominin:skinSpectrumColors` | Pigmentation → nested `pigmentation.skin` |
 | `hominin:skinLater` | Optional `{hominin:from, hominin:color, hominin:desc}`: skin from a date (years BP, negative) to the end of the period, without fur. The panel, the map figure and its card follow the needle (`pigmentationNow()`). → `pigmentation.skin.later` |
 | `hominin:mapSkin` | Optional `{hominin:color, hominin:desc}`: colour of the map figure and its text, when `skinVariant` is `spectrum` and one figure cannot show the range. Use the most frequent colour in the cited article. → `pigmentation.skin.onMap` |
@@ -59,7 +59,7 @@ count, this document does not. Shape:
   end:      Number,   // hominin:periodEnd (must be > start)
   color:    String,   // Hex for timeline bar
   regions:  Array[{ name, lat, lng, radius, note? }],
-  sites:    Array[{ name, lat, lng, note? }],  // no age field from JSON adapter
+  sites:    Array[{ name, lat, lng, note?, milestone? }],  // no age field from JSON adapter
   pigmentation: {
     skin:   { desc, color, variant, variantColor?, spectrumColors? },
     eyes:   { desc, color, variant, variantColor? },
