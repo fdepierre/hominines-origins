@@ -499,6 +499,21 @@ async function runUnitTests() {
     assert(/45[\s,]?000/.test(formatted), `formatTime(-45000) = "${formatted}" contains "45 000"`);
   });
 
+  await test('A milestone card always says something under the two evidence headings', async () => {
+    const bad = await page.evaluate(() => {
+      const empty = [];
+      for (const ev of EVENTS_DATA) {
+        const box = document.createElement('div');
+        box.innerHTML = eventEvidenceHtml(ev);
+        box.querySelectorAll('h4').forEach(h => {
+          if (!(h.nextElementSibling && h.nextElementSibling.textContent.trim())) empty.push(ev.id + ': ' + h.textContent);
+        });
+      }
+      return empty;
+    });
+    assert(bad.length === 0, `No heading without text (got ${bad.length}: ${bad.slice(0, 3).join(', ')})`);
+  });
+
   // ═══════════════════════════════════════════════════════════════════════════
   // 4. getBearing — ARROW DIRECTION
   // ═══════════════════════════════════════════════════════════════════════════

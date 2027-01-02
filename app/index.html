@@ -9139,8 +9139,8 @@ function eventEvidenceHtml(ev) {
   return '<p class="plain-agree"><strong>' + bandTipEscapeHtml(uiT('plainAgree_' + dl, '')) + '</strong> ' + bandTipEscapeHtml(ev.plainOpen) + '</p>' +
     h('evidenceTitle', 'The scientific evidence') + '<p>' + bandTipEscapeHtml(ev.label + '. ' + ev.desc) + '</p>' +
     (note ? '<p>' + bandTipEscapeHtml(note) + '</p>' : '') +
-    h('evidenceDebate', 'Level of debate') + '<p>' + bandTipEscapeHtml(capitalise(certaintyDebateLevelLabel(dl, uiT))) + '</p>' +
-    h('evidenceType', 'Type of evidence') + '<p>' + bandTipEscapeHtml(capitalise(certaintyEvidShortLabel(et, uiT))) + '</p>' +
+    h('evidenceDebate', 'Level of debate') + '<p>' + bandTipEscapeHtml(capitalise(certaintyDebateLevelLabel(dl, uiT)) || uiT('plainAgree_UNASSESSED', 'Not assessed yet.')) + '</p>' +
+    h('evidenceType', 'Type of evidence') + '<p>' + bandTipEscapeHtml(capitalise(certaintyEvidShortLabel(et, uiT)) || uiT('plainAgree_UNASSESSED', 'Not assessed yet.')) + '</p>' +
     (ev.source ? h('evidenceSources', 'Published articles') + sourceLinksHtml(ev.source.split(/;\s*/)) : '') +
     (reviewed ? '<p class="evidence-reviewed">' + bandTipEscapeHtml(uiT('lastReviewed', 'Last reviewed') + ' ' + reviewed) + '</p>' : '');
 }
