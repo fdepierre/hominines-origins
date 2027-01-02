@@ -24,6 +24,7 @@ What the project has done, what is decided, what is missing, and what is only an
 - [x] Milestones from all ten regions, with a filter by category
 - [x] Map with finds, probable presence and dated movements, each movement backed by an article
 - [x] Short guided introduction
+- [x] Help for teachers on the *Homo sapiens* cards: a button copies a request for an AI assistant with the texts of the region
 - [x] English and French interface; English texts written so that browsers can translate them
 
 **Respect and inclusion**
@@ -38,7 +39,6 @@ What the project has done, what is decided, what is missing, and what is only an
 
 - [ ] Show in the app what was found for each country. The search is done; the app does not use it yet
 - [ ] Have the browser translations read by native speakers
-- [ ] Add the Zarqa Valley (Jordan) as a milestone. On hold until the full article can be read
 
 New articles are also reviewed at regular intervals. Each review ends in a pull request to `main`.
 
@@ -58,7 +58,7 @@ Nobody has committed to these. Open an issue before you start on one.
 - Neanderthal and Denisovan DNA in people of today, from published genetic studies. It must not rank peoples or regions (see the [checklist](RESPECTFUL_REPRESENTATION.md))
 - Estimated number of hominins in each period, with its uncertainty
 - Ice ages and sea levels on the map
-- For teachers: lesson plans, a printable timeline, a quiz, a version to embed in another page
+- More for teachers: a printable timeline, a quiz, a version to embed in another page
 - Side-by-side comparison of species
 - 3D skull viewer, from published scans
 - Links to Wikipedia from species names
