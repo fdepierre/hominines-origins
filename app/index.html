@@ -2096,6 +2096,12 @@ html:is(.translated-rtl, :lang(ar), :lang(fa), :lang(he), :lang(iw), :lang(ur)) 
 }
 /* The introduction is read aloud too: it can be muted at any moment. */
 html.demo-active #voice-btn { pointer-events: auto; }
+html.demo-active #band-tooltip { z-index: 2150; } /* under the bubble and its arrows */
+html.demo-active #band-tooltip .tip-scroll { margin: 0 -14px -4px -4px; padding: 0 14px 4px 4px; } /* room for the frame of the headphones */
+@media (max-height: 700px) {
+  html.demo-active:has(#band-tooltip.is-pinned) #demo-title { display: none; }
+  html.demo-active:has(#band-tooltip.is-pinned) .demo-chrome { justify-content: flex-end !important; }
+} /* the card needs the whole height */
 html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) !important; }
 #tl-app-name {
   font-size: var(--text-xs);
@@ -2966,6 +2972,9 @@ html.demo-menu-open .demo-chrome { left: calc(min(400px, 92vw) + var(--space-4))
 html.demo-active .timeline-ticks-row { opacity: 0.28; }
 html.demo-active .event-marker { opacity: 0.12; }
 html.demo-active .event-marker.demo-event-keep { opacity: 1; }
+/* While the three views are presented, their timeline is shown in full. */
+html.demo-active.demo-all-lanes .timeline-ticks-row,
+html.demo-active.demo-all-lanes .event-marker { opacity: 1; }
 html.demo-active .species-lane.demo-lane-spotlight {
   opacity: 1 !important;
   filter: brightness(1.25);
@@ -9062,6 +9071,7 @@ function installBandTooltipGlobalCloserIfNeeded() {
   document.addEventListener('pointerdown', function (e) {
     const tip = document.getElementById('band-tooltip');
     if (!tip || tip.style.display !== 'block') return;
+    if (demoController.isActive()) return; // the introduction closes its own card
     if (tip.contains(e.target)) return;
     if (e.target.closest && e.target.closest('.event-marker')) return;
     if (e.target.closest && e.target.closest('.events-peek-item')) return;
@@ -24467,6 +24477,7 @@ var demoController = (function () {
 
   function overlay() { return document.getElementById('demo-overlay'); }
   function tipEl() { return document.getElementById('demo-tooltip'); }
+  function cardEl() { return document.getElementById('band-tooltip'); } // card of a milestone
   function finaleEl() { return document.getElementById('demo-finale'); }
   function arrowsSvg() { return document.getElementById('demo-svg-arrows'); }
 
@@ -24495,6 +24506,8 @@ var demoController = (function () {
       n.classList.remove.apply(n.classList, HIGHLIGHTS);
     });
     document.documentElement.classList.remove('demo-all-lanes', 'demo-menu-open');
+    closePinnedTip();
+    cardEl().inert = false;
   }
 
   /** Milestones on the map: only the one being explained, if any. */
@@ -24528,6 +24541,40 @@ var demoController = (function () {
   function eventMapEl(id) {
     var marker = mapLibreEventMarkers && mapLibreEventMarkers.get(id);
     return marker && marker.getElement ? marker.getElement() : null;
+  }
+
+  /**
+   * Two circles of the species on the map, for the arrows: the nearest to each lower corner of the bubble.
+   * The map draws them on a canvas, so each one only says where it is on screen, like an element would.
+   */
+  function siteCircles() {
+    var map = document.getElementById('map');
+    var circles = (layerStates.sites ? getVisibleSpecies() : []).reduce(function (all, sp) { return all.concat(sp.sites); }, [])
+      .map(function (site) {
+        return {
+          getBoundingClientRect: function () {
+            var m = map.getBoundingClientRect();
+            var at = mapLibreMap.project([site.lng, site.lat]);
+            return new DOMRect(m.left + at.x - 9, m.top + at.y - 9, 18, 18);
+          }
+        };
+      });
+    function nearestTo(side) {
+      return function () {
+        var m = map.getBoundingClientRect();
+        var tr = tipEl().getBoundingClientRect();
+        var best = null, shortest = Infinity;
+        circles.forEach(function (circle) {
+          var r = circle.getBoundingClientRect();
+          if (r.left < m.left || r.right > m.right || r.top < m.top || r.bottom > m.bottom) return;
+          if (r.right > tr.left && r.left < tr.right && r.bottom > tr.top && r.top < tr.bottom) return; // under the bubble
+          var away = Math.hypot(r.left + 9 - tr[side], r.top + 9 - tr.bottom);
+          if (away < shortest) { shortest = away; best = r; }
+        });
+        return best || new DOMRect();
+      };
+    }
+    return circles.length ? ['left', 'right'].map(function (side) { return { getBoundingClientRect: nearestTo(side) }; }) : [];
   }
 
   function rectCenter(el) {
@@ -24608,6 +24655,10 @@ var demoController = (function () {
       var panel = document.getElementById('side-panel').getBoundingClientRect();
       return { left: panel.left - box.width - 110, top: panel.top + 88 };
     }
+    if (where === 'card' && !isMobileViewport()) { // beside the card, level with its headphones
+      var listen = cardEl().querySelector('.tell-species').getBoundingClientRect();
+      return { left: cardEl().getBoundingClientRect().left - box.width - 60, top: listen.top + (listen.height - box.height) / 2 };
+    }
     if (where === 'burger') return { left: gap, top: 128 };
     if (where === 'menu') {
       var menu = document.getElementById('burger-panel').getBoundingClientRect();
@@ -24649,6 +24700,9 @@ var demoController = (function () {
     function look() {
       if (state.arrowTargets !== targets) return; // another bubble, or none
       var pad = 16;
+      // The card of a milestone may leave little room beside it.
+      el.style.maxWidth = where === 'card' && !isMobileViewport()
+        ? Math.max(170, Math.min(360, cardEl().getBoundingClientRect().left - 76)) + 'px' : '';
       var box = el.getBoundingClientRect();
       var pos = bubblePosition(where, box);
       el.style.left = Math.max(pad, Math.min(pos.left, window.innerWidth - box.width - pad)) + 'px';
@@ -24846,10 +24900,8 @@ var demoController = (function () {
     );
   }
 
-  function stepObject() {
-    var ev = objectEvent();
-    if (!ev) return false;
-    var text = say('demoStep4', 'Here is an object found by researchers. You will be able to click on it to learn more.');
+  /** The object and its milestone, alone on the map and on the timeline. */
+  function showObject(ev) {
     setTime(ev.time);
     showOnlyMilestone(ev);
     centreSmallMap(ev.lng, ev.lat);
@@ -24857,52 +24909,68 @@ var demoController = (function () {
     var onMap = spotlight(eventMapEl(ev.id), 'demo-artifact-spotlight');
     var onBand = spotlight(eventBandEl(ev.id), 'demo-artifact-spotlight');
     spotlight(onBand, 'demo-event-keep');
-    placeTooltip(
-      text,
-      [onMap, onBand],
-      'object'
-    );
+    return [onMap, onBand];
+  }
+
+  function stepObject() {
+    var ev = objectEvent();
+    if (!ev) return false;
+    var text = say('demoStep4', 'Here is an object found by researchers. You will be able to click on it to learn more.');
+    placeTooltip(text, showObject(ev), 'object');
+  }
+
+  /** The card that a click on the object opens, and its headphones. It is shown, not used: it takes no focus and no click. */
+  function stepCard() {
+    var ev = objectEvent();
+    if (!ev) return false;
+    var text = say('demoStepCard', 'Its card will open. Press the headphones to listen to it.');
+    var onBand = showObject(ev)[1];
+    cardEl().inert = true;
+    showEventTooltipPinned(ev, onBand);
+    placeTooltip(text, [spotlight(cardEl().querySelector('.tell-species'), 'demo-btn-spotlight')], 'card');
   }
 
   function stepPanel() {
     var text = isMobileViewport()
-      ? say('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.')
-      : say('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story.');
+      ? say('demoStep5Phone', 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story. On the map, the circles show where researchers found its traces.')
+      : say('demoStep5', 'Here you will discover each species: its height, its likely appearance and its story. On the map, the circles show where researchers found its traces.');
     showOnlyMilestone(null);
+    centreSmallMap(35, 24); // the object step came close to one place: show the circles around it again
     setTimelineViewMode('simple');
     if (isMobileViewport()) {
       // On a phone the panel is behind an icon: show the icon, and stay on the map.
       placeTooltip(
         text,
-        [spotlight(document.getElementById('tab-detail'), 'demo-tab-spotlight')],
+        [spotlight(document.getElementById('tab-detail'), 'demo-tab-spotlight')].concat(siteCircles()),
         'tab'
       );
       return;
     }
     placeTooltip(
       text,
-      [spotlight(document.getElementById('side-panel'), 'demo-panel-spotlight')],
+      [spotlight(document.getElementById('side-panel'), 'demo-panel-spotlight')].concat(siteCircles()),
       'panel'
     );
   }
 
-  function stepViews() {
-    setTimelineViewMode('simple');
+  /** One bubble per view: its sentence, its button and its rows begin and end together. */
+  function stepView(mode, key, fallback) {
+    var text = say(key, fallback);
     document.documentElement.classList.add('demo-all-lanes');
-    var text = say('demoStepViews', 'The Discovery view will tell a short story. The Hominins view will tell the story of each species. The Homo sapiens view will follow our own species, region by region.');
-    var simple = document.getElementById('timeline-view-mode-simple');
-    var detailed = document.getElementById('timeline-view-mode-detailed');
-    placeTooltip(text, [spotlight(simple, 'demo-btn-spotlight')], 'header');
-    // Turn the detailed view on when its sentence begins.
-    addTimer(function () {
-      setTimelineViewMode('detailed');
-      simple.classList.remove('demo-btn-spotlight');
-      layOutBubble([spotlight(detailed, 'demo-btn-spotlight')], 'header');
-    }, readingTime(text) / 3);
-    addTimer(function () {
-      detailed.classList.remove('demo-btn-spotlight');
-      layOutBubble([spotlight(document.getElementById('timeline-view-mode-sapiens'), 'demo-btn-spotlight')], 'header');
-    }, readingTime(text) * 2 / 3);
+    setTimelineViewMode(mode);
+    placeTooltip(text, [spotlight(document.getElementById('timeline-view-mode-' + mode), 'demo-btn-spotlight')], 'header');
+  }
+
+  function stepViewDiscovery() {
+    stepView('simple', 'demoStepViewSimple', 'The Discovery view will tell a short story.');
+  }
+
+  function stepViewHominins() {
+    stepView('detailed', 'demoStepViewDetailed', 'The Hominins view will tell the story of each species.');
+  }
+
+  function stepViewSapiens() {
+    stepView('sapiens', 'demoStepViewSapiens', 'The Homo sapiens view will follow our own species, region by region.');
   }
 
   function stepVoice() {
@@ -25078,7 +25146,7 @@ var demoController = (function () {
     state.snapshot = snapshotApp();
     state.active = true;
     state.phase = 'steps';
-    state.steps = [stepSpecies, stepTravel, stepObject, stepPanel, stepViews, stepVoice, stepMenu];
+    state.steps = [stepSpecies, stepTravel, stepObject, stepCard, stepPanel, stepViewDiscovery, stepViewHominins, stepViewSapiens, stepVoice, stepMenu];
     var ov = overlay();
     if (ov) ov.hidden = false;
     var fin = finaleEl();
@@ -25654,11 +25722,14 @@ const TRANSLATIONS = {
         demoStep1: 'This is Homo sapiens, our own species. Its story begins in Africa.',
         demoStep2: 'The timeline will take you through time. The arrows on the map will show you the movements.',
         demoStep4: 'Here is an object found by researchers. You will be able to click on it to learn more.',
-        demoStepViews: 'The Discovery view will tell a short story. The Hominins view will tell the story of each species. The Homo sapiens view will follow our own species, region by region.',
+        demoStepCard: 'Its card will open. Press the headphones to listen to it.',
+        demoStepViewSimple: 'The Discovery view will tell a short story.',
+        demoStepViewDetailed: 'The Hominins view will tell the story of each species.',
+        demoStepViewSapiens: 'The Homo sapiens view will follow our own species, region by region.',
         demoStepVoice: 'This button will turn the voice on or off.',
         demoStepMenu: 'This button will open the menu. Under “Tutorial”, you will be able to watch this introduction again, or play one of the three stories.',
-        demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story.',
-        demoStep5: 'Here you will discover each species: its height, its likely appearance and its story.',
+        demoStep5Phone: 'At the bottom, this icon will open the page of each species: its height, its likely appearance and its story. On the map, the circles show where researchers found its traces.',
+        demoStep5: 'Here you will discover each species: its height, its likely appearance and its story. On the map, the circles show where researchers found its traces.',
         demoFinale: 'Now it is your turn! Meet each species, discover when it lived and where it went.',
       }
     }
@@ -25915,11 +25986,14 @@ const TRANSLATIONS = {
         demoStep1: 'Voici Homo sapiens, notre espèce. Son histoire commence en Afrique.',
         demoStep2: 'La frise vous fera voyager dans le temps. Sur la carte, les flèches vous montreront les déplacements.',
         demoStep4: 'Voici un objet retrouvé par les chercheurs. Vous pourrez cliquer dessus pour en savoir plus.',
-        demoStepViews: 'La vue Découverte fera un récit court. La vue Hominines racontera chaque espèce. La vue Homo sapiens suivra notre espèce, région par région.',
+        demoStepCard: 'Sa fiche s’ouvrira. Appuyez sur le casque pour l’écouter.',
+        demoStepViewSimple: 'La vue Découverte fera un récit court.',
+        demoStepViewDetailed: 'La vue Hominines racontera chaque espèce.',
+        demoStepViewSapiens: 'La vue Homo sapiens suivra notre espèce, région par région.',
         demoStepVoice: 'Ce bouton coupera ou remettra la voix.',
         demoStepMenu: 'Ce bouton ouvrira le menu. Dans « Tutoriel », vous pourrez revoir cette découverte, ou lancer l’un des trois récits.',
-        demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire.',
-        demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire.',
+        demoStep5Phone: 'En bas, cette icône vous ouvrira la fiche de chaque espèce : sa taille, son apparence supposée et son histoire. Sur la carte, les ronds montrent où les chercheurs ont retrouvé ses traces.',
+        demoStep5: 'Ici, vous découvrirez chaque espèce : sa taille, son apparence supposée et son histoire. Sur la carte, les ronds montrent où les chercheurs ont retrouvé ses traces.',
         demoFinale: 'À vous maintenant ! Découvrez chaque espèce, son époque et ses déplacements.',
       }
     }
