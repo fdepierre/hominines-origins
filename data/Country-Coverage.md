@@ -127,7 +127,7 @@ When a milestone or a site is added to a reference document, change the status o
 | Iran | In the references | Chronology: `ganj-dareh`. Species reference: section 7e (Zagros). |
 | Iraq | In the references | Chronology: `ur`. Species reference: section 5 (Shanidar). |
 | Israel | In the references | Chronology: `burial-tinshemet`. Species reference: section 7b (Skhul, Qafzeh); section 7b2 (Manot). |
-| Jordan | Found, not yet added | To read: Zarqa Valley: Scardia et al. 2019, [10.1016/j.quascirev.2019.06.007](https://doi.org/10.1016/j.quascirev.2019.06.007); Jurf ed Darawish: Mischke et al. 2021, [10.3389/feart.2021.722435](https://doi.org/10.3389/feart.2021.722435); Shubayqa: Arranz-Otaegui et al. 2018, [10.1073/pnas.1801071115](https://doi.org/10.1073/pnas.1801071115). |
+| Jordan | In the references | Chronology: `zarqa-valley`. To read: Jurf ed Darawish: Mischke et al. 2021, [10.3389/feart.2021.722435](https://doi.org/10.3389/feart.2021.722435); Shubayqa: Arranz-Otaegui et al. 2018, [10.1073/pnas.1801071115](https://doi.org/10.1073/pnas.1801071115). |
 | Kuwait | Found, not yet added | To read: Rose 2010, [10.1086/657397](https://doi.org/10.1086/657397). |
 | Lebanon | In the references | Species reference: “First known presence of *Homo sapiens* by region” (Ksâr ‘Akil). |
 | Oman | Found, not yet added | To read: Aybut Al Auwal: Rose et al. 2011, [10.1371/journal.pone.0028239](https://doi.org/10.1371/journal.pone.0028239); Hilbert et al. 2015, [10.3406/paleo.2015.5674](https://doi.org/10.3406/paleo.2015.5674). |
