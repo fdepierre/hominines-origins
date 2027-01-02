@@ -10,6 +10,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { launch, loadApp, setTime, assert, assertSoft, getStats, resetStats,
         BOLD, CYAN, GREEN, RED, RESET } = require('./utils/harness');
 
@@ -70,6 +71,33 @@ async function runUnitTests() {
       const expected = `sha384-${crypto.createHash('sha384').update(bytes).digest('base64')}`;
       assert(integrity === expected, `${file}: SRI hash in app/index.html matches the npm package (${expected})`);
     }
+  });
+
+  await test('Text version: up to date, readable without JavaScript, and in the menu', async () => {
+    const root = path.resolve(__dirname, '..');
+    const check = spawnSync(process.execPath, [path.join(root, 'scripts', 'sync_text_version.js'), '--check'], { encoding: 'utf8' });
+    assert(check.status === 0, `scripts/sync_text_version.js --check passes (${(check.stderr || check.stdout).trim()})`);
+
+    // Some tools read only the beginning of a page: the text comes before the application script
+    const html = fs.readFileSync(path.join(root, 'app', 'index.html'), 'utf8');
+    const served = html.slice(0, html.indexOf('// APPLICATION SCRIPT'));
+    const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const items = (file) => JSON.parse(fs.readFileSync(file, 'utf8')).itemListElement;
+    const expected = items(EVENTS_JSON_PATH)
+      .concat(items(SPECIES_JSON_PATH).filter((s) => !s['@id'].startsWith('sapiens-')));
+    const missing = expected.filter((x) => !served.includes(escape(x['hominin:plainText'].en)) || !served.includes(escape(x['hominin:plainOpen'].en)));
+    assert(missing.length === 0, `Every milestone and species is in the served page (missing: ${missing.map((x) => x['@id']).join(', ') || 'none'})`);
+
+    const st = await page.evaluate(() => {
+      const text = document.getElementById('text-version');
+      return {
+        inMenu: document.getElementById('burger-panel-body').contains(text),
+        folded: [...text.querySelectorAll('details')].every((d) => !d.open),
+        regions: REGIONAL_LANES.filter((r) => ![...text.querySelectorAll('h3')].some((h) => h.textContent === r.laneLabel.en)).map((r) => r.id),
+      };
+    });
+    assert(st.inMenu && st.folded, `The text version is in the menu, folded (${JSON.stringify(st)})`);
+    assert(st.regions.length === 0, `Every region has its text (missing: ${st.regions.join(', ') || 'none'})`);
   });
 
   await test('Stable data-testid hooks exist for automation', async () => {

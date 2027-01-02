@@ -1,0 +1,192 @@
+#!/usr/bin/env node
+/**
+ * Write the text version of the catalogue into app/index.html, in plain English HTML.
+ *
+ * Why: the cards are drawn by JavaScript. Many AI assistants and search tools read the page without running it, so
+ * without this block they find no species and no milestone. Readers open the same text in the menu.
+ *
+ * Sources, nothing else: app/data/species.json, app/data/events.json, and the texts that live in app/index.html
+ * (REGIONAL_LANES, SAPIENS_PERIODS, COMMON_SAPIENS_CARD, REGION_CARDS, TRANSLATIONS). No sentence about the science is
+ * written here. Homo sapiens is told as in the app: one common card and one card per region, all built in the same way.
+ *
+ * Usage:
+ *   node scripts/sync_text_version.js          # write the block
+ *   node scripts/sync_text_version.js --check  # exit 0 if up to date, 1 if not (never writes)
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..');
+const INDEX_HTML = path.join(ROOT, 'app', 'index.html');
+const BEGIN = '<!-- === BEGIN_TEXT_VERSION === -->';
+const END = '<!-- === END_TEXT_VERSION === -->';
+const APP_CONSTS = ['REGIONAL_LANES', 'SAPIENS_PERIODS', 'COMMON_SAPIENS_CARD', 'REGION_CARDS', 'TRANSLATIONS'];
+
+function readItems(name) {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'app', 'data', name), 'utf8')).itemListElement;
+}
+
+/** The literal of `const NAME = …;`, which ends at the first line that closes it at the margin. */
+function readConst(html, name) {
+  const found = [...html.matchAll(new RegExp(`^const ${name} = ([\\s\\S]*?^[\\]}]);`, 'gm'))];
+  if (found.length !== 1) throw new Error(`const ${name} missing or not unique in app/index.html`);
+  // Colours named in REGIONAL_LANES: not written in the text
+  return vm.runInNewContext(`(${found[0][1]})`, { REGION_SKIN_DARK: null, REGION_SKIN_MEDIUM: null });
+}
+
+function build(html) {
+  const app = Object.fromEntries(APP_CONSTS.map((name) => [name, readConst(html, name)]));
+  const ui = app.TRANSLATIONS.en.translation ? app.TRANSLATIONS.en.translation.ui : app.TRANSLATIONS.en.ui;
+  const T = (key) => {
+    if (!ui[key]) throw new Error(`TRANSLATIONS.en has no "${key}"`);
+    return ui[key];
+  };
+  const en = (v) => (v && typeof v === 'object' ? v.en : v) || '';
+  const E = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const p = (text) => (text ? `<p>${E(text)}</p>` : '');
+  const h = (level, text) => `<h${level}>${E(text)}</h${level}>`;
+  const ul = (items) => (items.length ? `<ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>` : '');
+  const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // Same wording as plainYears(), movementDateText() and certaintyDebateLevelLabel() in the app
+  const years = (t) => {
+    const y = Math.abs(t);
+    return y >= 1e6
+      ? T(y < 1.95e6 ? 'plainMillionYearsOne' : 'plainMillionYears').replace('{n}', (Math.round(y / 1e5) / 10).toLocaleString('en-GB'))
+      : T('plainYears').replace('{n}', y.toLocaleString('en-GB'));
+  };
+  const range = (a, b) => T('plainFromTo').replace('{a}', years(a)).replace('{b}', years(b));
+  const moveDate = (m) => {
+    const all = [...new Set([m['hominin:dateFrom'], m['hominin:dateTo']].map(Math.abs))];
+    const million = Math.min(...all) >= 1e6;
+    return T(million ? 'movementMillionYears' : 'movementYears')
+      .replace('{n}', all.map((y) => (million ? y / 1e6 : y).toLocaleString('en-GB')).join('–'));
+  };
+  const LEVELS = {
+    STRONG_CONSENSUS: 'certaintyLegendStrong', MODERATE_CONSENSUS: 'certaintyLegendModerate',
+    ACTIVE_DEBATE: 'certaintyLegendDebate', SPECULATIVE_HYPOTHESIS: 'certaintyLegendSpeculative',
+  };
+  const sure = (level, evidence) => {
+    if (level === 'UNASSESSED') return T('cardNotAssessed') + '.';
+    if (!LEVELS[level]) throw new Error(`Unknown debate level ${level}`);
+    const type = evidence === 'UNASSESSED' ? T('uncertaintyEvid_UNASSESSED') : T('certaintyEvidShort_' + evidence) + '.';
+    return `${T('evidenceDebate')}: ${T(LEVELS[level])}. ${T('evidenceType')}: ${type}`;
+  };
+  const articles = (list) => (list.length ? p(T('evidenceSources') + ':') + ul(list.map((src) => {
+    const m = /\b10\.\d{4,9}\/\S+/.exec(src);
+    if (!m) return E(src);
+    return `${E(src.replace(m[0], '').trim())} <a href="https://doi.org/${E(m[0])}" target="_blank" translate="no">${E(m[0])}</a>`;
+  })) : '');
+  const site = (x) => E(en(x.name) + (en(x.note) ? ' — ' + en(x.note) : ''));
+  const movement = (m) => h(5, en(m.label)) + p(moveDate(m)) + p(en(m.note)) +
+    p(sure(m['hominin:debateLevel'], m['hominin:evidenceType'])) + articles(m['hominin:sources'] || []);
+  const facts = (list) => ul(list.map((f) => p(en(f)) + p(sure(f.level, f.evidence)) + articles(f.sources)));
+
+  const species = readItems('species.json');
+  const events = readItems('events.json');
+  const isSapiens = (s) => s['@id'].startsWith('sapiens-');
+
+  /** Without its sign, and only when it says more than the type of evidence. */
+  const certLabel = (s) => {
+    const label = en(s['hominin:pigmentationCertLabel']).replace(/^[^\p{L}]+/u, '');
+    return label.toLowerCase() === T('certaintyEvidShort_' + s['hominin:pigmentationEvidenceType']) ? '' : label;
+  };
+  const speciesText = (s) => {
+    const get = (key) => s['hominin:' + key];
+    const refs = get('references') || [];
+    const topics = { pigmentation: 'plainTopicPigmentation', taxonomy: 'plainTopicTaxonomy', behavior: 'plainTopicBehavior' };
+    const body = {
+      pigmentation: p(certLabel(s)) + ul([
+        ['certaintySkin', 'skinDesc'], ['certaintyEyes', 'eyesDesc'], ['certaintyHair', 'hairDesc'],
+      ].map(([label, key]) => E(`${T(label)}: ${en(get(key))}`))),
+      taxonomy: p(en(get('taxonomyUncertaintyNote'))) + p(T('certaintySites') + ':') + ul((get('fossilSites') || []).map(site)),
+      behavior: p(en(get('behaviorUncertaintyNote'))) + ul((get('tools') || []).map((x) => E(en(x)))),
+    };
+    const genetic = get('pigmentationEvidenceType') === 'INDIRECT_DATA' && get('pigmentationCertainty') === 'genetic';
+    const sizes = [
+      ['heightM', 'heightM'], ['heightF', 'heightF'], [get('weightF') === undefined ? 'weightBoth' : 'weightM', 'weightM'],
+      ['weightF', 'weightF'], ['brainVol', 'brain'],
+    ].filter(([, key]) => get(key) !== undefined);
+    return `<article><h3><span translate="no">${E(s['taxon:scientificName'])}</span>: ${E(en(s.name))}</h3>` +
+      p(range(get('periodStart'), get('periodEnd')) + '.') +
+      p(en(get('plainText'))) + p(`${T('plainOpenTitle')} ${en(get('plainOpen'))}`) +
+      ul(sizes.map(([label, key]) => E(`${T(label)}: ${en(get(key))}`))) +
+      Object.keys(topics).map((t) => h(4, T(topics[t])) +
+        p(sure(get(t + 'DebateLevel'), t === 'pigmentation' && genetic ? 'GENETIC' : get(t + 'EvidenceType'))) + body[t] +
+        articles(refs.filter((r) => r['hominin:supports'] === t).map((r) => r.name))).join('') +
+      h(4, T('movementsTitle')) + ((get('migrations') || []).map(movement).join('') || p(T('movementsNone'))) +
+      (en(get('debate')) ? h(4, T('debateSection')) + p(en(get('debate'))) : '') +
+      articles(refs.filter((r) => !topics[r['hominin:supports']]).map((r) => r.name)) + '</article>';
+  };
+
+  const periodFrom = (period) => T('periodFrom').replace('{a}', years(period.start)) + '.';
+  const commonText = () => `<article><h3>${E(T('commonCardSub'))}</h3>` + app.SAPIENS_PERIODS.map((period) => {
+    const card = app.COMMON_SAPIENS_CARD[period.id];
+    return h(4, en(period.name)) + p(periodFrom(period)) + p(en(period.story)) +
+      p(`${T('skinLabel')}: ${en(card.skin)}`) + facts(card.facts);
+  }).join('') + p(T('periodOverlap')) + '</article>';
+
+  /** As regionLifeText() in the app: the scenes of the region, then what its card adds or says instead. */
+  const lifeText = (id, period) => {
+    const own = app.REGION_CARDS[id].life[period.id];
+    if (own && !own.more) return en(own);
+    return period.scenes.filter((x) => x.region === id).map(en).concat(own ? [en(own.more)] : []).join(' ');
+  };
+  const lanes = app.REGIONAL_LANES.slice().sort((a, b) => en(a.laneLabel).localeCompare(en(b.laneLabel), 'en'));
+  const regionText = (lane) => {
+    const card = app.REGION_CARDS[lane.id];
+    return `<article><h3>${E(en(lane.laneLabel))}</h3>` + p(en(card.places)) +
+      h(4, T('cardFirst')) + p(en(card.first)) +
+      h(4, T('cardLife')) + ul(app.SAPIENS_PERIODS.map((period) => E(`${en(period.name)}: ${lifeText(lane.id, period)}`))) +
+      h(4, T('cardFacts')) + facts(card.facts) + h(4, T('cardMissing')) + p(en(card.missing)) + '</article>';
+  };
+  const sapiensMoves = species.filter(isSapiens).flatMap((s) => s['hominin:migrations'] || [])
+    .sort((a, b) => a['hominin:dateFrom'] - b['hominin:dateFrom']);
+
+  const regionNames = Object.fromEntries(app.REGIONAL_LANES.map((lane) => [lane.id, en(lane.laneLabel)]));
+  const eventText = (ev) => {
+    const get = (key) => ev['hominin:' + key];
+    const category = get('category');
+    const level = get('debateLevel');
+    return `<article>${h(3, en(get('plainTitle')))}` +
+      p([T('plainAbout').replace('{t}', years(get('dateYearsBP'))), ev.location.name, regionNames[get('region')],
+        T('cat' + capital(category))].filter(Boolean).join('. ') + '.') +
+      p(en(get('plainText'))) + p(`${T('plainAgree_' + level)} ${en(get('plainOpen'))}`) +
+      p(`${en(ev.name)}. ${en(ev.description)}`) + p(en(get('uncertaintyNote'))) +
+      p(sure(level, get('evidenceType'))) + articles(get('dateReference').split(/;\s*/)) + '</article>';
+  };
+
+  const part = (key, inner) => `<details><summary data-i18n-text="${key}">${E(T(key))}</summary>\n<div lang="en">\n${inner.join('\n')}\n</div></details>`;
+  return [
+    '<section id="text-version" class="burger-reading" data-testid="text-version" aria-labelledby="text-version-title">',
+    `<h2 class="burger-section-title" id="text-version-title" data-i18n-text="textVersionTitle">${E(T('textVersionTitle'))}</h2>`,
+    `<p data-i18n-text="textVersionNote">${E(T('textVersionNote'))}</p>`,
+    part('textVersionSpecies', species.filter((s) => !isSapiens(s))
+      .sort((a, b) => a['hominin:periodStart'] - b['hominin:periodStart']).map(speciesText)),
+    part('textVersionSapiens', [commonText()].concat(lanes.map(regionText),
+      `<article>${h(3, T('textVersionMoves'))}${sapiensMoves.map(movement).join('')}</article>`)),
+    part('textVersionEvents', events.slice().sort((a, b) => a['hominin:dateYearsBP'] - b['hominin:dateYearsBP']).map(eventText)),
+    '</section>',
+  ].join('\n');
+}
+
+function main() {
+  const html = fs.readFileSync(INDEX_HTML, 'utf8');
+  if (html.split(BEGIN).length !== 2 || html.split(END).length !== 2 || html.indexOf(END) < html.indexOf(BEGIN)) {
+    throw new Error('text version markers missing or not unique in app/index.html');
+  }
+  const next = html.slice(0, html.indexOf(BEGIN) + BEGIN.length) + '\n' + build(html) + '\n' + html.slice(html.indexOf(END));
+  if (next === html) {
+    console.log('OK — the text version matches the catalogue.');
+  } else if (process.argv.includes('--check')) {
+    console.error('DIVERGE: the text version in app/index.html is out of date.\nRun `node scripts/sync_text_version.js` to rewrite it.');
+    process.exitCode = 1;
+  } else {
+    fs.writeFileSync(INDEX_HTML, next);
+    console.log('OK — text version rewritten.');
+  }
+}
+
+main();

@@ -37,6 +37,7 @@ When updating data:
 - Add or update the DOI reference and evidence / debate notes in the relevant English file under `data/`
 - Mirror substantive changes in `app/data/` (`species.json`, `events.json`) — that is what the app loads at runtime
 - After any change to `app/data/*.json`, run `python scripts/sync_embedded.py`. It regenerates the `_EMBEDDED_*` blobs in `app/index.html`; never edit them by hand, CI fails when they differ
+- After the same change, or a change to the region and period texts in `app/index.html`, run `node scripts/sync_text_version.js`. It rewrites the text version of the menu, which AI assistants can read; never edit it by hand, a unit test fails when it differs
 - After any change to `README.md`, `data/README.md` or the two reference documents, run `python scripts/sync_docs.py`. It regenerates `app/docs/`; never edit those copies by hand
 - Set the two uncertainty axes separately, with the definitions in [`README.md`](README.md#uncertainty-axes): the **debate level** (do specialists agree?) and the **evidence type** (what does the claim rest on?). Indirect evidence does not by itself mean an active debate
 - When you hesitate between two debate levels, take the less affirmative one and say so in the pull request
@@ -143,6 +144,7 @@ French stays in the bundled French text of the app (see [Translations](#2-transl
 
 - [ ] Tests pass: `node tests/run-all.js`
 - [ ] Data lineage intact: `python scripts/sync_embedded.py --check`
+- [ ] Text version up to date: `node scripts/sync_text_version.js --check`
 - [ ] Published editorial copies: `python scripts/sync_docs.py --check`
 - [ ] Markdown↔JSON correspondence: `python scripts/check_md_json.py`
 - [ ] Citations verified: `python scripts/check_dois.py`
