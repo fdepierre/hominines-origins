@@ -89,6 +89,9 @@ async function runUnitTests() {
     const regions = await page.evaluate(() => REGIONAL_LANES.map((r) => r.id));
     const untold = regions.filter((id) => !text.includes(`<article id="${id}">`));
     assert(untold.length === 0, `Every region is in text.html (missing: ${untold.join(', ') || 'none'})`);
+    const unnamed = items(SPECIES_JSON_PATH).filter((s) => !s['@id'].startsWith('sapiens-')).map((s) => s['taxon:scientificName'])
+      .filter((name) => !text.includes(`<p>${name} lived between about `) || !text.includes(`<p>What is still unsettled about ${name}: `));
+    assert(unnamed.length === 0, `Dates and reservations name their species (missing: ${unnamed.join(', ') || 'none'})`);
     const ids = [...text.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
     assert(new Set(ids).size === ids.length, 'Every id of text.html is unique');
 

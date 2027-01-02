@@ -9,6 +9,9 @@
  * (REGIONAL_LANES, SAPIENS_PERIODS, COMMON_SAPIENS_CARD, REGION_CARDS, TRANSLATIONS). No sentence about the science is
  * written here. Homo sapiens is told as in the app: one common card and one card per region, all built in the same way.
  *
+ * These tools often quote one sentence alone. So the sentences built here (dates, sizes, colours, levels of debate) name
+ * their species, region or milestone, and a reservation never stands without the name of what it is about.
+ *
  * Usage:
  *   node scripts/sync_text_version.js          # write app/text.html
  *   node scripts/sync_text_version.js --check  # exit 0 if up to date, 1 if not (never writes)
@@ -57,7 +60,11 @@ function build(html) {
       ? T(y < 1.95e6 ? 'plainMillionYearsOne' : 'plainMillionYears').replace('{n}', (Math.round(y / 1e5) / 10).toLocaleString('en-GB'))
       : T('plainYears').replace('{n}', y.toLocaleString('en-GB'));
   };
-  const range = (a, b) => T('plainFromTo').replace('{a}', years(a)).replace('{b}', years(b));
+  const between = (a, b) => {
+    const unit = (t) => years(t).replace(/^[\d.,]+/, '');
+    const from = unit(a) === unit(b) ? years(a).slice(0, -unit(a).length) : years(a).replace(/ years$/, '');
+    return `between about ${from} and ${years(b)} ago`;
+  };
   const moveDate = (m) => {
     const all = [...new Set([m['hominin:dateFrom'], m['hominin:dateTo']].map(Math.abs))];
     const million = Math.min(...all) >= 1e6;
@@ -68,21 +75,22 @@ function build(html) {
     STRONG_CONSENSUS: 'certaintyLegendStrong', MODERATE_CONSENSUS: 'certaintyLegendModerate',
     ACTIVE_DEBATE: 'certaintyLegendDebate', SPECULATIVE_HYPOTHESIS: 'certaintyLegendSpeculative',
   };
-  const sure = (level, evidence) => {
-    if (level === 'UNASSESSED') return T('cardNotAssessed') + '.';
+  const sure = (level, evidence, about) => {
+    const of = about ? ` (${about})` : '';
+    if (level === 'UNASSESSED') return `${T('cardNotAssessed')}${of}.`;
     if (!LEVELS[level]) throw new Error(`Unknown debate level ${level}`);
     const type = evidence === 'UNASSESSED' ? T('uncertaintyEvid_UNASSESSED') : T('certaintyEvidShort_' + evidence) + '.';
-    return `${T('evidenceDebate')}: ${T(LEVELS[level])}. ${T('evidenceType')}: ${type}`;
+    return `${T('evidenceDebate')}${of}: ${T(LEVELS[level])}. ${T('evidenceType')}: ${type}`;
   };
-  const articles = (list) => (list.length ? p(T('evidenceSources') + ':') + ul(list.map((src) => {
+  const articles = (list, about) => (list.length ? p(T('evidenceSources') + (about ? ` (${about})` : '') + ':') + ul(list.map((src) => {
     const m = /\b10\.\d{4,9}\/\S+/.exec(src);
     if (!m) return E(src);
     return `${E(src.replace(m[0], '').trim())} <a href="https://doi.org/${E(m[0])}" translate="no">${E(m[0])}</a>`;
   })) : '');
   const site = (x) => E(en(x.name) + (en(x.note) ? ' — ' + en(x.note) : ''));
-  const movement = (m) => h(5, en(m.label)) + p(moveDate(m)) + p(en(m.note)) +
-    p(sure(m['hominin:debateLevel'], m['hominin:evidenceType'])) + articles(m['hominin:sources'] || []);
-  const facts = (list) => ul(list.map((f) => p(en(f)) + p(sure(f.level, f.evidence)) + articles(f.sources)));
+  const movement = (who) => (m) => h(5, en(m.label)) + p(`Movement of ${who}, ${en(m.label)}: ${moveDate(m)}. ${en(m.note)}`) +
+    p(sure(m['hominin:debateLevel'], m['hominin:evidenceType'], `${who}, ${en(m.label)}`)) + articles(m['hominin:sources'] || []);
+  const facts = (list) => ul(list.map((f) => p(`${en(f)} (${sure(f.level, f.evidence)})`) + articles(f.sources)));
 
   const species = readItems('species.json');
   const events = readItems('events.json');
@@ -96,13 +104,18 @@ function build(html) {
   const speciesText = (s) => {
     const get = (key) => s['hominin:' + key];
     const refs = get('references') || [];
-    const topics = { pigmentation: 'plainTopicPigmentation', taxonomy: 'plainTopicTaxonomy', behavior: 'plainTopicBehavior' };
+    const name = s['taxon:scientificName'];
+    const assumed = get('pigmentationEvidenceType') === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed') : '';
+    const note = (label, text) => (text ? p(`${label} of ${name}: ${text}`) : '');
+    const topics = { pigmentation: 'Skin, eyes and hair', taxonomy: 'Name and classification', behavior: 'Way of life' };
     const body = {
-      pigmentation: p(certLabel(s)) + ul([
+      pigmentation: note('Colours', certLabel(s)) + ul([
         ['certaintySkin', 'skinDesc'], ['certaintyEyes', 'eyesDesc'], ['certaintyHair', 'hairDesc'],
-      ].map(([label, key]) => E(`${T(label)}: ${en(get(key))}`))),
-      taxonomy: p(en(get('taxonomyUncertaintyNote'))) + p(T('certaintySites') + ':') + ul((get('fossilSites') || []).map(site)),
-      behavior: p(en(get('behaviorUncertaintyNote'))) + ul((get('tools') || []).map((x) => E(en(x)))),
+      ].map(([label, key]) => E(`${T(label)} of ${name}${assumed}: ${en(get(key))}`))),
+      taxonomy: note('Classification', en(get('taxonomyUncertaintyNote'))) +
+        p(`${T('certaintySites')} of ${name}:`) + ul((get('fossilSites') || []).map(site)),
+      behavior: note('Way of life', en(get('behaviorUncertaintyNote'))) +
+        p(`Tools and behaviour of ${name}:`) + ul((get('tools') || []).map((x) => E(en(x)))),
     };
     const genetic = get('pigmentationEvidenceType') === 'INDIRECT_DATA' && get('pigmentationCertainty') === 'genetic';
     const sizes = [
@@ -110,22 +123,22 @@ function build(html) {
       ['weightF', 'weightF'], ['brainVol', 'brain'],
     ].filter(([, key]) => get(key) !== undefined);
     return `<article id="${s['@id']}"><h3><span translate="no">${E(s['taxon:scientificName'])}</span>: ${E(en(s.name))}</h3>` +
-      p(range(get('periodStart'), get('periodEnd')) + '.') +
-      p(en(get('plainText'))) + p(`${T('plainOpenTitle')} ${en(get('plainOpen'))}`) +
-      ul(sizes.map(([label, key]) => E(`${T(label)}: ${en(get(key))}`))) +
-      Object.keys(topics).map((t) => h(4, T(topics[t])) +
-        p(sure(get(t + 'DebateLevel'), t === 'pigmentation' && genetic ? 'GENETIC' : get(t + 'EvidenceType'))) + body[t] +
+      p(`${name} lived ${between(get('periodStart'), get('periodEnd'))}.`) +
+      p(en(get('plainText'))) + p(`What is still unsettled about ${name}: ${en(get('plainOpen'))}`) +
+      ul(sizes.map(([label, key]) => E(`${T(label)} of ${name}: ${en(get(key))}`))) +
+      Object.keys(topics).map((t) => h(4, `${topics[t]} of ${name}`) +
+        p(sure(get(t + 'DebateLevel'), t === 'pigmentation' && genetic ? 'GENETIC' : get(t + 'EvidenceType'), `${name}, ${topics[t].toLowerCase()}`)) + body[t] +
         articles(refs.filter((r) => r['hominin:supports'] === t).map((r) => r.name))).join('') +
-      h(4, T('movementsTitle')) + ((get('migrations') || []).map(movement).join('') || p(T('movementsNone'))) +
-      (en(get('debate')) ? h(4, T('debateSection')) + p(en(get('debate'))) : '') +
+      h(4, `Documented movements of ${name}`) + ((get('migrations') || []).map(movement(name)).join('') || p(`${name}: ${T('movementsNone')}`)) +
+      (en(get('debate')) ? h(4, T('debateSection')) + p(`${T('debateSection')} about ${name}: ${en(get('debate'))}`) : '') +
       articles(refs.filter((r) => !topics[r['hominin:supports']]).map((r) => r.name)) + '</article>';
   };
 
   const periodFrom = (period) => T('periodFrom').replace('{a}', years(period.start)) + '.';
   const commonText = () => `<article id="homo-sapiens"><h3>${E(T('commonCardSub'))}</h3>` + app.SAPIENS_PERIODS.map((period) => {
     const card = app.COMMON_SAPIENS_CARD[period.id];
-    return h(4, en(period.name)) + p(periodFrom(period)) + p(en(period.story)) +
-      p(`${T('skinLabel')}: ${en(card.skin)}`) + facts(card.facts);
+    return h(4, en(period.name)) + p(`“${en(period.name)}”: this period of Homo sapiens b${periodFrom(period).slice(1)}`) + p(en(period.story)) +
+      p(`${T('skinLabel')} of Homo sapiens in the period “${en(period.name)}”: ${en(card.skin)}`) + facts(card.facts);
   }).join('') + p(T('periodOverlap')) + '</article>';
 
   /** As regionLifeText() in the app: the scenes of the region, then what its card adds or says instead. */
@@ -139,8 +152,8 @@ function build(html) {
     const card = app.REGION_CARDS[lane.id];
     return `<article id="${lane.id}"><h3>${E(en(lane.laneLabel))}</h3>` + p(en(card.places)) +
       h(4, T('cardFirst')) + p(en(card.first)) +
-      h(4, T('cardLife')) + ul(app.SAPIENS_PERIODS.map((period) => E(`${en(period.name)}: ${lifeText(lane.id, period)}`))) +
-      h(4, T('cardFacts')) + facts(card.facts) + h(4, T('cardMissing')) + p(en(card.missing)) + '</article>';
+      h(4, T('cardLife')) + ul(app.SAPIENS_PERIODS.map((period) => E(`${en(lane.laneLabel)}, “${en(period.name)}”: ${lifeText(lane.id, period)}`))) +
+      h(4, T('cardFacts')) + facts(card.facts) + h(4, `${T('cardMissing')} about ${en(lane.laneLabel)}`) + p(en(card.missing)) + '</article>';
   };
   const sapiensMoves = species.filter(isSapiens).flatMap((s) => s['hominin:migrations'] || [])
     .sort((a, b) => a['hominin:dateFrom'] - b['hominin:dateFrom']);
@@ -150,12 +163,14 @@ function build(html) {
     const get = (key) => ev['hominin:' + key];
     const category = get('category');
     const level = get('debateLevel');
-    return `<article id="milestone-${ev['@id']}">${h(3, en(get('plainTitle')))}` +
-      p([T('plainAbout').replace('{t}', years(get('dateYearsBP'))), ev.location.name, regionNames[get('region')],
-        T('cat' + capital(category))].filter(Boolean).join('. ') + '.') +
-      p(en(get('plainText'))) + p(`${T('plainAgree_' + level)} ${en(get('plainOpen'))}`) +
-      p(`${en(ev.name)}. ${en(ev.description)}`) + p(en(get('uncertaintyNote'))) +
-      p(sure(level, get('evidenceType'))) + articles(get('dateReference').split(/;\s*/)) + '</article>';
+    const title = en(get('plainTitle'));
+    return `<article id="milestone-${ev['@id']}">${h(3, title)}` +
+      p(`“${title}”: ${T('plainAbout').replace('{t}', years(get('dateYearsBP'))).replace(/^A/, 'a')}, ` +
+        [ev.location.name, regionNames[get('region')], T('cat' + capital(category))].filter(Boolean).join('. ') + '.') +
+      p(en(get('plainText'))) + p(`Debate on “${title}”: ${T('plainAgree_' + level)} ${en(get('plainOpen'))}`) +
+      p(`${en(ev.name)}. ${en(ev.description)}`) +
+      (en(get('uncertaintyNote')) ? p(`Reservation about “${title}”: ${en(get('uncertaintyNote'))}`) : '') +
+      p(sure(level, get('evidenceType'), title)) + articles(get('dateReference').split(/;\s*/)) + '</article>';
   };
 
   const others = species.filter((s) => !isSapiens(s)).sort((a, b) => a['hominin:periodStart'] - b['hominin:periodStart']);
@@ -195,7 +210,7 @@ ${[
     part('sapiens', 'We, Homo sapiens, region by region',
       links(lanes.map((lane) => [lane.id, en(lane.laneLabel)]).concat([['movements', 'Documented movements']])),
       [commonText()].concat(lanes.map(regionText),
-        `<article id="movements">${h(3, 'Documented movements of Homo sapiens')}${sapiensMoves.map(movement).join('')}</article>`)),
+        `<article id="movements">${h(3, 'Documented movements of Homo sapiens')}${sapiensMoves.map(movement('Homo sapiens')).join('')}</article>`)),
     part('milestones', 'The milestones, from the oldest to the most recent', '',
       events.slice().sort((a, b) => a['hominin:dateYearsBP'] - b['hominin:dateYearsBP']).map(eventText)),
   ].join('\n')}
