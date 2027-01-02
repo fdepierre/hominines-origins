@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
- * Write the text version of the catalogue into app/index.html, in plain English HTML.
+ * Write app/text.html, the text version of the catalogue: a light page in plain English HTML, without JavaScript.
  *
- * Why: the cards are drawn by JavaScript. Many AI assistants and search tools read the page without running it, so
- * without this block they find no species and no milestone. Readers open the same text in the menu.
+ * Why: the cards are drawn by JavaScript. Many AI assistants and search tools read a page without running it, so in
+ * index.html they find no species and no milestone. The menu, the top of index.html and the sitemap link to this page.
  *
- * Sources, nothing else: app/data/species.json, app/data/events.json, and the texts that live in app/index.html
+ * Sources of the science, nothing else: app/data/species.json, app/data/events.json, and the texts that live in app/index.html
  * (REGIONAL_LANES, SAPIENS_PERIODS, COMMON_SAPIENS_CARD, REGION_CARDS, TRANSLATIONS). No sentence about the science is
  * written here. Homo sapiens is told as in the app: one common card and one card per region, all built in the same way.
  *
  * Usage:
- *   node scripts/sync_text_version.js          # write the block
+ *   node scripts/sync_text_version.js          # write app/text.html
  *   node scripts/sync_text_version.js --check  # exit 0 if up to date, 1 if not (never writes)
  */
 'use strict';
@@ -20,8 +20,8 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..');
 const INDEX_HTML = path.join(ROOT, 'app', 'index.html');
-const BEGIN = '<!-- === BEGIN_TEXT_VERSION === -->';
-const END = '<!-- === END_TEXT_VERSION === -->';
+const TEXT_HTML = path.join(ROOT, 'app', 'text.html');
+const SITE = 'https://ho.lookingforanswers.eu/';
 const APP_CONSTS = ['REGIONAL_LANES', 'SAPIENS_PERIODS', 'COMMON_SAPIENS_CARD', 'REGION_CARDS', 'TRANSLATIONS'];
 
 function readItems(name) {
@@ -77,7 +77,7 @@ function build(html) {
   const articles = (list) => (list.length ? p(T('evidenceSources') + ':') + ul(list.map((src) => {
     const m = /\b10\.\d{4,9}\/\S+/.exec(src);
     if (!m) return E(src);
-    return `${E(src.replace(m[0], '').trim())} <a href="https://doi.org/${E(m[0])}" target="_blank" translate="no">${E(m[0])}</a>`;
+    return `${E(src.replace(m[0], '').trim())} <a href="https://doi.org/${E(m[0])}" translate="no">${E(m[0])}</a>`;
   })) : '');
   const site = (x) => E(en(x.name) + (en(x.note) ? ' — ' + en(x.note) : ''));
   const movement = (m) => h(5, en(m.label)) + p(moveDate(m)) + p(en(m.note)) +
@@ -109,7 +109,7 @@ function build(html) {
       ['heightM', 'heightM'], ['heightF', 'heightF'], [get('weightF') === undefined ? 'weightBoth' : 'weightM', 'weightM'],
       ['weightF', 'weightF'], ['brainVol', 'brain'],
     ].filter(([, key]) => get(key) !== undefined);
-    return `<article><h3><span translate="no">${E(s['taxon:scientificName'])}</span>: ${E(en(s.name))}</h3>` +
+    return `<article id="${s['@id']}"><h3><span translate="no">${E(s['taxon:scientificName'])}</span>: ${E(en(s.name))}</h3>` +
       p(range(get('periodStart'), get('periodEnd')) + '.') +
       p(en(get('plainText'))) + p(`${T('plainOpenTitle')} ${en(get('plainOpen'))}`) +
       ul(sizes.map(([label, key]) => E(`${T(label)}: ${en(get(key))}`))) +
@@ -122,7 +122,7 @@ function build(html) {
   };
 
   const periodFrom = (period) => T('periodFrom').replace('{a}', years(period.start)) + '.';
-  const commonText = () => `<article><h3>${E(T('commonCardSub'))}</h3>` + app.SAPIENS_PERIODS.map((period) => {
+  const commonText = () => `<article id="homo-sapiens"><h3>${E(T('commonCardSub'))}</h3>` + app.SAPIENS_PERIODS.map((period) => {
     const card = app.COMMON_SAPIENS_CARD[period.id];
     return h(4, en(period.name)) + p(periodFrom(period)) + p(en(period.story)) +
       p(`${T('skinLabel')}: ${en(card.skin)}`) + facts(card.facts);
@@ -137,7 +137,7 @@ function build(html) {
   const lanes = app.REGIONAL_LANES.slice().sort((a, b) => en(a.laneLabel).localeCompare(en(b.laneLabel), 'en'));
   const regionText = (lane) => {
     const card = app.REGION_CARDS[lane.id];
-    return `<article><h3>${E(en(lane.laneLabel))}</h3>` + p(en(card.places)) +
+    return `<article id="${lane.id}"><h3>${E(en(lane.laneLabel))}</h3>` + p(en(card.places)) +
       h(4, T('cardFirst')) + p(en(card.first)) +
       h(4, T('cardLife')) + ul(app.SAPIENS_PERIODS.map((period) => E(`${en(period.name)}: ${lifeText(lane.id, period)}`))) +
       h(4, T('cardFacts')) + facts(card.facts) + h(4, T('cardMissing')) + p(en(card.missing)) + '</article>';
@@ -150,7 +150,7 @@ function build(html) {
     const get = (key) => ev['hominin:' + key];
     const category = get('category');
     const level = get('debateLevel');
-    return `<article>${h(3, en(get('plainTitle')))}` +
+    return `<article id="milestone-${ev['@id']}">${h(3, en(get('plainTitle')))}` +
       p([T('plainAbout').replace('{t}', years(get('dateYearsBP'))), ev.location.name, regionNames[get('region')],
         T('cat' + capital(category))].filter(Boolean).join('. ') + '.') +
       p(en(get('plainText'))) + p(`${T('plainAgree_' + level)} ${en(get('plainOpen'))}`) +
@@ -158,34 +158,64 @@ function build(html) {
       p(sure(level, get('evidenceType'))) + articles(get('dateReference').split(/;\s*/)) + '</article>';
   };
 
-  const part = (key, inner) => `<details><summary data-i18n-text="${key}">${E(T(key))}</summary>\n<div lang="en">\n${inner.join('\n')}\n</div></details>`;
-  return [
-    '<section id="text-version" class="burger-reading" data-testid="text-version" aria-labelledby="text-version-title">',
-    `<h2 class="burger-section-title" id="text-version-title" data-i18n-text="textVersionTitle">${E(T('textVersionTitle'))}</h2>`,
-    `<p data-i18n-text="textVersionNote">${E(T('textVersionNote'))}</p>`,
-    part('textVersionSpecies', species.filter((s) => !isSapiens(s))
-      .sort((a, b) => a['hominin:periodStart'] - b['hominin:periodStart']).map(speciesText)),
-    part('textVersionSapiens', [commonText()].concat(lanes.map(regionText),
-      `<article>${h(3, T('textVersionMoves'))}${sapiensMoves.map(movement).join('')}</article>`)),
-    part('textVersionEvents', events.slice().sort((a, b) => a['hominin:dateYearsBP'] - b['hominin:dateYearsBP']).map(eventText)),
-    '</section>',
-  ].join('\n');
+  const others = species.filter((s) => !isSapiens(s)).sort((a, b) => a['hominin:periodStart'] - b['hominin:periodStart']);
+  const links = (list) => ul(list.map(([id, name]) => `<a href="#${id}">${E(name)}</a>`));
+  const part = (id, title, toc, inner) => `<section id="${id}">\n<h2>${E(title)}</h2>\n${toc}\n${inner.join('\n')}\n</section>`;
+  const description = 'The hominin species, the story of Homo sapiens region by region, and the milestones of human evolution, as plain text, with their doubts and their published articles.';
+  return `<!DOCTYPE html>
+<!-- Written by scripts/sync_text_version.js. Do not edit by hand. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hominines Origins: text version</title>
+<meta name="description" content="${E(description)}">
+<link rel="canonical" href="${SITE}text.html">
+<style>
+:root { color-scheme: light dark; --bg: #ffffff; --text: #0a1720; --line: #71879a; --link: #005f7d; }
+@media (prefers-color-scheme: dark) { :root { --bg: #04090d; --text: #ffffff; --line: #a9c3d0; --link: #7fd4f0; } }
+body { max-width: 44rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+a { color: var(--link); }
+h1, h2, h3, h4, h5 { line-height: 1.3; }
+h2 { margin-top: 3rem; padding-top: 1rem; border-top: 3px solid var(--line); }
+h3 { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.25rem; }
+h4, h5 { margin-bottom: 0.25rem; font-size: 1.0625rem; }
+p, ul { margin: 0.5rem 0; }
+</style>
+</head>
+<body>
+<main>
+<h1><span translate="no">Hominines Origins</span>: text version</h1>
+<p>${E(description)}</p>
+<p><a href="./">Open the interactive map and timeline</a></p>
+<p>${E(T('criticsIntro'))}. ${E(T('aboutAppBody'))}</p>
+${links([['species', 'The other hominin species'], ['sapiens', 'We, Homo sapiens, region by region'], ['milestones', 'The milestones, from the oldest to the most recent']])}
+${[
+    part('species', 'The other hominin species', links(others.map((s) => [s['@id'], s['taxon:scientificName']])), others.map(speciesText)),
+    part('sapiens', 'We, Homo sapiens, region by region',
+      links(lanes.map((lane) => [lane.id, en(lane.laneLabel)]).concat([['movements', 'Documented movements']])),
+      [commonText()].concat(lanes.map(regionText),
+        `<article id="movements">${h(3, 'Documented movements of Homo sapiens')}${sapiensMoves.map(movement).join('')}</article>`)),
+    part('milestones', 'The milestones, from the oldest to the most recent', '',
+      events.slice().sort((a, b) => a['hominin:dateYearsBP'] - b['hominin:dateYearsBP']).map(eventText)),
+  ].join('\n')}
+</main>
+</body>
+</html>
+`;
 }
 
 function main() {
-  const html = fs.readFileSync(INDEX_HTML, 'utf8');
-  if (html.split(BEGIN).length !== 2 || html.split(END).length !== 2 || html.indexOf(END) < html.indexOf(BEGIN)) {
-    throw new Error('text version markers missing or not unique in app/index.html');
-  }
-  const next = html.slice(0, html.indexOf(BEGIN) + BEGIN.length) + '\n' + build(html) + '\n' + html.slice(html.indexOf(END));
-  if (next === html) {
-    console.log('OK — the text version matches the catalogue.');
+  const next = build(fs.readFileSync(INDEX_HTML, 'utf8'));
+  const current = fs.existsSync(TEXT_HTML) ? fs.readFileSync(TEXT_HTML, 'utf8').replace(/\r\n/g, '\n') : '';
+  if (next === current) {
+    console.log('OK — app/text.html matches the catalogue.');
   } else if (process.argv.includes('--check')) {
-    console.error('DIVERGE: the text version in app/index.html is out of date.\nRun `node scripts/sync_text_version.js` to rewrite it.');
+    console.error('DIVERGE: app/text.html is out of date.\nRun `node scripts/sync_text_version.js` to rewrite it.');
     process.exitCode = 1;
   } else {
-    fs.writeFileSync(INDEX_HTML, next);
-    console.log('OK — text version rewritten.');
+    fs.writeFileSync(TEXT_HTML, next);
+    console.log('OK — app/text.html rewritten.');
   }
 }
 
