@@ -2390,7 +2390,7 @@ html.demo-active .region-figure { visibility: hidden; }
 #skip-to-timeline:not(:focus) { clip-path: inset(50%); pointer-events: none; }
 .tip-scroll:focus { outline: none; }
 .tip-scroll .evidence-toggle:focus-visible { outline-offset: -2px; } /* not cut by the scroll box */
-.tip-scroll:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+#band-tooltip:has(.tip-scroll:focus-visible) { outline: 2px solid var(--color-text); }
 
 /* High contrast mode of the system: backgrounds are removed, but here they carry the information */
 @media (forced-colors: active) {
