@@ -85,6 +85,10 @@
 to East Asia, the Altai to Mongolia, Korea to Japan, and Taiwan to the Philippines.
 Sources were read as passages through an extraction tool — 31 December 2026.
 
+> **References moved here:** three articles that only the former separate bibliography listed
+> now sit beside the claim they support: Chen 2019 (Xiahe jaw), Wilde 2014 and Mathieson 2015
+> (skin lightening in Europe). Read as passages through an extraction tool — 2 January 2027.
+
 **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue identifier map added so Markdown footnotes and `species.json` `hominin:references` can be checked against each other. Citation audit of 29 August 2026 still stands.
 > **Citation update:** Footnote ^17 promoted from bioRxiv preprint to
 > published PNAS article (Perretti S. et al., *PNAS* 2025,
@@ -329,7 +333,7 @@ Reference table integrating osteological, genomic, and evolutionary-inference da
 
 **Biometrics:** estimated male height >180 cm; estimated lean mass ~100 kg (Bence Viola, University of Toronto, 2025); brain volume high, estimated ≥ *H. sapiens*.
 
-**Morphology (Dragon Man, 2025):** large, massive skull; prominent brow ridges; rounded nose; flat cheekbones; large mouth; unusually large molars, distinct from Neanderthals. The Xiahe (Tibetan Plateau) and Penghu (Taiwan) jaws: very robust, chinless.
+**Morphology (Dragon Man, 2025):** large, massive skull; prominent brow ridges; rounded nose; flat cheekbones; large mouth; unusually large molars, distinct from Neanderthals. The Xiahe (Tibetan Plateau)[^DV5] and Penghu (Taiwan) jaws: very robust, chinless.
 
 **Pigmentation ✅ Direct DNA:** dark skin, dark eyes, dark hair — all directly supported by ancient DNA.[^12]
 
@@ -931,7 +935,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 | antecessor | T5, T6, T5b | ACTIVE_DEBATE | DIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | heidelbergensis | T6, 6, MV4 | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
 | neanderthal | 7, 8, 9, 10, NE1, NE2, MV5, MV14, OA10, MT1 | STRONG_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | STRONG_CONSENSUS | DIRECT_DATA |
-| denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
+| denisovan | 11, 12, 13, 14, DV1, DV2, DV3, DV4, DV5 | MODERATE_CONSENSUS | DIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | DIRECT_DATA |
 | longi | HJ1, HJ2, HJ3, DV1, TU1 | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | SPECULATIVE_HYPOTHESIS | EVOLUTIONARY_INFERENCE |
 | naledi | T8, T8b, T8c, T8d, T8e, T8f, T8g, T8h, T8i | MODERATE_CONSENSUS | INDIRECT_DATA | ACTIVE_DEBATE | INDIRECT_DATA | ACTIVE_DEBATE | EVOLUTIONARY_INFERENCE |
 | floresiensis | FL1, FL2, FL3, FL4, FL5, FL6, T3b | ACTIVE_DEBATE | INDIRECT_DATA | MODERATE_CONSENSUS | INDIRECT_DATA | MODERATE_CONSENSUS | EVOLUTIONARY_INFERENCE |
@@ -955,7 +959,7 @@ Each catalogue `@id` is listed once. Footnotes named here are the only DOIs that
 
 **3. Is Dragon Man a Denisovan?** Proteomics and mtDNA confirm Denisovan affiliation (Fu Qiaomei et al., 2025). Several teams are awaiting nuclear DNA before concluding definitively.
 
-**4. Timing of skin lightening in Europe.** Perretti et al. (*PNAS*, 2025)[^17] and Ju & Mathieson (*PNAS*, 2021)[^UP4] agree the process is recent (~3,000 years) but disagree on the precise tempo of positive selection vs. drift vs. migration.
+**4. Timing of skin lightening in Europe.** Perretti et al. (*PNAS*, 2025)[^17] and Ju & Mathieson (*PNAS*, 2021)[^UP4] agree the process is recent (~3,000 years) but disagree on the precise tempo of positive selection vs. drift vs. migration. Two earlier ancient-DNA studies show why these causes are hard to separate. Wilde et al. (2014) reject drift alone for variants of *SLC45A2*, *TYR* and *HERC2*, but their test assumes population continuity around present-day Ukraine.[^UP5] Mathieson et al. (2015) also find selection at *SLC45A2*, but attribute the rapid rise of *SLC24A5* in Early Neolithic Europe mostly to migration.[^UP6]
 
 **5. Is *Homo juluensis* a valid species or an over-split grouping?** Bae & Wu (*Nature Communications*, 2024) defend a new taxon on morphological grounds. Stringer prefers to lump most of these fossils under the earlier name *H. longi*. Ni Xijun — himself the author of the original *H. longi* description — considers the data insufficient to validate an additional taxon. The Yunxian 2 reconstruction (Feng et al., *Science*, 2025, co-signed by Stringer and Ni) strengthens the case for a single, deep *H. longi* clade without closing the debate. A 2026 proteomic study places Xujiayao, the *H. juluensis* holotype, in the Denisovan lineage;[^DV1] species naming remains unsettled. See section 6b.
 
@@ -1020,6 +1024,7 @@ that verification over the whole repository.
 [^DV2]: Rao H. et al., "Ancient proteins identify various Denisovan remains from Southwest China", *Nature* (2026). DOI [10.1038/s41586-026-10976-9](https://doi.org/10.1038/s41586-026-10976-9)
 [^DV3]: Ruan Q.-J. et al., "Denisovans from southwestern China and their subsistence strategies", *Nature* (2026). DOI [10.1038/s41586-026-10997-4](https://doi.org/10.1038/s41586-026-10997-4)
 [^DV4]: Xing S. et al., "Middle–Late Pleistocene Denisovans and unresolved *Homo* in southern China", *Nature* (2026). DOI [10.1038/s41586-026-11341-6](https://doi.org/10.1038/s41586-026-11341-6)
+[^DV5]: Chen F. et al., "A late Middle Pleistocene Denisovan mandible from the Tibetan Plateau", *Nature* 569:409–412 (2019). DOI [10.1038/s41586-019-1139-x](https://doi.org/10.1038/s41586-019-1139-x) (relevant passages read through an extraction tool)
 [^TU1]: Tu H. et al., "The oldest in situ *Homo erectus* crania in eastern Asia: The Yunxian site dates to ~1.77 Ma", *Science Advances* 12(8) (2026). DOI [10.1126/sciadv.ady2270](https://doi.org/10.1126/sciadv.ady2270)
 [^HB1]: Kimbel W.H., Johanson D.C. & Rak Y., "Systematic assessment of a maxilla of *Homo* from Hadar, Ethiopia", *American Journal of Physical Anthropology* 103:235–262 (1997). PMID [9209580](https://pubmed.ncbi.nlm.nih.gov/9209580/). Its DOI, `10.1002/(SICI)1096-8644(199706)103:2<235::AID-AJPA8>3.0.CO;2-S`, uses an old format that `scripts/check_dois.py` cannot parse; it was checked by hand on Crossref on 26 December 2026.
 [^HB2]: Spoor F. et al., "Reconstructed *Homo habilis* type OH 7 suggests deep-rooted species diversity in early *Homo*", *Nature* 519:83–86 (2015). DOI [10.1038/nature14224](https://doi.org/10.1038/nature14224)
@@ -1059,6 +1064,8 @@ that verification over the whole repository.
 [^UP2]: Fu Q. et al., "Genome sequence of a 45,000-year-old modern human from western Siberia", *Nature* 514:445–449 (2014). DOI [10.1038/nature13810](https://doi.org/10.1038/nature13810)
 [^UP3]: Cox S.L. et al., "Genetic contributions to variation in human stature in prehistoric Europe", *Proceedings of the National Academy of Sciences* 116:21484–21492 (2019). DOI [10.1073/pnas.1910606116](https://doi.org/10.1073/pnas.1910606116)
 [^UP4]: Ju D. & Mathieson I., "The evolution of skin pigmentation-associated variation in West Eurasia", *Proceedings of the National Academy of Sciences* 118(1): e2009227118 (2021). DOI [10.1073/pnas.2009227118](https://doi.org/10.1073/pnas.2009227118)
+[^UP5]: Wilde S. et al., "Direct evidence for positive selection of skin, hair, and eye pigmentation in Europeans during the last 5,000 y", *Proceedings of the National Academy of Sciences* 111:4832–4837 (2014). DOI [10.1073/pnas.1316513111](https://doi.org/10.1073/pnas.1316513111) (relevant passages read through an extraction tool)
+[^UP6]: Mathieson I. et al., "Genome-wide patterns of selection in 230 ancient Eurasians", *Nature* 528:499–503 (2015). DOI [10.1038/nature16152](https://doi.org/10.1038/nature16152) (relevant passages read through an extraction tool)
 [^ME2]: Olalde I. et al., "Derived immune and ancestral pigmentation alleles in a 7,000-year-old Mesolithic European", *Nature* 507:225–228 (2014). DOI [10.1038/nature12960](https://doi.org/10.1038/nature12960)
 [^NL1]: Wang K. et al., "High-coverage genome of the Tyrolean Iceman reveals unusually high Anatolian farmer ancestry", *Cell Genomics* (2023). DOI [10.1016/j.xgen.2023.100377](https://doi.org/10.1016/j.xgen.2023.100377)
 [^NL2]: Marciniak S. et al., "An integrative skeletal and paleogenomic analysis of stature variation suggests relatively reduced health for early European farmers", *Proceedings of the National Academy of Sciences* 119(15) (2022). DOI [10.1073/pnas.2106743119](https://doi.org/10.1073/pnas.2106743119)

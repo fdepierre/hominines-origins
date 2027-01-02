@@ -40,7 +40,6 @@ hominines-origins/
 ├── docs/
 │   ├── README.md               ← Documentation index
 │   ├── DATA_LINEAGE.md         ← LIVING policy: the three data layers, flow direction, safeguards
-│   ├── scientific-references.md ← Curated bibliography; every DOI verified
 │   ├── STORY_SEQUENCE.md       ← The three timelines and the order of scenes in each story; read before touching Play, stories or arrows
 │   ├── RESPECTFUL_REPRESENTATION.md ← Checklist against racist and colonial bias, with its references; go through it before changing what readers see
 │   └── ROADMAP.md

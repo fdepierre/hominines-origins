@@ -263,7 +263,7 @@ Each milestone has one category, and each category one colour (`CATEGORY_COLORS`
 
 ## Adding a new species — checklist
 
-- [ ] Add or extend the section(s) in `data/Hominins-Morphology-Pigmentation.md` with DOI, evidence type, and debate notes, **add a row to its consolidated summary table**, and list the `@id` in the catalogue identifier map — both are expected to cover every catalogue entry. Add each new DOI to `docs/scientific-references.md`.
+- [ ] Add or extend the section(s) in `data/Hominins-Morphology-Pigmentation.md` with DOI, evidence type, and debate notes, **add a row to its consolidated summary table**, and list the `@id` in the catalogue identifier map — both are expected to cover every catalogue entry.
 - [ ] Add a new `Species` object to `app/data/species.json` (`@id`, periods, regions, sites, sourced `hominin:migrations` or an empty array, the six `hominin:*DebateLevel` / `hominin:*EvidenceType` keys, `hominin:references` with at least one DOI, etc.).
 - [ ] Write `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
 - [ ] Regenerate the derived copies: `python scripts/sync_embedded.py` and `python scripts/sync_docs.py`.
@@ -273,7 +273,7 @@ Each milestone has one category, and each category one colour (`CATEGORY_COLORS`
 
 ## Adding a new milestone — checklist
 
-- [ ] Add the milestone to `data/Prehistoric-Chronology-Scientific-Reference.md` with `id`, `DebateLevel`, `EvidenceType`, and DOI. Name the first author in the reference cell — `check_dois.py` compares it against Crossref. Add each new DOI to `docs/scientific-references.md`.
+- [ ] Add the milestone to `data/Prehistoric-Chronology-Scientific-Reference.md` with `id`, `DebateLevel`, `EvidenceType`, and DOI. Name the first author in the reference cell — `check_dois.py` compares it against Crossref.
 - [ ] Add a new `Event` to `app/data/events.json` (`@id`, `hominin:dateYearsBP`, `hominin:debateLevel`, `hominin:evidenceType`, `location`, `description`, …).
 - [ ] Write `hominin:plainTitle`, `hominin:plainText` and `hominin:plainOpen` in English and French (see *Plain texts*).
 - [ ] Run `python scripts/check_md_json.py` (identifiers, DOI sets, debate/evidence tokens, dates, measurements, movements).

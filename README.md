@@ -275,7 +275,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list.
 
 Scientific data compiled from published research, with priority to recent papers (2022–2026).
 Key sources: *Nature*, *Science*, *PNAS*, *Journal of Human Evolution*, *Current Biology*, Reich Lab, Copenhagen Centre for GeoGenetics, Leipzig MPI.
-Full bibliography: [`docs/scientific-references.md`](docs/scientific-references.md).
+Every reference, with its DOI, sits beside the claim it supports in the documents of [`data/`](data/README.md).
 
 ---
 
