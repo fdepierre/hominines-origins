@@ -1235,7 +1235,7 @@ async function runUnitTests() {
     assert(st.firstArtifacts.length >= 1, 'at least one sapiens artefact exists for the demo');
   });
 
-  await test('Guided demo shows the card headphones, the circles, then each view with its own sentence', async () => {
+  await test('Guided demo shows the card headphones, the circles, then each view with its own sentence and the filter', async () => {
     const st = await page.evaluate(async () => {
       const next = () => document.getElementById('demo-next-btn').click();
       const framed = () => [...document.querySelectorAll('.demo-btn-spotlight')].map((n) => n.id || n.dataset.tellEvent);
@@ -1253,7 +1253,16 @@ async function runUnitTests() {
         const button = document.getElementById(framed()[0]);
         out.views.push([timelineViewMode, framed().join(), demoController.bubbleText().includes(button.textContent.trim())]);
       }
+      const time = currentTime;
+      next();
+      const shown = [...document.querySelectorAll('.event-marker')].map((n) => EVENTS_DATA.find((ev) => ev.id === n.dataset.eventId));
+      out.filter = framed().join() === 'category-filter' && shown.length > 1 && shown.every((ev) => ev.category === 'neolithic')
+        && demoController.bubbleText().includes(getCategoryLabel('neolithic'));
+      document.getElementById('demo-prev-btn').click();
+      out.filterOff = timelineViewMode === 'sapiens' && _pickedCategory === null && currentTime === time && layerStates.sites;
+      next();
       demoController.exit();
+      out.filterLeft = _pickedCategory !== null || _demoEventAllow !== null || !layerStates.migrations;
       out.left = framed().length;
       return out;
     });
@@ -1264,6 +1273,9 @@ async function runUnitTests() {
       const [view, button, named] = st.views[i];
       assert(view === mode && button === 'timeline-view-mode-' + mode && named, `${mode}: rows, framed button and sentence agree (${st.views[i]})`);
     });
+    assert(st.filter, 'the filter button is framed and only the milestones about farming are shown');
+    assert(st.filterOff, 'Previous shows every milestone again, at the same date');
+    assert(!st.filterLeft, 'no filter stays after the introduction');
     assert(st.left === 0, 'nothing stays framed after the introduction');
   });
 
