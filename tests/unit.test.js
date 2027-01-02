@@ -1235,6 +1235,38 @@ async function runUnitTests() {
     assert(st.firstArtifacts.length >= 1, 'at least one sapiens artefact exists for the demo');
   });
 
+  await test('Guided demo shows the card headphones, the circles, then each view with its own sentence', async () => {
+    const st = await page.evaluate(async () => {
+      const next = () => document.getElementById('demo-next-btn').click();
+      const framed = () => [...document.querySelectorAll('.demo-btn-spotlight')].map((n) => n.id || n.dataset.tellEvent);
+      const card = document.getElementById('band-tooltip');
+      const out = { views: [] };
+      demoController.start();
+      for (let i = 0; i < 3; i++) next();
+      out.card = card.style.display === 'block' && card.inert && framed().join() === 'blombos-beads';
+      next();
+      out.cardClosed = card.style.display === 'none' && !card.inert;
+      await new Promise((done) => setTimeout(done, 1200)); // the map may still be moving
+      out.arrows = document.querySelectorAll('#demo-svg-arrows line.demo-arrow').length;
+      for (let i = 0; i < 3; i++) {
+        next();
+        const button = document.getElementById(framed()[0]);
+        out.views.push([timelineViewMode, framed().join(), demoController.bubbleText().includes(button.textContent.trim())]);
+      }
+      demoController.exit();
+      out.left = framed().length;
+      return out;
+    });
+    assert(st.card, 'the card of the object is shown, out of reach, with its headphones framed');
+    assert(st.cardClosed, 'the card closes at the next step');
+    assert(st.arrows >= 2, `arrows to the panel and to the circles of the map (${st.arrows})`);
+    ['simple', 'detailed', 'sapiens'].forEach((mode, i) => {
+      const [view, button, named] = st.views[i];
+      assert(view === mode && button === 'timeline-view-mode-' + mode && named, `${mode}: rows, framed button and sentence agree (${st.views[i]})`);
+    });
+    assert(st.left === 0, 'nothing stays framed after the introduction');
+  });
+
   await test('Homo sapiens view tells the same period for all regions', async () => {
     const st = await page.evaluate(() => {
       const ids = REGIONAL_LANES.map((l) => l.id);
@@ -1514,6 +1546,14 @@ async function runUnitTests() {
 
   await test('The headphones of a milestone card read that card only, and stop when it closes', async () => {
     const st = await page.evaluate(() => {
+      const real = Object.getOwnPropertyDescriptor(window, 'speechSynthesis');
+      const realUtterance = window.SpeechSynthesisUtterance;
+      // An English voice, whatever the voices of the computer that runs the test.
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+        speaking: false, pending: false, speak() { this.pending = true; }, cancel() { this.pending = false; },
+        resume() {}, pause() {}, addEventListener() {}, getVoices: () => [{ name: 'Test', lang: 'en-US', default: true }],
+      } });
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
       stopStory();
       const ev = EVENTS_DATA.find((e) => e.plainText);
       const sp = SPECIES_DATA.find((s) => s.id === 'neanderthal');
@@ -1533,6 +1573,8 @@ async function runUnitTests() {
       out.unsettled = reads() && _narration.text.includes(ev.plainOpen);
       closePinnedTip();
       out.closed = !_narration.busy && !_narration.solo;
+      window.SpeechSynthesisUtterance = realUtterance;
+      if (real) Object.defineProperty(window, 'speechSynthesis', real); else delete window.speechSynthesis;
       return out;
     });
     assert(Object.values(st).every(Boolean), `the button reads the card and a closed card is silent (${JSON.stringify(st)})`);
