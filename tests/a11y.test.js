@@ -158,6 +158,32 @@ async function runA11yTests(options = {}) {
     assert(is(s, 'burger-btn', 'false', false, true, true), `Escape returns to the page (${JSON.stringify(s)})`);
   });
 
+  await test('Milestone card takes the focus, is named and gives the focus back', async () => {
+    const active = () => page.evaluate(() => {
+      const el = document.activeElement;
+      const title = document.getElementById(el.getAttribute('aria-labelledby'));
+      return { role: el.getAttribute('role'), event: el.dataset.eventId || '', name: title ? title.textContent : '' };
+    });
+    await page.focus('#events-band-track .event-marker[tabindex="0"]');
+    const from = await active();
+    for (const key of ['Escape', 'Enter']) {
+      await page.keyboard.press('Enter');
+      const card = await active();
+      assert(card.role === 'dialog' && card.name, `The card takes the focus ("${card.name}")`);
+      if (key === 'Enter') await page.focus('#band-tooltip .tip-close');
+      await page.keyboard.press(key);
+      assert((await active()).event === from.event, `${key === 'Enter' ? 'Close button' : 'Escape'} returns to the milestone`);
+    }
+  });
+
+  await test('First Tab stop skips to the timeline', async () => {
+    const first = await page.evaluate(() => document.querySelector('#app button, #app a[href], #app [tabindex="0"]').id);
+    assert(first === 'skip-to-timeline', `First Tab stop is the skip button (got ${first})`);
+    await page.focus('#skip-to-timeline');
+    await page.keyboard.press('Enter');
+    assert(await page.evaluate(() => document.activeElement.id) === 'play-btn', 'It moves the focus to Play');
+  });
+
   // ═══════════════════════════════════════════════════════════════════════════
   // 2. TOUCH TARGET SIZES (min 44×44px recommended by WCAG)
   // ═══════════════════════════════════════════════════════════════════════════
