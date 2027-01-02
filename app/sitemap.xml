@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Only the English address, the reference declared by rel="canonical" in index.html: browsers translate from it. -->
+<!-- Only English pages, each the reference declared by its rel="canonical": browsers translate from them. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ho.lookingforanswers.eu/</loc>
+  </url>
+  <url>
+    <loc>https://ho.lookingforanswers.eu/text.html</loc>
   </url>
 </urlset>

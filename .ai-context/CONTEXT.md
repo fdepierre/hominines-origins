@@ -22,7 +22,8 @@ hominines-origins/
 │   ├── index.html              ← THE ENTIRE APPLICATION (single file; JS/CSS/HTML inline)
 │   ├── link-preview.png        ← Image shown when the site is shared (og:image in index.html); not loaded by the app
 │   ├── robots.txt              ← Lets every search engine read the site and gives the address of the sitemap
-│   ├── sitemap.xml             ← The address of the English page, for search engines; same as rel="canonical" in index.html
+│   ├── text.html               ← Text version for readers and tools without JavaScript (scripts/sync_text_version.js); not loaded by the app
+│   ├── sitemap.xml             ← The addresses of the two English pages, for search engines; same as their rel="canonical"
 │   ├── BingSiteAuth.xml        ← Proves to Bing Webmaster Tools who owns the site; not loaded by the app; keep its name and content
 │   ├── docs/                   ← copies of editorial Markdown for GitHub Pages (scripts/sync_docs.py)
 │   └── data/
@@ -40,12 +41,12 @@ hominines-origins/
 ├── docs/
 │   ├── README.md               ← Documentation index
 │   ├── DATA_LINEAGE.md         ← LIVING policy: the three data layers, flow direction, safeguards
-│   ├── scientific-references.md ← Curated bibliography; every DOI verified
 │   ├── STORY_SEQUENCE.md       ← The three timelines and the order of scenes in each story; read before touching Play, stories or arrows
 │   ├── RESPECTFUL_REPRESENTATION.md ← Checklist against racist and colonial bias, with its references; go through it before changing what readers see
 │   └── ROADMAP.md
 ├── scripts/
 │   ├── sync_embedded.py        ← JSON → embedded mirrors in app/index.html (one-way); --check for CI
+│   ├── sync_text_version.js    ← JSON and card texts → app/text.html, the text version; --check in the unit tests
 │   ├── sync_docs.py            ← editorial Markdown → app/docs/ (published copies); --check for CI
 │   ├── check_dois.py           ← Resolves every cited DOI against Crossref; --quiet for CI
 │   └── check_md_json.py        ← Catalogue ids, DOI sets, tokens, dates, measurements, movements Markdown↔JSON
@@ -152,7 +153,9 @@ Longitude deltas that feed `getBearing` (and the migration curve / walking-figur
 
 The `TRANSLATIONS` object holds the interface strings in **English and French**; add or change both together. Do not add a third bundled UI language — use browser page translation.
 
-**Search engines:** the English page is the only one listed (`rel="canonical"` and `sitemap.xml`), because browsers translate from it. Do not add `hreflang` links or a French address to the sitemap.
+**Search engines:** only the English pages are listed, `index.html` and `text.html` (`rel="canonical"` and `sitemap.xml`), because browsers translate from it. Do not add `hreflang` links or a French address to the sitemap.
+
+**Text version:** AI assistants and some search tools read a page without running JavaScript, so the cards are also written as plain English HTML in `app/text.html`, a separate page that keeps `index.html` light. The menu, a `<noscript>` at the top of `index.html` and the sitemap link to it. `scripts/sync_text_version.js` writes it from the JSON files and from the texts in `app/index.html` (`REGIONAL_LANES`, `SAPIENS_PERIODS`, `COMMON_SAPIENS_CARD`, `REGION_CARDS`, English `TRANSLATIONS`): run it after changing any of them, and never edit the page by hand. It tells *Homo sapiens* with the common card and the region cards, not with the `sapiens-*` entries.
 
 Any HTML built from JSON for MapLibre popups/markers or `#band-tooltip` must go through **`bandTipEscapeHtml()`**; roster names use **`scientificNameHtml()`** (`translate="no"`).
 
@@ -178,7 +181,7 @@ When new research is published:
 
 1. Update the relevant English scientific reference Markdown file in `data/` (see [`data/README.md`](../data/README.md) for the reading order and table conventions).
 2. Update the corresponding JSON-LD in `app/data/` (`species.json` and/or `events.json` as appropriate). For species, keep the six certainty keys and `hominin:references` on the same object as the rest of the catalogue data. For events, set `hominin:debateLevel` and `hominin:evidenceType` (use `UNASSESSED` only when the chronology Markdown has no synthesis yet). Review the plain texts in both languages: no script compares them with the Markdown.
-3. Regenerate the embedded mirrors: `python scripts/sync_embedded.py`. Never hand-edit **`_EMBEDDED_SPECIES`** / **`_EMBEDDED_EVENTS`** — the next sync overwrites them.
+3. Regenerate the text version, `node scripts/sync_text_version.js`, and the embedded mirrors: `python scripts/sync_embedded.py`. Never hand-edit **`_EMBEDDED_SPECIES`** / **`_EMBEDDED_EVENTS`** — the next sync overwrites them.
 4. If `README.md`, `data/README.md` or a reference document changed, copy it into the app: `python scripts/sync_docs.py`. Never hand-edit **`app/docs/`**.
 5. Verify correspondence and citations: `python scripts/check_md_json.py` then `python scripts/check_dois.py`.
 6. Run tests: `node tests/run-all.js`.
@@ -199,6 +202,7 @@ Always run before committing:
 
 ```bash
 python scripts/sync_embedded.py --check   # JSON ↔ embedded mirrors agree
+node scripts/sync_text_version.js --check # text version matches the catalogue
 python scripts/sync_docs.py --check       # editorial Markdown copies in app/docs/
 python scripts/check_md_json.py           # Markdown ids, DOIs, tokens, dates, measurements, movements
 python scripts/check_dois.py              # every cited DOI resolves and matches

@@ -104,7 +104,7 @@ app/data/*.json    ←  app reads this (executable truth)
 When new research is published:
 1. Update the relevant English `.md` file in `data/` with the finding, evidence type, debate notes, and DOI
 2. Update the corresponding entry in `app/data/` (`species.json` and/or `events.json`) to reflect the change (species rows include the six `hominin:*DebateLevel` / `hominin:*EvidenceType` certainty fields and `hominin:references`; events include `hominin:debateLevel` / `hominin:evidenceType`). Review the plain texts too (`hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen`): they exist only in the JSON and must not say more than the scientific description
-3. Regenerate the embedded mirrors so offline and `file://` users see the same catalogue: `python scripts/sync_embedded.py`. Never hand-edit `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` inside [`app/index.html`](app/index.html) — the next sync overwrites them
+3. Regenerate the embedded mirrors so offline and `file://` users see the same catalogue: `python scripts/sync_embedded.py`. Never hand-edit `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` inside [`app/index.html`](app/index.html) — the next sync overwrites them. Then rewrite [`app/text.html`](app/text.html), the text version that AI assistants and other tools can read without running JavaScript: `node scripts/sync_text_version.js`
 4. If `README.md`, `data/README.md` or one of the two reference documents changed, copy it into the app for GitHub Pages: `python scripts/sync_docs.py`
 5. Verify correspondence and the citation you added: `python scripts/check_md_json.py` then `python scripts/check_dois.py`
 6. Run `node tests/run-all.js` to verify nothing is broken
@@ -258,16 +258,14 @@ The documentation index is [`docs/README.md`](docs/README.md). The data schema i
 
 ## Roadmap
 
-- [x] Extract data into JSON-LD files (`app/data/species.json`, `app/data/events.json`)
-- [x] Scientific Uncertainty Framework — per-domain debate and evidence fields
-- [x] Plain-language texts for every species and milestone, in English and French
 - [x] Three views (Discovery, Hominins, *Homo sapiens* by region), each with a story read aloud
-- [ ] Ancient DNA mixing visualisation (Neanderthal % in modern populations by region)
-- [ ] Offline / PWA mode
-- [ ] Educator pack with lesson plans and printable materials
-- [ ] Full screen reader support
+- [x] Plain-language texts for every species and milestone, in English and French
+- [x] Debate level and evidence type shown separately for every species and milestone
+- [x] Review against racist and colonial bias, with a checklist for every contribution
+- [ ] What was found for each country, shown in the app
+- [ ] Browser translations read by native speakers
 
-See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list.
+See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list, the known gaps and the ideas not decided yet.
 
 ---
 
@@ -275,7 +273,7 @@ See [`docs/ROADMAP.md`](docs/ROADMAP.md) for the full list.
 
 Scientific data compiled from published research, with priority to recent papers (2022–2026).
 Key sources: *Nature*, *Science*, *PNAS*, *Journal of Human Evolution*, *Current Biology*, Reich Lab, Copenhagen Centre for GeoGenetics, Leipzig MPI.
-Full bibliography: [`docs/scientific-references.md`](docs/scientific-references.md).
+Every reference, with its DOI, sits beside the claim it supports in the documents of [`data/`](data/README.md).
 
 ---
 

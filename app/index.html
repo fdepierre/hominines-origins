@@ -6,7 +6,8 @@
   ---------------------
   1. <head>        language bootstrap (must run before first paint) + CSS.
   2. <body>        landmarks only: #map, #side-panel, #timeline, burger, welcome.
-                   Almost no species/event text lives here — JS fills it.
+                   Almost no species/event text lives here — JS fills it. text.html has
+                   the same content as plain text (scripts/sync_text_version.js).
   3. First <script>  the application: timeline, map, panel, play, data load.
   4. Second <script> i18n (TRANSLATIONS + shim), data-viewer, welcome modal.
 
@@ -3735,6 +3736,7 @@ html.demo-active .figure-meeting { visibility: hidden; }
   <!-- Search engines: the English page is the reference, because browsers translate from it.
        ?lang=fr still works but is not listed as a page of its own. Same address as in sitemap.xml. -->
   <link rel="canonical" href="https://ho.lookingforanswers.eu/">
+  <link rel="alternate" type="text/html" href="text.html" title="Text version">
   <!-- Prism: JSON syntax highlighting in the data viewer only. Deferred and guarded
        by `if (window.Prism)`, so the app degrades to unhighlighted JSON if it fails.
        1.30.0 is the first release fixing CVE-2024-53382 (DOM clobbering → XSS). -->
@@ -3762,6 +3764,8 @@ html.demo-active .figure-meeting { visibility: hidden; }
   <!-- MAIN -->
   <main id="main">
     <h1 class="sr-only" translate="no">Hominines Origins</h1>
+    <!-- For readers and tools that do not run JavaScript -->
+    <noscript><p>This map needs JavaScript. <a href="text.html">Read the text version: every species, region and milestone, with its articles.</a></p></noscript>
     <!-- MAP -->
     <div class="map-container">
       <div id="map" data-testid="map"></div>
@@ -24874,6 +24878,7 @@ const TRANSLATIONS = {
         mapLayers: 'Map layers',
         displayBurgerSection: 'Display',
         aboutAppTitle: 'The project',
+        textVersion: 'Text version',
         authorWordTitle: 'A word from the author.',
         authorWordNote: 'This is an opinion, not a scientific result.',
         authorWordShort: 'We are all Homo sapiens. In every region of the world, we invented, learned from each other and shared. Today, there are very many of us, on one single Earth. I hope that together we will learn to live without damaging it.',
@@ -25123,6 +25128,7 @@ const TRANSLATIONS = {
         mapLayers: 'Couches de la carte',
         displayBurgerSection: 'Affichage',
         aboutAppTitle: 'Le projet',
+        textVersion: 'Version texte (en anglais)',
         authorWordTitle: 'Un mot de l’auteur.',
         authorWordNote: 'C’est une opinion, pas un résultat scientifique.',
         authorWordShort: 'Nous sommes tous des Homo sapiens. Dans toutes les régions du monde, nous avons inventé, appris les uns des autres et partagé. Nous sommes aujourd’hui très nombreux, sur une seule Terre. J’ai l’espoir que nous saurons, ensemble, vivre sans l’abîmer.',
@@ -26159,6 +26165,7 @@ bootWelcome();
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
             <span data-i18n="ui.dataViewerTitle">JSON data</span>
           </button>
+          <a id="text-version-link" class="layer-btn" href="text.html" target="_blank" rel="noopener" style="flex:1; justify-content:center; text-decoration:none;" data-i18n="ui.textVersion">Text version</a>
         </div>
       </div>
 
