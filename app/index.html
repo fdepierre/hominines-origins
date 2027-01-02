@@ -35,12 +35,12 @@
 <meta name="generator" content="Hominines Origins">
 <meta name="author" content="fdepierre">
 <title>Hominines — Evolution & Migrations on Earth</title>
-<meta name="description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. In English and French.">
+<meta name="description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. With help for teachers. In English and French.">
 <!-- Link preview on LinkedIn, Facebook, X, WhatsApp. They need absolute addresses and do not run scripts. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hominines Origins">
 <meta property="og:title" content="Hominines Origins: seven million years of human evolution on a map">
-<meta property="og:description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. In English and French.">
+<meta property="og:description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. With help for teachers. In English and French.">
 <meta property="og:url" content="https://ho.lookingforanswers.eu/">
 <meta property="og:image" content="https://ho.lookingforanswers.eu/link-preview.png">
 <meta property="og:image:type" content="image/png">
@@ -2159,6 +2159,13 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
 .common-card-told { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
 .period-panel .common-card-told h3, .period-panel .common-card-told .period-panel-date { margin: 0; }
 .card-region-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.teacher-help { margin-top: var(--space-6); padding-top: var(--space-2); border-top: 3px solid var(--color-text); }
+.period-panel.sapiens-card .teacher-help h3 { margin-top: var(--space-3); }
+.teacher-help label { display: block; margin-top: var(--space-3); font-weight: 700; }
+.teacher-help select, .teacher-help .teacher-copy { display: block; width: 100%; min-height: 44px; margin-top: var(--space-2); padding: 4px 8px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-text); font: 700 14px/1.2 var(--font-body); }
+.teacher-help .teacher-copy { margin-top: var(--space-3); background: var(--color-text); color: var(--color-surface); cursor: pointer; }
+.period-panel .teacher-done:not(:empty) { margin-top: var(--space-3); font-weight: 700; }
+.teacher-help textarea { width: 100%; height: 12rem; margin-top: var(--space-3); background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-text); font: 14px/1.4 var(--font-body); }
 @media (max-width: 768px) { #period-band { display: none; } }
 .region-figure { padding: 0; background: none; border: 0; cursor: pointer; z-index: 1; }
 .region-figure svg { display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.72)); }
@@ -5549,11 +5556,112 @@ function regionLifeText(lane, period) {
   return (told ? pickLang(told, '') : '') + (own ? ' ' + pickLang(own.more, '') : '');
 }
 
+/**
+ * Teachers: request for an AI assistant, copied with the texts of one region. The assistant does not need to
+ * open a page: it often reads only the beginning of a long one. The request also names the text version and the
+ * data on GitHub, for an assistant that can open them. The words in brackets are for the teacher to complete.
+ */
+const TEACHER_PROMPT = {
+  fr: [
+    'Je suis enseignant(e) à [ville, pays]. Mes élèves ont [âge]. Prépare une séance complète de [durée] sur les origines de l’humanité, à partir des données de l’application Hominines Origins. Écris toute ta réponse en [langue].',
+    'Appuie-toi d’abord sur les textes de ma région, copiés ci-dessous depuis l’application.',
+    'Si tu peux ouvrir des pages web, complète avec les données du projet : la version texte de l’application, https://ho.lookingforanswers.eu/text.html ; la liste des pays étudiés, https://github.com/fdepierre/hominines-origins/blob/main/data/Country-Coverage.md ; la chronologie des sites, https://github.com/fdepierre/hominines-origins/blob/main/data/Prehistoric-Chronology-Scientific-Reference.md ; les espèces, https://github.com/fdepierre/hominines-origins/blob/main/data/Hominins-Morphology-Pigmentation.md. Dis quelles pages tu as lues, et lesquelles tu n’as pas pu lire en entier. Un article noté « To read » est une piste à vérifier, pas un fait.',
+    'Cherche d’abord ce que ces données disent de mon pays. Si elles en disent peu ou rien, écris-le, puis prends les lieux les plus proches, avec leur pays et leur date. Donne toujours la séance complète.',
+    'Dis que nous, les Homo sapiens, formons une seule espèce, et que nos plus anciennes traces connues viennent d’Afrique. Ne classe jamais les peuples, les régions ou les couleurs de peau.',
+    'Ne dis pas qu’un lieu était vide parce que les données n’en parlent pas. Ne dis pas que les personnes d’un site sont les ancêtres des habitants actuels.',
+    'Pour chaque fait, donne sa date et l’article cité (DOI). Recopie son niveau de débat sans le changer. N’ajoute aucun fait ni article venu d’ailleurs.',
+    'Donne : un objectif, un déroulé minuté dont le total fait exactement la durée, une activité sans matériel coûteux, cinq questions avec leurs réponses, et les points que je dois vérifier.',
+  ],
+  en: [
+    'I am a teacher in [town, country]. My pupils are [age]. Prepare a complete lesson of [length] on the origins of humanity, from the data of the application Hominines Origins. Write your whole answer in [language].',
+    'Start from the texts of my region, copied below from the application.',
+    'If you can open web pages, add what the data of the project say: the text version of the application, https://ho.lookingforanswers.eu/text.html; the list of countries studied, https://github.com/fdepierre/hominines-origins/blob/main/data/Country-Coverage.md; the chronology of the sites, https://github.com/fdepierre/hominines-origins/blob/main/data/Prehistoric-Chronology-Scientific-Reference.md; the species, https://github.com/fdepierre/hominines-origins/blob/main/data/Hominins-Morphology-Pigmentation.md. Say which pages you read, and which ones you could not read to the end. An article marked "To read" is a lead to check, not a fact.',
+    'First look for what these data say about my country. If they say little or nothing, write it, then take the nearest places, with their country and their date. Always give the complete lesson.',
+    'Say that we, Homo sapiens, are one species, and that our oldest known traces come from Africa. Never rank peoples, regions or skin colours.',
+    'Do not say that a place was empty because the data do not mention it. Do not say that the people of a site are the ancestors of the people who live there today.',
+    'For each fact, give its date and the article cited (DOI). Copy its level of debate without changing it. Do not add any fact or article from elsewhere.',
+    'Give: an aim, a timed plan whose total is exactly the length of the lesson, an activity without costly material, five questions with their answers, and the points that I must check.',
+  ],
+};
+
+/** The request and the texts of the region, as plain text, in the language of the catalogue. */
+function teacherText(lane) {
+  const card = REGION_CARDS[lane.id], colon = uiT('colon', ': ');
+  const sure = function (level, evidence) {
+    if (level === 'UNASSESSED') return uiT('cardNotAssessed', 'Level of debate not evaluated yet') + '.';
+    return uiT('evidenceDebate', 'Level of debate') + colon + certaintyDebateLevelLabel(level, uiT) + '. ' +
+      uiT('evidenceType', 'Type of evidence') + colon + certaintyEvidShortLabel(evidence, uiT) + '.';
+  };
+  const facts = function (list) {
+    return list.map(function (f) { return '- ' + pickLang(f, '') + ' ' + sure(f.level, f.evidence) + ' [' + f.sources.join('; ') + ']'; });
+  };
+  const milestones = function (list) {
+    return list.sort(function (a, b) { return a.time - b.time; }).map(function (ev) {
+      const place = window._RAW_EVENTS_JSON.itemListElement.find(function (x) { return x['@id'] === ev.id; }).location.name;
+      return '- ' + ev.plainTitle + ' (' + place + ', ' + plainDate(ev.time).toLowerCase() + '). ' + ev.plainText + ' ' + ev.plainOpen + ' ' +
+        sure(ev['hominin:debateLevel'], ev['hominin:evidenceType']) + ' [' + ev.source + ']';
+    });
+  };
+  const around = EVENTS_DATA.filter(function (ev) {
+    return !ev.region && ev.lng >= lane.bounds[0][0] && ev.lng <= lane.bounds[1][0] && ev.lat >= lane.bounds[0][1] && ev.lat <= lane.bounds[1][1];
+  });
+  const part = function (title, lines) { return lines.length ? ['', '## ' + title].concat(lines) : []; };
+  const name = groupLaneTimelineLabel(lane);
+  return pickLang(TEACHER_PROMPT, []).concat(
+    ['', '# Hominines Origins' + colon + name, 'https://ho.lookingforanswers.eu/', uiT('aboutAppBody', '')],
+    part(uiT('commonCardSub', 'Our species, in every region of the world'), SAPIENS_PERIODS.reduce(function (all, period) {
+      return all.concat('- ' + pickLang(period.name, '') + ' (' + periodStartText(period) + ')' + colon + pickLang(period.story, ''));
+    }, []).concat(facts(COMMON_SAPIENS_CARD.birth.facts), facts(COMMON_SAPIENS_CARD.peopling.facts))),
+    part(name + colon + uiT('cardFirst', 'The first traces of Homo sapiens'), [pickLang(card.places, ''), pickLang(card.first, '')]),
+    part(name + colon + uiT('cardLife', 'Life in the region'), SAPIENS_PERIODS.map(function (period) {
+      return '- ' + pickLang(period.name, '') + colon + regionLifeText(lane, period);
+    })),
+    part(name + colon + uiT('cardFacts', 'What is known, and what is still debated'), facts(card.facts)),
+    part(name + colon + uiT('teacherMilestones', 'Discoveries'), milestones(EVENTS_DATA.filter(function (ev) { return ev.region === lane.id; }))),
+    part(uiT('teacherAround', 'Traces of other hominins, in this region or near it'), milestones(around)),
+    part(uiT('cardMissing', 'What this application still lacks'), [pickLang(card.missing, '')])
+  ).join('\n');
+}
+
+/** Help for teachers, at the end of a Homo sapiens card. Without a region, the teacher chooses one. */
+function teacherHelpHtml(lane) {
+  const E = bandTipEscapeHtml;
+  return '<div class="teacher-help"><h3>' + E(uiT('teacherTitle', 'Do you teach?')) + '</h3>' +
+    '<p>' + E(uiT('teacherText', '')) + '</p>' +
+    (lane ? '' : '<label>' + E(uiT('teacherRegion', 'Your region')) + ' <select class="teacher-region"><option value="">' + E(uiT('teacherChoose', 'Choose')) + '</option>' +
+      regionalLanesByName().map(function (r) { return '<option value="' + r.id + '">' + E(groupLaneTimelineLabel(r)) + '</option>'; }).join('') + '</select></label>') +
+    '<button type="button" class="teacher-copy">' + E(uiT('teacherCopy', 'Copy the text for a lesson')) + '</button>' +
+    '<p class="teacher-done" role="status"></p></div>';
+}
+function bindTeacherHelp(panel, lane) {
+  const box = panel.querySelector('.teacher-help');
+  const say = function (key, fallback) { box.querySelector('.teacher-done').textContent = uiT(key, fallback); };
+  box.querySelector('.teacher-copy').addEventListener('click', function () {
+    const select = box.querySelector('.teacher-region');
+    const chosen = lane || REGIONAL_LANES.find(function (r) { return r.id === select.value; });
+    if (!chosen) { say('teacherNoRegion', 'First choose your region.'); select.focus(); return; }
+    const text = teacherText(chosen);
+    const old = box.querySelector('textarea');
+    if (old) old.remove();
+    const byHand = function () { // the browser refuses the clipboard: show the text, already selected
+      const area = document.createElement('textarea');
+      area.readOnly = true;
+      area.value = text;
+      area.setAttribute('aria-label', uiT('teacherCopy', 'Copy the text for a lesson'));
+      box.appendChild(area);
+      area.select();
+      say('teacherByHand', 'Your browser does not allow the copy. Copy the text below yourself.');
+    };
+    if (!navigator.clipboard) { byHand(); return; }
+    navigator.clipboard.writeText(text).then(function () { say('teacherDone', 'Copied. Paste it into your AI assistant, then complete the words in brackets.'); }, byHand);
+  });
+}
+
 /** Card of one region: the whole story of the region, whatever the date, with the current period marked. */
 function renderRegionCard(lane) {
   const card = REGION_CARDS[lane.id], E = bandTipEscapeHtml;
   const h = function (t) { return '<h3>' + E(t) + '</h3>'; };
-  fillSapiensCard(lane.id,
+  const panel = fillSapiensCard(lane.id,
     '<p class="period-panel-date" translate="no">Homo sapiens</p>' +
     '<h2 class="region-card-title">' + E(groupLaneTimelineLabel(lane)) + '</h2>' +
     '<p class="period-panel-note">' + E(pickLang(card.places, '')) + '</p>' +
@@ -5565,7 +5673,8 @@ function renderRegionCard(lane) {
     '<p class="period-panel-note">' + E(uiT('periodOverlap', 'Periods overlap: they do not begin everywhere at the same time.')) + '</p>' +
     h(uiT('cardFacts', 'What is known, and what is still debated')) + '<ul class="card-facts">' + cardFactsHtml(card.facts) + '</ul>' +
     regionSkinHtml(lane) +
-    h(uiT('cardMissing', 'What this application still lacks')) + '<p>' + E(pickLang(card.missing, '')) + '</p>');
+    h(uiT('cardMissing', 'What this application still lacks')) + '<p>' + E(pickLang(card.missing, '')) + '</p>' + teacherHelpHtml(lane));
+  bindTeacherHelp(panel, lane);
   syncSapiensPeriod();
 }
 
@@ -5595,7 +5704,8 @@ function renderCommonSapiensCard() {
     h(uiT('cardRegions', 'See the story of a region')) +
     '<div class="card-region-links">' + regionalLanesByName().map(function (lane) {
       return '<button type="button" class="period-step" data-open-region="' + lane.id + '">' + E(groupLaneTimelineLabel(lane)) + '</button>';
-    }).join('') + '</div>');
+    }).join('') + '</div>' + teacherHelpHtml());
+  bindTeacherHelp(panel);
   periodButtons('period-step').forEach(function (btn) { panel.querySelector('.period-steps').appendChild(btn); });
   panel.querySelectorAll('[data-open-region]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -25234,6 +25344,16 @@ const TRANSLATIONS = {
         cardLife: 'Life in the region',
         cardFacts: 'What is known, and what is still debated',
         cardMissing: 'What this application still lacks',
+        teacherTitle: 'Do you teach?',
+        teacherText: 'Copy the request and the texts of your region. Paste them into an AI assistant. It will prepare a lesson for your class. Check the lesson before you use it: an AI assistant can make mistakes.',
+        teacherRegion: 'Your region',
+        teacherChoose: 'Choose a region',
+        teacherNoRegion: 'First choose your region.',
+        teacherCopy: 'Copy the text for a lesson',
+        teacherDone: 'Copied. Paste the text into your AI assistant. Then complete the words in brackets: town, age, language, length.',
+        teacherByHand: 'Your browser does not allow the copy. Copy the text below yourself.',
+        teacherMilestones: 'Discoveries',
+        teacherAround: 'Traces of other hominins, in this region or near it',
         cardNotAssessed: 'Level of debate not evaluated yet',
         cardRegions: 'See the story of a region',
         commonCardSub: 'Our species, in every region of the world',
@@ -25481,6 +25601,16 @@ const TRANSLATIONS = {
         cardLife: 'La vie dans la région',
         cardFacts: 'Ce que l’on sait, et ce qui reste débattu',
         cardMissing: 'Ce qui manque encore ici',
+        teacherTitle: 'Vous enseignez ?',
+        teacherText: 'Copiez la demande et les textes de votre région. Collez-les dans un assistant IA. Il préparera un cours pour votre classe. Relisez ce cours avant de l’utiliser : un assistant IA peut se tromper.',
+        teacherRegion: 'Votre région',
+        teacherChoose: 'Choisir une région',
+        teacherNoRegion: 'Choisissez d’abord votre région.',
+        teacherCopy: 'Copier le texte pour un cours',
+        teacherDone: 'Copié. Collez le texte dans votre assistant IA. Complétez ensuite les mots entre crochets : ville, âge, langue, durée.',
+        teacherByHand: 'Votre navigateur refuse la copie. Copiez vous-même le texte ci-dessous.',
+        teacherMilestones: 'Découvertes',
+        teacherAround: 'Traces d’autres hominines, dans cette région ou à côté',
         cardNotAssessed: 'Niveau de débat pas encore évalué',
         cardRegions: 'Voir l’histoire d’une région',
         commonCardSub: 'Notre espèce, dans toutes les régions du monde',
