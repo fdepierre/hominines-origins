@@ -1496,6 +1496,32 @@ async function runUnitTests() {
     assert(st.reads && st.still && st.stopped, `the button reads the card, the date does not move, a second press stops it (${JSON.stringify(st)})`);
   });
 
+  await test('The headphones of a milestone card read that card only, and stop when it closes', async () => {
+    const st = await page.evaluate(() => {
+      stopStory();
+      const ev = EVENTS_DATA.find((e) => e.plainText);
+      const sp = SPECIES_DATA.find((s) => s.id === 'neanderthal');
+      const time = currentTime;
+      const button = () => document.querySelector('#band-tooltip [data-tell-event]');
+      const reads = () => _narration.busy && _narration.event === ev.id && _narration.text.includes(ev.plainText);
+      const out = { everyMilestone: EVENTS_DATA.every((e) => eventTooltipHtml(e, true).includes('data-tell-event="' + e.id + '"')) };
+      pinMilestoneCard(ev, { left: 100, top: 100, bottom: 300 }, { species: sp, name: 'Site' });
+      out.silent = !_narration.busy;
+      button().click();
+      out.reads = reads() && !_narration.text.includes(ev.plainOpen) && button().dataset.telling === 'true';
+      out.still = currentTime === time && !isPlaying;
+      button().click();
+      out.stopped = !_narration.busy && button().dataset.telling === 'false';
+      document.querySelector('#band-tooltip .evidence-toggle').click();
+      button().click();
+      out.unsettled = reads() && _narration.text.includes(ev.plainOpen);
+      closePinnedTip();
+      out.closed = !_narration.busy && !_narration.solo;
+      return out;
+    });
+    assert(Object.values(st).every(Boolean), `the button reads the card and a closed card is silent (${JSON.stringify(st)})`);
+  });
+
   await test('Homo antecessor is shown in the Hominins view only', async () => {
     const st = await page.evaluate(() => {
       const row = () => !!document.querySelector('.species-lane[data-id="antecessor"]');
