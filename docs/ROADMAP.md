@@ -1,63 +1,72 @@
 # Roadmap
 
-This is a living document. Priorities may shift based on community contributions.
+Last reviewed: 2 January 2027.
+
+What the project has done, what is decided, what is missing, and what is only an idea. An item moves to "Decided" when the maintainer accepts it. There are no dates and no version numbers here: the published versions are on the [releases page](https://github.com/fdepierre/hominines-origins/releases), and the site follows the `stable` branch.
 
 ---
 
-## v0.2 — Data extraction ✓ DONE
+## Done
 
-- [x] Extract `SPECIES_DATA` from `app/index.html` into [`app/data/species.json`](../app/data/species.json)
-- [x] Extract `EVENTS_DATA` into [`app/data/events.json`](../app/data/events.json)
-- [x] The app `fetch`es these files at load time from `./data/` (with `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` fallbacks when `fetch` fails)
-- [x] Benefit: HTTP deployments can update catalogue data by editing JSON only; `scripts/sync_embedded.py` then regenerates the embedded blobs in [`app/index.html`](../app/index.html), and CI checks that they match
+**Data and sources**
 
-## Plain-language texts ✓ DONE
+- [x] Catalogue in [`app/data/species.json`](../app/data/species.json) and [`app/data/events.json`](../app/data/events.json), with an embedded copy used when loading fails ([data lineage](DATA_LINEAGE.md))
+- [x] Debate level and evidence type shown separately for every species and milestone
+- [x] Automatic checks: every DOI against Crossref, and the dates and measurements of the app against the reference documents in [`data/`](../data/README.md)
+- [x] Search for published traces in every country, with what was found and what was not ([country coverage](../data/Country-Coverage.md))
 
-- [x] Short text for beginners on every species and milestone, in English and French
-- [x] Scientific description, debate level, evidence type and articles shown after it
-
-## Views and stories ✓ DONE
+**What readers see**
 
 - [x] Three views of the timeline: Discovery, Hominins, and *Homo sapiens* in ten regions of the world
 - [x] A story for each view, told scene by scene, with a voice and subtitles ([sequence](STORY_SEQUENCE.md))
 - [x] One *Homo sapiens* card shared by all regions, and one for each region
+- [x] Short text for beginners on every species and milestone, with the scientific part after it
+- [x] Milestones from all ten regions, with a filter by category
+- [x] Map with finds, probable presence and dated movements, each movement backed by an article
+- [x] Short guided introduction
+- [x] English and French interface; English texts written so that browsers can translate them
 
-## v0.3 — Ancient DNA mixing
+**Respect and inclusion**
 
-- [ ] Add a visualisation layer showing Neanderthal DNA % in modern populations
-- [ ] Add Denisovan introgression map (South-East Asia, Oceania)
-- [ ] Source: published population genetics datasets
+- [x] Review of texts, figures, colours, arrows and sites against racist and colonial bias, with a [checklist](RESPECTFUL_REPRESENTATION.md) for every contribution
 
-## v0.4 — Accessibility
+**Being found**
 
-- [ ] Full screen reader support (ARIA live regions for timeline changes)
-- [x] Keyboard navigation for the timeline, species rows and milestones
-- [ ] Keyboard navigation for the map
-- [ ] High-contrast mode (partly done: both themes meet WCAG AA contrast, checked by the tests)
-- [ ] Reduced motion mode (partly done: several interface animations and the guided introduction already respect `prefers-reduced-motion`)
+- [x] Preview image for social networks, sitemap, and the English page as the reference for search engines
 
-## v0.5 — Educator pack
+## Decided, not done yet
 
-- [ ] Lesson plan templates (primary school, secondary, university)
-- [ ] Printable timeline poster
-- [ ] Quiz mode (test your knowledge of species and dates)
-- [ ] Embed mode (iframe-friendly version)
+- [ ] Show in the app what was found for each country. The search is done; the app does not use it yet
+- [ ] Have the browser translations read by native speakers
+- [ ] Add the Zarqa Valley (Jordan) as a milestone. On hold until the full article can be read
 
-## v1.0 — Offline / PWA
+New articles are also reviewed at regular intervals. Each review ends in a pull request to `main`.
 
-- [ ] Service worker for offline use
-- [ ] Downloadable data package
-- [ ] Works without internet access in schools, libraries, remote communities
+## Known gaps
 
----
+- **Screen readers:** the timeline, the species rows, the milestones and the panels are named and work with a keyboard. Changes on the map and in the running story are not announced.
+- **Keyboard on the map:** figures can be reached and opened. The find points and the movement arrows cannot.
+- **Reduced motion:** the introduction and several interface and map animations follow the system setting, but not all.
+- **High contrast:** both themes meet WCAG AA, checked by the tests. There is no separate high-contrast mode.
+- **Review by the peoples concerned:** no San or Aboriginal reader has reviewed the app so far.
 
-## Ideas under consideration
+## Ideas, not decided
 
-- Species comparison view (side-by-side biometrics)
-- 3D skull viewer (using published 3D scan data)
-- Climate overlay (ice ages, sea levels at each time period)
-- Wikipedia integration (auto-link species names)
-- Citizen science mode (let researchers flag data issues directly in the app)
+Nobody has committed to these. Open an issue before you start on one.
+
+- "What we have in common": a closing page on what all *Homo sapiens* share. The sources are already in [`data/`](../data/Hominins-Morphology-Pigmentation.md)
+- Neanderthal and Denisovan DNA in people of today, from published genetic studies. It must not rank peoples or regions (see the [checklist](RESPECTFUL_REPRESENTATION.md))
+- Estimated number of hominins in each period, with its uncertainty
+- Ice ages and sea levels on the map
+- For teachers: lesson plans, a printable timeline, a quiz, a version to embed in another page
+- Side-by-side comparison of species
+- 3D skull viewer, from published scans
+- Links to Wikipedia from species names
+- A way to report a data problem from inside the app
+
+## Not planned
+
+- **Full offline version (PWA).** The project stays one simple web page. The map library, the fonts and the map background are not hosted with the site, so the map needs a connection. The catalogue itself is embedded in the page.
 
 ---
 
