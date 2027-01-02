@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The app is one page: list its English and French addresses only. The French one is the address declared by hreflang in index.html: change both together. -->
+<!-- Only the English address, the reference declared by rel="canonical" in index.html: browsers translate from it. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ho.lookingforanswers.eu/</loc>
-  </url>
-  <url>
-    <loc>https://ho.lookingforanswers.eu/index.html?lang=fr</loc>
   </url>
 </urlset>

@@ -3732,9 +3732,9 @@ html.demo-active .figure-meeting { visibility: hidden; }
 }
 
 </style>
-  <link rel="alternate" hreflang="en" href="./index.html">
-  <link rel="alternate" hreflang="fr" href="./index.html?lang=fr">
-  <link rel="alternate" hreflang="x-default" href="./index.html">
+  <!-- Search engines: the English page is the reference, because browsers translate from it.
+       ?lang=fr still works but is not listed as a page of its own. Same address as in sitemap.xml. -->
+  <link rel="canonical" href="https://ho.lookingforanswers.eu/">
   <!-- Prism: JSON syntax highlighting in the data viewer only. Deferred and guarded
        by `if (window.Prism)`, so the app degrades to unhighlighted JSON if it fails.
        1.30.0 is the first release fixing CVE-2024-53382 (DOM clobbering → XSS). -->
