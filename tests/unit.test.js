@@ -1063,7 +1063,7 @@ async function runUnitTests() {
       items.forEach((a) => {
         const ev = EVENTS_DATA.find((e) => e.id === a.id);
         const lane = document.getElementById('lane-' + ev.region).getBoundingClientRect();
-        if (lane.top - a.y < 0 || lane.top - a.y > 20) wrongRow.push(a.id);
+        if (a.y - lane.bottom < 0 || a.y - lane.bottom > 20) wrongRow.push(a.id);
         if (Math.abs(track.left + timeToLinear(ev.time) * track.width - a.x) > 14) wrongDate.push(a.id); // moved only at the edges
       });
       const shown = items.map((a) => a.id).sort().join();
@@ -1074,7 +1074,7 @@ async function runUnitTests() {
       return { wrongRow, wrongDate, all: shown === wanted, left };
     });
     assert(st.all, 'every milestone of the view is on a row');
-    assert(!st.wrongRow.length, `each one is just above the bar of its region (${st.wrongRow.join() || 'ok'})`);
+    assert(!st.wrongRow.length, `each one is just under the bar of its region (${st.wrongRow.join() || 'ok'})`);
     assert(!st.wrongDate.length, `each one is at its date (${st.wrongDate.join() || 'ok'})`);
     assert(st.left, 'the other views get their band back');
   });
@@ -1090,10 +1090,11 @@ async function runUnitTests() {
         await Promise.all(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {})));
         const names = REGIONAL_LANES.map(groupLaneTimelineLabel);
         const rowTop = (id) => document.getElementById('lane-' + id).getBoundingClientRect().top;
+        const rowBottom = (id) => document.getElementById('lane-' + id).getBoundingClientRect().bottom;
         const rows = [...REGIONAL_LANES].sort((a, b) => rowTop(a.id) - rowTop(b.id)).map(groupLaneTimelineLabel);
         const astray = [...document.querySelectorAll('#events-band-track .event-marker')].filter((el) => {
           const r = el.getBoundingClientRect();
-          const gap = rowTop(EVENTS_DATA.find((e) => e.id === el.dataset.eventId).region) - (r.top + r.height / 2);
+          const gap = r.top + r.height / 2 - rowBottom(EVENTS_DATA.find((e) => e.id === el.dataset.eventId).region);
           return gap < 0 || gap > 20;
         }).length;
         out[lang] = { rows: rows.join(), wanted: names.sort((a, b) => a.localeCompare(b, lang)).join(), astray };

@@ -8057,11 +8057,14 @@ function renderPanel(species) {
 function isMobileViewport() {
   return typeof window.matchMedia !== 'undefined' && window.matchMedia('(max-width: 768px)').matches;
 }
-/** Tighter species rows on small viewports — shorter track, more room for the map. */
+/**
+ * Tighter species rows on small viewports — shorter track, more room for the map.
+ * Homo sapiens view: the milestones of a region stand in the gap under its bar, so the first bar starts near the top.
+ */
 function getLaneMetrics() {
   return isMobileViewport()
-    ? (isMobileTimelineExpanded() ? (timelineViewMode === 'sapiens' ? { h: 11, gap: 25 } : { h: 13, gap: 3 }) : { h: 8, gap: 1 })
-    : timelineViewMode === 'sapiens' ? { h: 10, gap: 20 } : { h: 10, gap: 1 }; // the milestones of a region stand above its bar
+    ? (isMobileTimelineExpanded() ? (timelineViewMode === 'sapiens' ? { h: 11, gap: 25, top: 3 } : { h: 13, gap: 3 }) : { h: 8, gap: 1 })
+    : timelineViewMode === 'sapiens' ? { h: 10, gap: 20, top: 3 } : { h: 10, gap: 1 };
 }
 
 /** Pixel offset from the top of the track for a given row index. */
@@ -8105,6 +8108,7 @@ function layoutSpeciesLanesForCurrentTime() {
   const base = getLaneMetrics();
   const h0 = base.h;
   const gap = base.gap;
+  const top = base.top || gap;
   const h1 = h0 + 2;
   const laneModels = buildTimelineLaneModels();
   const n = laneModels.length;
@@ -8118,7 +8122,7 @@ function layoutSpeciesLanesForCurrentTime() {
   if (layoutKey === _lastLaneLayoutKey) return;
   _lastLaneLayoutKey = layoutKey;
   const compactLm = { h: h0, gap: gap };
-  const trackH = n * (h0 + gap) + (timelineViewMode === 'sapiens' ? 2 : gap);
+  const trackH = n * (h0 + gap) + top;
   const track = document.getElementById('timeline-species-track');
   if (track) track.style.height = trackH + 'px';
   laneModels.forEach(function (row, laneIdx) {
@@ -8134,7 +8138,7 @@ function layoutSpeciesLanesForCurrentTime() {
     lane.classList.toggle('species-lane--group-subtle', isGroup && !isActive && !!selInside);
     var baseRowH = isGroup ? h0 + 1 : h0;
     const h = isActive ? h1 : baseRowH;
-    const topPx = gap + getLaneTop(laneIdx, n, compactLm) - (isActive ? 1 : 0);
+    const topPx = top + getLaneTop(laneIdx, n, compactLm) - (isActive ? 1 : 0);
     lane.style.height = h + 'px';
     lane.style.top = topPx + 'px';
     lane.dataset.row = n - 1 - laneIdx;
@@ -9647,7 +9651,7 @@ function wireRowMilestoneTip(el, ev) {
   });
 }
 
-/** Put each milestone at its date, above the bar of its region. Close ones overlap: the peek spreads them. */
+/** Put each milestone at its date, under the bar of its region. Close ones overlap: the peek spreads them. */
 function layoutRegionMilestones() {
   const track = document.getElementById('events-band-track');
   if (!track || timelineViewMode !== 'sapiens') return;
@@ -9660,7 +9664,7 @@ function layoutRegionMilestones() {
     const el = track.querySelector('.event-marker[data-event-id="' + CSS.escape(ev.id) + '"]');
     if (!lane || !el) return;
     el.style.left = Math.max(edge, Math.min(width - edge, timeToLinear(ev.time) * width)) + 'px';
-    el.style.top = Math.round(parseFloat(lane.style.top) + (lane.classList.contains('active') ? 1 : 0) - (phone ? 13 : 10)) + 'px';
+    el.style.top = Math.round(parseFloat(lane.style.top) + (lane.classList.contains('active') ? 1 : 0) + (phone ? 24 : 19)) + 'px';
     el.style.visibility = lane.style.visibility === 'hidden' ? 'hidden' : '';
   });
 }
@@ -9673,7 +9677,7 @@ const EVENTS_PEEK_NEAR = 64;
 const EVENTS_PEEK_WINDOW = 120;
 const EVENTS_PEEK_GAP = 44; // the frame around one icon stays clear of its neighbours
 const EVENTS_PEEK_CAP = 8;
-const EVENTS_PEEK_ROW_HALF = 12; // half the height of a row of milestones, above the bar of its region
+const EVENTS_PEEK_ROW_HALF = 12; // half the height of a row of milestones, under the bar of its region
 const EVENTS_PEEK_DWELL = 120; // ms on a milestone of a row: a pointer on its way to another row opens nothing
 const EVENTS_PEEK_PAD = 32; // half an icon, its frame and a margin
 /* Finger: 44px targets, wide enough for EVENTS_PEEK_CAP of them */
@@ -10410,21 +10414,24 @@ function panMobileTimeline() {
   let first = -1, last = -1;
   rows.forEach(function (lane, k) {
     const active = lane.classList.contains('active');
-    lane.style.top = lm.gap + k * rowH - (active ? 1 : 0) + 'px';
+    lane.style.top = (lm.top || lm.gap) + k * rowH - (active ? 1 : 0) + 'px';
     if (active) { if (first < 0) first = k; last = k; }
   });
   const track = document.getElementById('timeline-species-track');
   if (!track) return;
   renderMobileMilestones();
   if (timelineViewMode === 'sapiens') {
-    track.style.setProperty('--region-rows-h', rows.length * rowH + 2 + 'px');
+    track.style.setProperty('--region-rows-h', rows.length * rowH + lm.top + 'px');
     layoutRegionMilestones();
     /* Not all rows fit: keep those the finger brought into view until others appear */
     const key = [first, last, rows.length].join();
     if (track._shownRows === key) return;
     track._shownRows = key;
   }
-  if (first >= 0) track.scrollTop = ((first + last + 1) * rowH - track.clientHeight) / 2;
+  if (first < 0) return;
+  const middle = ((first + last + 1) * rowH - track.clientHeight) / 2;
+  /* Start on a whole row: milestones cut from the bar above them would have no region */
+  track.scrollTop = timelineViewMode === 'sapiens' ? Math.floor(middle / rowH) * rowH : middle;
 }
 
 /** Date read by screen readers on the timeline slider. */
