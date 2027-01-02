@@ -3088,7 +3088,7 @@ html.demo-active .event-marker.demo-artifact-spotlight {
   position: absolute;
   left: var(--space-2);
   bottom: var(--space-2);
-  z-index: 3;
+  z-index: 1800; /* inside #map: above the figures (1700), below the cards (2000) */
   max-width: 230px;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -6988,6 +6988,8 @@ function ensureMapLibreSitesLayer() {
   if (!mapLibreSiteHandlersReady) {
     mapLibreSitePopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
     mapLibreMovementPopup = new maplibregl.Popup(mapLibreHoverPopupOptions(12));
+    // #map is a stacking context of its own: the key has to be inside it for the cards to open above it.
+    mapLibreMap.getContainer().appendChild(document.getElementById('map-key'));
     mapLibreMap.on('mouseenter', 'hominine-sites-hit', function (e) {
       mapLibreMap.getCanvas().style.cursor = 'pointer';
       const f = nearestSite(e);
