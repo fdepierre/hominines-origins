@@ -22,7 +22,7 @@ hominines-origins/
 │   ├── index.html              ← THE ENTIRE APPLICATION (single file; JS/CSS/HTML inline)
 │   ├── link-preview.png        ← Image shown when the site is shared (og:image in index.html); not loaded by the app
 │   ├── robots.txt              ← Lets every search engine read the site and gives the address of the sitemap
-│   ├── sitemap.xml             ← The English and French addresses of the page, for search engines; no script generates it
+│   ├── sitemap.xml             ← The address of the English page, for search engines; same as rel="canonical" in index.html
 │   ├── docs/                   ← copies of editorial Markdown for GitHub Pages (scripts/sync_docs.py)
 │   └── data/
 │       ├── species.json        ← JSON-LD ItemList → runtime SPECIES_DATA (six hominin certainty keys per species)
@@ -150,6 +150,8 @@ Longitude deltas that feed `getBearing` (and the migration curve / walking-figur
 2. **Bundled English and French** (`#catalogue-lang-select`, `?lang=fr|en`) — switches the interface (`TRANSLATIONS`) and the JSON `{en,fr}` fields together, via `setCatalogueLang()`, `pickLang()` and `relocaliseData()`. A French browser (`navigator.language` starting with `fr`) starts in **Français**, any other in English. `?lang=` sets the starting language, and the visitor’s selection wins over it for the current view only: nothing is stored, and old `ho_catalogue_lang` keys are removed. Missing `{fr,en}` fields fall back to **English**.
 
 The `TRANSLATIONS` object holds the interface strings in **English and French**; add or change both together. Do not add a third bundled UI language — use browser page translation.
+
+**Search engines:** the English page is the only one listed (`rel="canonical"` and `sitemap.xml`), because browsers translate from it. Do not add `hreflang` links or a French address to the sitemap.
 
 Any HTML built from JSON for MapLibre popups/markers or `#band-tooltip` must go through **`bandTipEscapeHtml()`**; roster names use **`scientificNameHtml()`** (`translate="no"`).
 
