@@ -582,8 +582,8 @@
             "fr": "Laetoli (Tanzanie)",
             "en": "Laetoli (Tanzania)"
           },
-          "lat": -3.53,
-          "lng": 35.35,
+          "lat": -3.22,
+          "lng": 35.19,
           "note": {
             "fr": "Empreintes de bipédie — 3,7 Ma",
             "en": "Bipedal footprints — 3.7 Ma"
@@ -1277,8 +1277,8 @@
       "@id": "georgicus",
       "taxon:scientificName": "Homo erectus georgicus",
       "name": {
-        "fr": "Dmanisi — première sortie d'Afrique",
-        "en": "Dmanisi — first Out-of-Africa"
+        "fr": "Dmanisi — parmi les premiers hors d'Afrique",
+        "en": "Dmanisi — among the first outside Africa"
       },
       "hominin:periodStart": -1850000,
       "hominin:periodEnd": -1700000,
@@ -1579,10 +1579,10 @@
             "en": "Dmanisi (Georgia)"
           },
           "lat": 41.33,
-          "lng": 44.1,
+          "lng": 44.35,
           "note": {
-            "fr": "Plus ancien hors Afrique — 1,8 Ma",
-            "en": "Oldest outside Africa — 1.8 Ma"
+            "fr": "Parmi les plus anciens hors d'Afrique — 1,8 Ma",
+            "en": "Among the oldest outside Africa — 1.8 Ma"
           },
           "hominin:milestone": "out-of-africa-1"
         },
@@ -1615,8 +1615,8 @@
             "fr": "Ndutu (Tanzanie)",
             "en": "Ndutu (Tanzania)"
           },
-          "lat": -3.2,
-          "lng": 35.5,
+          "lat": -3.0,
+          "lng": 35.0,
           "note": {
             "fr": "Forme africaine tardive",
             "en": "Late African form"
@@ -2473,8 +2473,8 @@
             "fr": "La Chapelle (France)",
             "en": "La Chapelle (France)"
           },
-          "lat": 45.22,
-          "lng": 1.75,
+          "lat": 44.99,
+          "lng": 1.72,
           "note": {
             "fr": "\"Vieillard\" — anatomie classique",
             "en": "\"Old Man\" — classic anatomy"
@@ -2766,8 +2766,8 @@
             "fr": "Xiahe (plateau tibétain)",
             "en": "Xiahe (Tibetan Plateau)"
           },
-          "lat": 35.2,
-          "lng": 102.5,
+          "lat": 35.45,
+          "lng": 102.57,
           "note": {
             "fr": "Mâchoire Dénisovienne — ~160 ka, altitude 3280m",
             "en": "Denisovan mandible — ~160 ka, altitude 3,280 m"
@@ -2954,8 +2954,8 @@
             "fr": "Rising Star Cave (Afrique du Sud)",
             "en": "Rising Star Cave (South Africa)"
           },
-          "lat": -25.92,
-          "lng": 27.73,
+          "lat": -26.02,
+          "lng": 27.71,
           "note": {
             "fr": "Dinaledi Chamber — espèce décrite en 2015, datée ~335–241 ka",
             "en": "Dinaledi Chamber — species described in 2015, dated ~335–241 ka"
@@ -2967,8 +2967,8 @@
             "fr": "Lesedi Chamber (Afrique du Sud)",
             "en": "Lesedi Chamber (South Africa)"
           },
-          "lat": -25.92,
-          "lng": 27.73,
+          "lat": -26.02,
+          "lng": 27.71,
           "note": {
             "fr": "Matériel supplémentaire attribué à H. naledi",
             "en": "Additional material attributed to H. naledi"
@@ -3319,7 +3319,7 @@
             "en": "Skhul (Levant)"
           },
           "lat": 32.67,
-          "lng": 35.07,
+          "lng": 34.97,
           "note": {
             "fr": "Sépultures — ~100–130 ka",
             "en": "Burials — ~100–130 ka"
@@ -3343,11 +3343,11 @@
             "fr": "Tinshemet (Levant)",
             "en": "Tinshemet (Levant)"
           },
-          "lat": 32.6,
-          "lng": 34.97,
+          "lat": 32.0,
+          "lng": 34.95,
           "note": {
-            "fr": "5 sépultures H. sapiens — ~110 ka (2025)",
-            "en": "5 H. sapiens burials — ~110 ka (2025)"
+            "fr": "Au moins 5 individus, dont des sépultures — ~100 ka (2025)",
+            "en": "At least 5 individuals, including burials — ~100 ka (2025)"
           },
           "hominin:milestone": "burial-tinshemet"
         }
@@ -3360,7 +3360,7 @@
           ],
           "to": [
             32.67,
-            35.07
+            34.97
           ],
           "bend": -0.14,
           "label": {
@@ -4754,8 +4754,8 @@
             "fr": "Ust'-Ishim (Sibérie)",
             "en": "Ust'-Ishim (Siberia)"
           },
-          "lat": 57.3,
-          "lng": 69,
+          "lat": 57.72,
+          "lng": 71.17,
           "note": {
             "fr": "Plus ancien génome H. sapiens connu hors d’Afrique — 45 ka",
             "en": "Oldest H. sapiens genome known outside Africa — 45 ka"
@@ -4768,7 +4768,7 @@
             "en": "Lascaux (France)"
           },
           "lat": 45.05,
-          "lng": 1.07,
+          "lng": 1.17,
           "note": {
             "fr": "Peintures rupestres — ~21 ka (âge des vestiges associés)",
             "en": "Cave paintings — ~21 ka (age of associated remains)"
@@ -4820,8 +4820,8 @@
             53
           ],
           "to": [
-            57.3,
-            69
+            57.72,
+            71.17
           ],
           "bend": 0.15,
           "label": {
@@ -5707,8 +5707,8 @@
           "lat": 42.97,
           "lng": -5.87,
           "note": {
-            "fr": "Individu peau sombre + yeux bleus, ~7 ka",
-            "en": "Individual with dark skin + blue eyes, ~7 ka"
+            "fr": "Individu peau sombre + yeux bleus, ~7,9–7,7 ka",
+            "en": "Individual with dark skin + blue eyes, ~7.9–7.7 ka"
           }
         }
       ],
