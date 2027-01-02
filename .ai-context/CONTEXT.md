@@ -114,6 +114,7 @@ Full field lists: [`data/data-schema.md`](../data/data-schema.md).
 The text for beginners (`plainText`, plus `plainTitle` on milestones) comes before the science. Keep that order.
 
 - **Milestone card** (timeline and map): plain text only, then an arrow button (`.evidence-toggle`) that unfolds the scientific part (`eventEvidenceHtml()`). The button has no visible text but has a name for screen readers.
+- **Point of the map** (a site of a species): when `hominin:milestone` links it to a milestone, a click opens that milestone card, with the name of the site and a button to the species card. Any other point opens the species card.
 - **Species panel** (`renderPanel()`): figure and measurements, colours, plain text, then the scientific part (`speciesEvidenceHtml()`), all visible by scrolling. It has one section per domain (pigmentation, taxonomy, behaviour), each with its debate level in words.
 - Colours whose evidence type is `EVOLUTIONARY_INFERENCE` are labelled “(assumed)”.
 - The sentence about agreement between specialists comes from the debate level (`plainAgree_*` in `TRANSLATIONS`). Do not write it by hand.

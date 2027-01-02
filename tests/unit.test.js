@@ -1012,6 +1012,20 @@ async function runUnitTests() {
     assert(!st.hasLongDebate, 'map popup uses the short certainty labels');
   });
 
+  await test('Each site linked to a milestone points to a real one, in the same place', async () => {
+    const r = await page.evaluate(() => {
+      const linked = SPECIES_DATA.flatMap(s => s.sites).filter(s => s.milestone);
+      const bad = linked.filter(s => {
+        const ev = EVENTS_DATA.find(e => e.id === s.milestone);
+        // Under one degree: the two catalogues do not always round a place in the same way
+        return !ev || !ev.plainText || Math.abs(ev.lat - s.lat) >= 1 || Math.abs(ev.lng - s.lng) >= 1;
+      }).map(s => s.name + ' → ' + s.milestone);
+      return { n: linked.length, bad };
+    });
+    assert(r.n > 0, `Sites are linked to milestones (${r.n})`);
+    assert(r.bad.length === 0, `Every link is valid (${r.bad.join(', ') || 'all'})`);
+  });
+
   await test('Every milestone has a known category, and its colour', async () => {
     const st = await page.evaluate(() => EVENTS_DATA.filter((ev) => !CATEGORY_COLORS[ev.category] || ev.color !== CATEGORY_COLORS[ev.category] ||
       getCategoryLabel(ev.category) === ev.category).map((ev) => ev.id));
