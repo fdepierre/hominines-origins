@@ -104,8 +104,8 @@ domains, a milestone has a single pair.
    texts for beginners as well: they exist only in the JSON, and must not say
    more than the scientific description
    ([rules](data-schema.md#plain-texts)).
-3. Regenerate the derived copies: `python scripts/sync_embedded.py` (offline mirrors)
-   and `python scripts/sync_docs.py` (`app/docs/`).
+3. Regenerate the derived copies: `python scripts/sync_embedded.py` (offline mirrors),
+   `node scripts/sync_text_version.js` (text version, `app/text.html`) and `python scripts/sync_docs.py` (`app/docs/`).
 4. Verify: `python scripts/check_md_json.py` then `python scripts/check_dois.py` then `node tests/run-all.js`.
 
 **The non-negotiable rule:** conversion between layers may change format only.

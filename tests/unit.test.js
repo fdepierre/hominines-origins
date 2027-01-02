@@ -10,6 +10,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { launch, loadApp, setTime, assert, assertSoft, getStats, resetStats,
         BOLD, CYAN, GREEN, RED, RESET } = require('./utils/harness');
 
@@ -70,6 +71,34 @@ async function runUnitTests() {
       const expected = `sha384-${crypto.createHash('sha384').update(bytes).digest('base64')}`;
       assert(integrity === expected, `${file}: SRI hash in app/index.html matches the npm package (${expected})`);
     }
+  });
+
+  await test('Text version: up to date, readable without JavaScript, and linked', async () => {
+    const root = path.resolve(__dirname, '..');
+    const check = spawnSync(process.execPath, [path.join(root, 'scripts', 'sync_text_version.js'), '--check'], { encoding: 'utf8' });
+    assert(check.status === 0, `scripts/sync_text_version.js --check passes (${(check.stderr || check.stdout).trim()})`);
+
+    const read = (file) => fs.readFileSync(path.join(root, 'app', file), 'utf8');
+    const text = read('text.html');
+    const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const items = (file) => JSON.parse(fs.readFileSync(file, 'utf8')).itemListElement;
+    const expected = items(EVENTS_JSON_PATH)
+      .concat(items(SPECIES_JSON_PATH).filter((s) => !s['@id'].startsWith('sapiens-')));
+    const missing = expected.filter((x) => !text.includes(escape(x['hominin:plainText'].en)) || !text.includes(escape(x['hominin:plainOpen'].en)));
+    assert(missing.length === 0, `Every milestone and species is in text.html (missing: ${missing.map((x) => x['@id']).join(', ') || 'none'})`);
+    const regions = await page.evaluate(() => REGIONAL_LANES.map((r) => r.id));
+    const untold = regions.filter((id) => !text.includes(`<article id="${id}">`));
+    assert(untold.length === 0, `Every region is in text.html (missing: ${untold.join(', ') || 'none'})`);
+    const unnamed = items(SPECIES_JSON_PATH).filter((s) => !s['@id'].startsWith('sapiens-')).map((s) => s['taxon:scientificName'])
+      .filter((name) => !text.includes(`<p>${name} lived between about `) || !text.includes(`<p>What is still unsettled about ${name}: `));
+    assert(unnamed.length === 0, `Dates and reservations name their species (missing: ${unnamed.join(', ') || 'none'})`);
+    const ids = [...text.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert(new Set(ids).size === ids.length, 'Every id of text.html is unique');
+
+    const html = read('index.html');
+    assert(/<noscript>.*href="text\.html"/.test(html) && /id="text-version-link"[^>]*href="text\.html"/.test(html),
+      'The served index.html links to text.html, at its top and in the menu');
+    assert(read('sitemap.xml').includes('/text.html</loc>'), 'The sitemap lists text.html');
   });
 
   await test('Stable data-testid hooks exist for automation', async () => {

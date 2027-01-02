@@ -104,7 +104,7 @@ app/data/*.json    ←  app reads this (executable truth)
 When new research is published:
 1. Update the relevant English `.md` file in `data/` with the finding, evidence type, debate notes, and DOI
 2. Update the corresponding entry in `app/data/` (`species.json` and/or `events.json`) to reflect the change (species rows include the six `hominin:*DebateLevel` / `hominin:*EvidenceType` certainty fields and `hominin:references`; events include `hominin:debateLevel` / `hominin:evidenceType`). Review the plain texts too (`hominin:plainTitle`, `hominin:plainText`, `hominin:plainOpen`): they exist only in the JSON and must not say more than the scientific description
-3. Regenerate the embedded mirrors so offline and `file://` users see the same catalogue: `python scripts/sync_embedded.py`. Never hand-edit `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` inside [`app/index.html`](app/index.html) — the next sync overwrites them
+3. Regenerate the embedded mirrors so offline and `file://` users see the same catalogue: `python scripts/sync_embedded.py`. Never hand-edit `_EMBEDDED_SPECIES` / `_EMBEDDED_EVENTS` inside [`app/index.html`](app/index.html) — the next sync overwrites them. Then rewrite [`app/text.html`](app/text.html), the text version that AI assistants and other tools can read without running JavaScript: `node scripts/sync_text_version.js`
 4. If `README.md`, `data/README.md` or one of the two reference documents changed, copy it into the app for GitHub Pages: `python scripts/sync_docs.py`
 5. Verify correspondence and the citation you added: `python scripts/check_md_json.py` then `python scripts/check_dois.py`
 6. Run `node tests/run-all.js` to verify nothing is broken
