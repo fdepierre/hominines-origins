@@ -61,6 +61,9 @@
 > Sakitari, Tabon, Juukan 2, La Lindosa, Ganj Dareh), from passages of the full texts, and from the abstract and
 > supplementary material for Hofmeyr; map positions are approximate — 1 January 2027.
 >
+> **Section added:** "Sites studied but not added" keeps 27 entries, with the reason and the article.
+> No milestone changes — 2 January 2027.
+>
 > **Last reviewed:** 25 December 2026 — peer-reviewed literature from 30 July 2026 searched (targeted, not exhaustive); claims from new articles were checked against their abstracts. Previous note (30 August 2026): catalogue `id` / `DebateLevel` / `EvidenceType` tokens added so Markdown and `events.json` can be checked against each other. Citation audit of 29 August 2026 still stands.
 
 ## How to read this document
@@ -253,6 +256,44 @@
 ## Catalogue milestones not yet synthesised
 
 None at present. A milestone that exists in `events.json` without a primary-literature row above goes here with `UNASSESSED` tokens: that is **not** consensus and **not** an assertion that debate is absent. Do not invent a DOI.
+
+---
+
+## Sites studied but not added
+
+These sites were studied between 28 December 2026 and 1 January 2027 by an AI (Perplexity). They are **not milestones**, have no debate level and do not appear in the application. They are kept here so that the work is not lost or done twice. A place in this list does not change the status of a country in `data/Country-Coverage.md`.
+
+The general reason was the balance between regions. For many sites, no other reason was written down at the time; the limits below come from the articles and do not prove that a site was set aside because of them. Dates are rounded. Before adding a site, read its article again: an abstract is not enough.
+
+| Site | Date | Why it is not a milestone, and limits | Articles | Reading |
+|---|---|---|---|---|
+| Nabta Playa, Egypt | ~10.8–8 ka (site E-75-6) | Domestic cattle or hunted aurochs: the two articles disagree. The 2017 study concludes for aurochs. | Brass 2017, [10.1007/s10963-017-9112-9](https://doi.org/10.1007/s10963-017-9112-9); Ginja et al. 2023, [10.1016/j.isci.2023.107196](https://doi.org/10.1016/j.isci.2023.107196) | Passages |
+| Kom K and Kom W, Egypt | ~6.8–6.2 ka | Mostly fishing, with herding and crops. The abstract and the text of the article give different dates. | Linseele et al. 2014, [10.1371/journal.pone.0108517](https://doi.org/10.1371/journal.pone.0108517); Shirai 2017, [10.1080/0067270x.2017.1328209](https://doi.org/10.1080/0067270x.2017.1328209) | Passages; second article as an abstract |
+| First Egyptian state | ~5.1–5 ka | Start of the First Dynasty. No specific reason recorded. | Dee et al. 2013, [10.1098/rspa.2013.0395](https://doi.org/10.1098/rspa.2013.0395) | Passages |
+| Nok culture, Nigeria | ~3.5–2 ka | Pearl millet, probably from elsewhere, and terracotta sculptures. No specific reason recorded. | Champion et al. 2022, [10.1007/s00334-022-00902-0](https://doi.org/10.1007/s00334-022-00902-0) | Passages |
+| Kakapel, Kenya | ~2.3 ka | Cowpea only; the other crops arrive after the 2 ka limit. | Goldstein et al. 2024, [10.1098/rspb.2023.2747](https://doi.org/10.1098/rspb.2023.2747) | Passages |
+| Spoegrivier, South Africa | ~2.15–1.84 ka | Directly dated sheep, at the 2 ka limit. | Coutu et al. 2021, [10.1038/s41598-021-85756-8](https://doi.org/10.1038/s41598-021-85756-8) | Passages |
+| Bhando Qubo, Pakistan | ~4.5 ka | African millet reaches South Asia. A single study. It shows a plant, not a movement of people. | Jiménez-Arteaga et al. 2025, [10.1038/s41598-025-20110-w](https://doi.org/10.1038/s41598-025-20110-w) | Passages |
+| Ashmounds, southern India | from ~4.5 ka | Herding, with local crops and crops from Africa. No specific reason recorded. | Fuller et al. 2007, [10.1017/s0003598x00095715](https://doi.org/10.1017/s0003598x00095715) | Passages of the authors’ manuscript |
+| Bhirrana, India | ~8.35 ka | Old date defended by a single team. | Sarkar et al. 2016, [10.1038/srep26555](https://doi.org/10.1038/srep26555) | Passages |
+| Niuheliang, China | ~6.5–5 ka | Ceremonial place of the Hongshan culture. Its function is debated. | Peterson et al. 2010, [10.1073/pnas.1000949107](https://doi.org/10.1073/pnas.1000949107); Drennan et al. 2017, [10.15184/aqy.2016.227](https://doi.org/10.15184/aqy.2016.227) | Passages; second article as an abstract |
+| Erlitou, China | not verified | The abstract gives no date. The link with the Xia dynasty is debated. | Zhang et al. 2021, [10.1017/rdc.2021.72](https://doi.org/10.1017/rdc.2021.72) | Abstract |
+| Shiyu, China | ~45 ka proposed | Another team contests the classification of the tools. | Yang et al. 2024, [10.1038/s41559-023-02294-4](https://doi.org/10.1038/s41559-023-02294-4); Carmignani et al. 2024, [10.1038/s41559-024-02548-9](https://doi.org/10.1038/s41559-024-02548-9) | Abstract for the first; passages for the second |
+| Zhiwuyuan, Taiwan | ~4.5 ka | Rice and millet grown together. No specific reason recorded. | Deng et al. 2022, [10.3389/fpls.2022.962073](https://doi.org/10.3389/fpls.2022.962073) | Passages |
+| Gosan-ri, Jeju, South Korea | ~9.8–9.6 ka | Early pottery. An older date is contested. | Kim et al. 2022, [10.1016/j.quaint.2020.10.049](https://doi.org/10.1016/j.quaint.2020.10.049) | Passages |
+| Shiraho, Ryukyu Islands, Japan | 20–16 ka, uncalibrated | Human remains dated directly. Radiocarbon years: older in calendar years. | Nakagawa et al. 2010, [10.1537/ase.091214](https://doi.org/10.1537/ase.091214) | Abstract |
+| Mindoro and Ilin, Philippines | ~35–33 ka | Life on islands and fishing. To be read again before use. | Pawlik et al. 2025, [10.1016/j.ara.2025.100616](https://doi.org/10.1016/j.ara.2025.100616) | Passages |
+| Chogha Golan, Iran | ~12–9.8 ka | Wild plants grown, then domestic wheat. No specific reason recorded. | Riehl et al. 2013, [10.1126/science.1236743](https://doi.org/10.1126/science.1236743) | Abstract |
+| Pebdeh, Iran | ~42–40 ka | Tools only: the attribution to *Homo sapiens* is indirect. | Shoaee et al. 2024, [10.3389/feart.2024.1352099](https://doi.org/10.3389/feart.2024.1352099) | Passages |
+| Zarqa Valley, Jordan | ~2.48 Ma proposed | Accepted for the timeline, then put on hold: the full text could not be found. | Scardia et al. 2019, [10.1016/j.quascirev.2019.06.007](https://doi.org/10.1016/j.quascirev.2019.06.007) | Abstract |
+| Ishango, late human remains, Democratic Republic of the Congo | ~25–20 ka | Different from the much older molar of the milestone `ishango-molar`. Dates to be read again. | Crevecoeur et al. 2016, [10.1016/j.jhevol.2016.04.003](https://doi.org/10.1016/j.jhevol.2016.04.003) | Passages |
+| Phillips Spring and Riverton, United States | ~5–3.8 ka | Balance between regions. Local plants domesticated in eastern North America. | Smith 2006, [10.1073/pnas.0604335103](https://doi.org/10.1073/pnas.0604335103); Smith et al. 2009, [10.1073/pnas.0901846106](https://doi.org/10.1073/pnas.0901846106) | Passages |
+| Watson Brake and Poverty Point, United States | ~5.4–5 ka; ~3.7–3.1 ka | Balance between regions. Large earth monuments built without farming. | Saunders et al. 1997, [10.1126/science.277.5333.1796](https://doi.org/10.1126/science.277.5333.1796); Ortmann et al. 2012, [10.1002/gea.21430](https://doi.org/10.1002/gea.21430) | Abstract |
+| Guilá Naquitz, Mexico | ~10–8 ka | Balance between regions. Domestic squash before maize. | Smith 1997, [10.1126/science.276.5314.932](https://doi.org/10.1126/science.276.5314.932) | Abstract |
+| Aguada Fénix, Mexico | ~3–2.7 ka | Balance between regions. Large monument of the Maya region. Whether its builders spoke a Mayan language is not known. | Inomata et al. 2025, [10.1126/sciadv.aea2037](https://doi.org/10.1126/sciadv.aea2037) | Passages |
+| Ñanchoc valley, Peru | ~10 ka for squash | Balance between regions. Squash, then peanut. | Piperno et al. 2008, [10.1073/pnas.0808752105](https://doi.org/10.1073/pnas.0808752105) | Passages |
+| Santa Ana-La Florida, Ecuador | ~5.3 ka | Balance between regions. Early use of cacao. | Zarrillo et al. 2018, [10.1038/s41559-018-0697-x](https://doi.org/10.1038/s41559-018-0697-x) | Abstract |
+| Upano, Ecuador | ~2.5–1.4 ka | Large settlements linked by roads, in the Amazon. Goes past the 2 ka limit. | Rostain et al. 2024, [10.1126/science.adi6317](https://doi.org/10.1126/science.adi6317) | Passages |
 
 ---
 
