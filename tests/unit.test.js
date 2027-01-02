@@ -1514,6 +1514,14 @@ async function runUnitTests() {
 
   await test('The headphones of a milestone card read that card only, and stop when it closes', async () => {
     const st = await page.evaluate(() => {
+      const real = Object.getOwnPropertyDescriptor(window, 'speechSynthesis');
+      const realUtterance = window.SpeechSynthesisUtterance;
+      // An English voice, whatever the voices of the computer that runs the test.
+      Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: {
+        speaking: false, pending: false, speak() { this.pending = true; }, cancel() { this.pending = false; },
+        resume() {}, pause() {}, addEventListener() {}, getVoices: () => [{ name: 'Test', lang: 'en-US', default: true }],
+      } });
+      window.SpeechSynthesisUtterance = function (text) { this.text = text; };
       stopStory();
       const ev = EVENTS_DATA.find((e) => e.plainText);
       const sp = SPECIES_DATA.find((s) => s.id === 'neanderthal');
@@ -1533,6 +1541,8 @@ async function runUnitTests() {
       out.unsettled = reads() && _narration.text.includes(ev.plainOpen);
       closePinnedTip();
       out.closed = !_narration.busy && !_narration.solo;
+      window.SpeechSynthesisUtterance = realUtterance;
+      if (real) Object.defineProperty(window, 'speechSynthesis', real); else delete window.speechSynthesis;
       return out;
     });
     assert(Object.values(st).every(Boolean), `the button reads the card and a closed card is silent (${JSON.stringify(st)})`);
