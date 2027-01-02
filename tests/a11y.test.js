@@ -176,6 +176,34 @@ async function runA11yTests(options = {}) {
     }
   });
 
+  await test('Every place of the map is in words on a card, and its milestone opens from there', async () => {
+    const st = await page.evaluate(() => {
+      const before = timelineViewMode;
+      setTimelineViewMode('sapiens');
+      const listed = [];
+      const empty = [];
+      REGIONAL_LANES.forEach((lane) => {
+        const places = regionPlaces(lane);
+        if (!places.length) empty.push(lane.id);
+        places.forEach((x) => listed.push(x.milestone || x.name));
+      });
+      const missing = SPECIES_DATA.filter((sp) => /^sapiens-/.test(sp.id)).flatMap((sp) => sp.sites)
+        .filter((x) => !listed.includes(x.milestone || x.name)).map((x) => x.name);
+      setTimelineViewMode(before);
+      const other = SPECIES_DATA.find((sp) => !/^sapiens-/.test(sp.id) && sp.sites.some((x) => x.milestone));
+      selectSpecies(other);
+      return { empty, missing, rows: document.querySelectorAll('#panel-content .places-list li').length, sites: other.sites.length };
+    });
+    assert(!st.empty.length, `Every region lists its places (empty: ${st.empty.join()})`);
+    assert(!st.missing.length, `Every Homo sapiens site is in a region card (missing: ${st.missing.join()})`);
+    assert(st.rows === st.sites, `A species card lists its places (${st.rows} of ${st.sites})`);
+    await page.focus('#panel-content .place-link');
+    await page.keyboard.press('Enter');
+    assert(await page.evaluate(() => document.activeElement.getAttribute('role')) === 'dialog', 'Enter opens the milestone card');
+    await page.keyboard.press('Escape');
+    assert(await page.evaluate(() => document.activeElement.className) === 'place-link', 'Escape returns to the place');
+  });
+
   await test('First Tab stop skips to the timeline', async () => {
     const first = await page.evaluate(() => document.querySelector('#app button, #app a[href], #app [tabindex="0"]').id);
     assert(first === 'skip-to-timeline', `First Tab stop is the skip button (got ${first})`);

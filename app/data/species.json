@@ -4356,7 +4356,8 @@
           "note": {
             "fr": "Premiers agriculteurs du nord du Maroc — ~7,4 ka ; ascendance surtout européenne (sud de l’Ibérie probable), mêlée à celle de groupes locaux",
             "en": "First farmers of northern Morocco — ~7.4 ka; mostly European ancestry (southern Iberia likely), mixed with that of local groups"
-          }
+          },
+          "hominin:region": "reg-africa"
         },
         {
           "name": {
@@ -5087,7 +5088,8 @@
           "note": {
             "fr": "Campement, foyers et défense de mammouth — ~14,2 ka",
             "en": "Camp, hearths and mammoth tusk — ~14.2 ka"
-          }
+          },
+          "hominin:region": "reg-americas"
         },
         {
           "name": {
