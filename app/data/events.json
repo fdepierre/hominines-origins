@@ -6,8 +6,8 @@
   "@type": "ItemList",
   "name": "Hominines Key Events",
   "description": {
-    "fr": "Repères culturels, technologiques et phylogénétiques de l'évolution des hominines, de -3,67 Ma à -10 400 ans.",
-    "en": "Cultural, technological and phylogenetic milestones in hominin evolution, from 3.67 Ma to 10,400 years BP."
+    "fr": "Repères culturels, technologiques et phylogénétiques de l'évolution des hominines, d'environ 6 Ma à 2 100 ans.",
+    "en": "Cultural, technological and phylogenetic milestones in hominin evolution, from about 6 Ma to 2,100 years ago."
   },
   "itemListElement": [
     {
@@ -120,8 +120,8 @@
         "name": "Lomekwi 3, Kenya",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 3.38,
-          "longitude": 35.83
+          "latitude": 3.87,
+          "longitude": 35.75
         }
       },
       "hominin:plainTitle": {
@@ -234,11 +234,11 @@
       },
       "location": {
         "@type": "Place",
-        "name": "Koobi Fora, Kenya",
+        "name": "Namorotukunan, Koobi Fora, Kenya",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 3.94,
-          "longitude": 36.17
+          "latitude": 4.4,
+          "longitude": 36.33
         }
       },
       "hominin:uncertaintyNote": {
@@ -413,8 +413,8 @@
         "name": "Shangchen, Loess Plateau, China",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 34.0,
-          "longitude": 109.5
+          "latitude": 34.23,
+          "longitude": 109.48
         }
       },
       "hominin:plainTitle": {
@@ -522,8 +522,8 @@
       "@type": "Event",
       "@id": "out-of-africa-1",
       "name": {
-        "fr": "Première sortie d'Afrique (Dmanisi)",
-        "en": "First Out-of-Africa (Dmanisi)"
+        "fr": "Parmi les plus anciens hominines hors d'Afrique (Dmanisi)",
+        "en": "Among the earliest hominins outside Africa (Dmanisi)"
       },
       "hominin:icon": "🗺",
       "hominin:dateYearsBP": -1770000,
@@ -532,8 +532,8 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Lordkipanidze et al., Science 342:326 (2013) 10.1126/science.1238484",
       "description": {
-        "fr": "Plus anciens hominines connus hors d'Afrique. 5 crânes d'H. erectus georgicus à Dmanisi (Géorgie). Variabilité morphologique exceptionnelle au sein d'une seule population.",
-        "en": "Earliest known hominins outside Africa. 5 H. erectus georgicus skulls at Dmanisi (Georgia). Exceptional morphological variability within a single population."
+        "fr": "Parmi les plus anciens hominines connus hors d'Afrique. 5 crânes d'H. erectus georgicus à Dmanisi (Géorgie). Variabilité morphologique exceptionnelle au sein d'une seule population.",
+        "en": "Among the earliest known hominins outside Africa. 5 H. erectus georgicus skulls at Dmanisi (Georgia). Exceptional morphological variability within a single population."
       },
       "location": {
         "@type": "Place",
@@ -571,8 +571,8 @@
       "hominin:evidenceType": "DIRECT_DATA",
       "hominin:dateReference": "Lepre et al., Nature 477:82 (2011) 10.1038/nature10372",
       "description": {
-        "fr": "Premiers bifaces façonnés — Kokiselei 4, Turkana Ouest. Rupture cognitive majeure.",
-        "en": "First shaped handaxes — Kokiselei 4, West Turkana. Major cognitive shift."
+        "fr": "Premiers bifaces façonnés — Kokiselei 4, Turkana Ouest.",
+        "en": "First shaped handaxes — Kokiselei 4, West Turkana."
       },
       "location": {
         "@type": "Place",
@@ -727,8 +727,8 @@
       "@type": "Event",
       "@id": "thomas-quarry",
       "name": {
-        "fr": "Ancêtre commun Sapiens / Néandertal / Dénisovien",
-        "en": "Common ancestor Sapiens / Neanderthal / Denisovan"
+        "fr": "Proche de l'ancêtre commun Sapiens / Néandertal / Dénisovien ?",
+        "en": "Close to the common ancestor Sapiens / Neanderthal / Denisovan?"
       },
       "hominin:icon": "🦴",
       "hominin:dateYearsBP": -773000,
@@ -789,8 +789,8 @@
         "name": "Barnham, Suffolk, England",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 52.28,
-          "longitude": 0.9
+          "latitude": 52.37,
+          "longitude": 0.75
         }
       },
       "hominin:plainTitle": {
@@ -952,8 +952,8 @@
         "name": "Bruniquel Cave, France",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 44.17,
-          "longitude": 1.66
+          "latitude": 44.07,
+          "longitude": 1.68
         }
       },
       "hominin:plainTitle": {
@@ -1038,7 +1038,7 @@
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 32.67,
-          "longitude": 35.07
+          "longitude": 34.97
         }
       },
       "hominin:plainTitle": {
@@ -1058,8 +1058,8 @@
       "@type": "Event",
       "@id": "floresiensis-endemic",
       "name": {
-        "fr": "Hominines nains endémiques de Flores",
-        "en": "Endemic dwarf hominins of Flores"
+        "fr": "Hominines de très petite taille à Flores",
+        "en": "Very short hominins of Flores"
       },
       "hominin:icon": "🏝️",
       "hominin:dateYearsBP": -100000,
@@ -1116,8 +1116,8 @@
         "name": "Tinshemet Cave, Levant",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 32.6,
-          "longitude": 34.97
+          "latitude": 32.0,
+          "longitude": 34.95
         }
       },
       "hominin:plainTitle": {
@@ -1177,8 +1177,8 @@
       "@type": "Event",
       "@id": "art-sulawesi-old",
       "name": {
-        "fr": "Plus ancien art rupestre mondial (≥67 800 ans)",
-        "en": "World's oldest rock art (≥67,800 years)"
+        "fr": "Plus ancien art rupestre connu à ce jour (≥67 800 ans)",
+        "en": "Oldest rock art known to date (≥67,800 years)"
       },
       "hominin:icon": "🎨",
       "hominin:dateYearsBP": -67800,
@@ -1578,8 +1578,8 @@
         "name": "Ust’-Ishim, Omsk Oblast, Russia",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 57.3,
-          "longitude": 69
+          "latitude": 57.72,
+          "longitude": 71.17
         }
       },
       "hominin:uncertaintyNote": {
@@ -1623,8 +1623,8 @@
         "name": "Aurignac, France",
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 44.93,
-          "longitude": 1.27
+          "latitude": 43.22,
+          "longitude": 0.88
         }
       },
       "hominin:uncertaintyNote": {
@@ -2281,7 +2281,7 @@
         "geo": {
           "@type": "GeoCoordinates",
           "latitude": 45.05,
-          "longitude": 1.07
+          "longitude": 1.17
         }
       },
       "hominin:plainTitle": {
@@ -2776,8 +2776,8 @@
       "@type": "Event",
       "@id": "domestication",
       "name": {
-        "fr": "Domestication caprins",
-        "en": "Goat domestication"
+        "fr": "Domestication des chèvres et des moutons",
+        "en": "Goat and sheep domestication"
       },
       "hominin:icon": "🐑",
       "hominin:dateYearsBP": -10400,
