@@ -1994,7 +1994,7 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
   pointer-events: auto;
 }
 /* In simple view, they come with the story: the map stays clear until Play. */
-.story-step[hidden],
+.story-step[hidden] { display: none; }
 /* In the bar of the views, centred under the text on the map (placeStorySteps). */
 #story-steps { position: absolute; left: var(--story-steps-x, 50%); transform: translateX(-50%); display: flex; gap: 4px; }
 html[data-timeline-view="simple"]:not(.story-started) #story-steps,
