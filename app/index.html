@@ -1496,6 +1496,14 @@ html[data-timeline-view="sapiens"] #events-band { display: none !important; }
 .evidence-toggle:hover { color: var(--color-text); }
 @media (pointer: coarse) { .evidence-toggle { height: 44px; } }
 .evidence-toggle:focus-visible, .tip-close:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }
+/* Foot of a milestone card: headphones on the left, chevron in the middle of the card */
+.card-actions { display: flex; align-items: center; clear: both; margin-top: 8px; }
+.card-actions .evidence-toggle { flex: 1; width: auto; margin: 0 36px 0 0; }
+.card-actions .tell-species { position: static; flex: none; width: 36px; height: 36px; }
+@media (pointer: coarse) {
+  .card-actions .tell-species { width: 44px; height: 44px; }
+  .card-actions .evidence-toggle { margin-right: 44px; }
+}
 .evidence-body { padding-top: 4px; font-size: 14px; line-height: 1.45; }
 .evidence-body .event-picto { display: inline-block; width: 1em; height: 1em; vertical-align: -0.1em; }
 .evidence-body[hidden] { display: none; }
@@ -6657,7 +6665,7 @@ function clearMapSpeciesFocus() {
 
 function mapSpeciesFocusClickIsKeep(target) {
   if (!target || !target.closest) return false;
-  if (_narration.solo) return true; // that species is being told: its arrows stay until the end
+  if (_narration.solo && !_narration.event) return true; // that species is being told: its arrows stay until the end
   return !!(
     target.closest('.species-lane') ||
     target.closest('.tell-species') ||
@@ -7916,7 +7924,7 @@ function renderPanel(species) {
 
       <!-- Pigmentation -->
       <div class="pigmentation-section">
-        ${tellButtonHtml(species)}
+        ${tellButtonHtml()}
         <div class="pigmentation-title">${T('pigmentationTitle','Pigmentation')}${species['hominin:pigmentationEvidenceType'] === 'EVOLUTIONARY_INFERENCE' ? ' ' + T('plainAssumed', '(assumed)') : ''}</div>
         <div class="pigmentation-grid">
           <div class="pig-card${pig.skin.variant === 'spectrum' ? ' pig-card--spectrum' : ''}">
@@ -8832,6 +8840,7 @@ let _bandTipPinKey = null;
 
 /** Hide the pinned mobile tooltip and clear _bandTipPinKey. */
 function closeMobileBandTooltip() {
+  stopMilestoneReading();
   _eventsPeek.held = null;
   const tip = document.getElementById('band-tooltip');
   if (tip) {
@@ -8977,6 +8986,7 @@ function installBandTooltipGlobalCloserIfNeeded() {
       return;
     }
     if (_eventsPeek.pinnedTipId) {
+      stopMilestoneReading();
       tip.classList.remove('is-pinned');
       tip.style.display = 'none';
       _eventsPeek.ownsTip = false;
@@ -9019,24 +9029,33 @@ function evidenceButtonHtml(attrs) {
   return '<button type="button" class="evidence-toggle" aria-label="' + name + '" title="' + name + '" ' + attrs + '></button>';
 }
 
-/** Button + folded block of the milestone card. */
+/** Foot of a milestone card: the headphones, then the chevron. */
+function cardActionsHtml(id, chevron) {
+  return '<div class="card-actions">' + tellButtonHtml(id) + chevron + '</div>';
+}
+
+/** Chevron + folded block of the milestone card. */
 function evidenceBlockHtml(id, inner) {
   const open = _evidenceFor === id;
-  return evidenceButtonHtml('data-evidence-for="' + bandTipEscapeHtml(id) + '" aria-expanded="' + open + '" aria-controls="event-evidence"') +
+  return cardActionsHtml(id, evidenceButtonHtml('data-evidence-for="' + bandTipEscapeHtml(id) + '" aria-expanded="' + open + '" aria-controls="event-evidence"')) +
     '<div class="evidence-body" id="event-evidence"' + (open ? '' : ' hidden') + '>' + inner + '</div>';
 }
 
-/** Same button on a card that is only hovered: it pins the card where it stands and unfolds the rest. */
+/** Same buttons on a card that is only hovered: both pin the card where it stands; the chevron also unfolds the rest. */
 function evidenceOpenerHtml(ev) {
-  return evidenceButtonHtml('data-open-event="' + bandTipEscapeHtml(ev.id) + '" aria-expanded="false"');
+  return cardActionsHtml(ev.id, evidenceButtonHtml('data-open-event="' + bandTipEscapeHtml(ev.id) + '" aria-expanded="false"'));
 }
 
 function openEvidenceFromHover(btn) {
-  const ev = EVENTS_DATA.find(function (x) { return x.id === btn.dataset.openEvent; });
+  _evidenceFor = btn.dataset.openEvent;
+  pinHoveredCard(btn, btn.dataset.openEvent);
+}
+
+function pinHoveredCard(btn, id) {
+  const ev = EVENTS_DATA.find(function (x) { return x.id === id; });
   const popup = btn.closest('.maplibregl-popup-content');
   const rect = (popup || document.getElementById('band-tooltip')).getBoundingClientRect();
   if (!ev) return;
-  _evidenceFor = ev.id;
   if (popup && mapLibreEventPopup) mapLibreEventPopup.remove();
   pinMilestoneCard(ev, rect);
 }
@@ -9058,6 +9077,8 @@ function milestoneSiteHtml(site) {
 }
 
 document.addEventListener('click', function (e) {
+  const listen = e.target.closest && e.target.closest('[data-tell-event]');
+  if (listen) { toggleMilestoneReading(listen); return; }
   const btn = e.target.closest && e.target.closest('.evidence-toggle');
   if (btn && btn.dataset.openEvent) { openEvidenceFromHover(btn); return; }
   if (btn) {
@@ -9244,6 +9265,7 @@ function positionBandTipAtCursor(cx, cy) {
 function showEventTooltipPinned(ev, markerEl, atRect, site) {
   const tip = document.getElementById('band-tooltip');
   if (!tip || !ev) return;
+  if (_narration.event !== ev.id) stopMilestoneReading();
   _eventsPeek.held = null;
   tip._pinId = ev.id;
   tip.classList.remove('band-tooltip--species');
@@ -9602,6 +9624,7 @@ function restorePinnedCard(tip) {
   tip._pinId = held.id;
   tip._pinBottom = held.pinBottom;
   tip.querySelector('.tip-scroll').scrollTop = held.scroll;
+  syncTellButton(); // the reading may have ended meanwhile
   _eventsPeek.ownsTip = true;
   _eventsPeek.pinnedTipId = held.id;
   _eventsPeek.tipEvId = held.id;
@@ -11126,6 +11149,7 @@ const _narration = {
   queue: [],         // { id, movement, brief } waiting for their turn; movement is null for the species itself. { text } for the warning
   id: null,          // species being read; null for the introduction and the short "Voice on" message
   solo: false,       // one card is being read outside Play, by its “Listen” button
+  event: null,       // id of the milestone whose card is being read; null when it is a species or Homo sapiens card
   brief: null,       // scene of the Discovery story being told, one of DISCOVERY_SCENES
   movement: null,    // index of the movement being told, null when it is the species itself
   period: null,      // scene of the Homo sapiens story being told, one of SAPIENS_SCENES
@@ -11265,6 +11289,8 @@ function hushBrowser() {
 function clearNarration() {
   hushBrowser();
   _narration.queue = [];
+  if (_narration.event) _narration.solo = false;
+  _narration.event = null;
   _narration.period = null;
   _narration.busy = false;
   _narration.id = null;
@@ -11392,6 +11418,7 @@ function speakNextInQueue() {
     return;
   }
   n.solo = false;
+  n.event = null;
   syncTellButton();
 }
 
@@ -11403,7 +11430,7 @@ function speakSentence() {
   if (n.part >= n.parts.length) { speakNextInQueue(); return; }
   const wasTalking = hushBrowser();
   const run = n.run;
-  if (!n.on) {
+  if (!n.on && !n.event) {
     const words = n.parts[n.part];
     showSubtitle(words, n.lang || narrationLang());
     n.talking = true;
@@ -11553,6 +11580,30 @@ function narrateCard() {
   } else queueNarration(selectedSpecies, null);
 }
 
+/** What the voice says for a milestone: the plain text on its card, and what is unsettled when that part is unfolded. */
+function milestoneSpokenText(id) {
+  const ev = EVENTS_DATA.find(function (x) { return x.id === id; });
+  if (!ev) return '';
+  const title = ev.plainTitle + (/[.?!…]$/.test(ev.plainTitle) ? ' ' : '. ');
+  const open = _evidenceFor === id ? ' ' + uiT('plainAgree_' + ev['hominin:debateLevel'], '') + ' ' + ev.plainOpen : '';
+  return title + plainDate(ev.time) + '. ' + ev.plainText + open;
+}
+
+/** Read the card of a milestone, and nothing else. Aloud even when the Voice button is off: its text is already on display. */
+function narrateMilestone(id) {
+  const n = _narration;
+  clearNarration();
+  n.solo = true;
+  n.event = id;
+  beginNarration(null, milestoneSpokenText(id));
+  syncTellButton();
+}
+
+/** Its card closes, or another one takes its place. */
+function stopMilestoneReading() {
+  if (_narration.event) stopStory();
+}
+
 /** The needle was moved during Play: wait until it settles, then tell the species there from its beginning. */
 function narrateAfterJump() {
   if (!narrationActive()) return;
@@ -11597,7 +11648,7 @@ function retryNarration() {
 function restartNarrationInNewLanguage() {
   const n = _narration;
   if (!n.busy) return;
-  if (n.talking) beginNarration(n.id, n.text && !demoController.isActive() ? storyNote() : n.text, n.movement, n.brief, n.period);
+  if (n.talking) beginNarration(n.id, n.event ? milestoneSpokenText(n.event) : n.text && !demoController.isActive() ? storyNote() : n.text, n.movement, n.brief, n.period);
   else n.parts = [];
 }
 
@@ -11655,11 +11706,19 @@ function stopStory() {
 
 /** “Listen” button of the card: reads that card, the date does not move. A second press stops it. During Play, the story gives way to the card. */
 function toggleCardReading() {
-  if (_narration.solo && _narration.busy) { stopStory(); return; }
+  if (_narration.solo && _narration.busy && !_narration.event) { stopStory(); return; }
   if (!selectedSpecies) return;
   stopPlay();
   if (!_narration.on && isMobileViewport()) switchMobileTabToMap(); // without the voice, the subtitles are there
   narrateCard();
+}
+
+/** Same button on the card of a milestone. A card that is only hovered is pinned first, so that it stays while it is read. */
+function toggleMilestoneReading(btn) {
+  const id = btn.dataset.tellEvent;
+  if (tellButtonState(id).on) { stopStory(); return; }
+  if (!btn.closest('#band-tooltip.is-pinned')) pinHoveredCard(btn, id);
+  narrateMilestone(id);
 }
 
 let _pressAt = null;            // where the pointer went down
@@ -11684,27 +11743,28 @@ function initStoryStopOnClick() {
   }, true);
 }
 
-function tellButtonState() {
-  const on = _narration.solo && _narration.busy;
+/** `eventId`: the milestone of the card; none for the card of the panel. */
+function tellButtonState(eventId) {
+  const on = _narration.solo && _narration.busy && _narration.event === (eventId || null);
   return { on: on, label: on ? uiT('listenStop', 'Stop') : uiT('listen', 'Listen') };
 }
 
 /** Headphones: the Play triangle tells the story of the view, and the loudspeaker turns the voice on or off. */
-function tellButtonHtml() {
-  const s = tellButtonState();
-  return '<button type="button" class="tell-species" data-tell-story data-telling="' + s.on + '"' +
+function tellButtonHtml(eventId) {
+  const s = tellButtonState(eventId);
+  return '<button type="button" class="tell-species" ' + (eventId ? 'data-tell-event="' + escapeHtmlAttr(eventId) + '"' : 'data-tell-story') + ' data-telling="' + s.on + '"' +
     ' title="' + escapeHtmlAttr(s.label) + '" aria-label="' + escapeHtmlAttr(s.label) + '">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tell-play" d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/>' +
     '<path class="tell-stop" d="M6 6h12v12H6z"/></svg></button>';
 }
 
 function syncTellButton() {
-  const b = document.querySelector('[data-tell-story]');
-  if (!b) return;
-  const s = tellButtonState();
-  b.dataset.telling = String(s.on);
-  b.title = s.label;
-  b.setAttribute('aria-label', s.label);
+  document.querySelectorAll('[data-tell-story], [data-tell-event]').forEach(function (b) {
+    const s = tellButtonState(b.dataset.tellEvent);
+    b.dataset.telling = String(s.on);
+    b.title = s.label;
+    b.setAttribute('aria-label', s.label);
+  });
 }
 
 /** Previous / next in a view told in scenes: from one scene to the next. */
