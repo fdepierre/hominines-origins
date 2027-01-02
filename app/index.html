@@ -35,12 +35,12 @@
 <meta name="generator" content="Hominines Origins">
 <meta name="author" content="fdepierre">
 <title>Hominines — Evolution & Migrations on Earth</title>
-<meta name="description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. In English and French.">
+<meta name="description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. With help for teachers. In English and French.">
 <!-- Link preview on LinkedIn, Facebook, X, WhatsApp. They need absolute addresses and do not run scripts. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hominines Origins">
 <meta property="og:title" content="Hominines Origins: seven million years of human evolution on a map">
-<meta property="og:description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. In English and French.">
+<meta property="og:description" content="Interactive map and timeline of human evolution, from 7 million to 2,000 years ago: the hominin species, their movements and tools, and how we, Homo sapiens, peopled the Earth. With help for teachers. In English and French.">
 <meta property="og:url" content="https://ho.lookingforanswers.eu/">
 <meta property="og:image" content="https://ho.lookingforanswers.eu/link-preview.png">
 <meta property="og:image:type" content="image/png">
@@ -2159,6 +2159,13 @@ html.demo-active .demo-btn-spotlight { box-shadow: 0 0 0 3px var(--demo-accent) 
 .common-card-told { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
 .period-panel .common-card-told h3, .period-panel .common-card-told .period-panel-date { margin: 0; }
 .card-region-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.teacher-help { margin-top: var(--space-6); padding-top: var(--space-2); border-top: 3px solid var(--color-text); }
+.period-panel.sapiens-card .teacher-help h3 { margin-top: var(--space-3); }
+.teacher-help label { display: block; margin-top: var(--space-3); font-weight: 700; }
+.teacher-help select, .teacher-help .teacher-copy { display: block; width: 100%; min-height: 44px; margin-top: var(--space-2); padding: 4px 8px; background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-text); font: 700 14px/1.2 var(--font-body); }
+.teacher-help .teacher-copy { margin-top: var(--space-3); background: var(--color-text); color: var(--color-surface); cursor: pointer; }
+.period-panel .teacher-done:not(:empty) { margin-top: var(--space-3); font-weight: 700; }
+.teacher-help textarea { width: 100%; height: 12rem; margin-top: var(--space-3); background: var(--color-surface); color: var(--color-text); border: 1px solid var(--color-text); font: 14px/1.4 var(--font-body); }
 @media (max-width: 768px) { #period-band { display: none; } }
 .region-figure { padding: 0; background: none; border: 0; cursor: pointer; z-index: 1; }
 .region-figure svg { display: block; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.72)); }
@@ -5436,7 +5443,7 @@ function buildRegionalLaneModels() {
 }
 
 /** Milestones of other species, left out of the Homo sapiens view even when their date falls in it. */
-const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'floresiensis-endemic', 'luzonensis'];
+const OTHER_SPECIES_EVENT_IDS = ['naledi-burial', 'bruniquel', 'art-iberia-red', 'roche-cotard', 'floresiensis-endemic', 'luzonensis'];
 
 /**
  * Milestones the current view can show. A milestone whose debate level is not assessed yet stays visible and says so:
@@ -5549,11 +5556,112 @@ function regionLifeText(lane, period) {
   return (told ? pickLang(told, '') : '') + (own ? ' ' + pickLang(own.more, '') : '');
 }
 
+/**
+ * Teachers: request for an AI assistant, copied with the texts of one region. The assistant does not need to
+ * open a page: it often reads only the beginning of a long one. The request also names the text version and the
+ * data on GitHub, for an assistant that can open them. The words in brackets are for the teacher to complete.
+ */
+const TEACHER_PROMPT = {
+  fr: [
+    'Je suis enseignant(e) à [ville, pays]. Mes élèves ont [âge]. Prépare une séance complète de [durée] sur les origines de l’humanité, à partir des données de l’application Hominines Origins. Écris toute ta réponse en [langue].',
+    'Appuie-toi d’abord sur les textes de ma région, copiés ci-dessous depuis l’application.',
+    'Si tu peux ouvrir des pages web, complète avec les données du projet : la version texte de l’application, https://ho.lookingforanswers.eu/text.html ; la liste des pays étudiés, https://github.com/fdepierre/hominines-origins/blob/main/data/Country-Coverage.md ; la chronologie des sites, https://github.com/fdepierre/hominines-origins/blob/main/data/Prehistoric-Chronology-Scientific-Reference.md ; les espèces, https://github.com/fdepierre/hominines-origins/blob/main/data/Hominins-Morphology-Pigmentation.md. Dis quelles pages tu as lues, et lesquelles tu n’as pas pu lire en entier. Un article noté « To read » est une piste à vérifier, pas un fait.',
+    'Cherche d’abord ce que ces données disent de mon pays. Si elles en disent peu ou rien, écris-le, puis prends les lieux les plus proches, avec leur pays et leur date. Donne toujours la séance complète.',
+    'Dis que nous, les Homo sapiens, formons une seule espèce, et que nos plus anciennes traces connues viennent d’Afrique. Ne classe jamais les peuples, les régions ou les couleurs de peau.',
+    'Ne dis pas qu’un lieu était vide parce que les données n’en parlent pas. Ne dis pas que les personnes d’un site sont les ancêtres des habitants actuels.',
+    'Pour chaque fait, donne sa date et l’article cité (DOI). Recopie son niveau de débat sans le changer. N’ajoute aucun fait ni article venu d’ailleurs.',
+    'Donne : un objectif, un déroulé minuté dont le total fait exactement la durée, une activité sans matériel coûteux, cinq questions avec leurs réponses, et les points que je dois vérifier.',
+  ],
+  en: [
+    'I am a teacher in [town, country]. My pupils are [age]. Prepare a complete lesson of [length] on the origins of humanity, from the data of the application Hominines Origins. Write your whole answer in [language].',
+    'Start from the texts of my region, copied below from the application.',
+    'If you can open web pages, add what the data of the project say: the text version of the application, https://ho.lookingforanswers.eu/text.html; the list of countries studied, https://github.com/fdepierre/hominines-origins/blob/main/data/Country-Coverage.md; the chronology of the sites, https://github.com/fdepierre/hominines-origins/blob/main/data/Prehistoric-Chronology-Scientific-Reference.md; the species, https://github.com/fdepierre/hominines-origins/blob/main/data/Hominins-Morphology-Pigmentation.md. Say which pages you read, and which ones you could not read to the end. An article marked "To read" is a lead to check, not a fact.',
+    'First look for what these data say about my country. If they say little or nothing, write it, then take the nearest places, with their country and their date. Always give the complete lesson.',
+    'Say that we, Homo sapiens, are one species, and that our oldest known traces come from Africa. Never rank peoples, regions or skin colours.',
+    'Do not say that a place was empty because the data do not mention it. Do not say that the people of a site are the ancestors of the people who live there today.',
+    'For each fact, give its date and the article cited (DOI). Copy its level of debate without changing it. Do not add any fact or article from elsewhere.',
+    'Give: an aim, a timed plan whose total is exactly the length of the lesson, an activity without costly material, five questions with their answers, and the points that I must check.',
+  ],
+};
+
+/** The request and the texts of the region, as plain text, in the language of the catalogue. */
+function teacherText(lane) {
+  const card = REGION_CARDS[lane.id], colon = uiT('colon', ': ');
+  const sure = function (level, evidence) {
+    if (level === 'UNASSESSED') return uiT('cardNotAssessed', 'Level of debate not evaluated yet') + '.';
+    return uiT('evidenceDebate', 'Level of debate') + colon + certaintyDebateLevelLabel(level, uiT) + '. ' +
+      uiT('evidenceType', 'Type of evidence') + colon + certaintyEvidShortLabel(evidence, uiT) + '.';
+  };
+  const facts = function (list) {
+    return list.map(function (f) { return '- ' + pickLang(f, '') + ' ' + sure(f.level, f.evidence) + ' [' + f.sources.join('; ') + ']'; });
+  };
+  const milestones = function (list) {
+    return list.sort(function (a, b) { return a.time - b.time; }).map(function (ev) {
+      const place = window._RAW_EVENTS_JSON.itemListElement.find(function (x) { return x['@id'] === ev.id; }).location.name;
+      return '- ' + ev.plainTitle + ' (' + place + ', ' + plainDate(ev.time).toLowerCase() + '). ' + ev.plainText + ' ' + ev.plainOpen + ' ' +
+        sure(ev['hominin:debateLevel'], ev['hominin:evidenceType']) + ' [' + ev.source + ']';
+    });
+  };
+  const around = EVENTS_DATA.filter(function (ev) {
+    return !ev.region && ev.lng >= lane.bounds[0][0] && ev.lng <= lane.bounds[1][0] && ev.lat >= lane.bounds[0][1] && ev.lat <= lane.bounds[1][1];
+  });
+  const part = function (title, lines) { return lines.length ? ['', '## ' + title].concat(lines) : []; };
+  const name = groupLaneTimelineLabel(lane);
+  return pickLang(TEACHER_PROMPT, []).concat(
+    ['', '# Hominines Origins' + colon + name, 'https://ho.lookingforanswers.eu/', uiT('aboutAppBody', '')],
+    part(uiT('commonCardSub', 'Our species, in every region of the world'), SAPIENS_PERIODS.reduce(function (all, period) {
+      return all.concat('- ' + pickLang(period.name, '') + ' (' + periodStartText(period) + ')' + colon + pickLang(period.story, ''));
+    }, []).concat(facts(COMMON_SAPIENS_CARD.birth.facts), facts(COMMON_SAPIENS_CARD.peopling.facts))),
+    part(name + colon + uiT('cardFirst', 'The first traces of Homo sapiens'), [pickLang(card.places, ''), pickLang(card.first, '')]),
+    part(name + colon + uiT('cardLife', 'Life in the region'), SAPIENS_PERIODS.map(function (period) {
+      return '- ' + pickLang(period.name, '') + colon + regionLifeText(lane, period);
+    })),
+    part(name + colon + uiT('cardFacts', 'What is known, and what is still debated'), facts(card.facts)),
+    part(name + colon + uiT('teacherMilestones', 'Discoveries'), milestones(EVENTS_DATA.filter(function (ev) { return ev.region === lane.id; }))),
+    part(uiT('teacherAround', 'Traces of other hominins, in this region or near it'), milestones(around)),
+    part(uiT('cardMissing', 'What this application still lacks'), [pickLang(card.missing, '')])
+  ).join('\n');
+}
+
+/** Help for teachers, at the end of a Homo sapiens card. Without a region, the teacher chooses one. */
+function teacherHelpHtml(lane) {
+  const E = bandTipEscapeHtml;
+  return '<div class="teacher-help"><h3>' + E(uiT('teacherTitle', 'Do you teach?')) + '</h3>' +
+    '<p>' + E(uiT('teacherText', '')) + '</p>' +
+    (lane ? '' : '<label>' + E(uiT('teacherRegion', 'Your region')) + ' <select class="teacher-region"><option value="">' + E(uiT('teacherChoose', 'Choose')) + '</option>' +
+      regionalLanesByName().map(function (r) { return '<option value="' + r.id + '">' + E(groupLaneTimelineLabel(r)) + '</option>'; }).join('') + '</select></label>') +
+    '<button type="button" class="teacher-copy">' + E(uiT('teacherCopy', 'Copy the text for a lesson')) + '</button>' +
+    '<p class="teacher-done" role="status"></p></div>';
+}
+function bindTeacherHelp(panel, lane) {
+  const box = panel.querySelector('.teacher-help');
+  const say = function (key, fallback) { box.querySelector('.teacher-done').textContent = uiT(key, fallback); };
+  box.querySelector('.teacher-copy').addEventListener('click', function () {
+    const select = box.querySelector('.teacher-region');
+    const chosen = lane || REGIONAL_LANES.find(function (r) { return r.id === select.value; });
+    if (!chosen) { say('teacherNoRegion', 'First choose your region.'); select.focus(); return; }
+    const text = teacherText(chosen);
+    const old = box.querySelector('textarea');
+    if (old) old.remove();
+    const byHand = function () { // the browser refuses the clipboard: show the text, already selected
+      const area = document.createElement('textarea');
+      area.readOnly = true;
+      area.value = text;
+      area.setAttribute('aria-label', uiT('teacherCopy', 'Copy the text for a lesson'));
+      box.appendChild(area);
+      area.select();
+      say('teacherByHand', 'Your browser does not allow the copy. Copy the text below yourself.');
+    };
+    if (!navigator.clipboard) { byHand(); return; }
+    navigator.clipboard.writeText(text).then(function () { say('teacherDone', 'Copied. Paste it into your AI assistant, then complete the words in brackets.'); }, byHand);
+  });
+}
+
 /** Card of one region: the whole story of the region, whatever the date, with the current period marked. */
 function renderRegionCard(lane) {
   const card = REGION_CARDS[lane.id], E = bandTipEscapeHtml;
   const h = function (t) { return '<h3>' + E(t) + '</h3>'; };
-  fillSapiensCard(lane.id,
+  const panel = fillSapiensCard(lane.id,
     '<p class="period-panel-date" translate="no">Homo sapiens</p>' +
     '<h2 class="region-card-title">' + E(groupLaneTimelineLabel(lane)) + '</h2>' +
     '<p class="period-panel-note">' + E(pickLang(card.places, '')) + '</p>' +
@@ -5565,7 +5673,8 @@ function renderRegionCard(lane) {
     '<p class="period-panel-note">' + E(uiT('periodOverlap', 'Periods overlap: they do not begin everywhere at the same time.')) + '</p>' +
     h(uiT('cardFacts', 'What is known, and what is still debated')) + '<ul class="card-facts">' + cardFactsHtml(card.facts) + '</ul>' +
     regionSkinHtml(lane) +
-    h(uiT('cardMissing', 'What this application still lacks')) + '<p>' + E(pickLang(card.missing, '')) + '</p>');
+    h(uiT('cardMissing', 'What this application still lacks')) + '<p>' + E(pickLang(card.missing, '')) + '</p>' + teacherHelpHtml(lane));
+  bindTeacherHelp(panel, lane);
   syncSapiensPeriod();
 }
 
@@ -5595,7 +5704,8 @@ function renderCommonSapiensCard() {
     h(uiT('cardRegions', 'See the story of a region')) +
     '<div class="card-region-links">' + regionalLanesByName().map(function (lane) {
       return '<button type="button" class="period-step" data-open-region="' + lane.id + '">' + E(groupLaneTimelineLabel(lane)) + '</button>';
-    }).join('') + '</div>');
+    }).join('') + '</div>' + teacherHelpHtml());
+  bindTeacherHelp(panel);
   periodButtons('period-step').forEach(function (btn) { panel.querySelector('.period-steps').appendChild(btn); });
   panel.querySelectorAll('[data-open-region]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -8488,6 +8598,10 @@ const EVENT_PICTOGRAMS = {
   'art-sulawesi-old': '<path fill-rule="evenodd" d="M22 1.5C31 .5 40 4 44 13c3.5 8 3 18-2 25-5 7-14 9-23 7.5C10 44 3 37 2 27 1 14 9 3 22 1.5ZM17.5 41 16.5 32 9 25c-2.5-2.5.5-5.5 3-3.5l4.5 3.3L15 12.5c-.4-3.5 4-4 4.6-.7L21 20l.8-11c.2-3.4 4.4-3.4 4.6 0l.4 11L29.5 11c.9-3 5-2 4.4 1.2L32 22l3.5-5c1.8-2.6 5-.6 3.6 2.2L34 30l-1 11Z"/>',
   // stone axe head with a ground edge, on its grinding slab
   'peuplement-australie': '<g transform="rotate(38 24 20)"><path d="M18 1C22-1 28-.5 31 3c3 5 5 12 5.500 19-8 3.500-17 3.500-25 0C12 14 14 5 18 1Z"/><path d="M11.300 24.500c8 3.500 17.500 3.500 25.400 0C36.500 31 31 35.500 24 35.500S11.500 31 11.300 24.500Z" opacity=".5"/></g><path d="M3 40C15 43 33 43 45 40L42 47H6Z" opacity=".7"/>',
+  // ladder-shaped sign with dots
+  'art-iberia-red': '<path d="M13 4 11 44M33 4 35 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.4"/><path d="M13 12H33M12.500 22H34M12 32H34.500" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.600"/><path d="M42 10h.1M43 19h.1M43.500 28h.1M44 37h.1M5 15h.1M4.500 25h.1M4 35h.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.200" opacity=".55"/>',
+  // finger marks: parallel wavy lines and dots on a wall
+  'roche-cotard': '<path d="M3 10C10 2 38 1 45 10L46 38C38 47 10 47 2 38Z" opacity=".28"/><path d="M12 11C9 19 15 27 11 37M20 9C17 18 23 28 19 39M28 9C25 18 31 28 27 39" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/><path d="M37 14h.1M39 22h.1M36.500 30h.1M39 37h.1" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>',
   // warty pig faced by a small human figure
   'art-sulawesi-fig': '<path d="M2.5 31C3 24 9 21 17 21c6-.5 10 1 13 3.5l2-4 2.5 5C38 27 41 30 42 33l-4 2.5c-3 .8-6 1.2-8.5 1.2L30 45h-3.5l-1.5-7.5H15L13.5 45H10l-.5-8C5 36 2.3 34.5 2.5 31Z"/><circle cx="39" cy="5.5" r="2.8"/><path d="M39 9.5V16l-3 6M39 16l3.5 6M39 11.5 27 14.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/>',
   // broken bone, and the DNA that identified it
@@ -8540,6 +8654,8 @@ const EVENT_PICTOGRAMS = {
   'indus-cities': '<path fill-rule="evenodd" d="M3 3H20V20H3ZM8 8V15H15V8ZM28 3H45V20H28ZM33 8V15H40V8ZM3 28H20V45H3ZM8 33V40H15V33ZM28 28H45V45H28ZM33 33V40H40V33Z"/><path d="M24 2V46M2 24H46" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.200" stroke-dasharray="3 4" opacity=".6"/>',
   // round pot with a band of stamped patterns
   'teouma': '<path fill-rule="evenodd" d="M13 5H35L33 12C41 16 45 22 45 29 45 39 36 45 24 45S3 39 3 29C3 22 7 16 15 12ZM8 24V31H40V24Z"/><path d="M9.500 30 13.500 25 17.500 30 21.500 25 25.500 30 29.500 25 33.500 30 37.500 25" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>',
+  // worked pebble and flake above river water
+  'zarqa-valley': '<path d="M4 20C4 10 13 4 22 6L30 14 25 30C14 33 4 29 4 20Z" opacity=".55"/><path d="M22 6 30 14 25 30 20 23 23 17 17 13Z"/><path d="M36 9 45 20 40 31 33 24Z"/><path d="M4 39c7-2 13 2 20 0s13-2 20 0M4 45.500c7-2 13 2 20 0s13-2 20 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.800"/>',
   // long bone with cut marks beside a stone flake
   'ain-boucherit': '<path d="M4 12C2 8 6 4 9.500 6 11 2 17 3 17 8L36 27C41 26 44 31 41 34 43 38 38 42 34.500 39.500 31 41 28 37 29 34L10 15C7 16.500 4.500 15 4 12Z" opacity=".5"/><path d="M23 11 15 19M28 16 20 24M33 21 25 29" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.400"/><path d="M4 45 8 30 14 27 19 36 16 45Z"/>',
   // single molar, seen from above
@@ -14183,8 +14299,8 @@ const _EMBEDDED_SPECIES = {
           "en": "Stone blade tools (late)"
         },
         {
-          "fr": "Bijoux, ocre, sépultures rituelles",
-          "en": "Ornaments, ochre, ritual burials"
+          "fr": "Ocre ; parures et sépultures au sens encore débattu",
+          "en": "Ochre; ornaments and burials whose meaning is still debated"
         }
       ],
       "hominin:debate": {
@@ -14373,6 +14489,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:taxonomyEvidenceType": "INDIRECT_DATA",
       "hominin:behaviorDebateLevel": "MODERATE_CONSENSUS",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:behaviorUncertaintyNote": {
+        "fr": "Cueva de los Aviones (sud-est de l’Espagne) : coquillages et pigments rouges et jaunes, sous une calcite datée d’environ 115 ka (âge minimum). Les trous des coquillages sont naturels : selon les auteurs, des Néandertaliens ont choisi des coquillages déjà troués pour en faire des parures. Cet usage est une interprétation ; l’attribution repose sur les outils et la date, sans fossile.",
+        "en": "Cueva de los Aviones (south-eastern Spain): shells and red and yellow pigments, under calcite dated to about 115 ka (minimum age). The holes in the shells are natural: according to the authors, Neanderthals chose shells that already had holes, to use as ornaments. This use is an interpretation; the attribution rests on tools and date, with no fossil."
+      },
       "hominin:pigmentationDebateLevel": "STRONG_CONSENSUS",
       "hominin:pigmentationEvidenceType": "DIRECT_DATA",
       "hominin:references": [
@@ -14405,6 +14525,16 @@ const _EMBEDDED_SPECIES = {
           "name": "Pomeroy et al. (2026) 10.1038/s41598-026-69193-z",
           "identifier": "10.1038/s41598-026-69193-z",
           "hominin:supports": "behavior"
+        },
+        {
+          "name": "Zilhão et al. (2010) 10.1073/pnas.0914088107",
+          "identifier": "10.1073/pnas.0914088107",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Hoffmann et al. (2018) 10.1126/sciadv.aar5255",
+          "identifier": "10.1126/sciadv.aar5255",
+          "hominin:supports": "behavior"
         }
       ],
       "hominin:plainText": {
@@ -14412,8 +14542,8 @@ const _EMBEDDED_SPECIES = {
         "en": "The Neanderthals lived in Europe and western Asia. Their DNA shows that they were our closest cousins. DNA is the molecule that carries genes. Their DNA also shows that they had children with our ancestors. Many people today still carry a small share of Neanderthal DNA, mostly outside Africa."
       },
       "hominin:plainOpen": {
-        "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle.",
-        "en": "Researchers do not really know why the Neanderthals disappeared. The causes may be competition with our species, or mixing with our species."
+        "fr": "On ne sait pas bien pourquoi ils ont disparu : concurrence avec notre espèce, ou mélange avec elle. En Espagne, ils ont peut-être choisi des coquillages déjà troués pour s’en parer : c’est une interprétation.",
+        "en": "Researchers do not really know why the Neanderthals disappeared. The causes may be competition with our species, or mixing with our species. In Spain, Neanderthals may have chosen shells with natural holes to wear as ornaments. This idea is an interpretation."
       },
       "hominin:spokenText": {
         "fr": "Voici les Néandertaliens, Homo neanderthalensis, nos plus proches cousins. Ils vivaient en Europe et en Asie de l’Ouest. Ils étaient trapus et musclés, et leur cerveau était aussi gros que le nôtre. Les hommes mesuraient environ un mètre soixante-quatre, et les femmes un mètre cinquante-cinq. Leur ADN fait penser à une peau plutôt foncée et à des yeux bruns. Quelques-uns étaient peut-être roux, à la peau claire, mais les chercheurs en discutent encore. Ils ont eu des enfants avec nos ancêtres. Beaucoup de personnes portent encore une petite part de leur ADN, surtout hors d’Afrique. Et on ne sait pas bien pourquoi ils ont disparu.",
@@ -14487,12 +14617,8 @@ const _EMBEDDED_SPECIES = {
           "en": "Stone tools (Altai)"
         },
         {
-          "fr": "Bracelet en chloritolite (Denisova)",
-          "en": "Chlorite bracelet (Denisova)"
-        },
-        {
-          "fr": "Parures et ornements",
-          "en": "Ornaments and personal adornments"
+          "fr": "Bracelet et parures de la grotte de Denisova : auteur non établi",
+          "en": "Bracelet and ornaments from Denisova Cave: maker not established"
         }
       ],
       "hominin:debate": {
@@ -14582,6 +14708,10 @@ const _EMBEDDED_SPECIES = {
       "hominin:taxonomyEvidenceType": "DIRECT_DATA",
       "hominin:behaviorDebateLevel": "ACTIVE_DEBATE",
       "hominin:behaviorEvidenceType": "INDIRECT_DATA",
+      "hominin:behaviorUncertaintyNote": {
+        "fr": "Aucune parure ni aucun objet d’art ne peut être attribué aux Dénisoviens à ce jour. À la grotte de Denisova, des Dénisoviens, des Néandertaliens et des Homo sapiens ont laissé leur ADN dans les sédiments, et l’auteur des parures est débattu. Un pendentif de 19 à 25 ka porte l’ADN d’une femme Homo sapiens. Très peu de sites dénisoviens sont connus : cette absence ne montre pas qu’ils ne créaient rien.",
+        "en": "No ornament or art object can be attributed to the Denisovans so far. At Denisova Cave, Denisovans, Neanderthals and Homo sapiens left their DNA in the sediment, and the maker of the ornaments is debated. A pendant of 19 to 25 ka carries the DNA of a Homo sapiens woman. Very few Denisovan sites are known: this absence does not show that they created nothing."
+      },
       "hominin:pigmentationDebateLevel": "MODERATE_CONSENSUS",
       "hominin:pigmentationEvidenceType": "DIRECT_DATA",
       "hominin:references": [
@@ -14621,6 +14751,16 @@ const _EMBEDDED_SPECIES = {
           "hominin:supports": "behavior"
         },
         {
+          "name": "Zavala et al. (2021) 10.1038/s41586-021-03675-0",
+          "identifier": "10.1038/s41586-021-03675-0",
+          "hominin:supports": "behavior"
+        },
+        {
+          "name": "Essel et al. (2023) 10.1038/s41586-023-06035-2",
+          "identifier": "10.1038/s41586-023-06035-2",
+          "hominin:supports": "behavior"
+        },
+        {
           "name": "Xing et al. (2026) 10.1038/s41586-026-11341-6",
           "identifier": "10.1038/s41586-026-11341-6",
           "hominin:supports": "debate"
@@ -14631,8 +14771,8 @@ const _EMBEDDED_SPECIES = {
         "en": "The Denisovans were close cousins of the Neanderthals. Researchers discovered them through the DNA of a finger bone from Siberia. DNA is the molecule that carries genes. In 2025, researchers linked a skull from China to the Denisovans. The nickname of this skull is Dragon Man. Some people in Asia and Oceania still carry a share of Denisovan DNA."
       },
       "hominin:plainOpen": {
-        "fr": "On connaît mal leur mode de vie, et l’on ignore si d’autres crânes chinois leur appartiennent. Leur peau foncée est déduite de l’ADN de très peu d’individus.",
-        "en": "Researchers know little about the way of life of the Denisovans. They do not know whether other skulls from China belong to the Denisovans. The dark skin of the Denisovans is a deduction from the DNA of very few individuals."
+        "fr": "On connaît mal leur mode de vie, et l’on ignore si d’autres crânes chinois leur appartiennent. Leur peau foncée est déduite de l’ADN de très peu d’individus. On ne sait pas s’ils fabriquaient des parures : très peu de leurs sites sont connus.",
+        "en": "Researchers know little about the way of life of the Denisovans. They do not know whether other skulls from China belong to the Denisovans. The dark skin of the Denisovans is a deduction from the DNA of very few individuals. Researchers do not know whether the Denisovans made ornaments. Very few Denisovan sites are known."
       },
       "hominin:spokenText": {
         "fr": "Voici les Dénisoviens, parfois appelés Homo denisova. Ce sont de proches cousins des Néandertaliens. On les a découverts grâce à l’ADN d’un os de doigt, trouvé dans une grotte de Sibérie. En 2025, un crâne chinois surnommé Dragon Man leur a été rattaché. Les hommes mesuraient peut-être plus d’un mètre quatre-vingts. L’ADN fait penser à une peau, des cheveux et des yeux foncés, mais très peu d’individus ont été étudiés. On connaît mal leur mode de vie. Des habitants d’Asie et d’Océanie portent encore une part de leur ADN.",
@@ -18741,6 +18881,50 @@ const _EMBEDDED_EVENTS = {
     },
     {
       "@type": "Event",
+      "@id": "zarqa-valley",
+      "name": {
+        "fr": "Pierres taillées de la vallée du Zarqa, Jordanie (~2,5 à 2 millions d’années)",
+        "en": "Worked stones in the Zarqa Valley, Jordan (~2.5 to 2 million years)"
+      },
+      "hominin:icon": "🪨",
+      "hominin:dateYearsBP": -2480000,
+      "hominin:category": "tools",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Scardia et al., Quaternary Science Reviews 219 (2019) 10.1016/j.quascirev.2019.06.007; Curran et al., Nature Communications 16 (2025) 10.1038/s41467-025-56154-9",
+      "description": {
+        "fr": "Galets taillés, blocs et éclats de pierre dans cinq niveaux d’anciens dépôts de rivière, estimés entre ~2,48 et ~1,95 Ma. Le niveau le plus ancien a livré 101 pierres, dont beaucoup sont usées par le transport.",
+        "en": "Worked pebbles, cores and flakes in five levels of ancient river deposits, estimated at between ~2.48 and ~1.95 Ma. The oldest level yielded 101 stones, many of them worn by transport."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "Zarqa Valley, Jordan",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 32.146,
+          "longitude": 36.064
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge de chaque niveau est estimé entre deux repères datés, pas mesuré directement. Des pierres ont pu être déplacées d’un niveau plus ancien. Une seule équipe. Une étude de 2025 rappelle que l’origine humaine de certains sites d’Eurasie de plus de 2 millions d’années est débattue.",
+        "en": "The age of each level is estimated between two dated markers, not measured directly. Some stones may have been moved from an older level. A single team. A 2025 study recalls that the human origin of some Eurasian sites older than 2 million years is debated."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des pierres taillées dans une vallée du Levant",
+        "en": "Worked stones in a valley of the Levant"
+      },
+      "hominin:plainText": {
+        "fr": "Dans le Levant, dans l’actuelle Jordanie, des pierres taillées ont été trouvées dans la vallée du Zarqa. Les plus anciennes auraient environ 2,5 millions d’années. Si cet âge est juste, des hominines vivaient déjà hors d’Afrique à cette époque.",
+        "en": "In the Levant, in present-day Jordan, researchers found worked stones in the Zarqa Valley. The oldest stones may be about 2.5 million years old. If this age is right, hominins already lived outside Africa at that time."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne sait pas quelle espèce a taillé ces pierres : aucun os d’hominine n’a été trouvé avec elles. Leur âge est estimé, et une seule équipe les a étudiées.",
+        "en": "Researchers do not know which species shaped these stones. They found no hominin bones with the stones. The age of the stones is an estimate. Only one team has studied them."
+      }
+    },
+    {
+      "@type": "Event",
       "@id": "ain-boucherit",
       "name": {
         "fr": "Aïn Boucherit, Algérie (~2,4 millions d’années)",
@@ -19731,6 +19915,94 @@ const _EMBEDDED_EVENTS = {
       "hominin:plainOpen": {
         "fr": "Les deux méthodes ne donnent pas la même date, et on ne sait pas encore pourquoi.",
         "en": "The two methods do not give the same date. Researchers do not know why."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "art-iberia-red",
+      "name": {
+        "fr": "Peintures rouges d’Espagne (≥ 64 800 ans, auteur débattu)",
+        "en": "Red paintings in Spain (≥64,800 years, maker debated)"
+      },
+      "hominin:icon": "🎨",
+      "hominin:dateYearsBP": -64800,
+      "hominin:category": "art",
+      "hominin:debateLevel": "ACTIVE_DEBATE",
+      "hominin:evidenceType": "INDIRECT_DATA",
+      "hominin:dateReference": "Hoffmann et al., Science 359:912 (2018) 10.1126/science.aap7778; White et al., J. Hum. Evol. 144 (2020) 10.1016/j.jhevol.2019.102640",
+      "description": {
+        "fr": "La Pasiega, Maltravieso et Ardales, Espagne. Un signe rouge en forme d’échelle, une main en négatif et de la peinture rouge sur une concrétion, sous des croûtes de calcite datées par uranium-thorium. Âges minimums : 64,8, 66,7 et 65,5 ka. Les auteurs les attribuent aux Néandertaliens, d’après l’âge seul.",
+        "en": "La Pasiega, Maltravieso and Ardales, Spain. A red ladder-shaped sign, a hand stencil and red paint on a cave formation, under calcite crusts dated by uranium-thorium. Minimum ages: 64.8, 66.7 and 65.5 ka. The authors attribute them to Neanderthals, from the age alone."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "La Pasiega, Cantabria, Spain",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 43.29,
+          "longitude": -3.97
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "La date est celle de la calcite, pas de la peinture. White et al. (2020) jugent que l’uranium a pu être lessivé, ce qui vieillirait les âges, et que rien en archéologie ne confirme ces auteurs. Hoffmann et al. ont répondu. Le point sur la carte est celui de La Pasiega, position approximative.",
+        "en": "The date is that of the calcite, not of the paint. White et al. (2020) argue that uranium may have leached out, which would make the ages too old, and that no archaeological evidence supports this authorship. Hoffmann et al. have replied. The point on the map is La Pasiega, in an approximate position."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des peintures rouges dans trois grottes",
+        "en": "Red paintings in three caves"
+      },
+      "hominin:plainText": {
+        "fr": "En Europe de l’Ouest, dans trois grottes de l’Espagne actuelle, on voit un signe en forme d’échelle, la trace d’une main et des taches de peinture rouge. Une équipe estime qu’elles ont plus de 64 000 ans. Des Néandertaliens en seraient alors les auteurs.",
+        "en": "In western Europe, three caves in present-day Spain contain red paintings. They show a sign like a ladder, the outline of a hand, and areas of red paint. One team estimates that the paintings are more than 64,000 years old. In that case, Neanderthals probably made them."
+      },
+      "hominin:plainOpen": {
+        "fr": "D’autres chercheurs contestent la méthode qui donne cet âge. Si les peintures sont plus récentes, nous, les Homo sapiens, pourrions en être les auteurs.",
+        "en": "Other researchers dispute the method that gives this age. If the paintings are more recent, we, Homo sapiens, may have made them."
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "roche-cotard",
+      "name": {
+        "fr": "Tracés de La Roche-Cotard, France (~57 000 ans ou plus)",
+        "en": "Finger marks at La Roche-Cotard, France (~57,000 years or more)"
+      },
+      "hominin:icon": "🎨",
+      "hominin:dateYearsBP": -57000,
+      "hominin:category": "art",
+      "hominin:debateLevel": "UNASSESSED",
+      "hominin:evidenceType": "UNASSESSED",
+      "hominin:dateReference": "Marquet et al., PLoS ONE 18:e0286568 (2023) 10.1371/journal.pone.0286568",
+      "description": {
+        "fr": "Tracés faits aux doigts sur une paroi tendre, sans figure reconnaissable. Des sédiments ont fermé la grotte il y a 57 ± 3 ka (plus de 51 ka à 95 %), d’après 50 âges par luminescence. Les outils trouvés dans la grotte sont moustériens, un type attribué aux Néandertaliens en Europe de l’Ouest.",
+        "en": "Finger marks on a soft cave wall, with no recognisable figure. Sediment closed the cave 57 ± 3 ka ago (more than 51 ka at 95%), based on 50 luminescence ages. The tools found in the cave are Mousterian, a type attributed to Neanderthals in western Europe."
+      },
+      "location": {
+        "@type": "Place",
+        "name": "La Roche-Cotard, Langeais, France",
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 47.337,
+          "longitude": 0.431
+        }
+      },
+      "hominin:uncertaintyNote": {
+        "fr": "L’âge est celui de la fermeture de la grotte, pas des tracés, qui sont donc plus anciens. Le lien avec les Néandertaliens vient des outils et de la date : aucun fossile ni ADN. Une seule étude principale.",
+        "en": "The age is that of the closing of the cave, not of the marks, which are therefore older. The link to Neanderthals comes from the tools and the date: no fossil and no DNA. One main study."
+      },
+      "hominin:lastReviewed": "2027-01-02",
+      "hominin:plainTitle": {
+        "fr": "Des traces de doigts sur la paroi d’une grotte",
+        "en": "Finger marks on a cave wall"
+      },
+      "hominin:plainText": {
+        "fr": "En Europe de l’Ouest, dans l’actuelle France, des doigts ont tracé des lignes et des points sur la paroi tendre de la grotte de La Roche-Cotard. La terre a fermé la grotte il y a environ 57 000 ans. Selon les chercheurs, ce sont des Néandertaliens qui ont fait ces tracés.",
+        "en": "In western Europe, in present-day France, fingers drew lines and dots on the soft wall of La Roche-Cotard cave. Earth closed the cave about 57,000 years ago. According to the researchers, Neanderthals made these marks."
+      },
+      "hominin:plainOpen": {
+        "fr": "On ne connaît pas le sens de ces tracés. Une seule équipe les a étudiés, et aucun os de Néandertalien ne les accompagne.",
+        "en": "Researchers do not know the meaning of these marks. Only one team has studied them. The team found no Neanderthal bones with the marks."
       }
     },
     {
@@ -23018,7 +23290,7 @@ const _EMBEDDED_EVENTS = {
 // set __HOMININ_CERTAINTY_READY (tests wait on this) → bootApp().
 // DATA_VERSION goes in the query so browsers do not keep a stale JSON after
 // a deploy. It is a hash of both files, written by scripts/sync_embedded.py.
-const DATA_VERSION = '8b16f51a136c';
+const DATA_VERSION = 'ff738084468a';
 async function loadData() {
   let sj, ej;
   try {
@@ -25072,6 +25344,16 @@ const TRANSLATIONS = {
         cardLife: 'Life in the region',
         cardFacts: 'What is known, and what is still debated',
         cardMissing: 'What this application still lacks',
+        teacherTitle: 'Do you teach?',
+        teacherText: 'Copy the request and the texts of your region. Paste them into an AI assistant. It will prepare a lesson for your class. Check the lesson before you use it: an AI assistant can make mistakes.',
+        teacherRegion: 'Your region',
+        teacherChoose: 'Choose a region',
+        teacherNoRegion: 'First choose your region.',
+        teacherCopy: 'Copy the text for a lesson',
+        teacherDone: 'Copied. Paste the text into your AI assistant. Then complete the words in brackets: town, age, language, length.',
+        teacherByHand: 'Your browser does not allow the copy. Copy the text below yourself.',
+        teacherMilestones: 'Discoveries',
+        teacherAround: 'Traces of other hominins, in this region or near it',
         cardNotAssessed: 'Level of debate not evaluated yet',
         cardRegions: 'See the story of a region',
         commonCardSub: 'Our species, in every region of the world',
@@ -25319,6 +25601,16 @@ const TRANSLATIONS = {
         cardLife: 'La vie dans la région',
         cardFacts: 'Ce que l’on sait, et ce qui reste débattu',
         cardMissing: 'Ce qui manque encore ici',
+        teacherTitle: 'Vous enseignez ?',
+        teacherText: 'Copiez la demande et les textes de votre région. Collez-les dans un assistant IA. Il préparera un cours pour votre classe. Relisez ce cours avant de l’utiliser : un assistant IA peut se tromper.',
+        teacherRegion: 'Votre région',
+        teacherChoose: 'Choisir une région',
+        teacherNoRegion: 'Choisissez d’abord votre région.',
+        teacherCopy: 'Copier le texte pour un cours',
+        teacherDone: 'Copié. Collez le texte dans votre assistant IA. Complétez ensuite les mots entre crochets : ville, âge, langue, durée.',
+        teacherByHand: 'Votre navigateur refuse la copie. Copiez vous-même le texte ci-dessous.',
+        teacherMilestones: 'Découvertes',
+        teacherAround: 'Traces d’autres hominines, dans cette région ou à côté',
         cardNotAssessed: 'Niveau de débat pas encore évalué',
         cardRegions: 'Voir l’histoire d’une région',
         commonCardSub: 'Notre espèce, dans toutes les régions du monde',
