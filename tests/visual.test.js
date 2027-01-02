@@ -48,6 +48,35 @@ const SNAPSHOT_SCENARIOS = [
 // Max pixel diff ratio before visual test fails (1% = 0.01)
 const DIFF_THRESHOLD = 0.015;
 
+// A fixed wait is not enough: on a slow renderer (Windows, software WebGL) the arrows and the date
+// label came after the capture. Wait for the map, then until STABLE_CAPTURES captures in a row are identical.
+const STABLE_INTERVAL_MS = 500;
+const STABLE_CAPTURES = 3;
+const STABLE_TIMEOUT_MS = 20000;
+
+/** Save the screen once it has stopped changing. Returns false if it never did: the last capture is saved. */
+async function captureStableScreen(page, filePath) {
+  const deadline = Date.now() + STABLE_TIMEOUT_MS;
+  await page.waitForFunction(() => {
+    const m = window.__mapLibreMap;
+    return !!m && m.loaded() && !m.isMoving() && !m.isZooming();
+  }, null, { timeout: STABLE_TIMEOUT_MS }).catch(() => {});
+
+  let last = null;
+  let same = 0;
+  do {
+    await page.waitForTimeout(STABLE_INTERVAL_MS);
+    // Freeze CSS animations: the Play button pulses, so its colour depended on
+    // the moment of the capture.
+    const shot = await page.screenshot({ fullPage: false, animations: 'disabled' });
+    same = last && shot.equals(last) ? same + 1 : 1;
+    last = shot;
+  } while (same < STABLE_CAPTURES && Date.now() < deadline);
+
+  fs.writeFileSync(filePath, last);
+  return same >= STABLE_CAPTURES;
+}
+
 /** @param {{ smoke?: boolean }} [options] — smoke: structure + contrast only, no PNG snapshots */
 async function runVisualTests(options = {}) {
   const smoke = options.smoke === true;
@@ -236,24 +265,11 @@ async function runVisualTests(options = {}) {
     });
     await loadApp(p2, { theme: scenario.theme });
     await setTime(p2, scenario.time);
-    // Tablet and phone (≤768px) show a taller map with more markers; wait until MapLibre
-    // is idle so migration cues do not flicker between snapshot runs.
-    if (scenario.w <= 768) {
-      await p2.waitForFunction(() => {
-        const m = window.__mapLibreMap;
-        return !!m && m.loaded() && !m.isMoving() && !m.isZooming();
-      }, null, { timeout: 10000 }).catch(() => {});
-      await p2.waitForTimeout(800);
-    } else {
-      await p2.waitForTimeout(400); // let map tiles and animations settle
-    }
-
     const currentPath  = path.join(SNAPSHOT_DIR, `${snapshotName}-current.png`);
     const referencePath = path.join(SNAPSHOT_DIR, `${snapshotName}-reference-${PLATFORM}.png`);
 
-    // Freeze CSS animations: the Play button pulses, so its colour depended on
-    // the moment of the capture.
-    await p2.screenshot({ path: currentPath, fullPage: false, animations: 'disabled' });
+    const stable = await captureStableScreen(p2, currentPath);
+    if (!stable) console.log(`  ${YELLOW}⚠ screen still changing after ${STABLE_TIMEOUT_MS / 1000} s${RESET}`);
     await b2.close();
 
     if (!UPDATE_MODE && IS_CI && !fs.existsSync(referencePath)) {
